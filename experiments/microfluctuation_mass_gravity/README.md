@@ -1,14 +1,18 @@
-# Microfluctuation → closure → inertia / source-field toy model
+# Microfluctuation → closure → mass / gravity bridge
 
-Status: **REP/DER experiment, not a GTRCM derivation of physical mass or gravity.**
+Status: **REP/DER research sequence, not a GTRCM derivation of physical mass or gravity.**
 
-This experiment tests one narrow candidate mechanism:
+The central candidate is:
 
-> A local excess of mutually inherited relational constraint may be the same underlying quantity that appears, in a human-accessible physical regime, both as resistance to reconfiguration and as source-strength for the deformation of nearby continuations.
+> A local excess of mutually inherited relational constraint may under some dynamics appear both as resistance to reconfiguration and as source-strength for deformation of nearby continuations.
 
-The experiment is intentionally split into what is generated, what is assumed, and what follows conditionally.
+The important word is **may**. The first toy showed that such an equivalence structure is mathematically possible. The second test shows that it is **not automatic**.
 
-## 1. Generated: persistent closure from microfluctuations
+## Experiment A — conditional shared-density construction
+
+`model.py`
+
+### Generated: persistent closure from microfluctuations
 
 A scalar activity field `phi` evolves on a periodic 1-D lattice:
 
@@ -32,8 +36,6 @@ and the integrated relational amount
 M_R = sum(sigma).
 ```
 
-The first question is simply whether noise can nucleate structures that remain after the stochastic forcing is removed.
-
 Default deterministic run (`12` seeds):
 
 ```text
@@ -45,11 +47,11 @@ persistence ratio range       : [0.309892042, 1.119072371]
 
 All twelve default seeds retain a non-zero finite-amplitude structure after the noise is removed.
 
-This is evidence only for the toy dynamics, not yet for a GEN claim from primitive relationing.
+This is evidence only for the chosen toy dynamics, not yet for a GEN claim from primitive relationing.
 
-## 2. Conditional DER: an inertial coefficient
+### Conditional inertial coefficient
 
-Assume a small coherent reconfiguration has additive quadratic cost per active relation:
+Experiment A **assumes** a small coherent reconfiguration has additive quadratic cost per active relation:
 
 ```text
 dA = (mu / 2) integral sigma |du|^2.
@@ -61,13 +63,11 @@ For a coherent displacement this gives
 m_I = mu M_R.
 ```
 
-This is not a derivation of physical inertial mass. It is a conditional result: **if** reconfiguration cost is additive in the same relational density, its inertial coefficient is proportional to `M_R`.
+This is a conditional result, not a derivation of physical inertial mass.
 
-## 3. Conditional DER: source field and inverse-square exterior bias
+### Conditional source field
 
-To test the second role of the same `M_R`, the persisted amount is lifted into a compact spherically symmetric source in an explicitly assumed three-dimensional effective regime.
-
-Assume
+The persisted amount is lifted into a compact spherically symmetric source in an explicitly assumed three-dimensional effective regime:
 
 ```text
 -Delta q = kappa sigma.
@@ -86,70 +86,151 @@ integrated 3-D source amount  : 17.729941767
 r^2 |grad q| relative std r>5 : 1.246208767e-06
 ```
 
-So, under the explicit Poisson + 3-D assumptions, the exterior continuation-bias proxy is inverse-square to numerical precision.
+The inverse-square result is therefore a consistency check of the assumed 3-D Poisson structure, not an emergent discovery.
 
-## 4. Conditional DER: equivalence structure
+### Conditional equivalence structure
 
-Assume a test closure couples to `q` relation-by-relation:
+If a test closure couples relation-by-relation to `q`,
 
 ```text
 F_rel = g M_test |grad q|
 ```
 
-while its reconfiguration inertia is
+and its inertia is also assumed to be
 
 ```text
-m_I = mu M_test.
+m_I = mu M_test,
 ```
 
-Then
+then
 
 ```text
-a = F_rel / m_I = (g / mu) |grad q|
+a = F_rel / m_I = (g / mu) |grad q|.
 ```
 
-and the test closure's own relational amount cancels.
+The test amount cancels. This proves only the following conditional statement:
 
-The default check uses test amounts `0.5, 1, 2, 4`; all receive identical acceleration to machine precision.
+> **If the same emergent quantity controls both inertia and universal coupling, weak-equivalence-like cancellation follows.**
 
-This is the structural result of interest: **the same underlying relational amount can appear both as inertial resistance and as source/coupling strength, so equivalence does not need to be inserted as an independent equality.**
+It does **not** prove that the closure dynamics generates such a shared quantity.
 
-## 5. Dwell
+## Experiment B — falsify `M_R = inertial mass`
 
-With the representation
+`falsify_shared_density.py`
+
+The second experiment keeps the same generated closure profiles but refuses to define inertia as proportional to `M_R`.
+
+Give the scalar field a natural canonical kinetic completion:
+
+```text
+T = 1/2 integral (partial_t phi)^2 dx.
+```
+
+For collective translation
+
+```text
+phi(x,t) = Phi(x - X(t)),
+```
+
+we obtain
+
+```text
+T = 1/2 Xdot^2 integral |grad Phi|^2 dx,
+```
+
+so the directly induced translational inertial coefficient is
+
+```text
+M_trans = integral |grad Phi|^2.
+```
+
+That is not generally the same quantity as
+
+```text
+M_R = integral Phi^2.
+```
+
+Default run: 24 deterministic replicas, master seed `12345`; 23 retain persistent closures.
+
+```text
+corr(M_R, erasure barrier)       = 0.975534793517
+corr(M_R, translational inertia) = 0.798912879798
+corr(M_trans, active components) = 0.998649339134
+```
+
+A particularly clear pair:
+
+```text
+replica 5 : M_R = 30.294959865477, M_trans = 1.270057523526, components = 3
+replica 10: M_R =  9.663383806580, M_trans = 1.255713867571, components = 3
+```
+
+The integrated relational amount differs by a factor of about `3.135`, while the translational inertial coefficients differ by only about `1.14%`.
+
+In this completion, translational inertia is dominated by interfaces, not by the volume-like integrated relational density.
+
+### Negative result
+
+Therefore:
+
+```text
+mass = relational density
+```
+
+is **not** a DER result of the current microfluctuation closure model.
+
+What survives is weaker and more useful:
+
+- `M_R` strongly predicts one specified **erasure/reconfiguration barrier**;
+- persistence resistance and translational inertia are not the same notion;
+- the first toy's equivalence cancellation depended on an explicit identification that the harder test does not recover automatically.
+
+The result is also recorded in `NEGATIVE_RESULTS.md`.
+
+## Dwell candidate
+
+Experiment A used
 
 ```text
 k = exp(q)
 ```
 
-higher `q` corresponds to larger local continuation multiplicity / processing load. The default run gives a center-to-far dwell-factor ratio of approximately `2.883`.
+so higher `q` corresponds to larger local continuation multiplicity / processing load. The default run gives a center-to-far dwell-factor ratio of approximately `2.883`.
 
-This is only a candidate bridge to what a human measurement regime may project as gravitational clock-rate differences. No clock or metric time is primitive in the experiment.
+This remains only a candidate bridge to what a human measurement regime may project as gravitational clock-rate differences. No clock or metric time is primitive in the experiment.
 
-## What this experiment does **not** establish
+## Current GEN problems
 
-The important open GEN steps remain:
+The important missing steps are now sharper:
 
 1. derive a closure-generating dynamics from more primitive GTRCM relationing rather than choosing the cubic-quintic form;
-2. derive the relevant effective dimensionality instead of inserting 3-D;
-3. derive the source law `-Delta q = kappa sigma` rather than selecting it because it produces a local isotropic conserved flux structure;
-4. derive universal relation-by-relation coupling to `q`;
-5. derive the human-regime projection that yields measured inertial mass, gravitational mass, redshift, lensing and the tensor structure of GR;
-6. test whether the same parameter set produces persistence, inertial response and continuation deformation without independent tuning.
+2. determine what operational quantity really behaves as inertia in the relevant human physical regime;
+3. derive the relevant effective dimensionality rather than inserting 3-D;
+4. derive a source/transport law for deformation of neighboring continuations;
+5. explain why the quantity controlling inertial response should also control universal coupling — if in fact it does;
+6. derive the human-regime projection that yields measured redshift, lensing, perihelion shift and the tensor structure of GR;
+7. require one parameter set and one dynamics to produce closure, inertial response and continuation deformation without independent tuning.
 
-## Falsification direction
+## Next falsifiable experiment
 
-The candidate weakens if any of the following occurs under progressively less hand-chosen models:
+Use one dynamics and measure both sides rather than identify them by definition:
 
-- persistent localized closures do not robustly emerge from microfluctuations;
-- the quantity controlling resistance to reconfiguration differs from the quantity controlling deformation of neighboring continuations;
-- universal test-closure response requires a separately inserted equivalence rule;
-- the human-regime projection cannot reproduce known gravitational observations without ad hoc source-specific tuning.
+```text
+microfluctuations
+    -> persistent closure
+    -> direct impulse/acceleration response
+    -> direct deformation of another closure's continuation
+```
+
+Across independently generated closures, ask whether one emergent quantity predicts both effects.
+
+If it does not, the present shared-source route to equivalence fails.
 
 ## Run
 
 ```bash
 python3 experiments/microfluctuation_mass_gravity/model.py
+python3 experiments/microfluctuation_mass_gravity/falsify_shared_density.py
 ```
 
 Requires NumPy.
