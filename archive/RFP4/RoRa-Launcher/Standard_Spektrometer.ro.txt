@@ -1,0 +1,59 @@
+import torch
+import math
+
+class RelationalObserver:
+    """
+    GTRCM Relational Observer (.ro) v4.1 - RETTET UTGAVE
+    Rent måleinstrument. Analyserer kun rå spektralfluks.
+    Fikset datatype-konflikt mellom torch og math-pakken.
+    """
+    def __init__(self):
+        pass
+
+    def observe(self, ra_instance, env_flux_matrix):
+        chi = ra_instance.chi
+        N = ra_instance.N
+        takt = ra_instance.modular_time
+
+        # 1. Gjenskaper live tetthetsmatrise fra den åpne operatoren
+        rho_live = torch.matmul(chi, chi.conj().T)
+        rho_live /= (torch.real(torch.trace(rho_live)) + 1e-12)
+
+        # 2. Spektralanalyse: Egenverdier for Gap og Entropi
+        eigenvalues = torch.linalg.eigvalsh(rho_live.detach())
+        sorted_energies = torch.sort(torch.real(eigenvalues))[0]
+        gap_current = (sorted_energies[1] - sorted_energies[0]).item()
+
+        clipped_energies = torch.clamp(sorted_energies, min=1e-12)
+        entropy = -torch.sum(clipped_energies * torch.log(clipped_energies)).item()
+
+        # 3. KORREKSJON: Bruker math.exp() i stedet for torch.exp() på en ren float
+        metning = math.exp(entropy)
+
+        # 4. Fasevridning (Tomita-Takesaki Mismatch)
+        product = torch.eye(N, dtype=torch.complex64)
+        for _ in range(3):
+            product = torch.matmul(product, chi)
+        lambda_s = torch.trace(product) / N
+        phase_angle = torch.angle(lambda_s).item()
+
+        # 5. Relasjonell Avstand (Interferens mot maskinvare-sensoren)
+        interference = torch.matmul(rho_live, env_flux_matrix)
+        mutual_info = max(torch.real(torch.trace(interference)).item(), 1e-8)
+        emergent_distance = 1.0 / math.sqrt(mutual_info)
+
+        # 6. Beregn biometrisk effektforbruk
+        watts = 20.0 * (1.0 + max(0.0, 1.0 - (gap_current / 0.01)) * 2.0)
+
+        log_text = (
+            f"Takt {takt:4d} | [ENTROPI]: {entropy:.4f} | "
+            f"[FASE]: {phase_angle:+.4f} rad | [AVSTAND]: {emergent_distance:.2f} | "
+            f"[SPEKTRAL METNING]: {metning:.2f}"
+        )
+
+        return {
+            "gap": gap_current,
+            "watts": watts,
+            "custom_metric": f"Entropi: {entropy:.4f} | Metning: {metning:.2f}",
+            "log_text": log_text
+        }

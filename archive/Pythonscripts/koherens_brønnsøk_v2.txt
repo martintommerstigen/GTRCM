@@ -1,0 +1,100 @@
+import numpy as np
+import matplotlib.pyplot as plt
+
+class CoreToyModel:
+    def __init__(self, coupling_bias=0.0, noise_sensitivity=1.0, dt=0.05):
+        self.coupling_bias = coupling_bias
+        self.noise_sensitivity = noise_sensitivity
+        self.dt = dt
+
+        # State variables
+        self.C = 0.5   # coherence
+        self.E = 0.5   # energy
+        self.R = 0.5   # reservoir
+        self.I = 0.5   # integral / memory
+
+    def step(self):
+        # Nonlinear resonance term
+        resonance = np.tanh(2.0 * (self.C + self.coupling_bias))
+
+        # Noise
+        noise = np.random.randn() * self.noise_sensitivity * 0.05
+
+        # Intake depends on resonance AND structure (C)
+        intake = resonance * self.C * 0.6
+
+        # Expense depends on energy AND entropy (1-C)
+        expense = self.E * (0.2 + 0.8 * (1.0 - self.C))
+
+        # Reservoir dynamics (slow memory buffer)
+        dR = (intake - expense) * self.dt
+        self.R += dR
+        self.R = np.clip(self.R, 0.0, 1.0)
+
+        # Energy pulled from reservoir
+        dE = (self.R - self.E) * 0.5 * self.dt
+        self.E += dE
+
+        # Coherence: competition between resonance and entropy
+        entropy_force = (1.0 - self.C) * (0.3 + abs(noise))
+        order_force = resonance * self.E
+
+        dC = (order_force - entropy_force + noise) * self.dt
+        self.C += dC
+        self.C = np.clip(self.C, 0.0, 1.0)
+
+        # Integral memory (very slow)
+        self.I += (self.C - self.I) * 0.01 * self.dt
+
+        return self.C
+
+
+def simulate(model, steps=2000, burn_in=500):
+    Cs = []
+    for t in range(steps):
+        C = model.step()
+        if t > burn_in:
+            Cs.append(C)
+    return np.array(Cs)
+
+
+def find_coherence_wells():
+    coupling_vals = np.linspace(-0.2, 0.2, 40)
+    noise_vals = np.linspace(0.5, 1.5, 40)
+
+    mean_C = np.zeros((len(noise_vals), len(coupling_vals)))
+    var_C = np.zeros_like(mean_C)
+
+    for i, noise in enumerate(noise_vals):
+        for j, bias in enumerate(coupling_vals):
+            model = CoreToyModel(coupling_bias=bias, noise_sensitivity=noise)
+            Cs = simulate(model)
+            mean_C[i, j] = np.mean(Cs)
+            var_C[i, j] = np.var(Cs)
+
+    return coupling_vals, noise_vals, mean_C, var_C
+
+
+if __name__ == "__main__":
+    cb, ns, meanC, varC = find_coherence_wells()
+
+    plt.figure(figsize=(12, 5))
+
+    plt.subplot(1, 2, 1)
+    plt.imshow(meanC, origin="lower", aspect="auto",
+               extent=[cb[0], cb[-1], ns[0], ns[-1]])
+    plt.colorbar(label="Mean Coherence")
+    plt.title("Middel-koherens")
+    plt.xlabel("Coupling Bias")
+    plt.ylabel("Noise Sensitivity")
+
+    plt.subplot(1, 2, 2)
+    plt.imshow(varC, origin="lower", aspect="auto",
+               extent=[cb[0], cb[-1], ns[0], ns[-1]])
+    plt.colorbar(label="Var(Coherence)")
+    plt.title("Robusthetskart (lav varians = dyp brønn)")
+    plt.xlabel("Coupling Bias")
+    plt.ylabel("Noise Sensitivity")
+
+    plt.tight_layout()
+    plt.show()

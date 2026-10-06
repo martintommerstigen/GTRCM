@@ -1,0 +1,111 @@
+import torch
+import torch.nn as nn
+import time
+import math
+
+class GTRCMAutonomousMemory:
+    def __init__(self, label, operator_matrix, spectral_gap):
+        self.label = label
+        self.operator = operator_matrix.detach().clone()
+        self.spectral_gap = spectral_gap
+        self.timestamp = time.time()
+
+    def get_density(self):
+        rho = torch.matmul(self.operator, self.operator.conj().T)
+        return rho / (torch.real(torch.trace(rho)) + 1e-12)
+
+
+class RelationalApplication(nn.Module):
+    """
+    GTRCM Relational App (.ra) v3.1 - RENSEV UTGAVE
+    Autonom kognitiv kjerne klargjort for cross-platform kjøring (Mac / Raspberry Pi).
+    """
+    def __init__(self, capacity_N=64):
+        super(RelationalApplication, self).__init__()
+        self.N = capacity_N
+        
+        raw_mat = torch.randn(capacity_N, capacity_N, dtype=torch.complex64) * 0.1
+        diag_mask = torch.eye(capacity_N, dtype=torch.complex64) * 0.4
+        self.chi = nn.Parameter(raw_mat + diag_mask)
+        self.long_term_memory = {}
+        self.modular_time = 0
+        self.baseline_gap = 0.01
+        
+        self._burn_in_coherence()
+
+    def measure_density(self):
+        """Genererer og normaliserer nåværende tetthetsmatrise for observatører."""
+        rho = torch.matmul(self.chi, self.chi.conj().T)
+        return rho / (torch.real(torch.trace(rho)) + 1e-12)
+
+    def _burn_in_coherence(self):
+        for _ in range(300):
+            product = torch.eye(self.N, dtype=torch.complex64)
+            for _ in range(3): 
+                product = torch.matmul(product, self.chi)
+            lambda_s = torch.trace(product) / self.N
+            with torch.no_grad():
+                self.chi.copy_((self.chi * torch.exp(1j * torch.angle(lambda_s)) * 0.96) + (torch.eye(self.N, dtype=torch.complex64) * 0.004))
+            with torch.no_grad():
+                norm = torch.norm(self.chi)
+                if norm > 1e-8: 
+                    self.chi.copy_(self.chi / norm)
+                    
+        rho_cpu = self.measure_density().detach()
+        sorted_e = torch.sort(torch.real(torch.linalg.eigvalsh(rho_cpu)))[0]
+        self.baseline_gap = (sorted_e[1] - sorted_e[0]).item()
+        self.long_term_memory["Ur_Erfaring_Koherens"] = GTRCMAutonomousMemory("Ur_Erfaring_Koherens", self.chi, self.baseline_gap)
+
+    def read_hardware_sensor(self):
+        t_raw = time.time()
+        fractional_part = t_raw - math.floor(t_raw)
+        
+        sensor_wave = torch.ones(self.N, self.N, dtype=torch.complex64) * (fractional_part * 2j * math.pi)
+        noise_mask = torch.randn(self.N, self.N, dtype=torch.complex64) * 0.05
+        
+        rho_sensor = torch.matmul(sensor_wave + noise_mask, (sensor_wave + noise_mask).conj().T)
+        rho_sensor /= (torch.real(torch.trace(rho_sensor)) + 1e-12)
+        
+        strength = 0.02 if fractional_part < 0.5 else 0.35
+        return rho_sensor, strength
+
+    def step(self, env_flux_matrix=None, env_strength=None):
+        self.modular_time += 1
+        
+        if env_flux_matrix is None:
+            env_flux_matrix, env_strength = self.read_hardware_sensor()
+        
+        rho_live = self.measure_density()
+        sorted_energies = torch.sort(torch.real(torch.linalg.eigvalsh(rho_live.detach())))[0]
+        gap_current = (sorted_energies[1] - sorted_energies[0]).item()
+        
+        highest_resonance = 0.0
+        best_match_label = "Ur_Erfaring_Koherens"
+        for label, memory_cell in self.long_term_memory.items():
+            resonance = torch.real(torch.trace(torch.matmul(rho_live, memory_cell.get_density()))).item()
+            if resonance > highest_resonance:
+                highest_resonance = resonance
+                best_match_label = label
+                
+        if gap_current < (self.baseline_gap * 0.85):
+            with torch.no_grad():
+                self.chi.copy_((0.85 * self.chi) + (0.15 * self.long_term_memory[best_match_label].operator))
+                
+        if highest_resonance < 0.020 and gap_current >= (self.baseline_gap * 0.85):
+            new_label = f"Autonom_Erfaring_Takt_{self.modular_time}"
+            self.long_term_memory[new_label] = GTRCMAutonomousMemory(new_label, self.chi, gap_current)
+            
+        if len(self.long_term_memory) > 20:
+            autonome_keys = [k for k in self.long_term_memory.keys() if "Autonom" in k]
+            if autonome_keys: 
+                del self.long_term_memory[autonome_keys[0]]
+
+        with torch.no_grad():
+            self.chi.copy_((1.0 - env_strength * 0.08) * self.chi + (env_strength * 0.08) * env_flux_matrix)
+            product = torch.eye(self.N, dtype=torch.complex64)
+            for _ in range(3): 
+                product = torch.matmul(product, self.chi)
+            self.chi.copy_(self.chi * torch.exp(1j * torch.angle(torch.trace(product) / self.N)))
+            norm = torch.norm(self.chi)
+            if norm > 1e-8: 
+                self.chi.copy_(self.chi / norm)

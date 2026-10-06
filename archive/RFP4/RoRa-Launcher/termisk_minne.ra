@@ -1,0 +1,115 @@
+# GTRCM RELATIONAL APP - VERSION: TERMISK PLASTISITET (v4.0)
+# Arkitektur: Entropi-styrt materialfase (Lava <-> Stein)
+# Fjerner den rigide krystalliseringen ved å la matrisen smelte under nytt press.
+
+import torch
+import time
+import math
+
+class GTRCMAutonomousMemory:
+    def __init__(self, label, operator_matrix):
+        self.label = label
+        self.operator = operator_matrix.detach().clone()
+        self.timestamp = time.time()
+
+    def get_density(self):
+        rho = torch.matmul(self.operator, self.operator.conj().T)
+        return rho / (torch.real(torch.trace(rho)) + 1e-12)
+
+
+class RelationalApplication(torch.nn.Module):
+    """
+    GTRCM Relational App (.ra) - TERMISK MINNE
+    Bruker systemets indre entropi som en virtuell "temperatur".
+    Smelter ned gamle operator-strukturer når ny, ukjent støy treffer sensoren.
+    """
+    def __init__(self, capacity_N=64):
+        super(RelationalApplication, self).__init__()
+        self.N = capacity_N
+        
+        # Initialisering av kjerne-operatoren
+        raw_mat = torch.randn(self.N, self.N, dtype=torch.complex64) * 0.1
+        diag_mask = torch.eye(self.N, dtype=torch.complex64) * 0.4
+        self.chi = torch.nn.Parameter(raw_mat + diag_mask)
+        
+        self.long_term_memory = {}
+        self.modular_time = 0
+        self.baseline_gap = 0.01
+        
+        # Grunnleggende termodynamiske koeffisienter
+        self.base_alpha = 0.05       # Minimum læringstakt (når den er stein)
+        self.base_beta = 0.95        # Maksimum konsolidering
+        
+        self._burn_in_coherence()
+
+    def measure_density(self):
+        rho = torch.matmul(self.chi, self.chi.conj().T)
+        return rho / (torch.real(torch.trace(rho)) + 1e-12)
+
+    def get_density(self):
+        return self.measure_density()
+
+    def _burn_in_coherence(self):
+        for _ in range(200):
+            product = torch.eye(self.N, dtype=torch.complex64)
+            for _ in range(3): 
+                product = torch.matmul(product, self.chi)
+            lambda_s = torch.trace(product) / self.N
+            with torch.no_grad():
+                self.chi.copy_((self.chi * torch.exp(1j * torch.angle(lambda_s)) * 0.96) + (torch.eye(self.N, dtype=torch.complex64) * 0.004))
+            with torch.no_grad():
+                norm = torch.norm(self.chi)
+                if norm > 1e-8: self.chi.copy_(self.chi / norm)
+                    
+        rho_cpu = self.measure_density().detach()
+        sorted_e = torch.sort(torch.real(torch.linalg.eigvalsh(rho_cpu)))[0]
+        self.baseline_gap = (sorted_e[1] - sorted_e[0]).item()
+        self.long_term_memory["Ur_Erfaring_Koherens"] = GTRCMAutonomousMemory("Ur_Erfaring_Koherens", self.chi)
+
+    def read_hardware_sensor(self):
+        t_raw = time.time()
+        fractional_part = t_raw - math.floor(t_raw)
+        
+        sensor_wave = torch.ones(self.N, self.N, dtype=torch.complex64) * (fractional_part * 2j * math.pi)
+        noise_mask = torch.randn(self.N, self.N, dtype=torch.complex64) * 0.05
+        
+        rho_sensor = torch.matmul(sensor_wave + noise_mask, (sensor_wave + noise_mask).conj().T)
+        rho_sensor /= (torch.real(torch.trace(rho_sensor)) + 1e-12)
+        
+        strength = 0.02 if fractional_part < 0.5 else 0.35
+        return rho_sensor, strength
+
+    def step(self, env_flux_matrix=None, env_strength=None):
+        self.modular_time += 1
+        
+        if env_flux_matrix is None:
+            env_flux_matrix, env_strength = self.read_hardware_sensor()
+        
+        # 1. Beregn nåværende entropi for å bestemme "temperaturen" i matrisen
+        rho_live = self.measure_density()
+        eigenvalues = torch.linalg.eigvalsh(rho_live.detach())
+        sorted_energies = torch.sort(torch.real(eigenvalues))[0]
+        
+        clipped_energies = torch.clamp(sorted_energies, min=1e-12)
+        entropy = -torch.sum(clipped_energies * torch.log(clipped_energies)).item()
+        
+        # Normaliser entropien mot maksimal teoretisk entropi for N=64 (ln(64) ≈ 4.15)
+        temperatur = min(max(entropy / 4.15, 0.0), 1.0)
+        
+        # 2. Dynamisk fase-modulasjon (Termisk plastisitet)
+        # Hvis entropien stiger (nytt stress), økes alpha (smelter) og beta synker.
+        # Hvis entropien synker (kjent miljø), fryser den til stein for å bevare formen.
+        alpha = self.base_alpha + (0.25 * temperatur)   # Læringstakten ekspanderer med varmen
+        beta = self.base_beta - (0.15 * temperatur)     # Konsolideringen slipper opp grepet
+        
+        # 3. Kontinuerlig fysikalsk operator-fusjon under variabel temperatur
+        with torch.no_grad():
+            self.chi.copy_((beta * self.chi) + (alpha * env_flux_matrix))
+            
+            # Normalisering og koherens-sikring
+            product = torch.eye(self.N, dtype=torch.complex64)
+            for _ in range(3): 
+                product = torch.matmul(product, self.chi)
+            self.chi.copy_(self.chi * torch.exp(1j * torch.angle(torch.trace(product) / self.N)))
+            norm = torch.norm(self.chi)
+            if norm > 1e-8: self.chi.copy_(self.chi / norm)

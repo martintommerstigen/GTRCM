@@ -1,0 +1,3 @@
+# Mac snapshot: Pythonscripts and RFP4
+
+Copied on 2026-10-07 without running project code or editing originals. Original folder structure preserved under archive/Pythonscripts and archive/RFP4. Includes scripts, result images, NumPy data, Rust and Swift sources and project files. See python-rfp4-manifest.json for byte counts and SHA-256 checksums and python-rfp4-exclusions.json for all omissions. Local build/cache/editor metadata omitted. RFP4/sefirot_rfp4/swift_project_dump.txt (252,547,458 bytes) exceeds the GitHub 100 MB file limit and is included losslessly compressed as swift_project_dump.txt.gz. Decompress to restore the original text; both checksums are in the manifest.

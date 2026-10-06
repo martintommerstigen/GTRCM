@@ -1,0 +1,1690 @@
+[
+  {
+    "path": "Pythonscripts/Core-model.py",
+    "bytes": 2892,
+    "sha256": "fa66f7ed6b7a61d451675a84e4b3ef6e394ebc8861c1bc1999a56aa9d9faf111"
+  },
+  {
+    "path": "Pythonscripts/DELFI1.0.py",
+    "bytes": 14585,
+    "sha256": "11ff3b6068df12220c27ba81e39bb2402bf7eb7872f52bb31d23ea0c499ab252"
+  },
+  {
+    "path": "Pythonscripts/GTRCM_BASELINE_SHIFT_THEORY.py",
+    "bytes": 2070,
+    "sha256": "92c3675e1033a7323c98c270da9f616b2abe88849af2a1fbc9b42edff60899fb"
+  },
+  {
+    "path": "Pythonscripts/GTRCM_BORN_COMPLEX_TEST.py",
+    "bytes": 3186,
+    "sha256": "1479436fa21475d54ad6c4feeacefdc344889caf8f49625834508dcd08df348e"
+  },
+  {
+    "path": "Pythonscripts/GTRCM_BORN_EMERGENCE_TEST.py",
+    "bytes": 3130,
+    "sha256": "91e6ee2d508ada3b2883258bfaae77bcbc838d631934040f747c7e9eee574e40"
+  },
+  {
+    "path": "Pythonscripts/GTRCM_CHSH_ENTANGLED_FROM_L.py",
+    "bytes": 4752,
+    "sha256": "8a4f78566a29e1d5bbd41a835ee4b7cfd168ccd06e532833072bcc98d35df3cb"
+  },
+  {
+    "path": "Pythonscripts/GTRCM_CHSH_FROM_LAPLACIAN.py",
+    "bytes": 4509,
+    "sha256": "d575b46d7c22c2d766f122cb23c48d396cf5eee86c8f0e8ffc6e01b8b950562c"
+  },
+  {
+    "path": "Pythonscripts/GTRCM_CHSH_GLOBAL_MEASUREMENT.py",
+    "bytes": 4358,
+    "sha256": "228372aa2509b873e60165d4dd4f4ad8a601a7a2770fa7f88a7e43723f395271"
+  },
+  {
+    "path": "Pythonscripts/GTRCM_CHSH_SCHMIDT.py",
+    "bytes": 4797,
+    "sha256": "210378623c480b6f31b78228e691f72a78a6b1300b275f658b2648de76b6494e"
+  },
+  {
+    "path": "Pythonscripts/GTRCM_CHSH_SCHMIDT_BALANCED.py",
+    "bytes": 4821,
+    "sha256": "ebf236eddcb2d5b603c63043897849a6f238816ea13bc9ca5e790c9e95f685c9"
+  },
+  {
+    "path": "Pythonscripts/GTRCM_CHSH_SU2_RELATIONAL.py",
+    "bytes": 2896,
+    "sha256": "d24b4b9867a1aba72df540900a26809583b40c4ec87479a855d0a0f9f871aa44"
+  },
+  {
+    "path": "Pythonscripts/GTRCM_CHSH_TENSOR_INTERACTING.py",
+    "bytes": 4371,
+    "sha256": "a7bab613ec9f77a0d64d7db67085156c435e4e7a9f9a48bc4959715dbe6f19c6"
+  },
+  {
+    "path": "Pythonscripts/GTRCM_CHSH_TENSOR_LAPLACIAN.py",
+    "bytes": 4815,
+    "sha256": "88f036eee1ba138f0db95f2883c1cd357cecd9ab2002c4e29aa607c127512922"
+  },
+  {
+    "path": "Pythonscripts/GTRCM_CHSH_TEST.py",
+    "bytes": 3126,
+    "sha256": "75abd7325ef85b9bc976ce49acb7424fa398fcf582d72a7cf6e87e15dc81e021"
+  },
+  {
+    "path": "Pythonscripts/GTRCM_CHSH_TEST_v2.py",
+    "bytes": 2938,
+    "sha256": "eecdde630bbc0bed164849c0b4ea71074d45bd89283aa5b6802e2b4babb24472"
+  },
+  {
+    "path": "Pythonscripts/GTRCM_CHSH_TEST_v3.py",
+    "bytes": 3260,
+    "sha256": "69e7c43f997dfb1c0c0d6fa97cda583b5346b2aed19e72066d519a0af045c498"
+  },
+  {
+    "path": "Pythonscripts/GTRCM_CHSH_TEST_v4.py",
+    "bytes": 3026,
+    "sha256": "9b5fa0dca33c9042d4275fbda8ccfc1048fd6a0766d71d70339a0c500aabff3f"
+  },
+  {
+    "path": "Pythonscripts/GTRCM_CHSH_TEST_v5_FIXED.py",
+    "bytes": 3057,
+    "sha256": "8e3460c8b306b7afce485bd8bd45a3d872562226822f4b5526a91c3d435ac010"
+  },
+  {
+    "path": "Pythonscripts/GTRCM_COLLAPSE_TEST_ALIGNMENT_NOISE.py",
+    "bytes": 4044,
+    "sha256": "3df5570045f236d51403f06f4652da3eee2e8f6b354bb81588db9ed0a9d36ebb"
+  },
+  {
+    "path": "Pythonscripts/GTRCM_COLLAPSE_TEST_R_WEIGHTED.py",
+    "bytes": 4980,
+    "sha256": "ac9004fd859dd9bd9b0066871cee654d2667ad06e5c7e4c2929d7e0a9265681b"
+  },
+  {
+    "path": "Pythonscripts/GTRCM_COLLAPSE_TEST_SIGMA_THETA.py",
+    "bytes": 4816,
+    "sha256": "68923086b3298e79ae5293b2f1dc508c577a5af014849f6a43aaac28cb35c392"
+  },
+  {
+    "path": "Pythonscripts/GTRCM_COMPARE_CLOSED_FORM.py",
+    "bytes": 5281,
+    "sha256": "621e1001b5800d486e1bf9d3a6977359ff9b2d47aa037d3ec63945ae1cef625e"
+  },
+  {
+    "path": "Pythonscripts/GTRCM_DERIVE_G_FROM_PTHETA.py",
+    "bytes": 4711,
+    "sha256": "089d9cc7194b1f9beeec0f1a0f4bbbffc7cc3888fcec81bc1560826e2d73c52f"
+  },
+  {
+    "path": "Pythonscripts/GTRCM_DETERMINISTIC_COLLAPSE.py",
+    "bytes": 3205,
+    "sha256": "8c674883162686ec2d5c45160f6c3c5c0afc0c606b13e7a66d13b8775fe5f65b"
+  },
+  {
+    "path": "Pythonscripts/GTRCM_EMERGENT_MEASUREMENT.py",
+    "bytes": 2861,
+    "sha256": "0eae4d61c7058c01ba3192bbf128bad9ed52cfc3a48bc775bd18c61904f62417"
+  },
+  {
+    "path": "Pythonscripts/GTRCM_EMERGENT_MEASUREMENT_BALANCED.py",
+    "bytes": 3165,
+    "sha256": "81edb344adecaf885c3ab1915068d2d4ab6bf6f557e78dbb0c71d1e891e2eef2"
+  },
+  {
+    "path": "Pythonscripts/GTRCM_EMERGENT_MEASUREMENT_CHSH.py",
+    "bytes": 3903,
+    "sha256": "e48acdfedbe935a45b649d0cb18ca323e6be32370f970c03f24e8b0beb64865b"
+  },
+  {
+    "path": "Pythonscripts/GTRCM_EMERGENT_MEASUREMENT_CRITICAL.py",
+    "bytes": 3282,
+    "sha256": "7a4f7041925476a179d9d00e54e0b51a36155e326a4fd46e2fe8b58a4cac7808"
+  },
+  {
+    "path": "Pythonscripts/GTRCM_EMERGENT_MEASUREMENT_ENSEMBLE.py",
+    "bytes": 2809,
+    "sha256": "72f74d3e5c33d42232015f0b7ccdf6482cd28999153060661220c99139735f8a"
+  },
+  {
+    "path": "Pythonscripts/GTRCM_EMERGENT_MEASUREMENT_INTERFERENCE.py",
+    "bytes": 3098,
+    "sha256": "16d0e85923cc0489c1eae08c4f3217a9b195af94407ad0b235e7e81e51bbe24e"
+  },
+  {
+    "path": "Pythonscripts/GTRCM_EMERGENT_MEASUREMENT_INTERFERENCE_UNITARY.py",
+    "bytes": 3044,
+    "sha256": "d23f7995e1b54ea2a5d24cb749bf608595c06c588211f7bc9d7048d830436a1f"
+  },
+  {
+    "path": "Pythonscripts/GTRCM_EMERGENT_MEASUREMENT_RELATIONAL.py",
+    "bytes": 3278,
+    "sha256": "d1037e3b302abcb3666b2712762ad86a8ec299c65e4fbcc926257da8c920e96c"
+  },
+  {
+    "path": "Pythonscripts/GTRCM_ENTANGLEMENT_TEST.py",
+    "bytes": 2707,
+    "sha256": "1de70deaaf5974f6f75e350d9b5364f74e2145d93e745877290718bfaf297242"
+  },
+  {
+    "path": "Pythonscripts/GTRCM_ENTANGLEMENT_TEST2.py",
+    "bytes": 2659,
+    "sha256": "f406f747baed43c85c039b47c6356200769646751f2b67937816508a12c4644a"
+  },
+  {
+    "path": "Pythonscripts/GTRCM_ENTANGLEMENT_TEST3.py",
+    "bytes": 2555,
+    "sha256": "c30fbcd5f2b34290b2d2101830f460a98ce7b567c87d4cbcfd73f2a2f1b92595"
+  },
+  {
+    "path": "Pythonscripts/GTRCM_ENTANGLEMENT_TEST_v10_HAMILTONIAN.py",
+    "bytes": 2890,
+    "sha256": "80edb8d1865af910a40eecfe0771e7ab3c959bf483d990bd9badad94bb4aa956"
+  },
+  {
+    "path": "Pythonscripts/GTRCM_ENTANGLEMENT_TEST_v2.py",
+    "bytes": 1828,
+    "sha256": "ced3dce18a50c8a744e11841270c9d9d001f5da982ebe653f8e4cbe4c8574d69"
+  },
+  {
+    "path": "Pythonscripts/GTRCM_ENTANGLEMENT_TEST_v3.py",
+    "bytes": 1971,
+    "sha256": "2989e449b8d8207ffb201041e9cc66504664dd18c885755bddf9824464bb0b32"
+  },
+  {
+    "path": "Pythonscripts/GTRCM_ENTANGLEMENT_TEST_v4.py",
+    "bytes": 1994,
+    "sha256": "599da3629d2c0a5be36c6cd31b60b7c14565a539412369dc1bf4cd19eaf99fda"
+  },
+  {
+    "path": "Pythonscripts/GTRCM_ENTANGLEMENT_TEST_v5.py",
+    "bytes": 3974,
+    "sha256": "a774be7cbbcdac516ceba984fc5a92a4e4645740adbd67412641604306c42d7f"
+  },
+  {
+    "path": "Pythonscripts/GTRCM_ENTANGLEMENT_TEST_v6.py",
+    "bytes": 3996,
+    "sha256": "4641ddd7c9f26f4a2eaf829dda78989cdf34caa1f8a65b6fdfc62615e6ab1316"
+  },
+  {
+    "path": "Pythonscripts/GTRCM_ENTANGLEMENT_TEST_v7.py",
+    "bytes": 3853,
+    "sha256": "00efb207eada87da9fb9a56d9fabcc7584039c63ba4e1540e6a613b1990464d3"
+  },
+  {
+    "path": "Pythonscripts/GTRCM_ENTANGLEMENT_TEST_v8.py",
+    "bytes": 4056,
+    "sha256": "2972ee2dab7dc9babd83b9fd0f9e1f40e3a783ac12cc043ea65ff7072278fe01"
+  },
+  {
+    "path": "Pythonscripts/GTRCM_ENTANGLEMENT_TEST_v9.py",
+    "bytes": 3002,
+    "sha256": "ffd2be3fa333f2b301b27f7c20fcbdf487d2d83c951e89a916d788a97df7401b"
+  },
+  {
+    "path": "Pythonscripts/GTRCM_EXTRACT_BASELINE.py",
+    "bytes": 2798,
+    "sha256": "dbeea55e6292890b6e5078ab5d7ebe621e24ca83b24f64c4a9156e3816d3002b"
+  },
+  {
+    "path": "Pythonscripts/GTRCM_EXTRACT_R_THETA.py",
+    "bytes": 4156,
+    "sha256": "3d224552f3864d6b4d860c3acc8b0c84cb2ca1ed5d8f66427389266036877f95"
+  },
+  {
+    "path": "Pythonscripts/GTRCM_EXTRACT_WEINBERG_CURVE.py",
+    "bytes": 3945,
+    "sha256": "13fd5318bb37dde869f26c8960873bf2ab7db2b167255030c90a7167263967f5"
+  },
+  {
+    "path": "Pythonscripts/GTRCM_EXTRACT_WEINBERG_CURVE_TIME_AVG.py",
+    "bytes": 3973,
+    "sha256": "8ec08beb8aae8633e2c48c9790053c0a3227f52f2968cbf86b9f91a3d92eda0d"
+  },
+  {
+    "path": "Pythonscripts/GTRCM_FIT_BIMODAL_VONMISES.py",
+    "bytes": 5194,
+    "sha256": "4b4daaaf8b8e7847893e936c663430cf29c75f128639bb8010ab434c0e03f694"
+  },
+  {
+    "path": "Pythonscripts/GTRCM_FIT_EFFECTIVE_POTENTIAL.py",
+    "bytes": 5540,
+    "sha256": "d6a622f3c7fb676f85516927c0addc8264943db14e0945846d17a90c7818e694"
+  },
+  {
+    "path": "Pythonscripts/GTRCM_FIT_FOURIER_LOG_MODEL.py",
+    "bytes": 5489,
+    "sha256": "11a618a768dfa22f243e1ccabc24719ef83fc8f57d934f9b9a2ab8cfe618dd11"
+  },
+  {
+    "path": "Pythonscripts/GTRCM_FIT_FOURIER_POTENTIAL.py",
+    "bytes": 5479,
+    "sha256": "1bbc1a7d0262c77a3faaac32e6f7dfdb57447c1f03f884168c8ca3a87e819f17"
+  },
+  {
+    "path": "Pythonscripts/GTRCM_FIT_G_VS_SIGMA.py",
+    "bytes": 5519,
+    "sha256": "19adb997c3c4d0ba7525321e0e1073c37372b667117985138dbf9238a3d65fb8"
+  },
+  {
+    "path": "Pythonscripts/GTRCM_FIT_VONMISES_THETA.py",
+    "bytes": 4820,
+    "sha256": "1c03f6c4ac795e7e96e9a3070ba14d06a63804a9eafa3e9ba30489cae9edec8f"
+  },
+  {
+    "path": "Pythonscripts/GTRCM_FOKKER_PLANCK_SOLVER.py",
+    "bytes": 1110,
+    "sha256": "214de0e6dbe380ea3cfd02f2b99820e026ffef579713888bdcc59d449e67e47f"
+  },
+  {
+    "path": "Pythonscripts/GTRCM_FULL_PIPELINE_CHSH.py",
+    "bytes": 3592,
+    "sha256": "43660afb0c76f2efd15dd66ac5495255f3e0bbb8ca2c0e128d4e0589c8f93a7a"
+  },
+  {
+    "path": "Pythonscripts/GTRCM_FULL_PIPELINE_SU2_ISOTROPIC.py",
+    "bytes": 3530,
+    "sha256": "7cb1e0c8bf49c1bc5234190b54305030c115e6ce03f8bfcd953ff8826cd0e0ba"
+  },
+  {
+    "path": "Pythonscripts/GTRCM_FULL_PIPELINE_SU2_UNITARY.py",
+    "bytes": 3588,
+    "sha256": "9537d0e9b159355a7529d681b984130367592c9cad17d530fad8d54004424d04"
+  },
+  {
+    "path": "Pythonscripts/GTRCM_FUNCTIONAL_PTHETA_FOURIER.py",
+    "bytes": 5046,
+    "sha256": "8930d61bbedfd2a76f5c7cbf5a8b98d781e0bb75e69ebaa83abf873ec2283fe0"
+  },
+  {
+    "path": "Pythonscripts/GTRCM_G_VS_SIGMA_THETA.py",
+    "bytes": 4775,
+    "sha256": "5e8e657d5a509f7143c87109bc3b2196d8ed0e8b0d0a7b5feef7f68b6fdfc299"
+  },
+  {
+    "path": "Pythonscripts/GTRCM_HIGGS_EMERGENT_COUPLINGS.py",
+    "bytes": 7362,
+    "sha256": "a98aef444b32001574473a7c9db1116ab47bb9c97d14601c043cba96f64e066d"
+  },
+  {
+    "path": "Pythonscripts/GTRCM_HIGGS_EMERGENT_COUPLINGS_v2.py",
+    "bytes": 7424,
+    "sha256": "4163d2d2a01ac760a429fc168760ac50a3d2cf8633fc85d88fc5faaa20d4fd7a"
+  },
+  {
+    "path": "Pythonscripts/GTRCM_HIGGS_EMERGENT_COUPLINGS_v3_NORMALIZED_PHASE.py",
+    "bytes": 7522,
+    "sha256": "935893bb78a7f7dcc658f8bcb3374c1fb81617ae1140ddcad020f6c7c7d74cd5"
+  },
+  {
+    "path": "Pythonscripts/GTRCM_HIGGS_EMERGENT_COUPLINGS_v4_ASYMMETRIC.py",
+    "bytes": 7420,
+    "sha256": "210680783e66c24cd0318fa2853b490181c8ed561a8a5369a9c91f0f55765561"
+  },
+  {
+    "path": "Pythonscripts/GTRCM_HIGGS_GAUGE_MASS_MATRIX.py",
+    "bytes": 6515,
+    "sha256": "099d24bddbd2d335736103525379a216f709432ef12857729244605f8adf371a"
+  },
+  {
+    "path": "Pythonscripts/GTRCM_HIGGS_GAUGE_MINIMAL.py",
+    "bytes": 4486,
+    "sha256": "9ab4927b4222ed1e7345c917fb010c32ae83c1dc17e47aa4618f7a98fd071734"
+  },
+  {
+    "path": "Pythonscripts/GTRCM_HIGGS_GAUGE_WEINBERG.py",
+    "bytes": 7169,
+    "sha256": "4856d04c391d29e7a6819728206844c09a714d17694a583bbf55f988b2420e2a"
+  },
+  {
+    "path": "Pythonscripts/GTRCM_HIGGS_MINIMAL.py",
+    "bytes": 3778,
+    "sha256": "760e0dab34d62b98792895eb958f1533196484df25be3400563f3d7c34cee369"
+  },
+  {
+    "path": "Pythonscripts/GTRCM_HIGGS_SU2_GAUGE.py",
+    "bytes": 5213,
+    "sha256": "56cf8134ef587ed8580fc6f4960d6999b19648b799dc64666e26de01005e7d21"
+  },
+  {
+    "path": "Pythonscripts/GTRCM_HIGGS_SU2xU1.py",
+    "bytes": 5943,
+    "sha256": "27eb1f30a0d99e8723d85f12ff384e231315bf1c955c41e6fe298226b5b27fcd"
+  },
+  {
+    "path": "Pythonscripts/GTRCM_HIGGS_SU2xU1_LOCKED.py",
+    "bytes": 6587,
+    "sha256": "d33bc7cf7a75f7d30abae44231684f56bf35ea39cfe22227c978a184802af377"
+  },
+  {
+    "path": "Pythonscripts/GTRCM_INTERFERENCE_COLLAPSE.py",
+    "bytes": 2574,
+    "sha256": "515bc1b664066e1fe2ffd3a164ffce790fca9a6b6f616c478a0d1c9e2d8596fc"
+  },
+  {
+    "path": "Pythonscripts/GTRCM_LEARN_GENERATORS_FROM_DYNAMICS.py",
+    "bytes": 3365,
+    "sha256": "d73802ea833d41510775e36da7be0c4df90df4357480051261bddafb99dfe5b2"
+  },
+  {
+    "path": "Pythonscripts/GTRCM_LEPTON_FIT.py",
+    "bytes": 2021,
+    "sha256": "5d83184777ad20758cf4a85d9c1229f8174d3f30e677165a1e888555e730726b"
+  },
+  {
+    "path": "Pythonscripts/GTRCM_LEPTON_SPECTRUM_COMPLEX_LAPLACIAN.py",
+    "bytes": 4437,
+    "sha256": "7fc7a48cfef24ca7f2689e51af20652b5de7270ba956d2bf32a9336c0cffc6a8"
+  },
+  {
+    "path": "Pythonscripts/GTRCM_LEPTON_SPECTRUM_COMPLEX_LOCAL.py",
+    "bytes": 4644,
+    "sha256": "d069d3f7e9888aa6068dc4344e528f59632b69b401457e27785e1c7908684362"
+  },
+  {
+    "path": "Pythonscripts/GTRCM_LEPTON_SPECTRUM_COMPLEX_LOCAL_GAUGE.py",
+    "bytes": 4807,
+    "sha256": "6bb865c77b1f4f1e72a1c691d8d8a299d8b4e125e67e2638d0a6db2a8fa5865f"
+  },
+  {
+    "path": "Pythonscripts/GTRCM_LEPTON_SPECTRUM_COMPLEX_LOCAL_GAUGE_FIXED.py",
+    "bytes": 5167,
+    "sha256": "4b532fe11f435342c0c0021ebb881fc7a5c6e11b27547af2c5588ecedef60d48"
+  },
+  {
+    "path": "Pythonscripts/GTRCM_LEPTON_SPECTRUM_HIERARCHICAL.py",
+    "bytes": 5497,
+    "sha256": "349c7e5da8e781d8b6368f59b9d61b921018867f90f44ffec8209668f458448c"
+  },
+  {
+    "path": "Pythonscripts/GTRCM_LEPTON_SPECTRUM_HIERARCHICAL_RELATIONAL.py",
+    "bytes": 5474,
+    "sha256": "b37fc99caddc3d92af464e75d278d79a5e200f9fac14cdb843732093e494dd0e"
+  },
+  {
+    "path": "Pythonscripts/GTRCM_LEPTON_SPECTRUM_NONABELIAN.py",
+    "bytes": 5664,
+    "sha256": "dd8c97ced81835562ec0da2d1331af7753868674e5b2a9f80b8648e67afcf64f"
+  },
+  {
+    "path": "Pythonscripts/GTRCM_LEPTON_SPECTRUM_NONABELIAN_FINAL.py",
+    "bytes": 5813,
+    "sha256": "90751f0c3ad74aeb7a27330847274f040f7c8b513dcca102f7c8c4f193e49350"
+  },
+  {
+    "path": "Pythonscripts/GTRCM_LEPTON_SPECTRUM_SCAN.py",
+    "bytes": 3883,
+    "sha256": "2048e7ae5679e3f5a41a332effcbac0d6c432f2d0b25e6034b08b7f3ac90833c"
+  },
+  {
+    "path": "Pythonscripts/GTRCM_LEPTON_SPECTRUM_SCAN_FIXED.py",
+    "bytes": 4256,
+    "sha256": "ca28affe4ec91a91fcfb2dbf64f13e9446c4c67183603ec70cfca6b2e9fb1b4b"
+  },
+  {
+    "path": "Pythonscripts/GTRCM_LEPTON_SPECTRUM_STRUCTURED_RELATIONAL.py",
+    "bytes": 4174,
+    "sha256": "dd2c09be2b9c7bbc5ce478107a5c1911c401b3c2bde51984ae4541f8aaa5240d"
+  },
+  {
+    "path": "Pythonscripts/GTRCM_LEPTON_SPECTRUM_STRUCTURED_RELATIONAL2.py",
+    "bytes": 4296,
+    "sha256": "24df51de59c2ce610fda0c1fb940a5afe10176cd1e7dcf4603363f4f501fc4dc"
+  },
+  {
+    "path": "Pythonscripts/GTRCM_LEPTON_SPECTRUM_STRUCTURED_RELATIONAL_PHASE.py",
+    "bytes": 4641,
+    "sha256": "1befb9717b1ecfc90f0afc26cb6e2478ad9162935008c2a43ec859ba4c6d43fb"
+  },
+  {
+    "path": "Pythonscripts/GTRCM_LEPTON_SPECTRUM_TRUE_RELATIONAL.py",
+    "bytes": 3777,
+    "sha256": "c3eef8017a1cc255831b53c0c3520bc4fe3930bd18cb059f32abadbe382e507f"
+  },
+  {
+    "path": "Pythonscripts/GTRCM_LEPTON_SPECTRUM_TRUE_RELATIONAL_POSITIVE.py",
+    "bytes": 3928,
+    "sha256": "45fe5be71577f654a48c0c5f680f95755d472860b4b3fbb53990d4830ef26a29"
+  },
+  {
+    "path": "Pythonscripts/GTRCM_LOGLOG_TEST.py",
+    "bytes": 1859,
+    "sha256": "4a8acdb884787405601b118108f928451597813a7302df990723ede71decdd48"
+  },
+  {
+    "path": "Pythonscripts/GTRCM_MEANFIELD_SOLVE_AND_COMPARE.py",
+    "bytes": 5116,
+    "sha256": "8cda80d59ed38e89e3731675e3e5c9e0c147e7a2e40622262a70511d052f85cc"
+  },
+  {
+    "path": "Pythonscripts/GTRCM_PARAMETER_SWEEP_AVERAGED.py",
+    "bytes": 3256,
+    "sha256": "dadd02539e0c2c76aabb22d3bba50b0257a0335a32e7b28b2b0eb977d8f5943b"
+  },
+  {
+    "path": "Pythonscripts/GTRCM_PARAMETER_SWEEP_MEANFIELD_ALIGNMENT.py",
+    "bytes": 4533,
+    "sha256": "4548933dd778821c0d4db73de1877aeddf26d975ba89256aa6c2d26c7817c1e1"
+  },
+  {
+    "path": "Pythonscripts/GTRCM_PARAMETER_SWEEP_MEANFIELD_ALIGNMENT_WEAK.py",
+    "bytes": 4708,
+    "sha256": "9ddbb6a28577811ec333c89aa2ea0538fd70933aa8455a0a255a3957305a7366"
+  },
+  {
+    "path": "Pythonscripts/GTRCM_PARAMETER_SWEEP_MEANFIELD_ALIGNMENT_WEAK_CONVERGED.py",
+    "bytes": 4751,
+    "sha256": "01615415138e6302ebf1b5b37ec1ea6f05b1d6d9bcc9140cd189475174897ef6"
+  },
+  {
+    "path": "Pythonscripts/GTRCM_PARAMETER_SWEEP_NOISE_ALIGNMENT.py",
+    "bytes": 3619,
+    "sha256": "ff624f72552d7cf23f72086da5b7c950ef69d49a02fb99f89bea97e9da9ad608"
+  },
+  {
+    "path": "Pythonscripts/GTRCM_PARAMETER_SWEEP_RELATIONAL_ALIGNMENT.py",
+    "bytes": 3716,
+    "sha256": "ff70e994c6ad3273c4fba2b65cfb185ff13769cee150a32bf118b2860c858bcb"
+  },
+  {
+    "path": "Pythonscripts/GTRCM_PDE_SOLVE_AND_COMPARE.py",
+    "bytes": 3738,
+    "sha256": "bb5edae2caff1f281a51b74a9008d1d90ddc8693e7fdab21bcf859c0d54b3781"
+  },
+  {
+    "path": "Pythonscripts/GTRCM_PTHETA_KDE_ANALYSIS.py",
+    "bytes": 4705,
+    "sha256": "73738ccf6c83d53568cd2322ab481e907fdd7625dd779703c623aa67e0cff932"
+  },
+  {
+    "path": "Pythonscripts/GTRCM_RESIDUAL_ANALYSIS_TANH.py",
+    "bytes": 5582,
+    "sha256": "706a54a8efce217901246d4fa822ca3ce9746afe6c974098f4d89179fb482659"
+  },
+  {
+    "path": "Pythonscripts/GTRCM_SELFCONSISTENT_CLOSURE.py",
+    "bytes": 5131,
+    "sha256": "89d8df4bc6043131b21b8827c75c298cc20b3413d2c0b171ca907e6a526f0d2e"
+  },
+  {
+    "path": "Pythonscripts/GTRCM_SINGLE_SHOT_MEASUREMENT.py",
+    "bytes": 3248,
+    "sha256": "c81a25393ff1061eb82e0b47d994ea9e1f40b3cfd36375a012b78371968a4d25"
+  },
+  {
+    "path": "Pythonscripts/GTRCM_SU2_FROM_DYNAMICS.py",
+    "bytes": 2931,
+    "sha256": "7b70db4fa43215ad1b3fc42b2f35d2d7903aabe591dec57b310fe72883862a69"
+  },
+  {
+    "path": "Pythonscripts/GTRCM_SU2_FROM_RELATIONAL.py",
+    "bytes": 2752,
+    "sha256": "30a45c68c33ab57489e54138df2906dd05e16e45ce73d5c53882e77441248f8c"
+  },
+  {
+    "path": "Pythonscripts/GTRCM_SU2_FROM_RELATIONAL_EIGEN.py",
+    "bytes": 2949,
+    "sha256": "d9afdc4f31159b506e6efdaa5045ec5bdb42288975d8be1ef02d9a8f267d7865"
+  },
+  {
+    "path": "Pythonscripts/GTRCM_SUPERPOSITION_TEST.py",
+    "bytes": 3403,
+    "sha256": "f271268ff4f0938742507cb516594787802ae755d368ca3bda182cb5ee9eef82"
+  },
+  {
+    "path": "Pythonscripts/GTRCM_SWEEP_KAPPA_W_SCALING.py",
+    "bytes": 5197,
+    "sha256": "d8b21751052a54e492e4be274a48899e823802f021a2d12c2b10c07508262de1"
+  },
+  {
+    "path": "Pythonscripts/GTRCM_SYSTEM_ENVIRONMENT.py",
+    "bytes": 4291,
+    "sha256": "ecadc627321a182bb3dedebab678daee6dfeec58a0c1b5b0b769ea7d11db31be"
+  },
+  {
+    "path": "Pythonscripts/GTRCM_SYSTEM_ENVIRONMENT_POINTER.py",
+    "bytes": 4118,
+    "sha256": "9546b1f25bccf13d8b743a5cf9641d25648f229b3de9e1dad77d240f5539d8ae"
+  },
+  {
+    "path": "Pythonscripts/GTRCM_THETA_ANALYSIS_FULL.py",
+    "bytes": 4853,
+    "sha256": "ef4cea252b7acfab7917432421e707bcad21b688eb5fc2ea75e650bc36a7b536"
+  },
+  {
+    "path": "Pythonscripts/GTRCM_THETA_ANALYSIS_FULL_v2_R_THETA.py",
+    "bytes": 5390,
+    "sha256": "6b95a9d9648215737a7109a93439a35f43f0f993aa58b476a7812a30b21837fd"
+  },
+  {
+    "path": "Pythonscripts/GTRCM_THETA_ANALYSIS_VONMISES.py",
+    "bytes": 4581,
+    "sha256": "fe6ac513d63c1b96da1d7183b9a1a7a2eb6195577fc424126eb86cded96b3502"
+  },
+  {
+    "path": "Pythonscripts/GTRCM_TRIAD_CLOSURE_MEASURE.py",
+    "bytes": 3733,
+    "sha256": "7348252c6aad1835ef381e24545735380e9cdac1a72801e4b041594b081abacc"
+  },
+  {
+    "path": "Pythonscripts/GTRCM_UNITARY_RELATIONAL.py",
+    "bytes": 3030,
+    "sha256": "1f159f15a9e28d46fd20384dff3e2ca5aa6ccb82ef94ad6d3991a83a46a9267e"
+  },
+  {
+    "path": "Pythonscripts/GTRCM_UNIVERSAL_COLLAPSE_TEST.py",
+    "bytes": 4385,
+    "sha256": "af7ba758ec9ad76d70db4d8e6b697c57142e2a2767d17c93f6d2358a2f7171bf"
+  },
+  {
+    "path": "Pythonscripts/GTRCM_VALIDATE_2MOMENT_EXPANSION.py",
+    "bytes": 5782,
+    "sha256": "447907a2941279fe92e6aa388aa5134f4d8d974a951e0f33fadf43568f0d3006"
+  },
+  {
+    "path": "Pythonscripts/GTRCM_VALIDATE_ABC_FORMULA.py",
+    "bytes": 5209,
+    "sha256": "274705be70db6fdc3bfc5a7bb839155fd7461e9ebaf6b75c3b2897a7b534bac7"
+  },
+  {
+    "path": "Pythonscripts/GTRCM_VALIDATE_AB_FORMULA.py",
+    "bytes": 5101,
+    "sha256": "561fe2ceec3c6771f121c8c1b1365746408e71635c443fe982e2b2a9bce33a14"
+  },
+  {
+    "path": "Pythonscripts/GTRCM_VALIDATE_ANALYTIC_VS_SIM.py",
+    "bytes": 4516,
+    "sha256": "7ff96fe7b945e20630bc27ec95fb9e84594f338200c5fc74daa84fe10f550a18"
+  },
+  {
+    "path": "Pythonscripts/GTRCM_VALIDATE_BIMODAL_CLOSED_FORM.py",
+    "bytes": 5479,
+    "sha256": "24bdcdd0a43f31b239e9c20449326a9a967b1c3564123a43d306c97574e91bdf"
+  },
+  {
+    "path": "Pythonscripts/GTRCM_VALIDATE_MOMENT_EXPANSION.py",
+    "bytes": 5335,
+    "sha256": "4bbab7317fd08a9dbc2e380e1fd0759286432825aa98aa0fc66bb8fb7a63ad7d"
+  },
+  {
+    "path": "Pythonscripts/GTRCM_VALIDATE_THEORY_AB.py",
+    "bytes": 5318,
+    "sha256": "d65b6ede75bf8d0b498d6ce8c69186654c2f20473c0c2e06bc94fd62d57bc22e"
+  },
+  {
+    "path": "Pythonscripts/GTRCM_VALIDATE_THEORY_AB_WEIGHTED.py",
+    "bytes": 5534,
+    "sha256": "d5316bd3604ac640c0448209f8c2cca6cc4c646b7e7b869533664ec98c1de930"
+  },
+  {
+    "path": "Pythonscripts/GTRCM_double_source.py",
+    "bytes": 873,
+    "sha256": "455475cac7b580f30b9ddaa777a0f79256c3a3eca5d0491b4e7cfcafd8e167c7"
+  },
+  {
+    "path": "Pythonscripts/GTRCM_double_source_unitary.py",
+    "bytes": 849,
+    "sha256": "82f6ad033841dbb316068edc7649985e30a223dcfa56e6d080d0321a43088c0a"
+  },
+  {
+    "path": "Pythonscripts/GTRCM_filter_projection.py",
+    "bytes": 2842,
+    "sha256": "2ee00162db0ab707ed737316eb197cfed0e693a058f9e66cae3d22989cb0a77e"
+  },
+  {
+    "path": "Pythonscripts/GTRCM_filter_projection_coherent.py",
+    "bytes": 2869,
+    "sha256": "bea9c644a76c55757404781fda38e513faf34a46e5d99a4518eae0a4d55adde1"
+  },
+  {
+    "path": "Pythonscripts/GTRCM_interference_emergent.py",
+    "bytes": 2685,
+    "sha256": "3dd134bd89c08d96d378e86c8a4bbbd946fa13bf37d9e314a2764b6099b9cc4c"
+  },
+  {
+    "path": "Pythonscripts/GTRCM_interference_fixed.py",
+    "bytes": 1035,
+    "sha256": "1df180cfe800d0870f67fcd8dd1e7cfb99ee7c9abe4ef587ea5445dc5e06805d"
+  },
+  {
+    "path": "Pythonscripts/GTRCM_interference_phase.py",
+    "bytes": 1082,
+    "sha256": "672efb96624b548bb89afc074a2b014283d27249ecbab0b811308cb0c4cc96bc"
+  },
+  {
+    "path": "Pythonscripts/GTRCM_interference_test.py",
+    "bytes": 1893,
+    "sha256": "82e68f33c5d5fb54d09503b45483c0c960ba9045ab4121bc001b913836ea1e1b"
+  },
+  {
+    "path": "Pythonscripts/GTRCM_interference_v2.py",
+    "bytes": 2240,
+    "sha256": "8cd004eb1d2cf07de23b5bc0a218c43ee5f75d4740d0eb400d8928dfe022dd8d"
+  },
+  {
+    "path": "Pythonscripts/GTRCM_local_interference.py",
+    "bytes": 1044,
+    "sha256": "1decae565c5c99f82b3175d76519cc8e999b5f43174fee295268c983ed9418fe"
+  },
+  {
+    "path": "Pythonscripts/GTRCM_measurement_emergent.py",
+    "bytes": 1520,
+    "sha256": "157b4070addf7e0fe958a93dae57bffa4950a5e3722bc156de0f528f39867eff"
+  },
+  {
+    "path": "Pythonscripts/GTRCM_measurement_local.py",
+    "bytes": 1176,
+    "sha256": "ea2c22d3e245bf5b3079feca96284e199c851d078356ba925bd7b5575351935c"
+  },
+  {
+    "path": "Pythonscripts/GTRCM_mode_projection.py",
+    "bytes": 1739,
+    "sha256": "d969dafa1bd49cab067a898dd83c464b505795e293de434d4112125915eb3e95"
+  },
+  {
+    "path": "Pythonscripts/GTRCM_phase_coherence.py",
+    "bytes": 852,
+    "sha256": "f0a282c45da420eba7d8befa60ee0bc35b37a04200e5601c279b8d0aa6feb726"
+  },
+  {
+    "path": "Pythonscripts/GTRCM_plane_wave_interference.py",
+    "bytes": 829,
+    "sha256": "472aa71ac6703b78b882e062b167bb41a64d84144b1aafd54bf5bab5d5de47ed"
+  },
+  {
+    "path": "Pythonscripts/GTRCM_quantum_mapping_v2.py",
+    "bytes": 2675,
+    "sha256": "af79c0ace89da309b6f716503466aec22be561c66c4f165c6fae4fa989f1f230"
+  },
+  {
+    "path": "Pythonscripts/GTRCM_quantum_mapping_v3.py",
+    "bytes": 2721,
+    "sha256": "bb8739b5b454f7d370179df93e0e36aba9dced74534d2e6d77c232092076ce08"
+  },
+  {
+    "path": "Pythonscripts/GTRCM_sim1.0.py",
+    "bytes": 5471,
+    "sha256": "94e1c99b5bbcc3fa591d37db75d25b3fcb756b6d8d38ca3972ed15f7baa4c2bf"
+  },
+  {
+    "path": "Pythonscripts/GTRCM_true_interference.py",
+    "bytes": 968,
+    "sha256": "ff9afb0e4b7365ed2a31978e28dd1d96869a5aa52b09563494f8452128e20470"
+  },
+  {
+    "path": "Pythonscripts/GTRCM_two_path_interference.py",
+    "bytes": 887,
+    "sha256": "a9d5b90e63aa8f821fd14da1a66799c9899c0c6824aa9c71dd6224161e989cad"
+  },
+  {
+    "path": "Pythonscripts/GTRCM_unitary_from_relations.py",
+    "bytes": 2482,
+    "sha256": "04cf7d31106d776c15b1726b63bf0521a3f3cb108b5d247083a6d53b60a7271b"
+  },
+  {
+    "path": "Pythonscripts/GTRCM_unitary_lattice.py",
+    "bytes": 1003,
+    "sha256": "5326a470b7f22c2595d8e649f95b45816e9d00c9302058df6ab2bef230231cf3"
+  },
+  {
+    "path": "Pythonscripts/GTRCM_unitary_test.py",
+    "bytes": 2331,
+    "sha256": "5aa9d19732e4defda7d068b74b17dcdb8016bfec08b5191a591c1e715e5ced06"
+  },
+  {
+    "path": "Pythonscripts/GTRCM_wave_dynamics.py",
+    "bytes": 1536,
+    "sha256": "9fb894b0e739b72220c7c892355174208b7ff687746fc7e9add7964518f4dfb2"
+  },
+  {
+    "path": "Pythonscripts/Happytime.py",
+    "bytes": 2883,
+    "sha256": "609eb77b260cc6e4ab132b250ea1cf4d86bdc600331263efb34f3196fc8e4ec2"
+  },
+  {
+    "path": "Pythonscripts/Koherensbronner.py",
+    "bytes": 2908,
+    "sha256": "9c35cbe0e0923866acda3c53ba97341f4e947cae7e79bac0fc38aa06d91526b1"
+  },
+  {
+    "path": "Pythonscripts/R_theta.npy",
+    "bytes": 608,
+    "sha256": "f9caff78bce4fc38445195d9f7f049311016471e9e8f24db97b13276625493e3"
+  },
+  {
+    "path": "Pythonscripts/Relasjonering.py",
+    "bytes": 1919,
+    "sha256": "c0f027475c74fae0e322eb82beb2451190b34728c7a5161804dddab05b09afe7"
+  },
+  {
+    "path": "Pythonscripts/Relasjonering10.py",
+    "bytes": 4544,
+    "sha256": "78eed8b5c44ca1681dbb17acde7993c27cb6059c40cd6999fa0e81605fc7327d"
+  },
+  {
+    "path": "Pythonscripts/Relasjonering11.py",
+    "bytes": 2988,
+    "sha256": "df820ed9449e353d96ca3932907413ba9cde9182f0c91f22ce20f3c689f360ea"
+  },
+  {
+    "path": "Pythonscripts/Relasjonering12.py",
+    "bytes": 2356,
+    "sha256": "8835f54430cb61edc3c951dceac409562f681811f272a29ba956b720afe11878"
+  },
+  {
+    "path": "Pythonscripts/Relasjonering13.py",
+    "bytes": 2755,
+    "sha256": "fdb7c1cf7a3ab9a37f8c150cbf993de8b23554c49630d3ec2d677f75482ffe30"
+  },
+  {
+    "path": "Pythonscripts/Relasjonering14.py",
+    "bytes": 2863,
+    "sha256": "ebb3e5c039b5816a8bf996b21d11adfee27ad09b14e20b9295e3cc2f2f1d18bc"
+  },
+  {
+    "path": "Pythonscripts/Relasjonering15.py",
+    "bytes": 3816,
+    "sha256": "79dd1233205a348a501a1a10b334e83294fcd12609e545ed10df8bf73e562232"
+  },
+  {
+    "path": "Pythonscripts/Relasjonering16.py",
+    "bytes": 3977,
+    "sha256": "123e6cef051fc58937360587f3095854494eddb8634d743d92baf6c4865d3ab2"
+  },
+  {
+    "path": "Pythonscripts/Relasjonering17.py",
+    "bytes": 4053,
+    "sha256": "b2d7ef9f6f8f44b61de9a1d10cc049147ade1fd1c2e1a2df1b0a7f58cf097685"
+  },
+  {
+    "path": "Pythonscripts/Relasjonering18.py",
+    "bytes": 4031,
+    "sha256": "53fb0d54a4ab543684aef73c879ef46677592ea01c8210b80e5bd2d5950938f9"
+  },
+  {
+    "path": "Pythonscripts/Relasjonering19.py",
+    "bytes": 3201,
+    "sha256": "c3a65eddc4ffe814dad26ba82a0b4177746192fbe0eacce6711bddd0d70a56c4"
+  },
+  {
+    "path": "Pythonscripts/Relasjonering2.py",
+    "bytes": 2263,
+    "sha256": "ebb12382509fff530b387c59f65e3ecd7260798a6065ebe187f6a2df2ab6ccb2"
+  },
+  {
+    "path": "Pythonscripts/Relasjonering20.py",
+    "bytes": 2884,
+    "sha256": "5dee83bb6e8981104ac7f6ffa80637029ebe6234adae9e925fd844cfdb5b7203"
+  },
+  {
+    "path": "Pythonscripts/Relasjonering21.py",
+    "bytes": 2911,
+    "sha256": "94c08ac22501bf9b5a197fe2e98bd4d79b0b531e04f98c1a17b7ce55cfefb36e"
+  },
+  {
+    "path": "Pythonscripts/Relasjonering22.py",
+    "bytes": 3310,
+    "sha256": "63828a64d7471e4cf742c5e0a46d42ba8b1f3e840721274ed936299d84821579"
+  },
+  {
+    "path": "Pythonscripts/Relasjonering23.py",
+    "bytes": 2935,
+    "sha256": "40adde0cf5ef0b0f67ebfdffe3b9df5c514243af57ddf0f6ed879f46afa55f80"
+  },
+  {
+    "path": "Pythonscripts/Relasjonering24.py",
+    "bytes": 3460,
+    "sha256": "e1a4ea1379f9090b76f2f9a8b250fd6f03170c9815703a185abd41e06341858a"
+  },
+  {
+    "path": "Pythonscripts/Relasjonering25.py",
+    "bytes": 3077,
+    "sha256": "80d38b56667b7917e0e1ac45a35ff04630275b257e328c9c7933d13bd0293d18"
+  },
+  {
+    "path": "Pythonscripts/Relasjonering26.py",
+    "bytes": 3126,
+    "sha256": "7674bd558f0503ec7b9022463d9d1c2b207e8072b9da5534328713234d94e233"
+  },
+  {
+    "path": "Pythonscripts/Relasjonering27.py",
+    "bytes": 3668,
+    "sha256": "63d18e53a298fa9ebb9e1f042fc6a31843f0b7cb66c0b2ae3cb934be50f88f0c"
+  },
+  {
+    "path": "Pythonscripts/Relasjonering28.py",
+    "bytes": 3464,
+    "sha256": "16ce229566305cf8e5aa866939a6c9172472631383fe647cbd8bf4e351fbf3d1"
+  },
+  {
+    "path": "Pythonscripts/Relasjonering29.py",
+    "bytes": 3888,
+    "sha256": "cce2546c5e92baa1a292802150c4945cafae23cef41c3d396af2e9ec6d56d073"
+  },
+  {
+    "path": "Pythonscripts/Relasjonering3.py",
+    "bytes": 2470,
+    "sha256": "1e0ca013c65ee7699c8dc2da09a81260fde892099acccd47ddb7d2827959b0f7"
+  },
+  {
+    "path": "Pythonscripts/Relasjonering30.py",
+    "bytes": 2505,
+    "sha256": "af217ae201614b7f14a4704d6e09477135a2dce24360a53bb7470d512e5f34cd"
+  },
+  {
+    "path": "Pythonscripts/Relasjonering4.py",
+    "bytes": 2266,
+    "sha256": "ad8bed74f13c2f9761bf6921607361c46d3a28fb4d837dd10efc06eaffdca8bf"
+  },
+  {
+    "path": "Pythonscripts/Relasjonering5.py",
+    "bytes": 2826,
+    "sha256": "f22a8b5edf69b70792d26583b86897efd98a95977db6cb41cc982b30feb5c319"
+  },
+  {
+    "path": "Pythonscripts/Relasjonering6.py",
+    "bytes": 2580,
+    "sha256": "f437b768a812455539ab41e1b2bfd1a9c59d4357e695035cb37fd94e9c4b1c97"
+  },
+  {
+    "path": "Pythonscripts/Relasjonering7.py",
+    "bytes": 3089,
+    "sha256": "6de90dccf83f6ef882a90ea4528e4dc3fc78f83018aab58a40c1821ba47f458d"
+  },
+  {
+    "path": "Pythonscripts/Relasjonering8.py",
+    "bytes": 3092,
+    "sha256": "0cfd194d545376698c5c383c318e6fe5367cb83ab9729c09fcc1295f2d3ae6cc"
+  },
+  {
+    "path": "Pythonscripts/Relasjonering9.py",
+    "bytes": 3527,
+    "sha256": "7cd64083721f6291bd34222759bb592fe8b6cfddfa2221278d96740de09e1cc5"
+  },
+  {
+    "path": "Pythonscripts/Stabilitetsdybde.py",
+    "bytes": 1197,
+    "sha256": "3f4ab427fa305e357c14a0d66ee179b7c6766ca6c1265f4b57255f76d2851134"
+  },
+  {
+    "path": "Pythonscripts/attraction_tester.py",
+    "bytes": 1192,
+    "sha256": "25f0b2d30f508a0aab527d574f911c35ae9d775460fdb06bc3153ec4dfcbf1e6"
+  },
+  {
+    "path": "Pythonscripts/attractor_map.py",
+    "bytes": 1679,
+    "sha256": "a39e0d5dbf7b700fc1789ea99cac06ff308ea695dad274adb3457ce71d4fe7bf"
+  },
+  {
+    "path": "Pythonscripts/autokorrelasjon.py",
+    "bytes": 1099,
+    "sha256": "a41d9a9a775fc34c28e8f3661e28b84160dff945940afef9ffae780af28b53dd"
+  },
+  {
+    "path": "Pythonscripts/basin-of-attraction.py",
+    "bytes": 757,
+    "sha256": "d347bf51fbb10a878ad6716bd10bb6f51a55ba8b6d912afeee7579dabf4ab436"
+  },
+  {
+    "path": "Pythonscripts/basin_width.py",
+    "bytes": 1129,
+    "sha256": "342037baa2d16c09c7db44a4e946247ab1061d33c7d1b33dc0d7def5cc712889"
+  },
+  {
+    "path": "Pythonscripts/biasdrift.py",
+    "bytes": 627,
+    "sha256": "b284e756fb6991de0e953c12f0bfad53f5b89adc38db761642ffe6f34aa43aa0"
+  },
+  {
+    "path": "Pythonscripts/bronnsok.py",
+    "bytes": 1908,
+    "sha256": "745d456b57736bad793fae2d75b846fc9934948540bd6054b87be91d150d227e"
+  },
+  {
+    "path": "Pythonscripts/coherence_well_search.py",
+    "bytes": 1354,
+    "sha256": "ed395b3ad73b14e0b2d0fab784288aeba1c1083721607026251ec43a0a3bc902"
+  },
+  {
+    "path": "Pythonscripts/coherence_wells.npy",
+    "bytes": 12928,
+    "sha256": "060c923bf56f51c02f7965bd395f8c65b792ab993ccab4db06afbdda86d25eae"
+  },
+  {
+    "path": "Pythonscripts/core_model.py",
+    "bytes": 2560,
+    "sha256": "45c66cc1efd08be1dc8cf31f5b66dce15f712dc22aa5c732d83c2b29029b3e66"
+  },
+  {
+    "path": "Pythonscripts/core_toy_model.py",
+    "bytes": 3033,
+    "sha256": "dc5677f2dbab2e8225c76a74a4f0cbbd1c353cd88d39166997b20df4715013c0"
+  },
+  {
+    "path": "Pythonscripts/energilandskap.py",
+    "bytes": 992,
+    "sha256": "840762137a565502946a0b06799deceb16830cbf347b9f9c3204c36949fb4804"
+  },
+  {
+    "path": "Pythonscripts/fluktuasjons\u2013respons-relasjon.py",
+    "bytes": 1029,
+    "sha256": "7d66daec45d349b07b41068f7b015a69cb96a8b9381d5537bf9642eed36c4e67"
+  },
+  {
+    "path": "Pythonscripts/gtrcm_sim.py",
+    "bytes": 3636,
+    "sha256": "dc91809c275a00d5f720d21237fc9b6a48c01e88919e90a4b5b84970ea4bb4dc"
+  },
+  {
+    "path": "Pythonscripts/hysterese-scan.py",
+    "bytes": 1854,
+    "sha256": "3d30ad9820598e31fdd74245c3c3f38fd0ea757228b9365711b4927375cd2fa9"
+  },
+  {
+    "path": "Pythonscripts/impulse_tolerance_map.py",
+    "bytes": 1419,
+    "sha256": "fe3cf37fc7813dd0ab78637aef2e8b9059ac415bad156f17fa98a0e9f5882518"
+  },
+  {
+    "path": "Pythonscripts/impulsrespons.py",
+    "bytes": 3183,
+    "sha256": "c0cf2f0fc64973d7c7bdf04631b7971eb2e036d0b225a21fbbf751ca8db6f44e"
+  },
+  {
+    "path": "Pythonscripts/koherens_brunn_dynamikk.py",
+    "bytes": 3052,
+    "sha256": "16eb6ec75402b774bfdea8b69f9e69f681d360058ea325d7b8e9739ae0f97c0d"
+  },
+  {
+    "path": "Pythonscripts/koherens_br\u00f8nns\u00f8k_v2.txt",
+    "bytes": 2977,
+    "sha256": "447e61dfe86c3829f859ef63c4b476874194f78cb285c9ca60d5212219449582"
+  },
+  {
+    "path": "Pythonscripts/koherens_robusthetskart.py",
+    "bytes": 2545,
+    "sha256": "89252352f147230daaa61f26018b0ad4b216f6c1905a1b6c92bf1c9c75128808"
+  },
+  {
+    "path": "Pythonscripts/koherensbronn_robusthet.py",
+    "bytes": 3619,
+    "sha256": "b7bd5fdcac817cb8451f7cd3cdb8fdf5352e31ef0d219723d94f240c0b44a740"
+  },
+  {
+    "path": "Pythonscripts/koherensbronnsok.py",
+    "bytes": 2883,
+    "sha256": "5e73754b6fce790f7431cc388e833018265dacca57e5c66dc0b876dd534ab66b"
+  },
+  {
+    "path": "Pythonscripts/kollapskart.py",
+    "bytes": 1520,
+    "sha256": "bf2dba19d6fa64da83b48794783a5f5beae8f46e105577ff4014a48ec31d9493"
+  },
+  {
+    "path": "Pythonscripts/kritisk_n\u00e6rhet.py",
+    "bytes": 1217,
+    "sha256": "4001b5b061c9cb1aa21c2de6e232859de3a868649e6a20d57a2a027baa4b3d8d"
+  },
+  {
+    "path": "Pythonscripts/line\u00e6r_respons.py",
+    "bytes": 723,
+    "sha256": "950365c9a9d5c494a48e6f34e90bb8bb242c5db981f361c033943d00615cf0ff"
+  },
+  {
+    "path": "Pythonscripts/mean_coherence.npy",
+    "bytes": 12928,
+    "sha256": "5628bbb0d234c246822ea22738d9899f685c2ef983a335a5eb8dc471f3fcc28b"
+  },
+  {
+    "path": "Pythonscripts/metning.py",
+    "bytes": 647,
+    "sha256": "d3c66ed54e3b946ed67857b87926f44714eca01b31ab41610c0915c58885924b"
+  },
+  {
+    "path": "Pythonscripts/mikro.py",
+    "bytes": 807,
+    "sha256": "22a6319d0d252f81b97bc50e7559aee14de3f5184759a15730c8bb5bac54709e"
+  },
+  {
+    "path": "Pythonscripts/multistability_scan.py",
+    "bytes": 2108,
+    "sha256": "b6c8a98aa97f6ad023855b8a0495dd563732162e775cc2c431f9492d565c3ede"
+  },
+  {
+    "path": "Pythonscripts/mutasjonsgradient.py",
+    "bytes": 804,
+    "sha256": "1631e44462c8b237d85e17ac6f363b37f152bbb4aae5adad083bebe1910e56e2"
+  },
+  {
+    "path": "Pythonscripts/nmp-reader.py",
+    "bytes": 292,
+    "sha256": "05ee2ee7b1bee8bc3816a77709fd27ad0b0e68b82d84c9314bf34b3329ddc39d"
+  },
+  {
+    "path": "Pythonscripts/parameterpar.py",
+    "bytes": 807,
+    "sha256": "8eb030a5d182f7ab7e6b7f3ebd6904f165921ff84301d493cbe1f97def20456e"
+  },
+  {
+    "path": "Pythonscripts/r0.npy",
+    "bytes": 14288,
+    "sha256": "37796900fe9aa0ee57b556143a5f71c45a66bc890178996ae21f5eac50f5e227"
+  },
+  {
+    "path": "Pythonscripts/relaxasjonstid_scan.py",
+    "bytes": 1515,
+    "sha256": "fc4839a200fa650ea3a8753200c55c0ff32aca8c7ffc9405a4bc8e39aae24ef4"
+  },
+  {
+    "path": "Pythonscripts/responskurve.py",
+    "bytes": 933,
+    "sha256": "42178b68664831407d5a5997dbe90a128483beebd7f017650fc63157b023200e"
+  },
+  {
+    "path": "Pythonscripts/shock_resilience.py",
+    "bytes": 972,
+    "sha256": "1c520664a53345a47ba74136d553b40c57749eb0336aa91d58c9b0575f591a88"
+  },
+  {
+    "path": "Pythonscripts/shock_response.py",
+    "bytes": 788,
+    "sha256": "19df01dc0e77e8200b70b1e70438dd473158f716b0ce19e27b8459456f516ce9"
+  },
+  {
+    "path": "Pythonscripts/slowdown.py",
+    "bytes": 1142,
+    "sha256": "23706f00ffb523a75485ae4d0a209a6aec147a0c7d217c151cc53f3aeab4a105"
+  },
+  {
+    "path": "Pythonscripts/stabilitetsrom.py",
+    "bytes": 1973,
+    "sha256": "2db46a486abb64d766bc450502f9df2f3129595f67e718395fcea27b4189a4b5"
+  },
+  {
+    "path": "Pythonscripts/symetribrudd.py",
+    "bytes": 1243,
+    "sha256": "14f3058098d8fb201986fe110ffa92b1f27144a2ebefe7f8fce7b9135a889731"
+  },
+  {
+    "path": "Pythonscripts/terskels\u00f8k.py",
+    "bytes": 720,
+    "sha256": "d1f819c8e8682dd4885e5571421a53c90bf5696b0a5cc96f420729a0c5291941"
+  },
+  {
+    "path": "Pythonscripts/theta0.npy",
+    "bytes": 14288,
+    "sha256": "dbedb5d29b8b609d98a785a6170510f204bed4e75c459dadc676ce7c282847fd"
+  },
+  {
+    "path": "Pythonscripts/theta_distribution.png",
+    "bytes": 43547,
+    "sha256": "de8199667e48fc130ff658163663800db08e8e38f18a76418cfd73141a79facd"
+  },
+  {
+    "path": "Pythonscripts/theta_grid.npy",
+    "bytes": 608,
+    "sha256": "e6e481eeea69ba5b4e057bc0278d1fa26753bf0d634febe9add2aae870156028"
+  },
+  {
+    "path": "Pythonscripts/tilt_test.py",
+    "bytes": 615,
+    "sha256": "dda4209185f6ce3d27a2de9b3d1a6624421f7ae8539e517cdecd5d5023c32460"
+  },
+  {
+    "path": "Pythonscripts/treghet.py",
+    "bytes": 1354,
+    "sha256": "f3c78eaaf64bda9ceb95343efe9a50202ce02efa04fbe79b48cdefd29968dc89"
+  },
+  {
+    "path": "Pythonscripts/ui_kal.py",
+    "bytes": 728,
+    "sha256": "183cffb44c7ca469d2d5a4ba5d6b3dfdae644bc293c5ab88abe73e88f7ae5646"
+  },
+  {
+    "path": "Pythonscripts/var_coherence.npy",
+    "bytes": 12928,
+    "sha256": "6a82aad8f1b8e5acb7aeefd678e4859a596893b9d9769951b5a03736c9157155"
+  },
+  {
+    "path": "Pythonscripts/resultater/Bilde 12.01.2026 klokken 21.50-kopi.JPG",
+    "bytes": 785306,
+    "sha256": "d05bfb7c777e27a68b7e0fb7909d40246a5673df6aae487fb93fb2ba1f7965e0"
+  },
+  {
+    "path": "Pythonscripts/resultater/Bilde 12.01.2026 klokken 21.50.JPG",
+    "bytes": 785306,
+    "sha256": "d05bfb7c777e27a68b7e0fb7909d40246a5673df6aae487fb93fb2ba1f7965e0"
+  },
+  {
+    "path": "Pythonscripts/resultater/GTRCM-simulering.png",
+    "bytes": 6012432,
+    "sha256": "525b1f2f60b542a2f84fa54af6142f9cba2a5bad0d09ae909c2d9b924047055b"
+  },
+  {
+    "path": "Pythonscripts/resultater/IMG_6654.JPG",
+    "bytes": 501318,
+    "sha256": "ecab5913b526c05fd7fafc40ee8acb06a22df9dda9b9a5f176beb1ec549997af"
+  },
+  {
+    "path": "Pythonscripts/resultater/Simulering GTRCM.11 60.000.jpeg",
+    "bytes": 191395,
+    "sha256": "e18a2c68ba6a72a6e4abbf11bddb5eb9a7645557ed9af813c765061ddbcb2895"
+  },
+  {
+    "path": "Pythonscripts/resultater/Skjermbilde 2026-02-17 kl. 21.59.42.png",
+    "bytes": 4324279,
+    "sha256": "5b4252f8790a1039db53f472deb3263a6cbaddc7538d5916153c6b516ce4b841"
+  },
+  {
+    "path": "Pythonscripts/resultater/Skjermbilde 2026-02-17 kl. 21.59.48.png",
+    "bytes": 4306122,
+    "sha256": "e5171c5baae450c73c5fa5417020a8f0c236cecc0c103efa72c5294835e5b906"
+  },
+  {
+    "path": "Pythonscripts/resultater/Skjermbilde 2026-02-17 kl. 22.00.00.png",
+    "bytes": 4394132,
+    "sha256": "4c9449e9d302cf0b0120fe44707de111e268257b084770d957d68d800b82eeda"
+  },
+  {
+    "path": "Pythonscripts/resultater/Skjermbilde 2026-02-17 kl. 22.00.26.png",
+    "bytes": 4466370,
+    "sha256": "15b669414f3ae223d90f202d56372376968458bdfce5ba810216a509b5081d92"
+  },
+  {
+    "path": "Pythonscripts/resultater/Skjermbilde 2026-02-17 kl. 22.00.58.png",
+    "bytes": 4613474,
+    "sha256": "080df0278880070a409e520a45042a7af1958e4b2ffcdf65da7f8849ef16de36"
+  },
+  {
+    "path": "Pythonscripts/resultater/Skjermbilde 2026-02-17 kl. 22.01.24.png",
+    "bytes": 4560430,
+    "sha256": "f91718273fd1e7e9f20a76b71bf12e0c1e960130a6ab1e20ee9abf3fe0970e31"
+  },
+  {
+    "path": "Pythonscripts/resultater/Skjermbilde 2026-02-17 kl. 22.02.24.png",
+    "bytes": 4574808,
+    "sha256": "7fa7594d9b680cf724ec3cdf760ad44009a12a3be23447b7e545a0a5890ecfcf"
+  },
+  {
+    "path": "Pythonscripts/resultater/Skjermbilde 2026-02-17 kl. 22.02.45.png",
+    "bytes": 4628487,
+    "sha256": "b40dd8900344be371a857c2ef57407933db73907bf370524d8ac74bcd588dc19"
+  },
+  {
+    "path": "Pythonscripts/resultater/Skjermbilde 2026-02-17 kl. 23.16.07.png",
+    "bytes": 4490720,
+    "sha256": "aae1b2ce932641a1f8bdaa56c92e79ef8e1102cd298b7ae3b921b8e187453306"
+  },
+  {
+    "path": "Pythonscripts/resultater/Skjermbilde 2026-02-17 kl. 23.38.03.png",
+    "bytes": 4536739,
+    "sha256": "8ce4c0a4f5216b84c8e2d213085190b020f4313acfadf06a3b78d7f03153b3ed"
+  },
+  {
+    "path": "Pythonscripts/resultater/Unknown-7-kopi.png",
+    "bytes": 1019414,
+    "sha256": "b1d9d6a0ef7978dc98b4bec185e29c7dcabc595ca566d050b649c5674f3329d1"
+  },
+  {
+    "path": "Pythonscripts/resultater/Unknown-8-kopi.png",
+    "bytes": 1024367,
+    "sha256": "93db91d89eaf8be92c03cd32b6bab4e673d8ce85faeea9198035671715a2cdba"
+  },
+  {
+    "path": "Pythonscripts/resultater/Unknown-9-kopi.png",
+    "bytes": 1014277,
+    "sha256": "c2078e2b014a440a79742595e151c4ed3b7011167a7fbcb4e723039fccdf4f40"
+  },
+  {
+    "path": "Pythonscripts/resultater/fullmakt---bokmal-kopi.pdf",
+    "bytes": 235390,
+    "sha256": "d1f4d3a5a213986e3e8784e8c1edaf214ef0ca54fb8ba3dcdfd7bf40c6610be2"
+  },
+  {
+    "path": "Pythonscripts/GTRCM_Lab/GTRCM_lab10.0.py",
+    "bytes": 10579,
+    "sha256": "90145f00d6e8a281af14bc6d8e7cdd3c33ab15109964eeb21fae8f9da1e6e660"
+  },
+  {
+    "path": "Pythonscripts/GTRCM_Lab/GTRCM_lab10.1.py",
+    "bytes": 9994,
+    "sha256": "09ebb01fb3a1dcd8685d3bb90bc9e5cb5db77ad881dc3f017e0fc89ed6485f1b"
+  },
+  {
+    "path": "Pythonscripts/GTRCM_Lab/GTRCM_lab10.2.py",
+    "bytes": 10193,
+    "sha256": "017be22fbd207bfb99dd7174f8b5dddfdb1fee0433b189eb3a2347b53ecd1b47"
+  },
+  {
+    "path": "Pythonscripts/GTRCM_Lab/GTRCM_lab11_0.py",
+    "bytes": 10312,
+    "sha256": "45a08cc628c4601d377c575e6b0bcd4501d73bc2816a260756dc060da95a85ba"
+  },
+  {
+    "path": "Pythonscripts/GTRCM_Lab/GTRCM_lab12.0.py",
+    "bytes": 11786,
+    "sha256": "d720d784726d55cb4f1689c95fcde36636f715cb9e746b3267b57727d4ded55a"
+  },
+  {
+    "path": "Pythonscripts/GTRCM_Lab/GTRCM_lab12.1.py",
+    "bytes": 11001,
+    "sha256": "ab972f1d4857b3b2c3bfcc12cb3b8d9f89a73a8ce2888b9dfd35e89be51ce381"
+  },
+  {
+    "path": "Pythonscripts/GTRCM_Lab/GTRCM_lab12.2.py",
+    "bytes": 11751,
+    "sha256": "87df14a9b512f91d46293526f139dcbf853c0b63f8bdc198b63f7c32d8cc5e11"
+  },
+  {
+    "path": "Pythonscripts/GTRCM_Lab/GTRCM_lab12.3.py",
+    "bytes": 11199,
+    "sha256": "dfb1a7e1832a6300a0c5380135b613e52b040f11646eb904726d929dcdb5a29f"
+  },
+  {
+    "path": "Pythonscripts/GTRCM_Lab/GTRCM_lab12.4.py",
+    "bytes": 10797,
+    "sha256": "5b4b2736a1846f5c0a7b8d6608441487fd3865a49b7ba1fbd70ee8cc6711aa59"
+  },
+  {
+    "path": "Pythonscripts/GTRCM_Lab/GTRCM_lab14.0.py",
+    "bytes": 9901,
+    "sha256": "76543aba8b8235fb6cf0045b1b5c42ede4cf335bbe34dcef282f8ef3241d5c4b"
+  },
+  {
+    "path": "Pythonscripts/GTRCM_Lab/GTRCM_lab2.py",
+    "bytes": 7516,
+    "sha256": "f9d305ac49b2deb68df033d6199864a8e8549a3f74426450e882398abaf3dedc"
+  },
+  {
+    "path": "Pythonscripts/GTRCM_Lab/GTRCM_lab3.1.py",
+    "bytes": 7307,
+    "sha256": "c7b23f5d94082ed39cd45d4065bdeb25f49f0b92f8990293c02e11d0e019df68"
+  },
+  {
+    "path": "Pythonscripts/GTRCM_Lab/GTRCM_lab3.2.py",
+    "bytes": 8126,
+    "sha256": "4ef9cf13cfac0a9a1fadec3a5018130ff3cd889e0dadc1d6ebf8997b34b44697"
+  },
+  {
+    "path": "Pythonscripts/GTRCM_Lab/GTRCM_lab3.3.py",
+    "bytes": 7792,
+    "sha256": "e4adef660604cfa19bec1bc7344df0f6442c0ce83a3fc4a3adb4a1015c36d570"
+  },
+  {
+    "path": "Pythonscripts/GTRCM_Lab/GTRCM_lab3.4.py",
+    "bytes": 7702,
+    "sha256": "cd36591537add2dccf79555666becaa417f68b3948225cf3c1ab2df254af8dc9"
+  },
+  {
+    "path": "Pythonscripts/GTRCM_Lab/GTRCM_lab3.py",
+    "bytes": 7984,
+    "sha256": "ac854a2e01eca89c9ff6ffce99cceebc1f18941c20eaeacddfe111b1ce5f2eae"
+  },
+  {
+    "path": "Pythonscripts/GTRCM_Lab/GTRCM_lab4.0.py",
+    "bytes": 7681,
+    "sha256": "70618bff33c2299d0eaa6c70e38a9b008c7db96ccda06b27b7009bbf78298328"
+  },
+  {
+    "path": "Pythonscripts/GTRCM_Lab/GTRCM_lab4.1.py",
+    "bytes": 7544,
+    "sha256": "f7cde366b46ec1c9fa69ce95e845fdb625b794ee59cf5a5413fc05c93c558616"
+  },
+  {
+    "path": "Pythonscripts/GTRCM_Lab/GTRCM_lab4.2.py",
+    "bytes": 7574,
+    "sha256": "57c279c44bac0a40a8b522c951c8a66dffb8c1d8f6b982305b16781367154f4c"
+  },
+  {
+    "path": "Pythonscripts/GTRCM_Lab/GTRCM_lab4.3.py",
+    "bytes": 7309,
+    "sha256": "bad534ef846639c97c8a8997c8790a516d694c0643ebf0aab75a4d22a7efd2a9"
+  },
+  {
+    "path": "Pythonscripts/GTRCM_Lab/GTRCM_lab4.4.py",
+    "bytes": 7400,
+    "sha256": "3e8cf89cf594e919c9227c7f0c4dbdfe76dc8f38fd64e0a374bf9695afabfb17"
+  },
+  {
+    "path": "Pythonscripts/GTRCM_Lab/GTRCM_lab5.1.py",
+    "bytes": 8214,
+    "sha256": "ba3a750c55585de7f9b5662ebb8479f6d608d15be0149ab1255594a3fd8d8749"
+  },
+  {
+    "path": "Pythonscripts/GTRCM_Lab/GTRCM_lab5.2.py",
+    "bytes": 7344,
+    "sha256": "5753f1196ac14ad798832f4d7ad58b536dfa5ee233f9e81fa8ab25684dd719a9"
+  },
+  {
+    "path": "Pythonscripts/GTRCM_Lab/GTRCM_lab6.0.py",
+    "bytes": 7366,
+    "sha256": "94bbbbbb5d0154782ff7cef805f7aebed2a47e2e479a48a5fd7d12bb285cbf16"
+  },
+  {
+    "path": "Pythonscripts/GTRCM_Lab/GTRCM_lab6.1.py",
+    "bytes": 7409,
+    "sha256": "6c26dae1b2dfbd4a77373e1d632931990d563dbd6c5b41a5b3792d8d8594e037"
+  },
+  {
+    "path": "Pythonscripts/GTRCM_Lab/GTRCM_lab6.2.py",
+    "bytes": 7488,
+    "sha256": "0a51549e0ba889ade551a25873044d2a9dd938f2eba5f7653ac9a1e98d197aa5"
+  },
+  {
+    "path": "Pythonscripts/GTRCM_Lab/GTRCM_lab6.3.py",
+    "bytes": 7475,
+    "sha256": "6a7254e5122a9d9e485905a32f13ed26d98127952745cc951377d8d5d46363c8"
+  },
+  {
+    "path": "Pythonscripts/GTRCM_Lab/GTRCM_lab7.0.py",
+    "bytes": 7898,
+    "sha256": "0f86658e22161772f66435c4c42c9a298ef02bf2ba25b2d5cf03bd17280e0059"
+  },
+  {
+    "path": "Pythonscripts/GTRCM_Lab/GTRCM_lab7.1.py",
+    "bytes": 7492,
+    "sha256": "c84b6d4b65bd2328bdb32fe76dc687c2faaa81fea15732b6d43c1b24eb873e35"
+  },
+  {
+    "path": "Pythonscripts/GTRCM_Lab/GTRCM_lab7.2.py",
+    "bytes": 7730,
+    "sha256": "5f6c924bda5304eaf2268ff9ff8ba2ba65612e7b2bd410458467c42eda2e1f51"
+  },
+  {
+    "path": "Pythonscripts/GTRCM_Lab/GTRCM_lab7.3.py",
+    "bytes": 7691,
+    "sha256": "3647599d91fc9d35c3f78aa6db55b62da4286cb471cf22f51b32df7ce8769df9"
+  },
+  {
+    "path": "Pythonscripts/GTRCM_Lab/GTRCM_lab7.4.py",
+    "bytes": 7356,
+    "sha256": "d9dc9f6fecf8c24f85433ae40a2b324031a6425974808be8da01692928ead5f2"
+  },
+  {
+    "path": "Pythonscripts/GTRCM_Lab/GTRCM_lab8.0.py",
+    "bytes": 7336,
+    "sha256": "505ca94173b35f0a66249ae33f1a5b7ffc5d587e6ef512030540996f23a92245"
+  },
+  {
+    "path": "Pythonscripts/GTRCM_Lab/GTRCM_lab9.0.py",
+    "bytes": 9411,
+    "sha256": "7285e6d60b5b310c0e8ad4653155fc5f27dd886bdd95026200eeacb7db1891f4"
+  },
+  {
+    "path": "Pythonscripts/GTRCM_Lab/GTRCM_lab9.1.py",
+    "bytes": 8153,
+    "sha256": "a7423bdf5f62a884278510882d883230789c96dbbe2ab61994699ffdf000b70c"
+  },
+  {
+    "path": "Pythonscripts/GTRCM_Lab/GTRCM_lab9.2.py",
+    "bytes": 8588,
+    "sha256": "6cec31fb65109db8a629d3286b26212b525b6dc6adf0d7374e073671316ec497"
+  },
+  {
+    "path": "Pythonscripts/GTRCM_Lab/GTRCM_lab9.3.py",
+    "bytes": 8025,
+    "sha256": "3eaa5057b5ed37d196c9d5c0f1305d57ce62c4ad3a4ef92604ed48addf7b7c5e"
+  },
+  {
+    "path": "Pythonscripts/GTRCM_Lab/gtrcm_lab.py",
+    "bytes": 7882,
+    "sha256": "ab742bdf5b968b5f7900799225e3c76b4f1be1a62ce2937f98a5c8a380a7566e"
+  },
+  {
+    "path": "RFP4/McRusty/.gitignore",
+    "bytes": 8,
+    "sha256": "44c92e3a70ad3307b7056871c2bdb096d8bfa9373f5bf06a79bb6324a20ff2fb"
+  },
+  {
+    "path": "RFP4/McRusty/Cargo.lock",
+    "bytes": 111883,
+    "sha256": "e575d3979dcdd2cc98368f7e019e914facb26d9c8ebbe9b003d5eb69865fc4e9"
+  },
+  {
+    "path": "RFP4/McRusty/Cargo.toml",
+    "bytes": 96,
+    "sha256": "bcca9d766f3e330f6919158b1015e6a11074f7f15fc7c145df1d2753bdaefbbb"
+  },
+  {
+    "path": "RFP4/McRusty/src/core.rs",
+    "bytes": 3492,
+    "sha256": "0ba9c5d42c233a1955471fca128416386ca34bbf67bc48cdd8b8bc3c94df947a"
+  },
+  {
+    "path": "RFP4/McRusty/src/main.rs",
+    "bytes": 1181,
+    "sha256": "ca268d621e0eefe7fd076d4165531cc5c4999bd1bf46bd88f1f15bed9aa9d75d"
+  },
+  {
+    "path": "RFP4/McRusty/src/network_skin.rs",
+    "bytes": 1330,
+    "sha256": "9f5456b9b20ab1f9b4cf6dd842b7a550ab5e0343f5c077d9dd6599d014fc16ec"
+  },
+  {
+    "path": "RFP4/McRusty/src/types.rs",
+    "bytes": 1482,
+    "sha256": "e6e1427a4fa050d9948c85c7ba4570cf55aab122a670c3975504d9c377778bb7"
+  },
+  {
+    "path": "RFP4/McRusty/src/ui_skin.rs",
+    "bytes": 1703,
+    "sha256": "f18da7502e8f220f782024ce6cf4a9d872af124d453050eb08cadf244a270454"
+  },
+  {
+    "path": "RFP4/sefirot_rfp4/.gitignore",
+    "bytes": 8,
+    "sha256": "44c92e3a70ad3307b7056871c2bdb096d8bfa9373f5bf06a79bb6324a20ff2fb"
+  },
+  {
+    "path": "RFP4/sefirot_rfp4/Cargo.lock",
+    "bytes": 3354,
+    "sha256": "416c148974be41fc069bbbe4de4a6ea53c4cca3a65dbfde9ecc06642ebab247d"
+  },
+  {
+    "path": "RFP4/sefirot_rfp4/Cargo.toml",
+    "bytes": 95,
+    "sha256": "ef2a8d197e6cb8288d7ad3fc1cabd56d08dc56fc1810a1f733eb5b539cecceb4"
+  },
+  {
+    "path": "RFP4/sefirot_rfp4/src/core.rs",
+    "bytes": 1574,
+    "sha256": "537cae9c0ec69eda89f36a5a3b11e8c177736a0480c0cd4b504c1946381b52a5"
+  },
+  {
+    "path": "RFP4/sefirot_rfp4/src/main.rs",
+    "bytes": 420,
+    "sha256": "abae48d2f999f61b6c4c9100995656a501537053c221f91cd8003d14d826f488"
+  },
+  {
+    "path": "RFP4/sefirot_rfp4/src/network_skin.rs",
+    "bytes": 2478,
+    "sha256": "5acb9b1f01c36fc83f159b9fbbea7ee08b48ce33f834c5e8c46a77360e79acfa"
+  },
+  {
+    "path": "RFP4/sefirot_rfp4/src/types.rs",
+    "bytes": 1511,
+    "sha256": "99a933be0702405c49ce45ff4b12c94996071dacc3581934b80c1d3af97417ad"
+  },
+  {
+    "path": "RFP4/RoRa-Launcher/GTRCM_Launcher.py",
+    "bytes": 8806,
+    "sha256": "4135fe795f5225f62ffd32f118f71ebaa20566b9ad169e9b7518441cd1301ef6"
+  },
+  {
+    "path": "RFP4/RoRa-Launcher/Kjerne_System.ra",
+    "bytes": 4971,
+    "sha256": "56c9663726a166a1f7ee0a8d4867a9d2b683b5ec5f3dad5ff45db0df7b6aadea"
+  },
+  {
+    "path": "RFP4/RoRa-Launcher/Standard_Spektrometer.ro",
+    "bytes": 2248,
+    "sha256": "566f1d84639a0ddf611cc9977cf16b444f0879c5d5ecbc0e351ad5445c297a31"
+  },
+  {
+    "path": "RFP4/RoRa-Launcher/Standard_Spektrometer.ro.txt",
+    "bytes": 2248,
+    "sha256": "566f1d84639a0ddf611cc9977cf16b444f0879c5d5ecbc0e351ad5445c297a31"
+  },
+  {
+    "path": "RFP4/RoRa-Launcher/plastisk_minne.ra",
+    "bytes": 5509,
+    "sha256": "ede5a7696b18856a22ad2580ee05693ad6424c2258ae6b265ca2af84885768fd"
+  },
+  {
+    "path": "RFP4/RoRa-Launcher/termisk_minne.ra",
+    "bytes": 5119,
+    "sha256": "38703df96fd444a9394a5c1fdd9c401c252da5a92a5bed21b5a243323768d396"
+  },
+  {
+    "path": "RFP4/RFPObserver/RFPObserver/ContentView.swift",
+    "bytes": 1427,
+    "sha256": "7b1c908c03b87fc0c791249e9248d357f8b72b0d809b36820fc44c17828386cb"
+  },
+  {
+    "path": "RFP4/RFPObserver/RFPObserver/Item.swift",
+    "bytes": 254,
+    "sha256": "9917a3f76c6eb3da2ce271888aa475d68f1a4a65a63b93d9930bb73573971baf"
+  },
+  {
+    "path": "RFP4/RFPObserver/RFPObserver/RFPObserver.entitlements",
+    "bytes": 310,
+    "sha256": "476a55c835e39b5334f09ecec40b574c0c959137d5d5e6273050cfa24870280d"
+  },
+  {
+    "path": "RFP4/RFPObserver/RFPObserver/RFPObserverApp.swift",
+    "bytes": 727,
+    "sha256": "5b5171c74c7dcccd41d293b14e69c6e0d79e86b881e2448d7a2f4417177a1371"
+  },
+  {
+    "path": "RFP4/RFPObserver/RFPObserver/RfpPacket.swift",
+    "bytes": 819,
+    "sha256": "642b056dbb0a3b1a86840ccbcb8216c57028cd44f86fcaadbacf4199c6aee9cc"
+  },
+  {
+    "path": "RFP4/RFPObserver/RFPObserver/UdpListener.swift",
+    "bytes": 2099,
+    "sha256": "6f8de01fb8377e7ebd30e4ed767ec25052ea1a67d7438ca5d1ab45f5f2060c0d"
+  },
+  {
+    "path": "RFP4/RFPObserver/RFPObserver/Assets.xcassets/Contents.json",
+    "bytes": 63,
+    "sha256": "0fd49ba3c3585c709678e0046a821c3c60685ec7063720d30d3a3448be3a208b"
+  },
+  {
+    "path": "RFP4/RFPObserver/RFPObserver/Assets.xcassets/AppIcon.appiconset/Contents.json",
+    "bytes": 904,
+    "sha256": "a93d059297d6108109bbdf46e8424cb53bb45d141a98de62122c9ab8ec8709b7"
+  },
+  {
+    "path": "RFP4/RFPObserver/RFPObserver/Assets.xcassets/AccentColor.colorset/Contents.json",
+    "bytes": 123,
+    "sha256": "9af65086fa30b49252fae1a1225731691de794f7775af74d71befeb507d12b7c"
+  },
+  {
+    "path": "RFP4/RFPObserver/RFPObserver/Preview Content/Preview Assets.xcassets/Contents.json",
+    "bytes": 63,
+    "sha256": "0fd49ba3c3585c709678e0046a821c3c60685ec7063720d30d3a3448be3a208b"
+  },
+  {
+    "path": "RFP4/RFPObserver/RFPObserver.xcodeproj/project.pbxproj",
+    "bytes": 10870,
+    "sha256": "ea41f0c43e98485d0c3c496b2a25893ec530fb2efea3c812cbb2f146b7e9a12e"
+  },
+  {
+    "path": "RFP4/RFPObserver/RFPObserver.xcodeproj/project.xcworkspace/contents.xcworkspacedata",
+    "bytes": 135,
+    "sha256": "7f3b00b5c3fdb45242d7b87e1e5c4e25d1fa8129a16c94295ecc4e8ea2235c5f"
+  },
+  {
+    "path": "RFP4/tor_rfp4/.gitignore",
+    "bytes": 8,
+    "sha256": "44c92e3a70ad3307b7056871c2bdb096d8bfa9373f5bf06a79bb6324a20ff2fb"
+  },
+  {
+    "path": "RFP4/tor_rfp4/Cargo.lock",
+    "bytes": 370,
+    "sha256": "ae48acd63b1e63351c9ae5a2346a65e36bc905f238e64961858cf0e4df9ffc6b"
+  },
+  {
+    "path": "RFP4/tor_rfp4/Cargo.toml",
+    "bytes": 91,
+    "sha256": "80215b2e326fb70d2bcfd04999e611b145f772c83bae843919b76e1a25441b60"
+  },
+  {
+    "path": "RFP4/tor_rfp4/src/core.rs",
+    "bytes": 1911,
+    "sha256": "a59c5da3ad578b7b709526cbcc2b5065cfb6a0e57c5eaa8f66a378c0617d6acd"
+  },
+  {
+    "path": "RFP4/tor_rfp4/src/main.rs",
+    "bytes": 859,
+    "sha256": "8878b6bbff008617c681654033879dff44c2610fba0ead2fd7779e073c022876"
+  },
+  {
+    "path": "RFP4/tor_rfp4/src/network.rs",
+    "bytes": 4753,
+    "sha256": "3b58cd989b19390cfba2928029257559f01d78e55aaa870e6388358942a4ae35"
+  },
+  {
+    "path": "RFP4/tor_rfp4/src/peer.rs",
+    "bytes": 976,
+    "sha256": "1154b99e69770176e2d6a66ec661fe1397f0e3806123926008755e97514d2f35"
+  },
+  {
+    "path": "RFP4/tor_rfp4/src/types.rs",
+    "bytes": 224,
+    "sha256": "89c8c2f26a26277e20aa44ccf1b52fdae825209d19b5fc394b6984b58cad4bab"
+  },
+  {
+    "path": "RFP4/collider_app/.gitignore",
+    "bytes": 8,
+    "sha256": "44c92e3a70ad3307b7056871c2bdb096d8bfa9373f5bf06a79bb6324a20ff2fb"
+  },
+  {
+    "path": "RFP4/collider_app/Cargo.lock",
+    "bytes": 111885,
+    "sha256": "b4fa96e575fbedfd4682f54e4533af2cb6f2566900df9328ea3679177953dae6"
+  },
+  {
+    "path": "RFP4/collider_app/Cargo.toml",
+    "bytes": 98,
+    "sha256": "284ea04431adb89ec3babae2335620082c36191846149ce616ea24a9e1c58fe5"
+  },
+  {
+    "path": "RFP4/collider_app/results.csv",
+    "bytes": 795,
+    "sha256": "5fc080e77910368a0a16804ec62e951d55697e03d1f15a2d695f7d5606f4bd1c"
+  },
+  {
+    "path": "RFP4/collider_app/src/core.rs",
+    "bytes": 4006,
+    "sha256": "f7abcc4c160abb9ff3d6692fb4735bc515817b77b459fd3135c460f21ebeeb4e"
+  },
+  {
+    "path": "RFP4/collider_app/src/experiment.rs",
+    "bytes": 1183,
+    "sha256": "626cd2b535b9f99136cd28912c8f705600d7b2f3e83fedaaeb58c6514953bbd4"
+  },
+  {
+    "path": "RFP4/collider_app/src/main.rs",
+    "bytes": 266,
+    "sha256": "d372feaae0fcf3e757f4f9e611eab8de98ea24000865b68ca05615e8fa6f61ee"
+  },
+  {
+    "path": "RFP4/collider_app/src/types.rs",
+    "bytes": 144,
+    "sha256": "7bd3c2be472fef652be54335e0c1e2c2d8e33891039954f1b67b8e6ecc3965b6"
+  },
+  {
+    "path": "RFP4/collider_app/src/ui.rs",
+    "bytes": 4807,
+    "sha256": "53a794208b0f5910a90692480aa0e6bfaf498d41c3756c394b8a0b7f6788bbb1"
+  },
+  {
+    "path": "RFP4/sefirot_rfp4/swift_project_dump.txt.gz",
+    "bytes": 979931,
+    "sha256": "ac567e65ae16924e91d2a8db72cba49dca591cd67dd34a48b9b66be0b7eefff9",
+    "original_path": "RFP4/sefirot_rfp4/swift_project_dump.txt",
+    "original_bytes": 252547458,
+    "original_sha256": "65d97047918d946fe75ad7b8f64bc3d3cd1b0b1de51d0426cc64ec0559cee49c"
+  }
+]

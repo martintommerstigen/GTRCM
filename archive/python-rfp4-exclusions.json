@@ -1,0 +1,98 @@
+[
+  {
+    "path": "Pythonscripts/__pycache__",
+    "reason": "local cache, build output or metadata"
+  },
+  {
+    "path": "Pythonscripts/.DS_Store",
+    "reason": "macOS metadata"
+  },
+  {
+    "path": "RFP4/.DS_Store",
+    "reason": "macOS metadata"
+  },
+  {
+    "path": "RFP4/McRusty/target",
+    "reason": "local cache, build output or metadata"
+  },
+  {
+    "path": "RFP4/McRusty/.git",
+    "reason": "local cache, build output or metadata"
+  },
+  {
+    "path": "RFP4/McRusty/.DS_Store",
+    "reason": "macOS metadata"
+  },
+  {
+    "path": "RFP4/McRusty/src/.DS_Store",
+    "reason": "macOS metadata"
+  },
+  {
+    "path": "RFP4/sefirot_rfp4/target",
+    "reason": "local cache, build output or metadata"
+  },
+  {
+    "path": "RFP4/sefirot_rfp4/.git",
+    "reason": "local cache, build output or metadata"
+  },
+  {
+    "path": "RFP4/sefirot_rfp4/.DS_Store",
+    "reason": "macOS metadata"
+  },
+  {
+    "path": "RFP4/sefirot_rfp4/src/.DS_Store",
+    "reason": "macOS metadata"
+  },
+  {
+    "path": "RFP4/RoRa-Launcher/.DS_Store",
+    "reason": "macOS metadata"
+  },
+  {
+    "path": "RFP4/RFPObserver/.git",
+    "reason": "local cache, build output or metadata"
+  },
+  {
+    "path": "RFP4/RFPObserver/.DS_Store",
+    "reason": "macOS metadata"
+  },
+  {
+    "path": "RFP4/RFPObserver/RFPObserver.xcodeproj/xcuserdata",
+    "reason": "local cache, build output or metadata"
+  },
+  {
+    "path": "RFP4/RFPObserver/RFPObserver.xcodeproj/project.xcworkspace/xcuserdata",
+    "reason": "local cache, build output or metadata"
+  },
+  {
+    "path": "RFP4/tor_rfp4/target",
+    "reason": "local cache, build output or metadata"
+  },
+  {
+    "path": "RFP4/tor_rfp4/.git",
+    "reason": "local cache, build output or metadata"
+  },
+  {
+    "path": "RFP4/tor_rfp4/.DS_Store",
+    "reason": "macOS metadata"
+  },
+  {
+    "path": "RFP4/tor_rfp4/src/.DS_Store",
+    "reason": "macOS metadata"
+  },
+  {
+    "path": "RFP4/collider_app/target",
+    "reason": "local cache, build output or metadata"
+  },
+  {
+    "path": "RFP4/collider_app/.git",
+    "reason": "local cache, build output or metadata"
+  },
+  {
+    "path": "RFP4/collider_app/.DS_Store",
+    "reason": "macOS metadata"
+  },
+  {
+    "path": "RFP4/collider_app/src/.DS_Store",
+    "reason": "macOS metadata"
+  }
+]

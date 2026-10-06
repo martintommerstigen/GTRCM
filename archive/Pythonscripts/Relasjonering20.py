@@ -1,0 +1,131 @@
+# Relasjonering_param_test.py
+
+import numpy as np
+import matplotlib.pyplot as plt
+
+np.random.seed(42)
+
+# -------------------------------
+# SYSTEMS
+# -------------------------------
+
+n = 400
+x = np.linspace(0, 10, n)
+
+def generate_systems(x):
+    systems = []
+
+    # Chaos
+    chaos = np.zeros(len(x))
+    r = 3.9
+    chaos[0] = 0.5
+    for i in range(1, len(x)):
+        chaos[i] = r * chaos[i-1] * (1 - chaos[i-1])
+    systems.append((chaos, "Chaos"))
+
+    # Discontinuous
+    step = np.where(x < 5, 1.0, 3.0)
+    spikes = step.astype(float)
+    spikes[::20] += np.random.uniform(-3, 3, len(spikes[::20]))
+    systems.append((spikes, "Discontinuous"))
+
+    # Random walk
+    rw = np.cumsum(np.random.normal(0, 1, len(x)))
+    systems.append((rw, "RandomWalk"))
+
+    # Noise
+    noise = np.random.normal(0, 1, len(x))
+    systems.append((noise, "Noise"))
+
+    return systems
+
+systems = generate_systems(x)
+
+# -------------------------------
+# MEASUREMENTS
+# -------------------------------
+
+def coherence(x):
+    return 1.0 / (1.0 + 1.5 * x)
+
+def local(true, x):
+    c = coherence(x)
+    return true + np.random.normal(0, 1/(c+1e-6), len(x))
+
+def global_(true, x):
+    c = coherence(x)
+    distortion = 1 + 0.3*(1-c)**2
+    return true * distortion + np.random.normal(0, 2/(c+1e-6), len(x))
+
+# -------------------------------
+# PIPELINE
+# -------------------------------
+
+def pipeline(true, x):
+    l = local(true, x)
+    g = global_(true, x)
+    y = (g - true) - (l - true)
+    y = (y - np.mean(y)) / (np.std(y)+1e-8)
+    return y
+
+# -------------------------------
+# ALIGNMENT
+# -------------------------------
+
+def align(a, b):
+    scale = np.std(b) / (np.std(a)+1e-8)
+    shift = np.mean(b) - scale * np.mean(a)
+    return scale, shift
+
+# -------------------------------
+# RUN MULTIPLE TIMES
+# -------------------------------
+
+runs = 50
+
+results = {name: [] for _, name in systems}
+
+for _ in range(runs):
+
+    curves = {}
+    for true, name in systems:
+        curves[name] = pipeline(true, x)
+
+    ref = curves["Chaos"]
+
+    for name in curves:
+        a, b = align(curves[name], ref)
+        results[name].append((a, b))
+
+# -------------------------------
+# ANALYSIS
+# -------------------------------
+
+print("\n--- PARAMETER STABILITY ---")
+
+for name in results:
+    params = np.array(results[name])
+    a_vals = params[:,0]
+    b_vals = params[:,1]
+
+    print(f"\n{name}")
+    print(f"a mean: {np.mean(a_vals):.3f} | std: {np.std(a_vals):.3f}")
+    print(f"b mean: {np.mean(b_vals):.3f} | std: {np.std(b_vals):.3f}")
+
+# -------------------------------
+# VISUALIZATION
+# -------------------------------
+
+plt.figure(figsize=(10,4))
+
+for name in results:
+    params = np.array(results[name])
+    plt.scatter(params[:,0], params[:,1], label=name, alpha=0.6)
+
+plt.xlabel("Scale (a)")
+plt.ylabel("Shift (b)")
+plt.title("Alignment parameter space")
+plt.legend()
+plt.grid()
+
+plt.show()

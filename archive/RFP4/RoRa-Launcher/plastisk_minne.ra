@@ -1,0 +1,120 @@
+# GTRCM RELATIONAL APP - VERSION: PLASTISK MINNE (v3.2)
+# Arkitektur: Kontinuerlig spektral dekomponering og assosiativ operator-fusjon
+# Fjerner den kunstige grensen på maksimalt antall minner.
+
+import torch
+import time
+import math
+
+class GTRCMAutonomousMemory:
+    def __init__(self, label, operator_matrix):
+        self.label = label
+        self.operator = operator_matrix.detach().clone()
+        self.timestamp = time.time()
+
+    def get_density(self):
+        rho = torch.matmul(self.operator, self.operator.conj().T)
+        return rho / (torch.real(torch.trace(rho)) + 1e-12)
+
+
+class RelationalApplication(torch.nn.Module):
+    """
+    GTRCM Relational App (.ra) - PLASTISK UTGAVE v3.2
+    Tilpasset Launcheren med dynamisk dimensjon (capacity_N).
+    Uendelig minnekapasitet via kontinuerlig operator-fusjon i stedet for lister.
+    """
+    def __init__(self, capacity_N=64):
+        super(RelationalApplication, self).__init__()
+        self.N = capacity_N
+        
+        # Systemets grunnleggende tilstandskoeffisient (selve organismens kjerne-operator)
+        raw_mat = torch.randn(self.N, self.N, dtype=torch.complex64) * 0.1
+        diag_mask = torch.eye(self.N, dtype=torch.complex64) * 0.4
+        self.chi = torch.nn.Parameter(raw_mat + diag_mask)
+        
+        # Plastisitetsparametere for det kontinuerlige minnet
+        self.long_term_memory = {}  # Beholdes som ordbok for bakoverkompatibilitet med .ro
+        self.modular_time = 0
+        self.baseline_gap = 0.01
+        
+        self.laringstakt = 0.08      # Alfa: Hvor dypt nye inntrykk preger landskapet
+        self.konsolidering = 0.92    # Beta: Hvor godt eksisterende strukturer bevares
+        self.assosiativ_vekt = 0.25  # Styrken på gjenkallingsfluksen ved kjente resonanser
+        
+        self._burn_in_coherence()
+
+    def measure_density(self):
+        """Genererer og normaliserer nåværende tetthetsmatrise for observatører."""
+        rho = torch.matmul(self.chi, self.chi.conj().T)
+        return rho / (torch.real(torch.trace(rho)) + 1e-12)
+
+    def get_density(self):
+        """Fallback-metode for eldre observatører/launchere."""
+        return self.measure_density()
+
+    def _burn_in_coherence(self):
+        for _ in range(300):
+            product = torch.eye(self.N, dtype=torch.complex64)
+            for _ in range(3): 
+                product = torch.matmul(product, self.chi)
+            lambda_s = torch.trace(product) / self.N
+            with torch.no_grad():
+                self.chi.copy_((self.chi * torch.exp(1j * torch.angle(lambda_s)) * 0.96) + (torch.eye(self.N, dtype=torch.complex64) * 0.004))
+            with torch.no_grad():
+                norm = torch.norm(self.chi)
+                if norm > 1e-8: 
+                    self.chi.copy_(self.chi / norm)
+                    
+        rho_cpu = self.measure_density().detach()
+        sorted_e = torch.sort(torch.real(torch.linalg.eigvalsh(rho_cpu)))[0]
+        self.baseline_gap = (sorted_e[1] - sorted_e[0]).item()
+        self.long_term_memory["Ur_Erfaring_Koherens"] = GTRCMAutonomousMemory("Ur_Erfaring_Koherens", self.chi)
+
+    def read_hardware_sensor(self):
+        t_raw = time.time()
+        fractional_part = t_raw - math.floor(t_raw)
+        
+        sensor_wave = torch.ones(self.N, self.N, dtype=torch.complex64) * (fractional_part * 2j * math.pi)
+        noise_mask = torch.randn(self.N, self.N, dtype=torch.complex64) * 0.05
+        
+        rho_sensor = torch.matmul(sensor_wave + noise_mask, (sensor_wave + noise_mask).conj().T)
+        rho_sensor /= (torch.real(torch.trace(rho_sensor)) + 1e-12)
+        
+        strength = 0.02 if fractional_part < 0.5 else 0.35
+        return rho_sensor, strength
+
+    def step(self, env_flux_matrix=None, env_strength=None):
+        """
+        Kjører en takt i det plastiske minnet: Bygger nye inntrykk rett oppå gamle,
+        forsterker kjente baner (lære å gå), eller tvinger frem assosiativ flukt.
+        """
+        self.modular_time += 1
+        
+        if env_flux_matrix is None:
+            env_flux_matrix, env_strength = self.read_hardware_sensor()
+        
+        # 1. Mål resonansen (overlappingen) mellom nuet og organismens tilstand
+        rho_live = self.measure_density()
+        resonans = torch.real(torch.trace(torch.matmul(rho_live.detach(), env_flux_matrix))).item()
+        
+        # 2. Plastisk modulasjon ("Brown Eyed Girl"-effekten)
+        if resonans > 0.75:
+            # Assosiativ aktivering: Hvis inntrykket trigger et kjent mønster,
+            # økes læringstakten dynamisk for å brenne sporet dypere (forsterke minnet)
+            dynamisk_laring = self.laringstakt * (1.0 + self.assosiativ_vekt)
+        else:
+            dynamisk_laring = self.laringstakt
+            
+        # 3. Operatormatrisen skrives kontinuerlig om (Fusjonsligningen)
+        # Ingen tabeller, ingen sletting. Minnet ER selve krumningen i chi.
+        with torch.no_grad():
+            self.chi.copy_((self.konsolidering * self.chi) + (dynamisk_laring * env_flux_matrix))
+            
+            # Bevarer koherens og normaliserer for å beskytte det metabolske budsjettet
+            product = torch.eye(self.N, dtype=torch.complex64)
+            for _ in range(3): 
+                product = torch.matmul(product, self.chi)
+            self.chi.copy_(self.chi * torch.exp(1j * torch.angle(torch.trace(product) / self.N)))
+            norm = torch.norm(self.chi)
+            if norm > 1e-8: 
+                self.chi.copy_(self.chi / norm)
