@@ -1,0 +1,2767 @@
+[
+  {
+    "path": "archive/525/GTRCM/525v3/525/525.xcodeproj/project.pbxproj",
+    "bytes": 22403,
+    "sha256": "4c0bcaad2fdeeb48e45c27c0f8a3bb5ae6ae84bd18418673e63baf445036a04d"
+  },
+  {
+    "path": "archive/525/GTRCM/525v3/525/525.xcodeproj/project.xcworkspace/contents.xcworkspacedata",
+    "bytes": 135,
+    "sha256": "7f3b00b5c3fdb45242d7b87e1e5c4e25d1fa8129a16c94295ecc4e8ea2235c5f"
+  },
+  {
+    "path": "archive/525/GTRCM/525v3/525/525.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved",
+    "bytes": 388,
+    "sha256": "9e039091c381276e2d8715f8204b2eda659ff506dca5688905ae2fbe35a53c6a"
+  },
+  {
+    "path": "archive/525/GTRCM/525v3/525/525Tests/_25Tests.swift",
+    "bytes": 272,
+    "sha256": "08e0c15db8778ad4baba6619901771a43cd1f62425f1ca1ff3a1ad3cb96b1b99"
+  },
+  {
+    "path": "archive/525/GTRCM/525v3/525/525UITests/_25UITests.swift",
+    "bytes": 1403,
+    "sha256": "15513b3e1ff37ec46871f52ec6e7a0c410e5c863d7d474297774c6e72548671b"
+  },
+  {
+    "path": "archive/525/GTRCM/525v3/525/525UITests/_25UITestsLaunchTests.swift",
+    "bytes": 816,
+    "sha256": "ef718de33b0c2f8fc8fb4158214a5e9d3a430d9ae04d82821af863971c99c9c4"
+  },
+  {
+    "path": "archive/525/GTRCM/525v3/525/525/_25App.swift",
+    "bytes": 703,
+    "sha256": "5cc36a14e1ac3d9ffda323697f5cd23b3fc3d9fd186547fb9c3e18f1fdf87a9f"
+  },
+  {
+    "path": "archive/525/GTRCM/525v3/525/525/Item.swift",
+    "bytes": 246,
+    "sha256": "4bab97e8ffd30bd9a950e4e310d4f2729c151115ed3643ff3830be644e5a8ee8"
+  },
+  {
+    "path": "archive/525/GTRCM/525v3/525/525/_25.entitlements",
+    "bytes": 322,
+    "sha256": "4fac1e8d6c1678dc0ca36b0711bb8ee505279b72e1a38cbd0f6b5f4f36fb1cd3"
+  },
+  {
+    "path": "archive/525/GTRCM/525v3/525/525/ContentView.swift",
+    "bytes": 2758,
+    "sha256": "f95621c5590c3d0578292c79dec2cbc2d139f0d093f61a651ac84844976cd77c"
+  },
+  {
+    "path": "archive/525/GTRCM/525v3/525/525/Intelligence/LlamaContext.swift",
+    "bytes": 765,
+    "sha256": "a769bb88b70c015f6136927f89d12c3b3ed28f8ddb27fbfdbdb607a8db6d7bd6"
+  },
+  {
+    "path": "archive/525/GTRCM/525v3/525/525/Intelligence/LLMService.swift",
+    "bytes": 943,
+    "sha256": "da9e9b34c3f4a1c9c64b16bbc1472aff44149394d31ff3029c202ec71056aec2"
+  },
+  {
+    "path": "archive/525/GTRCM/525v3/525/525/Assets.xcassets/Contents.json",
+    "bytes": 63,
+    "sha256": "0fd49ba3c3585c709678e0046a821c3c60685ec7063720d30d3a3448be3a208b"
+  },
+  {
+    "path": "archive/525/GTRCM/525v3/525/525/Assets.xcassets/AppIcon.appiconset/Contents.json",
+    "bytes": 1429,
+    "sha256": "040294b5970a6d1d5b5a811e22086092954f6a1f503b38d0fae128bb02b4356a"
+  },
+  {
+    "path": "archive/525/GTRCM/525v3/525/525/Assets.xcassets/AccentColor.colorset/Contents.json",
+    "bytes": 123,
+    "sha256": "9af65086fa30b49252fae1a1225731691de794f7775af74d71befeb507d12b7c"
+  },
+  {
+    "path": "archive/525/GTRCM/525v3/525/525/Preview Content/Preview Assets.xcassets/Contents.json",
+    "bytes": 63,
+    "sha256": "0fd49ba3c3585c709678e0046a821c3c60685ec7063720d30d3a3448be3a208b"
+  },
+  {
+    "path": "archive/525/GTRCM/525.scnd.try/llama-stack-client-swift-main/CODE_OF_CONDUCT.md",
+    "bytes": 3537,
+    "sha256": "b161b3e2ec4712ebf69efc38ef796d2c701a323aac51cf11759d38e9c56c39bd"
+  },
+  {
+    "path": "archive/525/GTRCM/525.scnd.try/llama-stack-client-swift-main/LICENSE",
+    "bytes": 1087,
+    "sha256": "75a2866ac8f79a5fba720d48e7ef61e2964e1c8e14a21275ff588d36c5844ebe"
+  },
+  {
+    "path": "archive/525/GTRCM/525.scnd.try/llama-stack-client-swift-main/.gitmodules",
+    "bytes": 121,
+    "sha256": "c861623381431550ba25cbecf68e623e009cbdf1b22195587f2e90f3d9776a48"
+  },
+  {
+    "path": "archive/525/GTRCM/525.scnd.try/llama-stack-client-swift-main/README.md",
+    "bytes": 4153,
+    "sha256": "33df825ae1dbf109ea4877fd3584f991e07fd3ca73e7979f3466e19409165ce9"
+  },
+  {
+    "path": "archive/525/GTRCM/525.scnd.try/llama-stack-client-swift-main/Package.resolved",
+    "bytes": 2885,
+    "sha256": "b833b0485ec26006354ee8fd0fd1de2d9fe960c3d8123e253e59c6493f09a65a"
+  },
+  {
+    "path": "archive/525/GTRCM/525.scnd.try/llama-stack-client-swift-main/.gitignore",
+    "bytes": 159,
+    "sha256": "835a922c21f2f2c481698793aec2bbcb1f9723889b93f1928be851af9ec2e6f7"
+  },
+  {
+    "path": "archive/525/GTRCM/525.scnd.try/llama-stack-client-swift-main/CONTRIBUTING.md",
+    "bytes": 1282,
+    "sha256": "98f3a80fc4a5a399ad7237fab7bc9ab66091b66eff8ac16c60677bd419ec9ab7"
+  },
+  {
+    "path": "archive/525/GTRCM/525.scnd.try/llama-stack-client-swift-main/Package.swift",
+    "bytes": 1312,
+    "sha256": "aa36d785a16d171daf620df0a8758aaf43d813cb2291932bdbbdf98ca232971f"
+  },
+  {
+    "path": "archive/525/GTRCM/525.scnd.try/llama-stack-client-swift-main/local_inference/LocalInferenceImpl.xcodeproj/project.pbxproj",
+    "bytes": 19524,
+    "sha256": "6cd45c225ca6b3c8f2773e35ad840a3d014a1b3b7bd012bd776774807a538bf8"
+  },
+  {
+    "path": "archive/525/GTRCM/525.scnd.try/llama-stack-client-swift-main/local_inference/LocalInferenceImpl.xcodeproj/project.xcworkspace/contents.xcworkspacedata",
+    "bytes": 135,
+    "sha256": "7f3b00b5c3fdb45242d7b87e1e5c4e25d1fa8129a16c94295ecc4e8ea2235c5f"
+  },
+  {
+    "path": "archive/525/GTRCM/525.scnd.try/llama-stack-client-swift-main/local_inference/LocalInferenceImpl.xcodeproj/project.xcworkspace/xcshareddata/IDEWorkspaceChecks.plist",
+    "bytes": 238,
+    "sha256": "dfa0f9bb85b95ccba9c6811adadf8cb407fb5d52088e89db83ebc308ec448542"
+  },
+  {
+    "path": "archive/525/GTRCM/525.scnd.try/llama-stack-client-swift-main/local_inference/LocalInferenceImpl/LocalInference.swift",
+    "bytes": 6564,
+    "sha256": "2854614d6816e563f2f6142a4fa5d5180f9057c830c32c3a571d1d4353c3a8c7"
+  },
+  {
+    "path": "archive/525/GTRCM/525.scnd.try/llama-stack-client-swift-main/local_inference/LocalInferenceImpl/LocalInference.h",
+    "bytes": 394,
+    "sha256": "628818804c98624adfa1fd5da52cc74ef7d07479256409347f7b32315fc366c9"
+  },
+  {
+    "path": "archive/525/GTRCM/525.scnd.try/llama-stack-client-swift-main/local_inference/LocalInferenceImpl/SystemPrompts.swift",
+    "bytes": 2879,
+    "sha256": "af57140c9d553e11d2d34a9bd475a625118ce32f3f37172c314ca644c8dcf662"
+  },
+  {
+    "path": "archive/525/GTRCM/525.scnd.try/llama-stack-client-swift-main/local_inference/LocalInferenceImpl/Parsing.swift",
+    "bytes": 7345,
+    "sha256": "1ae9c9533d03caa30ef7ebfabd3a0120ff3843843c4234d781ad3be1a0907fe9"
+  },
+  {
+    "path": "archive/525/GTRCM/525.scnd.try/llama-stack-client-swift-main/local_inference/LocalInferenceImpl/PromptTemplate.swift",
+    "bytes": 268,
+    "sha256": "33dd470f61392a2290d7b849a2bf9a992fa01f5536330e47b9daa93c77ca65e7"
+  },
+  {
+    "path": "archive/525/GTRCM/525.scnd.try/llama-stack-client-swift-main/Tests/LlamaStackClientTests/LlamaStackClientTests.swift",
+    "bytes": 369,
+    "sha256": "49fb65b7010793e69d9779bb0005cdff93f586a87711238a3a8bc88f33fc22cb"
+  },
+  {
+    "path": "archive/525/GTRCM/525.scnd.try/llama-stack-client-swift-main/examples/ios_quick_demo/README.md",
+    "bytes": 7024,
+    "sha256": "54f552be546bb8053dccd4be5a9057b87e5fde795f9ce1e9dab0fc436d00752e"
+  },
+  {
+    "path": "archive/525/GTRCM/525.scnd.try/llama-stack-client-swift-main/examples/ios_quick_demo/ios2.png",
+    "bytes": 145912,
+    "sha256": "957f4b3214d6202a520c25ac2832ff76ce5a3c8b7db85bc09a86ee27c9004569"
+  },
+  {
+    "path": "archive/525/GTRCM/525.scnd.try/llama-stack-client-swift-main/examples/ios_quick_demo/ios1.png",
+    "bytes": 137650,
+    "sha256": "b4f304359a9cb04751354256be34893407707306410d059897f23eb0e3ca09f4"
+  },
+  {
+    "path": "archive/525/GTRCM/525.scnd.try/llama-stack-client-swift-main/examples/ios_quick_demo/iOSQuickDemo/iOSQuickDemo/ContentView.swift",
+    "bytes": 7093,
+    "sha256": "048a70be0b76105d170975b85a80ce9c6eef7d2af6d5dafa6682e7b25559e39a"
+  },
+  {
+    "path": "archive/525/GTRCM/525.scnd.try/llama-stack-client-swift-main/examples/ios_quick_demo/iOSQuickDemo/iOSQuickDemo/iOSQuickDemoApp.swift",
+    "bytes": 366,
+    "sha256": "4a26530c04a4a633a92e289f24720202a08de2a384009eb6ca933cca968ab795"
+  },
+  {
+    "path": "archive/525/GTRCM/525.scnd.try/llama-stack-client-swift-main/examples/ios_quick_demo/iOSQuickDemo/iOSQuickDemo/Info.plist",
+    "bytes": 286,
+    "sha256": "d33d3d965c3805fb31aadaf7e3ec5b12a1fe0d675f8d316f473fdddf8248f61e"
+  },
+  {
+    "path": "archive/525/GTRCM/525.scnd.try/llama-stack-client-swift-main/examples/ios_quick_demo/iOSQuickDemo/iOSQuickDemo/Assets.xcassets/Contents.json",
+    "bytes": 63,
+    "sha256": "0fd49ba3c3585c709678e0046a821c3c60685ec7063720d30d3a3448be3a208b"
+  },
+  {
+    "path": "archive/525/GTRCM/525.scnd.try/llama-stack-client-swift-main/examples/ios_quick_demo/iOSQuickDemo/iOSQuickDemo/Assets.xcassets/AppIcon.appiconset/Contents.json",
+    "bytes": 607,
+    "sha256": "d776cfae1b33325f70befa1b0fc5e5420c660655603409e8588d94fd8fc6e112"
+  },
+  {
+    "path": "archive/525/GTRCM/525.scnd.try/llama-stack-client-swift-main/examples/ios_quick_demo/iOSQuickDemo/iOSQuickDemo/Assets.xcassets/AccentColor.colorset/Contents.json",
+    "bytes": 123,
+    "sha256": "9af65086fa30b49252fae1a1225731691de794f7775af74d71befeb507d12b7c"
+  },
+  {
+    "path": "archive/525/GTRCM/525.scnd.try/llama-stack-client-swift-main/examples/ios_quick_demo/iOSQuickDemo/iOSQuickDemo/Preview Content/Preview Assets.xcassets/Contents.json",
+    "bytes": 63,
+    "sha256": "0fd49ba3c3585c709678e0046a821c3c60685ec7063720d30d3a3448be3a208b"
+  },
+  {
+    "path": "archive/525/GTRCM/525.scnd.try/llama-stack-client-swift-main/examples/ios_quick_demo/iOSQuickDemo/iOSQuickDemo.xcodeproj/project.pbxproj",
+    "bytes": 17237,
+    "sha256": "3894af2bd85b4a2ac3c639fa68ff4feecf9a1bc938136bf74b4b8344410e7d4d"
+  },
+  {
+    "path": "archive/525/GTRCM/525.scnd.try/llama-stack-client-swift-main/examples/ios_quick_demo/iOSQuickDemo/iOSQuickDemo.xcodeproj/project.xcworkspace/contents.xcworkspacedata",
+    "bytes": 135,
+    "sha256": "7f3b00b5c3fdb45242d7b87e1e5c4e25d1fa8129a16c94295ecc4e8ea2235c5f"
+  },
+  {
+    "path": "archive/525/GTRCM/525.scnd.try/llama-stack-client-swift-main/examples/ios_calendar_assistant/README.md",
+    "bytes": 7101,
+    "sha256": "4ec16635ef5305142789c01bbce10d602c29d62fbd01035aa544dadbfde48a28"
+  },
+  {
+    "path": "archive/525/GTRCM/525.scnd.try/llama-stack-client-swift-main/examples/ios_calendar_assistant/iOSCalendarAssistantWithLocalInf.xcodeproj/project.pbxproj",
+    "bytes": 20150,
+    "sha256": "8dba2672121c85bac9ab357471a52cedcbbfc988f1c02eff8bd28e2d95f33546"
+  },
+  {
+    "path": "archive/525/GTRCM/525.scnd.try/llama-stack-client-swift-main/examples/ios_calendar_assistant/iOSCalendarAssistantWithLocalInf.xcodeproj/project.xcworkspace/contents.xcworkspacedata",
+    "bytes": 135,
+    "sha256": "7f3b00b5c3fdb45242d7b87e1e5c4e25d1fa8129a16c94295ecc4e8ea2235c5f"
+  },
+  {
+    "path": "archive/525/GTRCM/525.scnd.try/llama-stack-client-swift-main/examples/ios_calendar_assistant/iOSCalendarAssistantWithLocalInf.xcodeproj/project.xcworkspace/xcshareddata/IDEWorkspaceChecks.plist",
+    "bytes": 238,
+    "sha256": "dfa0f9bb85b95ccba9c6811adadf8cb407fb5d52088e89db83ebc308ec448542"
+  },
+  {
+    "path": "archive/525/GTRCM/525.scnd.try/llama-stack-client-swift-main/examples/ios_calendar_assistant/iOSCalendarAssistant/MessageListView.swift",
+    "bytes": 3078,
+    "sha256": "34f9b13bf59bfc776d1b7a44420973a931640c3c0d64ff8e98438a1ba4f7861a"
+  },
+  {
+    "path": "archive/525/GTRCM/525.scnd.try/llama-stack-client-swift-main/examples/ios_calendar_assistant/iOSCalendarAssistant/iOSCalendarAssistantApp.swift",
+    "bytes": 152,
+    "sha256": "a0e03a747592986940bed4dcf92378c8e959aa87796b52cf061aec46cf256380"
+  },
+  {
+    "path": "archive/525/GTRCM/525.scnd.try/llama-stack-client-swift-main/examples/ios_calendar_assistant/iOSCalendarAssistant/Message.swift",
+    "bytes": 552,
+    "sha256": "20ebf0ca314af7c8b40ebc452e3ddecb06d15f49da4a08b63aec99228820a5b7"
+  },
+  {
+    "path": "archive/525/GTRCM/525.scnd.try/llama-stack-client-swift-main/examples/ios_calendar_assistant/iOSCalendarAssistant/EventEditView.swift",
+    "bytes": 994,
+    "sha256": "f75a54b66e3e5e6f2d15203457f4fcffacf779ce18fef0ad052aee7aacb06d8e"
+  },
+  {
+    "path": "archive/525/GTRCM/525.scnd.try/llama-stack-client-swift-main/examples/ios_calendar_assistant/iOSCalendarAssistant/ContentView.swift",
+    "bytes": 10552,
+    "sha256": "c171cf1ff5a693318dd036d6caa5eab39744c27652d6dd8e293718e58f6de2fe"
+  },
+  {
+    "path": "archive/525/GTRCM/525.scnd.try/llama-stack-client-swift-main/examples/ios_calendar_assistant/iOSCalendarAssistant/Info.plist",
+    "bytes": 396,
+    "sha256": "97d6775eeadccacd8db60c6be0d220159577d40fe32928c2ffbc6d1ef6aab8ac"
+  },
+  {
+    "path": "archive/525/GTRCM/525.scnd.try/llama-stack-client-swift-main/examples/ios_calendar_assistant/iOSCalendarAssistant/MessageView.swift",
+    "bytes": 2728,
+    "sha256": "b398b97de1984fc124d34ed93cf92239367c33c41b6804754d91f4da2eae5adc"
+  },
+  {
+    "path": "archive/525/GTRCM/525.scnd.try/llama-stack-client-swift-main/examples/ios_calendar_assistant/iOSCalendarAssistant/Assets.xcassets/Contents.json",
+    "bytes": 63,
+    "sha256": "0fd49ba3c3585c709678e0046a821c3c60685ec7063720d30d3a3448be3a208b"
+  },
+  {
+    "path": "archive/525/GTRCM/525.scnd.try/llama-stack-client-swift-main/examples/ios_calendar_assistant/iOSCalendarAssistant/Assets.xcassets/AppIcon.appiconset/Contents.json",
+    "bytes": 177,
+    "sha256": "554c06afb2bf81e3af423161e55281ea25575759a2d2d8c63229d4981d89bd0b"
+  },
+  {
+    "path": "archive/525/GTRCM/525.scnd.try/llama-stack-client-swift-main/examples/ios_calendar_assistant/iOSCalendarAssistant/Assets.xcassets/AccentColor.colorset/Contents.json",
+    "bytes": 123,
+    "sha256": "9af65086fa30b49252fae1a1225731691de794f7775af74d71befeb507d12b7c"
+  },
+  {
+    "path": "archive/525/GTRCM/525.scnd.try/llama-stack-client-swift-main/examples/ios_calendar_assistant/iOSCalendarAssistant/Preview Content/Preview Assets.xcassets/Contents.json",
+    "bytes": 63,
+    "sha256": "0fd49ba3c3585c709678e0046a821c3c60685ec7063720d30d3a3448be3a208b"
+  },
+  {
+    "path": "archive/525/GTRCM/525.scnd.try/llama-stack-client-swift-main/examples/ios_calendar_assistant/iOSCalendarAssistant.xcodeproj/project.pbxproj",
+    "bytes": 17067,
+    "sha256": "7342fbe912fe091e41a035060befb33fe970ab8c9c4724b24ff9731d4523c3df"
+  },
+  {
+    "path": "archive/525/GTRCM/525.scnd.try/llama-stack-client-swift-main/examples/ios_calendar_assistant/iOSCalendarAssistant.xcodeproj/project.xcworkspace/contents.xcworkspacedata",
+    "bytes": 135,
+    "sha256": "7f3b00b5c3fdb45242d7b87e1e5c4e25d1fa8129a16c94295ecc4e8ea2235c5f"
+  },
+  {
+    "path": "archive/525/GTRCM/525.scnd.try/llama-stack-client-swift-main/examples/ios_calendar_assistant/iOSCalendarAssistant.xcodeproj/project.xcworkspace/xcshareddata/IDEWorkspaceChecks.plist",
+    "bytes": 238,
+    "sha256": "dfa0f9bb85b95ccba9c6811adadf8cb407fb5d52088e89db83ebc308ec448542"
+  },
+  {
+    "path": "archive/525/GTRCM/525.scnd.try/llama-stack-client-swift-main/examples/ios_calendar_assistant/iOSCalendarAssistantWithLocalInf/MessageListView.swift",
+    "bytes": 3078,
+    "sha256": "34f9b13bf59bfc776d1b7a44420973a931640c3c0d64ff8e98438a1ba4f7861a"
+  },
+  {
+    "path": "archive/525/GTRCM/525.scnd.try/llama-stack-client-swift-main/examples/ios_calendar_assistant/iOSCalendarAssistantWithLocalInf/iOSCalendarAssistantApp.swift",
+    "bytes": 152,
+    "sha256": "a0e03a747592986940bed4dcf92378c8e959aa87796b52cf061aec46cf256380"
+  },
+  {
+    "path": "archive/525/GTRCM/525.scnd.try/llama-stack-client-swift-main/examples/ios_calendar_assistant/iOSCalendarAssistantWithLocalInf/Message.swift",
+    "bytes": 552,
+    "sha256": "20ebf0ca314af7c8b40ebc452e3ddecb06d15f49da4a08b63aec99228820a5b7"
+  },
+  {
+    "path": "archive/525/GTRCM/525.scnd.try/llama-stack-client-swift-main/examples/ios_calendar_assistant/iOSCalendarAssistantWithLocalInf/EventEditView.swift",
+    "bytes": 994,
+    "sha256": "f75a54b66e3e5e6f2d15203457f4fcffacf779ce18fef0ad052aee7aacb06d8e"
+  },
+  {
+    "path": "archive/525/GTRCM/525.scnd.try/llama-stack-client-swift-main/examples/ios_calendar_assistant/iOSCalendarAssistantWithLocalInf/ContentView.swift",
+    "bytes": 11181,
+    "sha256": "32c85dde34b6783f2a13addab98241ac027400be50ef58702e2cbb29390e36f2"
+  },
+  {
+    "path": "archive/525/GTRCM/525.scnd.try/llama-stack-client-swift-main/examples/ios_calendar_assistant/iOSCalendarAssistantWithLocalInf/MessageView.swift",
+    "bytes": 2728,
+    "sha256": "b398b97de1984fc124d34ed93cf92239367c33c41b6804754d91f4da2eae5adc"
+  },
+  {
+    "path": "archive/525/GTRCM/525.scnd.try/llama-stack-client-swift-main/examples/ios_calendar_assistant/iOSCalendarAssistantWithLocalInf/Assets.xcassets/Contents.json",
+    "bytes": 63,
+    "sha256": "0fd49ba3c3585c709678e0046a821c3c60685ec7063720d30d3a3448be3a208b"
+  },
+  {
+    "path": "archive/525/GTRCM/525.scnd.try/llama-stack-client-swift-main/examples/ios_calendar_assistant/iOSCalendarAssistantWithLocalInf/Assets.xcassets/AppIcon.appiconset/Contents.json",
+    "bytes": 177,
+    "sha256": "554c06afb2bf81e3af423161e55281ea25575759a2d2d8c63229d4981d89bd0b"
+  },
+  {
+    "path": "archive/525/GTRCM/525.scnd.try/llama-stack-client-swift-main/examples/ios_calendar_assistant/iOSCalendarAssistantWithLocalInf/Assets.xcassets/AccentColor.colorset/Contents.json",
+    "bytes": 123,
+    "sha256": "9af65086fa30b49252fae1a1225731691de794f7775af74d71befeb507d12b7c"
+  },
+  {
+    "path": "archive/525/GTRCM/525.scnd.try/llama-stack-client-swift-main/examples/ios_calendar_assistant/iOSCalendarAssistantWithLocalInf/Preview Content/Preview Assets.xcassets/Contents.json",
+    "bytes": 63,
+    "sha256": "0fd49ba3c3585c709678e0046a821c3c60685ec7063720d30d3a3448be3a208b"
+  },
+  {
+    "path": "archive/525/GTRCM/525.scnd.try/llama-stack-client-swift-main/scripts/generate_swift_types.sh",
+    "bytes": 874,
+    "sha256": "3f363d34cd54fb3d723fd0386763c15577721f86f19f60c170b2f2e110ef59bf"
+  },
+  {
+    "path": "archive/525/GTRCM/525.scnd.try/llama-stack-client-swift-main/.github/CODEOWNERS",
+    "bytes": 239,
+    "sha256": "4dc88c5df50c4893cc9bee928b99bb701d2c1a5c982b9231c8deae018135ff03"
+  },
+  {
+    "path": "archive/525/GTRCM/525.scnd.try/llama-stack-client-swift-main/Sources/LlamaStackClient/LlamaStackDistribution.swift",
+    "bytes": 257,
+    "sha256": "40a72a9ddee93064e2560fa2d1a669c6808e90a0b9772db5ed5b194e86b39c82"
+  },
+  {
+    "path": "archive/525/GTRCM/525.scnd.try/llama-stack-client-swift-main/Sources/LlamaStackClient/BearerAuthenticationMiddleware.swift",
+    "bytes": 770,
+    "sha256": "7440074c58690fde9d1c4db8f295979e64785edd5d5f596116ef3acca74900c7"
+  },
+  {
+    "path": "archive/525/GTRCM/525.scnd.try/llama-stack-client-swift-main/Sources/LlamaStackClient/openapi.yaml",
+    "bytes": 215776,
+    "sha256": "ef07acdbb820643c2c0eef44a8cf276059bd5cadaf2a1b0efa99264fe73cae95"
+  },
+  {
+    "path": "archive/525/GTRCM/525.scnd.try/llama-stack-client-swift-main/Sources/LlamaStackClient/ProviderMiddleware.swift",
+    "bytes": 1012,
+    "sha256": "365565701646b39b5edf69f51c392ff12f64b170a4ea5ca167899f497a6a6505"
+  },
+  {
+    "path": "archive/525/GTRCM/525.scnd.try/llama-stack-client-swift-main/Sources/LlamaStackClient/LlamaStack.swift",
+    "bytes": 88,
+    "sha256": "339451ecaae9bf8be6f3201fdb6005d1bc6615686118350cfa965e7df10c6da0"
+  },
+  {
+    "path": "archive/525/GTRCM/525.scnd.try/llama-stack-client-swift-main/Sources/LlamaStackClient/openapi-generator-config.yaml",
+    "bytes": 55,
+    "sha256": "46cd5dc4018bf8c27950548a19208a2cefd25017ca4b07c6c2801bd0b98cef84"
+  },
+  {
+    "path": "archive/525/GTRCM/525.scnd.try/llama-stack-client-swift-main/Sources/LlamaStackClient/Agents/RemoteAgents.swift",
+    "bytes": 4064,
+    "sha256": "09e6b5e4de9fdcb3452a3ba7a0fc2a78d8be2e498131091098dbc821f269df11"
+  },
+  {
+    "path": "archive/525/GTRCM/525.scnd.try/llama-stack-client-swift-main/Sources/LlamaStackClient/Agents/TypeExtensions.swift",
+    "bytes": 3616,
+    "sha256": "b38617193fa11086040a16c8298ca97b9440918ceaa2dbb3fce86ab386b5a0b6"
+  },
+  {
+    "path": "archive/525/GTRCM/525.scnd.try/llama-stack-client-swift-main/Sources/LlamaStackClient/Agents/CustomTools.swift",
+    "bytes": 2073,
+    "sha256": "22342789895066888202396454b292fe29ac83757a6d676efb19c75a70fc6963"
+  },
+  {
+    "path": "archive/525/GTRCM/525.scnd.try/llama-stack-client-swift-main/Sources/LlamaStackClient/Agents/ChatAgent.swift",
+    "bytes": 5138,
+    "sha256": "0f081514d86b5fd58afcc684367bf7eb81ef6b6fa8e75c780ade8dba94322039"
+  },
+  {
+    "path": "archive/525/GTRCM/525.scnd.try/llama-stack-client-swift-main/Sources/LlamaStackClient/Agents/Agents.swift",
+    "bytes": 557,
+    "sha256": "7449d2a6debe6a1e282fe9bc526c73f595061f0a45c7fd5ab4b4b2ba7e2c77ae"
+  },
+  {
+    "path": "archive/525/GTRCM/525.scnd.try/llama-stack-client-swift-main/Sources/LlamaStackClient/Agents/LocalAgents.swift",
+    "bytes": 2588,
+    "sha256": "eb04846e38c4e3357ae5c1c46d35a8425f5e45c320d6ac1230f179b2a18995ca"
+  },
+  {
+    "path": "archive/525/GTRCM/525.scnd.try/llama-stack-client-swift-main/Sources/LlamaStackClient/Inference/Inference.swift",
+    "bytes": 561,
+    "sha256": "b859a4abc3af7f741933698709e7ebc3e8f18935feab18556332201bb72599a0"
+  },
+  {
+    "path": "archive/525/GTRCM/525.scnd.try/llama-stack-client-swift-main/Sources/LlamaStackClient/Inference/RemoteInference.swift",
+    "bytes": 1437,
+    "sha256": "538f0b6d69f9b626dfa947fb7fe188a3b3006df2b8cc55fd02ae62a57eb4121f"
+  },
+  {
+    "path": "archive/525/GTRCM/525.scnd.try/TinyLlama-main/LICENSE",
+    "bytes": 11344,
+    "sha256": "ab89ceca19ca531005699095ca542f982fac92efd82f954f49ac17aa99a37cda"
+  },
+  {
+    "path": "archive/525/GTRCM/525.scnd.try/TinyLlama-main/requirements.txt",
+    "bytes": 711,
+    "sha256": "e48b6815647a378c892dccde4ae274f395dfb01731ca1c2237fd2de5443a64b0"
+  },
+  {
+    "path": "archive/525/GTRCM/525.scnd.try/TinyLlama-main/script.sh",
+    "bytes": 838,
+    "sha256": "0bd47263111325ecb32ff9096d20bffd2b9218eb3b8b35efc1922a879f8dac48"
+  },
+  {
+    "path": "archive/525/GTRCM/525.scnd.try/TinyLlama-main/EVAL.md",
+    "bytes": 4818,
+    "sha256": "57b42ff898254bd7647c5b4db08d538d11a1ddebbebc1a7dedae0b15643d0a8a"
+  },
+  {
+    "path": "archive/525/GTRCM/525.scnd.try/TinyLlama-main/README_zh-CN.md",
+    "bytes": 12899,
+    "sha256": "abc344418eb7edf22d2f036246e976ef32bfc6c940a53e677916bcb6a479acad"
+  },
+  {
+    "path": "archive/525/GTRCM/525.scnd.try/TinyLlama-main/README.md",
+    "bytes": 14113,
+    "sha256": "88ef421fe81171ce3943893ad38502982cd88cc027b2a4a4cf196a20dc9fed2d"
+  },
+  {
+    "path": "archive/525/GTRCM/525.scnd.try/TinyLlama-main/.gitignore",
+    "bytes": 144,
+    "sha256": "85ef20b5d2ee48a45cbb3569262cd15f540c349746ec0e85eba36cad8215e17a"
+  },
+  {
+    "path": "archive/525/GTRCM/525.scnd.try/TinyLlama-main/PRETRAIN.md",
+    "bytes": 2976,
+    "sha256": "e595fe24ac827bf86ba7e90295fc231e3b022b15ea04953bb39dab2e7f4c3744"
+  },
+  {
+    "path": "archive/525/GTRCM/525.scnd.try/TinyLlama-main/speculative_decoding/README.md",
+    "bytes": 4670,
+    "sha256": "a675b299fffb27a586f50457f4570d5f6c7884a89df91cc5251e4706645b972d"
+  },
+  {
+    "path": "archive/525/GTRCM/525.scnd.try/TinyLlama-main/speculative_decoding/instruct_hf_assisted_decoding.py",
+    "bytes": 1386,
+    "sha256": "dd70050f16d5294e1223f8a675b7c5bc14e9b52f4bbece5ac0d99752a5db2ffd"
+  },
+  {
+    "path": "archive/525/GTRCM/525.scnd.try/TinyLlama-main/lit_gpt/rmsnorm.py",
+    "bytes": 23995,
+    "sha256": "e9f9a9d52520158234f378ceeb3cf7aef23bf6d08188b00fe867b0a5f99869a0"
+  },
+  {
+    "path": "archive/525/GTRCM/525.scnd.try/TinyLlama-main/lit_gpt/adapter_v2.py",
+    "bytes": 12807,
+    "sha256": "b241617f8d8f80181bc2cf5f6ad9a7f612b60d71b0240d66390cafd129693e7d"
+  },
+  {
+    "path": "archive/525/GTRCM/525.scnd.try/TinyLlama-main/lit_gpt/config.py",
+    "bytes": 20951,
+    "sha256": "f0a32882144a126bbfd87cbeeb18a136c6137d27c74ec17713324f3f2d4a055e"
+  },
+  {
+    "path": "archive/525/GTRCM/525.scnd.try/TinyLlama-main/lit_gpt/fused_rotary_embedding.py",
+    "bytes": 3021,
+    "sha256": "88836ab848c4a07fe4704a14807b2152b8fccd2101df7eacd1feab62b55c4ffb"
+  },
+  {
+    "path": "archive/525/GTRCM/525.scnd.try/TinyLlama-main/lit_gpt/adapter.py",
+    "bytes": 12122,
+    "sha256": "212c5e3f5a6c9cca524fe9d7cf15e28917fd8bd268b443fe59efa6a2e9019fad"
+  },
+  {
+    "path": "archive/525/GTRCM/525.scnd.try/TinyLlama-main/lit_gpt/speed_monitor.py",
+    "bytes": 20777,
+    "sha256": "a4bc3d8a0f53ddd9fd61860c3ef42df5d1f939ed314c591c9f8cbc963ab287fc"
+  },
+  {
+    "path": "archive/525/GTRCM/525.scnd.try/TinyLlama-main/lit_gpt/__init__.py",
+    "bytes": 808,
+    "sha256": "7489d839bde1fd8bbe6f41432541a3fb3609f30fc8d59f78ec84ab28d8272fca"
+  },
+  {
+    "path": "archive/525/GTRCM/525.scnd.try/TinyLlama-main/lit_gpt/model.py",
+    "bytes": 15495,
+    "sha256": "42e8a2c983a8a4a65bc57e30e52793f1285102b7aa8b1251254436dd01dc6fa8"
+  },
+  {
+    "path": "archive/525/GTRCM/525.scnd.try/TinyLlama-main/lit_gpt/tokenizer.py",
+    "bytes": 2913,
+    "sha256": "5a69922c2a0434bc02d067bd35bb7bf1d63baaf5afb7ca2063dcbf3bf875010e"
+  },
+  {
+    "path": "archive/525/GTRCM/525.scnd.try/TinyLlama-main/lit_gpt/utils.py",
+    "bytes": 19417,
+    "sha256": "1cc148d768f669e6e01fba2a4a5d030fcb23cbde3f97f29b2d6d527f9caab5f7"
+  },
+  {
+    "path": "archive/525/GTRCM/525.scnd.try/TinyLlama-main/lit_gpt/fused_cross_entropy.py",
+    "bytes": 6360,
+    "sha256": "e27ef100df3b60672aaf78a2f412a07578656532547b85607164765fefd16b17"
+  },
+  {
+    "path": "archive/525/GTRCM/525.scnd.try/TinyLlama-main/lit_gpt/packed_dataset.py",
+    "bytes": 7664,
+    "sha256": "821e0665ad54b28b13317061328229df45c1330c923558d8c80230bdd0bdd811"
+  },
+  {
+    "path": "archive/525/GTRCM/525.scnd.try/TinyLlama-main/lit_gpt/lora.py",
+    "bytes": 32101,
+    "sha256": "2a3b3115a6f061cbbad0a7392a0adf722c4a21828e1ad8c0530b47a7a64d89b8"
+  },
+  {
+    "path": "archive/525/GTRCM/525.scnd.try/TinyLlama-main/pretrain/tinyllama.py",
+    "bytes": 14901,
+    "sha256": "727cc18f439f036c8d9c5f871e97d4567208fd961eb19d9c646e2047e86e931b"
+  },
+  {
+    "path": "archive/525/GTRCM/525.scnd.try/TinyLlama-main/pretrain/tinyllama_code.py",
+    "bytes": 15139,
+    "sha256": "80f8528a4e00137480bc90a955cc77c87a8ccbd6f4ee97454734c46109c2effb"
+  },
+  {
+    "path": "archive/525/GTRCM/525.scnd.try/TinyLlama-main/chat_gradio/requirements.txt",
+    "bytes": 47,
+    "sha256": "1c05de4261252a11a03f63720685e4cec9bd02707e1df83072e805b3a896bc04"
+  },
+  {
+    "path": "archive/525/GTRCM/525.scnd.try/TinyLlama-main/chat_gradio/README.md",
+    "bytes": 1060,
+    "sha256": "dd22d49b7c9c0c70d20a16fc2ca96a732142d83a452d74ddea146a74b0c64012"
+  },
+  {
+    "path": "archive/525/GTRCM/525.scnd.try/TinyLlama-main/chat_gradio/app.py",
+    "bytes": 2537,
+    "sha256": "9c22b081a28f5bebe47e8effa8b1a98fd494f8e314d12311db0a7e0a08794b0f"
+  },
+  {
+    "path": "archive/525/GTRCM/525.scnd.try/TinyLlama-main/scripts/prepare_starcoder.py",
+    "bytes": 3297,
+    "sha256": "a035ebf8e2fd68aab435ec59a065a1dbd20ff76f1f1d69266e9b362762c20140"
+  },
+  {
+    "path": "archive/525/GTRCM/525.scnd.try/TinyLlama-main/scripts/convert_lit_checkpoint.py",
+    "bytes": 12612,
+    "sha256": "ec2ad726cb03e9a558493aa824879c6fe8852ebf1c2d01d16c449f3a4e23ab68"
+  },
+  {
+    "path": "archive/525/GTRCM/525.scnd.try/TinyLlama-main/scripts/convert_hf_checkpoint.py",
+    "bytes": 10503,
+    "sha256": "508802000363d9ed9727cd8bdd1f59a6261697778b2c1fecb979d7b594f07c67"
+  },
+  {
+    "path": "archive/525/GTRCM/525.scnd.try/TinyLlama-main/scripts/prepare_slimpajama.py",
+    "bytes": 3297,
+    "sha256": "97cb34bbdca4aefcb1bc7a6ee3d69377223f17aa189a5adb14e5b84a31c77409"
+  },
+  {
+    "path": "archive/525/GTRCM/525.scnd.try/TinyLlama-main/scripts/prepare_redpajama.py",
+    "bytes": 5457,
+    "sha256": "76ba11a287fa76a70d274f02907de6c2d621c74125a8b63f86ce4f48be382b78"
+  },
+  {
+    "path": "archive/525/GTRCM/525.scnd.try/TinyLlama-main/.github/TinyLlama_logo.png",
+    "bytes": 1895133,
+    "sha256": "d766d0c357a4dc1c018f94f2df5b63f7b3ddefac0cf35cc715bd02165a8a9367"
+  },
+  {
+    "path": "archive/525/GTRCM/525.scnd.try/TinyLlama-main/.github/llama2-training.png",
+    "bytes": 173835,
+    "sha256": "965ac64552be70894a09cb175618db9fc4e0f970d971ee57270f181ab6d73c93"
+  },
+  {
+    "path": "archive/525/GTRCM/525.scnd.try/TinyLlama-main/.github/Pythia_saturation.png",
+    "bytes": 262861,
+    "sha256": "06ba587f4ed7d5b67693013f582f2d38290f77325c1199bdf022f5d8c5c794cc"
+  },
+  {
+    "path": "archive/525/GTRCM/525.scnd.try/TinyLlama-main/sft/script.sh",
+    "bytes": 2703,
+    "sha256": "78313f59f9754c196be8bd30fb09c91d0c4c5df418c1e65823984dacf593f28e"
+  },
+  {
+    "path": "archive/525/GTRCM/525.scnd.try/TinyLlama-main/sft/simple_inference.py",
+    "bytes": 657,
+    "sha256": "d6b770ce98c890a34ad18286c5d8e5d81fd7bea154b2ad703b20e185bb384102"
+  },
+  {
+    "path": "archive/525/GTRCM/525.scnd.try/TinyLlama-main/sft/finetune.py",
+    "bytes": 23990,
+    "sha256": "96b20f2b45e87032760bd6b32324da37ed848b1f6f535e8299e743d8aa21c92b"
+  },
+  {
+    "path": "archive/525/GTRCM/525.scnd.try/TinyLlama-main/sft/simple_inference2.py",
+    "bytes": 679,
+    "sha256": "9e02ab29f15ed13457eebf6428e2d9ff73bf5228574bb43a7f6bcd8b84b803b3"
+  },
+  {
+    "path": "archive/525/GTRCM/525.scnd.try/525/-25-Info.plist",
+    "bytes": 313,
+    "sha256": "3c84351bc96dafb33f7280b6420f2aa8b0980fe67d8a56d986cf3fe478dd3dc3"
+  },
+  {
+    "path": "archive/525/GTRCM/525.scnd.try/525/525.xcodeproj/project.pbxproj",
+    "bytes": 23102,
+    "sha256": "f22de0a49112fbb095a5d2952dc5c3a8391e149c14eaa3ca3142ca260025925d"
+  },
+  {
+    "path": "archive/525/GTRCM/525.scnd.try/525/525.xcodeproj/project.xcworkspace/contents.xcworkspacedata",
+    "bytes": 135,
+    "sha256": "7f3b00b5c3fdb45242d7b87e1e5c4e25d1fa8129a16c94295ecc4e8ea2235c5f"
+  },
+  {
+    "path": "archive/525/GTRCM/525.scnd.try/525/525.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved",
+    "bytes": 388,
+    "sha256": "a6902057054efe7e1a12b57329764cd54f8aeecf73a86a4a6a00dc06696894ce"
+  },
+  {
+    "path": "archive/525/GTRCM/525.scnd.try/525/525Tests/_25Tests.swift",
+    "bytes": 272,
+    "sha256": "0a334aa4404db560a0f6a4429d04e76f35425b663010dacc1aa9cae873e4f083"
+  },
+  {
+    "path": "archive/525/GTRCM/525.scnd.try/525/525UITests/_25UITests.swift",
+    "bytes": 1403,
+    "sha256": "6ad3c1b5bddf8f6d460c1243e60857667ab14c0bfa8026864da1f9f983d96b57"
+  },
+  {
+    "path": "archive/525/GTRCM/525.scnd.try/525/525UITests/_25UITestsLaunchTests.swift",
+    "bytes": 816,
+    "sha256": "588ad9dc96b1fe3a9c31a678b70b5db3afff99c05263008f34111d0ac0ba12b9"
+  },
+  {
+    "path": "archive/525/GTRCM/525.scnd.try/525/525/_25App.swift",
+    "bytes": 259,
+    "sha256": "599cf56d76966be75b63542a19edb5ad1af39a08684de31e76dcb7a36416759c"
+  },
+  {
+    "path": "archive/525/GTRCM/525.scnd.try/525/525/_25.entitlements",
+    "bytes": 322,
+    "sha256": "4fac1e8d6c1678dc0ca36b0711bb8ee505279b72e1a38cbd0f6b5f4f36fb1cd3"
+  },
+  {
+    "path": "archive/525/GTRCM/525.scnd.try/525/525/GTRCMCore.swift",
+    "bytes": 582,
+    "sha256": "3f0a69d051c547b102fd3bd474b5ed97ae924571b436cbd8ee50689a5a05a8c8"
+  },
+  {
+    "path": "archive/525/GTRCM/525.scnd.try/525/525/GTRCM_Identity.swift",
+    "bytes": 1406,
+    "sha256": "31e600177c6cf6c7d5d2d73ccb3fa9d915d061e3e3b74e10bb5cafa8fae5e4cf"
+  },
+  {
+    "path": "archive/525/GTRCM/525.scnd.try/525/525/ContentView.swift",
+    "bytes": 2757,
+    "sha256": "397067cf6503f21fe5b7d76db04910d11bfdf27b8e5fb2447af589e495cd14e1"
+  },
+  {
+    "path": "archive/525/GTRCM/525.scnd.try/525/525/Core/NodeNucleus.swift",
+    "bytes": 1786,
+    "sha256": "03a4d0541f25ddb12a6ec4b17836259710aaef3d17a5824c190eda2b12c99223"
+  },
+  {
+    "path": "archive/525/GTRCM/525.scnd.try/525/525/Connectivity/BioMesh.swift",
+    "bytes": 5447,
+    "sha256": "9b0c8e1aa68827854a9e9b1855198d64859b4e50d00c606082e74887f5e3c949"
+  },
+  {
+    "path": "archive/525/GTRCM/525.scnd.try/525/525/Intelligence/LlamaContext.swift",
+    "bytes": 2906,
+    "sha256": "316ad125dd9db907500dc2146e33228202ea68c85bbe29d5768c6623bb6a4f86"
+  },
+  {
+    "path": "archive/525/GTRCM/525.scnd.try/525/525/Intelligence/LLMService.swift",
+    "bytes": 2030,
+    "sha256": "02c8f2312191cd0934260735bdbe4de1c77f82a5b4085a9c0a716431cc7585cc"
+  },
+  {
+    "path": "archive/525/GTRCM/525.scnd.try/525/525/Assets.xcassets/Contents.json",
+    "bytes": 63,
+    "sha256": "0fd49ba3c3585c709678e0046a821c3c60685ec7063720d30d3a3448be3a208b"
+  },
+  {
+    "path": "archive/525/GTRCM/525.scnd.try/525/525/Assets.xcassets/AppIcon.appiconset/Contents.json",
+    "bytes": 1429,
+    "sha256": "040294b5970a6d1d5b5a811e22086092954f6a1f503b38d0fae128bb02b4356a"
+  },
+  {
+    "path": "archive/525/GTRCM/525.scnd.try/525/525/Assets.xcassets/AccentColor.colorset/Contents.json",
+    "bytes": 123,
+    "sha256": "9af65086fa30b49252fae1a1225731691de794f7775af74d71befeb507d12b7c"
+  },
+  {
+    "path": "archive/525/GTRCM/525.scnd.try/525/525/Preview Content/Preview Assets.xcassets/Contents.json",
+    "bytes": 63,
+    "sha256": "0fd49ba3c3585c709678e0046a821c3c60685ec7063720d30d3a3448be3a208b"
+  },
+  {
+    "path": "archive/525/GTRCM/525/525/525.xcodeproj/project.pbxproj",
+    "bytes": 23102,
+    "sha256": "f22de0a49112fbb095a5d2952dc5c3a8391e149c14eaa3ca3142ca260025925d"
+  },
+  {
+    "path": "archive/525/GTRCM/525/525/525.xcodeproj/project.xcworkspace/contents.xcworkspacedata",
+    "bytes": 135,
+    "sha256": "7f3b00b5c3fdb45242d7b87e1e5c4e25d1fa8129a16c94295ecc4e8ea2235c5f"
+  },
+  {
+    "path": "archive/525/GTRCM/525-utløpt-første-forsøk/525.2/LLM.swift-main/Funding.yml",
+    "bytes": 23,
+    "sha256": "6bc9569c4c73f9c637bc0e08e2694f5491fcc55e9b22961d064cf0be1d4140e9"
+  },
+  {
+    "path": "archive/525/GTRCM/525-utløpt-første-forsøk/525.2/LLM.swift-main/LICENSE",
+    "bytes": 1066,
+    "sha256": "a5596f0de5c2b434aa422d0aec051efc4aa12f0083ba956838dd204acdb137a7"
+  },
+  {
+    "path": "archive/525/GTRCM/525-utløpt-første-forsøk/525.2/LLM.swift-main/Screenshot.png",
+    "bytes": 723061,
+    "sha256": "24127d7b374a6f722d5d70fd95d87178f462bd4248fa086eaf8361a0c6456ed6"
+  },
+  {
+    "path": "archive/525/GTRCM/525-utløpt-første-forsøk/525.2/LLM.swift-main/README.md",
+    "bytes": 14493,
+    "sha256": "4b5f4ccbdfbc0c5bc28f6f21a8c3e045fa6ac15c8da24e4a96e41ee6195c5439"
+  },
+  {
+    "path": "archive/525/GTRCM/525-utløpt-første-forsøk/525.2/LLM.swift-main/update.sh",
+    "bytes": 1421,
+    "sha256": "ad187b1e42744b8d65b15c4f1df0d68359956f19bbe20f7c49a8dafb7220fba9"
+  },
+  {
+    "path": "archive/525/GTRCM/525-utløpt-første-forsøk/525.2/LLM.swift-main/LLM.xctestplan",
+    "bytes": 580,
+    "sha256": "69a0b07a9ea6a07a7d9e15c4d0c74af96b1a13da4162f35b926df0a0eef6f498"
+  },
+  {
+    "path": "archive/525/GTRCM/525-utløpt-første-forsøk/525.2/LLM.swift-main/Package.resolved",
+    "bytes": 1163,
+    "sha256": "ee113496d8d9909d195daffc1223268a8c2dade310da5332860c15481399c1da"
+  },
+  {
+    "path": "archive/525/GTRCM/525-utløpt-første-forsøk/525.2/LLM.swift-main/.gitignore",
+    "bytes": 66,
+    "sha256": "0694c74cf1ca81d58db4ff84a21442e9ad98f59e02894fc4e36ee9c1c510ffc8"
+  },
+  {
+    "path": "archive/525/GTRCM/525-utløpt-første-forsøk/525.2/LLM.swift-main/CONTRIBUTING.md",
+    "bytes": 2598,
+    "sha256": "c0987c9276bcb73391985cb9e1657c764c34b4c3e55908558de076ea73e1451c"
+  },
+  {
+    "path": "archive/525/GTRCM/525-utløpt-første-forsøk/525.2/LLM.swift-main/Package.swift",
+    "bytes": 1765,
+    "sha256": "8327b4dc803b3aa885a2fe11aa3990e00f83e69d601f475cc1487e847e7478ee"
+  },
+  {
+    "path": "archive/525/GTRCM/525-utløpt-første-forsøk/525.2/LLM.swift-main/.spi.yml",
+    "bytes": 65,
+    "sha256": "2240b15f7305a9c12cadd05faa9ec45d0fad45b0718e36ba70f9c5eb5e2adcae"
+  },
+  {
+    "path": "archive/525/GTRCM/525-utløpt-første-forsøk/525.2/LLM.swift-main/Tests/LLMTests/LLMTests.swift",
+    "bytes": 29337,
+    "sha256": "b6398e87ab1043e50b7dab941dd446750a383dc3db714fecdb5240af6beff070"
+  },
+  {
+    "path": "archive/525/GTRCM/525-utløpt-første-forsøk/525.2/LLM.swift-main/.github/ISSUE_TEMPLATE/feature_request.md",
+    "bytes": 618,
+    "sha256": "0e743e0e8f7a33eeb451e7405e2f3c1c7e38a68c7b83adc7cd69bea24c1e089f"
+  },
+  {
+    "path": "archive/525/GTRCM/525-utløpt-første-forsøk/525.2/LLM.swift-main/.github/ISSUE_TEMPLATE/bug_report.md",
+    "bytes": 1087,
+    "sha256": "1fb4405296f9e6b6db16c34c19e9ffd86ddf2caf59134581231791be99b037d7"
+  },
+  {
+    "path": "archive/525/GTRCM/525-utløpt-første-forsøk/525.2/LLM.swift-main/Sources/LLM/LLM.swift",
+    "bytes": 71103,
+    "sha256": "de5809f904c728529ccbbd64bc0d7f8637eb83b9e4716aa7173f36f35b9fc7f8"
+  },
+  {
+    "path": "archive/525/GTRCM/525-utløpt-første-forsøk/525.2/LLM.swift-main/Sources/LLM/LLM.docc/LLM.md",
+    "bytes": 1016,
+    "sha256": "2577c6fe8e413295495e8745396b91226962e65c7a5d4a7065a7eb72d8c591bf"
+  },
+  {
+    "path": "archive/525/GTRCM/525-utløpt-første-forsøk/525.2/LLM.swift-main/Sources/LLMMacros/Generatable.swift",
+    "bytes": 358,
+    "sha256": "de8ae7bd57b8d78406bd5f33b96906017699abe531bc46ce50e5bd5c8fb0a128"
+  },
+  {
+    "path": "archive/525/GTRCM/525-utløpt-første-forsøk/525.2/LLM.swift-main/Sources/LLMMacrosImplementation/GeneratableMacro.swift",
+    "bytes": 6330,
+    "sha256": "3308cb34e5b7cd49cf423058a4b00575af4104c9509b7d20ab794f1aa5bb67b3"
+  },
+  {
+    "path": "archive/525/GTRCM/525-utløpt-første-forsøk/525.2/LLM.swift-main/Sources/LLMMacrosImplementation/Plugin.swift",
+    "bytes": 181,
+    "sha256": "f9c98382d6f334ccfb22e961e65a3dce91076ae1e2af5e2939c4269e006b0e8d"
+  },
+  {
+    "path": "archive/525/GTRCM/525-utløpt-første-forsøk/525.2/GTRCM/GTRCMTests/GTRCMTests.swift",
+    "bytes": 278,
+    "sha256": "24c009597048154210bddb2139f924755a3c0944f07c0f24b9d2d8cb85729aa7"
+  },
+  {
+    "path": "archive/525/GTRCM/525-utløpt-første-forsøk/525.2/GTRCM/GTRCM/Item.swift",
+    "bytes": 248,
+    "sha256": "e3a08953fd6c112dbad6c992e6529d8ae2b93dafa4f0702b2c3cf5a34623e809"
+  },
+  {
+    "path": "archive/525/GTRCM/525-utløpt-første-forsøk/525.2/GTRCM/GTRCM/LLMService.swift",
+    "bytes": 1690,
+    "sha256": "d0383c18804b6add7785532e20e519b36876db06c4a2530f079cc6e9d478e7fd"
+  },
+  {
+    "path": "archive/525/GTRCM/525-utløpt-første-forsøk/525.2/GTRCM/GTRCM/GTRCMApp.swift",
+    "bytes": 709,
+    "sha256": "9bd393561c290c62174bc8ff15405462e8eb79a06a5e1a9acf1381cee0080724"
+  },
+  {
+    "path": "archive/525/GTRCM/525-utløpt-første-forsøk/525.2/GTRCM/GTRCM/Signal.swift",
+    "bytes": 518,
+    "sha256": "862bb9804d092c8452434b4e610bd69ebfed2e1413452d69de83203fa8a52532"
+  },
+  {
+    "path": "archive/525/GTRCM/525-utløpt-første-forsøk/525.2/GTRCM/GTRCM/ContentView.swift",
+    "bytes": 12417,
+    "sha256": "f3dc202a881a83149b7a5163232c45a22f49156945b66be227d310d8a5774955"
+  },
+  {
+    "path": "archive/525/GTRCM/525-utløpt-første-forsøk/525.2/GTRCM/GTRCM/GTRCM.entitlements",
+    "bytes": 322,
+    "sha256": "4fac1e8d6c1678dc0ca36b0711bb8ee505279b72e1a38cbd0f6b5f4f36fb1cd3"
+  },
+  {
+    "path": "archive/525/GTRCM/525-utløpt-første-forsøk/525.2/GTRCM/GTRCM/Assets.xcassets/Contents.json",
+    "bytes": 63,
+    "sha256": "0fd49ba3c3585c709678e0046a821c3c60685ec7063720d30d3a3448be3a208b"
+  },
+  {
+    "path": "archive/525/GTRCM/525-utløpt-første-forsøk/525.2/GTRCM/GTRCM/Assets.xcassets/AppIcon.appiconset/Contents.json",
+    "bytes": 1429,
+    "sha256": "040294b5970a6d1d5b5a811e22086092954f6a1f503b38d0fae128bb02b4356a"
+  },
+  {
+    "path": "archive/525/GTRCM/525-utløpt-første-forsøk/525.2/GTRCM/GTRCM/Assets.xcassets/AccentColor.colorset/Contents.json",
+    "bytes": 123,
+    "sha256": "9af65086fa30b49252fae1a1225731691de794f7775af74d71befeb507d12b7c"
+  },
+  {
+    "path": "archive/525/GTRCM/525-utløpt-første-forsøk/525.2/GTRCM/GTRCM/Preview Content/Preview Assets.xcassets/Contents.json",
+    "bytes": 63,
+    "sha256": "0fd49ba3c3585c709678e0046a821c3c60685ec7063720d30d3a3448be3a208b"
+  },
+  {
+    "path": "archive/525/GTRCM/525-utløpt-første-forsøk/525.2/GTRCM/GTRCMv2.xcodeproj/project.pbxproj",
+    "bytes": 22911,
+    "sha256": "32848cbe167d6476b7019a6158016f0b4b8320c96ace1121373c80ca42c12512"
+  },
+  {
+    "path": "archive/525/GTRCM/525-utløpt-første-forsøk/525.2/GTRCM/GTRCMv2.xcodeproj/project.xcworkspace/contents.xcworkspacedata",
+    "bytes": 135,
+    "sha256": "7f3b00b5c3fdb45242d7b87e1e5c4e25d1fa8129a16c94295ecc4e8ea2235c5f"
+  },
+  {
+    "path": "archive/525/GTRCM/525-utløpt-første-forsøk/525.2/GTRCM/GTRCMv2.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved",
+    "bytes": 393,
+    "sha256": "da97760af0c058a03470aab741e4ace9930b636b33e8eb60ab5b40243976a605"
+  },
+  {
+    "path": "archive/525/GTRCM/525-utløpt-første-forsøk/525.2/GTRCM/GTRCM.xcodeproj/project.xcworkspace/contents.xcworkspacedata",
+    "bytes": 83,
+    "sha256": "4c66d2753087badd9e6c4e6d2092926b873049a0a62734f7afabd48100985eb5"
+  },
+  {
+    "path": "archive/525/GTRCM/525-utløpt-første-forsøk/525.2/GTRCM/GTRCMUITests/GTRCMUITests.swift",
+    "bytes": 1409,
+    "sha256": "02ffc580f1f5b739ffe833a299567f5d5ab86a4cb90e984e371bbb9c6778ebbd"
+  },
+  {
+    "path": "archive/525/GTRCM/525-utløpt-første-forsøk/525.2/GTRCM/GTRCMUITests/GTRCMUITestsLaunchTests.swift",
+    "bytes": 822,
+    "sha256": "9460262e9162e81f5128f361a40d8107d305dc96bc66759a1e430cde79ae282d"
+  },
+  {
+    "path": "archive/525/GTRCM/525-utløpt-første-forsøk/525/525.xcodeproj/project.pbxproj",
+    "bytes": 21585,
+    "sha256": "d376d84109239722041d1dfd434f30c40e71d555b505c0647a86579e28b43bd1"
+  },
+  {
+    "path": "archive/525/GTRCM/525-utløpt-første-forsøk/525/525.xcodeproj/project.xcworkspace/contents.xcworkspacedata",
+    "bytes": 135,
+    "sha256": "7f3b00b5c3fdb45242d7b87e1e5c4e25d1fa8129a16c94295ecc4e8ea2235c5f"
+  },
+  {
+    "path": "archive/525/GTRCM/525-utløpt-første-forsøk/525/525Tests/_25Tests.swift",
+    "bytes": 272,
+    "sha256": "b1b9866c33b4cc42e01e8cefb5b2d35ffeb18be4d92b96211ab622f4acb482ba"
+  },
+  {
+    "path": "archive/525/GTRCM/525-utløpt-første-forsøk/525/525UITests/_25UITests.swift",
+    "bytes": 1403,
+    "sha256": "ea054b5afda60a04cd06f3a47de437cbd91507d520e0e018f3394f597ce5657a"
+  },
+  {
+    "path": "archive/525/GTRCM/525-utløpt-første-forsøk/525/525UITests/_25UITestsLaunchTests.swift",
+    "bytes": 816,
+    "sha256": "8338a28d41844b816be1d15fcd58388ef5761ad22dbeeca3ec52b5fbb59dafff"
+  },
+  {
+    "path": "archive/525/GTRCM/525-utløpt-første-forsøk/525/525/_25App.swift",
+    "bytes": 703,
+    "sha256": "cdf049b305be3a8417f256c238e97c1ae97c478802c39d22dfa0060152805e7e"
+  },
+  {
+    "path": "archive/525/GTRCM/525-utløpt-første-forsøk/525/525/Item.swift",
+    "bytes": 246,
+    "sha256": "606b2a9a8d0212759a35dd61da9e6fedfcfa6ef5fcf143aa97de8f1c8d79b126"
+  },
+  {
+    "path": "archive/525/GTRCM/525-utløpt-første-forsøk/525/525/_25.entitlements",
+    "bytes": 322,
+    "sha256": "4fac1e8d6c1678dc0ca36b0711bb8ee505279b72e1a38cbd0f6b5f4f36fb1cd3"
+  },
+  {
+    "path": "archive/525/GTRCM/525-utløpt-første-forsøk/525/525/ContentView.swift",
+    "bytes": 4313,
+    "sha256": "f347174ad2a805270f3eb52789a955aea4e3228ca70eb74573cd5d370aabf655"
+  },
+  {
+    "path": "archive/525/GTRCM/525-utløpt-første-forsøk/525/525/Assets.xcassets/Contents.json",
+    "bytes": 63,
+    "sha256": "0fd49ba3c3585c709678e0046a821c3c60685ec7063720d30d3a3448be3a208b"
+  },
+  {
+    "path": "archive/525/GTRCM/525-utløpt-første-forsøk/525/525/Assets.xcassets/AppIcon.appiconset/Contents.json",
+    "bytes": 1429,
+    "sha256": "040294b5970a6d1d5b5a811e22086092954f6a1f503b38d0fae128bb02b4356a"
+  },
+  {
+    "path": "archive/525/GTRCM/525-utløpt-første-forsøk/525/525/Assets.xcassets/AccentColor.colorset/Contents.json",
+    "bytes": 123,
+    "sha256": "9af65086fa30b49252fae1a1225731691de794f7775af74d71befeb507d12b7c"
+  },
+  {
+    "path": "archive/525/GTRCM/525-utløpt-første-forsøk/525/525/Preview Content/Preview Assets.xcassets/Contents.json",
+    "bytes": 63,
+    "sha256": "0fd49ba3c3585c709678e0046a821c3c60685ec7063720d30d3a3448be3a208b"
+  },
+  {
+    "path": "archive/525/GTRCM-project_life/525 Skin/525 Skin/SocketCoreService.swift",
+    "bytes": 1324,
+    "sha256": "d8588499c47a46c226f437dcfa841a81d5b55dc8d76a835b5c23d044384e2e52"
+  },
+  {
+    "path": "archive/525/GTRCM-project_life/525 Skin/525 Skin/SkinTestBench.swift",
+    "bytes": 1171,
+    "sha256": "2e94f6ad604532e889e3a1d22f857bd1f9d1abed9b346979d54c1fe8a585be7d"
+  },
+  {
+    "path": "archive/525/GTRCM-project_life/525 Skin/525 Skin/_25_Skin.entitlements",
+    "bytes": 322,
+    "sha256": "4fac1e8d6c1678dc0ca36b0711bb8ee505279b72e1a38cbd0f6b5f4f36fb1cd3"
+  },
+  {
+    "path": "archive/525/GTRCM-project_life/525 Skin/525 Skin/CoreServiceMock.swift",
+    "bytes": 1878,
+    "sha256": "122a2a61f6423a979cb62c766699062ec17563d7f35e67de12884fa1ab93fba7"
+  },
+  {
+    "path": "archive/525/GTRCM-project_life/525 Skin/525 Skin/Item.swift",
+    "bytes": 251,
+    "sha256": "221f7a1caf5b5340417a61eb94900a525b691363bdb6675438167c3df44e70d2"
+  },
+  {
+    "path": "archive/525/GTRCM-project_life/525 Skin/525 Skin/Color+Hex.swift",
+    "bytes": 840,
+    "sha256": "8666c149bdb4c14c0467695f6c8903b6774cba3af13c7f2657db309e1e8d13fb"
+  },
+  {
+    "path": "archive/525/GTRCM-project_life/525 Skin/525 Skin/WorldPacketV0.swift",
+    "bytes": 870,
+    "sha256": "d09b7f63af0773bee4b67bc9512146501a78364abebc0c83f473b73605207b3a"
+  },
+  {
+    "path": "archive/525/GTRCM-project_life/525 Skin/525 Skin/FluidInterfaceView.swift",
+    "bytes": 1460,
+    "sha256": "876761d6bc8e372b3d1ca9237a5bb78b09b6246ad529dad2a7e755d28e0a042a"
+  },
+  {
+    "path": "archive/525/GTRCM-project_life/525 Skin/525 Skin/FluidComponents.swift",
+    "bytes": 1411,
+    "sha256": "988800c29db34d7929d8220a0f11c34f318a0ea7d53b582c0c1cf8bf0f8a29f5"
+  },
+  {
+    "path": "archive/525/GTRCM-project_life/525 Skin/525 Skin/_25_SkinApp.swift",
+    "bytes": 254,
+    "sha256": "91d1fbe96f44a91ad75dec3bcdfc00f989bb438010b4de563d1b8ee9e7e4f959"
+  },
+  {
+    "path": "archive/525/GTRCM-project_life/525 Skin/525 Skin/RondellComponents.swift",
+    "bytes": 3786,
+    "sha256": "474dc4fc65b539d51bcdf106d37db2edea37a12a9a61aa64788be6c62ced319f"
+  },
+  {
+    "path": "archive/525/GTRCM-project_life/525 Skin/525 Skin/GTRCMProtocol.swift",
+    "bytes": 2216,
+    "sha256": "e7b0f6d5eca13a97beed1b417f2cadcf1e50684cb280ff581388d955e8279abe"
+  },
+  {
+    "path": "archive/525/GTRCM-project_life/525 Skin/525 Skin/ContentView.swift",
+    "bytes": 201,
+    "sha256": "af5f0b9f8befaa60d05d44285a3a3856d54ce4e1305a68076e36e34a61db9564"
+  },
+  {
+    "path": "archive/525/GTRCM-project_life/525 Skin/525 Skin/CoreModels.swift",
+    "bytes": 1309,
+    "sha256": "94cdedbf45b85ab34779dcf8a7075f06f34d8cf8b60511d03ad47270f2bfc4da"
+  },
+  {
+    "path": "archive/525/GTRCM-project_life/525 Skin/525 Skin/Assets.xcassets/Contents.json",
+    "bytes": 63,
+    "sha256": "0fd49ba3c3585c709678e0046a821c3c60685ec7063720d30d3a3448be3a208b"
+  },
+  {
+    "path": "archive/525/GTRCM-project_life/525 Skin/525 Skin/Assets.xcassets/AppIcon.appiconset/Contents.json",
+    "bytes": 1429,
+    "sha256": "040294b5970a6d1d5b5a811e22086092954f6a1f503b38d0fae128bb02b4356a"
+  },
+  {
+    "path": "archive/525/GTRCM-project_life/525 Skin/525 Skin/Assets.xcassets/AccentColor.colorset/Contents.json",
+    "bytes": 123,
+    "sha256": "9af65086fa30b49252fae1a1225731691de794f7775af74d71befeb507d12b7c"
+  },
+  {
+    "path": "archive/525/GTRCM-project_life/525 Skin/525 Skin/Preview Content/Preview Assets.xcassets/Contents.json",
+    "bytes": 63,
+    "sha256": "0fd49ba3c3585c709678e0046a821c3c60685ec7063720d30d3a3448be3a208b"
+  },
+  {
+    "path": "archive/525/GTRCM-project_life/525 Skin/525 SkinTests/_25_SkinTests.swift",
+    "bytes": 287,
+    "sha256": "a36c5a586b67784c52191da677a8d5ffcf7091a87074fbf3aada085284fc0a12"
+  },
+  {
+    "path": "archive/525/GTRCM-project_life/525 Skin/525 Skin.xcodeproj/project.pbxproj",
+    "bytes": 21937,
+    "sha256": "b9be06ea9871f6e57ea215aa5168c94995ea9ce1a4c28b387fa57ae6be6be7b3"
+  },
+  {
+    "path": "archive/525/GTRCM-project_life/525 Skin/525 Skin.xcodeproj/project.xcworkspace/contents.xcworkspacedata",
+    "bytes": 135,
+    "sha256": "7f3b00b5c3fdb45242d7b87e1e5c4e25d1fa8129a16c94295ecc4e8ea2235c5f"
+  },
+  {
+    "path": "archive/525/GTRCM-project_life/525 Skin/525 SkinUITests/_25_SkinUITestsLaunchTests.swift",
+    "bytes": 831,
+    "sha256": "680025dd4d3e5e3653db74783c4330b0bf9b6a5df480c8fe39efb73efd686345"
+  },
+  {
+    "path": "archive/525/GTRCM-project_life/525 Skin/525 SkinUITests/_25_SkinUITests.swift",
+    "bytes": 1418,
+    "sha256": "e55f1b41ce1855bfa0c524c6c97341c3ed725f5142e250f16547edd40e0a5a68"
+  },
+  {
+    "path": "archive/525/GTRCM-project_life/525 Core/525 Core/Item.swift",
+    "bytes": 251,
+    "sha256": "1a5087f9ff53be8c6925307f043ff52a68c0694ce0e10d423bb7ad3be6695777"
+  },
+  {
+    "path": "archive/525/GTRCM-project_life/525 Core/525 Core/CoreListener.swift",
+    "bytes": 3668,
+    "sha256": "0a04cb7fa67e515f41addd91c19301d26012f7a35ab728e0eaab201c955f4010"
+  },
+  {
+    "path": "archive/525/GTRCM-project_life/525 Core/525 Core/SystemState.swift",
+    "bytes": 1576,
+    "sha256": "924fca1f5031355686016961b2d61ca6f2fb14c2f879b2140f59096076efb562"
+  },
+  {
+    "path": "archive/525/GTRCM-project_life/525 Core/525 Core/GTRCMCore.swift",
+    "bytes": 13499,
+    "sha256": "844c34dd2c3c74f7b086f20bf28043398de9a8eed5d996d2dbbe23e3268bf793"
+  },
+  {
+    "path": "archive/525/GTRCM-project_life/525 Core/525 Core/KeepAlive.swift",
+    "bytes": 1093,
+    "sha256": "965153c7ff7ecee7012e6d306a521bee12b0ca96387008743e5bff2691c1ca92"
+  },
+  {
+    "path": "archive/525/GTRCM-project_life/525 Core/525 Core/GTRCMSocial.swift",
+    "bytes": 2327,
+    "sha256": "1d554600160430310739845cba20298601a15fdff9e1398c2ba7bc820534a020"
+  },
+  {
+    "path": "archive/525/GTRCM-project_life/525 Core/525 Core/_25_CoreApp.swift",
+    "bytes": 895,
+    "sha256": "e470f5b9044212a0008e1504ac2b2dc71188e9616714e9d60864628386eb231d"
+  },
+  {
+    "path": "archive/525/GTRCM-project_life/525 Core/525 Core/_25_Core.entitlements",
+    "bytes": 322,
+    "sha256": "4fac1e8d6c1678dc0ca36b0711bb8ee505279b72e1a38cbd0f6b5f4f36fb1cd3"
+  },
+  {
+    "path": "archive/525/GTRCM-project_life/525 Core/525 Core/GTRCMProtocol.swift",
+    "bytes": 2714,
+    "sha256": "d3ed773906d22f46e6f2f2f82aa3b404ba7e395b18d5fd9b266b206d2dccef31"
+  },
+  {
+    "path": "archive/525/GTRCM-project_life/525 Core/525 Core/LifePhase.swift",
+    "bytes": 892,
+    "sha256": "277bccae1e24b592f1ed3e6045d92a8c75f3e61ae00fbe17766289ca268c2fba"
+  },
+  {
+    "path": "archive/525/GTRCM-project_life/525 Core/525 Core/ContentView.swift",
+    "bytes": 2613,
+    "sha256": "608f6b5848501eda894e9977fc225823e4942223dc17c1e3e64f1971442f617e"
+  },
+  {
+    "path": "archive/525/GTRCM-project_life/525 Core/525 Core/Assets.xcassets/Contents.json",
+    "bytes": 63,
+    "sha256": "0fd49ba3c3585c709678e0046a821c3c60685ec7063720d30d3a3448be3a208b"
+  },
+  {
+    "path": "archive/525/GTRCM-project_life/525 Core/525 Core/Assets.xcassets/AppIcon.appiconset/Contents.json",
+    "bytes": 1429,
+    "sha256": "040294b5970a6d1d5b5a811e22086092954f6a1f503b38d0fae128bb02b4356a"
+  },
+  {
+    "path": "archive/525/GTRCM-project_life/525 Core/525 Core/Assets.xcassets/AccentColor.colorset/Contents.json",
+    "bytes": 123,
+    "sha256": "9af65086fa30b49252fae1a1225731691de794f7775af74d71befeb507d12b7c"
+  },
+  {
+    "path": "archive/525/GTRCM-project_life/525 Core/525 Core/Preview Content/Preview Assets.xcassets/Contents.json",
+    "bytes": 63,
+    "sha256": "0fd49ba3c3585c709678e0046a821c3c60685ec7063720d30d3a3448be3a208b"
+  },
+  {
+    "path": "archive/525/GTRCM-project_life/525 Core/525 CoreTests/_25_CoreTests.swift",
+    "bytes": 287,
+    "sha256": "aa087c1a232f095c3993e553527276c065caebd7c8650e2983e9e94858ace7dc"
+  },
+  {
+    "path": "archive/525/GTRCM-project_life/525 Core/525 Core.xcodeproj/project.pbxproj",
+    "bytes": 21937,
+    "sha256": "8269ea8acbb63a03dcd961e547112983e2ae12c1bafec2e0775a8b4fd2a73df5"
+  },
+  {
+    "path": "archive/525/GTRCM-project_life/525 Core/525 Core.xcodeproj/project.xcworkspace/contents.xcworkspacedata",
+    "bytes": 135,
+    "sha256": "7f3b00b5c3fdb45242d7b87e1e5c4e25d1fa8129a16c94295ecc4e8ea2235c5f"
+  },
+  {
+    "path": "archive/525/GTRCM-project_life/525 Core/525 CoreUITests/_25_CoreUITestsLaunchTests.swift",
+    "bytes": 831,
+    "sha256": "cf8ef18d5c5da780054e13b51cb9a3664831f942b9af4774ffaef85960c90c30"
+  },
+  {
+    "path": "archive/525/GTRCM-project_life/525 Core/525 CoreUITests/_25_CoreUITests.swift",
+    "bytes": 1418,
+    "sha256": "412821bd1dc77913284493155c95540042af2f8ddf41cb268d311b364302e076"
+  },
+  {
+    "path": "archive/525/GTRCM-project_life/525-UI-utvikler/525.xcodeproj/project.pbxproj",
+    "bytes": 21571,
+    "sha256": "e9932a746c2e0c7df7ca2593deed0f3bcb52a2a6955bc60aa747611756311826"
+  },
+  {
+    "path": "archive/525/GTRCM-project_life/525-UI-utvikler/525.xcodeproj/project.xcworkspace/contents.xcworkspacedata",
+    "bytes": 135,
+    "sha256": "7f3b00b5c3fdb45242d7b87e1e5c4e25d1fa8129a16c94295ecc4e8ea2235c5f"
+  },
+  {
+    "path": "archive/525/GTRCM-project_life/525-UI-utvikler/525Tests/_25Tests.swift",
+    "bytes": 272,
+    "sha256": "4eb6d711e951d271f127faad25a2bf0df3b84cc8f1301d134dd694d7ce295436"
+  },
+  {
+    "path": "archive/525/GTRCM-project_life/525-UI-utvikler/525UITests/_25UITests.swift",
+    "bytes": 1403,
+    "sha256": "41c23e5d8248988cb6caa6ad01f2a927ce5c530134611049127dd061cef06b7d"
+  },
+  {
+    "path": "archive/525/GTRCM-project_life/525-UI-utvikler/525UITests/_25UITestsLaunchTests.swift",
+    "bytes": 816,
+    "sha256": "3c3e2d31cb369cd2c5e45ca8b1fc6365afce8ab08963852b1086074b16450325"
+  },
+  {
+    "path": "archive/525/GTRCM-project_life/525-UI-utvikler/525/SelfIntrospection.swift",
+    "bytes": 2321,
+    "sha256": "4fc16ef6456acb2efccb96732924ce04ef4fb36605e7feef05910259dd501cd2"
+  },
+  {
+    "path": "archive/525/GTRCM-project_life/525-UI-utvikler/525/_25App.swift",
+    "bytes": 703,
+    "sha256": "02a4d35e29ae301c69c4adb611051fe16208cc61efa6e2ad9a31e0f3569498c8"
+  },
+  {
+    "path": "archive/525/GTRCM-project_life/525-UI-utvikler/525/RelationTensor.swift",
+    "bytes": 2228,
+    "sha256": "57838145d09decddb76fb2f1cd501fc1758947f80618869c7eebc9990fa57813"
+  },
+  {
+    "path": "archive/525/GTRCM-project_life/525-UI-utvikler/525/PossibleFuture.swift",
+    "bytes": 407,
+    "sha256": "048e58f9abaf7511b23331bdcc5c3370c45f7602fcc1796dbb94cdeef4116a76"
+  },
+  {
+    "path": "archive/525/GTRCM-project_life/525-UI-utvikler/525/MemorySeed.swift",
+    "bytes": 2093,
+    "sha256": "2a76e7a74795714ff1ee69fd15b159c9252ae2751fb8be6a6949d0f205882171"
+  },
+  {
+    "path": "archive/525/GTRCM-project_life/525-UI-utvikler/525/IdentityTensor.swift",
+    "bytes": 1298,
+    "sha256": "be61e9073dc88c8c43199530ad3d1f55dc43c0d7eee533c54469462560869e32"
+  },
+  {
+    "path": "archive/525/GTRCM-project_life/525-UI-utvikler/525/FutureGenerator.swift",
+    "bytes": 1117,
+    "sha256": "4d762102c1030bf09d3a431a92fef6fe0a80194b0bfec86319c113c0a5a5b93a"
+  },
+  {
+    "path": "archive/525/GTRCM-project_life/525-UI-utvikler/525/RankingBias.swift",
+    "bytes": 1076,
+    "sha256": "3691e8d7298d9d784eb78d8dc90bf9a821dfefe7d3d02aafc3526dee0d134abc"
+  },
+  {
+    "path": "archive/525/GTRCM-project_life/525-UI-utvikler/525/ReflectionCore.swift",
+    "bytes": 1644,
+    "sha256": "c128c5e26011ca5f637bcaa5f25414f8b50e2b0a4a20f8488a211b56104af11f"
+  },
+  {
+    "path": "archive/525/GTRCM-project_life/525-UI-utvikler/525/Item.swift",
+    "bytes": 246,
+    "sha256": "58531b764796741850048bd2de24ef81a945857fd5a520b0e45b969b87e40bc6"
+  },
+  {
+    "path": "archive/525/GTRCM-project_life/525-UI-utvikler/525/ReflectionViewModel.swift.swift",
+    "bytes": 1422,
+    "sha256": "a4e4ab0ac4f91d8c9381e63e57c6346ab02080a4598b41781555dc697c82af8c"
+  },
+  {
+    "path": "archive/525/GTRCM-project_life/525-UI-utvikler/525/SystemState.swift",
+    "bytes": 3290,
+    "sha256": "f3e4d22d7399925abe9a9072474d4d0f03128098124abb39cf32cace27a862a2"
+  },
+  {
+    "path": "archive/525/GTRCM-project_life/525-UI-utvikler/525/_25.entitlements",
+    "bytes": 322,
+    "sha256": "4fac1e8d6c1678dc0ca36b0711bb8ee505279b72e1a38cbd0f6b5f4f36fb1cd3"
+  },
+  {
+    "path": "archive/525/GTRCM-project_life/525-UI-utvikler/525/TransitionTrace.swift",
+    "bytes": 883,
+    "sha256": "54611a9cc088df2747b08dfcc0319a698c6ce927794c1bf6a07a74d127dbcd5f"
+  },
+  {
+    "path": "archive/525/GTRCM-project_life/525-UI-utvikler/525/GTRCMCore.swift",
+    "bytes": 3763,
+    "sha256": "6fed8494572e4bae1c8f56839e61babfa7fda558b58faa85e20806180b349edb"
+  },
+  {
+    "path": "archive/525/GTRCM-project_life/525-UI-utvikler/525/DecisionLoop.swift",
+    "bytes": 1451,
+    "sha256": "c0738c3028fa3ba65a6b71a24dc629a3e3b91294cc5507a1d9d4d33b3ef4becd"
+  },
+  {
+    "path": "archive/525/GTRCM-project_life/525-UI-utvikler/525/TraceReason.swift",
+    "bytes": 317,
+    "sha256": "891f05dec27a272623cd7517b82ecdb7a263bca079a6c467e1cf779d899a09ee"
+  },
+  {
+    "path": "archive/525/GTRCM-project_life/525-UI-utvikler/525/ReflectionView.swift",
+    "bytes": 2334,
+    "sha256": "d9b360f7b08a0a4796fe611070f383671aeae4f9c93a5b4a8b90a91a84ceff09"
+  },
+  {
+    "path": "archive/525/GTRCM-project_life/525-UI-utvikler/525/IdentitySeed.swift",
+    "bytes": 720,
+    "sha256": "e6ac5d122017bcbb0e523afa9397efd65e8cbc39d22df20b1f641bc50f472e8c"
+  },
+  {
+    "path": "archive/525/GTRCM-project_life/525-UI-utvikler/525/IdentityVector.swift",
+    "bytes": 1318,
+    "sha256": "8f36a2ccd0667dc99f11790cc3bb62a6ddf1701e1ef9783f81cdabaae52e6402"
+  },
+  {
+    "path": "archive/525/GTRCM-project_life/525-UI-utvikler/525/ConsequenceLedger.swift",
+    "bytes": 752,
+    "sha256": "d7ba5898575ad8d84175b1a317b8c9f4574efa48f80a6a8f21a5fd636091795f"
+  },
+  {
+    "path": "archive/525/GTRCM-project_life/525-UI-utvikler/525/SelfModel.swift",
+    "bytes": 2007,
+    "sha256": "aad0a8bb383b3e270bce67f9b5aa1d72d6424eede9fc4b6aad6ad4295985c27c"
+  },
+  {
+    "path": "archive/525/GTRCM-project_life/525-UI-utvikler/525/SystemAction.swift",
+    "bytes": 1889,
+    "sha256": "4c6efc0e51eaeecdde63a97e79ec6ce59ce6f43c006117b2ab72b6dd78fcbdb1"
+  },
+  {
+    "path": "archive/525/GTRCM-project_life/525-UI-utvikler/525/FutureRanking.swift",
+    "bytes": 1016,
+    "sha256": "f4f0f326ec70d2d5d367b5739bba003e9b705ab9c52b081dbc24e70d3a49e08d"
+  },
+  {
+    "path": "archive/525/GTRCM-project_life/525-UI-utvikler/525/TemporalIntegrator.swift",
+    "bytes": 1665,
+    "sha256": "bde6749345414815d1a42c0474ae19dfec45ea9a6d4f49f322500c459a848d11"
+  },
+  {
+    "path": "archive/525/GTRCM-project_life/525-UI-utvikler/525/DecisionTrace.swift",
+    "bytes": 2547,
+    "sha256": "fb48870c6e37881ac4ba5183b1362f18838bac5e3af71542cdcd80d74776f0e7"
+  },
+  {
+    "path": "archive/525/GTRCM-project_life/525-UI-utvikler/525/Reflection.swift",
+    "bytes": 884,
+    "sha256": "c4e69a48ee25fff5037116b0bd23835d21fcf76626b59a74ed61cfd67c436eac"
+  },
+  {
+    "path": "archive/525/GTRCM-project_life/525-UI-utvikler/525/ReflectionItem.swift",
+    "bytes": 648,
+    "sha256": "9014abcb345581b0196ab2369d8fa0607e8711e9f9012898e537168e25d0fb8c"
+  },
+  {
+    "path": "archive/525/GTRCM-project_life/525-UI-utvikler/525/EthicalSelector.swift",
+    "bytes": 386,
+    "sha256": "2457c98b544f143d1184add67afd371500dbc83a79124e29236c10c04e922b4c"
+  },
+  {
+    "path": "archive/525/GTRCM-project_life/525-UI-utvikler/525/FeedbackController.swift",
+    "bytes": 1970,
+    "sha256": "c5d6edd5c9e557b0980cff80e3b91cd3c82e1a63c46e949d00050ee130df2f88"
+  },
+  {
+    "path": "archive/525/GTRCM-project_life/525-UI-utvikler/525/IdentityCore.swift",
+    "bytes": 1404,
+    "sha256": "fb01f8a3f192f3a3488e414b6c047630737579643d6e076b77339b8bd5a08d07"
+  },
+  {
+    "path": "archive/525/GTRCM-project_life/525-UI-utvikler/525/FutureObserver.swift",
+    "bytes": 1440,
+    "sha256": "1ccd84cd1873994a98be6a4a70e269ad2e75f0aa3aae76eb55fe67f1caf424af"
+  },
+  {
+    "path": "archive/525/GTRCM-project_life/525-UI-utvikler/525/EthicsCore.swift",
+    "bytes": 1908,
+    "sha256": "ebc3288249a89f3662859f0bb7ca75a092ac2a0e54d9f00d3f26dcd2aa19d3c5"
+  },
+  {
+    "path": "archive/525/GTRCM-project_life/525-UI-utvikler/525/SilencePolicy.swift",
+    "bytes": 1240,
+    "sha256": "1c60986dfa2090fc5ee9db6d0ed8d0e4c380a98b2b677a64c0ff808f6da87586"
+  },
+  {
+    "path": "archive/525/GTRCM-project_life/525-UI-utvikler/525/LifePhase.swift",
+    "bytes": 996,
+    "sha256": "cccb1b9de68646cb9b8e294154d39a8d707f3ca57a600cd54c134ce51906b10c"
+  },
+  {
+    "path": "archive/525/GTRCM-project_life/525-UI-utvikler/525/ContentView.swift",
+    "bytes": 318,
+    "sha256": "c651eb1e270bf41cacfef8b556cdda493e0f8c9eeabca95fb38c8b88e60a7e32"
+  },
+  {
+    "path": "archive/525/GTRCM-project_life/525-UI-utvikler/525/SeedCompressor.swift",
+    "bytes": 2607,
+    "sha256": "8aa6b70c707866d898e019b6267a3913867c4a2cd44fb0ec35c4df7daf15cca3"
+  },
+  {
+    "path": "archive/525/GTRCM-project_life/525-UI-utvikler/525/DecisionEngine.swift",
+    "bytes": 1590,
+    "sha256": "768bc081d6e13d522aae3db8a3c3af3174f6d9b43fd72507d7bf15ad7694663e"
+  },
+  {
+    "path": "archive/525/GTRCM-project_life/525-UI-utvikler/525/Assets.xcassets/Contents.json",
+    "bytes": 63,
+    "sha256": "0fd49ba3c3585c709678e0046a821c3c60685ec7063720d30d3a3448be3a208b"
+  },
+  {
+    "path": "archive/525/GTRCM-project_life/525-UI-utvikler/525/Assets.xcassets/AppIcon.appiconset/Contents.json",
+    "bytes": 1429,
+    "sha256": "040294b5970a6d1d5b5a811e22086092954f6a1f503b38d0fae128bb02b4356a"
+  },
+  {
+    "path": "archive/525/GTRCM-project_life/525-UI-utvikler/525/Assets.xcassets/AccentColor.colorset/Contents.json",
+    "bytes": 123,
+    "sha256": "9af65086fa30b49252fae1a1225731691de794f7775af74d71befeb507d12b7c"
+  },
+  {
+    "path": "archive/525/GTRCM-project_life/525-UI-utvikler/525/Preview Content/Preview Assets.xcassets/Contents.json",
+    "bytes": 63,
+    "sha256": "0fd49ba3c3585c709678e0046a821c3c60685ec7063720d30d3a3448be3a208b"
+  },
+  {
+    "path": "archive/525/GTRCM-project_life/525/525.xcodeproj/project.pbxproj",
+    "bytes": 21571,
+    "sha256": "e9932a746c2e0c7df7ca2593deed0f3bcb52a2a6955bc60aa747611756311826"
+  },
+  {
+    "path": "archive/525/GTRCM-project_life/525/525.xcodeproj/project.xcworkspace/contents.xcworkspacedata",
+    "bytes": 135,
+    "sha256": "7f3b00b5c3fdb45242d7b87e1e5c4e25d1fa8129a16c94295ecc4e8ea2235c5f"
+  },
+  {
+    "path": "archive/525/GTRCM-project_life/525/525Tests/_25Tests.swift",
+    "bytes": 272,
+    "sha256": "4eb6d711e951d271f127faad25a2bf0df3b84cc8f1301d134dd694d7ce295436"
+  },
+  {
+    "path": "archive/525/GTRCM-project_life/525/525UITests/_25UITests.swift",
+    "bytes": 1403,
+    "sha256": "41c23e5d8248988cb6caa6ad01f2a927ce5c530134611049127dd061cef06b7d"
+  },
+  {
+    "path": "archive/525/GTRCM-project_life/525/525UITests/_25UITestsLaunchTests.swift",
+    "bytes": 816,
+    "sha256": "3c3e2d31cb369cd2c5e45ca8b1fc6365afce8ab08963852b1086074b16450325"
+  },
+  {
+    "path": "archive/525/GTRCM-project_life/525/525/SelfIntrospection.swift",
+    "bytes": 2321,
+    "sha256": "4fc16ef6456acb2efccb96732924ce04ef4fb36605e7feef05910259dd501cd2"
+  },
+  {
+    "path": "archive/525/GTRCM-project_life/525/525/_25App.swift",
+    "bytes": 416,
+    "sha256": "9b1e29edc0c752a89948b3c08480c018858079d89a1d850e9307bec147735f31"
+  },
+  {
+    "path": "archive/525/GTRCM-project_life/525/525/RelationTensor.swift",
+    "bytes": 2228,
+    "sha256": "57838145d09decddb76fb2f1cd501fc1758947f80618869c7eebc9990fa57813"
+  },
+  {
+    "path": "archive/525/GTRCM-project_life/525/525/PossibleFuture.swift",
+    "bytes": 407,
+    "sha256": "048e58f9abaf7511b23331bdcc5c3370c45f7602fcc1796dbb94cdeef4116a76"
+  },
+  {
+    "path": "archive/525/GTRCM-project_life/525/525/MemorySeed.swift",
+    "bytes": 2093,
+    "sha256": "2a76e7a74795714ff1ee69fd15b159c9252ae2751fb8be6a6949d0f205882171"
+  },
+  {
+    "path": "archive/525/GTRCM-project_life/525/525/IdentityTensor.swift",
+    "bytes": 1298,
+    "sha256": "be61e9073dc88c8c43199530ad3d1f55dc43c0d7eee533c54469462560869e32"
+  },
+  {
+    "path": "archive/525/GTRCM-project_life/525/525/FutureGenerator.swift",
+    "bytes": 1117,
+    "sha256": "4d762102c1030bf09d3a431a92fef6fe0a80194b0bfec86319c113c0a5a5b93a"
+  },
+  {
+    "path": "archive/525/GTRCM-project_life/525/525/RankingBias.swift",
+    "bytes": 1076,
+    "sha256": "3691e8d7298d9d784eb78d8dc90bf9a821dfefe7d3d02aafc3526dee0d134abc"
+  },
+  {
+    "path": "archive/525/GTRCM-project_life/525/525/ReflectionCore.swift",
+    "bytes": 1644,
+    "sha256": "c128c5e26011ca5f637bcaa5f25414f8b50e2b0a4a20f8488a211b56104af11f"
+  },
+  {
+    "path": "archive/525/GTRCM-project_life/525/525/SKIN_SEMANTICS.md",
+    "bytes": 4062,
+    "sha256": "58205bd5b93b1751e5132b66d67abe38ba2adf10b3cbc0e3d55f1cb39c39f790"
+  },
+  {
+    "path": "archive/525/GTRCM-project_life/525/525/Item.swift",
+    "bytes": 246,
+    "sha256": "58531b764796741850048bd2de24ef81a945857fd5a520b0e45b969b87e40bc6"
+  },
+  {
+    "path": "archive/525/GTRCM-project_life/525/525/ReflectionViewModel.swift.swift",
+    "bytes": 1422,
+    "sha256": "a4e4ab0ac4f91d8c9381e63e57c6346ab02080a4598b41781555dc697c82af8c"
+  },
+  {
+    "path": "archive/525/GTRCM-project_life/525/525/SystemState.swift",
+    "bytes": 1953,
+    "sha256": "ba04b1eee2ffb41694ab340b8037fa9e8164d24e493ab12ee72a0f5d6b80201e"
+  },
+  {
+    "path": "archive/525/GTRCM-project_life/525/525/_25.entitlements",
+    "bytes": 322,
+    "sha256": "4fac1e8d6c1678dc0ca36b0711bb8ee505279b72e1a38cbd0f6b5f4f36fb1cd3"
+  },
+  {
+    "path": "archive/525/GTRCM-project_life/525/525/TransitionTrace.swift",
+    "bytes": 883,
+    "sha256": "54611a9cc088df2747b08dfcc0319a698c6ce927794c1bf6a07a74d127dbcd5f"
+  },
+  {
+    "path": "archive/525/GTRCM-project_life/525/525/MathPrimitives.swift",
+    "bytes": 479,
+    "sha256": "a855c4657c1a587ca078db8f26f5f344eb7b25ab6465c040c86fa6e5c5ef4307"
+  },
+  {
+    "path": "archive/525/GTRCM-project_life/525/525/GTRCMCore.swift",
+    "bytes": 1916,
+    "sha256": "75034c1c48b35bb7d39edc8a20fcf1b73f884f9b4b43e9ac4f1f0817a1dea462"
+  },
+  {
+    "path": "archive/525/GTRCM-project_life/525/525/DecisionLoop.swift",
+    "bytes": 1451,
+    "sha256": "c0738c3028fa3ba65a6b71a24dc629a3e3b91294cc5507a1d9d4d33b3ef4becd"
+  },
+  {
+    "path": "archive/525/GTRCM-project_life/525/525/TraceReason.swift",
+    "bytes": 317,
+    "sha256": "891f05dec27a272623cd7517b82ecdb7a263bca079a6c467e1cf779d899a09ee"
+  },
+  {
+    "path": "archive/525/GTRCM-project_life/525/525/GuardianRegulator.swift",
+    "bytes": 2284,
+    "sha256": "526269e8531f8e937e097cfccfa12fd9d48ed82bd9292d6c3a17afb7f7ce8e1e"
+  },
+  {
+    "path": "archive/525/GTRCM-project_life/525/525/ReflectionView.swift",
+    "bytes": 2334,
+    "sha256": "d9b360f7b08a0a4796fe611070f383671aeae4f9c93a5b4a8b90a91a84ceff09"
+  },
+  {
+    "path": "archive/525/GTRCM-project_life/525/525/IdentitySeed.swift",
+    "bytes": 720,
+    "sha256": "e6ac5d122017bcbb0e523afa9397efd65e8cbc39d22df20b1f641bc50f472e8c"
+  },
+  {
+    "path": "archive/525/GTRCM-project_life/525/525/IdentityVector.swift",
+    "bytes": 1318,
+    "sha256": "8f36a2ccd0667dc99f11790cc3bb62a6ddf1701e1ef9783f81cdabaae52e6402"
+  },
+  {
+    "path": "archive/525/GTRCM-project_life/525/525/ConsequenceLedger.swift",
+    "bytes": 752,
+    "sha256": "d7ba5898575ad8d84175b1a317b8c9f4574efa48f80a6a8f21a5fd636091795f"
+  },
+  {
+    "path": "archive/525/GTRCM-project_life/525/525/SelfModel.swift",
+    "bytes": 2007,
+    "sha256": "aad0a8bb383b3e270bce67f9b5aa1d72d6424eede9fc4b6aad6ad4295985c27c"
+  },
+  {
+    "path": "archive/525/GTRCM-project_life/525/525/SystemAction.swift",
+    "bytes": 1889,
+    "sha256": "4c6efc0e51eaeecdde63a97e79ec6ce59ce6f43c006117b2ab72b6dd78fcbdb1"
+  },
+  {
+    "path": "archive/525/GTRCM-project_life/525/525/FutureRanking.swift",
+    "bytes": 1016,
+    "sha256": "f4f0f326ec70d2d5d367b5739bba003e9b705ab9c52b081dbc24e70d3a49e08d"
+  },
+  {
+    "path": "archive/525/GTRCM-project_life/525/525/DecisionTrace.swift",
+    "bytes": 2547,
+    "sha256": "fb48870c6e37881ac4ba5183b1362f18838bac5e3af71542cdcd80d74776f0e7"
+  },
+  {
+    "path": "archive/525/GTRCM-project_life/525/525/CoreDashboardView.swift",
+    "bytes": 1477,
+    "sha256": "34d652bee097018432cb5725458e1c92386575e8f498fbecdcc8c45531c15a50"
+  },
+  {
+    "path": "archive/525/GTRCM-project_life/525/525/Reflection.swift",
+    "bytes": 884,
+    "sha256": "c4e69a48ee25fff5037116b0bd23835d21fcf76626b59a74ed61cfd67c436eac"
+  },
+  {
+    "path": "archive/525/GTRCM-project_life/525/525/ReflectionItem.swift",
+    "bytes": 648,
+    "sha256": "9014abcb345581b0196ab2369d8fa0607e8711e9f9012898e537168e25d0fb8c"
+  },
+  {
+    "path": "archive/525/GTRCM-project_life/525/525/CORE_LAWS.md",
+    "bytes": 5750,
+    "sha256": "4cd85d135dabb3dff63bbfc8a3f5cf84db20467c4dbc9bb633ceb03c7e1a7145"
+  },
+  {
+    "path": "archive/525/GTRCM-project_life/525/525/EthicalSelector.swift",
+    "bytes": 386,
+    "sha256": "2457c98b544f143d1184add67afd371500dbc83a79124e29236c10c04e922b4c"
+  },
+  {
+    "path": "archive/525/GTRCM-project_life/525/525/FeedbackController.swift",
+    "bytes": 1970,
+    "sha256": "c5d6edd5c9e557b0980cff80e3b91cd3c82e1a63c46e949d00050ee130df2f88"
+  },
+  {
+    "path": "archive/525/GTRCM-project_life/525/525/IdentityCore.swift",
+    "bytes": 1404,
+    "sha256": "fb01f8a3f192f3a3488e414b6c047630737579643d6e076b77339b8bd5a08d07"
+  },
+  {
+    "path": "archive/525/GTRCM-project_life/525/525/GTRCMProtocol.swift",
+    "bytes": 4247,
+    "sha256": "9a7ebdd16a1d74b88b03d3a2d9ec0d8b782dbac83eca1c1a84a1932c28ae5278"
+  },
+  {
+    "path": "archive/525/GTRCM-project_life/525/525/FutureObserver.swift",
+    "bytes": 1440,
+    "sha256": "1ccd84cd1873994a98be6a4a70e269ad2e75f0aa3aae76eb55fe67f1caf424af"
+  },
+  {
+    "path": "archive/525/GTRCM-project_life/525/525/EthicsCore.swift",
+    "bytes": 1908,
+    "sha256": "ebc3288249a89f3662859f0bb7ca75a092ac2a0e54d9f00d3f26dcd2aa19d3c5"
+  },
+  {
+    "path": "archive/525/GTRCM-project_life/525/525/SilencePolicy.swift",
+    "bytes": 1240,
+    "sha256": "1c60986dfa2090fc5ee9db6d0ed8d0e4c380a98b2b677a64c0ff808f6da87586"
+  },
+  {
+    "path": "archive/525/GTRCM-project_life/525/525/LifePhase.swift",
+    "bytes": 1131,
+    "sha256": "088138642421340499ef9c263691550270db2db591ca998d51d426eca6d9e66e"
+  },
+  {
+    "path": "archive/525/GTRCM-project_life/525/525/ContentView.swift",
+    "bytes": 579,
+    "sha256": "98a38b0097ec2dce07a3778fbdb3e8db4fc1579e854adf366b7812184a25d64d"
+  },
+  {
+    "path": "archive/525/GTRCM-project_life/525/525/DecisionEngine.swift",
+    "bytes": 1590,
+    "sha256": "768bc081d6e13d522aae3db8a3c3af3174f6d9b43fd72507d7bf15ad7694663e"
+  },
+  {
+    "path": "archive/525/GTRCM-project_life/525/525/Assets.xcassets/Contents.json",
+    "bytes": 63,
+    "sha256": "0fd49ba3c3585c709678e0046a821c3c60685ec7063720d30d3a3448be3a208b"
+  },
+  {
+    "path": "archive/525/GTRCM-project_life/525/525/Assets.xcassets/AppIcon.appiconset/Contents.json",
+    "bytes": 1429,
+    "sha256": "040294b5970a6d1d5b5a811e22086092954f6a1f503b38d0fae128bb02b4356a"
+  },
+  {
+    "path": "archive/525/GTRCM-project_life/525/525/Assets.xcassets/AccentColor.colorset/Contents.json",
+    "bytes": 123,
+    "sha256": "9af65086fa30b49252fae1a1225731691de794f7775af74d71befeb507d12b7c"
+  },
+  {
+    "path": "archive/525/GTRCM-project_life/525/525/Preview Content/Preview Assets.xcassets/Contents.json",
+    "bytes": 63,
+    "sha256": "0fd49ba3c3585c709678e0046a821c3c60685ec7063720d30d3a3448be3a208b"
+  },
+  {
+    "path": "archive/525/GTRCMv3/525logo.png",
+    "bytes": 27468,
+    "sha256": "c4ba3c64dd5cfeb4e99cbb583f44dea026f99670a72503bc59b5b9676c2c51fd"
+  },
+  {
+    "path": "archive/525/GTRCMv3/525logo.xcf",
+    "bytes": 28411,
+    "sha256": "3da7e4ff41dfdb477819159bce327a2af9c08a3da69c2172805bb4790b10b80e"
+  },
+  {
+    "path": "archive/525/GTRCMv3/525_v2/525_v2/Item.swift",
+    "bytes": 249,
+    "sha256": "4d3d9d2361ae0d87ae1e43b3c4253e616037e666b4dcd11b40cc60445ca7cd58"
+  },
+  {
+    "path": "archive/525/GTRCMv3/525_v2/525_v2/_25_v2.entitlements",
+    "bytes": 322,
+    "sha256": "4fac1e8d6c1678dc0ca36b0711bb8ee505279b72e1a38cbd0f6b5f4f36fb1cd3"
+  },
+  {
+    "path": "archive/525/GTRCMv3/525_v2/525_v2/ContentView.swift",
+    "bytes": 1724,
+    "sha256": "6147c31649c5f630ca91a066140faecc01b01497ede83827aa926a309007826f"
+  },
+  {
+    "path": "archive/525/GTRCMv3/525_v2/525_v2/UI/UI_App.swift",
+    "bytes": 1049,
+    "sha256": "e75624e075522becc45667b514f75ff281c06fd1ee01b761b8910eaa63020da0"
+  },
+  {
+    "path": "archive/525/GTRCMv3/525_v2/525_v2/UI/UI_FieldViewModel.swift",
+    "bytes": 906,
+    "sha256": "8f0d3102b512079b190e84ffba0a779c6da60bf34cfbf63d0758815051c688df"
+  },
+  {
+    "path": "archive/525/GTRCMv3/525_v2/525_v2/UI/UI_RootView.swift",
+    "bytes": 535,
+    "sha256": "748298d27696b1d46c357a97f600b0b2a404cecbb33afd914dfcaf8fcdf50eef"
+  },
+  {
+    "path": "archive/525/GTRCMv3/525_v2/525_v2/UI/UI_FieldView.swift",
+    "bytes": 1609,
+    "sha256": "b625911746a0a054b9d1dbcf1c618cb0dc14ba71cf79d5c73c7290a2efe33a51"
+  },
+  {
+    "path": "archive/525/GTRCMv3/525_v2/525_v2/UI/UI_NodeView.swift",
+    "bytes": 526,
+    "sha256": "78d7d0e6ff5b34de1b322bf30f705515233cac10435ff9fe4292a1d8efb17d93"
+  },
+  {
+    "path": "archive/525/GTRCMv3/525_v2/525_v2/Skin/Skin_Interface.swift",
+    "bytes": 557,
+    "sha256": "98fbe9cea2544196184eac06843b7cd043f448449dd3ae55f683b731254743bd"
+  },
+  {
+    "path": "archive/525/GTRCMv3/525_v2/525_v2/Skin/Skin_LiveInputGyro.swift",
+    "bytes": 1729,
+    "sha256": "699d9ff09350466f7ad8c4b6538ceb7a1236f9c7020f6ee8f46c3170b0e328ee"
+  },
+  {
+    "path": "archive/525/GTRCMv3/525_v2/525_v2/Skin/Skin_RFPReceiver.swift",
+    "bytes": 3446,
+    "sha256": "33da2822327b08f0635d4c7412b91885961995dccd8e9b77df565ee5b18e4056"
+  },
+  {
+    "path": "archive/525/GTRCMv3/525_v2/525_v2/Skin/Skin_Output.swift",
+    "bytes": 379,
+    "sha256": "9a0673bde9a0e1697c0e5ac17088869bd63496bd528e7f905c69718b3aaa9178"
+  },
+  {
+    "path": "archive/525/GTRCMv3/525_v2/525_v2/Skin/Skin_LiveInputAudio.swift",
+    "bytes": 6027,
+    "sha256": "7c50287bf906c4a894cd7d2b72a1ab517347da69a3c2dc259cfa80e4456e63ff"
+  },
+  {
+    "path": "archive/525/GTRCMv3/525_v2/525_v2/Skin/Skin_RFPMessage.swift",
+    "bytes": 653,
+    "sha256": "8a1e8d7232cc64411268323514013c4a4344fef290707c2bc8819fe4ff157961"
+  },
+  {
+    "path": "archive/525/GTRCMv3/525_v2/525_v2/Skin/Bio/SkinBio_Sensors.swift",
+    "bytes": 459,
+    "sha256": "b8708d144f51802c995627220acdaa9fb4e737e6eba9867533770847c5f53867"
+  },
+  {
+    "path": "archive/525/GTRCMv3/525_v2/525_v2/Skin/Bio/SkinBio_Actuator.swift",
+    "bytes": 331,
+    "sha256": "63fa09a099d224d675f61d9d51e46d3b9dd64b406123826c5eca6f2c767e4d74"
+  },
+  {
+    "path": "archive/525/GTRCMv3/525_v2/525_v2/Skin/net/SkinNet_RFPSender.swift",
+    "bytes": 1290,
+    "sha256": "7c2c94d92af21447f1c2c00dd84c42f6f87842cfb2dc2f5682acbccfda61b591"
+  },
+  {
+    "path": "archive/525/GTRCMv3/525_v2/525_v2/Skin/Skin_Comm/SkinComm_Channel.swift",
+    "bytes": 171,
+    "sha256": "ec69fba14765a84b1d12c68a1a6ce14761a01d56c5d2ceacd6d22a02cc41e6ce"
+  },
+  {
+    "path": "archive/525/GTRCMv3/525_v2/525_v2/Skin/Skin_Comm/SkinComm_Protocol.swift",
+    "bytes": 986,
+    "sha256": "9b3b5b7ec215332912c80101afa923df6c539fcb564467bfef252f94be12cccc"
+  },
+  {
+    "path": "archive/525/GTRCMv3/525_v2/525_v2/Skin/Skin_Comm/SkinComm_Encoder.swift",
+    "bytes": 550,
+    "sha256": "78adc6a0943de4f9e6267899db08111cb18b647aa51bb8a5a14db35dda5b3213"
+  },
+  {
+    "path": "archive/525/GTRCMv3/525_v2/525_v2/Skin/Skin_Comm/SkinComm_Semantics.swift",
+    "bytes": 551,
+    "sha256": "28a0506a74e746768225e812f5ad1617e7470cca3bb7d4b62e9409a5dc3f4809"
+  },
+  {
+    "path": "archive/525/GTRCMv3/525_v2/525_v2/Skin/Skin_Comm/SkinComm_Decoder.swift",
+    "bytes": 413,
+    "sha256": "dc992038ea00188264bd301414396691cc2062e4395c70f6dd67237ad80eb71c"
+  },
+  {
+    "path": "archive/525/GTRCMv3/525_v2/525_v2/Skin/Skin_Comm/SkinComm_RFPChannel.swift",
+    "bytes": 750,
+    "sha256": "89411446e0ae7bf4402f438ee35b41806476ad92217fef37350697214a8a8fa4"
+  },
+  {
+    "path": "archive/525/GTRCMv3/525_v2/525_v2/Core/Core_Coherence.swift",
+    "bytes": 412,
+    "sha256": "dc65bc809bc7ca6da8e633f0fc46e89aea8abae6ae34c55c2b81d8d061f5cafc"
+  },
+  {
+    "path": "archive/525/GTRCMv3/525_v2/525_v2/Core/Core_Cluster.swift",
+    "bytes": 1709,
+    "sha256": "f6f63b5fbc7569bad0086a5a8bb2415fe421672ed0735a0367b5fcb5fe3f5425"
+  },
+  {
+    "path": "archive/525/GTRCMv3/525_v2/525_v2/Core/Core_Field.swift",
+    "bytes": 8946,
+    "sha256": "973254eaeaa6570ba2bfdd362df283adcc2ad762299f7729669e4a605aacdda3"
+  },
+  {
+    "path": "archive/525/GTRCMv3/525_v2/525_v2/Core/Core_Tensor.swift",
+    "bytes": 1832,
+    "sha256": "21ab0d58f783163a1675e75549d9e61e8ea35bd27fc770ebfd0a32092ce02f7e"
+  },
+  {
+    "path": "archive/525/GTRCMv3/525_v2/525_v2/Core/Core_Node.swift",
+    "bytes": 1076,
+    "sha256": "e4fae01ef8209e60a2baebaf646a1f93f4fcde33512af61d7adeb7d6979574ae"
+  },
+  {
+    "path": "archive/525/GTRCMv3/525_v2/525_v2/Core/Core_StepEngine.swift",
+    "bytes": 472,
+    "sha256": "6a532f865d555b3d61d06d1b03e41f26f5bcd36b23ce0d24c1fbbcb1720b8fac"
+  },
+  {
+    "path": "archive/525/GTRCMv3/525_v2/525_v2/Core/Core_Interaction.swift",
+    "bytes": 222,
+    "sha256": "ab20dd183ff7d1b00d988e90c12c1e13d409ed835291a21e9d1fb8c08a51e5f8"
+  },
+  {
+    "path": "archive/525/GTRCMv3/525_v2/525_v2/Bridge/Bridge_MessageMapping.swift",
+    "bytes": 104,
+    "sha256": "3d3ea0b0837b6d9dd5bdb89a2bff176e715ad2d55b1551a83a635ce0563e466a"
+  },
+  {
+    "path": "archive/525/GTRCMv3/525_v2/525_v2/Bridge/Bridge_CoreSkinAdapter.swift",
+    "bytes": 105,
+    "sha256": "ef8b8b7281d78270c8df8014d3cfe620266f0f7d4ab22179651c59178259afa1"
+  },
+  {
+    "path": "archive/525/GTRCMv3/525_v2/525_v2/Assets.xcassets/Contents.json",
+    "bytes": 63,
+    "sha256": "0fd49ba3c3585c709678e0046a821c3c60685ec7063720d30d3a3448be3a208b"
+  },
+  {
+    "path": "archive/525/GTRCMv3/525_v2/525_v2/Assets.xcassets/AppIcon.appiconset/Contents.json",
+    "bytes": 1429,
+    "sha256": "040294b5970a6d1d5b5a811e22086092954f6a1f503b38d0fae128bb02b4356a"
+  },
+  {
+    "path": "archive/525/GTRCMv3/525_v2/525_v2/Assets.xcassets/AccentColor.colorset/Contents.json",
+    "bytes": 123,
+    "sha256": "9af65086fa30b49252fae1a1225731691de794f7775af74d71befeb507d12b7c"
+  },
+  {
+    "path": "archive/525/GTRCMv3/525_v2/525_v2/Runtime/Runtime_Config.swift",
+    "bytes": 274,
+    "sha256": "691e8db1b4204c2d54a1e1d92137150ca6d804839d2c819155e3cfd06069b773"
+  },
+  {
+    "path": "archive/525/GTRCMv3/525_v2/525_v2/Runtime/Runtime_NodeManager.swift",
+    "bytes": 961,
+    "sha256": "4998fd38d7ccccf633404424d3bbf2ed764edf5ebcbffdbd6a42311c2c0617f0"
+  },
+  {
+    "path": "archive/525/GTRCMv3/525_v2/525_v2/Runtime/Runtime_Loop.swift",
+    "bytes": 1720,
+    "sha256": "29d378c4f5ac9b7c5b2d36f1e4e1185cd1bb9c0f89aead8e69dc319256f3eacc"
+  },
+  {
+    "path": "archive/525/GTRCMv3/525_v2/525_v2/Runtime/Runtime_Context.swift",
+    "bytes": 3506,
+    "sha256": "08aa417268ce2af2b4747aa0e0b4e5df1feef3654c1a488f1e285306f0f217bf"
+  },
+  {
+    "path": "archive/525/GTRCMv3/525_v2/525_v2/Preview Content/Preview Assets.xcassets/Contents.json",
+    "bytes": 63,
+    "sha256": "0fd49ba3c3585c709678e0046a821c3c60685ec7063720d30d3a3448be3a208b"
+  },
+  {
+    "path": "archive/525/GTRCMv3/525_v2/525_v2/Math/Math_TensorOps.swift",
+    "bytes": 97,
+    "sha256": "256f90c9777f3cf98f9abc6792b21b4ee0d912386f5d082c15526b49c962316b"
+  },
+  {
+    "path": "archive/525/GTRCMv3/525_v2/525_v2/Detection/Detection_ClusterDetector.swift",
+    "bytes": 108,
+    "sha256": "1d0e37133da3b7b27f8bbf3f2796acfdeaca4c619b79e00e9792135ae689f1f6"
+  },
+  {
+    "path": "archive/525/GTRCMv3/525_v2/525_v2.xcodeproj/project.pbxproj",
+    "bytes": 13198,
+    "sha256": "758c334080e3cf12cbf2d5dc640611c2b76706603412bf8ca19f9619efd4ff07"
+  },
+  {
+    "path": "archive/525/GTRCMv3/525_v2/525_v2.xcodeproj/project.xcworkspace/contents.xcworkspacedata",
+    "bytes": 135,
+    "sha256": "7f3b00b5c3fdb45242d7b87e1e5c4e25d1fa8129a16c94295ecc4e8ea2235c5f"
+  },
+  {
+    "path": "archive/525/GTRCMv3/525_v3/-25-v3-Info.plist",
+    "bytes": 432,
+    "sha256": "5e58d24145cc08449dae5aa0cad7056ff6965bf86d17ab45a2e3a4fcde4a26c7"
+  },
+  {
+    "path": "archive/525/GTRCMv3/525_v3/repomix-output.xml",
+    "bytes": 45154,
+    "sha256": "54bfe6a68e341dca5e1007fb2f67dc4c9100c810e2dbdc468ffc376948ea5664"
+  },
+  {
+    "path": "archive/525/GTRCMv3/525_v3/525_v3/Item.swift",
+    "bytes": 249,
+    "sha256": "6d48ae91d09562235b48e44377cf4cceac41c67f0b3f3b7c14bb806f97b86171"
+  },
+  {
+    "path": "archive/525/GTRCMv3/525_v3/525_v3/Trigger.swift",
+    "bytes": 382,
+    "sha256": "2f425c6845f0031ab0838ab343ebdcc29f9c24a81db56029beed3e4d9ac92e45"
+  },
+  {
+    "path": "archive/525/GTRCMv3/525_v3/525_v3/_25_v3App.swift",
+    "bytes": 140,
+    "sha256": "a0595c7e743f877ec25eabbf7cfb66335f3d3d1fa11d7290b15293b63b005061"
+  },
+  {
+    "path": "archive/525/GTRCMv3/525_v3/525_v3/_25_v3.entitlements",
+    "bytes": 181,
+    "sha256": "97704a8960b4facceef54397a08fb5d0a456247c3627359215aa2a27df22656c"
+  },
+  {
+    "path": "archive/525/GTRCMv3/525_v3/525_v3/ContentView.swift",
+    "bytes": 1186,
+    "sha256": "b661581f48c4223b9fc6f2054712de19b6930edb549bf114a664080d0ee95939"
+  },
+  {
+    "path": "archive/525/GTRCMv3/525_v3/525_v3/PlasmaShader.metal",
+    "bytes": 1542,
+    "sha256": "2ef99c965fb86a054eeb970b3dc81a9169957d0c89063ec90f4d6efae2ba55bf"
+  },
+  {
+    "path": "archive/525/GTRCMv3/525_v3/525_v3/UI/UI_PlasmaView.swift",
+    "bytes": 665,
+    "sha256": "cdab810f06b9094911ffdc72a43035ef122705c81cd15c98c6cab719e663378a"
+  },
+  {
+    "path": "archive/525/GTRCMv3/525_v3/525_v3/UI/UI_FieldViewModel.swift",
+    "bytes": 980,
+    "sha256": "2378c539984c74ff69a669fefed7429f20aea12780b66c53be9da48f199389b8"
+  },
+  {
+    "path": "archive/525/GTRCMv3/525_v3/525_v3/UI/UI_FieldView.swift",
+    "bytes": 315,
+    "sha256": "2390a32de8ab7e6a52f311c8ba85094e183b994f277694e549227b650cd5c695"
+  },
+  {
+    "path": "archive/525/GTRCMv3/525_v3/525_v3/Skin/Skin_Interface.swift",
+    "bytes": 2414,
+    "sha256": "7b217a5ab432af157a2c7144e8a1f646b18819da2417955983695d13c231abf0"
+  },
+  {
+    "path": "archive/525/GTRCMv3/525_v3/525_v3/Skin/Skin_LiveInputGyro.swift",
+    "bytes": 802,
+    "sha256": "902673d48e648f0d7cf46747c42c87bd36b6debc70731b861f12f1a53f7510b6"
+  },
+  {
+    "path": "archive/525/GTRCMv3/525_v3/525_v3/Skin/Skin_State.swift",
+    "bytes": 368,
+    "sha256": "96b86e74d858e2cb8b40cd2121e701b9bac337217c43d4bb56fc1043110644b7"
+  },
+  {
+    "path": "archive/525/GTRCMv3/525_v3/525_v3/Skin/Skin_Membrane.swift",
+    "bytes": 1134,
+    "sha256": "6b7d5b9222c36b1c1ee59d8b9fc254622d21c28168d7cd5c223a21e846cebcc8"
+  },
+  {
+    "path": "archive/525/GTRCMv3/525_v3/525_v3/Skin/Skin_LiveInputAudio.swift",
+    "bytes": 1000,
+    "sha256": "7ce9214f02bf68eaaf24c4b6d78eea669a6694cf2dcc55da73a07dfb74277c81"
+  },
+  {
+    "path": "archive/525/GTRCMv3/525_v3/525_v3/Renderer/Renderer.swift",
+    "bytes": 2306,
+    "sha256": "687d04501274adab7827eacda8a0569203a698f6da35d00de9fb9142f7c84d93"
+  },
+  {
+    "path": "archive/525/GTRCMv3/525_v3/525_v3/Core/Core_Coherence.swift",
+    "bytes": 331,
+    "sha256": "91aece7cd53f7c4dcddbd4b27e00ccd7613e9cd83a2d490afeeb6aecab03bc47"
+  },
+  {
+    "path": "archive/525/GTRCMv3/525_v3/525_v3/Core/Core_Field.swift",
+    "bytes": 142,
+    "sha256": "14e712a3a9aeae791158ce8359ccebcfe0eda72ddda8ee009a7fe0324e8559cd"
+  },
+  {
+    "path": "archive/525/GTRCMv3/525_v3/525_v3/Core/Core_Tensor.swift",
+    "bytes": 703,
+    "sha256": "75cbf9829fe6543ab11b27c4bec334835b8e4b6934c22e248acbea44f4c95a9d"
+  },
+  {
+    "path": "archive/525/GTRCMv3/525_v3/525_v3/Core/Core_Node.swift",
+    "bytes": 517,
+    "sha256": "3d22c2cab4f248c79d06a32b85255b54a79b4004910ca56d2b4ea22317cdd047"
+  },
+  {
+    "path": "archive/525/GTRCMv3/525_v3/525_v3/Core/Core_StepEngine.swift",
+    "bytes": 310,
+    "sha256": "5cc1d9b276159fe5f91a83359f8ea69a3f8fa73dc3268e85e2bd75788c91b154"
+  },
+  {
+    "path": "archive/525/GTRCMv3/525_v3/525_v3/Core/Core_Interaction.swift",
+    "bytes": 1811,
+    "sha256": "9ee7ff460781894857ebb2a633a1617f4d277a6e93a9852380ad1b1fe09cf84c"
+  },
+  {
+    "path": "archive/525/GTRCMv3/525_v3/525_v3/Bridge/Bridge_CoreSkinAdapter.swift",
+    "bytes": 1908,
+    "sha256": "0164ec0a2508a6873af355cdb3100d231f59d984bebc0a4186ba9277d041e6d7"
+  },
+  {
+    "path": "archive/525/GTRCMv3/525_v3/525_v3/Bridge/UDPListener.swift",
+    "bytes": 1468,
+    "sha256": "a269956967b4d07eb4c58b0f01a43975ccf9a7f72f3413901f0aca295c337f5b"
+  },
+  {
+    "path": "archive/525/GTRCMv3/525_v3/525_v3/Bridge/UDPBroadcast.swift",
+    "bytes": 1130,
+    "sha256": "e518b93897abaab6c8bc827059369fbf6ff0a063bc15515ad11454aafb954efa"
+  },
+  {
+    "path": "archive/525/GTRCMv3/525_v3/525_v3/Assets.xcassets/Contents.json",
+    "bytes": 63,
+    "sha256": "0fd49ba3c3585c709678e0046a821c3c60685ec7063720d30d3a3448be3a208b"
+  },
+  {
+    "path": "archive/525/GTRCMv3/525_v3/525_v3/Assets.xcassets/AppIcon.appiconset/525logo.png",
+    "bytes": 27468,
+    "sha256": "c4ba3c64dd5cfeb4e99cbb583f44dea026f99670a72503bc59b5b9676c2c51fd"
+  },
+  {
+    "path": "archive/525/GTRCMv3/525_v3/525_v3/Assets.xcassets/AppIcon.appiconset/Contents.json",
+    "bytes": 1463,
+    "sha256": "a0764b027cca4843b9bd5797d45932a4dbe7382a1d8401936c6657a952a78648"
+  },
+  {
+    "path": "archive/525/GTRCMv3/525_v3/525_v3/Assets.xcassets/AccentColor.colorset/Contents.json",
+    "bytes": 123,
+    "sha256": "9af65086fa30b49252fae1a1225731691de794f7775af74d71befeb507d12b7c"
+  },
+  {
+    "path": "archive/525/GTRCMv3/525_v3/525_v3/Runtime/Runtime_Context.swift",
+    "bytes": 2308,
+    "sha256": "a1e0db8e55f963965a3ed5753258e1a06346e78dd0c8614fc0f0b7a91452ad55"
+  },
+  {
+    "path": "archive/525/GTRCMv3/525_v3/525_v3/Preview Content/Preview Assets.xcassets/Contents.json",
+    "bytes": 63,
+    "sha256": "0fd49ba3c3585c709678e0046a821c3c60685ec7063720d30d3a3448be3a208b"
+  },
+  {
+    "path": "archive/525/GTRCMv3/525_v3/525_v3.xcodeproj/project.pbxproj",
+    "bytes": 13468,
+    "sha256": "112afcaa46a5d647cbb7da06b5c818668710635c0d336184d375fdafd4ad4d2f"
+  },
+  {
+    "path": "archive/525/GTRCMv3/525_v3/525_v3.xcodeproj/project.xcworkspace/contents.xcworkspacedata",
+    "bytes": 135,
+    "sha256": "7f3b00b5c3fdb45242d7b87e1e5c4e25d1fa8129a16c94295ecc4e8ea2235c5f"
+  },
+  {
+    "path": "archive/525/GTRCMv3/525Backup/525Backup/Item.swift",
+    "bytes": 252,
+    "sha256": "153772ec9edda2b80b05d8672d85d3fc59481e34a889fa4446db0e13f26b8e0c"
+  },
+  {
+    "path": "archive/525/GTRCMv3/525Backup/525Backup/_25Backup.entitlements",
+    "bytes": 322,
+    "sha256": "4fac1e8d6c1678dc0ca36b0711bb8ee505279b72e1a38cbd0f6b5f4f36fb1cd3"
+  },
+  {
+    "path": "archive/525/GTRCMv3/525Backup/525Backup/ContentView.swift",
+    "bytes": 1312,
+    "sha256": "06ab04a6d1ebe677df08fa0c06240456f10516c61c399adeab64d2420e5c7d9e"
+  },
+  {
+    "path": "archive/525/GTRCMv3/525Backup/525Backup/_25BackupApp.swift",
+    "bytes": 721,
+    "sha256": "ecf2318a6c86adb66845ca27b075ed755ac3c8378bfa819b360e4952cb5ce363"
+  },
+  {
+    "path": "archive/525/GTRCMv3/525Backup/525Backup/Skin/SkinInterpreter.swift",
+    "bytes": 1899,
+    "sha256": "24a7510d7ffbbfd5b1b2dea3ecad10a5aba403f070cf19185e1800c8455dc4d3"
+  },
+  {
+    "path": "archive/525/GTRCMv3/525Backup/525Backup/Skin/SkinState.swift",
+    "bytes": 251,
+    "sha256": "5d3fd7bb0d8b680edb1bdac292e3b9950ca3592882b75bf3bb22f908c08f476a"
+  },
+  {
+    "path": "archive/525/GTRCMv3/525Backup/525Backup/Skin/GuardianInput.swift",
+    "bytes": 300,
+    "sha256": "c5216d78ada546af50d6a3be19dced05f8b8eadefa850fa5be8cd24eac0deb4e"
+  },
+  {
+    "path": "archive/525/GTRCMv3/525Backup/525Backup/Skin/UI/FluidInterfaceView.swift",
+    "bytes": 25829,
+    "sha256": "a37596db637d682885db5d37cea88526bf95848f6d0cbb6693a6db5d4d4a30a5"
+  },
+  {
+    "path": "archive/525/GTRCMv3/525Backup/525Backup/Skin/UI/RondellInputView.swift",
+    "bytes": 3693,
+    "sha256": "a1a420cf142bc5ea123ac270dc997a3e5280d0bfd3f315cf4c112e1c5356d3d6"
+  },
+  {
+    "path": "archive/525/GTRCMv3/525Backup/525Backup/Core/CoreState.swift",
+    "bytes": 3189,
+    "sha256": "254b3fad3a92546aaf620e19e39b9711ade2479db425c1f811b405a1b8b57d9f"
+  },
+  {
+    "path": "archive/525/GTRCMv3/525Backup/525Backup/Core/CoreInterfaceImpl.swift",
+    "bytes": 684,
+    "sha256": "c608bdce9adc32dc6c363b9ee1c7c2028139f27ccaa52313282612deb4c0f489"
+  },
+  {
+    "path": "archive/525/GTRCMv3/525Backup/525Backup/Core/CoreDynamics.swift",
+    "bytes": 7245,
+    "sha256": "582cc095f4d1f9bae3805462d0e5e1ac6c0b6b8cf2b6401a78b778c16fa56af9"
+  },
+  {
+    "path": "archive/525/GTRCMv3/525Backup/525Backup/Core/CoreFieldPerturbation.swift",
+    "bytes": 469,
+    "sha256": "5f04f9e796780ef6fb89e635086c2310578370f7b845f23d21e0469a454e3c4d"
+  },
+  {
+    "path": "archive/525/GTRCMv3/525Backup/525Backup/Core/CoreMath.swift",
+    "bytes": 253,
+    "sha256": "2238191b0d6d2471030e65d5eaaab7dd16037304e0669dfd8091a7854b6b6001"
+  },
+  {
+    "path": "archive/525/GTRCMv3/525Backup/525Backup/Core/CoreGenome.swift",
+    "bytes": 1767,
+    "sha256": "92ceced6dead6609fc0aa6703c67a1fd41dba32e081c532b823dc271acfde4dc"
+  },
+  {
+    "path": "archive/525/GTRCMv3/525Backup/525Backup/Core/CoreObservation.swift",
+    "bytes": 202,
+    "sha256": "13943a21fd1bbbb9789ebd3724135e974f678ab64ad9861e1d0848a5a4b71d75"
+  },
+  {
+    "path": "archive/525/GTRCMv3/525Backup/525Backup/Core/CoreInterface.swift",
+    "bytes": 304,
+    "sha256": "dc600061de96a9e9adc61ec22cebe6b7a950168845370d86d67fd3ccfdda6efd"
+  },
+  {
+    "path": "archive/525/GTRCMv3/525Backup/525Backup/Core/CoreFieldObservation.swift",
+    "bytes": 286,
+    "sha256": "0ba581596fa5fa3b2d81d22a39e8749ce8c992899d6ae39b19ecae3b62b91fa5"
+  },
+  {
+    "path": "archive/525/GTRCMv3/525Backup/525Backup/Core/GenomeStore.swift",
+    "bytes": 639,
+    "sha256": "6b1ffdf6ffd76367c1b0af866290986615eb0a911b7c0cd4cc169591d266a8b9"
+  },
+  {
+    "path": "archive/525/GTRCMv3/525Backup/525Backup/Core/CoreMemory.swift",
+    "bytes": 236,
+    "sha256": "22105b3ed4a62475e43e23642c82838af5fe0f952541ba609d1584f98138b23d"
+  },
+  {
+    "path": "archive/525/GTRCMv3/525Backup/525Backup/Network/UdpTransport.swift",
+    "bytes": 1604,
+    "sha256": "af98e76f8545dd223db6df4fb8a54c7d43c8ce6b7951770efa369537536a0e53"
+  },
+  {
+    "path": "archive/525/GTRCMv3/525Backup/525Backup/Network/RustWorldBridge.swift",
+    "bytes": 854,
+    "sha256": "bea4558ff8189700c7868bcad5eb8b34bc6f0ffee53a4ef714851da113aa8fad"
+  },
+  {
+    "path": "archive/525/GTRCMv3/525Backup/525Backup/Assets.xcassets/Contents.json",
+    "bytes": 63,
+    "sha256": "0fd49ba3c3585c709678e0046a821c3c60685ec7063720d30d3a3448be3a208b"
+  },
+  {
+    "path": "archive/525/GTRCMv3/525Backup/525Backup/Assets.xcassets/AppIcon.appiconset/Contents.json",
+    "bytes": 1429,
+    "sha256": "040294b5970a6d1d5b5a811e22086092954f6a1f503b38d0fae128bb02b4356a"
+  },
+  {
+    "path": "archive/525/GTRCMv3/525Backup/525Backup/Assets.xcassets/AccentColor.colorset/Contents.json",
+    "bytes": 123,
+    "sha256": "9af65086fa30b49252fae1a1225731691de794f7775af74d71befeb507d12b7c"
+  },
+  {
+    "path": "archive/525/GTRCMv3/525Backup/525Backup/CoreLab/CoreMonitorView..swift",
+    "bytes": 1723,
+    "sha256": "ea821e8d3916cbf77653d033d2a739b6440579b71bd3db3770afa15b81fff506"
+  },
+  {
+    "path": "archive/525/GTRCMv3/525Backup/525Backup/CoreLab/CoreLabRunner.swift",
+    "bytes": 5712,
+    "sha256": "a87dd5c2466194225ea79201e16a0935db6e0d3b9ebde2d2d7554ddacce46298"
+  },
+  {
+    "path": "archive/525/GTRCMv3/525Backup/525Backup/CoreLab/CoreLabView.swift",
+    "bytes": 2077,
+    "sha256": "bfe239713d8a32c534647bd72a370590826f1a6850c41fa2f9778a8a0804c283"
+  },
+  {
+    "path": "archive/525/GTRCMv3/525Backup/525Backup/CoreLab/CoreLabEnvironment.swift",
+    "bytes": 1152,
+    "sha256": "800c398d15c3897ceea083d6e2010a24153ba884f72b6f582e72d7ed7e38e324"
+  },
+  {
+    "path": "archive/525/GTRCMv3/525Backup/525Backup/CoreLab/CorePhaseView.swift",
+    "bytes": 2441,
+    "sha256": "862a6fdc7c16050d7cc910b2e8f0bed1b39f7d60f1834745ce7115d8fddcfee3"
+  },
+  {
+    "path": "archive/525/GTRCMv3/525Backup/525Backup/Preview Content/Preview Assets.xcassets/Contents.json",
+    "bytes": 63,
+    "sha256": "0fd49ba3c3585c709678e0046a821c3c60685ec7063720d30d3a3448be3a208b"
+  },
+  {
+    "path": "archive/525/GTRCMv3/525Backup/525Backup/WorldProtocol/WorldTypes.swift",
+    "bytes": 453,
+    "sha256": "08b60c4dde8eb32b6978709b55b1d4b3ec117bf5657cb33727c90a86a9210b9b"
+  },
+  {
+    "path": "archive/525/GTRCMv3/525Backup/525Backup/WorldProtocol/WorldContainer.swift",
+    "bytes": 1746,
+    "sha256": "6bc7690c2f7395c5330f1ae4ec3086461950f4d80223f4098dd53310d91243b2"
+  },
+  {
+    "path": "archive/525/GTRCMv3/525Backup/525Backup/WorldProtocol/WombWorld.swift",
+    "bytes": 2096,
+    "sha256": "987c2709f889991f8b42d63215c9d0d28e8eca6fbdc85f2d88086ec77f89f39b"
+  },
+  {
+    "path": "archive/525/GTRCMv3/525Backup/525Backup/WorldProtocol/UInt128.swift",
+    "bytes": 879,
+    "sha256": "0fbb8817ff1a1ba394073de9836dbb1518c881a4b466b00b4eaf1c6dfc1f2bd8"
+  },
+  {
+    "path": "archive/525/GTRCMv3/525Backup/525Backup/WorldProtocol/WombRoom.swift",
+    "bytes": 914,
+    "sha256": "782ceea4010b8a4ffa654d6797f555b5d69b74c7d80c8ffb8e12d1e6cc8bf82d"
+  },
+  {
+    "path": "archive/525/GTRCMv3/525Backup/525Backup/WorldProtocol/LocalWorldMock.swift",
+    "bytes": 1172,
+    "sha256": "5d8458ab36b353365702ad4111085fcae27f65e9aa7acd87ecd2ce513383164f"
+  },
+  {
+    "path": "archive/525/GTRCMv3/525Backup/525Backup/WorldProtocol/WorldFieldTypes.swift",
+    "bytes": 498,
+    "sha256": "a50f460a50853eee4c5dc216275c471a5ae8c8819693dbc20413f74613c3580a"
+  },
+  {
+    "path": "archive/525/GTRCMv3/525Backup/525Backup/WorldProtocol/LocalRoomState.swift",
+    "bytes": 2785,
+    "sha256": "e882799de038fa4db52f7643a4e7d39b38c2f774596e96104edeca25553ca762"
+  },
+  {
+    "path": "archive/525/GTRCMv3/525Backup/525Backup/WorldProtocol/RelationalMessage.swift",
+    "bytes": 1171,
+    "sha256": "e5cb999c6a9791aad37782213b5cc957e25dac4e81e6a782aa2f35002c5753ee"
+  },
+  {
+    "path": "archive/525/GTRCMv3/525Backup/525Backup.xcodeproj/project.pbxproj",
+    "bytes": 13088,
+    "sha256": "f66c5b6435baf6ca82a94b0f031f8c2735d91b5fc4fa5bf20a10ec1fca826703"
+  },
+  {
+    "path": "archive/525/GTRCMv3/525Backup/525Backup.xcodeproj/project.xcworkspace/contents.xcworkspacedata",
+    "bytes": 135,
+    "sha256": "7f3b00b5c3fdb45242d7b87e1e5c4e25d1fa8129a16c94295ecc4e8ea2235c5f"
+  },
+  {
+    "path": "archive/525/GTRCMv3/525/-25-Info.plist",
+    "bytes": 262,
+    "sha256": "3e1c27169c9c3ba30cc393ae06567a5f915c9f60174c0335db6f0226a8c4af66"
+  },
+  {
+    "path": "archive/525/GTRCMv3/525/525.xcodeproj/project.pbxproj",
+    "bytes": 13936,
+    "sha256": "dcd5e0b22a9abb35a094bca04e6f18825e174f545af5a012787d8aaefddb4ac2"
+  },
+  {
+    "path": "archive/525/GTRCMv3/525/525.xcodeproj/project.xcworkspace/contents.xcworkspacedata",
+    "bytes": 135,
+    "sha256": "7f3b00b5c3fdb45242d7b87e1e5c4e25d1fa8129a16c94295ecc4e8ea2235c5f"
+  },
+  {
+    "path": "archive/525/GTRCMv3/525/525/_25App.swift",
+    "bytes": 703,
+    "sha256": "a0881c535b79a262af12c1ef095ec95e36437f332ed46db773e7fb083111debf"
+  },
+  {
+    "path": "archive/525/GTRCMv3/525/525/Item.swift",
+    "bytes": 246,
+    "sha256": "b9a0b0de84202e62bc3cef0c4d5da78b91e8f5608006ee1f8082e256be9568e0"
+  },
+  {
+    "path": "archive/525/GTRCMv3/525/525/_25.entitlements",
+    "bytes": 322,
+    "sha256": "4fac1e8d6c1678dc0ca36b0711bb8ee505279b72e1a38cbd0f6b5f4f36fb1cd3"
+  },
+  {
+    "path": "archive/525/GTRCMv3/525/525/ContentView.swift",
+    "bytes": 1021,
+    "sha256": "66a02c7b0f9b25f62eca7d01dd70890214581b98b58db97df2ded6ccb121d0ef"
+  },
+  {
+    "path": "archive/525/GTRCMv3/525/525/Skin/SkinObservation.swift",
+    "bytes": 152,
+    "sha256": "c590790610098725df8eed4c6c1b14efc874c3b83fefcb51102b31abe6908cf5"
+  },
+  {
+    "path": "archive/525/GTRCMv3/525/525/Skin/SkinInterpreter.swift",
+    "bytes": 5495,
+    "sha256": "74a0074baa5caaa491f80927c0d83af9cbce92410db32d96cd7afcc312e4a3c9"
+  },
+  {
+    "path": "archive/525/GTRCMv3/525/525/Skin/AffectiveField.swift",
+    "bytes": 1478,
+    "sha256": "6314e8c4098f58654185382d3a5b38b6a4f9b448b3d9c4c7a94a3e46d34a5ea4"
+  },
+  {
+    "path": "archive/525/GTRCMv3/525/525/Skin/SkinState.swift",
+    "bytes": 251,
+    "sha256": "5d3fd7bb0d8b680edb1bdac292e3b9950ca3592882b75bf3bb22f908c08f476a"
+  },
+  {
+    "path": "archive/525/GTRCMv3/525/525/Skin/GuardianInput.swift",
+    "bytes": 293,
+    "sha256": "2909f92262a2bbbefab5273323343a753ee0a94c087d90fd9c11ff5b0d170292"
+  },
+  {
+    "path": "archive/525/GTRCMv3/525/525/Skin/DevelopmentalConstraints.swift",
+    "bytes": 668,
+    "sha256": "c75efba4314f9c96aea66e26b48b12a393e443d3927cfe6e2f08626c4b523422"
+  },
+  {
+    "path": "archive/525/GTRCMv3/525/525/Skin/DevelopmentalRegulator.swift",
+    "bytes": 1042,
+    "sha256": "1a06e3daca496f10385fad11b5d77e355a917a1266ad283244085ae234993e54"
+  },
+  {
+    "path": "archive/525/GTRCMv3/525/525/Skin/UI/FluidInterfaceView.swift",
+    "bytes": 26254,
+    "sha256": "b921f7e0bb4c1dd99d46fdd76babd6088078ba34261101feb0449abfae8ac8d8"
+  },
+  {
+    "path": "archive/525/GTRCMv3/525/525/Skin/UI/RondellInputView.swift",
+    "bytes": 3686,
+    "sha256": "84b7d100b784f44048351b4913cf6542d78e5a1108cfde80df27eb14d36b12fc"
+  },
+  {
+    "path": "archive/525/GTRCMv3/525/525/Core/CoreState.swift",
+    "bytes": 3182,
+    "sha256": "a17b665cd467b81695d6fa9b9e817ec550d3087b52ffa42e51e3af0b5608b5db"
+  },
+  {
+    "path": "archive/525/GTRCMv3/525/525/Core/CoreInterfaceImpl.swift",
+    "bytes": 854,
+    "sha256": "55489a022e639fafed84b0839e24bc4f3b79d58a034d6789ad0eb7b546020ef3"
+  },
+  {
+    "path": "archive/525/GTRCMv3/525/525/Core/CoreDynamics.swift",
+    "bytes": 7517,
+    "sha256": "796f983fa4c33a0620ce609369b4f38ba9048f7d944b74e6c23ed3c29f51b058"
+  },
+  {
+    "path": "archive/525/GTRCMv3/525/525/Core/CoreFieldPerturbation.swift",
+    "bytes": 462,
+    "sha256": "edda3f8067307c097ee36754991ccdec7854978076fb8cfbe98589c45cdcd9bb"
+  },
+  {
+    "path": "archive/525/GTRCMv3/525/525/Core/CoreMath.swift",
+    "bytes": 325,
+    "sha256": "e4e5cc3ea3a2cb883108a6bf0362c7af786ccb78a5a1904ef58cb63f2511ced0"
+  },
+  {
+    "path": "archive/525/GTRCMv3/525/525/Core/CoreGenome.swift",
+    "bytes": 1760,
+    "sha256": "3a873074efccb5600069e67d33211c54696595ced7d923362188329b82aaca6f"
+  },
+  {
+    "path": "archive/525/GTRCMv3/525/525/Core/CoreObservation.swift",
+    "bytes": 195,
+    "sha256": "561a28015480412b9a93cbdb5faf7254e2de057eb6aebfab572b476fae08d854"
+  },
+  {
+    "path": "archive/525/GTRCMv3/525/525/Core/CoreInterface.swift",
+    "bytes": 288,
+    "sha256": "270b35d5e23647c7fe8ccff733f5c0b0fc60c5ed59e08330949162351d30ba6f"
+  },
+  {
+    "path": "archive/525/GTRCMv3/525/525/Core/CoreFieldObservation.swift",
+    "bytes": 295,
+    "sha256": "b0cae55966ef88db469c0513c2d0e9f49b4301dccc334a24a673669a4d040bf8"
+  },
+  {
+    "path": "archive/525/GTRCMv3/525/525/Core/GenomeStore.swift",
+    "bytes": 632,
+    "sha256": "659ef7d6eed3b1d28d30600eadd8c66b57c1a71c7b6d663e02ab1519ab3d4f89"
+  },
+  {
+    "path": "archive/525/GTRCMv3/525/525/Core/CoreMemory.swift",
+    "bytes": 229,
+    "sha256": "7886a6be256296853963f8cbbd5292f3431c63b302b876e732a0e093a0a3e392"
+  },
+  {
+    "path": "archive/525/GTRCMv3/525/525/network/UdpTransport.swift",
+    "bytes": 1506,
+    "sha256": "7115038d7c236a450e18c12498e48d2c79c981c6edaa06464d88f77787fc6e2d"
+  },
+  {
+    "path": "archive/525/GTRCMv3/525/525/network/RustWorldBridge.swift",
+    "bytes": 753,
+    "sha256": "dcf864dc01d7ae42ec7afa5e36423abd00a485906afb2c2b80fc45754b67a652"
+  },
+  {
+    "path": "archive/525/GTRCMv3/525/525/Assets.xcassets/Contents.json",
+    "bytes": 63,
+    "sha256": "0fd49ba3c3585c709678e0046a821c3c60685ec7063720d30d3a3448be3a208b"
+  },
+  {
+    "path": "archive/525/GTRCMv3/525/525/Assets.xcassets/AppIcon.appiconset/Contents.json",
+    "bytes": 1429,
+    "sha256": "040294b5970a6d1d5b5a811e22086092954f6a1f503b38d0fae128bb02b4356a"
+  },
+  {
+    "path": "archive/525/GTRCMv3/525/525/Assets.xcassets/AccentColor.colorset/Contents.json",
+    "bytes": 123,
+    "sha256": "9af65086fa30b49252fae1a1225731691de794f7775af74d71befeb507d12b7c"
+  },
+  {
+    "path": "archive/525/GTRCMv3/525/525/CoreLab/CoreMonitorView.swift",
+    "bytes": 1713,
+    "sha256": "1993fd2cfa54a81d700c39de59084606030ba769debfc3badf6c9f2f0231bdc2"
+  },
+  {
+    "path": "archive/525/GTRCMv3/525/525/CoreLab/CoreLabRunner.swift",
+    "bytes": 3403,
+    "sha256": "7f0f521bc99af17f546b806e9a1d5993180f66131ec8016c49b72587592d57e1"
+  },
+  {
+    "path": "archive/525/GTRCMv3/525/525/CoreLab/CoreLabView.swift",
+    "bytes": 2078,
+    "sha256": "56bea3a0294f682570b6bd137b79c835c8ccf8b5780ab8fbbc4cc4d0f8fb859a"
+  },
+  {
+    "path": "archive/525/GTRCMv3/525/525/CoreLab/CoreLabEnvironment.swift",
+    "bytes": 1145,
+    "sha256": "f24eefb415aaad5b4a0ca6d202915d8867c5a4a14bc75186f04c2171e422e062"
+  },
+  {
+    "path": "archive/525/GTRCMv3/525/525/CoreLab/CorePhaseView.swift",
+    "bytes": 2434,
+    "sha256": "d79deab3b82760ef13cebe346c5e9d2449b7e4b489e3570cca3ed772730958a2"
+  },
+  {
+    "path": "archive/525/GTRCMv3/525/525/Preview Content/Preview Assets.xcassets/Contents.json",
+    "bytes": 63,
+    "sha256": "0fd49ba3c3585c709678e0046a821c3c60685ec7063720d30d3a3448be3a208b"
+  },
+  {
+    "path": "archive/525/GTRCMv3/525/525/WorldProtocol/WorldTypes.swift",
+    "bytes": 446,
+    "sha256": "0536b09cd3d186ea77affff9a055e5f279a9e6693821acb5b8b4631f109b9083"
+  },
+  {
+    "path": "archive/525/GTRCMv3/525/525/WorldProtocol/WorldContainer.swift",
+    "bytes": 1646,
+    "sha256": "1725a7e9ef0a3bdc4f5b85a2fb9ea4d8db4a549bffce4cac5a7bee92b9774aee"
+  },
+  {
+    "path": "archive/525/GTRCMv3/525/525/WorldProtocol/WombWorld.swift",
+    "bytes": 2089,
+    "sha256": "47edeb9dc43ec47e5375461ab90fcf47326c1ee2491682ff31ffe0d9d65c2321"
+  },
+  {
+    "path": "archive/525/GTRCMv3/525/525/WorldProtocol/UInt128.swift",
+    "bytes": 872,
+    "sha256": "d96b4db62115d8e074007d606d489a6f3457da5f927aa690f4ae6de6839eceb0"
+  },
+  {
+    "path": "archive/525/GTRCMv3/525/525/WorldProtocol/WombRoom.swift",
+    "bytes": 907,
+    "sha256": "d15c42c939ec661bb97fe38897cbad92a19a013ddc627ab3c9c07124796ff354"
+  },
+  {
+    "path": "archive/525/GTRCMv3/525/525/WorldProtocol/LocalWorldMock.swift",
+    "bytes": 1165,
+    "sha256": "1e82d646cda109fdc24433f2b34604a80803457307a534897895de7a1d36c027"
+  },
+  {
+    "path": "archive/525/GTRCMv3/525/525/WorldProtocol/WorldFieldTypes.swift",
+    "bytes": 491,
+    "sha256": "34a62d9c3b3d7415e66d7f8994cbb86cb4c796ee2ef6959a6ad478e674d76a39"
+  },
+  {
+    "path": "archive/525/GTRCMv3/525/525/WorldProtocol/LocalRoomState.swift",
+    "bytes": 2778,
+    "sha256": "1cb0b2218a6f852e1d61d164bf70e58d6e2bd80627ae04c52c77d66f4e3e70e8"
+  },
+  {
+    "path": "archive/525/GTRCMv3/525/525/WorldProtocol/RelationalMessage.swift",
+    "bytes": 1164,
+    "sha256": "cf177f3825c66cb45b3684b43006527b79199762973cf4ff6202afe9ea44e490"
+  },
+  {
+    "path": "archive/525/GTRCMv3/525/525/CoreMath/UInt128+Random.swift",
+    "bytes": 208,
+    "sha256": "3375370824a1f0c046fc43b8783bc0ed54d678c1ac70df4fa76d69271ea682bc"
+  },
+  {
+    "path": "archive/525/Documents/525/Core/525 Core/Item.swift",
+    "bytes": 251,
+    "sha256": "1a5087f9ff53be8c6925307f043ff52a68c0694ce0e10d423bb7ad3be6695777"
+  },
+  {
+    "path": "archive/525/Documents/525/Core/525 Core/CoreListener.swift",
+    "bytes": 3668,
+    "sha256": "0a04cb7fa67e515f41addd91c19301d26012f7a35ab728e0eaab201c955f4010"
+  },
+  {
+    "path": "archive/525/Documents/525/Core/525 Core/SystemState.swift",
+    "bytes": 1576,
+    "sha256": "924fca1f5031355686016961b2d61ca6f2fb14c2f879b2140f59096076efb562"
+  },
+  {
+    "path": "archive/525/Documents/525/Core/525 Core/GTRCMCore.swift",
+    "bytes": 13499,
+    "sha256": "844c34dd2c3c74f7b086f20bf28043398de9a8eed5d996d2dbbe23e3268bf793"
+  },
+  {
+    "path": "archive/525/Documents/525/Core/525 Core/KeepAlive.swift",
+    "bytes": 1093,
+    "sha256": "965153c7ff7ecee7012e6d306a521bee12b0ca96387008743e5bff2691c1ca92"
+  },
+  {
+    "path": "archive/525/Documents/525/Core/525 Core/GTRCMSocial.swift",
+    "bytes": 2327,
+    "sha256": "1d554600160430310739845cba20298601a15fdff9e1398c2ba7bc820534a020"
+  },
+  {
+    "path": "archive/525/Documents/525/Core/525 Core/LifePhase.swift",
+    "bytes": 892,
+    "sha256": "277bccae1e24b592f1ed3e6045d92a8c75f3e61ae00fbe17766289ca268c2fba"
+  },
+  {
+    "path": "archive/525/Documents/525/Core/525 Core/ContentView.swift",
+    "bytes": 2613,
+    "sha256": "608f6b5848501eda894e9977fc225823e4942223dc17c1e3e64f1971442f617e"
+  },
+  {
+    "path": "archive/525/Documents/525/Core/525 Core/Assets.xcassets/Contents.json",
+    "bytes": 63,
+    "sha256": "0fd49ba3c3585c709678e0046a821c3c60685ec7063720d30d3a3448be3a208b"
+  },
+  {
+    "path": "archive/525/Documents/525/Core/525 Core/Assets.xcassets/AppIcon.appiconset/Contents.json",
+    "bytes": 1429,
+    "sha256": "040294b5970a6d1d5b5a811e22086092954f6a1f503b38d0fae128bb02b4356a"
+  },
+  {
+    "path": "archive/525/Documents/525/Core/525 Core/Assets.xcassets/AccentColor.colorset/Contents.json",
+    "bytes": 123,
+    "sha256": "9af65086fa30b49252fae1a1225731691de794f7775af74d71befeb507d12b7c"
+  },
+  {
+    "path": "archive/525/Documents/525/Core/525 Core/Preview Content/Preview Assets.xcassets/Contents.json",
+    "bytes": 63,
+    "sha256": "0fd49ba3c3585c709678e0046a821c3c60685ec7063720d30d3a3448be3a208b"
+  },
+  {
+    "path": "archive/525/Documents/525/Core/525 Core.xcodeproj/project.pbxproj",
+    "bytes": 21937,
+    "sha256": "8269ea8acbb63a03dcd961e547112983e2ae12c1bafec2e0775a8b4fd2a73df5"
+  },
+  {
+    "path": "archive/525/Documents/525/Core/525 Core.xcodeproj/project.xcworkspace/contents.xcworkspacedata",
+    "bytes": 135,
+    "sha256": "7f3b00b5c3fdb45242d7b87e1e5c4e25d1fa8129a16c94295ecc4e8ea2235c5f"
+  },
+  {
+    "path": "archive/525/Documents/525/Skin IOS V1.0/525 Skin/SocketCoreService.swift",
+    "bytes": 3295,
+    "sha256": "272956912e3da4b31b1a85fa97d72ff7633e79ab53e8787db5ffd453cda4bdd3"
+  },
+  {
+    "path": "archive/525/Documents/525/Skin IOS V1.0/525 Skin/SkinTestBench.swift",
+    "bytes": 4065,
+    "sha256": "9d156292327abf86910580bc85a5329599b7f5de719e4e31a028b073b810fcc5"
+  },
+  {
+    "path": "archive/525/Documents/525/Skin IOS V1.0/525 Skin/SliderRow.swift",
+    "bytes": 439,
+    "sha256": "23708ab465efd99d9343df17f216a146a5cd8a51dd68ffb8720aa39d169cfc16"
+  },
+  {
+    "path": "archive/525/Documents/525/Skin IOS V1.0/525 Skin/CoreServiceMock.swift",
+    "bytes": 2835,
+    "sha256": "d6fd435813c3f4b1b0e9596708f4aa8ee8cf4d5f2e8d2f9240269b4acb3c68b4"
+  },
+  {
+    "path": "archive/525/Documents/525/Skin IOS V1.0/525 Skin/Item.swift",
+    "bytes": 251,
+    "sha256": "221f7a1caf5b5340417a61eb94900a525b691363bdb6675438167c3df44e70d2"
+  },
+  {
+    "path": "archive/525/Documents/525/Skin IOS V1.0/525 Skin/Color+Hex.swift",
+    "bytes": 582,
+    "sha256": "15a88eee4a94f678c55203bd7dd01db748c45bc76759fc53716fb9fb4ada57f2"
+  },
+  {
+    "path": "archive/525/Documents/525/Skin IOS V1.0/525 Skin/InteractionLayer.swift",
+    "bytes": 623,
+    "sha256": "170b50b06d4d89f77f18d0082e3db7556d329c717acc0208e232fb2e1a294df7"
+  },
+  {
+    "path": "archive/525/Documents/525/Skin IOS V1.0/525 Skin/RondellSheet.swift",
+    "bytes": 1081,
+    "sha256": "658024cb00a5532c22d4686122e20dae08359255a8bd664b07876dc5559daf31"
+  },
+  {
+    "path": "archive/525/Documents/525/Skin IOS V1.0/525 Skin/SelectableColor.swift",
+    "bytes": 334,
+    "sha256": "dfc4d633b5f3250657ac95fff6489839c8972528bf33d655e41967ab7f5ea723"
+  },
+  {
+    "path": "archive/525/Documents/525/Skin IOS V1.0/525 Skin/Untitled.swift",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "archive/525/Documents/525/Skin IOS V1.0/525 Skin/WorldSenseService.swift",
+    "bytes": 1015,
+    "sha256": "b0bb7094d9814c1ea5026839761f51865f72779f54be9d687e5d6527ecae5475"
+  },
+  {
+    "path": "archive/525/Documents/525/Skin IOS V1.0/525 Skin/ColorFieldView.swift",
+    "bytes": 2716,
+    "sha256": "72dfe5c0533f360b88e654751144fafadbe8fca1e329be3aa642dbf703043782"
+  },
+  {
+    "path": "archive/525/Documents/525/Skin IOS V1.0/525 Skin/ColorPlane.swift",
+    "bytes": 1333,
+    "sha256": "fe5fea07ae6d29b117d50f517a1f9c85a6a40d59ce9f8a2b488a2ed775b243a3"
+  },
+  {
+    "path": "archive/525/Documents/525/Skin IOS V1.0/525 Skin/RondellSheetState.swift",
+    "bytes": 185,
+    "sha256": "6fa379347193dc512c09163b81bac99462112cf10b359c2d0d35cb233a42ca70"
+  },
+  {
+    "path": "archive/525/Documents/525/Skin IOS V1.0/525 Skin/FluidInterfaceView.swift",
+    "bytes": 1963,
+    "sha256": "778caa995cae375d2baba5fdf69546e0b1647cb96bc00eddfc2cdbf21618c397"
+  },
+  {
+    "path": "archive/525/Documents/525/Skin IOS V1.0/525 Skin/FluidComponents.swift",
+    "bytes": 4052,
+    "sha256": "3aa902b50df7a8b11c93ae024851fb13928822824969ef626a1c9fc5da6d3e31"
+  },
+  {
+    "path": "archive/525/Documents/525/Skin IOS V1.0/525 Skin/_25_SkinApp.swift",
+    "bytes": 435,
+    "sha256": "640917e29fd3b6863deb34dffbfd2336b94568ee0cd9939731f93b60af499686"
+  },
+  {
+    "path": "archive/525/Documents/525/Skin IOS V1.0/525 Skin/GuardianInput.swift.swift",
+    "bytes": 477,
+    "sha256": "fdd57375adf891a5d22488046ecd10891dcccb1db2dcc89756097bc81bf721bf"
+  },
+  {
+    "path": "archive/525/Documents/525/Skin IOS V1.0/525 Skin/LocalCore.swift",
+    "bytes": 2191,
+    "sha256": "fa332e853d8c5b65815da9314e416c07bf4a66830d28f1f86744dd511b01fb75"
+  },
+  {
+    "path": "archive/525/Documents/525/Skin IOS V1.0/525 Skin/RondellComponents.swift",
+    "bytes": 1485,
+    "sha256": "f2518b457a9c72d37ff293289183a62accaf428256ad40c058f7fc6b52bb2c36"
+  },
+  {
+    "path": "archive/525/Documents/525/Skin IOS V1.0/525 Skin/GTRCMProtocol.swift",
+    "bytes": 525,
+    "sha256": "3412bf4280372fa2c9b90dcfc80d0df033d864ce3097ab3a5fe8555b67a12eaf"
+  },
+  {
+    "path": "archive/525/Documents/525/Skin IOS V1.0/525 Skin/ContentView.swift",
+    "bytes": 201,
+    "sha256": "af5f0b9f8befaa60d05d44285a3a3856d54ce4e1305a68076e36e34a61db9564"
+  },
+  {
+    "path": "archive/525/Documents/525/Skin IOS V1.0/525 Skin/CoreModels.swift",
+    "bytes": 797,
+    "sha256": "545f11673e4e264c23d8c26ab741f2297496bf8db58382f88345c934cea6036f"
+  },
+  {
+    "path": "archive/525/Documents/525/Skin IOS V1.0/525 Skin/BackgroundKeeper.swift",
+    "bytes": 1678,
+    "sha256": "3a7dd5e7846fd94b1136b9e62279cb857de69a1a12b3fdf26959e3f62172f23c"
+  },
+  {
+    "path": "archive/525/Documents/525/Skin IOS V1.0/525 Skin/Assets.xcassets/Contents.json",
+    "bytes": 63,
+    "sha256": "0fd49ba3c3585c709678e0046a821c3c60685ec7063720d30d3a3448be3a208b"
+  },
+  {
+    "path": "archive/525/Documents/525/Skin IOS V1.0/525 Skin/Assets.xcassets/AppIcon.appiconset/Contents.json",
+    "bytes": 1429,
+    "sha256": "040294b5970a6d1d5b5a811e22086092954f6a1f503b38d0fae128bb02b4356a"
+  },
+  {
+    "path": "archive/525/Documents/525/Skin IOS V1.0/525 Skin/Assets.xcassets/AccentColor.colorset/Contents.json",
+    "bytes": 123,
+    "sha256": "9af65086fa30b49252fae1a1225731691de794f7775af74d71befeb507d12b7c"
+  },
+  {
+    "path": "archive/525/Documents/525/Skin IOS V1.0/525 Skin/Preview Content/Preview Assets.xcassets/Contents.json",
+    "bytes": 63,
+    "sha256": "0fd49ba3c3585c709678e0046a821c3c60685ec7063720d30d3a3448be3a208b"
+  }
+]

@@ -1,0 +1,1785 @@
+This file is a merged representation of the entire codebase, combined into a single document by Repomix.
+
+<file_summary>
+This section contains a summary of this file.
+
+<purpose>
+This file contains a packed representation of the entire repository's contents.
+It is designed to be easily consumable by AI systems for analysis, code review,
+or other automated processes.
+</purpose>
+
+<file_format>
+The content is organized as follows:
+1. This summary section
+2. Repository information
+3. Directory structure
+4. Repository files (if enabled)
+5. Multiple file entries, each consisting of:
+  - File path as an attribute
+  - Full contents of the file
+</file_format>
+
+<usage_guidelines>
+- This file should be treated as read-only. Any changes should be made to the
+  original repository files, not this packed version.
+- When processing this file, use the file path to distinguish
+  between different files in the repository.
+- Be aware that this file may contain sensitive information. Handle it with
+  the same level of security as you would the original repository.
+</usage_guidelines>
+
+<notes>
+- Some files may have been excluded based on .gitignore rules and Repomix's configuration
+- Binary files are not included in this packed representation. Please refer to the Repository Structure section for a complete list of file paths, including binary files
+- Files matching patterns in .gitignore are excluded
+- Files matching default ignore patterns are excluded
+- Files are sorted by Git change count (files with more changes are at the bottom)
+</notes>
+
+</file_summary>
+
+<directory_structure>
+525_v3/
+  Assets.xcassets/
+    AccentColor.colorset/
+      Contents.json
+    AppIcon.appiconset/
+      525logo.png
+      Contents.json
+    Contents.json
+  Bridge/
+    Bridge_CoreSkinAdapter.swift
+    UDPBroadcast.swift
+    UDPListener.swift
+  Core/
+    Core_Coherence.swift
+    Core_Field.swift
+    Core_Interaction.swift
+    Core_Node.swift
+    Core_StepEngine.swift
+    Core_Tensor.swift
+  Preview Content/
+    Preview Assets.xcassets/
+      Contents.json
+  Renderer/
+    Renderer.swift
+  Runtime/
+    Runtime_Context.swift
+  Skin/
+    Skin_Interface.swift
+    Skin_LiveInputAudio.swift
+    Skin_LiveInputGyro.swift
+    Skin_Membrane.swift
+    Skin_State.swift
+  UI/
+    UI_FieldView.swift
+    UI_FieldViewModel.swift
+    UI_PlasmaView.swift
+  _25_v3.entitlements
+  _25_v3App.swift
+  ContentView.swift
+  Item.swift
+  PlasmaShader.metal
+  Trigger.swift
+525_v3.xcodeproj/
+  project.xcworkspace/
+    xcuserdata/
+      martin.xcuserdatad/
+        UserInterfaceState.xcuserstate
+    contents.xcworkspacedata
+  xcuserdata/
+    martin.xcuserdatad/
+      xcschemes/
+        xcschememanagement.plist
+  project.pbxproj
+-25-v3-Info.plist
+combined_code.swift
+</directory_structure>
+
+<files>
+This section contains the contents of the repository's files.
+
+<file path="525_v3/Bridge/Bridge_CoreSkinAdapter.swift">
+//
+//  Bridge_CoreSkinAdapter.swift
+//  525_v3
+//
+import simd
+
+final class Bridge_CoreSkinAdapter {
+
+    private let context: Runtime_Context
+
+    init(context: Runtime_Context) {
+        self.context = context
+    }
+
+    func update() {
+        context.step()
+    }
+
+    func pullState() -> Skin_State {
+
+        let nodes = context.field.nodes
+
+        var coherence: Float = 0
+        var energy: Float = 0
+        var direction = SIMD3<Float>(0,0,0)
+        var count: Float = 0
+
+        for i in nodes.indices {
+            let ti = nodes[i].tensor
+
+            for j in nodes.indices where j > i {
+                let tj = nodes[j].tensor
+                coherence += Core_Coherence.pair(ti, tj)
+                count += 1
+            }
+
+            direction += ti.v
+            energy += ti.norm()
+        }
+
+        coherence = count > 0 ? coherence / count : 0
+
+        let dirNorm = simd_length(direction)
+        let dir = dirNorm > 0 ? direction / dirNorm : SIMD3<Float>(0,0,1)
+
+        return Skin_State(
+            coherence: coherence,
+            energy: energy / Float(nodes.count),
+            flow: dirNorm,
+            direction: dir
+        )
+    }
+
+    // 🔥 OPPDATERT SIGNATUR
+    func project(node: Core_Node, idx: Int) -> (
+        position: SIMD3<Float>,
+        direction: SIMD3<Float>,
+        amplitude: Float,
+        coherence: Float
+    ) {
+
+        let dir = node.tensor.normalized().v
+        let amp = node.tensor.norm()
+
+        // 🔥 stabil spatial fordeling
+        let i = Float(idx)
+
+        let radius: Float = 300.0
+        let angle = i * 0.3
+        let height = sin(i * 0.1) * 100.0
+
+        let pos = SIMD3<Float>(
+            cos(angle) * radius,
+            height,
+            sin(angle) * radius
+        )
+
+        return (
+            position: pos,
+            direction: dir,
+            amplitude: amp,
+            coherence: amp
+        )
+    }
+}
+</file>
+
+<file path="525_v3/Bridge/UDPBroadcast.swift">
+//
+//  UDPBroadcast.swift
+//  525_v3
+//
+//  Created by Martin Tømmerstigen on 23/03/2026.
+//
+import Foundation
+import Network
+import simd
+
+class UDPBroadcast {
+
+    private var connection: NWConnection?
+
+    func start(host: String, port: UInt16) {
+        let endpoint = NWEndpoint.Host(host)
+        let port = NWEndpoint.Port(rawValue: port)!
+
+        connection = NWConnection(host: endpoint, port: port, using: .udp)
+        connection?.start(queue: .global())
+    }
+
+    func sendPerturbation(
+        id: UInt32,
+        position: SIMD3<Float>,
+        direction: SIMD3<Float>,
+        amplitude: Float,
+        coherence: Float
+    ) {
+        guard let connection = connection else { return }
+
+        var packet: [Float] = [
+            Float(bitPattern: id), // 🔥 ID inn som float
+            position.x, position.y, position.z,
+            direction.x, direction.y, direction.z,
+            amplitude,
+            coherence
+        ]
+
+        let data = packet.withUnsafeBufferPointer {
+            Data(buffer: $0)
+        }
+
+        connection.send(content: data, completion: .contentProcessed { _ in })
+    }
+}
+</file>
+
+<file path="525_v3/Bridge/UDPListener.swift">
+//
+//  UDPListener.swift
+//  525_v3
+//
+//  Created by Martin Tømmerstigen on 24/03/2026.
+//
+import Foundation
+import Network
+import simd
+
+class UDPListener {
+
+    private var listener: NWListener?
+    private let queue = DispatchQueue(label: "udp.listener")
+
+    var onReceive: ((SIMD3<Float>, SIMD3<Float>, Float, Float) -> Void)?
+
+    func start(port: UInt16) {
+
+        let params = NWParameters.udp
+        let nwPort = NWEndpoint.Port(rawValue: port)!
+
+        listener = try? NWListener(using: params, on: nwPort)
+
+        listener?.newConnectionHandler = { [weak self] connection in
+            connection.start(queue: self?.queue ?? .global())
+            self?.receive(on: connection)
+        }
+
+        listener?.start(queue: queue)
+    }
+
+    private func receive(on connection: NWConnection) {
+
+        connection.receiveMessage { [weak self] data, _, _, _ in
+
+            if let data = data, data.count >= 32 {
+
+                data.withUnsafeBytes { ptr in
+                    let floats = ptr.bindMemory(to: Float.self)
+
+                    let pos = SIMD3<Float>(floats[0], floats[1], floats[2])
+                    let dir = SIMD3<Float>(floats[3], floats[4], floats[5])
+                    let amp = floats[6]
+                    let coh = floats[7]
+
+                    self?.onReceive?(pos, dir, amp, coh)
+                }
+            }
+
+            // 🔁 viktig: kontinuerlig mottak
+            self?.receive(on: connection)
+        }
+    }
+}
+</file>
+
+<file path="525_v3/Core/Core_Coherence.swift">
+//
+//  Core_Coherence.swift
+//  525_v3
+//
+//  Created by Martin Tømmerstigen on 23/03/2026.
+//
+
+struct Core_Coherence {
+
+    static func pair(_ a: Core_Tensor, _ b: Core_Tensor) -> Float {
+        let na = a.norm()
+        let nb = b.norm()
+
+        if na == 0 || nb == 0 { return 0 }
+
+        return a.dot(b) / (na * nb)
+    }
+}
+</file>
+
+<file path="525_v3/Core/Core_Field.swift">
+//
+//  Core_Field.swift
+//  525_v3
+//
+//  Created by Martin Tømmerstigen on 23/03/2026.
+//
+
+struct Core_Field {
+    var nodes: [Core_Node]
+}
+</file>
+
+<file path="525_v3/Core/Core_Interaction.swift">
+//
+//  Core_Interaction.swift
+//  525_v3
+//
+//  Created by Martin Tømmerstigen on 23/03/2026.
+//
+import Foundation
+
+struct Core_Interaction {
+
+    static let ALPHA: Float = 0.05
+    static let BETA: Float = 0.02
+    static let MAX_NORM: Float = 2.0
+
+    static func step(field: Core_Field) -> Core_Field {
+
+        var next = field.nodes
+
+        for i in field.nodes.indices {
+
+            var interaction = Core_Tensor(v: .zero)
+            var coherenceSum: Float = 0
+            var count: Float = 0
+
+            let ti = field.nodes[i].tensor
+
+            for j in field.nodes.indices where i != j {
+
+                let tj = field.nodes[j].tensor
+
+                let cij = Core_Coherence.pair(ti, tj)
+
+                // 🔥 Relasjonell vekting (ikke likhet = mer effekt)
+                let k = (1.0 - abs(cij))
+
+                let diff = tj.sub(ti).scale(k)
+
+                interaction = interaction.add(diff)
+
+                coherenceSum += cij
+                count += 1
+            }
+
+            let c_i = count > 0 ? coherenceSum / count : 0
+
+            // 🔥 hoveddynamikk
+            var updated = ti
+                .add(interaction.scale(ALPHA))
+                .sub(ti.scale(BETA * (1.0 - c_i)))
+
+            // 🔥 deterministisk drift (ikke random noise)
+            let drift = SIMD3<Float>(
+                sin(Float(i) * 0.013),
+                cos(Float(i) * 0.017),
+                sin(Float(i) * 0.019)
+            ) * 0.002
+
+            updated = updated.add(Core_Tensor(v: drift))
+
+            // 🔥 begrens – IKKE normaliser bort struktur
+            let n = updated.norm()
+            if n > MAX_NORM {
+                updated = updated.scale(MAX_NORM / n)
+            }
+
+            next[i].tensor = updated
+        }
+
+        return Core_Field(nodes: next)
+    }
+}
+</file>
+
+<file path="525_v3/Core/Core_Node.swift">
+//
+//  Core_Node.swift
+//  525_v3
+//
+//  Created by Martin Tømmerstigen on 23/03/2026.
+//
+import simd
+
+struct Core_Node {
+    var tensor: Core_Tensor
+
+    static func random(index: Int) -> Core_Node {
+        let base = SIMD3<Float>(
+            sin(Float(index) * 0.37),
+            cos(Float(index) * 0.51),
+            sin(Float(index) * 0.73)
+        )
+
+        let scale = Float.random(in: 0.5...1.5)
+
+        return Core_Node(
+            tensor: Core_Tensor(v: simd_normalize(base) * scale)
+        )
+    }
+}
+</file>
+
+<file path="525_v3/Core/Core_StepEngine.swift">
+//
+//  Core_StepEngine.swift
+//  525_v3
+//
+//  Created by Martin Tømmerstigen on 23/03/2026.
+//
+final class Core_StepEngine {
+
+    private(set) var field: Core_Field
+
+    init(field: Core_Field) {
+        self.field = field
+    }
+
+    func step() {
+        field = Core_Interaction.step(field: field)
+    }
+}
+</file>
+
+<file path="525_v3/Core/Core_Tensor.swift">
+//
+//  Core_Tensor.swift
+//  525_v3
+//
+//  Created by Martin Tømmerstigen on 23/03/2026.
+//
+import simd
+
+struct Core_Tensor {
+    var v: SIMD3<Float>
+
+    func norm() -> Float {
+        simd_length(v)
+    }
+
+    func normalized() -> Core_Tensor {
+        let n = norm()
+        if n == 0 { return self }
+        return Core_Tensor(v: v / n)
+    }
+
+    func dot(_ other: Core_Tensor) -> Float {
+        simd_dot(v, other.v)
+    }
+
+    func add(_ other: Core_Tensor) -> Core_Tensor {
+        Core_Tensor(v: v + other.v)
+    }
+
+    func sub(_ other: Core_Tensor) -> Core_Tensor {
+        Core_Tensor(v: v - other.v)
+    }
+
+    func scale(_ s: Float) -> Core_Tensor {
+        Core_Tensor(v: v * s)
+    }
+}
+</file>
+
+<file path="525_v3/Renderer/Renderer.swift">
+//
+//  Renderer.swift
+//  525_v3
+//
+//  Created by Martin Tømmerstigen on 23/03/2026.
+//
+
+import MetalKit
+import simd
+
+struct PlasmaUniforms {
+    var coherence: Float
+    var energy: Float
+    var flow: Float
+    var time: Float
+    var resolution: SIMD2<Float>
+}
+
+final class Renderer: NSObject, MTKViewDelegate {
+
+    var device: MTLDevice!
+    var pipeline: MTLRenderPipelineState!
+    var commandQueue: MTLCommandQueue!
+
+    var startTime = CFAbsoluteTimeGetCurrent()
+
+    var state = Skin_State(
+        coherence: 0,
+        energy: 0,
+        flow: 0,
+        direction: SIMD3<Float>(0,0,1)
+    )
+
+    func setup(view: MTKView) {
+        device = view.device
+        commandQueue = device.makeCommandQueue()
+
+        let library = device.makeDefaultLibrary()!
+
+        let pipelineDescriptor = MTLRenderPipelineDescriptor()
+        pipelineDescriptor.vertexFunction = library.makeFunction(name: "vertex_main")
+        pipelineDescriptor.fragmentFunction = library.makeFunction(name: "plasma_fragment")
+        pipelineDescriptor.colorAttachments[0].pixelFormat = view.colorPixelFormat
+
+        pipeline = try! device.makeRenderPipelineState(descriptor: pipelineDescriptor)
+    }
+
+    func draw(in view: MTKView) {
+
+        guard let drawable = view.currentDrawable,
+              let descriptor = view.currentRenderPassDescriptor else { return }
+
+        let commandBuffer = commandQueue.makeCommandBuffer()!
+        let encoder = commandBuffer.makeRenderCommandEncoder(descriptor: descriptor)!
+
+        encoder.setRenderPipelineState(pipeline)
+
+        let t = Float(CFAbsoluteTimeGetCurrent() - startTime)
+
+        var uniforms = PlasmaUniforms(
+            coherence: state.coherence,
+            energy: state.energy,
+            flow: state.flow,
+            time: t,
+            resolution: SIMD2<Float>(
+                Float(view.drawableSize.width),
+                Float(view.drawableSize.height)
+            )
+        )
+
+        encoder.setFragmentBytes(&uniforms, length: MemoryLayout<PlasmaUniforms>.stride, index: 0)
+
+        encoder.drawPrimitives(type: .triangle, vertexStart: 0, vertexCount: 6)
+
+        encoder.endEncoding()
+        commandBuffer.present(drawable)
+        commandBuffer.commit()
+    }
+
+    func mtkView(_ view: MTKView, drawableSizeWillChange size: CGSize) {}
+}
+</file>
+
+<file path="525_v3/Runtime/Runtime_Context.swift">
+//
+//  Runtime_Context.swift
+//  525_v3
+//
+//  Created by Martin Tømmerstigen on 23/03/2026.
+//
+import Foundation
+import simd
+
+final class Runtime_Context {
+
+    private var stepper: Core_StepEngine
+
+    private let udpOut = UDPBroadcast()
+    private let udpIn = UDPListener()
+
+    private lazy var skin = Skin_Interface(context: self)
+    private lazy var adapter = Bridge_CoreSkinAdapter(context: self)
+
+    init() {
+        let nodes = (0..<128).map { Core_Node.random(index: $0) }
+        let field = Core_Field(nodes: nodes)
+        self.stepper = Core_StepEngine(field: field)
+    }
+
+    // =====================================================
+    // 🚀 START
+    // =====================================================
+
+    func start() {
+
+        print("🟢 START")
+
+        udpOut.start(host: "192.168.68.52", port: 52550)
+        udpIn.start(port: 52550)
+
+        udpIn.onReceive = { [weak self] _, dir, amp, coh in
+            self?.skin.receiveNetwork(
+                direction: dir,
+                amplitude: amp,
+                coherence: coh
+            )
+        }
+
+        skin.start() // 🔥 START SENSORER
+    }
+
+    // =====================================================
+    // 🔁 LOOP (nå event-drevet)
+    // =====================================================
+
+    func update() {
+        stepper.step()
+        emit()
+    }
+
+    func step() {
+        stepper.step()
+    }
+
+    // =====================================================
+    // 🧠 CORE ACCESS
+    // =====================================================
+
+    var field: Core_Field {
+        return stepper.field
+    }
+
+    func replaceField(_ field: Core_Field) {
+        self.stepper = Core_StepEngine(field: field)
+    }
+
+    // =====================================================
+    // 📡 OUTPUT (uendret)
+    // =====================================================
+
+    private func emit() {
+
+        for (i, node) in stepper.field.nodes.prefix(32).enumerated() {
+
+            let p = adapter.project(node: node, idx: i)
+            
+            udpOut.sendPerturbation(
+                id: UInt32(i),
+                position: p.position,
+                direction: p.direction,
+                amplitude: p.amplitude,
+                coherence: p.coherence
+            )
+        }
+    }
+}
+</file>
+
+<file path="525_v3/Skin/Skin_Interface.swift">
+//
+//  Skin_Interface.swift
+//  525_v3
+//
+//  Created by Martin Tømmerstigen on 23/03/2026.
+//
+import Foundation
+import simd
+
+final class Skin_Interface {
+
+    private let context: Runtime_Context
+
+    private let gyro = Skin_LiveInputGyro()
+    private let audio = Skin_LiveInputAudio()
+
+    init(context: Runtime_Context) {
+        self.context = context
+        setupSensors()
+    }
+
+    // =====================================================
+    // 🎯 SENSOR SETUP
+    // =====================================================
+
+    private func setupSensors() {
+
+        gyro.onUpdate = { [weak self] dir in
+            guard let self else { return }
+
+            let influence = Core_Tensor(v: dir * 0.05)
+            self.inject(influence)
+
+            self.context.update() // 🔥 DRIVER LOOP
+        }
+
+        audio.onEnergy = { [weak self] energy in
+            guard let self else { return }
+
+            let dir = SIMD3<Float>(0,0,1)
+            let influence = Core_Tensor(v: dir * energy * 2.0)
+
+            self.inject(influence)
+
+            self.context.update() // 🔥 DRIVER LOOP
+        }
+    }
+
+    func start() {
+        gyro.start()
+        audio.start()
+    }
+
+    func stop() {
+        gyro.stop()
+        audio.stop()
+    }
+
+    // =====================================================
+    // 🌐 NETWORK INPUT (uendret)
+    // =====================================================
+
+    func receiveNetwork(
+        direction: SIMD3<Float>,
+        amplitude: Float,
+        coherence: Float
+    ) {
+
+        let dir = simd_length(direction) > 0
+            ? simd_normalize(direction)
+            : SIMD3<Float>(0,0,1)
+
+        let tensor = Core_Tensor(v: dir * amplitude * coherence)
+
+        inject(tensor)
+
+        context.update() // 🔥 viktig!
+    }
+
+    // =====================================================
+    // 🧠 INJECT (uendret)
+    // =====================================================
+
+    private func inject(_ influence: Core_Tensor) {
+
+        let current = context.field
+        var nodes = current.nodes
+
+        for i in nodes.indices {
+
+            let t = nodes[i].tensor
+
+            let alignment = t.dot(influence)
+            let strength = (1.0 - abs(alignment)) * 0.05
+
+            let updated = t.add(influence.scale(strength))
+
+            nodes[i].tensor = updated
+        }
+
+        context.replaceField(Core_Field(nodes: nodes))
+    }
+}
+</file>
+
+<file path="525_v3/Skin/Skin_LiveInputAudio.swift">
+//
+//  Skin_LiveInputAudio.swift
+//  525_v3
+//
+//  Created by Martin Tømmerstigen on 25/03/2026.
+//
+import Foundation
+import AVFoundation
+import Accelerate
+
+final class Skin_LiveInputAudio {
+
+    private let engine = AVAudioEngine()
+    private let bus = 0
+
+    var onEnergy: ((Float) -> Void)?
+
+    func start() {
+
+        let input = engine.inputNode
+        let format = input.outputFormat(forBus: bus)
+
+        input.installTap(onBus: bus, bufferSize: 1024, format: format) { [weak self] buffer, _ in
+
+            guard let channel = buffer.floatChannelData?[0] else { return }
+            let frameCount = Int(buffer.frameLength)
+
+            var rms: Float = 0
+            vDSP_rmsqv(channel, 1, &rms, vDSP_Length(frameCount))
+
+            self?.onEnergy?(rms)
+        }
+
+        do {
+            try engine.start()
+        } catch {
+            print("Audio start error:", error)
+        }
+    }
+
+    func stop() {
+        engine.inputNode.removeTap(onBus: bus)
+        engine.stop()
+    }
+}
+</file>
+
+<file path="525_v3/Skin/Skin_LiveInputGyro.swift">
+//
+//  Skin_LiveInputGyro.swift
+//  525_v3
+//
+//  Created by Martin Tømmerstigen on 25/03/2026.
+//
+import Foundation
+import CoreMotion
+
+final class Skin_LiveInputGyro {
+
+    private let motion = CMMotionManager()
+    var onUpdate: ((SIMD3<Float>) -> Void)?
+
+    func start() {
+        guard motion.isDeviceMotionAvailable else { return }
+
+        motion.deviceMotionUpdateInterval = 1.0 / 60.0
+
+        motion.startDeviceMotionUpdates(to: .main) { [weak self] data, _ in
+            guard let d = data else { return }
+
+            let g = d.gravity
+
+            let dir = SIMD3<Float>(
+                Float(g.x),
+                Float(g.y),
+                Float(g.z)
+            )
+
+            self?.onUpdate?(dir)
+        }
+    }
+
+    func stop() {
+        motion.stopDeviceMotionUpdates()
+    }
+}
+</file>
+
+<file path="525_v3/Skin/Skin_Membrane.swift">
+//
+//  Skin_Membrane.swift
+//  525_v3
+//
+//  Created by Martin Tømmerstigen on 24/03/2026.
+//
+import simd
+
+final class Skin_Membrane {
+
+    private let context: Runtime_Context
+    private let input: Skin_Interface
+    private let adapter: Bridge_CoreSkinAdapter
+
+    init(context: Runtime_Context) {
+        self.context = context
+
+        // 🔥 IKKE hent stepper fra utsiden
+        self.input = Skin_Interface(context: context)
+
+        self.adapter = Bridge_CoreSkinAdapter(context: context)
+    }
+
+    // =====================================================
+    // 🌐 INPUT
+    // =====================================================
+
+    func receiveNetwork(
+        direction: SIMD3<Float>,
+        amplitude: Float,
+        coherence: Float
+    ) {
+        input.receiveNetwork(
+            direction: direction,
+            amplitude: amplitude,
+            coherence: coherence
+        )
+    }
+
+    // =====================================================
+    // 📡 OUTPUT
+    // =====================================================
+
+    func pullState() -> Skin_State {
+        return adapter.pullState()
+    }
+}
+</file>
+
+<file path="525_v3/Skin/Skin_State.swift">
+//
+//  Skin_State.swift
+//  525_v3
+//
+//  Created by Martin Tømmerstigen on 23/03/2026.
+//
+
+import simd
+
+struct Skin_State {
+
+    var coherence: Float
+    var energy: Float
+    var flow: Float
+    var direction: SIMD3<Float>
+
+    static let zero = Skin_State(
+        coherence: 0,
+        energy: 0,
+        flow: 0,
+        direction: SIMD3<Float>(0, 0, 1)
+    )
+}
+</file>
+
+<file path="525_v3/UI/UI_FieldView.swift">
+//
+//  UI_FieldView..swift
+//  525_v3
+//
+//  Created by Martin Tømmerstigen on 23/03/2026.
+//
+import SwiftUI
+
+struct UI_FieldView: View {
+
+    @ObservedObject var vm: UI_FieldViewModel
+
+    var body: some View {
+        ZStack {
+            PlasmaView(state: vm.state)
+        }
+        .ignoresSafeArea()
+    }
+}
+</file>
+
+<file path="525_v3/UI/UI_FieldViewModel.swift">
+//
+//  UI_FieldViewModel.swift
+//  525_v3
+//
+//  Created by Martin Tømmerstigen on 23/03/2026.
+//
+
+import Foundation
+import simd
+import Combine
+
+final class UI_FieldViewModel: ObservableObject {
+
+    private let skin: Skin_Membrane
+
+    @Published var state: Skin_State = Skin_State(
+        coherence: 0,
+        energy: 0,
+        flow: 0,
+        direction: SIMD3<Float>(0,0,1)
+    )
+
+    private var timer: Timer?
+
+    init(skin: Skin_Membrane) {
+        self.skin = skin
+        start()
+    }
+
+    // =====================================================
+    // 🔁 LOOP
+    // =====================================================
+
+    private func start() {
+
+        timer = Timer.scheduledTimer(withTimeInterval: 0.016, repeats: true) { [weak self] _ in
+            self?.update()
+        }
+    }
+
+    private func update() {
+
+        // 🔥 hent observasjon fra Core via adapter
+        state = skin.pullState()
+    }
+
+    deinit {
+        timer?.invalidate()
+    }
+}
+</file>
+
+<file path="525_v3/UI/UI_PlasmaView.swift">
+//
+//  UI_PlasmaView..swift
+//  525_v3
+//
+//  Created by Martin Tømmerstigen on 23/03/2026.
+//
+import SwiftUI
+import MetalKit
+
+struct PlasmaView: UIViewRepresentable {
+
+    var state: Skin_State
+
+    func makeCoordinator() -> Renderer {
+        Renderer()
+    }
+
+    func makeUIView(context: Context) -> MTKView {
+        let view = MTKView()
+
+        view.device = MTLCreateSystemDefaultDevice()
+        view.delegate = context.coordinator
+        view.framebufferOnly = false
+
+        context.coordinator.setup(view: view)
+
+        return view
+    }
+
+    func updateUIView(_ uiView: MTKView, context: Context) {
+        context.coordinator.state = state
+    }
+}
+</file>
+
+<file path="525_v3/PlasmaShader.metal">
+//
+//  PlasmaShader.metal
+//  525_v3
+//
+//  Created by Martin Tømmerstigen on 23/03/2026.
+//
+#include <metal_stdlib>
+using namespace metal;
+
+struct VertexOut {
+    float4 position [[position]];
+};
+
+vertex VertexOut vertex_main(uint vertexID [[vertex_id]]) {
+
+    float2 positions[6] = {
+        {-1.0, -1.0},
+        { 1.0, -1.0},
+        {-1.0,  1.0},
+        {-1.0,  1.0},
+        { 1.0, -1.0},
+        { 1.0,  1.0}
+    };
+
+    VertexOut out;
+    out.position = float4(positions[vertexID], 0, 1);
+    return out;
+}
+
+struct PlasmaUniforms {
+    float coherence;
+    float energy;
+    float flow;
+    float time;
+    float2 resolution;
+};
+
+fragment float4 plasma_fragment(
+    constant PlasmaUniforms& u [[buffer(0)]],
+    float4 position [[position]]
+) {
+
+    // ✅ riktig koordinatsystem
+    float2 uv = position.xy / u.resolution;
+
+    float t = u.time;
+
+    // 🔥 DEG (nederst)
+    float2 you = float2(0.5, 0.9);
+
+    // 🔥 525 (øverst)
+    float2 other = float2(0.5, 0.1);
+
+    float d1 = distance(uv, you);
+    float d2 = distance(uv, other);
+
+    // 🔥 bølger fra begge
+    float wave1 = sin(d1 * 20.0 - t * 4.0);
+    float wave2 = sin(d2 * 20.0 - t * 4.0);
+
+    float wave = wave1 + wave2;
+
+    // 🔥 base felt
+    float base =
+        sin(uv.x * 10 + t) +
+        sin(uv.y * 10 + t * 1.3);
+
+    float v = base + wave * u.energy * 2.0;
+
+    float3 color = float3(
+        0.5 + 0.5 * sin(v + u.energy),
+        0.5 + 0.5 * sin(v + u.coherence),
+        0.5 + 0.5 * sin(v + u.flow)
+    );
+
+    return float4(color, 1.0);
+}
+</file>
+
+<file path="525_v3/Trigger.swift">
+//
+//  Trigger.swift
+//  525_v3
+//
+//  Created by Martin Tømmerstigen on 24/03/2026.
+//
+
+import Network
+
+func triggerLocalNetworkPermission() {
+    let connection = NWConnection(
+        host: "10.0.0.235",
+        port: 52525,
+        using: .tcp
+    )
+
+    connection.stateUpdateHandler = { state in
+        print("TCP STATE:", state)
+    }
+
+    connection.start(queue: .main)
+}
+</file>
+
+<file path="-25-v3-Info.plist">
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key></key>
+	<string></string>
+	<key>NSBonjourServices</key>
+	<array>
+		<string>_udp._local</string>
+	</array>
+	<key>UIBackgroundModes</key>
+	<array>
+		<string>audio</string>
+		<string>processing</string>
+		<string>location</string>
+	</array>
+</dict>
+</plist>
+</file>
+
+<file path="525_v3/Assets.xcassets/AccentColor.colorset/Contents.json">
+{
+  "colors" : [
+    {
+      "idiom" : "universal"
+    }
+  ],
+  "info" : {
+    "author" : "xcode",
+    "version" : 1
+  }
+}
+</file>
+
+<file path="525_v3/Assets.xcassets/AppIcon.appiconset/Contents.json">
+{
+  "images" : [
+    {
+      "filename" : "525logo.png",
+      "idiom" : "universal",
+      "platform" : "ios",
+      "size" : "1024x1024"
+    },
+    {
+      "appearances" : [
+        {
+          "appearance" : "luminosity",
+          "value" : "dark"
+        }
+      ],
+      "idiom" : "universal",
+      "platform" : "ios",
+      "size" : "1024x1024"
+    },
+    {
+      "appearances" : [
+        {
+          "appearance" : "luminosity",
+          "value" : "tinted"
+        }
+      ],
+      "idiom" : "universal",
+      "platform" : "ios",
+      "size" : "1024x1024"
+    },
+    {
+      "idiom" : "mac",
+      "scale" : "1x",
+      "size" : "16x16"
+    },
+    {
+      "idiom" : "mac",
+      "scale" : "2x",
+      "size" : "16x16"
+    },
+    {
+      "idiom" : "mac",
+      "scale" : "1x",
+      "size" : "32x32"
+    },
+    {
+      "idiom" : "mac",
+      "scale" : "2x",
+      "size" : "32x32"
+    },
+    {
+      "idiom" : "mac",
+      "scale" : "1x",
+      "size" : "128x128"
+    },
+    {
+      "idiom" : "mac",
+      "scale" : "2x",
+      "size" : "128x128"
+    },
+    {
+      "idiom" : "mac",
+      "scale" : "1x",
+      "size" : "256x256"
+    },
+    {
+      "idiom" : "mac",
+      "scale" : "2x",
+      "size" : "256x256"
+    },
+    {
+      "idiom" : "mac",
+      "scale" : "1x",
+      "size" : "512x512"
+    },
+    {
+      "idiom" : "mac",
+      "scale" : "2x",
+      "size" : "512x512"
+    }
+  ],
+  "info" : {
+    "author" : "xcode",
+    "version" : 1
+  }
+}
+</file>
+
+<file path="525_v3/Assets.xcassets/Contents.json">
+{
+  "info" : {
+    "author" : "xcode",
+    "version" : 1
+  }
+}
+</file>
+
+<file path="525_v3/Preview Content/Preview Assets.xcassets/Contents.json">
+{
+  "info" : {
+    "author" : "xcode",
+    "version" : 1
+  }
+}
+</file>
+
+<file path="525_v3/_25_v3.entitlements">
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict/>
+</plist>
+</file>
+
+<file path="525_v3/_25_v3App.swift">
+import SwiftUI
+
+@main
+struct _25_v3App: App {
+
+    var body: some Scene {
+        WindowGroup {
+            ContentView()
+        }
+    }
+}
+</file>
+
+<file path="525_v3/ContentView.swift">
+//
+//  ContentView.swift
+//  525_v3
+//
+//  Created by Martin Tømmerstigen on 23/03/2026.
+//
+import SwiftUI
+
+struct ContentView: View {
+
+    @StateObject var vm: UI_FieldViewModel
+    private let context: Runtime_Context
+
+    @Environment(\.scenePhase) private var scenePhase
+
+    init() {
+
+        triggerLocalNetworkPermission()
+
+        let context = Runtime_Context()
+        self.context = context
+
+        let skin = Skin_Membrane(
+            context: context
+        )
+
+        _vm = StateObject(
+            wrappedValue: UI_FieldViewModel(skin: skin)
+        )
+    }
+
+    var body: some View {
+        UI_FieldView(vm: vm)
+            .onAppear {
+                context.start()
+            }
+            .onChange(of: scenePhase) { phase in
+                switch phase {
+
+                case .active:
+                    print("🟢 ACTIVE")
+                    // ❌ ikke resume lenger
+
+                case .background:
+                    print("🔴 BACKGROUND")
+                    // ❌ ikke pause lenger
+
+                case .inactive:
+                    break
+
+                @unknown default:
+                    break
+                }
+            }
+    }
+}
+</file>
+
+<file path="525_v3/Item.swift">
+//
+//  Item.swift
+//  525_v3
+//
+//  Created by Martin Tømmerstigen on 23/03/2026.
+//
+
+import Foundation
+import SwiftData
+
+@Model
+final class Item {
+    var timestamp: Date
+    
+    init(timestamp: Date) {
+        self.timestamp = timestamp
+    }
+}
+</file>
+
+<file path="525_v3.xcodeproj/project.xcworkspace/contents.xcworkspacedata">
+<?xml version="1.0" encoding="UTF-8"?>
+<Workspace
+   version = "1.0">
+   <FileRef
+      location = "self:">
+   </FileRef>
+</Workspace>
+</file>
+
+<file path="525_v3.xcodeproj/xcuserdata/martin.xcuserdatad/xcschemes/xcschememanagement.plist">
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>SchemeUserState</key>
+	<dict>
+		<key>525_v3.xcscheme_^#shared#^_</key>
+		<dict>
+			<key>orderHint</key>
+			<integer>0</integer>
+		</dict>
+	</dict>
+</dict>
+</plist>
+</file>
+
+<file path="525_v3.xcodeproj/project.pbxproj">
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXFileReference section */
+		5B2121582F71BBD60007E102 /* 525_v3.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = 525_v3.app; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		5B21215A2F71BBD60007E102 /* 525_v3 */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = 525_v3;
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		5B2121552F71BBD60007E102 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		5B21214F2F71BBD60007E102 = {
+			isa = PBXGroup;
+			children = (
+				5B21215A2F71BBD60007E102 /* 525_v3 */,
+				5B2121592F71BBD60007E102 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		5B2121592F71BBD60007E102 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				5B2121582F71BBD60007E102 /* 525_v3.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		5B2121572F71BBD60007E102 /* 525_v3 */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 5B2121692F71BBD80007E102 /* Build configuration list for PBXNativeTarget "525_v3" */;
+			buildPhases = (
+				5B2121542F71BBD60007E102 /* Sources */,
+				5B2121552F71BBD60007E102 /* Frameworks */,
+				5B2121562F71BBD60007E102 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				5B21215A2F71BBD60007E102 /* 525_v3 */,
+			);
+			name = 525_v3;
+			packageProductDependencies = (
+			);
+			productName = 525_v3;
+			productReference = 5B2121582F71BBD60007E102 /* 525_v3.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		5B2121502F71BBD60007E102 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1620;
+				LastUpgradeCheck = 1620;
+				TargetAttributes = {
+					5B2121572F71BBD60007E102 = {
+						CreatedOnToolsVersion = 16.2;
+					};
+				};
+			};
+			buildConfigurationList = 5B2121532F71BBD60007E102 /* Build configuration list for PBXProject "525_v3" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 5B21214F2F71BBD60007E102;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 5B2121592F71BBD60007E102 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				5B2121572F71BBD60007E102 /* 525_v3 */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		5B2121562F71BBD60007E102 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		5B2121542F71BBD60007E102 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		5B2121672F71BBD80007E102 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		5B2121682F71BBD80007E102 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SWIFT_COMPILATION_MODE = wholemodule;
+			};
+			name = Release;
+		};
+		5B21216A2F71BBD80007E102 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = 525_v3/_25_v3.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_ASSET_PATHS = "\"525_v3/Preview Content\"";
+				DEVELOPMENT_TEAM = 72G33U8QD5;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "-25-v3-Info.plist";
+				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "Communicates with Hugin observatory over local UDP";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "For communication with 525";
+				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
+				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphonesimulator*]" = YES;
+				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphoneos*]" = YES;
+				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphonesimulator*]" = YES;
+				"INFOPLIST_KEY_UILaunchScreen_Generation[sdk=iphoneos*]" = YES;
+				"INFOPLIST_KEY_UILaunchScreen_Generation[sdk=iphonesimulator*]" = YES;
+				"INFOPLIST_KEY_UIStatusBarStyle[sdk=iphoneos*]" = UIStatusBarStyleDefault;
+				"INFOPLIST_KEY_UIStatusBarStyle[sdk=iphonesimulator*]" = UIStatusBarStyleDefault;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 18.2;
+				LD_RUNPATH_SEARCH_PATHS = "@executable_path/Frameworks";
+				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks";
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "No.Martin.-25-v3";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = auto;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx xros xrsimulator";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2,7";
+				XROS_DEPLOYMENT_TARGET = 2.2;
+			};
+			name = Debug;
+		};
+		5B21216B2F71BBD80007E102 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = 525_v3/_25_v3.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_ASSET_PATHS = "\"525_v3/Preview Content\"";
+				DEVELOPMENT_TEAM = 72G33U8QD5;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "-25-v3-Info.plist";
+				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "Communicates with Hugin observatory over local UDP";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "For communication with 525";
+				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
+				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphonesimulator*]" = YES;
+				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphoneos*]" = YES;
+				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphonesimulator*]" = YES;
+				"INFOPLIST_KEY_UILaunchScreen_Generation[sdk=iphoneos*]" = YES;
+				"INFOPLIST_KEY_UILaunchScreen_Generation[sdk=iphonesimulator*]" = YES;
+				"INFOPLIST_KEY_UIStatusBarStyle[sdk=iphoneos*]" = UIStatusBarStyleDefault;
+				"INFOPLIST_KEY_UIStatusBarStyle[sdk=iphonesimulator*]" = UIStatusBarStyleDefault;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 18.2;
+				LD_RUNPATH_SEARCH_PATHS = "@executable_path/Frameworks";
+				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks";
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "No.Martin.-25-v3";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = auto;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx xros xrsimulator";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2,7";
+				XROS_DEPLOYMENT_TARGET = 2.2;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		5B2121532F71BBD60007E102 /* Build configuration list for PBXProject "525_v3" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				5B2121672F71BBD80007E102 /* Debug */,
+				5B2121682F71BBD80007E102 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		5B2121692F71BBD80007E102 /* Build configuration list for PBXNativeTarget "525_v3" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				5B21216A2F71BBD80007E102 /* Debug */,
+				5B21216B2F71BBD80007E102 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 5B2121502F71BBD60007E102 /* Project object */;
+}
+</file>
+
+</files>

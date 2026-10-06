@@ -1,0 +1,432 @@
+[
+  {
+    "path": "~/GTRCM/525v3/525/.git",
+    "reason": "local metadata/build output/bundled binary dependency"
+  },
+  {
+    "path": "~/GTRCM/525v3/525/525.xcodeproj/xcuserdata",
+    "reason": "local metadata/build output/bundled binary dependency"
+  },
+  {
+    "path": "~/GTRCM/525v3/525/525.xcodeproj/project.xcworkspace/xcuserdata",
+    "reason": "local metadata/build output/bundled binary dependency"
+  },
+  {
+    "path": "~/GTRCM/525.scnd.try/llama-stack-client-swift-main/.swiftpm",
+    "reason": "local metadata/build output/bundled binary dependency"
+  },
+  {
+    "path": "~/GTRCM/525.scnd.try/525/.git",
+    "reason": "local metadata/build output/bundled binary dependency"
+  },
+  {
+    "path": "~/GTRCM/525.scnd.try/525/525.xcodeproj/xcuserdata",
+    "reason": "local metadata/build output/bundled binary dependency"
+  },
+  {
+    "path": "~/GTRCM/525.scnd.try/525/525.xcodeproj/project.xcworkspace/xcuserdata",
+    "reason": "local metadata/build output/bundled binary dependency"
+  },
+  {
+    "path": "~/GTRCM/525/525/525.xcodeproj/project.xcworkspace/xcuserdata",
+    "reason": "local metadata/build output/bundled binary dependency"
+  },
+  {
+    "path": "~/GTRCM/525-utløpt-første-forsøk/525.2/LLM.swift-main/.swiftpm",
+    "reason": "local metadata/build output/bundled binary dependency"
+  },
+  {
+    "path": "~/GTRCM/525-utløpt-første-forsøk/525.2/LLM.swift-main/llama.cpp/llama.xcframework",
+    "reason": "local metadata/build output/bundled binary dependency"
+  },
+  {
+    "path": "~/GTRCM/525-utløpt-første-forsøk/525.2/GTRCM/.git",
+    "reason": "local metadata/build output/bundled binary dependency"
+  },
+  {
+    "path": "~/GTRCM/525-utløpt-første-forsøk/525.2/GTRCM/GTRCMv2.xcodeproj/xcuserdata",
+    "reason": "local metadata/build output/bundled binary dependency"
+  },
+  {
+    "path": "~/GTRCM/525-utløpt-første-forsøk/525.2/GTRCM/GTRCMv2.xcodeproj/project.xcworkspace/xcuserdata",
+    "reason": "local metadata/build output/bundled binary dependency"
+  },
+  {
+    "path": "~/GTRCM/525-utløpt-første-forsøk/525/525.xcodeproj/xcuserdata",
+    "reason": "local metadata/build output/bundled binary dependency"
+  },
+  {
+    "path": "~/GTRCM/525-utløpt-første-forsøk/525/525.xcodeproj/project.xcworkspace/xcuserdata",
+    "reason": "local metadata/build output/bundled binary dependency"
+  },
+  {
+    "path": "~/GTRCM-project_life/525 Skin/.git",
+    "reason": "local metadata/build output/bundled binary dependency"
+  },
+  {
+    "path": "~/GTRCM-project_life/525 Skin/525 Skin.xcodeproj/xcuserdata",
+    "reason": "local metadata/build output/bundled binary dependency"
+  },
+  {
+    "path": "~/GTRCM-project_life/525 Skin/525 Skin.xcodeproj/project.xcworkspace/xcuserdata",
+    "reason": "local metadata/build output/bundled binary dependency"
+  },
+  {
+    "path": "~/GTRCM-project_life/525 Core/.git",
+    "reason": "local metadata/build output/bundled binary dependency"
+  },
+  {
+    "path": "~/GTRCM-project_life/525 Core/525 Core.xcodeproj/xcuserdata",
+    "reason": "local metadata/build output/bundled binary dependency"
+  },
+  {
+    "path": "~/GTRCM-project_life/525 Core/525 Core.xcodeproj/project.xcworkspace/xcuserdata",
+    "reason": "local metadata/build output/bundled binary dependency"
+  },
+  {
+    "path": "~/GTRCM-project_life/525-UI-utvikler/.git",
+    "reason": "local metadata/build output/bundled binary dependency"
+  },
+  {
+    "path": "~/GTRCM-project_life/525-UI-utvikler/525.xcodeproj/xcuserdata",
+    "reason": "local metadata/build output/bundled binary dependency"
+  },
+  {
+    "path": "~/GTRCM-project_life/525-UI-utvikler/525.xcodeproj/project.xcworkspace/xcuserdata",
+    "reason": "local metadata/build output/bundled binary dependency"
+  },
+  {
+    "path": "~/GTRCM-project_life/525/.git",
+    "reason": "local metadata/build output/bundled binary dependency"
+  },
+  {
+    "path": "~/GTRCM-project_life/525/525.xcodeproj/xcuserdata",
+    "reason": "local metadata/build output/bundled binary dependency"
+  },
+  {
+    "path": "~/GTRCM-project_life/525/525.xcodeproj/project.xcworkspace/xcuserdata",
+    "reason": "local metadata/build output/bundled binary dependency"
+  },
+  {
+    "path": "~/GTRCMv3/525_v2/.git",
+    "reason": "local metadata/build output/bundled binary dependency"
+  },
+  {
+    "path": "~/GTRCMv3/525_v2/525_v2.xcodeproj/xcuserdata",
+    "reason": "local metadata/build output/bundled binary dependency"
+  },
+  {
+    "path": "~/GTRCMv3/525_v2/525_v2.xcodeproj/project.xcworkspace/xcuserdata",
+    "reason": "local metadata/build output/bundled binary dependency"
+  },
+  {
+    "path": "~/GTRCMv3/525_v3/.git",
+    "reason": "local metadata/build output/bundled binary dependency"
+  },
+  {
+    "path": "~/GTRCMv3/525_v3/combined_code.swift",
+    "bytes": 25659734274,
+    "reason": "oversized generated export"
+  },
+  {
+    "path": "~/GTRCMv3/525_v3/525.txt",
+    "bytes": 415408934,
+    "reason": "oversized generated export"
+  },
+  {
+    "path": "~/GTRCMv3/525_v3/525_v3.xcodeproj/xcuserdata",
+    "reason": "local metadata/build output/bundled binary dependency"
+  },
+  {
+    "path": "~/GTRCMv3/525_v3/525_v3.xcodeproj/project.xcworkspace/xcuserdata",
+    "reason": "local metadata/build output/bundled binary dependency"
+  },
+  {
+    "path": "~/GTRCMv3/525Backup/.git",
+    "reason": "local metadata/build output/bundled binary dependency"
+  },
+  {
+    "path": "~/GTRCMv3/525Backup/525Backup.xcodeproj/xcuserdata",
+    "reason": "local metadata/build output/bundled binary dependency"
+  },
+  {
+    "path": "~/GTRCMv3/525Backup/525Backup.xcodeproj/project.xcworkspace/xcuserdata",
+    "reason": "local metadata/build output/bundled binary dependency"
+  },
+  {
+    "path": "~/GTRCMv3/525/.git",
+    "reason": "local metadata/build output/bundled binary dependency"
+  },
+  {
+    "path": "~/GTRCMv3/525/525.xcodeproj/xcuserdata",
+    "reason": "local metadata/build output/bundled binary dependency"
+  },
+  {
+    "path": "~/GTRCMv3/525/525.xcodeproj/project.xcworkspace/xcuserdata",
+    "reason": "local metadata/build output/bundled binary dependency"
+  },
+  {
+    "path": "~/Documents/525/Core/525 Core/_25_CoreApp.swift",
+    "bytes": 895,
+    "reason": "cloud file unavailable in completed local copy; read timed out"
+  },
+  {
+    "path": "~/Documents/525/Core/525 Core/_25_Core.entitlements",
+    "bytes": 322,
+    "reason": "cloud file unavailable in completed local copy; read timed out"
+  },
+  {
+    "path": "~/Documents/525/Core/525 Core/GTRCMProtocol.swift",
+    "bytes": 2714,
+    "reason": "cloud file unavailable in completed local copy; read timed out"
+  },
+  {
+    "path": "~/Documents/525/Core/525 CoreTests/_25_CoreTests.swift",
+    "bytes": 287,
+    "reason": "cloud file unavailable in completed local copy; read timed out"
+  },
+  {
+    "path": "~/Documents/525/Core/525 Core.xcodeproj/xcuserdata",
+    "reason": "local metadata/build output/bundled binary dependency"
+  },
+  {
+    "path": "~/Documents/525/Core/525 Core.xcodeproj/project.xcworkspace/xcuserdata",
+    "reason": "local metadata/build output/bundled binary dependency"
+  },
+  {
+    "path": "~/Documents/525/Core/525 CoreUITests/_25_CoreUITestsLaunchTests.swift",
+    "bytes": 831,
+    "reason": "cloud file unavailable in completed local copy; read timed out"
+  },
+  {
+    "path": "~/Documents/525/Core/525 CoreUITests/_25_CoreUITests.swift",
+    "bytes": 1418,
+    "reason": "cloud file unavailable in completed local copy; read timed out"
+  },
+  {
+    "path": "~/Documents/525/Skin IOS V1.0/525 Skin/_25_Skin.entitlements",
+    "bytes": 322,
+    "reason": "cloud file unavailable in completed local copy; read timed out"
+  },
+  {
+    "path": "~/Documents/525/Skin IOS V1.0/525 SkinTests/_25_SkinTests.swift",
+    "bytes": 287,
+    "reason": "cloud file unavailable in completed local copy; read timed out"
+  },
+  {
+    "path": "~/Documents/525/Skin IOS V1.0/525 Skin.xcodeproj/xcuserdata",
+    "reason": "local metadata/build output/bundled binary dependency"
+  },
+  {
+    "path": "~/Documents/525/Skin IOS V1.0/525 Skin.xcodeproj/project.pbxproj",
+    "bytes": 22444,
+    "reason": "cloud file unavailable in completed local copy; read timed out"
+  },
+  {
+    "path": "~/Documents/525/Skin IOS V1.0/525 Skin.xcodeproj/project.xcworkspace/xcuserdata",
+    "reason": "local metadata/build output/bundled binary dependency"
+  },
+  {
+    "path": "~/Documents/525/Skin IOS V1.0/525 Skin.xcodeproj/project.xcworkspace/contents.xcworkspacedata",
+    "bytes": 135,
+    "reason": "cloud file unavailable in completed local copy; read timed out"
+  },
+  {
+    "path": "~/Documents/525/Skin IOS V1.0/525 SkinUITests/_25_SkinUITestsLaunchTests.swift",
+    "bytes": 831,
+    "reason": "cloud file unavailable in completed local copy; read timed out"
+  },
+  {
+    "path": "~/Documents/525/Skin IOS V1.0/525 SkinUITests/_25_SkinUITests.swift",
+    "bytes": 1418,
+    "reason": "cloud file unavailable in completed local copy; read timed out"
+  },
+  {
+    "path": "~/Documents/525/Skin IOS/._.DS_Store",
+    "bytes": 4096,
+    "reason": "cloud file unavailable in completed local copy; read timed out"
+  },
+  {
+    "path": "~/Documents/525/Skin IOS/525 Skin/._FluidComponents.swift",
+    "bytes": 4096,
+    "reason": "cloud file unavailable in completed local copy; read timed out"
+  },
+  {
+    "path": "~/Documents/525/Skin IOS/525 Skin/._SkinTestBench.swift",
+    "bytes": 4096,
+    "reason": "cloud file unavailable in completed local copy; read timed out"
+  },
+  {
+    "path": "~/Documents/525/Skin IOS/525 Skin/SocketCoreService.swift",
+    "bytes": 3295,
+    "reason": "cloud file unavailable in completed local copy; read timed out"
+  },
+  {
+    "path": "~/Documents/525/Skin IOS/525 Skin/._RondellComponents.swift",
+    "bytes": 4096,
+    "reason": "cloud file unavailable in completed local copy; read timed out"
+  },
+  {
+    "path": "~/Documents/525/Skin IOS/525 Skin/._FluidInterfaceView.swift",
+    "bytes": 4096,
+    "reason": "cloud file unavailable in completed local copy; read timed out"
+  },
+  {
+    "path": "~/Documents/525/Skin IOS/525 Skin/SkinTestBench.swift",
+    "bytes": 4065,
+    "reason": "cloud file unavailable in completed local copy; read timed out"
+  },
+  {
+    "path": "~/Documents/525/Skin IOS/525 Skin/_25_Skin.entitlements",
+    "bytes": 322,
+    "reason": "cloud file unavailable in completed local copy; read timed out"
+  },
+  {
+    "path": "~/Documents/525/Skin IOS/525 Skin/CoreServiceMock.swift",
+    "bytes": 2835,
+    "reason": "cloud file unavailable in completed local copy; read timed out"
+  },
+  {
+    "path": "~/Documents/525/Skin IOS/525 Skin/Item.swift",
+    "bytes": 251,
+    "reason": "cloud file unavailable in completed local copy; read timed out"
+  },
+  {
+    "path": "~/Documents/525/Skin IOS/525 Skin/._Item.swift",
+    "bytes": 4096,
+    "reason": "cloud file unavailable in completed local copy; read timed out"
+  },
+  {
+    "path": "~/Documents/525/Skin IOS/525 Skin/WorldSenseService.swift",
+    "bytes": 3979,
+    "reason": "cloud file unavailable in completed local copy; read timed out"
+  },
+  {
+    "path": "~/Documents/525/Skin IOS/525 Skin/._CoreServiceMock.swift",
+    "bytes": 4096,
+    "reason": "cloud file unavailable in completed local copy; read timed out"
+  },
+  {
+    "path": "~/Documents/525/Skin IOS/525 Skin/FluidInterfaceView.swift",
+    "bytes": 8840,
+    "reason": "cloud file unavailable in completed local copy; read timed out"
+  },
+  {
+    "path": "~/Documents/525/Skin IOS/525 Skin/FluidComponents.swift",
+    "bytes": 4027,
+    "reason": "cloud file unavailable in completed local copy; read timed out"
+  },
+  {
+    "path": "~/Documents/525/Skin IOS/525 Skin/_25_SkinApp.swift",
+    "bytes": 254,
+    "reason": "cloud file unavailable in completed local copy; read timed out"
+  },
+  {
+    "path": "~/Documents/525/Skin IOS/525 Skin/._ContentView.swift",
+    "bytes": 4096,
+    "reason": "cloud file unavailable in completed local copy; read timed out"
+  },
+  {
+    "path": "~/Documents/525/Skin IOS/525 Skin/._SocketCoreService.swift",
+    "bytes": 4096,
+    "reason": "cloud file unavailable in completed local copy; read timed out"
+  },
+  {
+    "path": "~/Documents/525/Skin IOS/525 Skin/RondellComponents.swift",
+    "bytes": 8605,
+    "reason": "cloud file unavailable in completed local copy; read timed out"
+  },
+  {
+    "path": "~/Documents/525/Skin IOS/525 Skin/GTRCMProtocol.swift",
+    "bytes": 2714,
+    "reason": "cloud file unavailable in completed local copy; read timed out"
+  },
+  {
+    "path": "~/Documents/525/Skin IOS/525 Skin/ContentView.swift",
+    "bytes": 201,
+    "reason": "cloud file unavailable in completed local copy; read timed out"
+  },
+  {
+    "path": "~/Documents/525/Skin IOS/525 Skin/Assets.xcassets/._Contents.json",
+    "bytes": 4096,
+    "reason": "cloud file unavailable in completed local copy; read timed out"
+  },
+  {
+    "path": "~/Documents/525/Skin IOS/525 Skin/Assets.xcassets/Contents.json",
+    "bytes": 63,
+    "reason": "cloud file unavailable in completed local copy; read timed out"
+  },
+  {
+    "path": "~/Documents/525/Skin IOS/525 Skin/Assets.xcassets/AppIcon.appiconset/Contents.json",
+    "bytes": 1429,
+    "reason": "cloud file unavailable in completed local copy; read timed out"
+  },
+  {
+    "path": "~/Documents/525/Skin IOS/525 Skin/Assets.xcassets/AccentColor.colorset/._Contents.json",
+    "bytes": 4096,
+    "reason": "cloud file unavailable in completed local copy; read timed out"
+  },
+  {
+    "path": "~/Documents/525/Skin IOS/525 Skin/Assets.xcassets/AccentColor.colorset/Contents.json",
+    "bytes": 123,
+    "reason": "cloud file unavailable in completed local copy; read timed out"
+  },
+  {
+    "path": "~/Documents/525/Skin IOS/525 Skin/Preview Content/Preview Assets.xcassets/._Contents.json",
+    "bytes": 4096,
+    "reason": "cloud file unavailable in completed local copy; read timed out"
+  },
+  {
+    "path": "~/Documents/525/Skin IOS/525 Skin/Preview Content/Preview Assets.xcassets/Contents.json",
+    "bytes": 63,
+    "reason": "cloud file unavailable in completed local copy; read timed out"
+  },
+  {
+    "path": "~/Documents/525/Skin IOS/525 SkinTests/_25_SkinTests.swift",
+    "bytes": 287,
+    "reason": "cloud file unavailable in completed local copy; read timed out"
+  },
+  {
+    "path": "~/Documents/525/Skin IOS/525 SkinTests/.__25_SkinTests.swift",
+    "bytes": 4096,
+    "reason": "cloud file unavailable in completed local copy; read timed out"
+  },
+  {
+    "path": "~/Documents/525/Skin IOS/525 Skin.xcodeproj/xcuserdata",
+    "reason": "local metadata/build output/bundled binary dependency"
+  },
+  {
+    "path": "~/Documents/525/Skin IOS/525 Skin.xcodeproj/project.pbxproj",
+    "bytes": 21937,
+    "reason": "cloud file unavailable in completed local copy; read timed out"
+  },
+  {
+    "path": "~/Documents/525/Skin IOS/525 Skin.xcodeproj/project.xcworkspace/xcuserdata",
+    "reason": "local metadata/build output/bundled binary dependency"
+  },
+  {
+    "path": "~/Documents/525/Skin IOS/525 Skin.xcodeproj/project.xcworkspace/contents.xcworkspacedata",
+    "bytes": 135,
+    "reason": "cloud file unavailable in completed local copy; read timed out"
+  },
+  {
+    "path": "~/Documents/525/Skin IOS/525 SkinUITests/_25_SkinUITestsLaunchTests.swift",
+    "bytes": 831,
+    "reason": "cloud file unavailable in completed local copy; read timed out"
+  },
+  {
+    "path": "~/Documents/525/Skin IOS/525 SkinUITests/_25_SkinUITests.swift",
+    "bytes": 1418,
+    "reason": "cloud file unavailable in completed local copy; read timed out"
+  },
+  {
+    "path": "~/Documents/525/Skin IOS/525 SkinUITests/.__25_SkinUITestsLaunchTests.swift",
+    "bytes": 4096,
+    "reason": "cloud file unavailable in completed local copy; read timed out"
+  },
+  {
+    "path": "~/Documents/525/Skin IOS/525 SkinUITests/.__25_SkinUITests.swift",
+    "bytes": 4096,
+    "reason": "cloud file unavailable in completed local copy; read timed out"
+  }
+]
