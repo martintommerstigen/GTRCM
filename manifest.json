@@ -1,0 +1,360 @@
+{
+  "device": "Greg",
+  "captured_at_utc": "2026-10-06T20:23:47.647532+00:00",
+  "branch": "GTRCM",
+  "source_home": "/home/olliver",
+  "entries": [
+    {
+      "path": "source/Dokumenter/GTRCM/Binance_BTCUSDT_1h.csv",
+      "source": "/home/olliver/Dokumenter/GTRCM/Binance_BTCUSDT_1h.csv",
+      "size": 8378459,
+      "sha256": "482e8fb7ca383470851bd1a8a4c08e6c51334f32309687235b3f81849de0aa5a",
+      "git_blob_sha": "095e8d99e249a5436e93477c2d048a849a2a4da7",
+      "mode": "100644",
+      "mtime_utc": "2026-05-05T08:17:55+00:00"
+    },
+    {
+      "path": "source/Dokumenter/GTRCM/GTRCM_CUBIC_QUINTIC_GPU_LANDSCAPE.py",
+      "source": "/home/olliver/Dokumenter/GTRCM/GTRCM_CUBIC_QUINTIC_GPU_LANDSCAPE.py",
+      "size": 9697,
+      "sha256": "bbcbab2ad92fcd7c990aaa53011fbc3fcd2f3367d1e9803c5189d2693a51a589",
+      "git_blob_sha": "aa7df1c4eb0778f88f0e12c93a7c13deffd3212b",
+      "mode": "100644",
+      "mtime_utc": "2026-05-06T19:27:03.807935+00:00"
+    },
+    {
+      "path": "source/Dokumenter/GTRCM/GTRCM_Full_pipelinesweep.py",
+      "source": "/home/olliver/Dokumenter/GTRCM/GTRCM_Full_pipelinesweep.py",
+      "size": 4452,
+      "sha256": "f294d600c324ef67dc7a621fbe0369d8eb610732175565b58f47a035f6096187",
+      "git_blob_sha": "376be2285b2e8d6b3a2081d29ceb1063bfc2b8bc",
+      "mode": "100644",
+      "mtime_utc": "2026-05-05T12:07:35.476531+00:00"
+    },
+    {
+      "path": "source/Dokumenter/GTRCM/GTRCM_GPU_PHASE_SWEEP.py",
+      "source": "/home/olliver/Dokumenter/GTRCM/GTRCM_GPU_PHASE_SWEEP.py",
+      "size": 6932,
+      "sha256": "7a3ec02357752e5a06191c52c0613f83c265942111f036301dd252965a36784b",
+      "git_blob_sha": "2bf21686b336e21bd798beb6d65affee37e3e5fc",
+      "mode": "100644",
+      "mtime_utc": "2026-05-06T16:01:58.346660+00:00"
+    },
+    {
+      "path": "source/Dokumenter/GTRCM/GTRCM_ISOTROPY_ATTRACTOR_TEST.py",
+      "source": "/home/olliver/Dokumenter/GTRCM/GTRCM_ISOTROPY_ATTRACTOR_TEST.py",
+      "size": 8134,
+      "sha256": "f71ec9c9bc5392763a8140898a1948e6f1fdcfff06e63dbb0ad81367f932ffb4",
+      "git_blob_sha": "9cb5418388d50924c243250df346f925f5f6c32e",
+      "mode": "100644",
+      "mtime_utc": "2026-05-06T17:39:49.475746+00:00"
+    },
+    {
+      "path": "source/Dokumenter/GTRCM/GTRCM_RG_FLOW_OBSERVATORY_GPU.py",
+      "source": "/home/olliver/Dokumenter/GTRCM/GTRCM_RG_FLOW_OBSERVATORY_GPU.py",
+      "size": 9909,
+      "sha256": "c281449658be6e7cbde4c9f864fdc38bf446ebfb423bc50ea0de1e31f44c42cd",
+      "git_blob_sha": "3f108a234ebd67563f722799cdb7f2d2d8a41669",
+      "mode": "100644",
+      "mtime_utc": "2026-05-06T19:41:27.605917+00:00"
+    },
+    {
+      "path": "source/Dokumenter/GTRCM/GTRCM_UNIVERSALITY_LAB_GPU.py",
+      "source": "/home/olliver/Dokumenter/GTRCM/GTRCM_UNIVERSALITY_LAB_GPU.py",
+      "size": 11924,
+      "sha256": "dcbcb1f5d3572584656dbcd90dab4736125860712cb72ef47d3afccf3d13a578",
+      "git_blob_sha": "5dc2b7f33724b5d26f870e3e8674aa18f0ac6657",
+      "mode": "100644",
+      "mtime_utc": "2026-05-07T13:55:48.061574+00:00"
+    },
+    {
+      "path": "source/Dokumenter/GTRCM/data.csv",
+      "source": "/home/olliver/Dokumenter/GTRCM/data.csv",
+      "size": 1656695,
+      "sha256": "b185b578b0f8f8ca17e4273e6f6cb34284c90fdf4646f933eca56426dd5f7641",
+      "git_blob_sha": "68d787724e98baf7f20d4f75f248fc3a1956c939",
+      "mode": "100644",
+      "mtime_utc": "2026-05-05T11:37:02.224306+00:00"
+    },
+    {
+      "path": "source/Dokumenter/GTRCM/data_bio.csv",
+      "source": "/home/olliver/Dokumenter/GTRCM/data_bio.csv",
+      "size": 397667,
+      "sha256": "7105a7e7a302afbd45d6bb8db0144e49da47a46b2ffe8a07f3a5fbb7505756d2",
+      "git_blob_sha": "a2ca07c93a069edcd924c017171136f5acb59492",
+      "mode": "100644",
+      "mtime_utc": "2026-05-05T12:01:18.295819+00:00"
+    },
+    {
+      "path": "source/Dokumenter/GTRCM/data_bio.py",
+      "source": "/home/olliver/Dokumenter/GTRCM/data_bio.py",
+      "size": 594,
+      "sha256": "7d1a7a225cf42b258797476026c436a06630df46d9fd462652ec305fea6d5df5",
+      "git_blob_sha": "62fdf8b81ff11e6bbd2c07e7e706454552871ec7",
+      "mode": "100644",
+      "mtime_utc": "2026-05-05T12:01:15.307059+00:00"
+    },
+    {
+      "path": "source/Dokumenter/GTRCM/gtrcm_2d_analysis.py",
+      "source": "/home/olliver/Dokumenter/GTRCM/gtrcm_2d_analysis.py",
+      "size": 2486,
+      "sha256": "b60909c80438c4aa21d195eb9e078e41981175cbc5591c0aa18fed412e1a2f4c",
+      "git_blob_sha": "c29bf5a1b31523456e7b40dd319b27bb2be3cb7e",
+      "mode": "100644",
+      "mtime_utc": "2026-05-05T12:19:07.868152+00:00"
+    },
+    {
+      "path": "source/Dokumenter/GTRCM/gtrcm_gpu_pipeline.py",
+      "source": "/home/olliver/Dokumenter/GTRCM/gtrcm_gpu_pipeline.py",
+      "size": 5235,
+      "sha256": "b440e8470cafc543ffe76841564b7848c58ddecdfcdd321371677d5f8e4a2466",
+      "git_blob_sha": "3d5e72013954d5cd117f8bdd2aa38e320ccf8a80",
+      "mode": "100644",
+      "mtime_utc": "2026-05-05T12:13:03.729877+00:00"
+    },
+    {
+      "path": "source/Dokumenter/GTRCM/output.png",
+      "source": "/home/olliver/Dokumenter/GTRCM/output.png",
+      "size": 159702,
+      "sha256": "9fa43941be5449da4d9f4ee636456230b960b347865307b9e9d6a8f603161a31",
+      "git_blob_sha": "13acd1572ab63dc517282ea937b52081be1307f4",
+      "mode": "100644",
+      "mtime_utc": "2026-05-05T12:07:45.341614+00:00"
+    },
+    {
+      "path": "source/Dokumenter/GTRCM/output_2d.png",
+      "source": "/home/olliver/Dokumenter/GTRCM/output_2d.png",
+      "size": 392283,
+      "sha256": "2cb05340e48578348cad98cf18d8a7a98cecaeacee32d0ab74ff8b2a0cb7acc4",
+      "git_blob_sha": "999d2372f3b43f66c38c5c5e1ceccba8cf40c979",
+      "mode": "100644",
+      "mtime_utc": "2026-05-05T12:19:20.763635+00:00"
+    },
+    {
+      "path": "source/Dokumenter/GTRCM/output_gpu.png",
+      "source": "/home/olliver/Dokumenter/GTRCM/output_gpu.png",
+      "size": 164234,
+      "sha256": "0cd34fded3835ba31e57c16f37d35d025f2661b64e7c7fb6ed5bc1b1e28cca75",
+      "git_blob_sha": "2b1e3b2adcfd5f54a460557fbf06343b81ca13dc",
+      "mode": "100644",
+      "mtime_utc": "2026-05-05T12:13:36.758151+00:00"
+    },
+    {
+      "path": "source/rtx-lab/gtrcm_social_pockets.py",
+      "source": "/home/olliver/rtx-lab/gtrcm_social_pockets.py",
+      "size": 2506,
+      "sha256": "03b9e85949ff232b1773843d0a52084134f5a8f520b2749d4d25c5d05ef21ede",
+      "git_blob_sha": "05a25aa9b562947cbed2e5d9bfae3fd5631f5fce",
+      "mode": "100644",
+      "mtime_utc": "2026-02-03T11:07:19.705157+00:00"
+    },
+    {
+      "path": "source/rtx-lab/gtrcm_social_pockets_threshold.py",
+      "source": "/home/olliver/rtx-lab/gtrcm_social_pockets_threshold.py",
+      "size": 2738,
+      "sha256": "cc76b3ecc7bfa69835cd011960c6f8a6f25d21444f7d87e030a47d3cf9d419c7",
+      "git_blob_sha": "25993aba9d093e8da6a609a9eab82bed5ceef880",
+      "mode": "100644",
+      "mtime_utc": "2026-02-03T11:14:26.557601+00:00"
+    },
+    {
+      "path": "source/rtx-lab/Sims/sim_v0.2.py",
+      "source": "/home/olliver/rtx-lab/Sims/sim_v0.2.py",
+      "size": 4544,
+      "sha256": "3f3a1eca93140bb55693b43c749aeedac8ab14db1c341ecf6c8a360b3444e030",
+      "git_blob_sha": "6021d586cd2910ef0415bd3ee985c4b5503c4fa8",
+      "mode": "100644",
+      "mtime_utc": "2026-02-03T09:22:02.655278+00:00"
+    },
+    {
+      "path": "source/rtx-lab/Sims/sim_v0.3.py",
+      "source": "/home/olliver/rtx-lab/Sims/sim_v0.3.py",
+      "size": 4820,
+      "sha256": "5f5ab43c21a78aefc68d37a57061a47d21842d870712b622fac2373da128b881",
+      "git_blob_sha": "df28ff2fc9e73fdf650641d36c1033818e7d51e3",
+      "mode": "100644",
+      "mtime_utc": "2026-02-03T09:27:43.035270+00:00"
+    },
+    {
+      "path": "source/rtx-lab/Sims/sim_v0.4.py",
+      "source": "/home/olliver/rtx-lab/Sims/sim_v0.4.py",
+      "size": 4969,
+      "sha256": "7fa0bb313645c294507ae72fa028a7d8d4b0ed03dd737bcbf63bff1d09736a5a",
+      "git_blob_sha": "3431c770bdaaf83f2956c67fbc5b5649bf9cf9c8",
+      "mode": "100644",
+      "mtime_utc": "2026-02-03T09:29:52.511144+00:00"
+    },
+    {
+      "path": "source/rtx-lab/Sims/sim_v0.5.py",
+      "source": "/home/olliver/rtx-lab/Sims/sim_v0.5.py",
+      "size": 5629,
+      "sha256": "064f69e130331cbbb8db460df73a02d9a24cdce8e3d1e543ee61a160f4c59bb3",
+      "git_blob_sha": "eca1da21f578bd26c3992770cddc3f02fb42cf0a",
+      "mode": "100644",
+      "mtime_utc": "2026-02-03T09:32:14.464244+00:00"
+    },
+    {
+      "path": "source/rtx-lab/Sims/sim_v0.6.py",
+      "source": "/home/olliver/rtx-lab/Sims/sim_v0.6.py",
+      "size": 5907,
+      "sha256": "157e120a4c52a6183ff7ad9f4b16dfec94af2b82dfb8996f8b95839d8e5c5fc7",
+      "git_blob_sha": "12b64e1deea7e3fe307a515d203ea7fac42035f6",
+      "mode": "100644",
+      "mtime_utc": "2026-02-03T09:33:54.650838+00:00"
+    },
+    {
+      "path": "source/rtx-lab/Sims/simaktivfeltgeo_v1.py",
+      "source": "/home/olliver/rtx-lab/Sims/simaktivfeltgeo_v1.py",
+      "size": 2481,
+      "sha256": "3c9a6b27217b5e81e63743e049380314c32721911f21a068c6464c603dee611c",
+      "git_blob_sha": "40c09851a79979c41fa43d1b5146d9def6edef1f",
+      "mode": "100644",
+      "mtime_utc": "2026-02-03T10:34:18.650011+00:00"
+    },
+    {
+      "path": "source/rtx-lab/Sims/simgeo_v1.py",
+      "source": "/home/olliver/rtx-lab/Sims/simgeo_v1.py",
+      "size": 2284,
+      "sha256": "6e491f0f94c21f532b6562f6f1ac240d70c593e412dc6f7c183ffa6254588830",
+      "git_blob_sha": "5a9cb913d62c1b4ee3f042cba9c257ae4ddc445d",
+      "mode": "100644",
+      "mtime_utc": "2026-02-03T10:17:28.956922+00:00"
+    },
+    {
+      "path": "source/rtx-lab/Sims/simgeo_v2.py",
+      "source": "/home/olliver/rtx-lab/Sims/simgeo_v2.py",
+      "size": 2276,
+      "sha256": "58d54fbf4a5ef96959d3ca77dd5638a6077c70486077e5a59220689d2179bcc3",
+      "git_blob_sha": "fcbf7a4c23257befaefde6f16549768c66d707eb",
+      "mode": "100644",
+      "mtime_utc": "2026-02-03T10:20:44.326066+00:00"
+    },
+    {
+      "path": "source/rtx-lab/Sims/simgeo_v3.py",
+      "source": "/home/olliver/rtx-lab/Sims/simgeo_v3.py",
+      "size": 2736,
+      "sha256": "19b16afdb39b24b33e17f878359002e07d5729678cbd532054bb8a27bdff4386",
+      "git_blob_sha": "6c87d2ba290ecdee5408cb5d9cdc277af6738703",
+      "mode": "100644",
+      "mtime_utc": "2026-02-03T10:22:51.138140+00:00"
+    },
+    {
+      "path": "source/rtx-lab/Sims/simgeo_v5_hierarchical_field_memory.py",
+      "source": "/home/olliver/rtx-lab/Sims/simgeo_v5_hierarchical_field_memory.py",
+      "size": 2154,
+      "sha256": "7adce4a1c72e831c7a2d119e8a5e2cf2a6a9bbd3b9d0cf0e9832cec1f6ef4ef0",
+      "git_blob_sha": "af0c8e5ee629bb3b006e199459d277fd1b3679a8",
+      "mode": "100644",
+      "mtime_utc": "2026-02-03T10:35:59.131928+00:00"
+    },
+    {
+      "path": "source/rtx-lab/Sims/simgeo_v6_intentional_path_carving.py",
+      "source": "/home/olliver/rtx-lab/Sims/simgeo_v6_intentional_path_carving.py",
+      "size": 2282,
+      "sha256": "ec22801d860c7e0d36fea18c731fc971b1f2537e8d80859c243a6591c7567d61",
+      "git_blob_sha": "7e84c02e5e7dfe6ef9c69a340cdc3dd761743a58",
+      "mode": "100644",
+      "mtime_utc": "2026-02-03T10:37:41.130486+00:00"
+    },
+    {
+      "path": "source/rtx-lab/Sims/simgeo_v7_curiosity_resistance.py",
+      "source": "/home/olliver/rtx-lab/Sims/simgeo_v7_curiosity_resistance.py",
+      "size": 2941,
+      "sha256": "96b7698384942bb268d3cc6bed75651ad8e34e08aae4b65f594c7f41870a01ec",
+      "git_blob_sha": "04e0b73000916e679cf836bfcf7ace0d20d8b564",
+      "mode": "100644",
+      "mtime_utc": "2026-02-03T10:40:29.493716+00:00"
+    },
+    {
+      "path": "source/rtx-lab/Sims/simmultigeo_v1.py",
+      "source": "/home/olliver/rtx-lab/Sims/simmultigeo_v1.py",
+      "size": 2782,
+      "sha256": "a290a2cf85c27a483929b7bbb1392c3d3c29a5d7760851f2bfb715b66afc65b8",
+      "git_blob_sha": "f8de7aa102000ac0819015fe8971d970cbcfaee3",
+      "mode": "100644",
+      "mtime_utc": "2026-02-03T10:24:40.557825+00:00"
+    },
+    {
+      "path": "source/rtx-lab/Sims/simplayground_v2.py",
+      "source": "/home/olliver/rtx-lab/Sims/simplayground_v2.py",
+      "size": 3537,
+      "sha256": "9c701e4389bfb6b5366c951bfa8d5668136d438824585395008dc03d0e9e8d60",
+      "git_blob_sha": "51b42a5135ba085a04feeb3bcf7fac8b348da70b",
+      "mode": "100644",
+      "mtime_utc": "2026-02-03T10:03:25.483800+00:00"
+    },
+    {
+      "path": "source/rtx-lab/Sims/simplayground_v3.py",
+      "source": "/home/olliver/rtx-lab/Sims/simplayground_v3.py",
+      "size": 2561,
+      "sha256": "3388637a14fc75fd68d16020bf349732d59028db08ea649a7b42235d42d3cb7f",
+      "git_blob_sha": "7350bbbcafc7b56c89a3cdb0a87f0c312a3b7015",
+      "mode": "100644",
+      "mtime_utc": "2026-02-03T10:05:28.777343+00:00"
+    },
+    {
+      "path": "source/rtx-lab/Sims/simplayground_v4.py",
+      "source": "/home/olliver/rtx-lab/Sims/simplayground_v4.py",
+      "size": 3452,
+      "sha256": "ea8c15deedb2eb0e013fd8464d8e004f7de2c1e9a08f0ecfb2b6d40953475184",
+      "git_blob_sha": "d8674f82e88f22587d4fdc1c19e7ab76dce9191c",
+      "mode": "100644",
+      "mtime_utc": "2026-02-03T10:08:33.749582+00:00"
+    },
+    {
+      "path": "source/rtx-lab/Sims/simstress_v0.4.py",
+      "source": "/home/olliver/rtx-lab/Sims/simstress_v0.4.py",
+      "size": 3379,
+      "sha256": "87d44a343b97afd7da8151d870ade0fd1dbfa2094ccbdb1b329fa46891316c23",
+      "git_blob_sha": "2c1dcf627d38764cec3fcec126df572d88b00006",
+      "mode": "100644",
+      "mtime_utc": "2026-02-03T09:39:33.395455+00:00"
+    },
+    {
+      "path": "source/rtx-lab/Sims/simstress_v0.5.py",
+      "source": "/home/olliver/rtx-lab/Sims/simstress_v0.5.py",
+      "size": 4335,
+      "sha256": "0998329773701353f9f3e57f5301cbc5f771f1e2f9b900bada7cdf4d04859853",
+      "git_blob_sha": "c9e39a324bbc3aa95832c52fdd0c0f855e0da0b7",
+      "mode": "100644",
+      "mtime_utc": "2026-02-03T09:50:44.536947+00:00"
+    },
+    {
+      "path": "source/rtx-lab/Sims/simstress_v0.6.py",
+      "source": "/home/olliver/rtx-lab/Sims/simstress_v0.6.py",
+      "size": 2383,
+      "sha256": "a87cf5600347307dbc587fb2c5785195f714ee898507a889badcebe7c0ce0f1a",
+      "git_blob_sha": "813b3c1c773a4e923c8d2fd59605370215ff5c95",
+      "mode": "100644",
+      "mtime_utc": "2026-02-03T09:59:56.105574+00:00"
+    },
+    {
+      "path": "source/OmAlt/teori.py",
+      "source": "/home/olliver/OmAlt/teori.py",
+      "size": 4048,
+      "sha256": "d591aaa5ded523c19c7e54bbe403de019ff0b3ca27272532496194ed612edddd",
+      "git_blob_sha": "5fcf2d59bcf0325ef3f93c7b1c0aa4c523bdbec3",
+      "mode": "100644",
+      "mtime_utc": "2026-04-18T22:29:20.247494+00:00"
+    },
+    {
+      "path": "source/Nedlastinger/GTRCM.pdf",
+      "source": "/home/olliver/Nedlastinger/GTRCM.pdf",
+      "size": 585165,
+      "sha256": "5caebc598bfe98daa15553d3abcea403cf1cf2eeae1306d1174922509bbcd36c",
+      "git_blob_sha": "ef566c26c4fd1659815f90f1e7f17153386cc36a",
+      "mode": "100644",
+      "mtime_utc": "2026-02-03T12:17:05.156448+00:00"
+    },
+    {
+      "path": "source/Nedlastinger/GTRCM-Den ekte..pdf",
+      "source": "/home/olliver/Nedlastinger/GTRCM-Den ekte..pdf",
+      "size": 908130,
+      "sha256": "d4ab1d1481926473e9ae36b8ce9d5af4dd2efd50d592cc476cd70f213174dd29",
+      "git_blob_sha": "bd460d7a4d20c29d5743166fea4f5f74bf5c4a21",
+      "mode": "100644",
+      "mtime_utc": "2026-02-03T12:16:52.587397+00:00"
+    }
+  ],
+  "checks": "SHA-256 verified against prepared archive before commit; source files not executed."
+}

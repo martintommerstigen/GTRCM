@@ -1,0 +1,24 @@
+# GTRCM — forskningslaboratorier og materiale på Greg
+
+Første GitHub-opplasting av denne Linux-samlingen, kartlagt 6. oktober 2026.
+
+**39 filer:** 31 Python-programmer, tre CSV-er, tre PNG-figurer og to PDF-er.
+
+## Innhold
+
+- [GPU-laboratorier og dataanalyser](source/Dokumenter/GTRCM)
+- [Tidlige Python-simuleringer og geometriforsøk](source/rtx-lab)
+- [OmAlt: teori.py](source/OmAlt/teori.py)
+- [To GTRCM-PDF-er](source/Nedlastinger)
+- [Oversikt](OVERSIKT.md)
+- [Filmanifest med kontrollsummer og originalstier](manifest.json)
+- [Maskinlesbart prosjektkart](project-index.json)
+- [Hele Rust/Swift-programfamilien i RustWorld-branchen](https://github.com/martintommerstigen/GTRCM/tree/RustWorld)
+
+## Bevaring og faglig status
+
+GTRCM behandles som et ontologisk og matematisk forskningsprogram. Historiske formuleringer og programmer er bevart; de er ikke harmonisert med nyere teori eller presentert som etablert fysikk. Bevar pilene: tidligere modeller og forsøk skal kunne leses som utviklingsspor.
+
+Originale stier under source/ og sist-endret-tid i manifestet er bevart. Sist-endret-tid er ikke bevis på når ideene oppstod. Forsøksresultatenes opphav er ikke verifisert.
+
+Ingen simulasjon eller GPU-kjøring er startet. Python-syntaks er kontrollert statisk. Det virtuelle miljøet gtrcm_env og byggeprodukter inngår ikke. SHA-256 er kontrollert for hver inkluderte fil.

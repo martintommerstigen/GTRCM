@@ -1,0 +1,231 @@
+{
+  "rust_crates": [],
+  "python_files": [
+    {
+      "path": "source/Dokumenter/GTRCM/GTRCM_CUBIC_QUINTIC_GPU_LANDSCAPE.py",
+      "imports": [
+        "functools",
+        "jax",
+        "matplotlib",
+        "numpy",
+        "os"
+      ]
+    },
+    {
+      "path": "source/Dokumenter/GTRCM/GTRCM_Full_pipelinesweep.py",
+      "imports": [
+        "matplotlib",
+        "numba",
+        "numpy",
+        "pandas"
+      ]
+    },
+    {
+      "path": "source/Dokumenter/GTRCM/GTRCM_GPU_PHASE_SWEEP.py",
+      "imports": [
+        "functools",
+        "jax",
+        "matplotlib",
+        "numpy"
+      ]
+    },
+    {
+      "path": "source/Dokumenter/GTRCM/GTRCM_ISOTROPY_ATTRACTOR_TEST.py",
+      "imports": [
+        "functools",
+        "jax",
+        "matplotlib",
+        "numpy"
+      ]
+    },
+    {
+      "path": "source/Dokumenter/GTRCM/GTRCM_RG_FLOW_OBSERVATORY_GPU.py",
+      "imports": [
+        "functools",
+        "jax",
+        "matplotlib",
+        "numpy",
+        "os"
+      ]
+    },
+    {
+      "path": "source/Dokumenter/GTRCM/GTRCM_UNIVERSALITY_LAB_GPU.py",
+      "imports": [
+        "itertools",
+        "jax",
+        "matplotlib",
+        "numpy",
+        "os",
+        "sklearn",
+        "time",
+        "tqdm",
+        "warnings"
+      ]
+    },
+    {
+      "path": "source/Dokumenter/GTRCM/data_bio.py",
+      "imports": [
+        "numpy",
+        "pandas"
+      ]
+    },
+    {
+      "path": "source/Dokumenter/GTRCM/gtrcm_2d_analysis.py",
+      "imports": [
+        "matplotlib",
+        "numpy",
+        "pandas"
+      ]
+    },
+    {
+      "path": "source/Dokumenter/GTRCM/gtrcm_gpu_pipeline.py",
+      "imports": [
+        "cupy",
+        "matplotlib",
+        "numpy",
+        "pandas"
+      ]
+    },
+    {
+      "path": "source/OmAlt/teori.py",
+      "imports": [
+        "cupy",
+        "matplotlib",
+        "numpy",
+        "scipy"
+      ]
+    },
+    {
+      "path": "source/rtx-lab/Sims/sim_v0.2.py",
+      "imports": [
+        "numpy"
+      ]
+    },
+    {
+      "path": "source/rtx-lab/Sims/sim_v0.3.py",
+      "imports": [
+        "numpy"
+      ]
+    },
+    {
+      "path": "source/rtx-lab/Sims/sim_v0.4.py",
+      "imports": [
+        "numpy"
+      ]
+    },
+    {
+      "path": "source/rtx-lab/Sims/sim_v0.5.py",
+      "imports": [
+        "numpy"
+      ]
+    },
+    {
+      "path": "source/rtx-lab/Sims/sim_v0.6.py",
+      "imports": [
+        "math",
+        "numpy"
+      ]
+    },
+    {
+      "path": "source/rtx-lab/Sims/simaktivfeltgeo_v1.py",
+      "imports": [
+        "numpy"
+      ]
+    },
+    {
+      "path": "source/rtx-lab/Sims/simgeo_v1.py",
+      "imports": [
+        "numpy"
+      ]
+    },
+    {
+      "path": "source/rtx-lab/Sims/simgeo_v2.py",
+      "imports": [
+        "numpy"
+      ]
+    },
+    {
+      "path": "source/rtx-lab/Sims/simgeo_v3.py",
+      "imports": [
+        "numpy"
+      ]
+    },
+    {
+      "path": "source/rtx-lab/Sims/simgeo_v5_hierarchical_field_memory.py",
+      "imports": [
+        "numpy"
+      ]
+    },
+    {
+      "path": "source/rtx-lab/Sims/simgeo_v6_intentional_path_carving.py",
+      "imports": [
+        "numpy"
+      ]
+    },
+    {
+      "path": "source/rtx-lab/Sims/simgeo_v7_curiosity_resistance.py",
+      "imports": [
+        "numpy"
+      ]
+    },
+    {
+      "path": "source/rtx-lab/Sims/simmultigeo_v1.py",
+      "imports": [
+        "numpy"
+      ]
+    },
+    {
+      "path": "source/rtx-lab/Sims/simplayground_v2.py",
+      "imports": [
+        "math",
+        "random",
+        "time"
+      ]
+    },
+    {
+      "path": "source/rtx-lab/Sims/simplayground_v3.py",
+      "imports": [
+        "numpy"
+      ]
+    },
+    {
+      "path": "source/rtx-lab/Sims/simplayground_v4.py",
+      "imports": [
+        "numpy"
+      ]
+    },
+    {
+      "path": "source/rtx-lab/Sims/simstress_v0.4.py",
+      "imports": [
+        "numpy"
+      ]
+    },
+    {
+      "path": "source/rtx-lab/Sims/simstress_v0.5.py",
+      "imports": [
+        "numpy"
+      ]
+    },
+    {
+      "path": "source/rtx-lab/Sims/simstress_v0.6.py",
+      "imports": [
+        "numpy",
+        "time"
+      ]
+    },
+    {
+      "path": "source/rtx-lab/gtrcm_social_pockets.py",
+      "imports": [
+        "numpy"
+      ]
+    },
+    {
+      "path": "source/rtx-lab/gtrcm_social_pockets_threshold.py",
+      "imports": [
+        "numpy"
+      ]
+    }
+  ],
+  "structural_findings": [],
+  "identical_source_groups": []
+}
