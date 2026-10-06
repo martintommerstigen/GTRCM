@@ -1,0 +1,9 @@
+[package]
+name = "munin_rfp3_rfp3"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+rand = "0.8"
+uuid = { version = "1", features = ["v4"] }
+relational_core2 = { path = "../relational_core2" }

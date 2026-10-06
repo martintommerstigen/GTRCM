@@ -1,0 +1,239 @@
+use crate::types::{Scalar, Coherence};
+
+pub fn coupling_strength(
+    compatibility: Scalar,
+    sender_coherence: Coherence,
+    receiver_plasticity: Scalar,
+) -> Scalar {
+
+    let base = compatibility * compatibility;
+    let modulation = sender_coherence * receiver_plasticity;
+
+    let k = base * modulation;
+
+    k / (0.1 + k)
+}use crate::perturbation::Perturbation;
+use crate::types::Scalar;
+
+#[derive(Clone, Copy)]
+pub struct FieldCell {
+    pub value: [Scalar; 3],
+}
+
+pub struct RelationalField {
+    pub cells: Vec<FieldCell>,
+    pub size: usize,
+    pub beta: Scalar,
+    pub gamma: Scalar,
+}
+
+impl RelationalField {
+
+    pub fn new(size: usize) -> Self {
+        Self {
+            cells: vec![FieldCell { value: [0.0; 3] }; size * size],
+            size,
+            beta: 0.02,
+            gamma: 0.001,
+        }
+    }
+
+    pub fn apply(&mut self, p: &Perturbation) {
+
+        let radius = 0.05;
+
+        for y in 0..self.size {
+            for x in 0..self.size {
+
+                let fx = x as f32 / self.size as f32;
+                let fy = y as f32 / self.size as f32;
+
+                let dx = fx - p.position[0];
+                let dy = fy - p.position[1];
+
+                let dist = (dx*dx + dy*dy).sqrt();
+
+                if dist > radius { continue; }
+
+                let w = 1.0 - dist / radius;
+
+                let idx = y * self.size + x;
+
+                let coherence_factor = p.coherence;
+                let entropy_factor = 1.0 - p.entropy;
+
+                let influence = p.amplitude * w * coherence_factor * entropy_factor;
+
+                for i in 0..3 {
+                    self.cells[idx].value[i] += p.direction[i] * influence;
+                }
+            }
+        }
+    }
+
+    pub fn dissipate(&mut self) {
+        for c in &mut self.cells {
+
+            let mag = (c.value[0]*c.value[0]
+                + c.value[1]*c.value[1]
+                + c.value[2]*c.value[2]).sqrt();
+
+            let loss = (1.0 - mag.min(1.0)) * self.beta;
+
+            for i in 0..3 {
+                c.value[i] *= 1.0 - loss;
+                c.value[i] *= 1.0 - self.gamma; // baseline decay
+            }
+        }
+    }
+}use crate::types::CapabilityVector;
+
+pub const MATERIAL_PROFILE: CapabilityVector = CapabilityVector {
+    values: [0.9, 0.1, 0.6, 0.2, 0.2, 0.05],
+};
+
+pub const ECOLOGICAL_PROFILE: CapabilityVector = CapabilityVector {
+    values: [0.7, 0.6, 0.7, 0.5, 0.8, 0.6],
+};
+
+pub const COGNITIVE_PROFILE: CapabilityVector = CapabilityVector {
+    values: [0.6, 0.9, 0.8, 0.7, 0.95, 0.9],
+};use crate::types::Scalar;
+
+#[derive(Copy, Clone, Debug)]
+pub struct Perturbation {
+    pub position: [Scalar; 3],
+    pub direction: [Scalar; 3],
+    pub amplitude: Scalar,
+    pub coherence: Scalar,
+    pub entropy: Scalar, // 🔥 ny
+}
+
+impl Perturbation {
+    pub fn to_bytes(&self) -> [u8; 36] {
+        let mut buf = [0u8; 36];
+        let mut o = 0;
+
+        for v in self.position {
+            buf[o..o+4].copy_from_slice(&v.to_le_bytes());
+            o += 4;
+        }
+
+        for v in self.direction {
+            buf[o..o+4].copy_from_slice(&v.to_le_bytes());
+            o += 4;
+        }
+
+        buf[o..o+4].copy_from_slice(&self.amplitude.to_le_bytes());
+        o += 4;
+
+        buf[o..o+4].copy_from_slice(&self.coherence.to_le_bytes());
+        o += 4;
+
+        buf[o..o+4].copy_from_slice(&self.entropy.to_le_bytes());
+
+        buf
+    }
+
+    pub fn from_bytes(data: &[u8]) -> Option<Self> {
+        if data.len() < 36 {
+            return None;
+        }
+
+        let mut o = 0;
+
+        let mut read = |d: &[u8], o: &mut usize| {
+            let mut b = [0u8; 4];
+            b.copy_from_slice(&d[*o..*o+4]);
+            *o += 4;
+            f32::from_le_bytes(b)
+        };
+
+        let mut pos = [0.0; 3];
+        let mut dir = [0.0; 3];
+
+        for i in 0..3 { pos[i] = read(data, &mut o); }
+        for i in 0..3 { dir[i] = read(data, &mut o); }
+
+        let amplitude = read(data, &mut o);
+        let coherence = read(data, &mut o);
+        let entropy = read(data, &mut o);
+
+        Some(Self {
+            position: pos,
+            direction: dir,
+            amplitude,
+            coherence,
+            entropy,
+        })
+    }
+}use crate::types::{CapabilityVector, Scalar, REL_DIM};
+
+pub fn compatibility_mask(a: &CapabilityVector, b: &CapabilityVector) -> CapabilityVector {
+    let mut result = CapabilityVector { values: [0.0; REL_DIM] };
+
+    for i in 0..REL_DIM {
+        result.values[i] = a.values[i].min(b.values[i]);
+    }
+
+    result
+}
+
+pub fn compatibility_score(a: &CapabilityVector, b: &CapabilityVector) -> Scalar {
+    let mut dot = 0.0;
+    let mut na = 0.0;
+    let mut nb = 0.0;
+
+    for i in 0..REL_DIM {
+        dot += a.values[i] * b.values[i];
+        na += a.values[i] * a.values[i];
+        nb += b.values[i] * b.values[i];
+    }
+
+    if na == 0.0 || nb == 0.0 {
+        return 0.0;
+    }
+
+    dot / (na.sqrt() * nb.sqrt())
+}pub mod types;
+pub mod perturbation;
+pub mod field;
+pub mod network;
+
+pub mod coupling;
+pub mod capability;
+pub mod profiles;fn main() {
+    println!("Hello, world!");
+}
+pub const REL_DIM: usize = 6;
+
+#[repr(usize)]
+#[derive(Copy, Clone, Debug)]
+pub enum RelDim {
+    GlobalCoherence = 0,
+    DynamicActivity = 1,
+    StructuralTension = 2,
+    EntropicVariability = 3,
+    TopologicalComplexity = 4,
+    AdaptivePlasticity = 5,
+}
+
+pub type Scalar = f32;
+pub type Coherence = Scalar;
+pub type Entropy = Scalar;
+
+#[derive(Copy, Clone, Debug)]
+pub struct RelationalVector {
+    pub values: [Scalar; REL_DIM],
+}
+
+impl RelationalVector {
+    pub fn norm(&self) -> Scalar {
+        self.values.iter().map(|v| v * v).sum::<Scalar>().sqrt()
+    }
+}
+
+#[derive(Copy, Clone, Debug)]
+pub struct CapabilityVector {
+    pub values: [Scalar; REL_DIM],
+}

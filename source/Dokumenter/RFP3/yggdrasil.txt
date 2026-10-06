@@ -1,0 +1,965 @@
+use crate::types::Vec3;
+use crate::world::World;
+
+#[derive(Clone)]
+pub struct NodeSnapshot {
+    pub id: u128,
+    pub pos: Vec3,
+    pub coherence: f64,
+    pub energy: f64,
+}
+
+pub struct WorldSnapshot {
+    pub nodes: Vec<NodeSnapshot>,
+}
+
+impl WorldSnapshot {
+
+    pub fn generate_from_world(world: &World) -> Self {
+
+        let mut nodes = Vec::new();
+
+        for biome in &world.room.biomes {
+            for e in &biome.entities {
+
+                nodes.push(NodeSnapshot {
+                    id: e.id.as_u128(),
+                    pos: e.pos,
+                    coherence: e.coherence,
+                    energy: e.energy,
+                });
+            }
+        }
+
+        Self { nodes }
+    }
+}use std::net::UdpSocket;
+
+use crate::world_snapshot::WorldSnapshot;
+use crate::world::World;
+use crate::yggdrasil_adapter::project_relational_vector;
+
+pub struct YggdrasilLink {
+    socket: UdpSocket,
+    target: String,
+}
+
+impl YggdrasilLink {
+    pub fn new() -> Self {
+        let socket = UdpSocket::bind("0.0.0.0:0")
+            .expect("Failed to bind UDP socket");
+
+        socket.set_nonblocking(true).ok();
+        socket.set_broadcast(true).expect("broadcast failed");
+
+        Self {
+            socket,
+            target: "127.0.0.1:52525".to_string(),
+        }
+    }
+
+    pub fn broadcast(&self, snapshot: &WorldSnapshot, world: &World) {
+
+        // -----------------------------------
+        // GLOBAL RELATIONAL PROJECTION
+        // -----------------------------------
+
+        let global = project_relational_vector(world);
+
+        // -----------------------------------
+        // EXTREM LAV AMPLITUDE (kritisk)
+        // -----------------------------------
+
+        let amplitude = 0.02;
+
+        // -----------------------------------
+        // SEND FÅ SIGNALER (ikke alle noder)
+        // -----------------------------------
+
+        for (i, node) in snapshot.nodes.iter().enumerate() {
+
+            // sampling — IKKE send alt
+            if i % 20 != 0 {
+                continue;
+            }
+
+            // -----------------------------------
+            // POSITION (global projeksjon + lokal offset)
+            // -----------------------------------
+
+            let position = [
+                global.values[0],                 // coherence
+                global.values[1],                 // activity
+                (node.pos.y * 0.001) as f32,     // liten lokal variasjon
+            ];
+
+            // -----------------------------------
+            // DIRECTION (relasjonell gradient)
+            // -----------------------------------
+
+            let direction = [
+                global.values[2], // tension
+                global.values[3], // variability
+                global.values[5], // plasticity
+            ];
+
+            // -----------------------------------
+            // COHERENCE (alignment)
+            // -----------------------------------
+
+            let coherence =
+                (1.0 - (node.coherence as f32 - global.values[0]).abs())
+                .clamp(0.0, 1.0);
+
+            // -----------------------------------
+            // 32 BYTE PACK (Hugin format)
+            // -----------------------------------
+
+            let mut buf = [0u8; 32];
+            let mut o = 0;
+
+            let write = |buf: &mut [u8], o: &mut usize, v: f32| {
+                buf[*o..*o+4].copy_from_slice(&v.to_le_bytes());
+                *o += 4;
+            };
+
+            for v in position { write(&mut buf, &mut o, v); }
+            for v in direction { write(&mut buf, &mut o, v); }
+
+            write(&mut buf, &mut o, amplitude);
+            write(&mut buf, &mut o, coherence);
+
+            let _ = self.socket.send_to(&buf, &self.target);
+        }
+    }
+}//entity.rs
+use rand::Rng;
+use uuid::Uuid;
+use crate::math::clamp;
+use crate::types::Vec3;
+
+#[derive(Clone, Debug)]
+pub struct Entity {
+    pub id: Uuid,
+    pub pos: Vec3, // 3D-posisjon for Hugin/GTRCM
+    pub coherence: f64,
+    pub energy: f64,
+    pub prev_c: f64,
+}
+
+impl Entity {
+
+    pub fn new(c: f64, e: f64) -> Self {
+
+        let mut rng = rand::thread_rng();
+
+        Self {
+
+            id: Uuid::new_v4(),
+
+            // Startposisjon med liten 3D-spredning
+            pos: Vec3::new(
+                rng.gen_range(-10.0..10.0),
+                rng.gen_range(-5.0..5.0),   // <-- viktig: ikke 0 lenger
+                rng.gen_range(-10.0..10.0),
+            ),
+
+            coherence: c,
+            energy: e,
+            prev_c: c,
+        }
+    }
+
+    pub fn tick_local(
+        &mut self,
+        ambient_c: f64,
+        entropy: f64,
+        flux: f64,
+        energy_leak: f64,
+        dt: f64,
+    ) {
+
+        let mut rng = rand::thread_rng();
+
+        // ------------------------------------------------
+        // COHERENCE DYNAMICS
+        // ------------------------------------------------
+
+        let c = (self.coherence - 0.5) * 2.0;
+        let ac = (ambient_c - 0.5) * 2.0;
+
+        let alpha = 1.0 + flux;
+       let noise =
+            entropy * rng.gen_range(-0.1..0.1)
+         + rng.gen_range(-0.02..0.02);
+
+        let reaction = alpha * c - c.powi(3);
+        let diffusion = 0.15 * (ac - c);
+
+        let dc = (reaction + diffusion + noise) * dt;
+
+        let c_new = clamp(c + dc, -1.0, 1.0);
+
+        self.prev_c = self.coherence;
+        self.coherence = (c_new / 2.0) + 0.5;
+
+        // ------------------------------------------------
+        // ENERGY DYNAMICS
+        // ------------------------------------------------
+
+        let res = 1.0 - (self.coherence - ambient_c).abs();
+
+        self.energy =
+            (self.energy + res * 0.01 - energy_leak * 0.01)
+                .max(0.0);
+
+        // ------------------------------------------------
+        // 3D BROWNSK BEVEGELSE
+        // ------------------------------------------------
+
+        let speed =
+            (self.energy as f32 * 5.0).max(0.1);
+
+        // XZ-bevegelse (som før)
+
+        self.pos.x +=
+            rng.gen_range(-speed..speed) * dt as f32;
+
+        self.pos.z +=
+            rng.gen_range(-speed..speed) * dt as f32;
+
+        // NYTT:
+        // svak vertikal diffusjon
+
+        let vertical =
+            rng.gen_range(-speed..speed) * 0.2;
+
+        self.pos.y +=
+            vertical * dt as f32;
+
+        // ------------------------------------------------
+        // VERTIKAL STABILISERING
+        // ------------------------------------------------
+        // hindrer at systemet flyr til uendelig
+
+        self.pos.y *= 0.995;
+
+        self.pos.y =
+            self.pos.y.clamp(-2000.0, 2000.0);
+    }
+}
+//math.rs
+
+pub fn clamp(v: f64, min: f64, max: f64) -> f64 {
+    if v < min { min } else if v > max { max } else { v }
+}
+
+pub fn resonance(a: f64, b: f64, tolerance: f64) -> f64 {
+    let diff = (a - b).abs();
+    clamp(1.0 - diff / tolerance, 0.0, 1.0)
+}// observer.rs
+
+use crate::world::World;
+use crate::types::{BiosphereObservation, PopulationObservation};
+
+pub fn observe_biosphere(world: &World) -> BiosphereObservation {
+    BiosphereObservation {
+        ambient_coherence: world.room.ambient_coherence,
+        ambient_entropy: world.room.ambient_entropy,
+        field_stability: world.room.field_stability,
+        resource_flux: world.room.climate.resource_flux,
+        season_phase: world.room.climate.season_phase,
+    }
+}
+
+pub fn observe_population(world: &World) -> PopulationObservation {
+    let count = world.room.entities.len();
+
+    if count == 0 {
+        return PopulationObservation {
+            count: 0,
+            mean_coherence: 0.0,
+            mean_energy: 0.0,
+        };
+    }
+
+    let sum_c: f64 = world.room.entities.iter().map(|e| e.coherence).sum();
+    let sum_e: f64 = world.room.entities.iter().map(|e| e.energy).sum();
+
+    PopulationObservation {
+        count,
+        mean_coherence: sum_c / count as f64,
+        mean_energy: sum_e / count as f64,
+    }
+}//world.rs
+
+use crate::eternal_room::EternalRoom;
+use crate::types::WorldSnapshot;
+
+pub struct World {
+    pub room: EternalRoom,
+    pub tick: u64,
+}
+
+impl World {
+    pub fn new() -> Self {
+        Self { room: EternalRoom::new(), tick: 0 }
+    }
+
+    pub fn step(&mut self, dt: f64) {
+        self.room.tick(dt);
+        self.tick += 1;
+    }
+
+    pub fn total_population(&self) -> usize {
+        self.room.biomes.iter().map(|b| b.population()).sum()
+    }
+
+    pub fn generate_observation(&self) -> WorldSnapshot {
+        let mut snap = self.room.observe();
+        snap.tick = self.tick;
+        snap
+    }
+}// src/observatory.rs
+
+use std::sync::{Arc, Mutex};
+use crate::types::WorldSnapshot;
+
+#[derive(Clone)]
+pub struct ObservatoryBus {
+    inner: Arc<Mutex<Option<WorldSnapshot>>>,
+}
+
+impl ObservatoryBus {
+    pub fn new() -> Self {
+        Self {
+            inner: Arc::new(Mutex::new(None)),
+        }
+    }
+
+    pub fn publish(&self, snap: WorldSnapshot) {
+        let mut guard = self.inner.lock().unwrap();
+        *guard = Some(snap);
+    }
+
+    pub fn latest(&self) -> Option<WorldSnapshot> {
+        let guard = self.inner.lock().unwrap();
+        guard.clone()
+    }
+}//biome.rs
+
+use crate::math::resonance;
+use crate::entity::Entity;
+use crate::types::Vec3;
+use uuid::Uuid;
+
+#[derive(Clone)]
+pub struct Biome {
+    pub id: Uuid,
+    pub name: &'static str,
+    pub original_center: Vec3,
+    pub ambient_coherence: f64,
+    pub base_entropy: f64,
+    pub resource_flux: f64,
+    pub stability: f64,
+    pub energy_leak: f64,
+    pub field_memory: f64,
+    pub neighbors: Vec<usize>,
+    pub entities: Vec<Entity>,
+}
+
+impl Biome {
+    pub fn new(name: &'static str, center: Vec3, ac: f64, ent: f64, flux: f64, stab: f64, leak: f64) -> Self {
+        Self {
+            id: Uuid::new_v4(),
+            name,
+            original_center: center,
+            ambient_coherence: ac,
+            base_entropy: ent,
+            resource_flux: flux,
+            stability: stab,
+            energy_leak: leak,
+            field_memory: 0.5,
+            neighbors: Vec::new(),
+            entities: Vec::new(),
+        }
+    }
+
+    pub fn mean_coherence(&self) -> f64 {
+        if self.entities.is_empty() { return self.ambient_coherence; }
+        self.entities.iter().map(|e| e.coherence).sum::<f64>() / self.entities.len() as f64
+    }
+
+    pub fn current_center(&self) -> Vec3 {
+        if self.entities.is_empty() { return self.original_center; }
+        let sum = self.entities.iter().map(|e| e.pos).fold(Vec3::zero(), |a, b| a + b);
+        sum * (1.0 / self.entities.len() as f32)
+    }
+
+    pub fn population(&self) -> usize { self.entities.len() }
+
+    pub fn effective_entropy(&self) -> f64 {
+        (self.base_entropy + (1.0 - self.field_memory) * 0.1).clamp(0.0, 1.0)
+    }
+
+    pub fn local_resonance(&self, coherence: f64) -> f64 {
+        let tolerance = 0.1 + (1.0 - self.stability) * 0.4;
+        resonance(coherence, self.ambient_coherence, tolerance) * self.stability
+    }
+
+    pub fn tick_field(&mut self, dt: f64) {
+        if self.entities.is_empty() { return; }
+        let mean_c = self.mean_coherence();
+        self.field_memory += (mean_c - self.field_memory) * 0.01 * dt;
+        self.field_memory = self.field_memory.clamp(0.0, 1.0);
+        self.stability += (self.field_memory - 0.5) * 0.005 * dt;
+        self.stability = self.stability.clamp(0.2, 0.95);
+        self.base_entropy += (0.5 - self.stability) * 0.002 * dt;
+        self.base_entropy = self.base_entropy.clamp(0.01, 0.5);
+    }
+}//lib.rs
+pub mod biome;
+pub mod climate;
+pub mod entity;
+pub mod eternal_room;
+pub mod math;
+pub mod types;
+pub mod world;mod biome;
+mod climate;
+mod entity;
+mod eternal_room;
+mod math;
+mod observatory;
+mod relational_link;
+mod types;
+mod world;
+mod world_snapshot;
+mod yggdrasil_adapter;
+
+use world::World;
+use world_snapshot::WorldSnapshot;
+use relational_link::YggdrasilLink;
+
+use std::thread;
+use std::time::Duration;
+
+fn main() {
+
+    println!("==============================================");
+    println!(" YGGDRASIL RELATIONAL BIOSPHERE");
+    println!("==============================================");
+
+    let mut world = World::new();
+
+    let link = YggdrasilLink::new();
+    let dt = 0.1;
+
+    let mut tick: u64 = 0;
+
+    loop {
+
+        // ------------------------------------------------
+        // SIMULATION STEP
+        // ------------------------------------------------
+
+        world.room.tick(dt);
+
+        // ------------------------------------------------
+        // SNAPSHOT (REN OBSERVASJON)
+        // ------------------------------------------------
+
+        let snapshot =
+            WorldSnapshot::generate_from_world(&world);
+
+        println!(
+            "WORLD | tick:{} | nodes:{}",
+            tick,
+            snapshot.nodes.len()
+        );
+
+        // ------------------------------------------------
+        // NODE DEBUG (OK å beholde)
+        // ------------------------------------------------
+
+        for n in &snapshot.nodes {
+
+            println!(
+                "NODE | id:{} | pos:[{:.1},{:.1},{:.1}] | coh:{:.3} | energy:{:.3}",
+                n.id,
+                n.pos.x,
+                n.pos.y,
+                n.pos.z,
+                n.coherence,
+                n.energy
+            );
+        }
+
+        // ------------------------------------------------
+        // RFP3 EMISSION (ENESTE NETTVERK)
+        // ------------------------------------------------
+
+        link.broadcast(&snapshot, &world);
+
+        tick += 1;
+
+        thread::sleep(Duration::from_millis(50));
+    }
+}//types.rs
+
+use serde::{Deserialize, Serialize};
+use std::ops::{Add, Mul};
+use uuid::Uuid;
+
+#[derive(Clone, Copy, Debug, Serialize, Deserialize)]
+pub struct Vec3 {
+    pub x: f32,
+    pub y: f32,
+    pub z: f32,
+}
+
+impl Vec3 {
+    pub fn new(x: f32, y: f32, z: f32) -> Self { Self { x, y, z } }
+    pub fn zero() -> Self { Self { x: 0.0, y: 0.0, z: 0.0 } }
+}
+
+impl Add for Vec3 {
+    type Output = Self;
+    fn add(self, other: Self) -> Self {
+        Self::new(self.x + other.x, self.y + other.y, self.z + other.z)
+    }
+}
+
+impl Mul<f32> for Vec3 {
+    type Output = Self;
+    fn mul(self, rhs: f32) -> Self {
+        Self::new(self.x * rhs, self.y * rhs, self.z * rhs)
+    }
+}
+
+#[derive(Clone, Debug)]
+pub struct EntitySnapshot {
+    pub id: Uuid,
+    pub coherence: f64,
+    pub energy: f64,
+}
+
+#[derive(Clone, Copy, Debug)]
+pub struct BiosphereObservation {
+    pub population: usize,
+    pub mean_coherence: f64,
+}
+
+#[derive(Clone, Debug)]
+pub struct BiomeObservation {
+    pub name: &'static str,
+    pub population: usize,
+    pub mean_coherence: f64,
+    pub entropy: f64,
+    pub stability: f64,
+    pub entities: Vec<EntitySnapshot>,
+}
+
+#[derive(Clone, Debug)]
+pub struct WorldSnapshot {
+    pub tick: u64,
+    pub biosphere: BiosphereObservation,
+    pub biomes: Vec<BiomeObservation>,
+}//eternal_room.rs
+
+use rand::Rng;
+use rand::prelude::SliceRandom;
+
+use crate::biome::Biome;
+use crate::entity::Entity;
+use crate::types::{Vec3, WorldSnapshot, EntitySnapshot, BiomeObservation, BiosphereObservation};
+
+pub struct EternalRoom {
+    pub biomes: Vec<Biome>,
+}
+
+impl EternalRoom {
+
+    pub fn new() -> Self {
+
+        // ------------------------------------------------
+        // BIOME GEOMETRY
+        // ------------------------------------------------
+        // Legg biomene på en ring i stedet for en linje
+        // Dette hindrer PCA-kollaps i visualisering
+
+        let radius = 20000.0;
+
+        let ocean =
+            Biome::new(
+                "Ocean",
+                Vec3::new(-radius, 0.0, -radius * 0.3),
+                0.45, 0.25, 0.8, 0.6, 0.01
+            );
+
+        let shore =
+            Biome::new(
+                "Shore",
+                Vec3::new(-radius * 0.4, 0.0, radius * 0.8),
+                0.5, 0.2, 1.0, 0.4, 0.02
+            );
+
+        let land =
+            Biome::new(
+                "Land",
+                Vec3::new(radius * 0.6, 0.0, radius * 0.6),
+                0.55, 0.15, 1.1, 0.3, 0.03
+            );
+
+        let air =
+            Biome::new(
+                "Air",
+                Vec3::new(radius, 0.0, -radius * 0.2),
+                0.6, 0.1, 1.3, 0.15, 0.06
+            );
+
+        let fresh =
+            Biome::new(
+                "Freshwater",
+                Vec3::new(0.0, 0.0, -radius),
+                0.5, 0.08, 0.9, 0.5, 0.015
+            );
+
+        let mut room = Self {
+            biomes: vec![ocean, shore, land, air, fresh],
+        };
+
+        // ------------------------------------------------
+        // NEIGHBOR GRAPH
+        // ------------------------------------------------
+
+        room.biomes[0].neighbors = vec![1,4];
+        room.biomes[1].neighbors = vec![0,2];
+        room.biomes[2].neighbors = vec![1,3];
+        room.biomes[3].neighbors = vec![2,4];
+        room.biomes[4].neighbors = vec![3,0];
+
+        // ------------------------------------------------
+        // INITIAL POPULATION
+        // ------------------------------------------------
+
+        let mut rng = rand::thread_rng();
+
+        for i in 0..500 {
+
+            let c = i as f64 / 500.0;
+
+            let mut e = Entity::new(c, 0.5);
+
+            let center = room.biomes[0].original_center;
+
+            // spre entiteter rundt biome-senter
+            e.pos = Vec3::new(
+                center.x + rng.gen_range(-200.0..200.0),
+                0.0,
+                center.z + rng.gen_range(-200.0..200.0),
+            );
+
+            room.biomes[0].entities.push(e);
+        }
+
+        room
+    }
+
+    pub fn tick(&mut self, dt: f64) {
+
+    for biome in &mut self.biomes {
+        biome.tick_field(dt);
+    }
+
+    let mut migrations = Vec::new();
+
+    for (_idx, biome) in self.biomes.iter_mut().enumerate() {
+
+        let entropy = biome.effective_entropy();
+        let flux = biome.resource_flux;
+        let leak = biome.energy_leak;
+        let ac = biome.ambient_coherence;
+        let center = biome.original_center;
+
+        let mut i = 0;
+
+        while i < biome.entities.len() {
+
+            // ---------- MUTABLE ENTITY PHASE ----------
+            {
+                let ent = &mut biome.entities[i];
+
+                ent.tick_local(ac, entropy, flux, leak, dt);
+
+                // biome gravity
+                let drift_x = center.x - ent.pos.x;
+                let drift_z = center.z - ent.pos.z;
+
+                ent.pos.x += drift_x * 0.0005;
+                ent.pos.z += drift_z * 0.0005;
+            }
+            // mutable borrow avsluttes her
+
+            let coherence = biome.entities[i].coherence;
+            let energy = biome.entities[i].energy;
+
+            let res = biome.local_resonance(coherence);
+
+            if res < 0.4 && energy > 0.2 {
+
+                let mut rng = rand::thread_rng();
+
+                if rng.gen_bool(0.02) {
+
+                    if let Some(&target) =
+                        biome.neighbors.choose(&mut rng)
+                    {
+                        let mut e = biome.entities.remove(i);
+
+                        e.energy = 0.2;
+
+                        migrations.push((target, e));
+
+                        continue;
+                    }
+                }
+            }
+
+            i += 1;
+        }
+    }
+
+    for (t, e) in migrations {
+        self.biomes[t].entities.push(e);
+    }
+}
+
+    pub fn observe(&self) -> WorldSnapshot {
+
+        let mut total_pop = 0;
+        let mut sum_c = 0.0;
+
+        let b_obs =
+            self.biomes
+                .iter()
+                .map(|b| {
+
+                    total_pop += b.population();
+
+                    sum_c +=
+                        b.mean_coherence()
+                        * b.population() as f64;
+
+                    BiomeObservation {
+                        name: b.name,
+                        population: b.population(),
+                        mean_coherence: b.mean_coherence(),
+                        entropy: b.effective_entropy(),
+                        stability: b.stability,
+
+                        entities:
+                            b.entities
+                                .iter()
+                                .map(|e| EntitySnapshot {
+                                    id: e.id,
+                                    coherence: e.coherence,
+                                    energy: e.energy
+                                })
+                                .collect(),
+                    }
+                })
+                .collect();
+
+        WorldSnapshot {
+
+            tick: 0,
+
+            biosphere: BiosphereObservation {
+
+                population: total_pop,
+
+                mean_coherence:
+                    if total_pop > 0 {
+                        sum_c / total_pop as f64
+                    } else {
+                        0.5
+                    },
+            },
+
+            biomes: b_obs,
+        }
+    }
+}use relational_core2::types::{RelationalVector, REL_DIM};
+
+use crate::world::World;
+
+fn clamp01(x: f32) -> f32 {
+    x.max(0.0).min(1.0)
+}
+
+fn mean(values: impl Iterator<Item = f32>) -> f32 {
+    let mut sum = 0.0;
+    let mut n = 0.0;
+
+    for v in values {
+        sum += v;
+        n += 1.0;
+    }
+
+    if n == 0.0 { 0.0 } else { sum / n }
+}
+
+fn variability(world: &World) -> f32 {
+
+    let m =
+        mean(
+            world.room.biomes
+                .iter()
+                .flat_map(|b| b.entities.iter())
+                .map(|e| e.coherence as f32)
+        );
+
+    let mut acc = 0.0;
+    let mut n = 0.0;
+
+    for biome in &world.room.biomes {
+        for e in &biome.entities {
+            acc += ((e.coherence as f32) - m).abs();
+            n += 1.0;
+        }
+    }
+
+    if n == 0.0 {
+        0.0
+    } else {
+        clamp01(acc / n)
+    }
+}
+
+fn complexity(world: &World) -> f32 {
+
+    let biome_count = world.room.biomes.len() as f32;
+
+    let entity_count: f32 =
+        world.room.biomes
+            .iter()
+            .map(|b| b.entities.len() as f32)
+            .sum();
+
+    clamp01((biome_count + entity_count.sqrt()) / 100.0)
+}
+
+fn plasticity(world: &World) -> f32 {
+
+    mean(
+        world.room.biomes
+            .iter()
+            .flat_map(|b| b.entities.iter())
+            .map(|e| (e.energy as f32).sqrt())
+    )
+}
+
+fn activity(world: &World) -> f32 {
+
+    let energy =
+        mean(
+            world.room.biomes
+                .iter()
+                .flat_map(|b| b.entities.iter())
+                .map(|e| e.energy as f32)
+        );
+
+    clamp01(energy)
+}
+
+fn coherence(world: &World) -> f32 {
+
+    let m =
+        mean(
+            world.room.biomes
+                .iter()
+                .flat_map(|b| b.entities.iter())
+                .map(|e| e.coherence as f32)
+        );
+
+    clamp01(m)
+}
+
+fn tension(world: &World) -> f32 {
+
+    let mut acc = 0.0;
+    let mut n = 0.0;
+
+    for biome in &world.room.biomes {
+
+        let center = biome.original_center;
+
+        for e in &biome.entities {
+
+            let dx = e.pos.x - center.x;
+            let dz = e.pos.z - center.z;
+
+            let dist = (dx*dx + dz*dz).sqrt();
+
+            acc += dist;
+            n += 1.0;
+        }
+    }
+
+    if n == 0.0 {
+        return 0.0;
+    }
+
+    let avg = acc / n;
+
+    clamp01((avg * 0.00005).tanh())
+}
+
+pub fn project_relational_vector(world: &World) -> RelationalVector {
+
+    let mut v = [0.0; REL_DIM];
+
+    v[0] = coherence(world);      // GlobalCoherence
+    v[1] = activity(world);       // DynamicActivity
+    v[2] = tension(world);        // StructuralTension
+    v[3] = variability(world);    // EntropicVariability
+    v[4] = complexity(world);     // TopologicalComplexity
+    v[5] = plasticity(world);     // AdaptivePlasticity
+
+    RelationalVector { values: v }
+}
+//climate.rs
+
+use crate::math::clamp;
+
+pub struct Climate {
+    pub time: f64,
+    pub season_phase: f64,
+    pub resource_flux: f64,
+    pub entropy_base: f64,
+}
+
+impl Climate {
+    pub fn new() -> Self {
+        Self {
+            time: 0.0,
+            season_phase: 0.0,
+            resource_flux: 1.0,
+            entropy_base: 0.1,
+        }
+    }
+
+    pub fn tick(&mut self, dt: f64) {
+        self.time += dt;
+
+        // Lang sesongoscillasjon
+        self.season_phase = (self.time * 0.002).sin() * 0.5 + 0.5;
+
+        // Flux varierer kraftig mellom "vinter" og "sommer"
+        self.resource_flux = clamp(0.4 + self.season_phase * 1.4, 0.2, 1.8);
+
+        // Mer kaos i overgangsperioder
+        self.entropy_base =
+            clamp(0.03 + (1.0 - self.season_phase) * 0.15, 0.01, 0.2);
+    }
+}

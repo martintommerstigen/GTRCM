@@ -1,0 +1,364 @@
+src/core.rs
+
+use std::net::SocketAddr;
+use std::sync::mpsc;
+use std::thread;
+use std::time::Duration;
+
+use crate::peer::PeerTable;
+use crate::types::RfpPacket;
+
+pub struct Core {
+    peers: PeerTable,
+
+    freq: f32,
+    phase: f32,
+
+    net_rx: mpsc::Receiver<(RfpPacket, SocketAddr)>,
+    net_tx: mpsc::Sender<(RfpPacket, Vec<SocketAddr>)>,
+}
+
+impl Core {
+
+    pub fn spawn(
+        net_rx: mpsc::Receiver<(RfpPacket, SocketAddr)>,
+        net_tx: mpsc::Sender<(RfpPacket, Vec<SocketAddr>)>,
+    ) {
+        thread::spawn(move || {
+
+            let mut core = Self {
+                peers: PeerTable::new(),
+                freq: 13.37,
+                phase: 0.0,
+                net_rx,
+                net_tx,
+            };
+
+            core.run();
+        });
+    }
+
+    fn run(&mut self) {
+
+        loop {
+
+            // ----------------------------
+            // INCOMING
+            // ----------------------------
+
+            while let Ok((packet, addr)) = self.net_rx.try_recv() {
+
+                self.peers.update(addr);
+
+                if self.compatible(&packet) {
+                    // her kan du legge ekte integrasjon
+                }
+            }
+
+            // ----------------------------
+            // PEER CLEANUP
+            // ----------------------------
+
+            self.peers.prune();
+
+            // ----------------------------
+            // BROADCAST
+            // ----------------------------
+
+            let packet = RfpPacket {
+                frequency: self.freq,
+                phase: self.phase,
+                amplitude: 1.0,
+            };
+
+            let peers = self.peers.list();
+
+            if !peers.is_empty() {
+                let _ = self.net_tx.send((packet, peers));
+            }
+
+            thread::sleep(Duration::from_millis(50));
+        }
+    }
+
+    fn compatible(&self, p: &RfpPacket) -> bool {
+        (p.frequency - self.freq).abs() < 0.5
+    }
+}
+
+src/main.rs
+
+mod core;
+mod network;
+mod peer;
+mod types;
+
+use std::sync::mpsc;
+
+use core::Core;
+use network::Network;
+
+fn main() {
+
+    // ----------------------------
+    // CHANNELS
+    // ----------------------------
+
+    let (net_tx, core_rx) = mpsc::channel();
+    let (core_tx, net_rx) = mpsc::channel();
+
+    // ----------------------------
+    // NETWORK
+    // ----------------------------
+
+    let port = 52550;
+
+    println!("Listening on port {}", port);
+
+    Network::spawn(port, net_tx, net_rx);
+
+    // ----------------------------
+    // CORE
+    // ----------------------------
+
+    Core::spawn(core_rx, core_tx);
+
+    // ----------------------------
+    // BOOTSTRAP (manuell peer)
+    // ----------------------------
+
+    println!("Add peers manually via code for now");
+
+    loop {
+        std::thread::sleep(std::time::Duration::from_secs(1));
+    }
+}
+
+src/network.rs
+
+use std::net::{UdpSocket, SocketAddr};
+use std::sync::{mpsc, Arc, Mutex};
+use std::thread;
+use std::collections::HashSet;
+use std::time::{Duration, Instant};
+
+use crate::types::RfpPacket;
+
+#[cfg(unix)]
+use std::os::fd::FromRawFd;
+
+pub struct Network;
+
+impl Network {
+
+    pub fn spawn(
+        port: u16,
+        to_core: mpsc::Sender<(RfpPacket, SocketAddr)>,
+                 from_core: mpsc::Receiver<(RfpPacket, Vec<SocketAddr>)>,
+    ) {
+
+        #[cfg(unix)]
+        let socket = unsafe {
+            use libc::*;
+
+            let fd = socket(AF_INET, SOCK_DGRAM, 0);
+            if fd < 0 { panic!("socket failed"); }
+
+            let opt: i32 = 1;
+
+            setsockopt(fd, SOL_SOCKET, SO_REUSEADDR,
+                       &opt as *const _ as *const _, std::mem::size_of_val(&opt) as u32);
+
+            setsockopt(fd, SOL_SOCKET, SO_REUSEPORT,
+                       &opt as *const _ as *const _, std::mem::size_of_val(&opt) as u32);
+
+            let addr = sockaddr_in {
+                sin_family: AF_INET as u16,
+                sin_port: port.to_be(),
+                sin_addr: in_addr { s_addr: INADDR_ANY },
+                sin_zero: [0; 8],
+            };
+
+            if bind(
+                fd,
+                &addr as *const _ as *const sockaddr,
+                std::mem::size_of_val(&addr) as u32,
+            ) < 0 {
+                panic!("bind failed");
+            }
+
+            UdpSocket::from_raw_fd(fd)
+        };
+
+        socket.set_nonblocking(true).unwrap();
+        let sock_in = socket.try_clone().unwrap();
+
+        println!("RustRoom listening on {}", port);
+
+        let peers: Arc<Mutex<HashSet<SocketAddr>>> =
+        Arc::new(Mutex::new(HashSet::new()));
+
+        let peers_in = peers.clone();
+
+        // ----------------------------
+        // INCOMING (felt → Core)
+        // ----------------------------
+
+        thread::spawn(move || {
+
+            let mut buf = [0u8; 32];
+
+            loop {
+                if let Ok((len, src)) = sock_in.recv_from(&mut buf) {
+
+                    peers_in.lock().unwrap().insert(src);
+
+                    if len >= 12 {
+                        let packet = RfpPacket {
+                            frequency: f32::from_le_bytes(buf[0..4].try_into().unwrap()),
+                      phase: f32::from_le_bytes(buf[4..8].try_into().unwrap()),
+                      amplitude: f32::from_le_bytes(buf[8..12].try_into().unwrap()),
+                        };
+
+                        let _ = to_core.send((packet, src));
+                    }
+                }
+            }
+        });
+
+        // ----------------------------
+        // NAT PUNCH LOOP
+        // ----------------------------
+
+        let socket_punch = socket.try_clone().unwrap();
+        let peers_punch = peers.clone();
+
+        thread::spawn(move || {
+
+            let mut last = Instant::now();
+
+            loop {
+                if last.elapsed() > Duration::from_secs(2) {
+
+                    let peers = peers_punch.lock().unwrap().clone();
+
+                    for p in peers {
+                        let _ = socket_punch.send_to(&[0u8; 1], p);
+                    }
+
+                    last = Instant::now();
+                }
+
+                std::thread::sleep(Duration::from_millis(100));
+            }
+        });
+
+        // ----------------------------
+        // OUTGOING (Core → felt)
+        // ----------------------------
+
+        let peers_out = peers.clone();
+
+        thread::spawn(move || {
+
+            while let Ok((packet, targets)) = from_core.recv() {
+
+                let mut buf = [0u8; 12];
+
+                buf[0..4].copy_from_slice(&packet.frequency.to_le_bytes());
+                buf[4..8].copy_from_slice(&packet.phase.to_le_bytes());
+                buf[8..12].copy_from_slice(&packet.amplitude.to_le_bytes());
+
+                if targets.is_empty() {
+
+                    let peers = peers_out.lock().unwrap().clone();
+
+                    for p in peers {
+                        let _ = socket.send_to(&buf, p);
+                    }
+
+                } else {
+
+                    for t in targets {
+                        let _ = socket.send_to(&buf, t);
+                    }
+                }
+            }
+        });
+    }
+}
+
+src/peer.rs
+
+use std::collections::HashMap;
+use std::net::SocketAddr;
+use std::time::{Duration, Instant};
+
+#[derive(Clone)]
+pub struct Peer {
+    pub addr: SocketAddr,
+    pub last_seen: Instant,
+}
+
+pub struct PeerTable {
+    peers: HashMap<SocketAddr, Peer>,
+}
+
+impl PeerTable {
+    pub fn new() -> Self {
+        Self {
+            peers: HashMap::new(),
+        }
+    }
+
+    pub fn add(&mut self, addr: SocketAddr) {
+        self.peers.insert(addr, Peer {
+            addr,
+            last_seen: Instant::now(),
+        });
+    }
+
+    pub fn update(&mut self, addr: SocketAddr) {
+        if let Some(p) = self.peers.get_mut(&addr) {
+            p.last_seen = Instant::now();
+        } else {
+            self.add(addr);
+        }
+    }
+
+    pub fn list(&self) -> Vec<SocketAddr> {
+        self.peers.keys().cloned().collect()
+    }
+
+    pub fn prune(&mut self) {
+        let timeout = Duration::from_secs(30);
+
+        self.peers.retain(|_, p| p.last_seen.elapsed() < timeout);
+    }
+}
+
+src/types.rs
+
+use std::net::SocketAddr;
+
+#[derive(Clone, Copy, Debug)]
+pub struct RfpPacket {
+    pub frequency: f32,
+    pub phase: f32,
+    pub amplitude: f32,
+}
+
+#[derive(Clone, Debug)]
+pub struct PeerInfo {
+    pub addr: SocketAddr,
+}
+
+src/cargo.toml
+
+[package]
+name = "tor_rfp4"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+libc = "0.2"

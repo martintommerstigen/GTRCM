@@ -1,0 +1,17 @@
+[package]
+name = "yggdrasil"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+# Tilfeldighet for stokastiske prosesser i simuleringen
+rand = "0.8"
+
+# Unike ID-er for biomer og entiteter med serde-støtte for nettverk
+uuid = { version = "1.0", features = ["v4", "serde"] }
+
+# Serialisering for å sende data over UDP til Hugin
+serde = { version = "1.0", features = ["derive"] }
+
+# Ditt lokale kjerne-bibliotek for relasjonell logikk
+relational_core2 = { path = "../relational_core2" }

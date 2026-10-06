@@ -1,0 +1,14 @@
+[package]
+name = "hugin"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+eframe = { version = "0.27", features = ["wgpu"] }
+egui = "0.27"
+wgpu = "0.19"
+bytemuck = { version = "1.13", features = ["derive"] }
+uuid = { version = "1", features = ["v4"] }
+relational_core = { path = "../relational_core" }
+rayon = "1.10" # NY: For parallell fysikk-integrasjon
+pollster = "0.3"

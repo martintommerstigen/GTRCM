@@ -1,0 +1,430 @@
+src/core.rs
+
+use crate::types::{Node, RfpPacketV4};
+use std::sync::mpsc;
+
+pub struct Core {
+
+    pub nodes: Vec<Node>,
+
+    freq: f32,
+    phase: f32,
+
+    // ----------------------------
+    // FELT
+    // ----------------------------
+    field_energy: f32,
+    field_vector: [f32; 6],
+
+    // ----------------------------
+    // MINNE
+    // ----------------------------
+    memory_energy: f32,
+
+    // ----------------------------
+    // INTENT (KOGNISJON)
+    // ----------------------------
+    intent_vector: [f32; 6],
+    intent_strength: f32,
+
+    // ----------------------------
+    // CHANNELS
+    // ----------------------------
+    net_rx: mpsc::Receiver<RfpPacketV4>,
+    net_tx: mpsc::Sender<RfpPacketV4>,
+}
+
+impl Core {
+
+    pub fn spawn(
+        net_rx: mpsc::Receiver<RfpPacketV4>,
+        net_tx: mpsc::Sender<RfpPacketV4>,
+    ) {
+
+        std::thread::spawn(move || {
+
+            let mut core = Self {
+                nodes: Self::seed(),
+
+                freq: 13.37,
+                phase: 0.0,
+
+                field_energy: 0.0,
+                field_vector: [0.0; 6],
+
+                memory_energy: 0.0,
+
+                intent_vector: [0.1; 6],
+                intent_strength: 1.5,
+
+                net_rx,
+                net_tx,
+            };
+
+            core.run();
+        });
+    }
+
+    fn seed() -> Vec<Node> {
+
+        let mut v = Vec::new();
+
+        for i in 0..120 {
+            let a = i as f32 * 0.052;
+
+            v.push(Node {
+                id: i,
+                pos: [a.cos() * 0.2, a.sin() * 0.2],
+                vel: [0.0, 0.0],
+                coherence: 0.95,
+                energy: 1.0,
+                vector: [0.5; 6],
+            });
+        }
+
+        v
+    }
+
+    // ----------------------------
+    // RESONANS + INTENT
+    // ----------------------------
+    fn resonance(&self, p: &RfpPacketV4) -> f32 {
+
+        let df = (p.frequency - self.freq).abs();
+        let dphi = (p.phase - self.phase).abs();
+
+        let base = (-df * 20.0).exp() * (-dphi * 6.0).exp();
+
+        let mut dot = 0.0;
+        for i in 0..6 {
+            dot += p.vector[i] * self.intent_vector[i];
+        }
+
+        let align = dot.max(0.0);
+
+        base * (1.0 + align * self.intent_strength)
+    }
+
+    fn run(&mut self) {
+
+        let dt = 0.016;
+
+        loop {
+
+            // ----------------------------
+            // RELASJONERING
+            // ----------------------------
+            while let Ok(p) = self.net_rx.try_recv() {
+
+                let w = self.resonance(&p);
+
+                // STRUKTUR (høy terskel)
+                if w > 0.85 {
+                    for n in &mut self.nodes {
+                        n.coherence += w * 0.02;
+                        n.energy += p.amplitude * w * 0.01;
+                    }
+                }
+
+                // FELT (alltid)
+                self.field_energy += p.amplitude * w * 0.0001;
+
+                // MINNE (veldig sakte)
+                self.memory_energy += p.amplitude * w * 0.000001;
+            }
+
+            self.tick(dt);
+
+            self.emit();
+
+            std::thread::sleep(std::time::Duration::from_millis(16));
+        }
+    }
+
+    fn tick(&mut self, dt: f32) {
+
+        let len = self.nodes.len();
+
+        // intern stabilisering
+        for i in 0..len {
+            for j in 0..len {
+
+                if i == j { continue; }
+
+                let dx = self.nodes[j].pos[0] - self.nodes[i].pos[0];
+                let dy = self.nodes[j].pos[1] - self.nodes[i].pos[1];
+
+                let dist = (dx*dx + dy*dy).sqrt() + 0.001;
+
+                let force = 0.001 / dist;
+
+                self.nodes[i].vel[0] += dx * force * dt;
+                self.nodes[i].vel[1] += dy * force * dt;
+            }
+        }
+
+        // felt + minne påvirker
+        for n in &mut self.nodes {
+
+            n.energy += self.field_energy * 0.001;
+            n.energy += self.memory_energy * 0.0001;
+
+            n.vel[0] += self.field_vector[0] * 0.0001;
+            n.vel[1] += self.field_vector[1] * 0.0001;
+        }
+
+        // oppdater pos
+        for n in &mut self.nodes {
+
+            n.pos[0] += n.vel[0];
+            n.pos[1] += n.vel[1];
+
+            n.vel[0] *= 0.98;
+            n.vel[1] *= 0.98;
+
+            n.coherence += (1.0 - n.coherence) * 0.005;
+        }
+
+        // intent oppdatering
+        let mut avg = [0.0; 6];
+
+        for n in &self.nodes {
+            for i in 0..6 {
+                avg[i] += n.vector[i];
+            }
+        }
+
+        let l = self.nodes.len() as f32;
+
+        for i in 0..6 {
+            avg[i] /= l;
+            self.intent_vector[i] += (avg[i] - self.intent_vector[i]) * 0.01;
+        }
+
+        // decay
+        self.field_energy *= 0.95;
+        self.memory_energy *= 0.999;
+    }
+
+    fn emit(&self) {
+
+        for n in &self.nodes {
+
+            let p = RfpPacketV4 {
+                frequency: self.freq,
+                phase: self.phase,
+                amplitude: n.energy,
+                coherence: n.coherence,
+                vector: n.vector,
+            };
+
+            let _ = self.net_tx.send(p);
+        }
+    }
+}
+
+main.rs
+
+mod core;
+mod network_skin;
+mod types;
+
+use std::sync::mpsc;
+
+use core::Core;
+use network_skin::NetworkSkin;
+
+fn main() {
+
+    let (net_tx, core_rx) = mpsc::channel();
+    let (core_tx, net_rx) = mpsc::channel();
+
+    NetworkSkin::spawn(net_tx, net_rx);
+
+    Core::spawn(core_rx, core_tx);
+
+    println!("Sefirot node running...");
+
+    loop {
+        std::thread::sleep(std::time::Duration::from_secs(1));
+    }
+}
+
+src/network_skin.rs
+
+use std::net::{UdpSocket, SocketAddr};
+use std::sync::mpsc;
+use std::thread;
+
+use crate::types::RfpPacketV4;
+
+#[cfg(unix)]
+use std::os::fd::FromRawFd;
+
+pub struct NetworkSkin;
+
+impl NetworkSkin {
+
+    pub fn spawn(
+        to_core: mpsc::Sender<RfpPacketV4>,
+        from_core: mpsc::Receiver<RfpPacketV4>,
+    ) {
+
+        let port: u16 = 52550;
+
+        // ----------------------------
+        // SHARED SOCKET (RFP4 FIELD)
+        // ----------------------------
+
+        #[cfg(unix)]
+        let socket = unsafe {
+            use libc::*;
+
+            let fd = socket(AF_INET, SOCK_DGRAM, 0);
+            if fd < 0 {
+                panic!("socket failed");
+            }
+
+            let opt: i32 = 1;
+
+            // 🔥 CRITICAL: before bind
+            setsockopt(fd, SOL_SOCKET, SO_REUSEADDR,
+                &opt as *const _ as *const _, std::mem::size_of_val(&opt) as u32);
+
+            setsockopt(fd, SOL_SOCKET, SO_REUSEPORT,
+                &opt as *const _ as *const _, std::mem::size_of_val(&opt) as u32);
+
+            let addr = sockaddr_in {
+                sin_family: AF_INET as u16,
+                sin_port: port.to_be(),
+                sin_addr: in_addr { s_addr: INADDR_ANY },
+                sin_zero: [0; 8],
+            };
+
+            let res = bind(
+                fd,
+                &addr as *const _ as *const sockaddr,
+                std::mem::size_of_val(&addr) as u32,
+            );
+
+            if res < 0 {
+                panic!("bind failed (port probably locked by non-reuse socket)");
+            }
+
+            UdpSocket::from_raw_fd(fd)
+        };
+
+        socket.set_nonblocking(true).unwrap();
+        socket.set_broadcast(true).ok();
+
+        println!("RFP4 field active on port {}", port);
+
+        let sock_in = socket.try_clone().unwrap();
+        let sock_out = socket;
+
+        // ----------------------------
+        // INCOMING (felt → Core)
+        // ----------------------------
+
+        thread::spawn(move || {
+
+            let mut buf = [0u8; 64];
+
+            loop {
+                if let Ok((len, _src)) = sock_in.recv_from(&mut buf) {
+
+                    if let Some(packet) = RfpPacketV4::from_bytes(&buf[..len]) {
+                        let _ = to_core.send(packet);
+                    }
+                }
+            }
+        });
+
+        // ----------------------------
+        // OUTGOING (Core → felt)
+        // ----------------------------
+
+        let target: SocketAddr = "255.255.255.255:52550"
+            .parse()
+            .unwrap();
+
+        thread::spawn(move || {
+
+            while let Ok(packet) = from_core.recv() {
+
+                let bytes = packet.to_bytes();
+
+                let _ = sock_out.send_to(&bytes, target);
+            }
+        });
+    }
+}
+
+src/types.rs
+
+#[derive(Clone, Debug)]
+pub struct Node {
+    pub id: u32,
+    pub pos: [f32; 2],
+    pub vel: [f32; 2],
+    pub coherence: f32,
+    pub energy: f32,
+    pub vector: [f32; 6],
+}
+
+// ----------------------------
+// RFP4
+// ----------------------------
+
+#[repr(C)]
+#[derive(Clone, Copy)]
+pub struct RfpPacketV4 {
+    pub frequency: f32,
+    pub phase: f32,
+    pub amplitude: f32,
+    pub coherence: f32,
+    pub vector: [f32; 6],
+}
+
+impl RfpPacketV4 {
+
+    pub fn to_bytes(&self) -> [u8; 40] {
+        let mut buf = [0u8; 40];
+        let mut o = 0;
+
+        let mut write = |v: f32| {
+            buf[o..o+4].copy_from_slice(&v.to_le_bytes());
+            o += 4;
+        };
+
+        write(self.frequency);
+        write(self.phase);
+        write(self.amplitude);
+        write(self.coherence);
+
+        for v in &self.vector {
+            write(*v);
+        }
+
+        buf
+    }
+
+    pub fn from_bytes(data: &[u8]) -> Option<Self> {
+        if data.len() < 40 { return None; }
+
+        let read = |o: usize| {
+            f32::from_le_bytes(data[o..o+4].try_into().unwrap())
+        };
+
+        Some(Self {
+            frequency: read(0),
+            phase: read(4),
+            amplitude: read(8),
+            coherence: read(12),
+            vector: [
+                read(16), read(20), read(24),
+                read(28), read(32), read(36)
+            ],
+        })
+    }
+}

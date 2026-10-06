@@ -1,0 +1,742 @@
+use std::net::UdpSocket;
+
+use relational_core2::perturbation::Perturbation;
+
+use crate::world::World;
+
+pub struct RelationalExporter {
+    socket: UdpSocket,
+    target: String,
+}
+
+impl RelationalExporter {
+    pub fn new() -> Self {
+        let socket = UdpSocket::bind("0.0.0.0:0")
+            .expect("Failed to bind UDP socket");
+
+        socket.set_nonblocking(true).ok();
+        socket.set_broadcast(true).expect("broadcast failed");
+
+        Self {
+            socket,
+            target: "127.0.0.1:52525".to_string(),
+        }
+    }
+
+    pub fn emit_world(&self, world: &World) {
+
+        let biome_count = world.biomes.len().max(1) as f32;
+
+        for (biome_index, biome) in world.biomes.iter().enumerate() {
+
+            let b_norm = biome_index as f32 / biome_count;
+
+            for &id in &biome.entity_ids {
+
+                if id >= world.entities.len() {
+                    continue;
+                }
+
+                let Some(ent) = &world.entities[id] else {
+                    continue;
+                };
+
+                // ---------------------------
+                // POSITION (projeksjon)
+                // ---------------------------
+                let position = [
+                    b_norm,
+                    ent.coherence as f32,
+                    0.0,
+                ];
+
+                // ---------------------------
+                // DIRECTION (relasjon)
+                // ---------------------------
+                let direction = [
+                    (ent.coherence - biome.ambient_coherence) as f32,
+                    (biome.entropy - biome.base_entropy) as f32,
+                    (ent.energy as f32).tanh(),
+                ];
+
+                // ---------------------------
+                // AMPLITUDE
+                // ---------------------------
+                let amplitude =
+                    (ent.energy as f32).tanh().max(0.0);
+
+                // ---------------------------
+                // COHERENCE (alignment)
+                // ---------------------------
+                let coherence =
+                    (1.0 - (ent.coherence - biome.ambient_coherence).abs())
+                    .clamp(0.0, 1.0) as f32;
+
+                // ---------------------------
+                // ENTROPY
+                // ---------------------------
+                let entropy =
+                    (biome.entropy as f32).clamp(0.0, 1.0);
+
+                let p = Perturbation {
+                    position,
+                    direction,
+                    amplitude,
+                    coherence,
+                    entropy,
+                };
+
+                let bytes = p.to_bytes();
+
+                let _ = self.socket.send_to(&bytes, &self.target);
+            }
+        }
+    }
+}use rand::Rng;
+use uuid::Uuid;
+
+#[derive(Clone)]
+pub struct Entity {
+
+    pub id: Uuid,
+
+    pub coherence: f64,
+
+    pub energy: f64,
+}
+
+impl Entity {
+
+    pub fn new(coh: f64, energy: f64) -> Self {
+
+        Self {
+
+            id: Uuid::new_v4(),
+
+            coherence: coh,
+
+            energy,
+        }
+    }
+
+    pub fn tick(
+        &mut self,
+        ambient: f64,
+        flux_share: f64,
+        entropy: f64,
+        dt: f64,
+    ) {
+
+        let resonance =
+            1.0 - (self.coherence - ambient).abs();
+
+        let income =
+            flux_share * self.coherence * resonance;
+
+        let entropy_loss =
+            self.energy * entropy;
+
+        self.energy +=
+            (income - entropy_loss) * dt;
+
+        let drift =
+            (ambient - self.coherence) * 0.02;
+
+        self.coherence += drift * dt;
+
+        self.coherence =
+            self.coherence.clamp(0.0, 1.0);
+    }
+
+    pub fn alive(&self) -> bool {
+        self.energy > 0.0
+    }
+
+    pub fn can_reproduce(&self) -> bool {
+        self.energy > 10.0 && self.coherence > 0.55
+    }
+
+    pub fn reproduce(&mut self) -> Self {
+
+        self.energy -= 6.0;
+
+        let mut rng = rand::thread_rng();
+
+        let mut child = self.clone();
+
+        child.id = Uuid::new_v4();
+
+        child.coherence +=
+            rng.gen_range(-0.05..0.05);
+
+        child.coherence =
+            child.coherence.clamp(0.0, 1.0);
+
+        child.energy = 4.0;
+
+        child
+    }
+}pub fn clamp(v: f64, min: f64, max: f64) -> f64 {
+    if v < min {
+        min
+    } else if v > max {
+        max
+    } else {
+        v
+    }
+}use rand::Rng;
+
+use crate::biome::Biome;
+use crate::entity::Entity;
+use crate::climate::Climate;
+use crate::types::{
+    WorldSnapshot,
+    BiosphereObservation,
+    BiomeObservation,
+    EntityObservation,
+};
+
+pub struct World {
+
+    pub climate: Climate,
+
+    pub entities: Vec<Option<Entity>>,
+
+    pub biomes: Vec<Biome>,
+}
+
+impl World {
+
+    pub fn new() -> Self {
+
+        let mut rng = rand::thread_rng();
+
+        let mut entities = Vec::new();
+
+        for _ in 0..300 {
+
+            entities.push(Some(Entity::new(
+
+                rng.gen_range(0.3..0.7),
+
+                rng.gen_range(4.0..8.0),
+            )));
+        }
+
+        let mut biomes = vec![
+
+            Biome::new("ocean", 0.35, 1.0, 0.03, 30000),
+
+            Biome::new("reef", 0.5, 0.9, 0.025, 15000),
+
+            Biome::new("forest", 0.6, 0.8, 0.02, 25000),
+
+            Biome::new("savanna", 0.55, 0.7, 0.02, 20000),
+
+            Biome::new("desert", 0.45, 0.5, 0.02, 12000),
+        ];
+
+        for (i, _) in entities.iter().enumerate() {
+
+            let b = rng.gen_range(0..biomes.len());
+
+            biomes[b].entity_ids.push(i);
+        }
+
+        Self {
+
+            climate: Climate::new(),
+
+            entities,
+
+            biomes,
+        }
+    }
+
+    pub fn step(&mut self, dt: f64) {
+
+        self.climate.tick(dt);
+
+        let climate_flux = self.climate.resource_flux;
+
+        let climate_entropy = self.climate.entropy_base;
+
+        let mut births = Vec::new();
+
+        for (biome_id, biome) in self.biomes.iter_mut().enumerate() {
+
+            biome.resource_flux =
+                biome.resource_flux * 0.5 + climate_flux * 0.5;
+
+            biome.base_entropy = climate_entropy;
+
+            biome.tick_field(dt);
+
+            let flux_share = biome.flux_share();
+
+            for &id in &biome.entity_ids {
+
+                if let Some(e) = &mut self.entities[id] {
+
+                    e.tick(
+                        biome.ambient_coherence,
+                        flux_share,
+                        biome.entropy,
+                        dt,
+                    );
+
+                    if e.can_reproduce() {
+
+                        births.push((biome_id, e.reproduce()));
+                    }
+                }
+            }
+        }
+
+        // births
+        for (biome_id, child) in births {
+
+            let id = self.entities.len();
+
+            self.entities.push(Some(child));
+
+            self.biomes[biome_id].entity_ids.push(id);
+        }
+
+        // deaths
+        for e in &mut self.entities {
+
+            if let Some(ent) = e {
+
+                if !ent.alive() {
+
+                    *e = None;
+                }
+            }
+        }
+
+        // clean biome lists
+        for biome in &mut self.biomes {
+
+            biome.entity_ids.retain(|&id|
+
+                id < self.entities.len() &&
+
+                self.entities[id].is_some()
+            );
+        }
+    }
+
+    pub fn snapshot(&self, tick: u64) -> WorldSnapshot {
+
+        let mut pop = 0;
+        let mut coh_sum = 0.0;
+
+        for e in &self.entities {
+
+            if let Some(ent) = e {
+
+                pop += 1;
+                coh_sum += ent.coherence;
+            }
+        }
+
+        let mean_coherence = if pop > 0 {
+
+            coh_sum / pop as f64
+
+        } else {
+
+            0.0
+        };
+
+        let biosphere = BiosphereObservation {
+
+            population: pop,
+
+            mean_coherence,
+        };
+
+        let mut biome_obs = Vec::new();
+
+        for b in &self.biomes {
+
+            let mut b_pop = 0;
+            let mut b_coh = 0.0;
+
+            let mut ents = Vec::new();
+
+            for &id in &b.entity_ids {
+
+                if id >= self.entities.len() {
+
+                    continue;
+                }
+
+                if let Some(e) = &self.entities[id] {
+
+                    b_pop += 1;
+
+                    b_coh += e.coherence;
+
+                    ents.push(EntityObservation {
+
+                        id: e.id,
+
+                        coherence: e.coherence,
+
+                        energy: e.energy,
+                    });
+                }
+            }
+
+            let mean = if b_pop > 0 {
+
+                b_coh / b_pop as f64
+
+            } else {
+
+                0.0
+            };
+
+            biome_obs.push(BiomeObservation {
+
+                name: b.name,
+
+                population: b_pop,
+
+                mean_coherence: mean,
+
+                entropy: b.entropy,
+
+                stability: b.ambient_coherence,
+
+                entities: ents,
+            });
+        }
+
+        WorldSnapshot {
+
+            tick,
+
+            biosphere,
+
+            biomes: biome_obs,
+        }
+    }
+}use std::sync::{Arc, Mutex};
+
+use crate::types::WorldSnapshot;
+
+#[derive(Clone)]
+pub struct ObservatoryBus {
+    inner: Arc<Mutex<Option<WorldSnapshot>>>,
+}
+
+impl ObservatoryBus {
+
+    pub fn new() -> Self {
+        Self {
+            inner: Arc::new(Mutex::new(None)),
+        }
+    }
+
+    pub fn publish(&self, snap: WorldSnapshot) {
+        let mut guard = self.inner.lock().unwrap();
+        *guard = Some(snap);
+    }
+
+    pub fn latest(&self) -> Option<WorldSnapshot> {
+        let guard = self.inner.lock().unwrap();
+        guard.clone()
+    }
+}use rand::Rng;
+
+pub struct Biome {
+
+    pub name: &'static str,
+
+    pub ambient_coherence: f64,
+
+    pub resource_flux: f64,
+
+    pub entropy: f64,
+    pub base_entropy: f64,
+
+    pub entity_ids: Vec<usize>,
+
+    pub capacity: usize,
+}
+
+impl Biome {
+
+    pub fn new(
+        name: &'static str,
+        ambient: f64,
+        flux: f64,
+        entropy: f64,
+        capacity: usize,
+    ) -> Self {
+
+        Self {
+
+            name,
+
+            ambient_coherence: ambient,
+
+            resource_flux: flux,
+
+            entropy,
+
+            base_entropy: entropy,
+
+            entity_ids: Vec::new(),
+
+            capacity,
+        }
+    }
+
+    pub fn tick_field(&mut self, dt: f64) {
+
+        let mut rng = rand::thread_rng();
+
+        self.ambient_coherence +=
+            rng.gen_range(-0.002..0.002) * dt;
+
+        self.ambient_coherence =
+            self.ambient_coherence.clamp(0.0, 1.0);
+
+        let pressure =
+            self.entity_ids.len() as f64 / self.capacity as f64;
+
+        self.entropy =
+            self.base_entropy * (1.0 + pressure * 2.0);
+    }
+
+    pub fn flux_share(&self) -> f64 {
+
+        if self.entity_ids.is_empty() {
+            return 0.0;
+        }
+
+        self.resource_flux / self.entity_ids.len() as f64
+    }
+}pub mod biome;
+pub mod climate;
+pub mod entity;
+pub mod eternal_room;
+pub mod math;
+pub mod observatory;
+pub mod types;
+pub mod world;mod biome;
+mod climate;
+mod entity;
+mod eternal_room;
+mod math;
+mod observatory;
+mod types;
+mod world;
+mod relational_link;
+
+use eternal_room::EternalRoom;
+use relational_link::RelationalExporter;
+
+use std::thread;
+use std::time::Duration;
+
+fn main() {
+
+    let mut room = EternalRoom::new();
+
+    let exporter = RelationalExporter::new();
+
+    let dt = 0.1;
+    let mut tick: u64 = 0;
+
+    loop {
+
+        // ------------------------
+        // SIMULASJON
+        // ------------------------
+
+        room.tick(dt);
+
+        let snapshot = room.observe(tick);
+
+        // ------------------------
+        // TERMINAL OUTPUT
+        // ------------------------
+
+        print!(
+            "{:>6} | P{:>6} C{:>5.3}",
+            snapshot.tick,
+            snapshot.biosphere.population,
+            snapshot.biosphere.mean_coherence,
+        );
+
+        for b in &snapshot.biomes {
+
+            let name = &b.name[..b.name.len().min(3)];
+
+            print!(
+                " | {:<3} p{:>4} c{:>5.3} e{:>4.2} s{:>4.2}",
+                name,
+                b.population,
+                b.mean_coherence,
+                b.entropy,
+                b.stability,
+            );
+        }
+
+        println!();
+
+        // ------------------------
+        // RELATIONAL EXPORT
+        // ------------------------
+
+        exporter.emit_world(&room.world);
+
+        tick += 1;
+
+        // ------------------------
+        // OBSERVATION RATE
+        // ------------------------
+
+        thread::sleep(
+            Duration::from_millis(40)
+        );
+    }
+}
+use uuid::Uuid;
+
+#[derive(Clone)]
+pub struct EntityObservation {
+    pub id: Uuid,
+    pub coherence: f64,
+    pub energy: f64,
+}
+
+#[derive(Clone)]
+pub struct BiomeObservation {
+    pub name: &'static str,
+    pub population: usize,
+    pub mean_coherence: f64,
+    pub entropy: f64,
+    pub stability: f64,
+    pub entities: Vec<EntityObservation>,
+}
+
+#[derive(Clone)]
+pub struct BiosphereObservation {
+    pub population: usize,
+    pub mean_coherence: f64,
+}
+
+#[derive(Clone)]
+pub struct WorldSnapshot {
+    pub tick: u64,
+    pub biosphere: BiosphereObservation,
+    pub biomes: Vec<BiomeObservation>,
+}use rand::Rng;
+
+use crate::world::World;
+use crate::types::*;
+
+pub struct EternalRoom {
+
+    pub world: World,
+}
+
+impl EternalRoom {
+
+    pub fn new() -> Self {
+
+        Self {
+
+            world: World::new(),
+        }
+    }
+
+    pub fn tick(&mut self, dt: f64) {
+
+        self.world.step(dt);
+
+        let mut rng = rand::thread_rng();
+
+        for b in 0..self.world.biomes.len() {
+
+            let mut migrants = Vec::new();
+
+            for &id in &self.world.biomes[b].entity_ids {
+
+                if rng.gen::<f64>() < 0.01 {
+
+                    migrants.push(id);
+                }
+            }
+
+            for id in migrants {
+
+                let target =
+                    rng.gen_range(0..self.world.biomes.len());
+
+                if target == b { continue; }
+
+                if let Some(pos) =
+                    self.world.biomes[b]
+                    .entity_ids
+                    .iter()
+                    .position(|&x| x == id)
+                {
+
+                    self.world.biomes[b]
+                        .entity_ids
+                        .remove(pos);
+
+                    self.world.biomes[target]
+                        .entity_ids
+                        .push(id);
+                }
+            }
+        }
+    }
+
+    pub fn observe(&self, tick: u64) -> WorldSnapshot {
+
+        self.world.snapshot(tick)
+    }
+}use crate::math::clamp;
+
+pub struct Climate {
+
+    pub time: f64,
+    pub season_phase: f64,
+    pub resource_flux: f64,
+    pub entropy_base: f64,
+}
+
+impl Climate {
+
+    pub fn new() -> Self {
+        Self {
+            time: 0.0,
+            season_phase: 0.0,
+            resource_flux: 1.0,
+            entropy_base: 0.05,
+        }
+    }
+
+    pub fn tick(&mut self, dt: f64) {
+
+        self.time += dt;
+
+        self.season_phase =
+            (self.time * 0.002).sin() * 0.5 + 0.5;
+
+        self.resource_flux =
+            clamp(0.4 + self.season_phase * 1.4, 0.2, 1.8);
+
+        self.entropy_base =
+            clamp(0.03 + (1.0 - self.season_phase) * 0.15, 0.01, 0.2);
+    }
+}

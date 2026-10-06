@@ -1,0 +1,982 @@
+{
+  "rust_crates": [
+    {
+      "path": "source/DelteFiler/gtrcm/world/Cargo.toml",
+      "package": "rtx-world",
+      "edition": "2021",
+      "local": [],
+      "dependencies": [
+        "serde",
+        "bincode"
+      ]
+    },
+    {
+      "path": "source/Dokumenter/RFP3/Beviser/attractor/Cargo.toml",
+      "package": "attractor",
+      "edition": "2024",
+      "local": [],
+      "dependencies": []
+    },
+    {
+      "path": "source/Dokumenter/RFP3/Beviser/disruptor/Cargo.toml",
+      "package": "disruptor",
+      "edition": "2024",
+      "local": [],
+      "dependencies": []
+    },
+    {
+      "path": "source/Dokumenter/RFP3/Beviser/double_slit/Cargo.toml",
+      "package": "double_slit",
+      "edition": "2024",
+      "local": [],
+      "dependencies": []
+    },
+    {
+      "path": "source/Dokumenter/RFP3/Beviser/double_slit2/Cargo.toml",
+      "package": "double_slit2",
+      "edition": "2024",
+      "local": [],
+      "dependencies": []
+    },
+    {
+      "path": "source/Dokumenter/RFP3/Beviser/galaxy/Cargo.toml",
+      "package": "galaxy",
+      "edition": "2024",
+      "local": [],
+      "dependencies": []
+    },
+    {
+      "path": "source/Dokumenter/RFP3/Beviser/galaxy2/Cargo.toml",
+      "package": "galaxy2",
+      "edition": "2024",
+      "local": [],
+      "dependencies": []
+    },
+    {
+      "path": "source/Dokumenter/RFP3/Beviser/hugin_42/Cargo.toml",
+      "package": "hugin42",
+      "edition": "2024",
+      "local": [
+        [
+          "relational_core2",
+          "../relational_core2",
+          true
+        ]
+      ],
+      "dependencies": [
+        "eframe",
+        "relational_core2",
+        "egui",
+        "wgpu",
+        "bytemuck",
+        "serde",
+        "serde_json"
+      ]
+    },
+    {
+      "path": "source/Dokumenter/RFP3/Beviser/hugin_42/src/Cargo.toml",
+      "package": "hugin42",
+      "edition": "2024",
+      "local": [
+        [
+          "relational_core2",
+          "../relational_core2",
+          false
+        ]
+      ],
+      "dependencies": [
+        "eframe",
+        "relational_core2",
+        "egui",
+        "wgpu",
+        "bytemuck",
+        "serde",
+        "serde_json"
+      ]
+    },
+    {
+      "path": "source/Dokumenter/RFP3/Beviser/mass_emergence/Cargo.toml",
+      "package": "mass_emergence",
+      "edition": "2024",
+      "local": [],
+      "dependencies": []
+    },
+    {
+      "path": "source/Dokumenter/RFP3/Beviser/observer/Cargo.toml",
+      "package": "observer",
+      "edition": "2024",
+      "local": [],
+      "dependencies": []
+    },
+    {
+      "path": "source/Dokumenter/RFP3/Beviser/orbit/Cargo.toml",
+      "package": "orbit",
+      "edition": "2024",
+      "local": [],
+      "dependencies": []
+    },
+    {
+      "path": "source/Dokumenter/RFP3/Beviser/quantum/Cargo.toml",
+      "package": "quantum",
+      "edition": "2024",
+      "local": [],
+      "dependencies": []
+    },
+    {
+      "path": "source/Dokumenter/RFP3/Beviser/quantum2/Cargo.toml",
+      "package": "quantum2",
+      "edition": "2024",
+      "local": [],
+      "dependencies": []
+    },
+    {
+      "path": "source/Dokumenter/RFP3/Beviser/relational_core2/Cargo.toml",
+      "package": "relational_core2",
+      "edition": "2021",
+      "local": [],
+      "dependencies": [
+        "socket2",
+        "libc"
+      ]
+    },
+    {
+      "path": "source/Dokumenter/RFP3/Beviser/wave/Cargo.toml",
+      "package": "wave",
+      "edition": "2024",
+      "local": [],
+      "dependencies": []
+    },
+    {
+      "path": "source/Dokumenter/RFP3/hugin_4_5/Cargo.toml",
+      "package": "hugin_v4_5",
+      "edition": "2024",
+      "local": [
+        [
+          "relational_core2",
+          "../relational_core2",
+          true
+        ]
+      ],
+      "dependencies": [
+        "eframe",
+        "relational_core2",
+        "egui",
+        "wgpu",
+        "bytemuck",
+        "serde",
+        "serde_json"
+      ]
+    },
+    {
+      "path": "source/Dokumenter/RFP3/hugin_4_5/src/Cargo.toml",
+      "package": "hugin_v4_5",
+      "edition": "2024",
+      "local": [
+        [
+          "relational_core2",
+          "../relational_core2",
+          false
+        ]
+      ],
+      "dependencies": [
+        "eframe",
+        "relational_core2",
+        "egui",
+        "wgpu",
+        "bytemuck",
+        "serde",
+        "serde_json"
+      ]
+    },
+    {
+      "path": "source/Dokumenter/RFP3/muninRFP3/Cargo.toml",
+      "package": "munin_rfp3_rfp3",
+      "edition": "2021",
+      "local": [
+        [
+          "relational_core2",
+          "../relational_core2",
+          true
+        ]
+      ],
+      "dependencies": [
+        "rand",
+        "uuid",
+        "relational_core2"
+      ]
+    },
+    {
+      "path": "source/Dokumenter/RFP3/relational_core2/Cargo.toml",
+      "package": "relational_core2",
+      "edition": "2021",
+      "local": [],
+      "dependencies": [
+        "socket2",
+        "libc"
+      ]
+    },
+    {
+      "path": "source/Dokumenter/RFP3/sefirot_rfp3/Cargo.toml",
+      "package": "sefirot",
+      "edition": "2021",
+      "local": [
+        [
+          "relational_core2",
+          "../relational_core2",
+          true
+        ]
+      ],
+      "dependencies": [
+        "uuid",
+        "rand",
+        "relational_core2"
+      ]
+    },
+    {
+      "path": "source/Dokumenter/RFP3/yggdrasil_rfp3/Cargo.toml",
+      "package": "yggdrasil",
+      "edition": "2021",
+      "local": [
+        [
+          "relational_core2",
+          "../relational_core2",
+          true
+        ]
+      ],
+      "dependencies": [
+        "rand",
+        "uuid",
+        "serde",
+        "relational_core2"
+      ]
+    },
+    {
+      "path": "source/Dokumenter/RFP4/hugin_4_6/Cargo.toml",
+      "package": "hugin_4_6",
+      "edition": "2021",
+      "local": [
+        [
+          "relational_core2",
+          "../relational_core2",
+          true
+        ]
+      ],
+      "dependencies": [
+        "eframe",
+        "egui",
+        "wgpu",
+        "bytemuck",
+        "rand",
+        "serde",
+        "serde_json",
+        "relational_core2",
+        "libc"
+      ]
+    },
+    {
+      "path": "source/Dokumenter/RFP4/relational_core2/Cargo.toml",
+      "package": "relational_core2",
+      "edition": "2021",
+      "local": [],
+      "dependencies": [
+        "socket2",
+        "libc"
+      ]
+    },
+    {
+      "path": "source/Dokumenter/RFP4/rfp4_node/Cargo.toml",
+      "package": "rfp4_node",
+      "edition": "2024",
+      "local": [],
+      "dependencies": [
+        "libc"
+      ]
+    },
+    {
+      "path": "source/Dokumenter/RFP4/sefirot_rfp4/Cargo.toml",
+      "package": "sefirot_kubuntu",
+      "edition": "2021",
+      "local": [],
+      "dependencies": [
+        "libc"
+      ]
+    },
+    {
+      "path": "source/Dokumenter/RFP4/tor_rfp4/Cargo.toml",
+      "package": "tor_rfp4",
+      "edition": "2024",
+      "local": [],
+      "dependencies": [
+        "libc"
+      ]
+    },
+    {
+      "path": "source/Dokumenter/World/gtrcm-kindergarden/Cargo.toml",
+      "package": "gtrcm_kindergarten",
+      "edition": "2021",
+      "local": [],
+      "dependencies": [
+        "tokio",
+        "serde",
+        "serde_json",
+        "tokio-tungstenite",
+        "futures-util"
+      ]
+    },
+    {
+      "path": "source/Dokumenter/hugin/Cargo.toml",
+      "package": "hugin",
+      "edition": "2021",
+      "local": [
+        [
+          "relational_core",
+          "../relational_core",
+          true
+        ]
+      ],
+      "dependencies": [
+        "eframe",
+        "egui",
+        "wgpu",
+        "bytemuck",
+        "uuid",
+        "relational_core",
+        "rayon",
+        "pollster"
+      ]
+    },
+    {
+      "path": "source/Dokumenter/hugin_v2/Cargo.toml",
+      "package": "hugin_v2",
+      "edition": "2024",
+      "local": [
+        [
+          "relational_core",
+          "../relational_core",
+          true
+        ]
+      ],
+      "dependencies": [
+        "eframe",
+        "egui-wgpu",
+        "wgpu",
+        "bytemuck",
+        "rayon",
+        "rand",
+        "relational_core"
+      ]
+    },
+    {
+      "path": "source/Dokumenter/hugin_v3/Cargo.toml",
+      "package": "hugin_v3",
+      "edition": "2024",
+      "local": [
+        [
+          "relational_core",
+          "../relational_core",
+          true
+        ]
+      ],
+      "dependencies": [
+        "eframe",
+        "egui-wgpu",
+        "wgpu",
+        "bytemuck",
+        "rayon",
+        "rand",
+        "relational_core"
+      ]
+    },
+    {
+      "path": "source/Dokumenter/hugin_v4/Cargo.toml",
+      "package": "hugin_v4",
+      "edition": "2024",
+      "local": [
+        [
+          "relational_core",
+          "../relational_core",
+          true
+        ]
+      ],
+      "dependencies": [
+        "eframe",
+        "relational_core",
+        "egui",
+        "wgpu",
+        "bytemuck",
+        "serde",
+        "serde_json"
+      ]
+    },
+    {
+      "path": "source/Dokumenter/kindergarden/Cargo.toml",
+      "package": "kindergarden",
+      "edition": "2024",
+      "local": [
+        [
+          "relational_core",
+          "../relational_core",
+          true
+        ]
+      ],
+      "dependencies": [
+        "rand",
+        "relational_core",
+        "socket2"
+      ]
+    },
+    {
+      "path": "source/Dokumenter/munin/Cargo.toml",
+      "package": "munin",
+      "edition": "2021",
+      "local": [
+        [
+          "relational_core",
+          "../relational_core",
+          true
+        ]
+      ],
+      "dependencies": [
+        "rand",
+        "uuid",
+        "relational_core"
+      ]
+    },
+    {
+      "path": "source/Dokumenter/noise_test/Cargo.toml",
+      "package": "noise_test",
+      "edition": "2024",
+      "local": [],
+      "dependencies": [
+        "rand"
+      ]
+    },
+    {
+      "path": "source/Dokumenter/observatory/Cargo.toml",
+      "package": "observatory",
+      "edition": "2021",
+      "local": [
+        [
+          "yggdrasil",
+          "../ygdrasil",
+          true
+        ]
+      ],
+      "dependencies": [
+        "eframe",
+        "egui",
+        "bytemuck",
+        "yggdrasil"
+      ]
+    },
+    {
+      "path": "source/Dokumenter/relational_core/Cargo.toml",
+      "package": "relational_core",
+      "edition": "2024",
+      "local": [],
+      "dependencies": [
+        "socket2",
+        "libc"
+      ]
+    },
+    {
+      "path": "source/Dokumenter/sefirot/Cargo.toml",
+      "package": "sefirot",
+      "edition": "2021",
+      "local": [
+        [
+          "relational_core",
+          "../relational_core",
+          true
+        ]
+      ],
+      "dependencies": [
+        "uuid",
+        "rand",
+        "relational_core"
+      ]
+    },
+    {
+      "path": "source/Dokumenter/ygdrasil/Cargo.toml",
+      "package": "yggdrasil",
+      "edition": "2021",
+      "local": [
+        [
+          "relational_core",
+          "../relational_core",
+          true
+        ]
+      ],
+      "dependencies": [
+        "rand",
+        "uuid",
+        "serde",
+        "relational_core"
+      ]
+    },
+    {
+      "path": "source/Dokumenter/ygdrasil2_ui/Cargo.toml",
+      "package": "yggdrasil2_ui",
+      "edition": "2021",
+      "local": [
+        [
+          "yggdrasil",
+          "../yggdrasil",
+          false
+        ]
+      ],
+      "dependencies": [
+        "eframe",
+        "egui",
+        "wgpu",
+        "bytemuck",
+        "uuid",
+        "rand",
+        "yggdrasil"
+      ]
+    },
+    {
+      "path": "source/Dokumenter/ygdrasil_ui/Cargo.toml",
+      "package": "ygdrasil_ui",
+      "edition": "2021",
+      "local": [
+        [
+          "ygdrasil",
+          "../ygdrasil",
+          true
+        ]
+      ],
+      "dependencies": [
+        "eframe",
+        "egui",
+        "ygdrasil",
+        "uuid"
+      ]
+    },
+    {
+      "path": "source/Dokumenter/yggdrasil_local/Cargo.toml",
+      "package": "ygdrasil_local",
+      "edition": "2021",
+      "local": [],
+      "dependencies": [
+        "rand",
+        "uuid"
+      ]
+    },
+    {
+      "path": "source/Dokumenter/yggdrasil_local_ui/Cargo.toml",
+      "package": "yggdrasil_local_ui",
+      "edition": "2021",
+      "local": [
+        [
+          "ygdrasil_local",
+          "../yggdrasil_local",
+          true
+        ]
+      ],
+      "dependencies": [
+        "eframe",
+        "egui",
+        "wgpu",
+        "bytemuck",
+        "uuid",
+        "rand",
+        "ygdrasil_local"
+      ]
+    },
+    {
+      "path": "source/rust_world/Cargo.toml",
+      "package": "rust_world",
+      "edition": "2021",
+      "local": [],
+      "dependencies": [
+        "rand"
+      ]
+    },
+    {
+      "path": "source/rust_world2/Cargo.toml",
+      "package": "rust_world",
+      "edition": "2021",
+      "local": [],
+      "dependencies": [
+        "rand",
+        "tokio",
+        "warp",
+        "serde",
+        "serde_json",
+        "uuid",
+        "futures-util"
+      ]
+    }
+  ],
+  "python_files": [],
+  "structural_findings": [
+    [
+      "source/Dokumenter/RFP3/Beviser/hugin_42/src/Cargo.toml",
+      "Lokal avhengighet mangler på denne stien: relational_core2 → ../relational_core2"
+    ],
+    [
+      "source/Dokumenter/RFP3/hugin_4_5/src/Cargo.toml",
+      "Lokal avhengighet mangler på denne stien: relational_core2 → ../relational_core2"
+    ],
+    [
+      "source/Dokumenter/ygdrasil2_ui/Cargo.toml",
+      "Lokal avhengighet mangler på denne stien: yggdrasil → ../yggdrasil"
+    ]
+  ],
+  "identical_source_groups": [
+    [
+      "source/Dokumenter/munin/src/biome.rs",
+      "source/Dokumenter/RFP3/muninRFP3/src/biome.rs"
+    ],
+    [
+      "source/Dokumenter/munin/src/climate.rs",
+      "source/Dokumenter/RFP3/muninRFP3/src/climate.rs"
+    ],
+    [
+      "source/Dokumenter/munin/src/entity.rs",
+      "source/Dokumenter/RFP3/muninRFP3/src/entity.rs"
+    ],
+    [
+      "source/Dokumenter/munin/src/eternal_room.rs",
+      "source/Dokumenter/RFP3/muninRFP3/src/eternal_room.rs"
+    ],
+    [
+      "source/Dokumenter/munin/src/lib.rs",
+      "source/Dokumenter/RFP3/muninRFP3/src/lib.rs"
+    ],
+    [
+      "source/Dokumenter/munin/src/math.rs",
+      "source/Dokumenter/RFP3/muninRFP3/src/math.rs"
+    ],
+    [
+      "source/Dokumenter/munin/src/observatory.rs",
+      "source/Dokumenter/RFP3/muninRFP3/src/observatory.rs"
+    ],
+    [
+      "source/Dokumenter/munin/src/types.rs",
+      "source/Dokumenter/yggdrasil_local/src/types.rs",
+      "source/Dokumenter/RFP3/muninRFP3/src/types.rs"
+    ],
+    [
+      "source/Dokumenter/munin/src/world.rs",
+      "source/Dokumenter/RFP3/muninRFP3/src/world.rs"
+    ],
+    [
+      "source/Dokumenter/noise_test/src/noise_test.rs",
+      "source/Dokumenter/RFP3/full_project.txt",
+      "source/Dokumenter/RFP3/Beviser/relational_core2/src/network.rs",
+      "source/Dokumenter/RFP3/relational_core2/src/network.rs",
+      "source/Dokumenter/RFP4/relational_core2/src/network.rs"
+    ],
+    [
+      "source/Dokumenter/Core/525 Core/ContentView.swift",
+      "source/DelteFiler/gtrcm/Core/525 Core/ContentView.swift"
+    ],
+    [
+      "source/Dokumenter/Core/525 Core/CoreListener.swift",
+      "source/DelteFiler/gtrcm/Core/525 Core/CoreListener.swift"
+    ],
+    [
+      "source/Dokumenter/Core/525 Core/GTRCMCore.swift",
+      "source/DelteFiler/gtrcm/Core/525 Core/GTRCMCore.swift"
+    ],
+    [
+      "source/Dokumenter/Core/525 Core/GTRCMProtocol.swift",
+      "source/Dokumenter/Skin IOS/525 Skin/GTRCMProtocol.swift",
+      "source/DelteFiler/gtrcm/Core/525 Core/GTRCMProtocol.swift",
+      "source/DelteFiler/gtrcm/Skin IOS/525 Skin/GTRCMProtocol.swift"
+    ],
+    [
+      "source/Dokumenter/Core/525 Core/GTRCMSocial.swift",
+      "source/DelteFiler/gtrcm/Core/525 Core/GTRCMSocial.swift"
+    ],
+    [
+      "source/Dokumenter/Core/525 Core/Item.swift",
+      "source/DelteFiler/gtrcm/Core/525 Core/Item.swift"
+    ],
+    [
+      "source/Dokumenter/Core/525 Core/KeepAlive.swift",
+      "source/DelteFiler/gtrcm/Core/525 Core/KeepAlive.swift"
+    ],
+    [
+      "source/Dokumenter/Core/525 Core/LifePhase.swift",
+      "source/DelteFiler/gtrcm/Core/525 Core/LifePhase.swift"
+    ],
+    [
+      "source/Dokumenter/Core/525 Core/SystemState.swift",
+      "source/DelteFiler/gtrcm/Core/525 Core/SystemState.swift"
+    ],
+    [
+      "source/Dokumenter/Core/525 Core/_25_CoreApp.swift",
+      "source/DelteFiler/gtrcm/Core/525 Core/_25_CoreApp.swift"
+    ],
+    [
+      "source/Dokumenter/Core/525 CoreTests/_25_CoreTests.swift",
+      "source/DelteFiler/gtrcm/Core/525 CoreTests/_25_CoreTests.swift"
+    ],
+    [
+      "source/Dokumenter/Core/525 CoreUITests/_25_CoreUITests.swift",
+      "source/DelteFiler/gtrcm/Core/525 CoreUITests/_25_CoreUITests.swift"
+    ],
+    [
+      "source/Dokumenter/Core/525 CoreUITests/_25_CoreUITestsLaunchTests.swift",
+      "source/DelteFiler/gtrcm/Core/525 CoreUITests/_25_CoreUITestsLaunchTests.swift"
+    ],
+    [
+      "source/Dokumenter/yggdrasil_local/src/lib.rs",
+      "source/Nedlastinger/lib.rs"
+    ],
+    [
+      "source/Dokumenter/yggdrasil_local_ui/src/kernel.wgsl",
+      "source/Dokumenter/ygdrasil2_ui/src/kernel.wgsl"
+    ],
+    [
+      "source/Dokumenter/yggdrasil_local_ui/src/main copy.rs",
+      "source/Dokumenter/ygdrasil2_ui/src/main.rs"
+    ],
+    [
+      "source/Dokumenter/ygdrasil/src/biome.rs",
+      "source/Dokumenter/RFP3/yggdrasil_rfp3/src/biome.rs"
+    ],
+    [
+      "source/Dokumenter/ygdrasil/src/climate.rs",
+      "source/Dokumenter/RFP3/yggdrasil_rfp3/src/climate.rs"
+    ],
+    [
+      "source/Dokumenter/ygdrasil/src/entity.rs",
+      "source/Dokumenter/RFP3/yggdrasil_rfp3/src/entity.rs"
+    ],
+    [
+      "source/Dokumenter/ygdrasil/src/eternal_room.rs",
+      "source/Dokumenter/RFP3/yggdrasil_rfp3/src/eternal_room.rs"
+    ],
+    [
+      "source/Dokumenter/ygdrasil/src/lib.rs",
+      "source/Dokumenter/RFP3/yggdrasil_rfp3/src/lib.rs"
+    ],
+    [
+      "source/Dokumenter/ygdrasil/src/math.rs",
+      "source/Dokumenter/RFP3/yggdrasil_rfp3/src/math.rs"
+    ],
+    [
+      "source/Dokumenter/ygdrasil/src/observatory.rs",
+      "source/Dokumenter/RFP3/yggdrasil_rfp3/src/observatory.rs",
+      "source/Nedlastinger/observatory.rs"
+    ],
+    [
+      "source/Dokumenter/ygdrasil/src/observer.rs",
+      "source/Dokumenter/RFP3/yggdrasil_rfp3/src/observer.rs"
+    ],
+    [
+      "source/Dokumenter/ygdrasil/src/types.rs",
+      "source/Dokumenter/RFP3/yggdrasil_rfp3/src/types.rs"
+    ],
+    [
+      "source/Dokumenter/ygdrasil/src/world.rs",
+      "source/Dokumenter/RFP3/yggdrasil_rfp3/src/world.rs"
+    ],
+    [
+      "source/Dokumenter/ygdrasil_ui/src/relational_field.rs",
+      "source/Dokumenter/ygdrasil2_ui/src/relational_field.rs"
+    ],
+    [
+      "source/Dokumenter/RFP3/hugin_4_5/src/app.rs",
+      "source/Dokumenter/RFP3/Beviser/hugin_42/src/app.rs"
+    ],
+    [
+      "source/Dokumenter/RFP3/hugin_4_5/src/main.rs",
+      "source/Dokumenter/RFP3/Beviser/hugin_42/src/main.rs"
+    ],
+    [
+      "source/Dokumenter/RFP3/hugin_4_5/src/network/mod.rs",
+      "source/Dokumenter/RFP3/Beviser/hugin_42/src/network/mod.rs",
+      "source/Dokumenter/RFP4/hugin_4_6/src/network/mod.rs",
+      "source/Dokumenter/hugin_v4/src/network/mod.rs"
+    ],
+    [
+      "source/Dokumenter/RFP3/hugin_4_5/src/perception/engine.rs",
+      "source/Dokumenter/RFP3/Beviser/hugin_42/src/perception/engine.rs"
+    ],
+    [
+      "source/Dokumenter/RFP3/hugin_4_5/src/perception/mod.rs",
+      "source/Dokumenter/RFP3/Beviser/hugin_42/src/perception/mod.rs",
+      "source/Dokumenter/RFP4/hugin_4_6/src/perception/mod.rs",
+      "source/Dokumenter/hugin_v4/src/perception/mod.rs"
+    ],
+    [
+      "source/Dokumenter/RFP3/hugin_4_5/src/perception/spatial_grid.rs",
+      "source/Dokumenter/RFP3/Beviser/hugin_42/src/perception/spatial_grid.rs",
+      "source/Dokumenter/hugin_v4/src/perception/spatial_grid.rs"
+    ],
+    [
+      "source/Dokumenter/RFP3/hugin_4_5/src/perception/world_state.rs",
+      "source/Dokumenter/RFP3/Beviser/hugin_42/src/perception/world_state.rs",
+      "source/Dokumenter/hugin_v4/src/perception/world_state.rs"
+    ],
+    [
+      "source/Dokumenter/RFP3/hugin_4_5/src/simulation/field_layout.rs",
+      "source/Dokumenter/RFP3/Beviser/hugin_42/src/simulation/field_layout.rs",
+      "source/Dokumenter/RFP4/hugin_4_6/src/simulation/field_layout.rs",
+      "source/Dokumenter/hugin_v4/src/simulation/field_layout.rs"
+    ],
+    [
+      "source/Dokumenter/RFP3/hugin_4_5/src/simulation/gpu_field.rs",
+      "source/Dokumenter/RFP3/Beviser/hugin_42/src/simulation/gpu_field.rs",
+      "source/Dokumenter/hugin_v4/src/simulation/gpu_field.rs"
+    ],
+    [
+      "source/Dokumenter/RFP3/hugin_4_5/src/simulation/gpu_field.wgsl",
+      "source/Dokumenter/RFP3/Beviser/hugin_42/src/simulation/gpu_field.wgsl",
+      "source/Dokumenter/hugin_v4/src/simulation/gpu_field.wgsl"
+    ],
+    [
+      "source/Dokumenter/RFP3/hugin_4_5/src/simulation/mod.rs",
+      "source/Dokumenter/RFP3/Beviser/hugin_42/src/simulation/mod.rs",
+      "source/Dokumenter/RFP4/hugin_4_6/src/simulation/mod.rs",
+      "source/Dokumenter/hugin_v4/src/simulation/mod.rs"
+    ],
+    [
+      "source/Dokumenter/RFP3/hugin_4_5/src/render/camera.rs",
+      "source/Dokumenter/RFP3/Beviser/hugin_42/src/render/camera.rs",
+      "source/Dokumenter/RFP4/hugin_4_6/src/render/camera.rs",
+      "source/Dokumenter/hugin_v4/src/render/camera.rs"
+    ],
+    [
+      "source/Dokumenter/RFP3/hugin_4_5/src/render/mod.rs",
+      "source/Dokumenter/RFP3/Beviser/hugin_42/src/render/mod.rs",
+      "source/Dokumenter/RFP4/hugin_4_6/src/render/mod.rs",
+      "source/Dokumenter/hugin_v4/src/render/mod.rs"
+    ],
+    [
+      "source/Dokumenter/RFP3/hugin_4_5/src/render/renderer.rs",
+      "source/Dokumenter/RFP3/Beviser/hugin_42/src/render/renderer.rs",
+      "source/Dokumenter/hugin_v4/src/render/renderer.rs"
+    ],
+    [
+      "source/Dokumenter/RFP3/Beviser/double_slit/src/main.rs",
+      "source/Dokumenter/RFP3/Beviser/double_slit2/src/main.rs"
+    ],
+    [
+      "source/Dokumenter/RFP3/Beviser/relational_core2/src/capability.rs",
+      "source/Dokumenter/RFP3/relational_core2/src/capability.rs",
+      "source/Dokumenter/RFP4/relational_core2/src/capability.rs"
+    ],
+    [
+      "source/Dokumenter/RFP3/Beviser/relational_core2/src/coupling.rs",
+      "source/Dokumenter/RFP3/relational_core2/src/coupling.rs",
+      "source/Dokumenter/RFP4/relational_core2/src/coupling.rs"
+    ],
+    [
+      "source/Dokumenter/RFP3/Beviser/relational_core2/src/field.rs",
+      "source/Dokumenter/RFP3/relational_core2/src/field.rs"
+    ],
+    [
+      "source/Dokumenter/RFP3/Beviser/relational_core2/src/lib.rs",
+      "source/Dokumenter/RFP3/relational_core2/src/lib.rs",
+      "source/Dokumenter/RFP4/relational_core2/src/lib.rs"
+    ],
+    [
+      "source/Dokumenter/RFP3/Beviser/relational_core2/src/main.rs",
+      "source/Dokumenter/RFP3/relational_core2/src/main.rs",
+      "source/Dokumenter/RFP4/relational_core2/src/main.rs"
+    ],
+    [
+      "source/Dokumenter/RFP3/Beviser/relational_core2/src/perturbation.rs",
+      "source/Dokumenter/RFP3/relational_core2/src/perturbation.rs",
+      "source/Dokumenter/RFP4/relational_core2/src/perturbation.rs"
+    ],
+    [
+      "source/Dokumenter/RFP3/Beviser/relational_core2/src/profiles.rs",
+      "source/Dokumenter/RFP3/relational_core2/src/profiles.rs",
+      "source/Dokumenter/RFP4/relational_core2/src/profiles.rs",
+      "source/Nedlastinger/profiles.rs"
+    ],
+    [
+      "source/Dokumenter/RFP3/Beviser/relational_core2/src/types.rs",
+      "source/Dokumenter/RFP3/relational_core2/src/types.rs",
+      "source/Dokumenter/RFP4/relational_core2/src/types.rs"
+    ],
+    [
+      "source/Dokumenter/RFP3/sefirot_rfp3/src/field.rs",
+      "source/Dokumenter/sefirot/src/field.rs"
+    ],
+    [
+      "source/Dokumenter/RFP3/sefirot_rfp3/src/focus.rs",
+      "source/Dokumenter/sefirot/src/focus.rs"
+    ],
+    [
+      "source/Dokumenter/RFP3/sefirot_rfp3/src/lib.rs",
+      "source/Dokumenter/sefirot/src/lib.rs"
+    ],
+    [
+      "source/Dokumenter/RFP3/sefirot_rfp3/src/main.rs",
+      "source/Dokumenter/sefirot/src/main.rs"
+    ],
+    [
+      "source/Dokumenter/RFP3/sefirot_rfp3/src/network.rs",
+      "source/Dokumenter/sefirot/src/network.rs",
+      "source/Nedlastinger/network.rs"
+    ],
+    [
+      "source/Dokumenter/RFP3/sefirot_rfp3/src/neuron.rs",
+      "source/Dokumenter/sefirot/src/neuron.rs"
+    ],
+    [
+      "source/Dokumenter/RFP3/sefirot_rfp3/src/snapshot.rs",
+      "source/Dokumenter/sefirot/src/snapshot.rs"
+    ],
+    [
+      "source/Dokumenter/Skin IOS/525 SkinTests/_25_SkinTests.swift",
+      "source/DelteFiler/gtrcm/Skin IOS/525 SkinTests/_25_SkinTests.swift"
+    ],
+    [
+      "source/Dokumenter/Skin IOS/525 SkinUITests/_25_SkinUITests.swift",
+      "source/DelteFiler/gtrcm/Skin IOS/525 SkinUITests/_25_SkinUITests.swift"
+    ],
+    [
+      "source/Dokumenter/Skin IOS/525 SkinUITests/_25_SkinUITestsLaunchTests.swift",
+      "source/DelteFiler/gtrcm/Skin IOS/525 SkinUITests/_25_SkinUITestsLaunchTests.swift"
+    ],
+    [
+      "source/Dokumenter/Skin IOS/525 Skin/ContentView.swift",
+      "source/DelteFiler/gtrcm/Skin IOS/525 Skin/ContentView.swift"
+    ],
+    [
+      "source/Dokumenter/Skin IOS/525 Skin/CoreServiceMock.swift",
+      "source/DelteFiler/gtrcm/Skin IOS/525 Skin/CoreServiceMock.swift"
+    ],
+    [
+      "source/Dokumenter/Skin IOS/525 Skin/FluidComponents.swift",
+      "source/DelteFiler/gtrcm/Skin IOS/525 Skin/FluidComponents.swift"
+    ],
+    [
+      "source/Dokumenter/Skin IOS/525 Skin/FluidInterfaceView.swift",
+      "source/DelteFiler/gtrcm/Skin IOS/525 Skin/FluidInterfaceView.swift"
+    ],
+    [
+      "source/Dokumenter/Skin IOS/525 Skin/Item.swift",
+      "source/DelteFiler/gtrcm/Skin IOS/525 Skin/Item.swift"
+    ],
+    [
+      "source/Dokumenter/Skin IOS/525 Skin/RondellComponents.swift",
+      "source/DelteFiler/gtrcm/Skin IOS/525 Skin/RondellComponents.swift"
+    ],
+    [
+      "source/Dokumenter/Skin IOS/525 Skin/SkinTestBench.swift",
+      "source/DelteFiler/gtrcm/Skin IOS/525 Skin/SkinTestBench.swift"
+    ],
+    [
+      "source/Dokumenter/Skin IOS/525 Skin/SocketCoreService.swift",
+      "source/DelteFiler/gtrcm/Skin IOS/525 Skin/SocketCoreService.swift"
+    ],
+    [
+      "source/Dokumenter/Skin IOS/525 Skin/_25_SkinApp.swift",
+      "source/DelteFiler/gtrcm/Skin IOS/525 Skin/_25_SkinApp.swift"
+    ],
+    [
+      "source/Nedlastinger/world (1).rs",
+      "source/Nedlastinger/world.rs"
+    ]
+  ]
+}

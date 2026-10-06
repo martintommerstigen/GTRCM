@@ -1,0 +1,554 @@
+[
+  {
+    "group": "RustWorld",
+    "path": "rust_world",
+    "commits": [],
+    "branch": "master",
+    "status": [
+      "?? .gitignore",
+      "?? Cargo.lock",
+      "?? Cargo.toml",
+      "?? src/"
+    ]
+  },
+  {
+    "group": "RustWorld",
+    "path": "rust_world2",
+    "commits": [],
+    "branch": "master",
+    "status": [
+      "?? .gitignore",
+      "?? Cargo.lock",
+      "?? Cargo.toml",
+      "?? src/"
+    ]
+  },
+  {
+    "group": "RustWorld",
+    "path": "Dokumenter/hugin_v2",
+    "commits": [],
+    "branch": "master",
+    "status": [
+      "?? .gitignore",
+      "?? Cargo.lock",
+      "?? Cargo.toml",
+      "?? src/"
+    ]
+  },
+  {
+    "group": "RustWorld",
+    "path": "Dokumenter/munin",
+    "commits": [],
+    "branch": "master",
+    "status": [
+      "?? .gitignore",
+      "?? Cargo.lock",
+      "?? Cargo.toml",
+      "?? src/"
+    ]
+  },
+  {
+    "group": "RustWorld",
+    "path": "Dokumenter/noise_test",
+    "commits": [],
+    "branch": "master",
+    "status": [
+      "?? .gitignore",
+      "?? Cargo.lock",
+      "?? Cargo.toml",
+      "?? src/"
+    ]
+  },
+  {
+    "group": "RustWorld",
+    "path": "Dokumenter/kindergarden",
+    "commits": [],
+    "branch": "master",
+    "status": [
+      "?? .gitignore",
+      "?? Cargo.lock",
+      "?? Cargo.toml",
+      "?? src/"
+    ]
+  },
+  {
+    "group": "RustWorld",
+    "path": "Dokumenter/observatory",
+    "commits": [],
+    "branch": "master",
+    "status": [
+      "?? .gitignore",
+      "?? Cargo.lock",
+      "?? Cargo.toml",
+      "?? src/"
+    ]
+  },
+  {
+    "group": "RustWorld",
+    "path": "Dokumenter/hugin",
+    "commits": [],
+    "branch": "master",
+    "status": [
+      "?? .gitignore",
+      "?? Cargo.lock",
+      "?? Cargo.toml",
+      "?? huigin_backup1.code-workspace",
+      "?? src/"
+    ]
+  },
+  {
+    "group": "RustWorld",
+    "path": "Dokumenter/yggdrasil_local",
+    "commits": [],
+    "branch": "master",
+    "status": [
+      "?? .gitignore",
+      "?? Cargo.lock",
+      "?? Cargo.toml",
+      "?? src/"
+    ]
+  },
+  {
+    "group": "RustWorld",
+    "path": "Dokumenter/yggdrasil_local_ui",
+    "commits": [],
+    "branch": "master",
+    "status": [
+      "?? .gitignore",
+      "?? Cargo.lock",
+      "?? Cargo.toml",
+      "?? src/"
+    ]
+  },
+  {
+    "group": "RustWorld",
+    "path": "Dokumenter/ygdrasil",
+    "commits": [],
+    "branch": "master",
+    "status": [
+      "?? .gitignore",
+      "?? Cargo.lock",
+      "?? Cargo.toml",
+      "?? src/",
+      "?? ygdrasil_backup1.code-workspace"
+    ]
+  },
+  {
+    "group": "RustWorld",
+    "path": "Dokumenter/ygdrasil_ui",
+    "commits": [],
+    "branch": "master",
+    "status": [
+      "?? .gitignore",
+      "?? Cargo.lock",
+      "?? Cargo.toml",
+      "?? src/"
+    ]
+  },
+  {
+    "group": "RustWorld",
+    "path": "Dokumenter/World/gtrcm-kindergarden",
+    "commits": [],
+    "branch": "master",
+    "status": [
+      "?? .gitignore",
+      "?? Cargo.lock",
+      "?? Cargo.toml",
+      "?? src/"
+    ]
+  },
+  {
+    "group": "RustWorld",
+    "path": "Dokumenter/RFP3/yggdrasil_rfp3",
+    "commits": [],
+    "branch": "master",
+    "status": [
+      "?? .gitignore",
+      "?? Cargo.lock",
+      "?? Cargo.toml",
+      "?? src/"
+    ]
+  },
+  {
+    "group": "RustWorld",
+    "path": "Dokumenter/RFP3/hugin_4_5",
+    "commits": [],
+    "branch": "master",
+    "status": [
+      "?? .gitignore",
+      "?? Cargo.lock",
+      "?? Cargo.toml",
+      "?? src/"
+    ]
+  },
+  {
+    "group": "RustWorld",
+    "path": "Dokumenter/RFP3/Beviser/attractor",
+    "commits": [],
+    "branch": "master",
+    "status": [
+      "?? .gitignore",
+      "?? Cargo.lock",
+      "?? Cargo.toml",
+      "?? src/"
+    ]
+  },
+  {
+    "group": "RustWorld",
+    "path": "Dokumenter/RFP3/Beviser/quantum",
+    "commits": [],
+    "branch": "master",
+    "status": [
+      "?? .gitignore",
+      "?? Cargo.lock",
+      "?? Cargo.toml",
+      "?? src/"
+    ]
+  },
+  {
+    "group": "RustWorld",
+    "path": "Dokumenter/RFP3/Beviser/double_slit",
+    "commits": [],
+    "branch": "master",
+    "status": [
+      "?? .gitignore",
+      "?? Cargo.lock",
+      "?? Cargo.toml",
+      "?? src/"
+    ]
+  },
+  {
+    "group": "RustWorld",
+    "path": "Dokumenter/RFP3/Beviser/orbit",
+    "commits": [],
+    "branch": "master",
+    "status": [
+      "?? .gitignore",
+      "?? Cargo.lock",
+      "?? Cargo.toml",
+      "?? src/"
+    ]
+  },
+  {
+    "group": "RustWorld",
+    "path": "Dokumenter/RFP3/Beviser/wave",
+    "commits": [],
+    "branch": "master",
+    "status": [
+      "?? .gitignore",
+      "?? Cargo.lock",
+      "?? Cargo.toml",
+      "?? src/"
+    ]
+  },
+  {
+    "group": "RustWorld",
+    "path": "Dokumenter/RFP3/Beviser/galaxy",
+    "commits": [],
+    "branch": "master",
+    "status": [
+      "?? .gitignore",
+      "?? Cargo.lock",
+      "?? Cargo.toml",
+      "?? src/"
+    ]
+  },
+  {
+    "group": "RustWorld",
+    "path": "Dokumenter/RFP3/Beviser/mass_emergence",
+    "commits": [],
+    "branch": "master",
+    "status": [
+      "?? .gitignore",
+      "?? Cargo.lock",
+      "?? Cargo.toml",
+      "?? src/"
+    ]
+  },
+  {
+    "group": "RustWorld",
+    "path": "Dokumenter/RFP3/Beviser/double_slit2",
+    "commits": [],
+    "branch": "master",
+    "status": [
+      "?? .gitignore",
+      "?? Cargo.lock",
+      "?? Cargo.toml",
+      "?? src/"
+    ]
+  },
+  {
+    "group": "RustWorld",
+    "path": "Dokumenter/RFP3/Beviser/relational_core2",
+    "commits": [],
+    "branch": "master",
+    "status": [
+      "?? .gitignore",
+      "?? Cargo.lock",
+      "?? Cargo.toml",
+      "?? src/"
+    ]
+  },
+  {
+    "group": "RustWorld",
+    "path": "Dokumenter/RFP3/Beviser/hugin_42",
+    "commits": [],
+    "branch": "master",
+    "status": [
+      "?? .gitignore",
+      "?? Cargo.lock",
+      "?? Cargo.toml",
+      "?? src/"
+    ]
+  },
+  {
+    "group": "RustWorld",
+    "path": "Dokumenter/RFP3/Beviser/galaxy2",
+    "commits": [],
+    "branch": "master",
+    "status": [
+      "?? .gitignore",
+      "?? Cargo.lock",
+      "?? Cargo.toml",
+      "?? src/"
+    ]
+  },
+  {
+    "group": "RustWorld",
+    "path": "Dokumenter/RFP3/Beviser/observer",
+    "commits": [],
+    "branch": "master",
+    "status": [
+      "?? .gitignore",
+      "?? Cargo.lock",
+      "?? Cargo.toml",
+      "?? src/"
+    ]
+  },
+  {
+    "group": "RustWorld",
+    "path": "Dokumenter/RFP3/Beviser/disruptor",
+    "commits": [],
+    "branch": "master",
+    "status": [
+      "?? .gitignore",
+      "?? Cargo.lock",
+      "?? Cargo.toml",
+      "?? src/"
+    ]
+  },
+  {
+    "group": "RustWorld",
+    "path": "Dokumenter/RFP3/Beviser/quantum2",
+    "commits": [],
+    "branch": "master",
+    "status": [
+      "?? .gitignore",
+      "?? Cargo.lock",
+      "?? Cargo.toml",
+      "?? src/"
+    ]
+  },
+  {
+    "group": "RustWorld",
+    "path": "Dokumenter/RFP3/relational_core2",
+    "commits": [],
+    "branch": "master",
+    "status": [
+      "?? .gitignore",
+      "?? Cargo.lock",
+      "?? Cargo.toml",
+      "?? src/"
+    ]
+  },
+  {
+    "group": "RustWorld",
+    "path": "Dokumenter/RFP3/muninRFP3",
+    "commits": [],
+    "branch": "master",
+    "status": [
+      "?? .gitignore",
+      "?? Cargo.lock",
+      "?? Cargo.toml",
+      "?? src/"
+    ]
+  },
+  {
+    "group": "RustWorld",
+    "path": "Dokumenter/RFP3/sefirot_rfp3",
+    "commits": [],
+    "branch": "master",
+    "status": [
+      "?? .gitignore",
+      "?? Cargo.lock",
+      "?? Cargo.toml",
+      "?? src/"
+    ]
+  },
+  {
+    "group": "RustWorld",
+    "path": "Dokumenter/RFP4/tor_rfp4",
+    "commits": [],
+    "branch": "master",
+    "status": [
+      "?? .gitignore",
+      "?? Cargo.lock",
+      "?? Cargo.toml",
+      "?? src/"
+    ]
+  },
+  {
+    "group": "RustWorld",
+    "path": "Dokumenter/RFP4/hugin_4_6",
+    "commits": [],
+    "branch": "master",
+    "status": [
+      "?? .gitignore",
+      "?? Cargo.lock",
+      "?? Cargo.toml",
+      "?? src/"
+    ]
+  },
+  {
+    "group": "RustWorld",
+    "path": "Dokumenter/RFP4/relational_core2",
+    "commits": [],
+    "branch": "master",
+    "status": [
+      "?? .gitignore",
+      "?? Cargo.lock",
+      "?? Cargo.toml",
+      "?? src/"
+    ]
+  },
+  {
+    "group": "RustWorld",
+    "path": "Dokumenter/RFP4/rfp4_node",
+    "commits": [],
+    "branch": "master",
+    "status": [
+      "?? .gitignore",
+      "?? Cargo.lock",
+      "?? Cargo.toml",
+      "?? src/"
+    ]
+  },
+  {
+    "group": "RustWorld",
+    "path": "Dokumenter/RFP4/sefirot_rfp4",
+    "commits": [],
+    "branch": "master",
+    "status": [
+      "?? .gitignore",
+      "?? Cargo.lock",
+      "?? Cargo.toml",
+      "?? src/"
+    ]
+  },
+  {
+    "group": "RustWorld",
+    "path": "Dokumenter/sefirot",
+    "commits": [],
+    "branch": "master",
+    "status": [
+      "?? .gitignore",
+      "?? Cargo.lock",
+      "?? Cargo.toml",
+      "?? src/"
+    ]
+  },
+  {
+    "group": "RustWorld",
+    "path": "Dokumenter/hugin_v3",
+    "commits": [],
+    "branch": "master",
+    "status": [
+      "?? .gitignore",
+      "?? Cargo.lock",
+      "?? Cargo.toml",
+      "?? src/"
+    ]
+  },
+  {
+    "group": "RustWorld",
+    "path": "Dokumenter/hugin_v4",
+    "commits": [],
+    "branch": "master",
+    "status": [
+      "?? .gitignore",
+      "?? Cargo.lock",
+      "?? Cargo.toml",
+      "?? src/"
+    ]
+  },
+  {
+    "group": "RustWorld",
+    "path": "Dokumenter/ygdrasil2_ui",
+    "commits": [],
+    "branch": "master",
+    "status": [
+      "?? .gitignore",
+      "?? Cargo.lock",
+      "?? Cargo.toml",
+      "?? src/"
+    ]
+  },
+  {
+    "group": "RustWorld",
+    "path": "DelteFiler/gtrcm",
+    "commits": [
+      "696f77ee02afeba0f460eca788650c987f83436f\t\t2026-02-04T23:07:11+01:00\tInitial GTRCM RTX-World setup"
+    ],
+    "branch": "main",
+    "status": [
+      " D world/protocol.rs",
+      " M world/src/main.rs",
+      " M world/target/.rustc_info.json",
+      " M world/target/debug/.fingerprint/rtx-world-3e7a09ee21371193/dep-bin-rtx-world",
+      " M world/target/debug/.fingerprint/rtx-world-3e7a09ee21371193/output-bin-rtx-world",
+      " M world/target/debug/.fingerprint/rtx-world-d6328c09aedd2e9e/dep-test-bin-rtx-world",
+      " M world/target/debug/.fingerprint/rtx-world-d6328c09aedd2e9e/output-test-bin-rtx-world",
+      " M world/target/debug/deps/rtx_world-3e7a09ee21371193.d",
+      " M world/target/debug/deps/rtx_world-d6328c09aedd2e9e.d",
+      " D world/target/debug/incremental/rtx_world-0v8tn69dm5n2w/s-hfhuaixabi-12ryzws-working/dep-graph.part.bin",
+      " D world/target/debug/incremental/rtx_world-0v8tn69dm5n2w/s-hfhuaixabi-12ryzws.lock",
+      " D world/target/debug/incremental/rtx_world-1wlg009osfmoa/s-hfhuaixanw-0mxl4md-working/dep-graph.part.bin",
+      " D world/target/debug/incremental/rtx_world-1wlg009osfmoa/s-hfhuaixanw-0mxl4md.lock",
+      " M world/target/flycheck0/stderr",
+      " M world/target/flycheck0/stdout",
+      "?? world/src/protocol.rs",
+      "?? world/target/debug/.fingerprint/bincode-12c7e5af8985924f/",
+      "?? world/target/debug/.fingerprint/rtx-world-587aa3a34486eff1/",
+      "?? world/target/debug/.fingerprint/serde-4150716762593308/",
+      "?? world/target/debug/.fingerprint/serde_core-2965195f512b1d88/",
+      "?? world/target/debug/deps/bincode-12c7e5af8985924f.d",
+      "?? world/target/debug/deps/libbincode-12c7e5af8985924f.rlib",
+      "?? world/target/debug/deps/libbincode-12c7e5af8985924f.rmeta",
+      "?? world/target/debug/deps/librtx_world-3e7a09ee21371193.rmeta",
+      "?? world/target/debug/deps/librtx_world-d6328c09aedd2e9e.rmeta",
+      "?? world/target/debug/deps/libserde-4150716762593308.rlib",
+      "?? world/target/debug/deps/libserde-4150716762593308.rmeta",
+      "?? world/target/debug/deps/libserde_core-2965195f512b1d88.rlib",
+      "?? world/target/debug/deps/libserde_core-2965195f512b1d88.rmeta",
+      "?? world/target/debug/deps/rtx_world-587aa3a34486eff1",
+      "?? world/target/debug/deps/rtx_world-587aa3a34486eff1.d",
+      "?? world/target/debug/deps/serde-4150716762593308.d",
+      "?? world/target/debug/deps/serde_core-2965195f512b1d88.d",
+      "?? world/target/debug/incremental/rtx_world-0v8tn69dm5n2w/s-hfhyoc4534-0t24rcm-dedpod04ewqlid05v0he4kdwu/",
+      "?? world/target/debug/incremental/rtx_world-0v8tn69dm5n2w/s-hfhyoc4534-0t24rcm.lock",
+      "?? world/target/debug/incremental/rtx_world-0v8tn69dm5n2w/s-hfmyq7y4je-13qg0cp-working/",
+      "?? world/target/debug/incremental/rtx_world-0v8tn69dm5n2w/s-hfmyq7y4je-13qg0cp.lock",
+      "?? world/target/debug/incremental/rtx_world-0v8tn69dm5n2w/s-hfmyqbfcgk-11wziem-working/",
+      "?? world/target/debug/incremental/rtx_world-0v8tn69dm5n2w/s-hfmyqbfcgk-11wziem.lock",
+      "?? world/target/debug/incremental/rtx_world-1wlg009osfmoa/s-hfhyoc4534-00qjofh-8lkke0pxpmrcrukq8wmfh2ssg/",
+      "?? world/target/debug/incremental/rtx_world-1wlg009osfmoa/s-hfhyoc4534-00qjofh.lock",
+      "?? world/target/debug/incremental/rtx_world-1wlg009osfmoa/s-hfmyq7y4jd-01dtnry-working/",
+      "?? world/target/debug/incremental/rtx_world-1wlg009osfmoa/s-hfmyq7y4jd-01dtnry.lock",
+      "?? world/target/debug/incremental/rtx_world-1wlg009osfmoa/s-hfmyqbfcci-1jc7x9g-working/",
+      "?? world/target/debug/incremental/rtx_world-1wlg009osfmoa/s-hfmyqbfcci-1jc7x9g.lock",
+      "?? world/target/debug/incremental/rtx_world-2byh923d68nfl/",
+      "?? world/target/debug/rtx-world",
+      "?? world/target/debug/rtx-world.d"
+    ]
+  }
+]

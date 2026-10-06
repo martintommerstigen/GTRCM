@@ -1,0 +1,583 @@
+use std::net::UdpSocket;
+
+use sefirot::network::SefirotNetwork;
+
+pub struct SefirotLink {
+    socket: UdpSocket,
+    target: String,
+}
+
+impl SefirotLink {
+    pub fn new() -> Self {
+        let socket = UdpSocket::bind("0.0.0.0:0")
+            .expect("Failed to bind UDP socket");
+
+        socket.set_nonblocking(true).ok();
+        socket.set_broadcast(true).expect("broadcast failed");
+
+        Self {
+            socket,
+            target: "127.0.0.1:52525".to_string(),
+        }
+    }
+
+    pub fn broadcast(&self, net: &SefirotNetwork) {
+
+        let field_count = net.fields.len().max(1) as f32;
+
+        for neuron in &net.neurons {
+
+            // -----------------------------------
+            // POSITION (felt-projeksjon)
+            // -----------------------------------
+            let mut max_idx = 0;
+            let mut max_val = 0.0;
+
+            for (i, w) in neuron.field_weights.iter().enumerate() {
+                if *w > max_val {
+                    max_val = *w;
+                    max_idx = i;
+                }
+            }
+
+            let position = [
+                max_idx as f32 / field_count,
+                neuron.coherence as f32,
+                0.0,
+            ];
+
+            // -----------------------------------
+            // DIRECTION (feltgradient)
+            // -----------------------------------
+            let mut dir = [0.0f32; 3];
+
+            for (i, field) in net.fields.iter().enumerate() {
+                let influence =
+                    field.activation as f32
+                    * neuron.field_weights[i] as f32;
+
+                dir[0] += influence * (i as f32 / field_count);
+                dir[1] += influence;
+                dir[2] += (field.memory as f32) * 0.5;
+            }
+
+            // normaliser litt
+            let norm = (dir[0]*dir[0] + dir[1]*dir[1] + dir[2]*dir[2]).sqrt();
+            if norm > 0.0 {
+                dir[0] /= norm;
+                dir[1] /= norm;
+                dir[2] /= norm;
+            }
+
+            // -----------------------------------
+            // AMPLITUDE (kognitiv aktivitet)
+            // -----------------------------------
+            let amplitude =
+                (neuron.energy as f32).tanh().max(0.0);
+
+            // -----------------------------------
+            // COHERENCE (alignment med felt)
+            // -----------------------------------
+            let mut field_input = 0.0;
+
+            for (i, f) in net.fields.iter().enumerate() {
+                field_input += f.activation * neuron.field_weights[i];
+            }
+
+            let coherence =
+                (1.0 - (neuron.coherence - field_input).abs())
+                .clamp(0.0, 1.0) as f32;
+
+            // -----------------------------------
+            // ENTROPY (feltspredning)
+            // -----------------------------------
+            let mut entropy = 0.0;
+            let mut mean = 0.0;
+
+            for f in &net.fields {
+                mean += f.activation;
+            }
+            mean /= net.fields.len() as f64;
+
+            for f in &net.fields {
+                let d = f.activation - mean;
+                entropy += d * d;
+            }
+
+            entropy = entropy / net.fields.len() as f64;
+
+            // -----------------------------------
+            // SEND (32 byte for Hugin)
+            // -----------------------------------
+            let mut buf = [0u8; 32];
+            let mut o = 0;
+
+            let write = |buf: &mut [u8], o: &mut usize, v: f32| {
+                buf[*o..*o+4].copy_from_slice(&v.to_le_bytes());
+                *o += 4;
+            };
+
+            for v in position { write(&mut buf, &mut o, v); }
+            for v in dir { write(&mut buf, &mut o, v); }
+
+            write(&mut buf, &mut o, amplitude);
+            write(&mut buf, &mut o, coherence);
+
+            let _ = self.socket.send_to(&buf, &self.target);
+        }
+    }
+}#[derive(Debug, Clone)]
+pub struct Field {
+    pub id: usize,
+    pub name: String,
+    
+    // Filteregenskaper (Markov-teppet)
+    pub receptivity: f64,     // Hvor lett feltet tar imot signal
+    pub stability: f64,       // Hvor mye det motstår endring (Isolasjon)
+    pub plasticity: f64,      // Hvor raskt det omformer signal (Læring)
+    
+    // Intern tilstand
+    pub activation: f64,      // Nåværende feltaktivering
+    pub memory: f64,          // Treg historisk integrasjon (Holonomi)
+    
+    // Relasjoner (Graf-struktur)
+    pub inputs: Vec<usize>,   // Hvilke felt påvirker meg
+    pub outputs: Vec<usize>,  // Hvilke felt påvirker jeg
+}
+
+impl Field {
+    pub fn new(id: usize, name: &str, receptivity: f64, stability: f64, plasticity: f64) -> Self {
+        Self {
+            id,
+            name: name.to_string(),
+            receptivity,
+            stability,
+            plasticity,
+            activation: 0.0,
+            memory: 0.0,
+            inputs: Vec::new(),
+            outputs: Vec::new(),
+        }
+    }
+
+    pub fn filter(&mut self, incoming: f64, dt: f64) -> f64 {
+        // Filtrering = reseptiv respons + treg minneintegrasjon
+        let delta = (incoming * self.receptivity) - self.activation;
+        self.activation += delta * self.plasticity * dt;
+
+        // Minne = langsom konvergens mot aktivering (Historisk holonomi)
+        self.memory += (self.activation - self.memory) * 0.01 * dt;
+
+        // Stabilitet demper ekstreme utslag (Unngår kaotisk eksplosjon)
+        self.activation = (self.activation * self.stability).clamp(0.0, 1.0);
+
+        self.activation
+    }
+}pub mod field;
+pub mod neuron;
+pub mod focus;
+pub mod network;
+pub mod snapshot;
+
+pub use network::SefirotNetwork;
+pub use snapshot::SefirotSnapshot;mod relational_link;
+use sefirot::network::SefirotNetwork;
+use relational_link::SefirotLink;
+
+use rand::Rng;
+use std::time::Duration;
+use std::thread;
+
+fn main() {
+
+    println!("==================================================");
+    println!(" SEFIROT KOGNITIV MOTOR v1.3 - FULL TELEMETRY ");
+    println!("==================================================");
+
+    let link = SefirotLink::new();
+
+    let mut network = SefirotNetwork::new();
+
+    let mut rng = rand::thread_rng();
+
+    let initial_population = 2000;
+
+    println!("-> Spinner opp {} kognitive noder...", initial_population);
+
+    for _ in 0..initial_population {
+
+        let weights = [
+            rng.gen_range(0.0..1.0),
+            rng.gen_range(0.0..1.0),
+            rng.gen_range(0.0..1.0),
+            rng.gen_range(0.0..1.0),
+            rng.gen_range(0.0..1.0),
+            rng.gen_range(0.0..1.0),
+            rng.gen_range(0.0..1.0),
+        ];
+
+        network.add_neuron(weights);
+    }
+
+    let dt = 0.05;
+
+    println!("-> Motoren er online. (Trykk Ctrl+C for å stoppe)\n");
+
+    println!(
+        "{:<6} | {:<5} | {:<9} | {:<9} | {:<9} | {:<14} | {:<20} | {:<20}",
+        "TICK",
+        "POP",
+        "MEAN_C",
+        "VAR_C",
+        "ENERGY",
+        "METABOLISME",
+        "FIELDS",
+        "MEMORY"
+    );
+
+    println!("---------------------------------------------------------------------------------------------------------------");
+
+    loop {
+
+        let tick = network.tick_count;
+
+        // ------------------------
+        // BAKGRUNNSENERGI (kosmisk støy)
+        // ------------------------
+
+        for f in &mut network.fields {
+
+            let noise = rng.gen_range(0.0..0.02);
+
+            f.activation = (f.activation + noise * dt).clamp(0.0, 1.0);
+        }
+
+        // ------------------------
+        // KOGNITIV PULS
+        // ------------------------
+
+        if tick % 600 == 0 {
+
+            let target = rng.gen_range(0..7);
+
+            network.set_focus(
+                target,
+                rng.gen_range(0.7..1.0)
+            );
+
+        } else if tick % 600 == 80 {
+
+            network.clear_focus();
+        }
+
+        // ------------------------
+        // KJØR MOTOR
+        // ------------------------
+
+        network.tick(dt);
+
+        let snap = network.take_snapshot();
+
+        // ------------------------
+        // SEND RELASJONER
+        // ------------------------
+
+        link.broadcast(&network);
+
+        // ------------------------
+        // TELEMETRI
+        // ------------------------
+
+        if tick % 60 == 0 {
+
+            let pop = snap.population.max(1);
+
+            // ---- coherence variance ----
+
+            let mut var = 0.0;
+
+            for n in &network.neurons {
+
+                let d = n.coherence - snap.mean_coherence;
+
+                var += d * d;
+            }
+
+            var /= pop as f64;
+
+            // ---- mean energy ----
+
+            let mean_energy =
+                network.neurons
+                    .iter()
+                    .map(|n| n.energy)
+                    .sum::<f64>() / pop as f64;
+
+            // ---- fields ----
+
+            let fields_str: Vec<String> =
+                snap.field_activations
+                    .iter()
+                    .map(|v| format!("{:.2}", v))
+                    .collect();
+
+            // ---- field memory ----
+
+            let memory_str: Vec<String> =
+                network.fields
+                    .iter()
+                    .map(|f| format!("{:.2}", f.memory))
+                    .collect();
+
+            // ---- metabolism ----
+
+            let metab =
+                format!(
+                    "B:{:<3} D:{:<3}",
+                    snap.births,
+                    snap.deaths
+                );
+
+            println!(
+                "{:<6} | {:<5} | {:<9.4} | {:<9.4} | {:<9.4} | {:<14} | [{:<18}] | [{:<18}]",
+                snap.tick,
+                snap.population,
+                snap.mean_coherence,
+                var,
+                mean_energy,
+                metab,
+                fields_str.join(","),
+                memory_str.join(",")
+            );
+        }
+
+        thread::sleep(
+            Duration::from_millis(50)
+        );
+    }
+}
+use crate::field::Field;
+
+#[derive(Debug, Clone)]
+pub struct FocusChannel {
+    pub target_field: usize,
+    pub intensity: f64,
+}
+
+impl FocusChannel {
+    pub fn new(target_field: usize, intensity: f64) -> Self {
+        Self { target_field, intensity }
+    }
+
+    pub fn inject(&self, fields: &mut [Field]) {
+        if let Some(f) = fields.get_mut(self.target_field) {
+            // Tvinger feltet mot en intensjon, men respekterer grensene
+            f.activation = (f.activation + self.intensity).clamp(0.0, 1.0);
+        }
+    }
+}use rand::Rng;
+use uuid::Uuid;
+use crate::field::Field;
+
+#[derive(Debug, Clone)]
+pub struct Neuron {
+    pub id: Uuid,
+    pub coherence: f64,
+    pub energy: f64,
+    // Feltposisjon, styrer hvordan nevronet lytter til de 7 feltene
+    pub field_weights: [f64; 7], 
+}
+
+impl Neuron {
+    pub fn new(weights: [f64; 7]) -> Self {
+        Self {
+            id: Uuid::new_v4(),
+            coherence: 0.5, // Starter i Trippelpunktet (Balanse)
+            energy: 1.0,
+            field_weights: weights,
+        }
+    }
+
+    pub fn tick(&mut self, fields: &[Field], dt: f64) {
+        // 1. Opplev systemet gjennom vekting
+        let mut input = 0.0;
+        for (i, f) in fields.iter().enumerate() {
+            input += f.activation * self.field_weights[i];
+        }
+
+        // 2. Reaksjon-diffusjon (GTRCM faseovergang)
+        let c = (self.coherence - 0.5) * 2.0; // Map til [-1, 1] for kubisk dynamikk
+        
+        // Kubisk reaksjon: c_new = c + (input - c^3) * dt
+        let reaction = input - c.powi(3);
+        let dc = reaction * dt;
+        
+        let c_new = (c + dc).clamp(-1.0, 1.0);
+        self.coherence = (c_new / 2.0) + 0.5; // Map tilbake til [0, 1]
+
+        // 3. Energi = Resonans med systemet
+        // Jo nærmere koherensen er input-signalet, jo mindre friksjon (mer resonans)
+        let resonance = 1.0 - (self.coherence - input).abs();
+        
+        // Entropisk tap: -0.002. Resonans-inntekt: opptil +0.01
+        self.energy = (self.energy + resonance * 0.01 - 0.002).max(0.0);
+    }
+
+    pub fn try_reproduce(&mut self) -> Option<Neuron> {
+        let reproduction_threshold = 2.5; 
+        
+        if self.energy > reproduction_threshold {
+            // Termodynamisk bevaring: Mor deler energien sin med datter-cellen
+            self.energy /= 2.0; 
+            
+            let mut child_weights = self.field_weights;
+            let mut rng = rand::thread_rng();
+            
+            // Mutasjonsvandring i relasjonsrommet
+            for w in &mut child_weights {
+                *w = (*w + rng.gen_range(-0.05..0.05)).clamp(0.0, 1.0);
+            }
+            
+            let mut child = Neuron::new(child_weights);
+            child.energy = self.energy;
+            child.coherence = self.coherence; // Arver fase/moment
+            
+            return Some(child);
+        }
+        None
+    }
+}use crate::field::Field;
+use crate::neuron::Neuron;
+use crate::focus::FocusChannel;
+use crate::snapshot::SefirotSnapshot;
+
+pub struct SefirotNetwork {
+    pub fields: Vec<Field>,
+    pub neurons: Vec<Neuron>,
+    pub focus: Option<FocusChannel>,
+    pub tick_count: u64,
+    pub last_births: usize,
+    pub last_deaths: usize,
+}
+
+impl SefirotNetwork {
+    pub fn new() -> Self {
+        let mut fields = vec![
+            Field::new(0, "Sensorium", 0.9, 0.5, 0.8),
+            Field::new(1, "Pattern", 0.6, 0.7, 0.5),
+            Field::new(2, "Memory", 0.3, 0.9, 0.1),
+            Field::new(3, "Valence", 0.7, 0.6, 0.6),
+            Field::new(4, "Intention", 0.5, 0.8, 0.4),
+            Field::new(5, "Action", 0.8, 0.6, 0.7),
+            Field::new(6, "Coherence", 0.4, 0.95, 0.2),
+        ];
+
+        let wiring = vec![
+            (0, vec![1, 3]), (1, vec![2, 3]), (2, vec![4, 6]),
+            (3, vec![4]), (4, vec![5, 6]), (5, vec![0]), (6, vec![1, 4]),
+        ];
+
+        for (src, dests) in wiring {
+            for dest in &dests {
+                fields[src].outputs.push(*dest);
+                fields[*dest].inputs.push(src);
+            }
+        }
+
+        Self {
+            fields,
+            neurons: Vec::new(),
+            focus: None,
+            tick_count: 0,
+            last_births: 0,
+            last_deaths: 0,
+        }
+    }
+
+    pub fn add_neuron(&mut self, weights: [f64; 7]) {
+        self.neurons.push(Neuron::new(weights));
+    }
+
+    pub fn tick(&mut self, dt: f64) {
+        self.tick_count += 1;
+
+        let mut next_incoming = vec![0.0; self.fields.len()];
+        for i in 0..self.fields.len() {
+            let mut incoming_sum = 0.0;
+            let inputs = &self.fields[i].inputs;
+            for &src in inputs { incoming_sum += self.fields[src].activation; }
+            let count = inputs.len().max(1) as f64;
+            next_incoming[i] = incoming_sum / count;
+        }
+
+        for (i, field) in self.fields.iter_mut().enumerate() {
+            field.filter(next_incoming[i], dt);
+        }
+
+        if let Some(focus) = &self.focus {
+            focus.inject(&mut self.fields);
+        }
+
+        // --- NEVROGENESE OG METABOLISME ---
+        let mut births = 0;
+        let mut offspring = Vec::new();
+
+        for neuron in &mut self.neurons {
+            neuron.tick(&self.fields, dt);
+            if let Some(child) = neuron.try_reproduce() {
+                offspring.push(child);
+                births += 1;
+            }
+        }
+        self.neurons.extend(offspring);
+
+        // --- DØD VED ENTROPI ---
+        let before = self.neurons.len();
+        self.neurons.retain(|n| n.energy > 0.0);
+        let mut deaths = before - self.neurons.len();
+
+        // --- BÆREEVNE (Carrying Capacity) ---
+        const MAX_NEURONS: usize = 4000;
+        if self.neurons.len() > MAX_NEURONS {
+            let over_limit = self.neurons.len() - MAX_NEURONS;
+            self.neurons.truncate(MAX_NEURONS);
+            deaths += over_limit; // Registrerer strukturelt kollaps
+        }
+
+        self.last_births = births;
+        self.last_deaths = deaths;
+    }
+
+    pub fn set_focus(&mut self, target: usize, intensity: f64) { 
+        self.focus = Some(FocusChannel::new(target, intensity)); 
+    }
+    
+    pub fn clear_focus(&mut self) { 
+        self.focus = None; 
+    }
+
+    pub fn take_snapshot(&self) -> SefirotSnapshot {
+        let mut activations = [0.0; 7];
+        for i in 0..7 { activations[i] = self.fields[i].activation; }
+
+        let total_coh: f64 = self.neurons.iter().map(|n| n.coherence).sum();
+        let pop = self.neurons.len();
+
+        SefirotSnapshot {
+            tick: self.tick_count,
+            field_activations: activations,
+            mean_coherence: if pop > 0 { total_coh / (pop as f64) } else { 0.0 },
+            population: pop,
+            births: self.last_births,
+            deaths: self.last_deaths,
+        }
+    }
+}#[derive(Debug, Clone)]
+pub struct SefirotSnapshot {
+    pub tick: u64,
+    pub field_activations: [f64; 7], // Nåværende tilstand i de 7 feltene
+    pub mean_coherence: f64,         // Hvor synkronisert nettverket er
+    pub population: usize,           // Hvor mange noder som har overlevd entropien
+    pub births: usize,               // Antall nye nevroner (Nevrogenese)
+    pub deaths: usize,               // Antall nevroner som bukket under for entropi
+}

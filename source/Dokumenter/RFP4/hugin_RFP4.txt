@@ -1,0 +1,1081 @@
+RFP4/hugin_4_6
+
+RFP4/hugin_4_6/cargo.toml
+
+[package]
+name = "hugin_4_6"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+eframe = { version = "0.27", features = ["wgpu"] }
+egui = "0.27"
+wgpu = "0.19"
+bytemuck = { version = "1.15", features = ["derive"] }
+rand = "0.8"
+serde = { version="1.0", features=["derive"] }
+serde_json = "1.0"
+
+RFP4/hugin_4_6/main.rs
+
+mod network;
+mod perception;
+mod simulation;
+mod render;
+
+use std::sync::Arc;
+use eframe::egui;
+
+use crate::network::udp_listener::UdpListener;
+use crate::perception::engine::{PerceptionEngine, FieldEvent};
+use crate::perception::world_state::WorldState;
+use crate::simulation::gpu_field::GpuField;
+use crate::render::{renderer::Renderer, camera::Camera};
+
+pub struct App {
+    listener: UdpListener,
+    engine: PerceptionEngine,
+    world: WorldState,
+    gpu: Arc<GpuField>,
+    renderer: Renderer,
+    camera: Camera,
+}
+
+impl App {
+    pub fn new(cc: &eframe::CreationContext<'_>) -> Self {
+
+        let rs = cc.wgpu_render_state.as_ref().unwrap();
+
+        let gpu = Arc::new(GpuField::new(
+            &rs.device,
+            rs.queue.clone(),
+        ));
+
+        Self {
+            listener: UdpListener::new(),
+            engine: PerceptionEngine::new(),
+            world: WorldState::new(),
+            renderer: Renderer::new(gpu.clone()),
+            gpu,
+            camera: Camera::new(),
+        }
+    }
+}
+
+impl eframe::App for App {
+
+    fn update(&mut self, ctx: &egui::Context, _frame: &mut eframe::Frame) {
+
+        self.camera.update(ctx);
+
+        // INPUT
+        let packets = self.listener.read_packets();
+
+        let events: Vec<FieldEvent> = packets.into_iter().map(|p| {
+            FieldEvent {
+                phase: 0.0,
+                frequency: 13.37,
+                amplitude: p.amp,
+                vector: [
+                    p.dir[0],
+                    p.dir[1],
+                    p.dir[2],
+                    p.coh,
+                    p.amp,
+                    0.0,
+                ],
+            }
+        }).collect();
+
+        // ENGINE
+        let attractors = self.engine.process(events, 0.016);
+
+        // WORLD (THIS WAS MISSING)
+        self.world.update(attractors);
+
+        // GPU
+        self.gpu.update_from_attractors(&self.world.attractors);
+
+        egui::CentralPanel::default().show(ctx, |ui| {
+
+            let callback = self.renderer.paint_callback(
+                self.world.attractors.len() as u32,
+                true,
+                true,
+            );
+
+            ui.painter().add(egui::PaintCallback {
+                rect: ui.max_rect(),
+                callback: Arc::new(callback),
+            });
+        });
+
+        ctx.request_repaint();
+    }
+}
+
+fn main() {
+    let options = eframe::NativeOptions::default();
+
+    eframe::run_native(
+        "Hugin 4.6",
+        options,
+        Box::new(|cc| Box::new(App::new(cc))),
+    ).unwrap();
+}
+
+RFP4/hugin_4_6/src/app.rs
+
+use std::sync::Arc;
+use std::time::Instant;
+use eframe::egui;
+
+use crate::network::udp_listener::UdpListener;
+use crate::perception::engine::PerceptionEngine;
+use crate::perception::world_state::WorldState;
+use crate::simulation::gpu_field::GpuField;
+use crate::render::camera::Camera;
+use crate::render::renderer::Renderer;
+
+pub struct HuginApp {
+    network: UdpListener,
+    perception: PerceptionEngine,
+    world: WorldState,
+
+    gpu: Arc<GpuField>,
+    queue: Arc<wgpu::Queue>,
+
+    renderer: Renderer,
+    camera: Camera,
+
+    last_frame: Instant,
+    total_time: f32,
+
+    // Telemetri-timer
+    last_print: Instant,
+
+    // UI Tilstand
+    show_nodes: bool,
+    show_web: bool,
+    hovered_node: Option<(u128, f32, f32, [f32; 3])>,
+}
+
+impl HuginApp {
+    pub fn new(cc: &eframe::CreationContext<'_>) -> Self {
+        let wgpu = cc.wgpu_render_state.as_ref().expect("WGPU backend required");
+        let gpu = Arc::new(GpuField::new(&wgpu.device, &wgpu.queue, wgpu.target_format));
+        let renderer = Renderer::new(gpu.clone());
+
+        Self {
+            network: UdpListener::new(),
+            perception: PerceptionEngine::new(),
+            world: WorldState::new(),
+
+            gpu,
+            queue: wgpu.queue.clone(),
+
+            renderer,
+            camera: Camera::new(),
+
+            last_frame: Instant::now(),
+            total_time: 0.0,
+            last_print: Instant::now(),
+
+            show_nodes: true,
+            show_web: true,
+            hovered_node: None,
+        }
+    }
+
+    fn update_scanner(&mut self, ctx: &egui::Context, rect: egui::Rect) {
+        if let Some(mouse_pos) = ctx.input(|i| i.pointer.hover_pos()) {
+            let (sy, cy) = self.camera.yaw.sin_cos();
+            let (sp, cp) = self.camera.pitch.sin_cos();
+
+            let forward = [sy * cp, -sp, cy * cp];
+            let right = [cy, 0.0, -sy];
+            let up = [sy * sp, cp, cy * sp];
+
+            let center_x = rect.width() / 2.0;
+            let center_y = rect.height() / 2.0;
+
+            let mut closest_dist = 30.0;
+            self.hovered_node = None;
+
+            for node in &self.world.nodes {
+                let p = node.estimated_pos;
+                let c = self.camera.pos;
+                let v = [p[0] - c[0], p[1] - c[1], p[2] - c[2]];
+
+                let depth = v[0]*forward[0] + v[1]*forward[1] + v[2]*forward[2];
+                if depth < 1.0 { continue; }
+
+                let scale = 1000.0 / depth;
+                let x_off = (v[0]*right[0] + v[1]*right[1] + v[2]*right[2]) * scale;
+                let y_off = (v[0]*up[0] + v[1]*up[1] + v[2]*up[2]) * scale;
+
+                let screen_x = rect.left() + center_x + (x_off / 1000.0) * center_x;
+                let screen_y = rect.top() + center_y - (y_off / 1000.0) * center_y;
+
+                let dx = screen_x - mouse_pos.x;
+                let dy = screen_y - mouse_pos.y;
+                let dist = (dx*dx + dy*dy).sqrt();
+
+                if dist < closest_dist {
+                    closest_dist = dist;
+                    self.hovered_node = Some((node.id, node.coherence, node.tension, node.estimated_pos));
+                }
+            }
+        }
+    }
+}
+
+impl eframe::App for HuginApp {
+    fn update(&mut self, ctx: &egui::Context, _frame: &mut eframe::Frame) {
+        let now = Instant::now();
+        let dt = now.duration_since(self.last_frame).as_secs_f32();
+        self.last_frame = now;
+        self.total_time += dt;
+
+        let perturbations = self.network.read_packets();
+        let visible_nodes = self.perception.process(perturbations, dt);        self.world.update(visible_nodes);
+
+        self.gpu.update_nodes(&self.queue, &self.world.nodes);
+
+        self.camera.update(ctx);
+        let camera_uniform = self.camera.get_uniform(self.total_time);
+        self.queue.write_buffer(&self.gpu.camera_buffer, 0, bytemuck::cast_slice(&[camera_uniform]));
+
+        // ------------------------------------------------
+        // TRACE / TELEMETRI (Kjører 2 ganger i sekundet)
+        // ------------------------------------------------
+        if self.last_print.elapsed().as_secs_f32() > 0.5 {
+            let active = self.world.nodes.len();
+            if active > 1 {
+                let id_0 = self.world.nodes[0].id;
+                let id_1 = self.world.nodes[1].id;
+
+                println!(
+                    "[TRACE] Tid: {:05.1}s | Totalt: {} | Slot 0 ID: {} | Slot 1 ID: {}",
+                    self.total_time, active, id_0, id_1
+                );
+            }
+            self.last_print = Instant::now();
+        }
+
+        // ------------------------------------------------
+        // KONTROLLPANEL
+        // ------------------------------------------------
+        egui::Window::new("Hugin V4 Observatory").show(ctx, |ui| {
+            ui.heading("Navigasjon");
+            ui.label("Høyreklikk + Dra: Se deg rundt");
+            ui.label("WASD/QE: Fly | Shift for hastighet");
+
+            ui.separator();
+            ui.heading("Filter & Visning");
+            ui.checkbox(&mut self.show_nodes, "Vis Entiteter");
+            ui.checkbox(&mut self.show_web, "Vis Relasjonsnettet");
+            ui.label(format!("Aktive Noder: {}", self.world.nodes.len()));
+            ui.label(format!("Simulasjonstid: {:.1}s", self.total_time));
+
+            ui.separator();
+            ui.heading("Deep Scan");
+            if let Some((id, coh, ten, pos)) = self.hovered_node {
+                ui.label(format!("ID: {}", id));
+                ui.label(format!("Coherence: {:.3}", coh));
+                ui.label(format!("Tension: {:.3}", ten));
+                ui.label(format!("Pos: [{:.1}, {:.1}, {:.1}]", pos[0], pos[1], pos[2]));
+            } else {
+                ui.label("Pek på en stjerne for å scanne...");
+            }
+        });
+
+        // ------------------------------------------------
+        // TEGNING AV UNIVERSET
+        // ------------------------------------------------
+        egui::CentralPanel::default()
+            .frame(egui::Frame::none().fill(egui::Color32::from_rgb(2, 2, 6)))
+            .show(ctx, |ui| {
+                let rect = ui.available_rect_before_wrap();
+
+                self.update_scanner(ctx, rect);
+
+                let renderer = self.renderer.clone();
+                let node_count = self.world.nodes.len() as u32;
+
+                let callback = eframe::egui_wgpu::Callback::new_paint_callback(
+                    rect,
+                    renderer.paint_callback(node_count, self.show_nodes, self.show_web),
+                );
+
+                ui.painter().add(callback);
+            });
+
+        ctx.request_repaint();
+    }
+}
+
+RFP4/hugin_4_6/src/network/mod.rs
+
+pub mod udp_listener;
+
+RFP4/hugin_4_6/src/network/udp_listener.rs
+
+use std::net::UdpSocket;
+
+#[derive(Clone, Copy)]
+pub struct RawPacket {
+    pub dir: [f32; 3],
+    pub amp: f32,
+    pub coh: f32,
+}
+
+pub struct UdpListener {
+    socket: UdpSocket,
+}
+
+impl UdpListener {
+
+    pub fn new() -> Self {
+        let socket = UdpSocket::bind("0.0.0.0:52550").unwrap();
+        socket.set_nonblocking(true).ok();
+
+        println!("Hugin 4.6 listening on 52550");
+
+        Self { socket }
+    }
+
+    pub fn read_packets(&self) -> Vec<RawPacket> {
+        let mut buf = [0u8; 64];
+        let mut out = Vec::new();
+
+        while let Ok((len, _)) = self.socket.recv_from(&mut buf) {
+            if len >= 36 {
+
+                let f: &[f32] = unsafe {
+                    std::slice::from_raw_parts(buf.as_ptr() as *const f32, 9)
+                };
+
+                out.push(RawPacket {
+                    dir: [f[3], f[4], f[5]],
+                    amp: f[2],
+                    coh: 0.5,
+                });
+            }
+        }
+
+        out
+    }
+}
+
+RFP4/hugin_4_6/src/perception/engine.rs
+
+use std::time::Instant;
+use rand::Rng;
+
+#[derive(Clone)]
+pub struct FieldEvent {
+    pub phase: f32,
+    pub frequency: f32,
+    pub amplitude: f32,
+    pub vector: [f32; 6],
+}
+
+#[derive(Clone)]
+pub struct Attractor {
+    pub vector: [f32; 6],
+    pub energy: f32,
+    pub coherence: f32,
+    pub tension: f32,
+    pub pos: [f32; 3],
+    pub vel: [f32; 3],
+    pub last_update: Instant,
+}
+
+pub struct PerceptionEngine {
+    attractors: Vec<Attractor>,
+}
+
+impl PerceptionEngine {
+
+    pub fn new() -> Self {
+        Self {
+            attractors: Vec::new(),
+        }
+    }
+
+    pub fn process(
+        &mut self,
+        events: Vec<FieldEvent>,
+        dt: f32,
+    ) -> Vec<Attractor> {
+
+        let mut rng = rand::thread_rng();
+
+        for e in events {
+
+            if self.attractors.is_empty() {
+                self.attractors.push(Self::spawn(e));
+                continue;
+            }
+
+            let mut best = 0;
+            let mut best_dot = -1.0;
+
+            for (i, a) in self.attractors.iter().enumerate() {
+                let mut dot = 0.0;
+                for k in 0..6 {
+                    dot += a.vector[k] * e.vector[k];
+                }
+                if dot > best_dot {
+                    best_dot = dot;
+                    best = i;
+                }
+            }
+
+            if best_dot > 0.2 {
+                let a = &mut self.attractors[best];
+
+                a.energy += e.amplitude * best_dot * 0.02;
+
+                for k in 0..6 {
+                    a.vector[k] += e.vector[k] * 0.01;
+                }
+
+            } else {
+                self.attractors.push(Self::spawn(e));
+            }
+        }
+
+        // dynamics
+        for i in 0..self.attractors.len() {
+
+            let mut force = [0.0; 3];
+
+            for j in 0..self.attractors.len() {
+                if i == j { continue; }
+
+                let a = &self.attractors[i];
+                let b = &self.attractors[j];
+
+                let dx = b.pos[0] - a.pos[0];
+                let dy = b.pos[1] - a.pos[1];
+                let dz = b.pos[2] - a.pos[2];
+
+                let dist = (dx*dx + dy*dy + dz*dz).sqrt() + 0.01;
+
+                force[0] += dx / dist;
+                force[1] += dy / dist;
+                force[2] += dz / dist;
+            }
+
+            let a = &mut self.attractors[i];
+
+            for k in 0..3 {
+                a.vel[k] += force[k] * dt * 0.1;
+                a.pos[k] += a.vel[k] * dt;
+                a.vel[k] *= 0.98;
+            }
+
+            a.energy *= 0.995;
+
+            for k in 0..6 {
+                a.vector[k] += (rng.gen::<f32>() - 0.5) * 0.002;
+            }
+        }
+
+        self.attractors.retain(|a| a.energy > 0.01);
+
+        self.attractors.clone()
+    }
+
+    fn spawn(e: FieldEvent) -> Attractor {
+        Attractor {
+            vector: e.vector,
+            energy: e.amplitude,
+            coherence: 0.5,
+            tension: 0.5,
+            pos: [
+                e.vector[0] * 500.0,
+                e.vector[1] * 500.0,
+                e.vector[2] * 500.0,
+            ],
+            vel: [0.0; 3],
+            last_update: Instant::now(),
+        }
+    }
+}
+
+RFP4/hugin_4_6/src/perception/mod.rs
+
+pub mod engine;
+pub mod spatial_grid;
+pub mod world_state;
+
+RFP4/hugin_4_6/src/perception/spatial_grid.rs
+
+use std::collections::HashMap;
+
+pub struct SpatialGrid {
+    cell_size: f32,
+    cells: HashMap<(i32, i32, i32), Vec<usize>>,
+}
+
+impl SpatialGrid {
+
+    pub fn new(size: f32) -> Self {
+        Self {
+            cell_size: size,
+            cells: HashMap::new(),
+        }
+    }
+
+    pub fn clear(&mut self) {
+        self.cells.clear();
+    }
+
+    fn cell(&self, pos: [f32; 3]) -> (i32, i32, i32) {
+        (
+            (pos[0] / self.cell_size) as i32,
+            (pos[1] / self.cell_size) as i32,
+            (pos[2] / self.cell_size) as i32,
+        )
+    }
+
+    pub fn insert(&mut self, pos: [f32; 3], idx: usize) {
+        let c = self.cell(pos);
+        self.cells.entry(c).or_default().push(idx);
+    }
+
+    pub fn neighbors(&self, pos: [f32; 3]) -> Vec<usize> {
+
+        let base = self.cell(pos);
+        let mut out = Vec::new();
+
+        for dx in -1..=1 {
+            for dy in -1..=1 {
+                for dz in -1..=1 {
+
+                    let key = (base.0 + dx, base.1 + dy, base.2 + dz);
+
+                    if let Some(v) = self.cells.get(&key) {
+                        out.extend(v);
+                    }
+                }
+            }
+        }
+
+        out
+    }
+}
+
+RFP4/hugin_4_6/src/perception/world_state.rs
+
+use super::engine::Attractor;
+use super::spatial_grid::SpatialGrid;
+
+pub struct WorldState {
+    pub attractors: Vec<Attractor>,
+    pub grid: SpatialGrid,
+}
+
+impl WorldState {
+
+    pub fn new() -> Self {
+        Self {
+            attractors: Vec::new(),
+            grid: SpatialGrid::new(50.0),
+        }
+    }
+
+    pub fn update(&mut self, incoming: Vec<Attractor>) {
+
+        self.attractors = incoming;
+
+        self.grid.clear();
+
+        for (i, a) in self.attractors.iter().enumerate() {
+            self.grid.insert(a.pos, i);
+        }
+    }
+}
+
+RFP4/hugin_4_6/src/render/camera.rs
+
+use eframe::egui;
+
+#[repr(C)]
+#[derive(Copy, Clone, Debug, bytemuck::Pod, bytemuck::Zeroable)]
+pub struct CameraUniform {
+    pub pos: [f32; 4],
+    pub forward: [f32; 4],
+    pub right: [f32; 4],
+    pub up: [f32; 4],
+    pub time_data: [f32; 4], // x = time
+}
+
+pub struct Camera {
+    pub pos: [f32; 3],
+    pub yaw: f32,
+    pub pitch: f32,
+}
+
+impl Camera {
+    pub fn new() -> Self {
+        Self { pos: [0.0, 0.0, -2500.0], yaw: 0.0, pitch: 0.0 }
+    }
+
+    pub fn update(&mut self, ctx: &egui::Context) {
+        let dt = ctx.input(|i| i.stable_dt).min(0.1);
+        ctx.input(|i| {
+            let speed = if i.modifiers.shift { 4000.0 } else { 1000.0 } * dt;
+            let (sy, cy) = self.yaw.sin_cos();
+            let (sp, cp) = self.pitch.sin_cos();
+
+            let forward = [sy * cp, -sp, cy * cp];
+            let right = [cy, 0.0, -sy];
+            let up = [sy * sp, cp, cy * sp];
+
+            if i.key_down(egui::Key::W) { self.pos[0] += forward[0] * speed; self.pos[1] += forward[1] * speed; self.pos[2] += forward[2] * speed; }
+            if i.key_down(egui::Key::S) { self.pos[0] -= forward[0] * speed; self.pos[1] -= forward[1] * speed; self.pos[2] -= forward[2] * speed; }
+            if i.key_down(egui::Key::D) { self.pos[0] += right[0] * speed; self.pos[1] += right[1] * speed; self.pos[2] += right[2] * speed; }
+            if i.key_down(egui::Key::A) { self.pos[0] -= right[0] * speed; self.pos[1] -= right[1] * speed; self.pos[2] -= right[2] * speed; }
+            if i.key_down(egui::Key::E) { self.pos[0] += up[0] * speed; self.pos[1] += up[1] * speed; self.pos[2] += up[2] * speed; }
+            if i.key_down(egui::Key::Q) { self.pos[0] -= up[0] * speed; self.pos[1] -= up[1] * speed; self.pos[2] -= up[2] * speed; }
+
+            if i.pointer.secondary_down() {
+                let delta = i.pointer.delta();
+                self.yaw -= delta.x * 0.003;
+                self.pitch -= delta.y * 0.003;
+                self.pitch = self.pitch.clamp(-1.5, 1.5);
+            }
+        });
+    }
+
+    pub fn get_uniform(&self, time: f32) -> CameraUniform {
+        let (sy, cy) = self.yaw.sin_cos();
+        let (sp, cp) = self.pitch.sin_cos();
+        CameraUniform {
+            pos: [self.pos[0], self.pos[1], self.pos[2], 0.0],
+            forward: [sy * cp, -sp, cy * cp, 0.0],
+            right: [cy, 0.0, -sy, 0.0],
+            up: [sy * sp, cp, cy * sp, 0.0],
+            time_data: [time, 0.0, 0.0, 0.0],
+        }
+    }
+}
+
+RFP4/hugin_4_6/src/render/mod.rs
+
+pub mod camera;
+pub mod renderer;
+
+RFP4/hugin_4_6/src/render/renderer.rs
+
+use std::sync::Arc;
+
+use eframe::egui;
+use eframe::egui_wgpu::{CallbackResources, CallbackTrait, ScreenDescriptor};
+
+use crate::simulation::gpu_field::GpuField;
+
+pub struct Renderer {
+    _gpu: Arc<GpuField>,
+}
+
+impl Renderer {
+
+    pub fn new(gpu: Arc<GpuField>) -> Self {
+        Self { _gpu: gpu }
+    }
+
+    pub fn paint_callback(
+        &self,
+        _node_count: u32,
+        _show_nodes: bool,
+        _show_web: bool,
+    ) -> impl CallbackTrait {
+
+        struct Callback;
+
+        impl CallbackTrait for Callback {
+
+            fn prepare(
+                &self,
+                _device: &wgpu::Device,
+                _queue: &wgpu::Queue,
+                _screen_descriptor: &ScreenDescriptor,
+                _encoder: &mut wgpu::CommandEncoder,
+                _resources: &mut CallbackResources,
+            ) -> Vec<wgpu::CommandBuffer> {
+                vec![]
+            }
+
+            fn paint<'a>(
+                &'a self,
+                _info: egui::PaintCallbackInfo,
+                _render_pass: &mut wgpu::RenderPass<'a>,
+                _resources: &'a CallbackResources,
+            ) {
+                // tom for 4.6
+            }
+        }
+
+        Callback
+    }
+}
+
+
+RFP4/hugin_4_6/src/simulation/field_layout.rs
+
+pub struct FieldLayout;
+
+impl FieldLayout {
+    pub fn embed(_id: u128, v: &[f32; 6]) -> [f32; 3] {
+        let x = v[0] - 0.5;
+        let y = v[1] - 0.5;
+        let z = v[2] - 0.5;
+
+        [
+            x * 800.0,
+            y * 800.0,
+            z * 800.0
+        ]
+    }
+}
+
+RFP4/hugin_4_6/src/simulation/gpu_field.rs
+
+use std::sync::Arc;
+
+#[repr(C)]
+#[derive(Clone, Copy, bytemuck::Pod, bytemuck::Zeroable)]
+pub struct GpuInput {
+    pub target_pos: [f32; 4],
+    pub params: [f32; 4],
+}
+
+pub struct GpuField {
+    pub capacity: usize,
+    pub buffer: wgpu::Buffer,
+    pub queue: Arc<wgpu::Queue>,
+}
+
+impl GpuField {
+
+    pub fn new(
+        device: &wgpu::Device,
+        queue: Arc<wgpu::Queue>,
+    ) -> Self {
+
+        let capacity = 100_000;
+
+        let buffer = device.create_buffer(&wgpu::BufferDescriptor {
+            label: Some("gpu_input_buffer"),
+            size: (capacity * std::mem::size_of::<GpuInput>()) as u64,
+            usage: wgpu::BufferUsages::VERTEX | wgpu::BufferUsages::COPY_DST,
+            mapped_at_creation: false,
+        });
+
+        Self {
+            capacity,
+            buffer,
+            queue,
+        }
+    }
+
+    pub fn update_from_attractors(
+        &self,
+        attractors: &[crate::perception::engine::Attractor],
+    ) {
+
+        let mut data = vec![
+            GpuInput {
+                target_pos: [0.0; 4],
+                params: [0.0; 4],
+            };
+            self.capacity
+        ];
+
+        for (i, a) in attractors.iter().enumerate() {
+            if i >= self.capacity { break; }
+
+            data[i] = GpuInput {
+                target_pos: [a.pos[0], a.pos[1], a.pos[2], 0.0],
+                params: [
+                    a.energy,
+                    a.coherence,
+                    a.tension,
+                    a.energy,
+                ],
+            };
+        }
+
+        self.queue.write_buffer(
+            &self.buffer,
+            0,
+            bytemuck::cast_slice(&data),
+        );
+    }
+}
+
+RFP4/hugin_4_6/src/simulation/gpu_field.wgsl
+
+struct Entity { pos: vec4<f32>, vel: vec4<f32>, params: vec4<f32>, target_pos: vec4<f32> }
+struct Input { target_pos: vec4<f32>, params: vec4<f32> }
+struct Force { f: vec4<f32> }
+struct ScreenNode { pos: vec2<f32>, scale: f32, coherence: f32 }
+
+// FIKS 1: Knuser Maneten! Vi splitter vec3 opp i individuelle f32 for å tvinge
+// WGSL til å pakke minnet eksakt til 48 bytes, som matcher Rust perfekt.
+struct Link {
+    a: vec4<f32>,
+    b: vec4<f32>,
+    strength: f32,
+    pad1: f32,
+    pad2: f32,
+    pad3: f32
+}
+
+struct Camera { pos: vec4<f32>, forward: vec4<f32>, right: vec4<f32>, up: vec4<f32>, time_data: vec4<f32> }
+struct IndirectDraw { vertex_count: u32, instance_count: atomic<u32>, first_vertex: u32, first_instance: u32 }
+
+@group(0) @binding(0) var<storage, read_write> entities: array<Entity>;
+@group(0) @binding(1) var<storage, read> inputs: array<Input>;
+@group(0) @binding(2) var<storage, read_write> forces: array<Force>;
+@group(0) @binding(3) var<storage, read_write> screen_nodes: array<ScreenNode>;
+@group(0) @binding(4) var<storage, read_write> links: array<Link>;
+@group(0) @binding(5) var<uniform> camera: Camera;
+@group(0) @binding(6) var<storage, read_write> draw_cmd: IndirectDraw;
+
+const G: f32 = 120.0;
+const SPRING_K: f32 = 0.08;
+const REST_LEN: f32 = 60.0;
+
+fn environment_field(p: vec3<f32>, t: f32) -> vec3<f32> {
+    let drift = vec3<f32>(sin(t * 0.05), cos(t * 0.04), sin(t * 0.03)) * 300.0;
+    let q = p + drift;
+    let wave = sin(q.x * 0.002 + t * 0.2) + sin(q.y * 0.002 - t * 0.15) + sin(q.z * 0.002 + t * 0.1);
+    let grad = vec3<f32>(cos(q.x * 0.002 + t * 0.2), cos(q.y * 0.002 - t * 0.15), cos(q.z * 0.002 + t * 0.1));
+    let g = grad * wave;
+    return normalize(g) * length(g) * 30.0;
+}
+
+@compute @workgroup_size(64)
+fn compute_forces(@builtin(global_invocation_id) id: vec3<u32>) {
+    let i = id.x;
+    if (i >= arrayLength(&entities) || i >= arrayLength(&inputs)) { return; }
+
+    var a = entities[i];
+    let input = inputs[i];
+
+    if (a.params.x < 0.01 && input.params.x > 0.01) {
+        a.pos = input.target_pos;
+        a.vel = vec4<f32>(0.0);
+    }
+
+    a.params = input.params;
+    a.target_pos = input.target_pos;
+    entities[i] = a;
+
+    if (a.params.x < 0.01) { return; }
+
+    let target_dir = a.target_pos.xyz - a.pos.xyz;
+    let env_force = environment_field(a.pos.xyz, camera.time_data.x);
+    var force: vec3<f32> = (target_dir * a.params.z * 0.5) + env_force;
+
+    for (var j: u32 = 0u; j < arrayLength(&entities); j = j + 1u) {
+        if (i == j) { continue; }
+
+        let b = entities[j];
+        if (b.params.x < 0.01) { continue; }
+
+        let dir = b.pos.xyz - a.pos.xyz;
+
+        // Gravity Softening for å hindre uendelig tyngdekraft og singularitet-eksplosjoner
+        let dist_sq = dot(dir, dir) + 500.0;
+
+        if (dist_sq > 400000.0) { continue; }
+
+        let dist = sqrt(dist_sq);
+        let norm_dir = dir / dist;
+
+        let raw_diff = abs(a.params.y - b.params.y);
+        let phase_diff = min(raw_diff, 1.0 - raw_diff) * 6.28318;
+
+        let alpha = 0.6;
+        let radial_lock = cos(phase_diff);
+        let tangential_force = sin(phase_diff - alpha);
+
+        var f_radial = G * (a.params.x * b.params.x) / dist_sq;
+
+        if (dist_sq < 250000.0) {
+            let mutual_c = sqrt(a.params.y * b.params.y);
+            let mutual_t = sqrt(a.params.z * b.params.z);
+
+            if (mutual_c > 0.3) {
+                let displacement = dist - REST_LEN;
+                f_radial += displacement * SPRING_K * mutual_c * radial_lock;
+
+                let seed = f32(i) * 0.0001;
+                let axis = normalize(vec3<f32>(sin(a.params.y * 6.28318 + seed), cos(b.params.y * 6.28318 + seed * 2.0), sin((a.params.y + b.params.y) * 3.14159 + seed * 3.0)));
+                let cross_p = cross(norm_dir, axis);
+                if (length(cross_p) > 0.001) {
+                    force += normalize(cross_p) * tangential_force * mutual_t * 25.0;
+                }
+            }
+        }
+        force += norm_dir * f_radial;
+    }
+    forces[i].f = vec4<f32>(force, 0.0);
+}
+
+@compute @workgroup_size(64)
+fn integrate(@builtin(global_invocation_id) id: vec3<u32>) {
+    let i = id.x;
+    if (i >= arrayLength(&entities)) { return; }
+
+    var e = entities[i];
+    if (e.params.x < 0.01) { return; }
+
+    let accel = forces[i].f.xyz / e.params.x;
+    var vel = (e.vel.xyz + accel * 0.016) * 0.98;
+    vel = clamp(vel, vec3<f32>(-5000.0), vec3<f32>(5000.0));
+
+    e.pos = vec4<f32>(e.pos.xyz + vel * 0.016, 0.0);
+    e.vel = vec4<f32>(vel, 0.0);
+    entities[i] = e;
+}
+
+@compute @workgroup_size(64)
+fn build_web(@builtin(global_invocation_id) id: vec3<u32>) {
+    let i = id.x;
+    if (i >= arrayLength(&entities)) { return; }
+
+    let a = entities[i];
+    if (a.params.x < 0.01) { return; }
+
+    var best_strength = array<f32, 6>(0.0, 0.0, 0.0, 0.0, 0.0, 0.0);
+    var best_index = array<u32, 6>(0u, 0u, 0u, 0u, 0u, 0u);
+
+    // FIKS 1: Endret start fra (i + 1u) til (0u) slik at relasjonene ikke blir enveis-komet
+    for (var j: u32 = 0u; j < arrayLength(&entities); j = j + 1u) {
+        // FIKS 2: Noden kan ikke koble til seg selv
+        if (i == j) { continue; }
+
+        let b = entities[j];
+        if (b.params.x < 0.01) { continue; }
+
+        let dir = b.pos.xyz - a.pos.xyz;
+        let dist_sq = dot(dir, dir);
+        if (dist_sq > 250000.0) { continue; }
+
+        let phase_diff = min(abs(a.params.y - b.params.y), 1.0 - abs(a.params.y - b.params.y));
+        let str = (1.0 - phase_diff) * sqrt(a.params.z * b.params.z) * clamp(1.0 - sqrt(dist_sq) / 800.0, 0.0, 1.0);
+
+        if (str > 0.05) {
+            var w = 0u;
+            for (var k: u32 = 1u; k < 6u; k = k + 1u) {
+                if (best_strength[k] < best_strength[w]) { w = k; }
+            }
+            if (str > best_strength[w]) {
+                best_strength[w] = str;
+                best_index[w] = j;
+            }
+        }
+    }
+
+    // MANGLENDE DEL: Dette skriver de 6 beste relasjonene til bufferet slik at renderer kan tegne dem
+    for (var k: u32 = 0u; k < 6u; k = k + 1u) {
+        if (best_strength[k] > 0.0) {
+            let current = atomicLoad(&draw_cmd.instance_count);
+            if (current < arrayLength(&links)) {
+                let idx = atomicAdd(&draw_cmd.instance_count, 1u);
+                if (idx < arrayLength(&links)) {
+                    links[idx].a = a.pos;
+                    links[idx].b = entities[best_index[k]].pos;
+                    links[idx].strength = best_strength[k];
+                } else {
+                    atomicSub(&draw_cmd.instance_count, 1u);
+                }
+            }
+        }
+    }
+}
+
+@compute @workgroup_size(64)
+fn project_nodes(@builtin(global_invocation_id) id: vec3<u32>) {
+    let i = id.x;
+    if (i >= arrayLength(&entities)) { return; }
+
+    let e = entities[i];
+    if (e.params.x < 0.01) { screen_nodes[i].scale = -1.0; return; }
+
+    let v = e.pos.xyz - camera.pos.xyz;
+    let depth = dot(v, camera.forward.xyz);
+
+    if (depth < 1.0) { screen_nodes[i].scale = -1.0; return; }
+
+    let scale = 1000.0 / depth;
+    screen_nodes[i].pos = vec2<f32>(dot(v, camera.right.xyz) * scale, dot(v, camera.up.xyz) * scale);
+    screen_nodes[i].scale = scale;
+    screen_nodes[i].coherence = e.params.y;
+}
+
+struct VSOut { @builtin(position) clip_pos: vec4<f32>, @location(0) color: vec4<f32>, @location(1) uv: vec2<f32> };
+
+@vertex
+fn vs_main(@builtin(vertex_index) v_idx: u32, @location(0) pos: vec2<f32>, @location(1) scale: f32, @location(2) coh: f32) -> VSOut {
+    var p_arr = array<vec2<f32>, 4>(vec2<f32>(-1.0, -1.0), vec2<f32>( 1.0, -1.0), vec2<f32>(-1.0,  1.0), vec2<f32>( 1.0,  1.0));
+    var out: VSOut;
+    if (scale < 0.0) { out.clip_pos = vec4<f32>(2.0, 2.0, 2.0, 1.0); return out; }
+
+    let p = p_arr[v_idx];
+    let radius = max(1.0, scale) / 150.0;
+    out.clip_pos = vec4<f32>(pos.x / 1000.0 + p.x * radius, pos.y / 1000.0 + p.y * radius, 0.0, 1.0);
+    out.uv = p;
+    out.color = vec4<f32>(clamp(coh * 2.0, 0.0, 1.0), clamp(0.4 + scale * 0.1, 0.0, 1.0), 1.0, 1.0);
+    return out;
+}
+
+@fragment
+fn fs_main(in: VSOut) -> @location(0) vec4<f32> {
+    let dist = length(in.uv);
+    if (dist > 1.0) { discard; }
+    let alpha = 1.0 - dist;
+    return vec4<f32>(in.color.rgb * alpha, alpha);
+}
+
+struct WebOut { @builtin(position) clip_pos: vec4<f32>, @location(0) color: vec4<f32> };
+
+@vertex
+fn vs_line_main(@builtin(vertex_index) v_idx: u32, @location(3) a: vec4<f32>, @location(4) b: vec4<f32>, @location(5) str: f32) -> WebOut {
+    var out: WebOut;
+    let depth_a = dot(a.xyz - camera.pos.xyz, camera.forward.xyz);
+    let depth_b = dot(b.xyz - camera.pos.xyz, camera.forward.xyz);
+
+    if (depth_a < 5.0 || depth_b < 5.0) { out.clip_pos = vec4<f32>(2.0, 2.0, 2.0, 1.0); return out; }
+
+    var world_pos = a.xyz;
+    if (v_idx != 0u) { world_pos = b.xyz; }
+
+    let v = world_pos - camera.pos.xyz;
+    let depth = dot(v, camera.forward.xyz);
+    out.clip_pos = vec4<f32>(dot(v, camera.right.xyz), dot(v, camera.up.xyz), depth * 0.5, depth);
+
+    let alpha = str * clamp(1.0 - depth / 8000.0, 0.0, 1.0) * 0.6;
+    out.color = vec4<f32>(0.3 * alpha, 0.7 * alpha, 1.0 * alpha, alpha);
+    return out;
+}
+
+@fragment
+fn fs_line_main(in: WebOut) -> @location(0) vec4<f32> { return in.color; }
+
+RFP4/hugin_4_6/src/simulation/mod.rs
+
+pub mod field_layout;
+pub mod gpu_field;
+
+
+
+
