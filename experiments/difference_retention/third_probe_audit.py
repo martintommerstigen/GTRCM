@@ -67,6 +67,18 @@ def same_group(p, lag):
     return (1 + c) / 2
 
 
+def uninterrupted_group_survival(p, lag):
+    """Probability of remaining in starting group at EVERY step through lag.
+
+    Initial distribution is uniform on the first of the two 3-position groups.
+    Later return trajectories are excluded by restricting to the intra block.
+    """
+    v = (Q(1, 3), Q(1, 3), Q(1, 3))
+    for _ in range(lag):
+        v = tuple(sum(v[i] * p[i][j] for i in range(3)) for j in range(3))
+    return sum(v)
+
+
 def crossing_rates(p):
     return tuple(sum(p[i][j] for j in range(N)
                      if SIGNS[i] != SIGNS[j]) for i in range(N))
@@ -100,10 +112,19 @@ def main():
     gap = same_group(c, 3) - same_group(b, 3)
     assert gap == third_gap_formula() == Q(14, 46875)
     assert gap > 0
+    # Same within-group transition block implies identical survival for ALL lags,
+    # not just for the finite set tested below.
+    for lag in range(26):
+        assert uninterrupted_group_survival(b, lag) == uninterrupted_group_survival(c, lag)
+    assert uninterrupted_group_survival(b, 5) == Q(37467597, 62500000)
+    assert same_group(b, 5) > uninterrupted_group_survival(b, 5)
     print("k    homogeneous       diagonal           redistributed")
     for lag in (1, 2, 3, 5, 10):
         print(f"{lag:2d}   " + "  ".join(
             f"{float(same_group(p, lag)):.12%}" for p in (a, b, c)))
+    print("k  uninterrupted survival B = C; distinguish RETURN from SURVIVAL")
+    for lag in (1, 2, 3, 5, 10):
+        print(lag, f"{float(uninterrupted_group_survival(b, lag)):.12%}")
     print("k=3 gap C-B fraction:", gap,
           "percentage points:", float(gap) * 100)
     print("CHECKS PASSED: first two coarse responses B/C match; third differs.")
