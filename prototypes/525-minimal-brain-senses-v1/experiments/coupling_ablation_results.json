@@ -1,0 +1,99 @@
+{
+  "status": "independent Python reproduction of a chosen finite-state rule",
+  "steps": 5000,
+  "tail_steps": 1000,
+  "initial_pattern": [
+    0.22,
+    -0.11,
+    0.39,
+    -0.31
+  ],
+  "no_sensory_input": true,
+  "model_rule": "x'[i]=tanh(x[i]+g*(x[i-1]-x[i+1]))",
+  "measurement": "max absolute coordinate and maximum one-step coordinate change",
+  "results": [
+    {
+      "gain": 0,
+      "mean_last_1000_max_amplitude": 0.018262727138620066,
+      "mean_last_1000_max_step_change": 0.0000020370764545277196,
+      "final_pattern": [
+        0.017265766131502474,
+        -0.017108770750001164,
+        0.017301835234142127,
+        -0.017292041640818254
+      ]
+    },
+    {
+      "gain": 0.025,
+      "mean_last_1000_max_amplitude": 0.03147269991320689,
+      "mean_last_1000_max_step_change": 0.0007251126186816972,
+      "final_pattern": [
+        0.035260040664088756,
+        -0.0018310448367182205,
+        -0.005601468493232361,
+        -0.027938982090585582
+      ]
+    },
+    {
+      "gain": 0.05,
+      "mean_last_1000_max_amplitude": 0.126480537898735,
+      "mean_last_1000_max_step_change": 0.01261589109790057,
+      "final_pattern": [
+        -0.08312540331307994,
+        -0.11394165661513612,
+        0.08312540331307994,
+        0.11394165661513612
+      ]
+    },
+    {
+      "gain": 0.1,
+      "mean_last_1000_max_amplitude": 0.24867278796119158,
+      "mean_last_1000_max_step_change": 0.049222289530411224,
+      "final_pattern": [
+        -0.11556897216844902,
+        0.24898483550200834,
+        0.11556897216844902,
+        -0.24898483550200834
+      ]
+    },
+    {
+      "gain": 0.2,
+      "mean_last_1000_max_amplitude": 0.46516321617138817,
+      "mean_last_1000_max_step_change": 0.17861924029684345,
+      "final_pattern": [
+        -0.3783818092796387,
+        0.3655073851484359,
+        0.3783818092796387,
+        -0.3655073851484359
+      ]
+    },
+    {
+      "gain": 0.27,
+      "mean_last_1000_max_amplitude": 0.5882098588764426,
+      "mean_last_1000_max_step_change": 0.29554435481415564,
+      "final_pattern": [
+        0.5363304046729308,
+        -0.4103784757402681,
+        -0.5363304046729308,
+        0.4103784757402681
+      ]
+    },
+    {
+      "gain": 0.4,
+      "mean_last_1000_max_amplitude": 0.7536027924820259,
+      "mean_last_1000_max_step_change": 0.5231567811263873,
+      "final_pattern": [
+        -0.45952081862085264,
+        0.7301616279566583,
+        0.45952081862085264,
+        -0.7301616279566583
+      ]
+    }
+  ],
+  "boundaries": [
+    "Four coordinates and directed nearest-neighbor coupling are built into the representation.",
+    "Finite simulation cannot prove indefinite persistence or autonomous purpose.",
+    "No energetic cost, environmental calibration, adaptive learning, or real effectors are modeled.",
+    "This is not the original 525 code and not a GTRCM ontological derivation."
+  ]
+}
