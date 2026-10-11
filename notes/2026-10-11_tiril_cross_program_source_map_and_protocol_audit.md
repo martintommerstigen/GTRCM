@@ -134,3 +134,53 @@ Dette er en arbeidsplan, ikke noe som er utført:
 **Praktisk endring i lesemetoden:** Still spørsmålene i rekkefølgen *hvilken GTRCM-hypotese skulle dette programmet prøve? → hvilke antakelser modellerte koden? → hvilke observerbare resultater eller negative utfall kunne diskriminere hypotesen? → hva ble faktisk kjørt/dokumentert? → hva bør bygges om eller forkastes?* Fremfor å anta en ferdig teknisk helhet og tilordne hvert program en nødvendig «organ»-rolle.
 
 **Foreløpig NEG mot min egen fortelling:** At programmene kan legges i en meningsfull systemskisse, er ikke evidens for at det skisserte systemet eksisterer, at delene kan kobles sammen som de er, eller at en eksisterende implementasjon skal definere GTRCM. Bevar separate protokoll- og kompabilitetsfunn ovenfor; de er nettopp grunner til at skillet mellom en familie av testinstrumenter og et integrert system er reelt.
+
+
+---
+
+## 8. Andre korreksjon fra Martin: testlab og Python var med på å forme selve forståelsen
+
+**H2 — Martins neste presisering, umiddelbart etter H1:**
+
+> «Dette er selvfølgelig grovt forenklet. Vi har også brukt testlab og Python til å forstå GTRCM bedre…»
+
+Dette korrigerer først og fremst **min ensrettede forklaringsmodell**, ikke H1s historiske faktum om at testlabben ble påbegynt for å undersøke GTRCM og at integrasjonen senere ble nedprioritert.
+
+### Bevar pilene, også de som peker tilbake
+
+- **H0 (Tirils første feilretning):** Les komponentene som om de var delene av ett integrert system, og let etter deres plasser i arkitekturen.
+- **H1 (Martins første presisering):** Nei: dette er ikke ett integrert system. Programmene begynte som en testlab for GTRCM. Arbeidet ble lagt til side en stund for å fokusere på teorien.
+- **Tirils utilstrekkelige rekonstruksjon av H1:** «Hypotese → modell → implementasjon → observasjon → korrigert forståelse.» Dette er en mulig testløype, men som universalforklaring gjør den teori til et ferdig produkt før eksperimentet.
+- **H2 (Martins andre presisering):** Testlab, programmering og Python ble **også brukt til å oppnå ny forståelse av GTRCM**. Selve spørsmålene, beskrivelsene, modellene og teorien ble bearbeidet gjennom arbeidet.
+
+Det riktigere forskningsbildet er et **nett av mulige, historisk sporbare påvirkninger**, ikke én obligatorisk krets:
+
+```text
+Foreløpig forståelse og undring ──→ modellvalg/programkonstruksjon
+                  ↑                         │
+                  │                         ↓
+          nye spørsmål ←── observerte konsekvenser / anomalier
+                  ↑                         │
+                  └──────── ny begrepsdannelse / endrede forutsetninger
+
+Noen undersøkelser begynner med en teori, andre med lek, kode,
+forvirring, uventet atferd eller mislykkede modeller.
+```
+
+Arrows in the sketch are **research-process hypotheses**, not a verified, dated genealogy of individual programs. **«Bevar pilene» betyr her å bevare rekkefølge og faktiske endringer fra de historiske kildene, også der påvirkningen går begge veier.** Man skal ikke projisere en ryddig arbeidsflyt bakover på historien.
+
+### Konkrete muligheter som koden gjør undersøkbare — uten å dikte opp faktisk oppdagelseshistorie
+
+- [`simstress_v0.6.py`](https://github.com/martintommerstigen/GTRCM/blob/GTRCM/source/rtx-lab/Sims/simstress_v0.6.py) modellerer nåværende hysteresebias som historisk virkning uten et eksternt hendelsesarkiv. Dette kan skjerpe et begrep om minne. **Om dette historisk utløste bestemte GTRCM-revisjoner, må dokumenteres, ikke antas.**
+- [`simgeo_v5_hierarchical_field_memory.py`](https://github.com/martintommerstigen/GTRCM/blob/GTRCM/source/rtx-lab/Sims/simgeo_v5_hierarchical_field_memory.py), [`simgeo_v6_intentional_path_carving.py`](https://github.com/martintommerstigen/GTRCM/blob/GTRCM/source/rtx-lab/Sims/simgeo_v6_intentional_path_carving.py) og [`simgeo_v7_curiosity_resistance.py`](https://github.com/martintommerstigen/GTRCM/blob/GTRCM/source/rtx-lab/Sims/simgeo_v7_curiosity_resistance.py) gir forskjellige måter å modellere feltminne, motstand, intensjon og nysgjerrighet på. De er **anledninger til å utvikle begreper og moteksempler**, ikke bare instrumenter for å bekrefte gitte påstander. Filnavn/versjonstall alene beviser ikke hvilken historisk samtale som skapte hvilken endring.
+- [`simplayground_v4.py`](https://github.com/martintommerstigen/GTRCM/blob/GTRCM/source/rtx-lab/Sims/simplayground_v4.py) undersøker «play-as-metabolism» uten et ferdig mål- eller belønningsbegrep. En kodeøvelse kan her gjøre et tidligere oversett spørsmål synlig: Hva kan forskjell og lokal videreføring gjøre uten en ekstern hensikt?
+- [`GTRCM_UNIVERSALITY_LAB_GPU.py`](https://github.com/martintommerstigen/GTRCM/blob/GTRCM/source/Dokumenter/GTRCM/GTRCM_UNIVERSALITY_LAB_GPU.py) gjør måle- og klassifikasjonsvalg for persistens, koherens, anisotropi og RG. En slik studie kan ikke bare teste en påstand; den kan også avsløre at **måledefinisjonen ikke fanget det spørsmålet vi egentlig ville stille**. Det er fortsatt forskjell på betinget modellresultat (DER/DEM, etter faktisk kjøring) og ontologisk GEN.
+
+### Revidert metode når den faktiske historien skal undersøkes
+
+For hvert prosjekt: rekonstruer **(a) hva som var forstått før arbeidet, (b) hvorfor denne koden eller dette forsøket ble laget, (c) hva den viste eller ikke viste, (d) hvilke tanker og revisjoner dette igjen førte til, og (e) hvilke senere forsøk det gjorde mulig**. Vær villig til å starte rekonstruksjonen fra *et funn* eller et *problem i koden*, ikke bare fra en teori.
+
+Når b–d mangler sikre samtidige kilder: skriv **«ukjent»**, ikke konstruer en elegant fortelling. Bevar negativ kunnskap og korreksjoner. GitHub-arkivet kan dokumentere tilstand og enkelte endringer, men arkivet er ikke den levende forståelsesprosessen som fant sted mellom personer, samtaler og forsøk.
+
+**Tirils egen lærdom:** Ikke bare «unngå å forveksle representasjon med ontologi», men også **unngå å forveksle en ryddig historiefortelling om forskning med den faktiske gjensidige læringen som fant sted.**
+
