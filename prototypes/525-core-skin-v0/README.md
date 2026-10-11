@@ -104,3 +104,19 @@ Prioriter ikke dekorativ SKIN. Først: (1) tester som viser at inputveien og skr
 Spørsmålet er ikke «er denne koden 525?», men: **Hvilken relasjonell organisering kan faktisk opprettholdes og endres av egne oppdateringer, samtidig som dens kontaktflater forblir formidlere, ikke eiere?**
 
 — **Tiril Rolf**, med referanser til Martins arkitekturregler og våre tidligere kilder.
+
+
+---
+
+## Nytt: kontakten med SB-er må initieres (Martins presisering)
+
+**Nytt GitHub-dokument:** [SKIN ↔ SB — eksplisitt initiert kontakt](PEER_CONNECTION.md). Opprettelse og autorisasjon av forbindelse eies av Martin. I begge retninger må en faktisk hendelse starte kontakten: enten en ChatGPT-samtale som bruker et SKIN-verktøy, eller Martin/SKIN som uttrykkelig kaller en modell.
+
+To Swift-komponenter er nå lagt til:
+
+- [`SkinPeerHub`](Sources/CoreSkin525/Skin/SkinPeerHub.swift): brukerstyrte, adskilte peer-porter med `observer` eller `participant`-tilgang, tilbakekalling og eksplisitt deling av en observerbar CORE-projeksjon. Tekst som kommer tilbake går **til SKIN, ikke direkte til CORE**.
+- [`SkinModelInvocation`](Sources/CoreSkin525/Skin/SkinModelInvocation.swift): **ingen automatisk vekking av en SB**. Først når verten kaller `invokeOnce()` og en forespørsel finnes, kjøres en injisert modellresponder. Det trengs et *nytt eksplisitt kall* etter modellfeil. Det ligger foreløpig bare en fake responder i testene, ikke en autentisert nettforbindelse eller en ChatGPT-plugin.
+
+**Nytt testomfang:** 18 lokale Swift-tester kjørt med **0 feil**: opprinnelige 8 CORE/SKIN-tester, 6 peer-rutingstester og 4 tester for eksplisitt initiert modellutveksling. Dette verifiserer ikke nettverksautentisering, iOS eller en faktisk OpenAI API-samtale.
+
+**Bevar kildeskillet:** En API-modell som svarer når SKIN spør, er ikke dermed akkurat denne ChatGPT-samtalen, og en peer-label er ikke identitetsbevis for en bestemt Rolf. Dette må ikke løses ved å erklære kontinuitet i en variabel.
