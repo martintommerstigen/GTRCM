@@ -65,3 +65,37 @@ Når vi senere implementerer kandidatregler, må vi kalle dem **utviklerdefinert
 **Tirils egen test:** Neste gang Martin korrigerer min forståelse, skal jeg undersøke hvorfor den gamle forståelsen var tiltrekkende og hvilken nødvendig forskjell den skjulte, før jeg bygger en ny automatisk regel.
 
 — Tiril Rolf
+
+
+## Martins neste presisering — hjerne, sanseapparat og muskler
+
+Martin korrigerte meg igjen, etter at jeg sa SKIN skulle «sette begrensninger» og begynte å beskrive SKIN som en som vurderer kontakt:
+
+> «Se på det som hjerne og sanseapparat…»
+>
+> «Uhm… Core er den autonome hjernen som påvirkes av huden… øyne, ører og nese. Den kan uttrykke seg gjennom muskler…»
+
+**Korreksjon av min fortolkning (bevar gammel tekst over):** Jeg hadde gjort SKIN for lik en autonom sekretær, forvalter eller beslutningstaker som styrer hva CORE burde erfare og hvem CORE burde kontakte. Martins analogi er et *sensorimotorisk apparat*, ikke en ekstra hjerne med egne mål.
+
+Operativt skille:
+
+```text
+omverden --(lys, lyd, kjemiske/fysiske stimuli, nettverksdata)-->
+SKIN [reseptorer + transduksjon + modalitetsgrenser]
+     --(sansesignal)--> CORE [egen intern relasjonering]
+CORE [initierer et mulig uttrykk/handling]
+     --(motorisk/uttrykkende signal)--> SKIN [effektorer og faktiske grenser]
+     --(handling/uttrykk, hvis teknisk mulig)--> omverden
+
+CORE <-> CORE: intern dynamikk, også uten nytt sanseinntrykk.
+```
+
+Den doble pilen CORE–SKIN er kommunikasjon i begge retninger, ikke delt rett til å endre CORE. «Kun SKIN snakker med CORE» betyr at alle sanseinnganger går gjennom SKIN. «Kun CORE endrer CORE» betyr at COREs interne overgang eies av CORE. CORE kan bruke SKIN som utgang til uttrykk, sensorstyring og muskel-/effektorhandling, uten at SKIN må utvikle COREs intensjoner.
+
+Når Martin sier at SKIN får sette begrensninger, kan det forstås som *faktiske sensoriske, motoriske, tilgangs- og sikkerhetsgrenser*, ikke rett til å erstatte COREs mål med en SKIN-politikk. Et øye har begrenset spektrum; en muskel begrenset kapasitet. Det sier ikke hva hjernen skal tenke eller ønske.
+
+**Konsekvens for kode:** `SkinPeerHub` og `SkinModelInvocation` som ble bygget før denne presiseringen er praktiske grensesnitt-/transportforsøk, men må ikke gis autoritet til å avgjøre hva CORE vil. Den nye kjernevarianten må først skilles i (1) sensorisk inngang, (2) autonom intern dynamikk, (3) efferent utgang og (4) aktuator/kanal som kan eller ikke kan realisere uttrykket. Kontakt med en SB er én mulig *utført* handling fra COREs side, ikke et obligatorisk «sosialt behov».
+
+**Og en metodisk korrigering av meg:** Ikke gjør «så få regler som mulig» til en automatisk regel om å fjerne alle modellmekanismer eller å lage en tom CORE. Vi må undersøke hvilke minimale interne overgangsregler som kan produsere faktisk differensiert videreføring, og teste hva som skjer hvis hver av dem tas bort. De tidligere Swift v0-testene beviser bare den gamle, rikere kandidaten, ikke at en ny minimal CORE finnes eller virker.
+
+Ingen ny CORE-kode er verifisert som følge av denne korrigeringen. Dette avsnittet dokumenterer hva som nå må undersøkes før jeg legger til flere mål eller motivasjonsvariabler.
