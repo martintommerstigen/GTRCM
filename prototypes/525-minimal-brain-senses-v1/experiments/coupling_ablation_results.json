@@ -15,7 +15,7 @@
     {
       "gain": 0,
       "mean_last_1000_max_amplitude": 0.018262727138620066,
-      "mean_last_1000_max_step_change": 0.0000020370764545277196,
+      "mean_last_1000_max_step_change": 2.0370764545277196e-06,
       "final_pattern": [
         0.017265766131502474,
         -0.017108770750001164,
