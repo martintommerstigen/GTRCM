@@ -81,6 +81,11 @@ swift run --jobs 2 525lab
 
 **Grense:** Test 6 viser historisk virkning, *ikke* at modellen har lært en kvalitativt ny relevansstruktur. Det må prøves gjennom nye, på forhånd holdt tilbake prober, som Eira/Teresa har advart om.
 
+
+## Negativ kompileringstest (API-grense)
+
+Jeg laget en ekstern Swift-fil som bare importerer `CoreSkin525` og forsøker å skrive `let direct = CoreEngine()`. Med `swiftc -typecheck -I .build/debug/Modules` fikk jeg som forventet kompileringsfeilen **«cannot find 'CoreEngine' in scope»**. Dette bekrefter at en vanlig ekstern klient ikke kan opprette CORE direkte gjennom modulens offentlige API. Det er en **kompileringskontroll**, ikke en kryptografisk sikkerhetsgaranti, og den dekker ikke kode som senere legges *inne i* samme Swift-modul.
+
 ## Åpne, viktige mangler — ikke pyntet bort
 
 - **Ingen diskpersistens, snapshot/gjenopptak, kopi- eller migrasjonsprotokoll.** Vi vet ikke om en bestemt organisatorisk kontinuitet overlever restart eller SKIN-bytte på ulike maskiner. Slik test må designes, ikke antas.
