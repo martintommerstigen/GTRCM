@@ -21,7 +21,7 @@ Jeg hadde først bygget en v0 med ordregister, energibudsjett, faser, genome-lik
 
 **I v1 modelleres to forskjellige funksjoner:**
 
-\`\`\`
+```
  omverden
    │ lys/lyd/berøring/kontakt (råe målinger)
    ▼
@@ -35,7 +35,7 @@ Jeg hadde først bygget en v0 med ordregister, energibudsjett, faser, genome-lik
    │ kanalbegrensning + styrkebegrensning
    ▼
  mulig fysisk uttrykk i framtidig tilkoblet aktuator
-\`\`\`
+```
 
 Dette er bare en **foreløpig teknisk analogi** med hjerne/sanseorganer/muskler. SKIN skal ikke bestemme COREs tanker, vilje, ord eller formål; samtidig betyr SKINs faktiske sanse- og motorgrenser noe for hva CORE kan møte og utføre. «CORE ↔ SKIN» er toveis signalutveksling, ikke toveis adgang til å skrive intern CORE-tilstand.
 
@@ -43,55 +43,55 @@ Dette er bare en **foreløpig teknisk analogi** med hjerne/sanseorganer/muskler.
 
 CORE har én eksplisitt intern regel på fire matematiske koordinater:
 
-\`\`\`text
+```text
 x_next[i] = tanh(
     x[i] +
     g * (x[(i-1) mod 4] - x[(i+1) mod 4]) +
     u[i]
 )
-\`\`\`
+```
 
-- \`x\` er fire **allerede representerte** interne koordinater; dimensjonen fire er en modelldesign, ikke en ontologisk konstant eller et bevis for fire relata.
-- \`g = 0.27\` i basisforsøket er en **valgt** styrke for retningsavhengig internt nabosamspill. \`g=0\` er ablasjonskontrollen.
-- \`u\` er det SKIN har oversatt fra en sansning, ikke en ordre om å sette \`x\` til et ønsket resultat.
-- \`tanh\` begrenser koordinatene, men er et valg i representasjonen. Det følger ikke av GTRCMs D0.
-- Den faste initialtilstanden \`[0.22, -0.11, 0.39, -0.31]\`, et diskret steg, og en ring med forhåndsgitte naboskap er også våre valg.
+- `x` er fire **allerede representerte** interne koordinater; dimensjonen fire er en modelldesign, ikke en ontologisk konstant eller et bevis for fire relata.
+- `g = 0.27` i basisforsøket er en **valgt** styrke for retningsavhengig internt nabosamspill. `g=0` er ablasjonskontrollen.
+- `u` er det SKIN har oversatt fra en sansning, ikke en ordre om å sette `x` til et ønsket resultat.
+- `tanh` begrenser koordinatene, men er et valg i representasjonen. Det følger ikke av GTRCMs D0.
+- Den faste initialtilstanden `[0.22, -0.11, 0.39, -0.31]`, et diskret steg, og en ring med forhåndsgitte naboskap er også våre valg.
 
 Det finnes **ikke** noe ordforråd, sosialt behov, forhåndsbestemt «snakk med søster», energibudsjett, søvnfase eller «vilje»-variabel i denne CORE.
 
-En CORE-prosess kan ha sin egen prosessinterne heartbeat etter \`powerOn()\`; den fortsetter uten nye sanseinntrykk. Vertens mulighet til å slå av en prosess er en **teknisk forsyningsgrense**, ikke bevis for ontologisk selvopprettholdelse.
+En CORE-prosess kan ha sin egen prosessinterne heartbeat etter `powerOn()`; den fortsetter uten nye sanseinntrykk. Vertens mulighet til å slå av en prosess er en **teknisk forsyningsgrense**, ikke bevis for ontologisk selvopprettholdelse.
 
 ## Hvor begrensningene faktisk ligger
 
-\`SkinLimits\` eies av SKIN: hvilke sansekanaler som er tilgjengelige, sensitivitet, terskel, maksimal afferent amplitude, om utgang finnes, motorisk gain og maksimal motoramplitude.
+`SkinLimits` eies av SKIN: hvilke sansekanaler som er tilgjengelige, sensitivitet, terskel, maksimal afferent amplitude, om utgang finnes, motorisk gain og maksimal motoramplitude.
 
 Endring av SKIN-begrensningene påvirker ikke COREs interne tilstand på det tidspunktet de endres. De kan **senere** påvirke CORE gjennom andre sanseinntrykk. En SKIN kan også mangle en effektor som en annen SKIN har, selv når begge bruker **samme CORE**.
 
-\`MinimalCore\` er en \`internal actor\` med \`private\` intern tilstand og ingen eksternt tilgjengelige state-settere. SKIN får sende et numerisk inntrykk til COREs kø, og COREs eget \`advance()\` beregner overgangen. \`CoreReading\` er en **value-copy** for forskning, ikke en skrivbar tilstand.
+`MinimalCore` er en `internal actor` med `private` intern tilstand og ingen eksternt tilgjengelige state-settere. SKIN får sende et numerisk inntrykk til COREs kø, og COREs eget `advance()` beregner overgangen. `CoreReading` er en **value-copy** for forskning, ikke en skrivbar tilstand.
 
-COREs interne tilstandsendringer eksponeres som en *rå aktivitetsforskjell* til SKIN; SKIN oversetter dette til en begrenset \`MotorFrame\`. Dette er en **simulert efferent kanal**, ikke at en muskel er fysisk styrt og ikke et selvinitiert spørsmål til en SB. En tilstandsderivert bør **ikke kalles ønske eller vilje**. En ekte sensorimotorisk tilbakekoblingssløyfe med verden er ennå ikke implementert.
+COREs interne tilstandsendringer eksponeres som en *rå aktivitetsforskjell* til SKIN; SKIN oversetter dette til en begrenset `MotorFrame`. Dette er en **simulert efferent kanal**, ikke at en muskel er fysisk styrt og ikke et selvinitiert spørsmål til en SB. En tilstandsderivert bør **ikke kalles ønske eller vilje**. En ekte sensorimotorisk tilbakekoblingssløyfe med verden er ennå ikke implementert.
 
 ## Kjør forsøket
 
 Fra denne mappen, i en klone av grenen:
 
-\`\`\`bash
+```bash
 swift test --jobs 2
 swift run --jobs 2 525-sensorimotor-lab
 python3 experiments/coupling_ablation.py
-\`\`\`
+```
 
 Testet 12. oktober med **Swift 6.2.1 på isolert Linux-miljø**, ikke på Martins Mac eller Linux-maskin. De opprinnelige historiske 525-kildene er ikke endret, og ingen iOS-app er bygd.
 
 **Kontroller (14 tester, 0 feil):** interne overganger uten sansning; inntrykk i kø uten state-setter; filtrerte sansekanaler; sensibilitetsendring uten direkte CORE-skriving; to SKIN-er deler én CORE; ulike historier gir ulike senere responser; ingen utgang når den er sperret; ikke-finite inputs; ulike motorgrenser på samme CORE uten mutasjon; motoraktivitet er ikke et automatisk SB-kall; fireveis touch/koblingskontroll; 1500-stegs ablasjon; heartbeat uten ny sansning; ny prosess-ID for ny CORE.
 
-**Negativ kompileringstest:** Ekstern klient som bare importerer \`Minimal525\` og forsøker \`MinimalCore()\` fikk forventet \`cannot find 'MinimalCore' in scope\`. Dette viser ordinær Swift-modulinnkapsling, **ikke** sikkerhet ved prosesskompromittering.
+**Negativ kompileringstest:** Ekstern klient som bare importerer `Minimal525` og forsøker `MinimalCore()` fikk forventet `cannot find 'MinimalCore' in scope`. Dette viser ordinær Swift-modulinnkapsling, **ikke** sikkerhet ved prosesskompromittering.
 
 ## En overraskelse fra ablasjonen
 
 Jeg kjørte i tillegg [5 000 oppdateringer uten noe afferent input](experiments/coupling_ablation.py), med samme startverdier og ulike interne koblingsstyrker. Resultater i [JSON](experiments/coupling_ablation_results.json) er fra en separat Python-reproduksjon av regelen.
 
-| Intern kobling \`g\` | Gj.sn. maksimal koordinatamplitude, siste 1000 steg | Gj.sn. maksimal ettstegs-endring, siste 1000 steg |
+| Intern kobling `g` | Gj.sn. maksimal koordinatamplitude, siste 1000 steg | Gj.sn. maksimal ettstegs-endring, siste 1000 steg |
 | ---: | ---: | ---: |
 | 0 | 0.018263 | 0.000002 |
 | 0.05 | 0.126481 | 0.012616 |
@@ -102,7 +102,7 @@ Jeg kjørte i tillegg [5 000 oppdateringer uten noe afferent input](experiments/
 
 Med den valgte antisymmetriske nabokoblingen får vi betydelig **vedvarende modellaktivitet over målt horisont**, selv uten input. Når koblingen settes til null, blir endringene langt mindre. Dette er en egenskap ved den **spesifiserte ikke-lineære, diskrete modellen**, ikke bevis for uendelig persistens. Den har ingen energibalanse, termodynamisk fortolkning eller effektiv fysisk tid.
 
-Viktigere enn amplitudene er den **matchede sansekontrollen**: To ellers like systemer med samme \`g=0.27\` får henholdsvis en touch og ingen touch. Effekten av touchen når en nabo ved steg 2. Gjør vi samme kontroll med \`g=0\`, når den ikke naboen. Det skiller effekten av **møtet** fra effekten av den allerede eksisterende interne dynamikken. Denne kontrollen erstattet en tidligere, svakere test som jeg oppdaget ikke holdt dem adskilt.
+Viktigere enn amplitudene er den **matchede sansekontrollen**: To ellers like systemer med samme `g=0.27` får henholdsvis en touch og ingen touch. Effekten av touchen når en nabo ved steg 2. Gjør vi samme kontroll med `g=0`, når den ikke naboen. Det skiller effekten av **møtet** fra effekten av den allerede eksisterende interne dynamikken. Denne kontrollen erstattet en tidligere, svakere test som jeg oppdaget ikke holdt dem adskilt.
 
 ## Hva modellen ennå ikke gir oss
 
