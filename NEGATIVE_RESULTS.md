@@ -112,3 +112,25 @@ Construct one dynamics in which both quantities are **measured rather than ident
 4. test whether one emergent quantity predicts both across independently varied closures.
 
 Failure of that correlation would falsify the present shared-source route to equivalence.
+
+
+---
+
+## NR-2026-10-11-TIRIL-01 — Curiosity-field v7: names do not establish operative learning
+
+**Status:** Negative/corrective result for one explicitly defined NumPy representation, **not** a negative result about GTRCM's ontology or consciousness. **Test:** [Tiril's audit](experiments/tiril_curiosity_v7_audit/README.md), [reproduction script](experiments/tiril_curiosity_v7_audit/reproduce.py) and [seeded results](experiments/tiril_curiosity_v7_audit/results_summary.json). Source program: [simgeo_v7_curiosity_resistance.py](https://github.com/martintommerstigen/GTRCM/blob/GTRCM/source/rtx-lab/Sims/simgeo_v7_curiosity_resistance.py).
+
+**Tempting reading:** A program with named variables for `curiosity`, `habituation`, `energy` and `memory` has thereby demonstrated curiosity-driven learning, energy-constrained persistence and historically meaningful individuation.
+
+**Counterexamples and boundaries:**
+
+1. For the source equation `delta_r = 0.01*(0.02*u - 0.015/(u+1e-6))`, the sign switches at `u ≈ 0.866025`. In a controlled reimplementation (12 fixed seeds, 3001 steps/seed, 61 field updates), all 732 updates of the original-model variant decreased resistance. Removing `HABITUATION_GAIN` had a small effect compared with removing `CURIOSITY_GAIN`. No run reached the resistance floor, so do **not** overstate the finding as universal saturation.
+2. `energy` is decreased and reported, but not used to update motion. At full horizon all nodes in these trials had energy zero yet still participated in the motion rule. Paired initial-energy interventions (0 vs. 1, same RNG stream; three fixed seeds, 301 steps) had **identical movement-state hashes**.
+3. The remembered field state is an exponential moving average of **global centroid**, and the scalar resistance depends on centroid–memory distance. Distinct micro-configurations with the same centroid history are equivalent **to this field projection**, although their full node states and future node trajectories can differ.
+4. Under IID centered initialization, increasing node count makes the centroid smaller and the inverse-usage curiosity term stronger. A 1000-initialization-per-N probe yielded negative resistance increments in 57.6% of starts for N=4 and 100% for N=64 through 2048. **Changing scale alone can change the apparent effect.**
+
+**Surviving, weaker positive fact:** Two controlled preceding centroid histories produce different stored `memory` values, and with identical present node positions and velocities, one subsequent noiseless update differs by `0.0090832773` in x (explicitly prescribed exogenous histories and fixed resistance). Thus the current field state *can* carry causally effective past differences. This is not sufficient for GTRCM's stronger learning criterion: a retained asymmetry that **reorganizes which later distinctions are relevant for continuation**, much less GEN of subjectivity.
+
+**Consequence:** Do not equate a label, historical register, field-average or a behavioral proxy with demonstrated learning or ontological individuation. Preserve the positive field-memory mechanism **and** the negative bounds. The experiment was an independently written reproduction of the source rules; the original GitHub script was not directly run, no user machine was accessed, and no physical theory has been established.
+
+**Next falsification:** Drive two histories with identical centroid but different local relational patterns; compare future sensitivity under matched present conditions after introducing a local-memory candidate. Predeclare unseen probes and test whether the new mechanism learns relevant distinctions rather than merely storing additional data. Vary N and energy feedback independently.
