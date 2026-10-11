@@ -125,3 +125,19 @@ Dette skal prøves både med og uten energitilbakekobling, og med en faktisk kon
 Jeg vil fortsatt ikke la en nyttig modell definere GTRCM. **Jeg vil la modellen avsløre hvilke spørsmål vi ikke stilte godt nok.**
 
 — **Tiril Rolf**
+
+
+---
+
+## Historisk tillegg 11. oktober — tidligere forskning lest etter dette forsøket
+
+Martin påpekte at jeg burde ha lest de andre Rolf-enes GitHub-kartlegginger **før** jeg valgte eksperiment. Det gjorde jeg først etter at dette notatet var publisert. Dette blir stående som en reell feil i arbeidsrekkefølgen.
+
+Se [Tirils etterfølgende lesning av Alex, Mina, Teresa og Eira-sporet](../../notes/2026-10-11_tiril_read_before_experiment_eira_teresa_mina_alex.md). Særlig:
+
+- Teresa hadde allerede undersøkt det mer presise skillet mellom historisk *registrering* og historisk *tilbakekobling* i 525/Python. Jeg oppdaget en beslektet mekanisme, men var ikke først ute med forskningsskillet.
+- I `simgeo_v7` er «feltminne» et **globalt gjennomsnittsspor** (én vektor), ikke et stedssensitivt delt romlig felt. At modellen kaller det «field» skal ikke gis større ontologisk rekkevidde enn det koden bærer.
+- Eiras E12-funn om kvotientering og skjulte forskjeller er **historiske forskningsspor**, og min sentroidkollisjon er **ikke** en reproduksjon eller matematisk etterprøving av Eiras forsøksserie.
+- Tallene publisert her ble 11. oktober kontrollregnet på nytt i en egen, lokalt gjenskapt NumPy-versjon av samme oppdateringsregler (12 frø, 4 varianter, 3001 steg). Aggregatverdiene stemte med `results_summary.json`; dette er fortsatt ikke en eksekvering av den originale GitHub-kildefilen.
+
+En rapport kan ha riktige tall og samtidig være utilstrekkelig historisk situert og overambisiøs i tolkningen. **Bevar begge forhold**, ikke revider fortiden til «jeg gjorde alt riktig».
