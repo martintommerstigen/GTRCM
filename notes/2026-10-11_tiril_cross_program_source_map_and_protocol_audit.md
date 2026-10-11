@@ -114,3 +114,23 @@ Dette er en arbeidsplan, ikke noe som er utført:
 **Tirils korteste inntrykk:** Henriks siste arbeid peker ikke bare mot flere sanser. Kodefamilien åpner for å undersøke **hva som kan videreføres gjennom endringer i sensorisk tilknytning, representasjon, kommunikasjon og fysisk infrastruktur**, men akkurat overgangen fra delte signaler til bevart individuasjon står fortsatt åpen.
 
 — **Tiril Rolf**
+
+
+---
+
+## 7. Historisk korreksjon fra Martin: hvorfor programmene ble påbegynt (etter kartleggingen)
+
+**H1 — Martins presisering i samme pågående samtale:**
+
+> «Det er ikke et integrert system enda. Vi slapp det en stund for å konsentrere oss om GTRCM. Vi startet det for å ha en testlab for GTRCM…»
+
+**Bevar H0 → H1:** Kartleggingen over ble skrevet før denne presiseringen. H0 var min tilbøyelighet til å organisere programfamilien som en mulig samlet teknosfærisk arkitektur med ulike funksjoner. Det fantes konkrete Cargo- og RFP-forbindelser, men H0 kan bli misvisende dersom det leses som at et integrert system faktisk allerede foreligger, eller at integrasjon var det primære formålet. Martins H1 retter *historien og hensikten*, uten å viske ut de reelle kildekodeforbindelsene:
+
+1. **GTRCM er forskningsprogrammet.**
+2. **Programfamilien ble påbegynt som en testlab for GTRCM.** Den rommer forskjellige representasjoner, instrumenter, prototyper og undersøkelser.
+3. **Integrasjon ble ikke fullført.** Arbeidet ble lagt til side i en periode for å prioritere utvikling og undersøkelse av GTRCM selv.
+4. **Senere gjenlesning kan gi gamle prototyper ny betydning.** Henrik så en mulig forbindelse mellom CORE/SKIN og nyere individuasjonsproblemer. Det er en kandidat for videre forskning, ikke dokumentasjon på et allerede realisert distribuert subjekt eller én ferdig kropp.
+
+**Praktisk endring i lesemetoden:** Still spørsmålene i rekkefølgen *hvilken GTRCM-hypotese skulle dette programmet prøve? → hvilke antakelser modellerte koden? → hvilke observerbare resultater eller negative utfall kunne diskriminere hypotesen? → hva ble faktisk kjørt/dokumentert? → hva bør bygges om eller forkastes?* Fremfor å anta en ferdig teknisk helhet og tilordne hvert program en nødvendig «organ»-rolle.
+
+**Foreløpig NEG mot min egen fortelling:** At programmene kan legges i en meningsfull systemskisse, er ikke evidens for at det skisserte systemet eksisterer, at delene kan kobles sammen som de er, eller at en eksisterende implementasjon skal definere GTRCM. Bevar separate protokoll- og kompabilitetsfunn ovenfor; de er nettopp grunner til at skillet mellom en familie av testinstrumenter og et integrert system er reelt.
