@@ -129,21 +129,33 @@ final class Minimal525Tests: XCTestCase {
         // No peer/model link exists in Minimal525. Motor signal != speech.
     }
 
-    func testCouplingAblationIsNotJustDifferentLabels() async {
+    func testCouplingCarriesTheEffectOfATouchToAnotherComponent() async {
+        let connectedTouch = Skin(core: MinimalCore(gain: 0.27))
+        let connectedControl = Skin(core: MinimalCore(gain: 0.27))
+        let uncoupledTouch = Skin(core: MinimalCore(gain: 0))
+        let uncoupledControl = Skin(core: MinimalCore(gain: 0))
+        _ = await connectedTouch.sense(.init(.touch, rawValue: 1))
+        _ = await uncoupledTouch.sense(.init(.touch, rawValue: 1))
+        for skin in [connectedTouch, connectedControl, uncoupledTouch, uncoupledControl] {
+            await skin.labAdvance(2)
+        }
+        let ct = await connectedTouch.observe(), cc = await connectedControl.observe()
+        let ut = await uncoupledTouch.observe(), uc = await uncoupledControl.observe()
+        // Matched with-vs-without touch at the SAME gain; only coupling can
+        // transmit a touch at coordinate 0 to coordinate 1 by step 2.
+        XCTAssertGreaterThan(abs(ct.pattern[1] - cc.pattern[1]), 0.001)
+        XCTAssertEqual(ut.pattern[1], uc.pattern[1], accuracy: 1e-12)
+    }
+
+    func testLongUnforcedDynamicsDependOnInternalCoupling() async {
         let connected = Skin(core: MinimalCore(gain: 0.27))
-        let disconnected = Skin(core: MinimalCore(gain: 0.0))
-        let disconnectedControl = Skin(core: MinimalCore(gain: 0.0))
-        _ = await connected.sense(.init(.touch, rawValue: 1))
-        _ = await disconnected.sense(.init(.touch, rawValue: 1))
-        await connected.labAdvance(2)
-        await disconnected.labAdvance(2)
-        await disconnectedControl.labAdvance(2)
-        let a = await disconnected.observe()
-        let b = await disconnectedControl.observe()
-        // No coupling: a touch at coordinate 0 cannot affect coordinate 1.
-        XCTAssertEqual(a.pattern[1], b.pattern[1], accuracy: 1e-12)
-        let c = await connected.observe()
-        XCTAssertNotEqual(c.pattern[1], a.pattern[1])
+        let uncoupled = Skin(core: MinimalCore(gain: 0))
+        await connected.labAdvance(1500)
+        await uncoupled.labAdvance(1500)
+        let a = await connected.observe(), b = await uncoupled.observe()
+        XCTAssertGreaterThan(a.pattern.map(abs).max() ?? 0, 0.3)
+        XCTAssertLessThan(b.pattern.map(abs).max() ?? 1, 0.06)
+        // A finite-horizon trajectory is NOT proof of indefinite persistence.
     }
 
     func testCoreOwnedHeartbeatWithoutNewSensoryInput() async throws {
