@@ -1,0 +1,118 @@
+{
+  "status": "adapted equation reproduction, not execution of original",
+  "seeds": 12,
+  "steps_per_run": 3001,
+  "nominal_field_updates": 61,
+  "rng": "np.random.default_rng; matched seeds across variants",
+  "clock": "integer tick at DT=0.1; original uses floating loop",
+  "resistance_sign_threshold": 0.8660249037845831,
+  "summary": {
+    "original": {
+      "fraction_negative": 1,
+      "final_resistance": 0.7366354964488174,
+      "median_usage": 0.05272874861166759,
+      "coherence_proxy": 0.4266138030723871,
+      "fraction_energy_zero": 1,
+      "final_memory_norm": 0.002289345856077219
+    },
+    "no_curiosity": {
+      "fraction_negative": 0,
+      "final_resistance": 1.0006287405601604,
+      "median_usage": 0.051164490669553746,
+      "coherence_proxy": 0.5253761261415195,
+      "fraction_energy_zero": 1,
+      "final_memory_norm": 0.001620432509776974
+    },
+    "no_habituation": {
+      "fraction_negative": 1,
+      "final_resistance": 0.7450482588030535,
+      "median_usage": 0.05256926101777997,
+      "coherence_proxy": 0.4411617512126711,
+      "fraction_energy_zero": 1,
+      "final_memory_norm": 0.002264361888317261
+    },
+    "no_memory": {
+      "fraction_negative": 1,
+      "final_resistance": 0.7942504380024796,
+      "median_usage": 0.06786244219140443,
+      "coherence_proxy": 0.43336507263544344,
+      "fraction_energy_zero": 1,
+      "final_memory_norm": 0
+    }
+  },
+  "energy_checks": [
+    {
+      "seed": 0,
+      "identical_motion": true
+    },
+    {
+      "seed": 7,
+      "identical_motion": true
+    },
+    {
+      "seed": 31,
+      "identical_motion": true
+    }
+  ],
+  "memory_probe": {
+    "prior_centroids": [
+      -0.5,
+      0.5
+    ],
+    "steps_each": 50,
+    "memory_states": [
+      -0.3179151599564416,
+      0.3179151599564416
+    ],
+    "next_position_difference": 0.009083277308359321
+  },
+  "field_indifference": {
+    "position_difference_rms": 2.014664555772461,
+    "memory_difference_bound": 1e-14,
+    "qualification": "Only aggregate field states equivalent, not node trajectories"
+  },
+  "initial_size_probe": [
+    {
+      "n": 4,
+      "samples": 1000,
+      "median_usage": 0.7865922580570064,
+      "fraction_negative": 0.576
+    },
+    {
+      "n": 8,
+      "samples": 1000,
+      "median_usage": 0.5519956540293511,
+      "fraction_negative": 0.898
+    },
+    {
+      "n": 16,
+      "samples": 1000,
+      "median_usage": 0.39407534123511967,
+      "fraction_negative": 0.992
+    },
+    {
+      "n": 64,
+      "samples": 1000,
+      "median_usage": 0.196971737648922,
+      "fraction_negative": 1
+    },
+    {
+      "n": 256,
+      "samples": 1000,
+      "median_usage": 0.09601592921224222,
+      "fraction_negative": 1
+    },
+    {
+      "n": 512,
+      "samples": 1000,
+      "median_usage": 0.06574380187008641,
+      "fraction_negative": 1
+    },
+    {
+      "n": 2048,
+      "samples": 1000,
+      "median_usage": 0.035165841514383026,
+      "fraction_negative": 1
+    }
+  ]
+}
