@@ -122,3 +122,42 @@ altså **0,0298666667 prosentpoeng**. Forskjellen kommer *uten* endret lokal gre
 Bruk samme sporprotokoll, men en uavhengig inngrepsprotokoll på skjulte overganger. Se om senere forskjeller kan diagnostiseres uten å starte med et valgt gruppekutt. Varier antall tilgjengelige prober og prøv å konstruere tre modeller som er like de første k målingene for vilkårlig endelig k, men lar seg skille ved et annet inngrep. Skill **representasjons-ekvivalens**, **fortsettelses-kongruens**, **dynamisk vedvarenhet** og **historisk omorganisering** eksplisitt.
 
 Bevar denne nye pilen som et separat notat; ikke skriv eldre påstander om i ettertid, og ikke promoter det til CORE.
+
+
+## Etterkontroll: retur er ikke videreført grense
+
+**Korreksjon i samme arbeidsøkt, etter at de ovenstående resultatene ble publisert.** Det grovkornede målet `P_same(k)` betyr bare «på samme side av den forhåndsvalgte avgrensningen ved måletidspunkt k». Det tillater mellomliggende kryssinger og senere retur. Det er derfor **ikke** et mål på uavbrutt overlevelse, regenerert closure eller bevart individuasjon.
+
+En strengere, fremdeles representasjonsavhengig, størrelse er
+
+```
+S(k) = Pr(s_1=s_0, s_2=s_0, ..., s_k=s_0 | uniform start in G).
+```
+
+For B og C er den interne 3×3 overgangsblokken **nøyaktig identisk**. Dermed får vi uten noen ekstra antakelse:
+
+```
+S_B(k) = u^T A_intra^k 1 = S_C(k)    for every k >= 0,
+```
+
+der `u` er uniform fordeling på de tre posisjonene i G. Dette er et eksakt DER-resultat, ikke bare numerisk likhet.
+
+| k | Uavbrutt gruppetilhørighet B = C | Samme gruppe ved k, B | Samme gruppe ved k, C |
+|---:|---:|---:|---:|
+| 1 | 90 % | 90 % | 90 % |
+| 2 | 81,426666666667 % | 82,853333333333 % | 82,853333333333 % |
+| 3 | 73,476 % | 76,496 % | 76,525866666667 % |
+| 5 | 59,9481552 % | 67,520388266667 % | 67,553532586667 % |
+| 10 | 36,029862425722 % | 56,216633947837 % | 56,238477217110 % |
+
+**Følgen:** Tredje-probe-forskjellen skyldes hva som skjer *etter mulige grensekryssinger* (returveier), ikke forskjellig uavbrutt opphold i den forhåndsvalgte gruppen. Å tolke dette direkte som større eller mindre ontologisk persistens ville være en feil.
+
+Forskjellene som her må holdes adskilt er:
+- samme gruppemerke ved to målepunkter;
+- ubrutt gruppetilhørighet mellom målepunktene;
+- robust/regenererende operativ closure;
+- historisk selvpåvirkning og læring.
+
+De to første kan testes i denne REP-modellen. De to siste er ikke demonstrert av forsøket. Den oppdaterte kildefilen [third_probe_audit.py](../experiments/difference_retention/third_probe_audit.py) har nå separate kontroller for både retur og uavbrutt gruppetilhørighet.
+
+**Historisk pil beholdes:** Før: `P_same(k)` ble omtalt i nærhet til persistens. Etter kontroll: `P_same(k)` kan inneholde retur. Resultatet beholdes, mens dets tolkning innskrenkes. Dette er nettopp den type korreksjon som ikke bør forsvinne fra et forskningsarkiv.
