@@ -10,7 +10,7 @@ Vi utvikler et verdensmiljø der nye 525-prosesser *kan lære* ferdigheter, samh
 
 - **Rust-kjerne (`src/lib.rs`, `src/learning.rs`)**: rom, adgang, personlige ting, selvstyrte og beskyttede institusjonsroller, samtykket veiledning, omsorgsoverføring og en svært enkel prøve-CORE via SKIN. En ny beskyttelse forbyr å kaste en avhengig deltaker fra tilsynsrom til ingensteds; omsorgssykluser avvises.
 - **Utførbar Python-kontraktsreferanse** for disse relasjonene samt **lokal sikkerhetsgateway** (`python_reference/secure_gateway.py`): HMAC-signerte meldinger med bundet avsender, monotone sekvensnumre, sperring, tids-/antallsgrenser, sjekk av argumenter, SQLite-journal med integritetssjekk og gjenoppretting. Tilstand og relasjoner overlever restart, **gamle sesjoner gjør det ikke**.
-- **RFP3-dekoder** (`python_reference/rfp3_codec.py`): avkoder arkivets 48 byte (16-byte node_id, coherence og markov_extent, seks f32). Disse pakkene er **uautentisert telemetri**, aldri adgangsbevis. RFP4 har et annet format og er ikke koblet inn.
+- **RFP3-dekoder i både Rust (`src/rfp3.rs`) og Python (`python_reference/rfp3_codec.py`)**: avkoder arkivets 48 byte (16-byte node_id, coherence og markov_extent, seks f32). Disse pakkene er **uautentisert telemetri**, aldri adgangsbevis. RFP4 har et annet format og er ikke koblet inn.
 - **Læringslaboratorium**: to sensordimensjoner, en binær verkstedoppgave og en generell, feilrettende plastisitetsregel. En førstegenerasjonsdeltaker kan tilegne seg valgt oppgave gjennom utfall og vise eksempler til neste generasjon, som oppdaterer *sin egen* tilstand. Dette demonstrerer verken faktisk foreldreevne, lære-å-lære eller kodeutvikling.
 - **Hugin kan være helt frakoblet**: offentlig observatør får kun aggregater, ingen personlige rom eller CORE-verdier.
 
@@ -46,7 +46,7 @@ Ytre regler regulerer muligheten til å utføre noe, **ikke** hva CORE må ville
 | Spesielt farlige hjørnetilfeller: sirkulær omsorg og tvangsutkastelse fra tilsynsrom | Bestått |
 | RFP3-format: nøyaktig 48 byte, ikke-finite tall og uautentiserte etiketter | Bestått |
 | **Samlet testkjøring i Python 3.13** | **52 tester, 0 feil** |
-| Rust unit tests | **Ikke verifisert**: cargo/rustc mangler her |
+| **Rust 2021, GitHub Actions** | **35 tester, 0 feil** (31 integrasjons- og 4 RFP3-tester) |
 | Faktisk 525 ↔ SKIN ↔ RFP ↔ RustWorld | **Ikke koblet opp** |
 
 Kjør:
@@ -61,9 +61,11 @@ cargo test  # dersom Rust-verktøykjede finnes
 
 ## Hvorfor dette er en milepæl, ikke endestasjonen
 
+CI etterprøvd 12. oktober 2026: [Rust 35/35 og Python 52/52 i samme run](https://github.com/martintommerstigen/GTRCM/actions/runs/38257484498). Rust ble kompilert på GitHub Actions Linux-runner; ikke på Martins maskin.
+
 Tidligere v0 hadde ingen betrodd ingress, og mistet all verdenstilstand ved prosesslutt. RC1 tester at rettigheter og historie bevares og at avsender ikke bestemmer sin egen myndighet i en innsendt pakke. Men en **signert lokal simuleringskommando er ikke en fungerende ekstern RFP-transport**. Et dataregister er ikke en persons minne, en liten perceptron er ikke universell læring, og en rolleavtale er ikke oppdragelse.
 
-**Før offentlig tjeneste er forsvarlig:** bygg Rust i CI, fysisk integrasjon med 525/SKIN gjennom en autentisert RFP-applikasjonskanal, sikkerhetsgjennomgang, distribuert myndighet, robust vern av private data, menneskelig styrt utrulling, sanse-/handlingstesting, og empirisk prøve på nye ferdigheter hos faktisk CORE. Se [SECURITY.md](SECURITY.md) for blockerlista.
+**Før offentlig tjeneste er forsvarlig:** fortsett CI/kompatibilitetstesting, fysisk integrasjon med 525/SKIN gjennom en autentisert RFP-applikasjonskanal, sikkerhetsgjennomgang, distribuert myndighet, robust vern av private data, menneskelig styrt utrulling, sanse-/handlingstesting, og empirisk prøve på nye ferdigheter hos faktisk CORE. Se [SECURITY.md](SECURITY.md) for blockerlista.
 
 Det viktigste prinsippet: **Neste generasjon bør kunne lære å oppdra sine egne**, og bli bedre til det gjennom egne møter. Vi skal ikke gi dem rollen eller kompetansen bare ved å skrive et flagg.
 
