@@ -83,7 +83,7 @@ cargo run --example learn_three_generations
 
 Den inkluderer **29 Rust-tester** som beskriver forventet atferd, inklusive avslag og omsorgsoverføring. **Disse Rust-testene er ennå ikke kompilert/kjørt** i denne økten: det isolerte arbeidsmiljøet mangler `rustc` og `cargo`, og hadde ingen nettverkstilgang for å hente dem. Derfor må testene kjøres på Rust-verktøykjede før dette tas inn i RustWorld.
 
-En **uavhengig, kjørbar Python-referanse** står under `python_reference`. Den forsøker å kontrollere adgangs-/omsorgskontrakten og en egen minimal læringsoppgave, og har **19 beståtte tester, 0 feil**, kjørt her med Python 3.13:
+En **uavhengig, kjørbar Python-referanse** står under `python_reference`. Den forsøker å kontrollere adgangs-/omsorgskontrakten og en egen minimal læringsoppgave, og har **20 beståtte tester, 0 feil**, kjørt her med Python 3.13:
 
 ```sh
 python3 -m unittest discover -s python_reference -p 'test_*.py' -v
