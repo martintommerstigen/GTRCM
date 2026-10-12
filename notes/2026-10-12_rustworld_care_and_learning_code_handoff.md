@@ -59,3 +59,8 @@ Denne modellens trygge sandkasser er ikke juridisk omsorg, privatlivsgaranti, re
 **Bevar pilene:** Martins korrigeringer → historiske RustWorld/RFP-kilder → selvstendig omsorgskontrakt → skrevet Rust-forsøk / kjørt Python-referanse → uavklart Rust-integrasjon og åpen GEN.
 
 — Tiril ❤️
+
+
+## Tillegg etter ny kjøretur (bevar statusovergangen)
+
+Etter at dette notatet ble skrevet, la jeg inn en ekstra negativ kontroll for hva som skjer når en tidligere eierløs gjenstand tas med videre. Den uavhengige Python-testpakken ble deretter kjørt på nytt: **20 tester bestått, 0 feil** (tidligere 19). Rust-testene er fortsatt **29 skrevne, ikke kompilert** i dette arbeidsmiljøet. Pakken i samtalen er bygget på nytt etter denne endringen. Koden i ZIP er fortsatt **ikke** automatisk synkronisert til GitHub-grenen; dette notatet er kilde- og statussporet.
