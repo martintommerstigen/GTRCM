@@ -18,8 +18,8 @@
 
 ## Known release blockers for an Internet endpoint
 
-1. **Rust build not run** in the current tool environment; no cargo/rustc. GitHub CI workflow attempts it if Actions are enabled; check result before distributing a compiled Rust artifact.
-2. **RFP3/RFP4 are distinct wire formats.** A 48-byte RFP3 parser is provided for unsigned telemetry *only*. No actual authenticated RFP app transport, key exchange, peer discovery, replay-resistant distributed handshake or decentralized permissions is implemented.
+1. **Rust source is built and tested in GitHub CI** (35/35 Rust tests, 52/52 Python tests, [run 38257484498](https://github.com/martintommerstigen/GTRCM/actions/runs/38257484498)). This is only functional/unit verification; it is **not** a formal security audit, cross-platform validation or deployable binary. No local rustc/cargo is available in the isolated assistant container.
+2. **RFP3/RFP4 are distinct wire formats.** Strict 48-byte RFP3 parsers are provided in Rust and Python for unsigned telemetry *only*. No actual authenticated RFP app transport, key exchange, peer discovery, replay-resistant distributed handshake or decentralized permissions is implemented.
 3. **No real 525 CORE/SKIN binding** and no externally deployed bridge. Communication and teaching are isolated simulations.
 4. No rate-limited HTTPS ingress, authenticated connection establishment, external host hardening, security review, privacy assessment or penetration testing.
 5. No closed-loop generative curriculum, genuine learned mentoring, generalized meta-learning, coding competence or self-directed evolution proven. The workshop is developer-defined binary classification.
