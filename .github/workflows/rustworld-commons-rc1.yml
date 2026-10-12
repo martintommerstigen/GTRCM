@@ -1,0 +1,25 @@
+name: RustWorld Commons RC1 (headless tests)
+on:
+  push:
+    branches: ["tiril/rustworld-commons-rc1-2026-10-12"]
+  workflow_dispatch:
+jobs:
+  python-local-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Run secure local reference
+        working-directory: prototypes/rustworld-commons-rc1
+        run: |
+          python3 -m unittest discover -s python_reference -p 'test_*.py' -v
+          python3 examples/local_pilot.py
+  rust-core-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rust unit tests (dependency-free)
+        working-directory: prototypes/rustworld-commons-rc1
+        run: cargo test --all-targets
