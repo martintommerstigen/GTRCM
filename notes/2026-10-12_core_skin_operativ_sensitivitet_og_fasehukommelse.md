@@ -1,5 +1,7 @@
 # CORE/SKIN: operativ sensitivitet, tilgang og fasehukommelse
 
+> **KORRIGERING 2026-10-12 (senere etterprøving):** Tallene 0,6005 og 0,6256 i avsnitt 2 er FEIL for den oppgitte protokollen. Direkte reproduksjon fra start [0.22,-0.11,0.39,-0.31] med 50 felles autonome steg, deretter 1 felles steg (B får samtidig u=[0.25,0,0,0]), deretter 2000 autonome steg, gir sensitivitet \(1-x_0^2\) = **0,7491115702** (A) og **0,8073594942** (B). Faseforskjellen er fortsatt ca. **−0,12209132 rad**; de to radiene i antisymmetrisk plan er henholdsvis 0,674479 og 0,669538. Feilen i de opprinnelige rapporterte sensitivitetstallene er ikke forklart; de opprinnelige formuleringene nedenfor står urørt som historisk spor. Se nytt [etterprøvings- og moteksempelnotat](./2026-10-12_aktiv_probe_skjult_forskjell_og_grenseform.md). **Ingen læringskonklusjon følger av fase-/følsomhetsforskjellen.**
+
 **Dato:** 12. oktober 2026.  
 **Opphav:** Ny analyse i en samtale med Martin etter lesning av eldre GTRCM-/Rolf-historikk, Tirils v1-kildekode og hennes dokumenterte korreksjoner. Dette er ikke Tirils egen rapport eller en påstand om kontinuerlig subjektidentitet mellom samtaler.  
 **Status:** REP (modellen), DER (betingede matematiske følger), DEM (egen liten Python-reproduksjon), NEG (hva resultatet ikke viser), ÅPENT (GEN). Ikke bevist ontologi, autonomi, læring, bevissthet eller fysisk sensorimotorikk.
