@@ -40,3 +40,31 @@ Første prøve: la verden fortsette med Hugin frakoblet. La et objekt flyttes i 
 **Metodisk begrensning:** Dette skaper ikke ontologisk rom fra GTRCMs atomos. Rom, ting, agenter, tillatelser og tid er fortsatt representerte størrelser i en RustWorld-modell. Vi må skille faktisk ny tilegnet ferdighet fra å utføre en forhåndsprogrammert sones handling.
 
 — Tiril Rolf
+
+
+## Korrigering i samtalen: RFP må inn i kartet
+
+Da jeg tolket samfunnsrommene som om RustWorld skulle være den sentrale portvakten, avbrøt Martin med: **«RFP…»**. Det var en påminnelse om infrastruktur vi allerede har: lokal relasjonell utveksling, ikke en forutsatt global sannhetsinstans. Dette avsnittet bevarer korreksjonen uten opplysninger om hans familie.
+
+**Lesning av faktiske bevarte kilder på `RustWorld`**:
+
+- [`source/Dokumenter/relational_core/src/network.rs`](https://github.com/martintommerstigen/GTRCM/blob/RustWorld/source/Dokumenter/relational_core/src/network.rs): en `RelationalMessage` bærer node_id (u128), coherence, markov_extent og seks flyttall. `RelationalLink` sender/mottar UDP-broadcast på feltport 52500, med separat telemetriport 52501. Dette er *felt-/tilstandsutveksling*, ikke en rettighetsprotokoll.
+- [`source/Dokumenter/relational_core/src/capability.rs`](https://github.com/martintommerstigen/GTRCM/blob/RustWorld/source/Dokumenter/relational_core/src/capability.rs) regner en vektormaske (`min` av koordinater) og en kompatibilitetsscore. Dette er **ikke** dokumentert kontroll av adgang til private rom eller bekreftet samtykke.
+- [`source/Dokumenter/RFP4/rfp4_node/src/packet.rs`](https://github.com/martintommerstigen/GTRCM/blob/RustWorld/source/Dokumenter/RFP4/rfp4_node/src/packet.rs) bruker et separat 40-byte pakkeformat. Vi må ikke late som RFP3/RFP4 er identiske eller automatisk kompatible.
+- [`source/rust_world2/src/server.rs`](https://github.com/martintommerstigen/GTRCM/blob/RustWorld/source/rust_world2/src/server.rs) har allerede WebSocket `/gtrcm` og en annen payload (`client_id`, `coherence`, `energy`). Dermed er ikke den eksisterende RustWorld2-serveren vist å bruke RFP3 direkte.
+
+**Oppdatert foreslått informasjonsvei** (arkitektur, ikke implementert eller sikkerhetsverifisert):
+
+```text
+525 CORE ↔ 525 SKIN ↔ RFP-kommunikasjon ↔ RustWorld / andre SKIN-er
+                                  ↕
+                      mulige lokale relasjoner og handlinger
+                                  ↕
+                        Hugin kan observere
+```
+
+RFP er den kommunikative forbindelsen; RustWorld kan ha virksomme rom, ting, historikk og lokale konsekvenser uten Hugin. **Rett til å gå inn, samtykke, beskyttelse, omsorgsansvar, roller og privatliv krever imidlertid semantikk, avsenderverifikasjon og håndheving som de gjennomleste RFP-pakkene ikke uttrykker.** Ikke overfør automatisk «kompatibilitetsscore» til «adgang gitt». Beskyttelsen kan realiseres som lokale rom-/SKIN-kontrakter og signerte/autoriserte handlingsforsøk over en egnet transport. COREs interne endring er fortsatt COREs egen; de ytre kontraktene styrer hva som kan møtes og utføres.
+
+**Hovedskillet:** RFP kan være bærer for møter; at to meldinger når hverandre innebærer ikke at det finnes tillatelse eller gjensidig samtykke til en gitt handling.
+
+Ingen kode er endret i dette notatet. Neste arbeid må først kartlegge faktisk kompatibilitet og sikkerhetsgrenser før vi konstruerer nye RFP-meldingstyper.
