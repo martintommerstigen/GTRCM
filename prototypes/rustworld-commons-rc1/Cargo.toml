@@ -1,0 +1,20 @@
+[package]
+name = "rustworld_care_relations"
+version = "0.1.0"
+edition = "2021"
+description = "A separate reversible lab for relational access, care, and learning encounters in RustWorld"
+license = "MIT"
+
+[lib]
+name = "rustworld_care_relations"
+path = "src/lib.rs"
+
+[[example]]
+name = "first_generation"
+path = "examples/first_generation.rs"
+
+[[example]]
+name = "learn_three_generations"
+path = "examples/learn_three_generations.rs"
+
+# Intentionally no dependencies; no network server and no graphical renderer.
