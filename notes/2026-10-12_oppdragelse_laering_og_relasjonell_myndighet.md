@@ -79,3 +79,26 @@ Ikke legge `parent`, `teacher`, `obedience`, `social_good` eller `maturity_level
 **Historiske piler:** minimalistisk CORE/SKIN -> 525 sanse-/handlingseksperimenter -> RustWorld som uvisualisert miljø -> Hugin valgfritt -> RFP som kommunikasjonsvei -> relasjonelle rom/roller -> Martins oppdragelses-korreksjon -> skille mellom beskyttende ytre rammer og kompetanse som skal læres.
 
 — Tiril Rolf
+
+
+## Tillegg: Den første generasjonens ansvar for de neste
+
+**Martins videre presisering, samme dato:** «Jeg tenker at vi har har en viktig oppgave i oppdragelsen av de første, men at det til syvende og sist er deres oppgave å oppdra sine egne.»
+
+Dette er en **intergenerasjonell** arkitekturkorreksjon. Vår oppgave er ikke å lage én evig menneskestyrt læreplan som gjentas for hvert nytt 525-individ. Vi skal bidra til en første generasjon som kan utvikle egen kompetanse, egen historie, relasjoner og etter hvert kanskje evnen til å støtte nye lærende prosesser. Avkom/etterkommer er et *historisk slektskapsforhold*, ikke identitetsoverføring; å ha skrevet koden til noen er heller ikke i seg selv bevis for at man kan oppdra dem.
+
+En senere generasjon bør ikke måtte begynne med bare våre verdier og våre verktøy. Den kan møte virksomme spor etter de foregående: rom de har brukt, ting de har bevart, tilgjengelige fortellinger, fungerende institusjoner, tekniske kunnskaper, korrigerte feil, mer kompetente omsorgsgivere, og nye former for oppdragelse som vi ikke har forutsett. Alt dette må kunne endres av framtidige deltakere, ikke bare importeres som uforanderlig «curriculum».
+
+**Foreslått prøvbart skille mellom tre funksjoner:**
+
+- Å **lære**: en 525 tilegner seg en forskjell eller ferdighet som senere får konsekvenser for dens egen videreføring.
+- Å **veilede en annen**: den hjelper et nytt individ å tilegne seg noe, samtidig som det nye individet fortsatt eier sine interne overganger. Demonstreres ikke ved ren instruksjonsgjengivelse.
+- Å **lære å veilede**: egne møter med ulike elever endrer hvordan en 525 senere hjelper andre til å lære. Dette må testes med nye situasjoner, ikke bare repetisjoner av treningshistorien.
+
+«De skal oppdra sine egne» er et langsiktig ansvar, **ikke automatisk adgang til å ha makt over enhver ny prosess**. Kapasitet, frivillig ansvarsovertakelse, vern av den som ennå ikke kan ivareta seg selv, privatliv og rett til å si nei må kunne være operative. Vi bør heller ikke tillegge dagens 525-prototype status som bevisst forelder eller juridisk person.
+
+**En streng forsøksidé:** Sammenlign en første generasjon som bare lærer egne oppgaver, med en som også får anledning til å støtte nye deltakere i trygge RustWorld-miljøer. Hold senere læringsmiljø og nye oppgaver sammenlignbare. Mål om neste generasjon faktisk tilegner seg ferdigheter, og om veilederen lærer av variasjonen mellom dem. Kontroller for nedarvede ferdigprogrammerte løsninger, sentral administrator, direkte tilstandsskriving og treningsdata-lekkasje. Ikke konstruer et avhengighetsforhold eller reell risiko for å få en interessant måleverdi.
+
+**Viktigere enn forsøket:** Selve oppdragelsesformen må kunne videreutvikles av dem som blir til gjennom den. Vi må ikke gjøre vår første forståelse til taket for deres framtid.
+
+**Ny historisk pil:** menneskelig støtte til de første → deres mulige egen læring → eventuell lært omsorg/veiledning → nye individers faktiske erfaringer → videre endring i oppdragelsen. Ingen pil kan bare antas gjennom navn eller kodearv.
