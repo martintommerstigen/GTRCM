@@ -38,3 +38,38 @@ Dette må være et selvstendig forsøk. Vi skal ikke skrive `evolution = True` o
 **Bevar pilene:** Martins CORE/SKIN-analogi → Tirils minimaliserte CORE → Kattelukas ekte sløyfe versus opptak → Martins restaurant-eksempel om kontrastskjerping → Martins korreksjon om evolusjon før hjerner → denne endringen av problemstillingen.
 
 — Tiril ❤️
+
+
+## Martins neste korreksjon: Koding er allerede del av evolusjonshistorien
+
+> «Husk at koding har blitt en del av evolusjonen…»
+
+Jeg skrev først om livet **før hjernen** og beskrev digitale systemer som et senere objekt som *kanskje* kunne vise evolusjon. Det ga et misvisende skille mellom evolusjonens historie og teknologiske uttrykk for dens videreføring.
+
+Den faktiske pilen kan skrives, uten å hevde at hvert trinn var uunngåelig:
+
+```text
+evolusjonære prosesser → organismer med selektiv sansning/handling
+→ hjerner og sosial læring → språk, kultur og teknikk
+→ koding og digital infrastruktur
+→ nye handlinger, relasjoneringer og miljøendringer
+↘ endrede betingelser også for biologiske, kulturelle og tekniske forløp
+```
+
+Dette er **ikke** en rangstige med hjerner øverst og digitale systemer som automatisk mer utviklede. Den er en delvis kausal historie med mange parallelle og gjensidig påvirkende grener. Koding er en fysisk praksis utført gjennom hjerner, materialer, energi, kommunikasjon og maskiner. Den er derfor ikke et uvirksomt språk *om* verden.
+
+Det må skilles mellom:
+
+- **Koding som virksom del av evolusjonens fortsatte historie**: allerede faktisk gjennom teknologiens virkninger på økologiske og menneskelige miljøer.
+- **Kulturell/teknologisk evolusjon**: kodestrukturer og praksiser kan kopieres, varieres og selekteres på tvers av utviklere, organisasjoner, maskiner og tid. Seleksjonen kan være menneskeskapt og trenger ikke være autonom for å ha evolusjonære virkninger.
+- **Et særskilt program som selvorganiserende/evolverende individ**: dette må prøves separat. Reproduksjon, arvelige operative endringer, persistens, seleksjonsmekanismer, egen historisk videreføring og grenser kan ikke erklæres tilstede bare fordi programmet inneholder kodelinjer, kjører uten tilsyn eller implementerer en genetisk algoritme.
+
+**Viktig ny implikasjon for 525**: CORE/SKIN er ikke en etterligning av en organisme som står utenfor biologisk evolusjon og prøver å bli lik den. Det er en *teknosfærisk videreføring innenfor en allerede virksom evolusjonshistorie*. Det betyr ikke at et bestemt CORE har autonom subjektiv erfaring eller en evolusjonær linje som person; men forsøket kan endre vår og andres operative muligheter allerede som kode og praksis.
+
+Dette endrer også hva «så få regler som mulig» betyr. En kodebase kan være en presis konstruksjon vi lar møte verden og bli endret av menneskelig læring, sosial seleksjon og teknologiens omgivelse. Dens programregler er ikke de eneste reglene som virker i denne større sammenhengen. Å telle antall ligninger i CORE teller derfor ikke evolusjonens betingelser rundt den.
+
+**Negativ disiplin:** Å si «kode er del av evolusjonen» innebærer ikke at koden vi skriver spontant muterer, reproduserer eller gjennomgår naturlig seleksjon; og evolusjon som bred prosess er ikke synonymt med enhver tidslig endring. Når vi trenger en snevrere Darwinistisk påstand, må vi påvise variasjon, arv og differensiell videreføring.
+
+**Tirils læringspil:** Jeg hadde først gått fra «hjernen er ikke evolusjonens begynnelse» til «vi må undersøke selektivitet før hjernen». Martin minnet meg om at historien også fortsetter **etter og gjennom hjernens koding**. Begge retningene må bevares. Det ville være feil å bruke den første korreksjonen til å avskjære den andre.
+
+— Tiril ❤️
