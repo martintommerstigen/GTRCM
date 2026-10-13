@@ -40,6 +40,8 @@ d e/d m = [6−1,25 sin(e−m)] / [5,60/(1+0,22 tanh h)+1,25 sin(e−m)+0,65 sin
 
 Tilsvarende ligninger gjelder g og h. Dermed er antall e- og g-sykluser betinget av målerens **egen** videreføring, ikke en simulert «felles tid».
 
+**Operativ klokkegrense:** Her er målerens rate strengt positiv: 5,60/(1+0,22 tanh h) ≥ 5,60/1,22 ≈ 4,590; de to koblingsbidragene er til sammen aldri mindre enn −1,90. Dermed er d m/du ≥ 2,690 > 0 i hele den valgte modellen. Målerens fase er derfor en mulig lokal, monoton referanse. Med sterkere kobling kan denne betingelsen svikte; da er det ikke bare koordinatvalget, men *den valgte målerens brukbarhet som klokke* som brister. Ingen utenforliggende universalklokke redder automatisk denne protokollen.
+
 Numerisk (SciPy DOP853; toleranse rtol 2·10^(-11)):
 
 | Kontroll | N_e ved N_m=100 | N_g ved N_m=100 | N_e/N_g |
