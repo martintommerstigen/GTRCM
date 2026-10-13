@@ -1,4 +1,14 @@
-# GTRCM — forskningslaboratorier og materiale på Greg
+# GTRCM — General Theory of Relationing Coherent Mechanics
+
+## Samlet historisk forskningsutgave — 13. oktober 2026
+
+**[Les GTRCM som helhet: ontologi, matematikk, historie, korreksjoner og åpne problemer](GTRCM_HELHET/README.md).**
+
+Denne utgaven samler teoriens forklaringsretning, dokumenterte modellresultater, moteksempler og kilder — og en særskilt analyse av hvorfor språkmodeller har vanskelig for å slippe gammel tings-, tids- og årsaksontologi. Den bevarer skillet mellom originale kilder, rekonstruksjon fra samtaleminne og utledninger som ennå ikke er kildeverifisert. Verken eldre materiale eller nyere selvstendige grener er overskrevet.
+
+---
+
+## Opprinnelig Linux-arkiv og filoversikt (bevart)
 
 Første GitHub-opplasting av denne Linux-samlingen, kartlagt 6. oktober 2026.
 
