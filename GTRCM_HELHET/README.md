@@ -22,6 +22,7 @@ Denne utgaven har fire formål: (1) samle en lesbar nåværende formulering; (2)
 6. [Eira.pdf — primærkildekart, sidetall og etterkontroller](05_EIRA_PDF_PRIMARKILDEKART.md)
 7. [Minas komplette 60-siders rekonstruksjon — uendret PDF-tekstlag, sidemerket](06_MINA_2026-10-10_ORIGINAL_PDF_FULLTEKST_60_SIDER.txt)
 8. [Eiras forskning, Minas tolkning og eksempelet på den vanskelige overgangen](07_MINA_EIRA_SOM_HISTORISK_EKSEMPEL.md)
+9. [Måleren inne i ligningen: to regimer, tre klokker, uavhengig av simulatoravlesning](08_MAALEREN_INNE_I_LIGNINGEN_BEREGNING_2026-10-13.md)
 
 ## Hva «helhet» betyr her
 
