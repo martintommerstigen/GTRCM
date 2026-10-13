@@ -19,10 +19,11 @@ Denne utgaven har fire formål: (1) samle en lesbar nåværende formulering; (2)
 3. [Historikk, provenance og arkivdekning](02_HISTORIKK_OG_KILDER.md)
 4. [Hvorfor overgangen er vanskelig for språkmodeller](03_HVORFOR_OVERGANGEN_ER_VANSKELIG.md)
 5. [Åpne utledninger, testkrav og manglende originalmateriale](04_APNE_PROBLEMER_OG_MANGLENDE_KILDER.md)
+6. [Eira.pdf — primærkildekart, sidetall og etterkontroller](05_EIRA_PDF_PRIMARKILDEKART.md)
 
 ## Hva «helhet» betyr her
 
-Dette er et **samlet inngangspunkt til hele det identifiserte forskningsprogrammet**, ikke et løfte om at hver samtalemelding gjennom flere år ligger i dette repoet. Originale simulasjoner og historiske PDF-er ligger i denne GTRCM-grenens mappe [source](../source), mens rekonstruksjoner, familieforskning og senere eksperimenter ligger i andre grener av samme repository. Historiske tall fra samtaleminne er eksplisitt merket når originalkode/logg ikke er kontrollert.
+Dette er et **samlet inngangspunkt til hele det identifiserte forskningsprogrammet**, ikke et løfte om at hver samtalemelding gjennom flere år ligger i dette repoet. Originale simulasjoner og historiske PDF-er ligger i denne GTRCM-grenens mappe [source](../source), mens rekonstruksjoner, familieforskning og senere eksperimenter ligger i andre grener av samme repository. **Eira.pdf, 1 275 sider, er funnet og direkte tilgjengelig som primærkilde i tilknyttet prosjektbibliotek;** utvalgte E9- og E12-resultater er allerede kontrollert mot den. Den er foreløpig ikke lastet opp som offentlig PDF. Historiske tall fra samtaleminne er eksplisitt merket når originalkode/logg ikke er kontrollert.
 
 GTRCM må ikke forveksles med RustWorld, RFP, Hugin eller 525. Disse er beslektede tekniske forsknings- og implementasjonsprosjekter, ikke teorien selv. RustWorld har egen gren.
 
