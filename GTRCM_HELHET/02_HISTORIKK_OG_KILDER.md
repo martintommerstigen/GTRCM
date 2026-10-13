@@ -12,7 +12,7 @@
 
 **D — Redaksjonell analyse:** denne samleutgavens tolkning, som kan korrigeres av originalmaterialet eller Martin. Ingen D-setning skal tilskrives Martin som ordrett utsagn.
 
-**E — Mangler:** originalmaterialet er ikke tilgjengelig/ikke lokalisert, eller et påstått resultat er ikke etterprøvd.
+**E — Mangler/ikke kontrollert:** originalmaterialet er ikke tilgjengelig/ikke lokalisert, **eller** et bestemt resultat/tilhørende kode ennå ikke er etterprøvd. Eiras PDF er nå lokalisert, men ikke alle kodefiler og påstander i den er kontrollert.
 
 Ikke bruk «publisert» som synonym for «primærutledning lest», «en kilde finnes» som synonym for «alle kilder er hentet», eller «modellens oppsummering» som synonym for «Martins bevis».
 
@@ -36,7 +36,7 @@ Bevarte samtaler viser arbeid med at *alt observerer* i betydningen fysisk reage
 
 25. september: Persistensbalanse, bevaring gjennom insidens-/nullromsstruktur, diffusjon/bølger og spektral dimensjon blir undersøkt med eksplisitte formelle forutsetninger. Historisk arbeid med dwell, masse, treghet og lokal klokkeratio framstår som kandidater, ikke ferdig fysisk GEN.
 
-23.–29. september: E5–E12-arbeid i flere samtaleløp. Resultatene om repertoaravhengig ekvivalens, lumpability, genealogiske konsekvenser, falske representasjonssykluser, no-go for provenance fra identiske fullstendige nåtilstander og moteksempler mot for lett closure er **MINNE** inntil de komplette originaleksperimentene er arkivert. Tidsfestede delresultater finnes i [utledningsloggen](01_UTLEDNINGER_OG_NEGATIVE_RESULTATER.md).
+23.–29. september: E5–E12-arbeid i flere samtaleløp. **Eiras komplette 1 275-siders PDF-logg er nå funnet i tilknyttet bibliotek.** E9-D0/D1 og E12-B129, B138, B201–B202 er delvis kontrollert mot PDF-sidene; ikke alle originale programmer eller rapportfiler er etterprøvd. Øvrige historiske tall er fortsatt **MINNE** inntil den konkrete originalutledningen er lest og eventuell kjøring er reprodusert. Se [Eiras primærkildekart](05_EIRA_PDF_PRIMARKILDEKART.md) og [utledningsloggen](01_UTLEDNINGER_OG_NEGATIVE_RESULTATER.md).
 
 **Viktig historisk pil:** Operativ ekvivalens under et repertoar viste seg ikke automatisk å gi sterk dynamisk kongruens eller individuert closure. Etterfølgende negative tester strammet inn påstandene; resultatet kan ikke løsrives fra kontrollene.
 
@@ -118,7 +118,8 @@ Martins gjentatte korreksjoner:
 - Enkelte mai- og juniutledninger om «forskjell fra forskjell», lys/vakuum, relativ observatørkapasitet og lokal/superlokal relasjonering.
 - Flere eldre versjoner av GTRCM-rapporter og utledninger, som kan være lagret i tidligere samtaler, lokale maskiner eller PDF-er.
 - Fullstendige historiske 525-, Hugin-, RFP- og relasjoneringslaboratorier utover de kartlagte filtrærne.
-- Enkelte samtalelogger, inkludert Eiras matematikklogg, kan eksistere i andre prosjektressurser; nøyaktig, verifisert sti til en komplett original er ikke opprettet her.
+- **KORRIGERT 13.10.2026:** Eiras samtale- og matematikklogg finnes som den tilgjengelige **Eira.pdf (1 275 sider, 6 969 700 byte)** i GTRCMs ChatGPT-bibliotek. Den er åpnet og undersøkt med konkrete sidereferanser; se [primærkildekart](05_EIRA_PDF_PRIMARKILDEKART.md). Mangelen gjelder tilhørende originale programfiler, full innholdskartlegging og replikasjonskontroll — ikke selve PDF-en.
+- En selvstendig nyere **Gtrcm 10.okt.2026.pdf på 60 sider** er også funnet i biblioteket og åpnet (minst side 1–2). Denne skal sammenholdes med GitHub-rekonstruksjonene; ikke kall den en tapt rapport.
 
 **Status:** Bevart minne er en kilde til søking og rekonstruksjon, ikke et tilstrekkelig bevis for at vi har den komplette originalutledningen eller et originalt samsvar.
 
