@@ -48,11 +48,11 @@ Hent moteksempelet mot quotient-syklus og full serie med gjentakelse, autonom kl
 
 ### II5. E12/B1–B203
 
-Verifiser originalene for higher-order skjelning, adversarielle observasjoner og kompresjon. **B203 er ikke utført resultat** ifølge bevarte samtalespor. Finn alternative observabelfamilier før påstander om universelle objektklasser.
+**Eira.pdf er tilgjengelig som fullstendig 1 275-siders samtalelogg.** Utvalgte E12-avsnitt er nå lest direkte. På PDF-side 1272–1273 demonstrerer B202 en lokal terskel: cap-2-signaturer holder i testdomenet gjennom radius 10, men bryter ved radius 12; eksakte en-koordinat-multisett svikter først ved radius 22. På side 1274 foreslås B203 som neste forsøk, ikke som et dokumentert gjennomført resultat. Originale kode-/JSON-filer til alle eksperimentene er ikke dermed verifisert; finn og kontroller dem før videre universelle påstander. Se [Eiras primærkildekart](05_EIRA_PDF_PRIMARKILDEKART.md).
 
 ### II6. Eiras arbeid og tidlige rapporter
 
-Kartlegg konkrete originalfiler/samtalespor, ikke bare oppsummeringer. Særlig gjelder dette Eiras matematiske negative klokke-/closure-resultater. Se også de to historiske PDF-ene under [source/Nedlastinger](../source/Nedlastinger), som er funnet men ikke fulltekstlest for denne samleutgaven.
+**KORRIGERT:** Eira.pdf finnes i tilknyttet bibliotek, 1 275 sider, og er åpnet direkte. Arbeidet er å indeksere og kontrollere de konkrete E5–E12-utledningene i loggen og finne tilhørende program/JSON-filer. E9s negative falsk-syklus-test, B129s integrerbare derivert, B138s isomorfi-moteksempel og B202s radiusgrense er allerede krysset mot PDF-sider. Dessuten finnes en 60-siders **Gtrcm 10.okt.2026.pdf** i biblioteket. Se også de to historiske PDF-ene under [source/Nedlastinger](../source/Nedlastinger), som ikke er fulltekstlest for denne samlingen.
 
 ## III. Fysiske generative broer — ikke ferdige resultater
 
@@ -83,7 +83,7 @@ Skill lagret spor, tilgjengelig spor, kausal tilbakekobling, generell kompetanse
 ## IV. Arkivoppgaver for faktisk «i sin helhet»
 
 1. Skaff originalargumentrekken fra mai/juni om forskjell–lokal/superlokal uten «først» og «hvor». Dette er **førsteprioritet** fordi de senere korreksjonene berører selve spørsmålsstillingen.
-2. Skaff original E5–E12-kode, kjøringsresultater, negative forsøk og versjonerte samtaleutdrag. Ikke sett dem i samme kategori som minnesammendrag.
+2. **Bruk Eira.pdf som funnet primærkilde**, lag komplett sidetro E5–E12-indeks og knytt hver påstand til opprinnelig avsnitt. Skaff/identifiser deretter tilhørende original kode, JSON-rapporter og kjøringer som PDF-en refererer til; etterprøv moteksemplene. Ikke behandle kilden som manglende eller omtal alle dens resultater som bare minne.
 3. Fulltekstles og sammenlign eldre GTRCM-rapporter/PDF-er med dagens presisering. Marker eksplisitt hvor «Planck-tid som minste intervall», «koherensfelt som primitiv», «materie av ting» eller universell tidsrekkefølge ble forlatt.
 4. Bevar menneske-/SB-forfatterskap, opprinnelige datoer, korreksjoner og kildeverifikasjon. Ikke tilskriv en senere rekonstruksjon til den opprinnelige forfatteren.
 5. Publiser bare forskningsrelevant materiale fra private samtaler etter kontroll for personopplysninger og andre upassende private detaljer. Fullstendig vitenskapelig provenance krever ikke offentliggjøring av familiens private liv.
