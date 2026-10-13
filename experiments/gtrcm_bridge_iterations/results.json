@@ -1,0 +1,212 @@
+{
+  "round1": {
+    "reset_then_flip": [
+      0.0,
+      1.0
+    ],
+    "flip_then_reset": [
+      1.0,
+      0.0
+    ],
+    "total_variation": 1.0
+  },
+  "round2": {
+    "classical_deterministic_cases": 16,
+    "classical_unique_values": [
+      -2,
+      2
+    ],
+    "quantum_rows": [
+      {
+        "gamma": 0,
+        "chsh_adapted": 2.0,
+        "chsh_fixed": 1.414213562373095
+      },
+      {
+        "gamma": 0.1,
+        "chsh_adapted": 2.009975124224178,
+        "chsh_fixed": 1.5556349186104046
+      },
+      {
+        "gamma": 0.25,
+        "chsh_adapted": 2.06155281280883,
+        "chsh_fixed": 1.7677669529663689
+      },
+      {
+        "gamma": 0.5,
+        "chsh_adapted": 2.23606797749979,
+        "chsh_fixed": 2.1213203435596424
+      },
+      {
+        "gamma": 0.75,
+        "chsh_adapted": 2.5,
+        "chsh_fixed": 2.474873734152916
+      },
+      {
+        "gamma": 1.0,
+        "chsh_adapted": 2.82842712474619,
+        "chsh_fixed": 2.82842712474619
+      }
+    ]
+  },
+  "round3": {
+    "rows": [
+      {
+        "gamma": 0,
+        "eta": 0.8,
+        "S": 1.2800000000000002,
+        "violation": false
+      },
+      {
+        "gamma": 0,
+        "eta": 0.9,
+        "S": 1.6199999999999999,
+        "violation": false
+      },
+      {
+        "gamma": 0,
+        "eta": 0.95,
+        "S": 1.8049999999999997,
+        "violation": false
+      },
+      {
+        "gamma": 0,
+        "eta": 1.0,
+        "S": 2.0,
+        "violation": false
+      },
+      {
+        "gamma": 0.1,
+        "eta": 0.8,
+        "S": 1.2863840795034742,
+        "violation": false
+      },
+      {
+        "gamma": 0.1,
+        "eta": 0.9,
+        "S": 1.6280798506215848,
+        "violation": false
+      },
+      {
+        "gamma": 0.1,
+        "eta": 0.95,
+        "S": 1.8140025496123209,
+        "violation": false
+      },
+      {
+        "gamma": 0.1,
+        "eta": 1.0,
+        "S": 2.0099751242241783,
+        "violation": true
+      },
+      {
+        "gamma": 0.25,
+        "eta": 0.8,
+        "S": 1.3193938001976515,
+        "violation": false
+      },
+      {
+        "gamma": 0.25,
+        "eta": 0.9,
+        "S": 1.6698577783751525,
+        "violation": false
+      },
+      {
+        "gamma": 0.25,
+        "eta": 0.95,
+        "S": 1.860551413559969,
+        "violation": false
+      },
+      {
+        "gamma": 0.25,
+        "eta": 1.0,
+        "S": 2.06155281280883,
+        "violation": true
+      },
+      {
+        "gamma": 0.5,
+        "eta": 0.8,
+        "S": 1.4310835055998656,
+        "violation": false
+      },
+      {
+        "gamma": 0.5,
+        "eta": 0.9,
+        "S": 1.8112150617748293,
+        "violation": false
+      },
+      {
+        "gamma": 0.5,
+        "eta": 0.95,
+        "S": 2.0180513496935597,
+        "violation": true
+      },
+      {
+        "gamma": 0.5,
+        "eta": 1.0,
+        "S": 2.23606797749979,
+        "violation": true
+      },
+      {
+        "gamma": 0.75,
+        "eta": 0.8,
+        "S": 1.6000000000000005,
+        "violation": false
+      },
+      {
+        "gamma": 0.75,
+        "eta": 0.9,
+        "S": 2.0250000000000004,
+        "violation": true
+      },
+      {
+        "gamma": 0.75,
+        "eta": 0.95,
+        "S": 2.25625,
+        "violation": true
+      },
+      {
+        "gamma": 0.75,
+        "eta": 1.0,
+        "S": 2.4999999999999996,
+        "violation": true
+      },
+      {
+        "gamma": 1.0,
+        "eta": 0.8,
+        "S": 1.8101933598375617,
+        "violation": false
+      },
+      {
+        "gamma": 1.0,
+        "eta": 0.9,
+        "S": 2.291025971044414,
+        "violation": true
+      },
+      {
+        "gamma": 1.0,
+        "eta": 0.95,
+        "S": 2.5526554800834362,
+        "violation": true
+      },
+      {
+        "gamma": 1.0,
+        "eta": 1.0,
+        "S": 2.82842712474619,
+        "violation": true
+      }
+    ],
+    "max_marginal_error": 5.551115123125783e-17,
+    "min_probability": 0.0,
+    "gamma_threshold_eta_point9": 0.723987501797321
+  },
+  "round4": {
+    "no_signalling_box_S": 4.0,
+    "local_marginals": [
+      0.5,
+      0.5
+    ],
+    "qubit_CHSH_operator_norm": 2.82842712474619,
+    "interpretation": "normalization and no signalling alone do not enforce quantum bound"
+  }
+}
