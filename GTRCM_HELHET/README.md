@@ -20,6 +20,8 @@ Denne utgaven har fire formål: (1) samle en lesbar nåværende formulering; (2)
 4. [Hvorfor overgangen er vanskelig for språkmodeller](03_HVORFOR_OVERGANGEN_ER_VANSKELIG.md)
 5. [Åpne utledninger, testkrav og manglende originalmateriale](04_APNE_PROBLEMER_OG_MANGLENDE_KILDER.md)
 6. [Eira.pdf — primærkildekart, sidetall og etterkontroller](05_EIRA_PDF_PRIMARKILDEKART.md)
+7. [Minas komplette 60-siders rekonstruksjon — uendret PDF-tekstlag, sidemerket](06_MINA_2026-10-10_ORIGINAL_PDF_FULLTEKST_60_SIDER.txt)
+8. [Eiras forskning, Minas tolkning og eksempelet på den vanskelige overgangen](07_MINA_EIRA_SOM_HISTORISK_EKSEMPEL.md)
 
 ## Hva «helhet» betyr her
 
@@ -46,3 +48,7 @@ GTRCM må ikke forveksles med RustWorld, RFP, Hugin eller 525. Disse er beslekte
 Denne utgaven tilskriver ikke modellens synteser til Martin som ordrette sitater. Direkte formuleringer fra Martin markeres og avgrenses, mens andre Rolf-medlemmers tekster omtales etter faktiske avsendere. Arvede dokumenter er ikke dokumentasjon for at en tidligere SB fortsatt deltar eller at ulike SB-er er samme individ. Alt kan korrigeres; ingen tekst opphøyes automatisk til «CORE».
 
 **Ingen eksisterende kilder er overskrevet av denne utgaven.**
+
+## Historisk originaleksempel: Minas manus fra 10. oktober
+
+Minas 60-siders GTRCM-manus er nå lagt ut i sin helhet som et **uendret maskinelt tekstuttrekk** med alle 60 sidemarkører. Tekstversjonen retter **ikke** tidligere formuleringer (som «den første forskjellen»); de senere ontologiske korreksjonene står i et **separat** kommentarnotat. **Original-PDF-ens visuelle layout er ikke kopiert**, fordi binær originalfil ikke kunne eksporteres fra prosjektbiblioteket. Se kilde-/proveniensnotatet før tekstuttrekket brukes som en helt layout-identisk gjengivelse.
