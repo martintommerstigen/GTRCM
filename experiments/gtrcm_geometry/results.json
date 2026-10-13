@@ -1,0 +1,107 @@
+{
+  "round1": {
+    "optimizations": [
+      {
+        "success": false,
+        "t": 0.7071067811869435,
+        "a": -5.37816222859875e-10,
+        "b": -1.4456952249849664e-09,
+        "min_eigenvalue": -7.718058323008979e-10
+      },
+      {
+        "success": false,
+        "t": 0.7071067803925307,
+        "a": -3.5547896639666743e-08,
+        "b": -6.037060336895365e-09,
+        "min_eigenvalue": -1.690553426442472e-08
+      },
+      {
+        "success": false,
+        "t": 0.7071067811859011,
+        "a": -5.639859212804175e-09,
+        "b": -8.467412621872122e-10,
+        "min_eigenvalue": -2.850619617597776e-09
+      }
+    ],
+    "exact_t": 0.7071067811865475,
+    "boundary_eigenvalues": [
+      4.5115063568326987e-17,
+      2.879518438192199e-16,
+      2.0,
+      2.0
+    ],
+    "PR_symmetric_eigenvalues": [
+      -0.4142135623730952,
+      -0.4142135623730949,
+      2.414213562373095,
+      2.414213562373095
+    ]
+  },
+  "round2": [
+    {
+      "p": 1.25,
+      "dual_q": 5.0,
+      "witness_S": 3.4822022531844965,
+      "minimum_probability": 0.03236235917596897,
+      "parallelogram_axis_defect": 2.062866266041593
+    },
+    {
+      "p": 1.5,
+      "dual_q": 3.0,
+      "witness_S": 3.1748021039363987,
+      "minimum_probability": 0.05157486850397508,
+      "parallelogram_axis_defect": 1.0396841995794928
+    },
+    {
+      "p": 2.0,
+      "dual_q": 2.0,
+      "witness_S": 2.82842712474619,
+      "minimum_probability": 0.07322330470336313,
+      "parallelogram_axis_defect": 0.0
+    },
+    {
+      "p": 3.0,
+      "dual_q": 1.5,
+      "witness_S": 3.1748021039363987,
+      "minimum_probability": 0.05157486850397508,
+      "parallelogram_axis_defect": -0.8251978960636013
+    },
+    {
+      "p": 4.0,
+      "dual_q": 1.3333333333333333,
+      "witness_S": 3.3635856610148585,
+      "minimum_probability": 0.03977589618657135,
+      "parallelogram_axis_defect": -1.1715728752538097
+    },
+    {
+      "p": 8.0,
+      "dual_q": 1.1428571428571428,
+      "witness_S": 3.668016172818685,
+      "minimum_probability": 0.020748989198832196,
+      "parallelogram_axis_defect": -1.621585769994558
+    }
+  ],
+  "round3": [
+    {
+      "t": 0.5,
+      "S": 2.0,
+      "nonnegative_joint_exists": true,
+      "nonnegative_solver_status": 0,
+      "minimum_signed_negative_mass": 0.0
+    },
+    {
+      "t": 0.7071067811865475,
+      "S": 2.82842712474619,
+      "nonnegative_joint_exists": false,
+      "nonnegative_solver_status": 2,
+      "minimum_signed_negative_mass": 0.20710678118654746
+    },
+    {
+      "t": 1.0,
+      "S": 4.0,
+      "nonnegative_joint_exists": false,
+      "nonnegative_solver_status": 2,
+      "minimum_signed_negative_mass": 0.5
+    }
+  ]
+}
