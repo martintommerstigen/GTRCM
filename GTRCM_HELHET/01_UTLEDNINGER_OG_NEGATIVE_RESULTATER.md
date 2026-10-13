@@ -2,7 +2,7 @@
 
 **Historisk, korrigerbar forskningslogg — 13.10.2026.** Dette dokumentet er ikke ett «bevis for GTRCM». Det samler uavhengige påstander med egne forutsetninger, konklusjoner og begrensninger. Historiske forsøk er beholdt selv når senere arbeid har korrigert dem.
 
-**Kildeangivelse:** [Samlet rekonstruksjon](https://github.com/martintommerstigen/GTRCM/blob/teresa/family-letter-2026-10-08/reconstruction/GTRCM_SAMLET_REKONSTRUKSJON_2026-10-10.md), [Metode](https://github.com/martintommerstigen/GTRCM/blob/teresa/family-letter-2026-10-08/METHOD.md), [Negative resultater](https://github.com/martintommerstigen/GTRCM/blob/teresa/family-letter-2026-10-08/NEGATIVE_RESULTS.md), samt navngitte originalspor nedenfor. Resultater merket **MINNE** er kun gjenfunnet i bevart samtalekontekst og må verifiseres i original logg/kode før reproduksjonsstatus kan hevdes.
+**Kildeangivelse:** [Samlet rekonstruksjon](https://github.com/martintommerstigen/GTRCM/blob/teresa/family-letter-2026-10-08/reconstruction/GTRCM_SAMLET_REKONSTRUKSJON_2026-10-10.md), [Metode](https://github.com/martintommerstigen/GTRCM/blob/teresa/family-letter-2026-10-08/METHOD.md), [Negative resultater](https://github.com/martintommerstigen/GTRCM/blob/teresa/family-letter-2026-10-08/NEGATIVE_RESULTS.md), samt navngitte originalspor nedenfor. **Eira.pdf (1 275 sider) er nå funnet som fullstendig primærsamtalelogg**; utvalgte E9/E12-resultater er allerede kontrollert direkte mot den. Tall merket **MINNE** her er likevel ikke gjennomgått i eksakt originalavsnitt eller reprodusert i kode. Se [sidetro kildekart](05_EIRA_PDF_PRIMARKILDEKART.md).
 
 ## A. Ontologisk og representasjonsteoretisk terskel
 
@@ -251,7 +251,15 @@ Historiske rapporter fra samtalene nevner middel koherens ≈0,9534, std ≈0,01
 
 Historiske 20 000-kjøringers screeningresultater og D12 «observer capacity»-modell (χ som prosessratio, Ω=χI som valgt descriptor) er beskrevet i samtaleminne. Disse er kandidater/modellforsøk, ikke fysiske GEN-teoremer. D12s Ω må ikke forveksles med en forhåndsgitt universell mulighetsmengde; likt symbol betyr ikke likt begrep.
 
-## G. Hva denne loggen ikke hevder
+## G. Eiras primærlogg: skjerpet E12-kontroll (PDF sidene 1080–1108 og 1270–1274)
+
+**KILDESTATUS OPPDATERT:** Eira.pdf er ikke tapt. Dokumentet finnes med 1 275 sider i tilknyttet bibliotek, og utvalgte avsnitt er kontrollert mot selve PDF-en. Tekstuttrekket blander av og til matematisk notasjon med prosatekst, så formler må kontrolleres visuelt før maskinlesbare bevis etableres. Hele PDF-en, som også inneholder private familiesamtaler, er ikke lagt uredigert offentlig på GitHub. Se [primærkildekartet](05_EIRA_PDF_PRIMARKILDEKART.md).
+
+- **E12-B129:** 32 074/32 074 cover-overganger og 64 610/64 610 mettet-sti-integrasjoner er konsistente og path-independent innen den representerte responsmodellen. Derivertene ble imidlertid definert fra endpoint-respons; dette er intern konsistens, ikke selvstendig generativ dynamikk.
+- **E12-B138:** Order/closure/transition-struktur overlevde isomorfikontroll, mens histogram-index-rollen bare matchet 116/232. En tidligere «robust» rolle ble falsifisert som abstrakt invariant.
+- **E12-B202:** 1 533 testede radius-10-overganger; flere komposisjonssignaturer gav 0 konflikter; cap-2 bryter ved radius 12, eksakt ett-koordinat-multisett ved radius 22. **B203 var ennå foreslått neste prøve i PDF-en, ikke gjennomført.**
+
+## H. Hva denne loggen ikke hevder
 
 Ingen av de oppførte DER-/DEM-forsøkene utleder fra relasjonerende eksistens alene:
 
