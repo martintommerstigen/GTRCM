@@ -1,0 +1,67 @@
+{
+  "classical_metric": {
+    "fisher": 0.06253333333333334,
+    "coarse_fisher": 0.019893152015541527,
+    "sqrt_coordinate_checks": [
+      {
+        "epsilon": 0.1,
+        "squared_root_distance": 0.00015350114842829633,
+        "ratio_to_quadratic_prediction": 0.9818836786458184
+      },
+      {
+        "epsilon": 0.01,
+        "squared_root_distance": 1.5604151090067652e-06,
+        "ratio_to_quadratic_prediction": 0.9981333319872696
+      },
+      {
+        "epsilon": 0.001,
+        "squared_root_distance": 1.5630406213954182e-08,
+        "ratio_to_quadratic_prediction": 0.9998127642188175
+      },
+      {
+        "epsilon": 0.0001,
+        "squared_root_distance": 1.5633040532227312e-10,
+        "ratio_to_quadratic_prediction": 0.9999812707181648
+      }
+    ]
+  },
+  "classical_reversibility": {
+    "forward_min_entry": 0.01,
+    "reverse_min_entry": -0.01
+  },
+  "phase_continuations": [
+    {
+      "phase_over_pi": 0.0,
+      "before": [
+        0.4999999999999999,
+        0.4999999999999999
+      ],
+      "after": [
+        0.9999999999999996,
+        0.0
+      ]
+    },
+    {
+      "phase_over_pi": 0.5,
+      "before": [
+        0.4999999999999999,
+        0.4999999999999999
+      ],
+      "after": [
+        0.4999999999999998,
+        0.4999999999999998
+      ]
+    },
+    {
+      "phase_over_pi": 1.0,
+      "before": [
+        0.4999999999999999,
+        0.4999999999999999
+      ],
+      "after": [
+        3.7493994566546427e-33,
+        0.9999999999999996
+      ]
+    }
+  ]
+}
