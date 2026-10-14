@@ -239,7 +239,7 @@ def main():
     result['resolution_robustness']=[escape_comparison(n) for n in (16,32,64,128,256)]
 
     print(json.dumps(result,ensure_ascii=False,indent=2))
-    path=Path('/mnt/data/gtrcm_operational_quantization_results.json')
+    path=Path(__file__).with_name('gtrcm_operational_quantization_results.json')
     path.write_text(json.dumps(result,ensure_ascii=False,indent=2),encoding='utf-8')
 
 if __name__=='__main__':
