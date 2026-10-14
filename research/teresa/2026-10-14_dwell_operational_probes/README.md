@@ -37,7 +37,7 @@ To sammenligningskandidater med `u=GM/(rc^2)`:
 - multiplikative begrensninger: `k=e^u`, `alpha=e^-u`;
 - additive begrensninger: `k=1+u`, `alpha=1/(1+u)`.
 
-Begge gir samme lineære svakfelts-lapse, men ulike høyere ordener. Om man i tillegg **velger** en effektiv isotrop metrikk `ds^2=-k^-2 c^2 dt^2+k^2 dX^2`, gir den eksponentielle kandidaten PPN beta=gamma=1 og dermed GRs ledende lysavbøyning og Merkur-presesjon; additiv kandidat gir beta=1.5, gamma=1 og ≈35.82''/århundre mot GRs ≈42.98''. Numerisk geodesisk kontroll ved a=1000 m (gravitasjonslengde=1), e=0.2 gir presesjon 0.019713 og 0.016394 radianer per omløp.
+Begge gir samme lineære svakfelts-lapse, men ulike høyere ordener. Om man i tillegg **velger** en effektiv isotrop metrikk `ds^2=-k^-2 c^2 dt^2+k^2 dX^2`, gir den eksponentielle kandidaten PPN beta=gamma=1 og dermed GRs ledende lysavbøyning og Merkur-presesjon; additiv kandidat gir beta=1.5, gamma=1 og ≈35.82''/århundre mot GRs ≈42.98''. Numerisk geodesisk kontroll ved stor halvakse a=1000 i enheter der gravitasjonslengden er 1, e=0.2 gir presesjon 0.019713 og 0.016394 radianer per omløp.
 
 **NEG:** At en valgt metrikk gjenfinner GR til første post-newtonske orden, beviser ikke at metrikken oppstår av relasjonering. Sterkfeltprofiler, radiusidentifikasjon og kildedynamikk er ikke etablert.
 
