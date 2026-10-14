@@ -1,0 +1,157 @@
+{
+  "0.5": {
+    "analytic_uninterrupted_forever": 0.0,
+    "snapshots": {
+      "100": {
+        "mean_concentration": 0.35951035000000003,
+        "sd_concentration": 0.025623018028278793,
+        "fraction_dominance_0.8": 0.0,
+        "fraction_first_uninterrupted": 0.0,
+        "mean_share_by_option": [
+          0.3325824999999993,
+          0.3349349999999996,
+          0.33248249999999896
+        ]
+      },
+      "1000": {
+        "mean_concentration": 0.33754284700000003,
+        "sd_concentration": 0.004188634841161378,
+        "fraction_dominance_0.8": 0.0,
+        "fraction_first_uninterrupted": 0.0,
+        "mean_share_by_option": [
+          0.33246649999999955,
+          0.33493575000000114,
+          0.3325977500000006
+        ]
+      },
+      "3000": {
+        "mean_concentration": 0.3349819572777778,
+        "sd_concentration": 0.0016707610217035675,
+        "fraction_dominance_0.8": 0.0,
+        "fraction_first_uninterrupted": 0.0,
+        "mean_share_by_option": [
+          0.3328478333333329,
+          0.33397133333333273,
+          0.3331808333333347
+        ]
+      }
+    }
+  },
+  "1.0": {
+    "analytic_uninterrupted_forever": 0.0,
+    "snapshots": {
+      "100": {
+        "mean_concentration": 0.5064978499999999,
+        "sd_concentration": 0.13325566545320877,
+        "fraction_dominance_0.8": 0.138,
+        "fraction_first_uninterrupted": 0.00025,
+        "mean_share_by_option": [
+          0.32829999999999854,
+          0.33283249999999837,
+          0.3388674999999981
+        ]
+      },
+      "1000": {
+        "mean_concentration": 0.5019996200000001,
+        "sd_concentration": 0.13023272060704869,
+        "fraction_dominance_0.8": 0.12725,
+        "fraction_first_uninterrupted": 0.0,
+        "mean_share_by_option": [
+          0.3281362500000007,
+          0.33346249999999933,
+          0.338401250000001
+        ]
+      },
+      "3000": {
+        "mean_concentration": 0.5015944942777778,
+        "sd_concentration": 0.12980878646130398,
+        "fraction_dominance_0.8": 0.123,
+        "fraction_first_uninterrupted": 0.0,
+        "mean_share_by_option": [
+          0.3279852500000003,
+          0.33328725000000026,
+          0.3387275000000004
+        ]
+      }
+    }
+  },
+  "1.5": {
+    "analytic_uninterrupted_forever": 0.053880775919605564,
+    "snapshots": {
+      "100": {
+        "mean_concentration": 0.7910322999999999,
+        "sd_concentration": 0.1776849757765411,
+        "fraction_dominance_0.8": 0.7365,
+        "fraction_first_uninterrupted": 0.07825,
+        "mean_share_by_option": [
+          0.3341324999999975,
+          0.32681999999999733,
+          0.33904749999999745
+        ]
+      },
+      "1000": {
+        "mean_concentration": 0.9142092079999999,
+        "sd_concentration": 0.1282417894002292,
+        "fraction_dominance_0.8": 0.91725,
+        "fraction_first_uninterrupted": 0.06275,
+        "mean_share_by_option": [
+          0.3331484999999971,
+          0.32790099999999855,
+          0.3389504999999978
+        ]
+      },
+      "3000": {
+        "mean_concentration": 0.9481823841666667,
+        "sd_concentration": 0.1025335454491774,
+        "fraction_dominance_0.8": 0.95525,
+        "fraction_first_uninterrupted": 0.05925,
+        "mean_share_by_option": [
+          0.33278516666666597,
+          0.3285936666666662,
+          0.3386211666666674
+        ]
+      }
+    }
+  },
+  "2.0": {
+    "analytic_uninterrupted_forever": 0.3135859985308718,
+    "snapshots": {
+      "100": {
+        "mean_concentration": 0.9253312499999999,
+        "sd_concentration": 0.11367585224416617,
+        "fraction_dominance_0.8": 0.94275,
+        "fraction_first_uninterrupted": 0.31275,
+        "mean_share_by_option": [
+          0.3326549999999994,
+          0.33744999999999925,
+          0.32989499999999883
+        ]
+      },
+      "1000": {
+        "mean_concentration": 0.985131885,
+        "sd_concentration": 0.0462311292062694,
+        "fraction_dominance_0.8": 0.993,
+        "fraction_first_uninterrupted": 0.30775,
+        "mean_share_by_option": [
+          0.3327887499999983,
+          0.3378579999999988,
+          0.3293532499999982
+        ]
+      },
+      "3000": {
+        "mean_concentration": 0.9937445412222223,
+        "sd_concentration": 0.027540887795542895,
+        "fraction_dominance_0.8": 0.99825,
+        "fraction_first_uninterrupted": 0.30775,
+        "mean_share_by_option": [
+          0.3327992499999999,
+          0.33788449999999987,
+          0.3293162499999997
+        ]
+      }
+    }
+  },
+  "alpha_1_expected_H_t3000": 0.5001666666666666,
+  "alpha_2_exact_infinite_product": 0.31358599853087193,
+  "alpha_1_probability_dominant_share_over_0.8_at_limit": 0.11999999999999994
+}
