@@ -1,0 +1,204 @@
+{
+  "composites": {
+    "real_composite_dimension": 9,
+    "local_product_dimension": 8,
+    "state_eigenvalues": [
+      0.0,
+      0.0,
+      0.5,
+      0.5
+    ],
+    "max_real_local_product_difference": 0.0,
+    "global_YY_expectations": [
+      1.0,
+      -1.0
+    ],
+    "global_trace_distance": 1.0
+  },
+  "admissibility": [
+    {
+      "eta": 0,
+      "composite_eigenvalues": [
+        0.25,
+        0.25,
+        0.25,
+        0.25
+      ],
+      "analytic_min": 0.25
+    },
+    {
+      "eta": 0.3333333333333333,
+      "composite_eigenvalues": [
+        5.551115123125783e-17,
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333
+      ],
+      "analytic_min": 0.0
+    },
+    {
+      "eta": 0.5,
+      "composite_eigenvalues": [
+        -0.12499999999999996,
+        0.37499999999999994,
+        0.37499999999999994,
+        0.37499999999999994
+      ],
+      "analytic_min": -0.125
+    },
+    {
+      "eta": 1.0,
+      "composite_eigenvalues": [
+        -0.4999999999999999,
+        0.4999999999999999,
+        0.4999999999999999,
+        0.4999999999999999
+      ],
+      "analytic_min": -0.5
+    }
+  ],
+  "transport": {
+    "laplacian_eigenvalues": [
+      3.9250536344271737e-17,
+      0.9999999999999998,
+      3.0
+    ],
+    "rows": [
+      {
+        "parameter": 0,
+        "diffusive_probabilities": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "unitary_probabilities": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "diffusion_l2_squared": 1.0,
+        "amplitude_l2_squared": 1.0
+      },
+      {
+        "parameter": 0.5,
+        "diffusive_probabilities": [
+          0.6737870232143883,
+          0.2589566132838567,
+          0.06725636350175493
+        ],
+        "unitary_probabilities": [
+          0.779326482904559,
+          0.20650284407384387,
+          0.014170673021597243
+        ],
+        "diffusion_l2_squared": 0.5255708986470318,
+        "amplitude_l2_squared": 1.0
+      },
+      {
+        "parameter": 1.0,
+        "diffusive_probabilities": [
+          0.5255708986470323,
+          0.31673764387737785,
+          0.15769145747559
+        ],
+        "unitary_probabilities": [
+          0.38963268513147337,
+          0.44222055480009903,
+          0.16814676006842771
+        ],
+        "diffusion_l2_squared": 0.4014141003144176,
+        "amplitude_l2_squared": 1.0000000000000002
+      },
+      {
+        "parameter": 3.141592653589793,
+        "diffusive_probabilities": [
+          0.3549537423848146,
+          0.33330643349414335,
+          0.3117398241210423
+        ],
+        "unitary_probabilities": [
+          0.11111111111111122,
+          0.4444444444444441,
+          0.44444444444444453
+        ],
+        "diffusion_l2_squared": 0.3342670557845895,
+        "amplitude_l2_squared": 0.9999999999999999
+      },
+      {
+        "parameter": 6.283185307179586,
+        "diffusive_probabilities": [
+          0.3342670557845894,
+          0.33333333116252933,
+          0.33239961305288135
+        ],
+        "unitary_probabilities": [
+          1.0,
+          2.2433992853435103e-31,
+          3.3829791665113085e-31
+        ],
+        "diffusion_l2_squared": 0.3333350770045115,
+        "amplitude_l2_squared": 1.0
+      }
+    ],
+    "classical_wave_frequencies": [
+      0.0,
+      1.0,
+      1.7320508075688772
+    ],
+    "unitary_recurrence_error_at_2pi": 1.0451552140212527e-15
+  },
+  "unified_transport": {
+    "rows": [
+      {
+        "damping": 0.0,
+        "parameter_endpoint": 1.0,
+        "q": [
+          0.5767250631716214,
+          0.3868521795248969,
+          0.036422757303481705
+        ],
+        "energy_half_norm": 0.5,
+        "energy_derivative_error": 4.187126838405213e-17,
+        "diffusion_error_at_slow_parameter_1": null
+      },
+      {
+        "damping": 1.0,
+        "parameter_endpoint": 1.0,
+        "q": [
+          0.684710501162471,
+          0.29027915106675994,
+          0.02501034777076919
+        ],
+        "energy_half_norm": 0.38120356086877305,
+        "energy_derivative_error": 0.0,
+        "diffusion_error_at_slow_parameter_1": null
+      },
+      {
+        "damping": 20.0,
+        "parameter_endpoint": 20.0,
+        "q": [
+          0.5254463053332268,
+          0.31698799367653835,
+          0.15756570099022446
+        ],
+        "energy_half_norm": 0.2007876155064515,
+        "energy_derivative_error": 4.336808689942018e-19,
+        "diffusion_error_at_slow_parameter_1": 0.0003066157357283533
+      },
+      {
+        "damping": 100.0,
+        "parameter_endpoint": 100.0,
+        "q": [
+          0.5255659197395355,
+          0.31674760353232245,
+          0.15768647672794964
+        ],
+        "energy_half_norm": 0.20071024862957607,
+        "energy_derivative_error": 1.0842021724855044e-19,
+        "diffusion_error_at_slow_parameter_1": 1.2198036462257652e-05
+      }
+    ],
+    "wave_return_error_at_2pi": 0.6089715880731154,
+    "assumed_structure": "q prime=-D j; j prime=D transpose q - gamma j"
+  }
+}
