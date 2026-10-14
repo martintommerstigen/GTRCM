@@ -1,0 +1,119 @@
+{
+  "cases": [
+    {
+      "case": "leaves",
+      "count": 0,
+      "right_absorption_from_3": 0.30000000000000004,
+      "expected_steps_from_3": 21.0,
+      "step_count_variance_from_3": 392.0000000000001,
+      "effective_resistance_0_10": 9.999999999999991,
+      "static_schur_change_max": 0.0,
+      "low_frequency_weight_at_5": 2.000000000002,
+      "low_frequency_added_total_weight": 2.000177801164682e-11,
+      "linear_solve_residual": 3.552713678800501e-15
+    },
+    {
+      "case": "leaves",
+      "count": 1,
+      "right_absorption_from_3": 0.2999999999999996,
+      "expected_steps_from_3": 23.999999999999975,
+      "step_count_variance_from_3": 570.9999999999989,
+      "effective_resistance_0_10": 9.99999999999998,
+      "static_schur_change_max": 0.0,
+      "low_frequency_weight_at_5": 4.000000000115023,
+      "low_frequency_added_total_weight": 2.0000000001330243,
+      "linear_solve_residual": 3.552713678800501e-15
+    },
+    {
+      "case": "leaves",
+      "count": 2,
+      "right_absorption_from_3": 0.29999999999999966,
+      "expected_steps_from_3": 26.999999999999975,
+      "step_count_variance_from_3": 791.9999999999984,
+      "effective_resistance_0_10": 9.99999999999998,
+      "static_schur_change_max": 0.0,
+      "low_frequency_weight_at_5": 6.000000000194738,
+      "low_frequency_added_total_weight": 4.000000000212739,
+      "linear_solve_residual": 3.552713678800501e-15
+    },
+    {
+      "case": "leaves",
+      "count": 4,
+      "right_absorption_from_3": 0.2999999999999992,
+      "expected_steps_from_3": 32.99999999999993,
+      "step_count_variance_from_3": 1359.9999999999939,
+      "effective_resistance_0_10": 9.99999999999998,
+      "static_schur_change_max": 0.0,
+      "low_frequency_weight_at_5": 10.000000000442988,
+      "low_frequency_added_total_weight": 8.00000000046099,
+      "linear_solve_residual": 7.105427357601002e-15
+    },
+    {
+      "case": "leaves",
+      "count": 16,
+      "right_absorption_from_3": 0.3000000000000021,
+      "expected_steps_from_3": 69.00000000000045,
+      "step_count_variance_from_3": 8296.00000000012,
+      "effective_resistance_0_10": 10.00000000000007,
+      "static_schur_change_max": 0.0,
+      "low_frequency_weight_at_5": 34.0000000019991,
+      "low_frequency_added_total_weight": 32.0000000020171,
+      "linear_solve_residual": 3.197442310920451e-14
+    },
+    {
+      "case": "branch",
+      "count": 0,
+      "right_absorption_from_3": 0.2999999999999997,
+      "expected_steps_from_3": 26.999999999999986,
+      "step_count_variance_from_3": 815.999999999999,
+      "effective_resistance_0_10": 9.999999999999991,
+      "static_schur_change_max": 0.0,
+      "low_frequency_weight_at_5": 6.00000000339218,
+      "low_frequency_added_total_weight": 4.0000000034101815,
+      "linear_solve_residual": 3.552713678800501e-15
+    },
+    {
+      "case": "bridge",
+      "count": 0,
+      "right_absorption_from_3": 0.33333333333333276,
+      "expected_steps_from_3": 26.999999999999964,
+      "step_count_variance_from_3": 743.9999999999976,
+      "effective_resistance_0_10": 8.999999999999988,
+      "static_schur_change_max": 0.5,
+      "low_frequency_weight_at_5": 2.000000000002,
+      "low_frequency_added_total_weight": 4.000000000251597,
+      "linear_solve_residual": 7.105427357601002e-15
+    }
+  ],
+  "exact_leaf_schur_errors": [
+    0.0,
+    4.440892098500626e-16,
+    4.440892098500626e-16,
+    0.0,
+    1.4210854715202004e-14
+  ],
+  "exact_bridge_schur_error": 0.0,
+  "matched_mean_different_response": [
+    {
+      "s": 0.01,
+      "leaves": 0.03980198019801985,
+      "branch": 0.039032878292636145
+    },
+    {
+      "s": 0.1,
+      "leaves": 0.381818181818182,
+      "branch": 0.3253521126760563
+    },
+    {
+      "s": 1,
+      "leaves": 3.0,
+      "branch": 1.7142857142857144
+    },
+    {
+      "s": 10,
+      "leaves": 21.81818181818182,
+      "branch": 10.954356846473026
+    }
+  ],
+  "meaning": "event counts and resistor/Markov REP, not physical clock or gravity"
+}
