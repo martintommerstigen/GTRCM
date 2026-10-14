@@ -1,0 +1,92 @@
+{
+  "prescribed": {
+    "final_energy_ratio": 6105.8584664345435,
+    "supplied_work": 3175.747374239248,
+    "energy_minus_work_residual": 2.000888343900442e-11
+  },
+  "closed": [
+    {
+      "pump_inertia": 10000.0,
+      "initial_oscillator_energy": 0.5202,
+      "initial_pump_energy": 8.000000000000014,
+      "exact_energy_ratio_upper_bound": 16.378700499807792,
+      "sampled_max_energy_ratio": 16.33948819631116,
+      "final_energy_ratio": 1.043381473391327,
+      "relative_total_energy_error": 3.2920206678399463e-13,
+      "k_range": [
+        0.9800289618833172,
+        1.02
+      ],
+      "guaranteed_lower_k": 0.9793599903100798,
+      "internal_protocol": {
+        "pump_cycles": 50,
+        "oscillator_positive_crossings": 25,
+        "oscillator_crossings_per_pump_cycle": 0.5,
+        "final_energy_over_initial_t0_energy": 0.9908954623197535,
+        "sampled_peak_energy_over_initial_t0_energy": 16.339484911421263,
+        "total_energy_relative_error": 3.26074751393393e-13,
+        "definition": "first to 51st positive k=1 crossing; count positive u=0 crossings",
+        "crossing_interval_range_in_REP_parameter": [
+          2.5750441578471737,
+          3.1384808925131438
+        ]
+      }
+    },
+    {
+      "pump_inertia": 100000.0,
+      "initial_oscillator_energy": 0.5202,
+      "initial_pump_energy": 80.00000000000014,
+      "exact_energy_ratio_upper_bound": 154.78700499807795,
+      "sampled_max_energy_ratio": 154.7580967187874,
+      "final_energy_ratio": 50.79214824797642,
+      "relative_total_energy_error": 4.2833654652863755e-13,
+      "k_range": [
+        0.9800028960784823,
+        1.02
+      ],
+      "guaranteed_lower_k": 0.9799350803639785,
+      "internal_protocol": {
+        "pump_cycles": 50,
+        "oscillator_positive_crossings": 25,
+        "oscillator_crossings_per_pump_cycle": 0.5,
+        "final_energy_over_initial_t0_energy": 48.000066469144045,
+        "sampled_peak_energy_over_initial_t0_energy": 154.75809189464715,
+        "total_energy_relative_error": 4.2939547495021637e-13,
+        "definition": "first to 51st positive k=1 crossing; count positive u=0 crossings",
+        "crossing_interval_range_in_REP_parameter": [
+          2.200225757371868,
+          3.16453511876486
+        ]
+      }
+    },
+    {
+      "pump_inertia": 1000000.0,
+      "initial_oscillator_energy": 0.5202,
+      "initial_pump_energy": 800.0000000000015,
+      "exact_energy_ratio_upper_bound": 1538.8700499807796,
+      "sampled_max_energy_ratio": 1538.5312398131064,
+      "final_energy_ratio": 1538.5017273917604,
+      "relative_total_energy_error": 5.655085128488627e-13,
+      "k_range": [
+        0.9800002896067499,
+        1.02
+      ],
+      "guaranteed_lower_k": 0.9799934985567191,
+      "internal_protocol": {
+        "pump_cycles": 50,
+        "oscillator_positive_crossings": 25,
+        "oscillator_crossings_per_pump_cycle": 0.5,
+        "final_energy_over_initial_t0_energy": 1538.5159801779214,
+        "sampled_peak_energy_over_initial_t0_energy": 1538.8549881697365,
+        "total_energy_relative_error": 5.555673787706557e-13,
+        "definition": "first to 51st positive k=1 crossing; count positive u=0 crossings",
+        "crossing_interval_range_in_REP_parameter": [
+          1.5790825683155276,
+          3.1415612924802545
+        ]
+      }
+    }
+  ],
+  "tight_tolerance_final_ratio_delta": 5.218048215738236e-13,
+  "status": "chosen positive Hamiltonian, finite-time integration; no emergent clock or gravity derived"
+}
