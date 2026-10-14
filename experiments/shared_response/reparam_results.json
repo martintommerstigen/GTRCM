@@ -1,0 +1,43 @@
+{
+  "original_eigenvalues": [
+    -0.0004500064028302649,
+    1.9117728227358435,
+    3.59356194315266
+  ],
+  "canonical_eigenvalues": [
+    -0.00045000640284447574,
+    1.9117728227358293,
+    3.593561943152646
+  ],
+  "canonical_max_error": 1.4210854715202004e-14,
+  "inertia_original": 3.161904761904763,
+  "inertia_canonical": 3.161904761904763,
+  "canonical_inertia_reason": "d chi/dx = sqrt(K)*d phi/dx",
+  "field_relabelings": [
+    {
+      "field_scale": 0.5,
+      "temporal_coefficient_at_center": 12.0,
+      "spatial_coefficient": 4.0,
+      "inertia": 3.1619047619047627,
+      "max_spectral_difference": 0.0,
+      "max_characteristic_speed_difference": 1.1102230246251565e-16
+    },
+    {
+      "field_scale": 1.0,
+      "temporal_coefficient_at_center": 3.0,
+      "spatial_coefficient": 1.0,
+      "inertia": 3.1619047619047627,
+      "max_spectral_difference": 0.0,
+      "max_characteristic_speed_difference": 1.1102230246251565e-16
+    },
+    {
+      "field_scale": 3.0,
+      "temporal_coefficient_at_center": 0.3333333333333333,
+      "spatial_coefficient": 0.1111111111111111,
+      "inertia": 3.161904761904763,
+      "max_spectral_difference": 1.1124434706744069e-13,
+      "max_characteristic_speed_difference": 2.220446049250313e-16
+    }
+  ],
+  "center_characteristic_speed_relative_to_far": 0.5773502691896258
+}
