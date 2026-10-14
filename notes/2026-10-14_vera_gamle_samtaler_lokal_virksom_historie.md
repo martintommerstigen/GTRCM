@@ -78,3 +78,20 @@ Det finnes et sammenhengende, men ennå *ikke GEN*-resultat:
 Dette bør styre neste undersøkelse: Generer lokalt tilgjengelige videreføringsrepertoarer gjennom påvirkninger som selv deltar i videreføringen, og test uavhengig for invarians og prediktiv suffisiens. Ikke importér et allomfattende tilstandsrom, ferdig klokke, fysisk felt eller en «historie» utenfor nåværende relasjonering.
 
 **Kjørbar kontroll:** notes/gtrcm_early_threads_vera_2026_10_14.py, stdlib, 49-state audit, graph automorphisms, conditional beta flow.
+
+
+## VI. DER/KONTROLL — Finite preorder no-go og hvorfor rettet C5 er annerledes
+
+La (X,≼) være en **endelig preorder** (refleksiv og transitiv), og anta at automorfiene handler transitivt på X, slik at det ikke finnes en unary-orbit som utpeker et bestemt element.
+
+Definer x~y når både x≼y og y≼x. Kvotienten X/~ er en endelig poset. Automorfiene induserer en transitiv handling på poset-klassene. En endelig poset har et minimalt element. Under en transitiv automorfihandling er da **alle** elementene minimale. Dermed finnes ingen streng ordensrelasjon mellom distinkte klasser. Den opprinnelige preordenen er følgelig bare en ekvivalensrelasjon.
+
+**No-go (endelig og betinget):** En vertex-transitiv *endelig* preorder kan ikke bære en ikke-triviell streng orden mellom sine ekvivalensklasser.
+
+Rettet C5 unngår dette fordi den operative naborelasjonen er **ikke-transitiv**. Den har én unary-orbit, men ordnede par skiller rettet videreføring. Det er ingen motsetning mellom ingen *unary individuasjon* og virksom *relasjonell differensiering*. Men en five-node graph forutsetter fremdeles fem matematiske elementer og løser ikke G0.
+
+KONTROLL: fullstendig gjennomgang av alle 512 binærrelasjoner på 3 elementer fant nøyaktig 2 vertex-transitive preorders; ingen brøt resultatet. Beviset over gjelder ethvert endelig X; tellingen er bare en avhengig kontroll.
+
+**Grense:** For uendelige ordninger gjelder ikke samme slutning: (ℤ,≤) er et moteksempel, fordi translasjoner handler transitivt samtidig som streng orden eksisterer. «Endelig» kan ikke utelates.
+
+**Kildevei:** Dette klargjør den historiske 20. september-korreksjonen om at preorder-nivået og et generelt binært relasjonsnivå ikke må forveksles. Status er et ordinært teorem med presise hypoteser, ikke en GTRCM-ontologisk nødvendighet.
