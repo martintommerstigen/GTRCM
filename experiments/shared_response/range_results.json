@@ -1,0 +1,114 @@
+{
+  "source_free_phase_max": 0.0,
+  "kinetic_tail": {
+    "x": [
+      2.0,
+      4.0,
+      6.0,
+      8.0
+    ],
+    "K_minus_1": [
+      0.009983078104865045,
+      3.596297468615239e-06,
+      1.2080133647331311e-09,
+      4.052531151500623e-13
+    ],
+    "log_slopes": [
+      -3.964370956910172,
+      -3.999341475641164,
+      -3.9999879366833806
+    ],
+    "asymptotic_slope": -4
+  },
+  "geometry": {
+    "original_A": 3.0,
+    "original_B": 1.0,
+    "metric_only_A": 1.732050807568877,
+    "metric_only_B": 0.5773502691896258,
+    "metric_plus_weight_A": 2.9999999999999996,
+    "metric_plus_weight_B": 1.0,
+    "metric_only_AB": 1.0,
+    "original_AB": 3.0
+  },
+  "radial_checks": [
+    {
+      "mu": 0,
+      "max_u_error": 9.068301665138279e-13,
+      "samples": [
+        {
+          "r": 2.0,
+          "u_numeric": 0.9499999999997523,
+          "infinite_domain_force_factor": 1.0
+        },
+        {
+          "r": 4.0,
+          "u_numeric": 0.8999999999995574,
+          "infinite_domain_force_factor": 1.0
+        },
+        {
+          "r": 8.0,
+          "u_numeric": 0.7999999999992803,
+          "infinite_domain_force_factor": 1.0
+        },
+        {
+          "r": 16.0,
+          "u_numeric": 0.5999999999991837,
+          "infinite_domain_force_factor": 1.0
+        }
+      ]
+    },
+    {
+      "mu": 0.25,
+      "max_u_error": 9.580180754253931e-08,
+      "samples": [
+        {
+          "r": 2.0,
+          "u_numeric": 0.6065307365397936,
+          "infinite_domain_force_factor": 0.9097959895689501
+        },
+        {
+          "r": 4.0,
+          "u_numeric": 0.36787953212870944,
+          "infinite_domain_force_factor": 0.7357588823428847
+        },
+        {
+          "r": 8.0,
+          "u_numeric": 0.135335338772548,
+          "infinite_domain_force_factor": 0.4060058497098381
+        },
+        {
+          "r": 16.0,
+          "u_numeric": 0.018315545469623957,
+          "infinite_domain_force_factor": 0.0915781944436709
+        }
+      ]
+    },
+    {
+      "mu": 1.0,
+      "max_u_error": 1.5328169569173156e-06,
+      "samples": [
+        {
+          "r": 2.0,
+          "u_numeric": 0.1353364110226591,
+          "infinite_domain_force_factor": 0.4060058497098381
+        },
+        {
+          "r": 4.0,
+          "u_numeric": 0.018315944148493902,
+          "infinite_domain_force_factor": 0.0915781944436709
+        },
+        {
+          "r": 8.0,
+          "u_numeric": 0.000335473810050668,
+          "infinite_domain_force_factor": 0.003019163651122607
+        },
+        {
+          "r": 16.0,
+          "u_numeric": 1.1254267722976224e-07,
+          "infinite_domain_force_factor": 1.913097970227405e-06
+        }
+      ]
+    }
+  ],
+  "assumption": "radial check is a separate assumed 3D response operator, not the 1D kink promoted to gravity"
+}
