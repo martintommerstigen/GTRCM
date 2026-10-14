@@ -1,0 +1,274 @@
+{
+  "family": [
+    {
+      "a": 1.0,
+      "v": 0.5,
+      "lambda": 8.0,
+      "mass_from_energy_response": 0.33333358340215113,
+      "mass_exact": 0.3333333333333333,
+      "internal_to_vacuum_frequency_ratio": 0.8660066971614031
+    },
+    {
+      "a": 1.0,
+      "v": 1.0,
+      "lambda": 2.0,
+      "mass_from_energy_response": 1.3333343336086045,
+      "mass_exact": 1.3333333333333333,
+      "internal_to_vacuum_frequency_ratio": 0.8660066971614031
+    },
+    {
+      "a": 1.0,
+      "v": 2.0,
+      "lambda": 0.5,
+      "mass_from_energy_response": 5.333337334434418,
+      "mass_exact": 5.333333333333333,
+      "internal_to_vacuum_frequency_ratio": 0.8660066971614031
+    },
+    {
+      "a": 0.5,
+      "v": 1.0,
+      "lambda": 0.5,
+      "mass_from_energy_response": 0.6666671668043023,
+      "mass_exact": 0.6666666666666666,
+      "internal_to_vacuum_frequency_ratio": 0.8660066971614031
+    },
+    {
+      "a": 2.0,
+      "v": 1.0,
+      "lambda": 8.0,
+      "mass_from_energy_response": 2.666668667217209,
+      "mass_exact": 2.6666666666666665,
+      "internal_to_vacuum_frequency_ratio": 0.8660066971614031
+    }
+  ],
+  "mode_convergence": [
+    {
+      "grid_points": 400,
+      "eigenvalues": [
+        -0.0010674409822511713,
+        2.997929192087942,
+        4.0132853737705965
+      ]
+    },
+    {
+      "grid_points": 800,
+      "eigenvalues": [
+        -0.00026727335481639073,
+        2.999481992586032,
+        4.013467869167608
+      ]
+    },
+    {
+      "grid_points": 1600,
+      "eigenvalues": [
+        -6.688595785676963e-05,
+        2.999870398113609,
+        4.013513312209033
+      ]
+    },
+    {
+      "grid_points": 3200,
+      "eigenvalues": [
+        -1.673094277972204e-05,
+        2.9999675831508457,
+        4.013524669985516
+      ]
+    }
+  ],
+  "scattering": [
+    {
+      "k_over_a": 0.5,
+      "transmission_probability": 1.0000000001159957,
+      "reflection_probability": 9.764208538143383e-22,
+      "shift_in_vacuum_reference_cycles": -3.3351042451047586,
+      "shift_exact_reference_cycles": -3.3351042470758423,
+      "shift_error_parameter_units": 6.192340862298806e-09
+    },
+    {
+      "k_over_a": 1.0,
+      "transmission_probability": 1.0000000001437868,
+      "reflection_probability": 1.545042394493843e-22,
+      "shift_in_vacuum_reference_cycles": -1.2811725801049925,
+      "shift_exact_reference_cycles": -1.281172578150919,
+      "shift_error_parameter_units": 6.1389027194991286e-09
+    },
+    {
+      "k_over_a": 2.0,
+      "transmission_probability": 1.0000000002547629,
+      "reflection_probability": 5.333465031902963e-23,
+      "shift_in_vacuum_reference_cycles": -0.4051423427056195,
+      "shift_exact_reference_cycles": -0.4051423422706978,
+      "shift_error_parameter_units": 1.3663468134694767e-09
+    },
+    {
+      "k_over_a": 4.0,
+      "transmission_probability": 1.0000000004598166,
+      "reflection_probability": 1.562930669187792e-29,
+      "shift_in_vacuum_reference_cycles": -0.11304463967308487,
+      "shift_exact_reference_cycles": -0.11304463924861048,
+      "shift_error_parameter_units": 1.3335256232593906e-09
+    }
+  ],
+  "weighted_kinetic_model": [
+    {
+      "beta": 0,
+      "k": 1.0,
+      "grid": 1600,
+      "dk": 0.0001,
+      "inertia": 1.3333333333333333,
+      "internal_frequency_ratio": 0.8660066971614031,
+      "T": 1.0000000001437868,
+      "R": 1.545042394493843e-22,
+      "transmission_shift_reference_cycles": -1.2811725801049925
+    },
+    {
+      "beta": 0.5,
+      "k": 1.0,
+      "grid": 1600,
+      "dk": 0.0001,
+      "inertia": 1.7904761904761906,
+      "internal_frequency_ratio": 0.8167762534910568,
+      "T": 0.997811377644383,
+      "R": 0.0021886225018963226,
+      "transmission_shift_reference_cycles": -1.1860287698616907
+    },
+    {
+      "beta": 1,
+      "k": 1.0,
+      "grid": 1600,
+      "dk": 0.0001,
+      "inertia": 2.247619047619047,
+      "internal_frequency_ratio": 0.7704918907884878,
+      "T": 0.9924725378986206,
+      "R": 0.007527462249428627,
+      "transmission_shift_reference_cycles": -1.0965416778487318
+    },
+    {
+      "beta": 2,
+      "k": 1.0,
+      "grid": 1600,
+      "dk": 0.0001,
+      "inertia": 3.161904761904763,
+      "internal_frequency_ratio": 0.6918867095396473,
+      "T": 0.9890579203488824,
+      "R": 0.0109420798122724,
+      "transmission_shift_reference_cycles": -0.9247645633850184
+    },
+    {
+      "beta": 4,
+      "k": 1.0,
+      "grid": 1600,
+      "dk": 0.0001,
+      "inertia": 4.9904761904761905,
+      "internal_frequency_ratio": 0.5818106067408111,
+      "T": 0.9877224066257357,
+      "R": 0.012277593547729969,
+      "transmission_shift_reference_cycles": -0.7006280252692831
+    }
+  ],
+  "weighted_convergence": [
+    {
+      "beta": 2,
+      "k": 1.0,
+      "grid": 800,
+      "dk": 0.0002,
+      "inertia": 3.161904761904763,
+      "internal_frequency_ratio": 0.691776221097412,
+      "T": 0.9890579202029778,
+      "R": 0.010942079807209503,
+      "transmission_shift_reference_cycles": -0.9247645660140332
+    },
+    {
+      "beta": 2,
+      "k": 1.0,
+      "grid": 1600,
+      "dk": 0.0001,
+      "inertia": 3.161904761904763,
+      "internal_frequency_ratio": 0.6918867095396473,
+      "T": 0.9890579202029778,
+      "R": 0.010942079807209503,
+      "transmission_shift_reference_cycles": -0.9247645634941857
+    },
+    {
+      "beta": 2,
+      "k": 1.0,
+      "grid": 3200,
+      "dk": 5e-05,
+      "inertia": 3.161904761904763,
+      "internal_frequency_ratio": 0.6919143533548231,
+      "T": 0.9890579202029778,
+      "R": 0.010942079807209503,
+      "transmission_shift_reference_cycles": -0.9247645629027809
+    }
+  ],
+  "frequency_sweep_beta2": [
+    {
+      "beta": 2,
+      "k": 0.5,
+      "grid": 1600,
+      "dk": 0.0001,
+      "inertia": 3.161904761904763,
+      "internal_frequency_ratio": 0.6918867095396473,
+      "T": 0.8454901965592474,
+      "R": 0.15450980354367658,
+      "transmission_shift_reference_cycles": -2.6766193668962748
+    },
+    {
+      "beta": 2,
+      "k": 1,
+      "grid": 1600,
+      "dk": 0.0001,
+      "inertia": 3.161904761904763,
+      "internal_frequency_ratio": 0.6918867095396473,
+      "T": 0.9890579203488824,
+      "R": 0.0109420798122724,
+      "transmission_shift_reference_cycles": -0.9247645633850184
+    },
+    {
+      "beta": 2,
+      "k": 2,
+      "grid": 1600,
+      "dk": 0.0001,
+      "inertia": 3.161904761904763,
+      "internal_frequency_ratio": 0.6918867095396473,
+      "T": 0.9999869093905482,
+      "R": 1.3090833167501194e-05,
+      "transmission_shift_reference_cycles": -0.06161030526960268
+    },
+    {
+      "beta": 2,
+      "k": 4,
+      "grid": 1600,
+      "dk": 0.0001,
+      "inertia": 3.161904761904763,
+      "internal_frequency_ratio": 0.6918867095396473,
+      "T": 0.9999996467727587,
+      "R": 3.537389015351563e-07,
+      "transmission_shift_reference_cycles": 0.22810050506823465
+    },
+    {
+      "beta": 2,
+      "k": 8,
+      "grid": 1600,
+      "dk": 0.0001,
+      "inertia": 3.161904761904763,
+      "internal_frequency_ratio": 0.6918867095396473,
+      "T": 1.0000000009575283,
+      "R": 5.579950810216773e-15,
+      "transmission_shift_reference_cycles": 0.30982228690552865
+    },
+    {
+      "beta": 2,
+      "k": 16,
+      "grid": 1600,
+      "dk": 0.0001,
+      "inertia": 3.161904761904763,
+      "internal_frequency_ratio": 0.6918867095396473,
+      "T": 1.0000000018673556,
+      "R": 3.779398707604328e-26,
+      "transmission_shift_reference_cycles": 0.3310929886420868
+    }
+  ],
+  "high_frequency_delay_limit_reference_cycles": 0.3382686389017207,
+  "assumptions": "Stationary kink sector; weak-probe linearization; common normalized k/a for comparisons. Family changes lambda or v, not fixed-law nonuniversality."
+}
