@@ -1,0 +1,250 @@
+[
+  {
+    "Q": 500,
+    "kappa": 0.1,
+    "dr": 0.15,
+    "L": 30.0,
+    "omega": 0.36036656596896477,
+    "Omega": 0.221695160610973,
+    "mode_normalization": "max absolute real amplitude displacement = alpha",
+    "central_mode_amplitude": 0.22610856137955163,
+    "second_source_step_difference": 3.201708154032391e-05,
+    "source_step_checks": [
+      {
+        "source_step": 0.004,
+        "source_norm": 13.962670636927626,
+        "upper_amplitude_real": -0.04049080506398805,
+        "upper_amplitude_imag": -0.004718042924884453,
+        "outgoing_charge_coefficient": 12.956611272230948,
+        "outgoing_energy_coefficient": 13.286383561682197
+      },
+      {
+        "source_step": 0.002,
+        "source_norm": 13.962338829337474,
+        "upper_amplitude_real": -0.0404872448181933,
+        "upper_amplitude_imag": -0.0047176263785573885,
+        "outgoing_charge_coefficient": 12.954332768397318,
+        "outgoing_energy_coefficient": 13.284047065260076
+      },
+      {
+        "source_step": 0.001,
+        "source_norm": 13.962252644307789,
+        "upper_amplitude_real": -0.04048643822603703,
+        "upper_amplitude_imag": -0.004717525246172705,
+        "outgoing_charge_coefficient": 12.95381609195559,
+        "outgoing_energy_coefficient": 13.283517238344855
+      }
+    ],
+    "charge_flux_coefficient": 12.953573311644496,
+    "energy_flux_coefficient": 13.283268278777678,
+    "farther_exterior_charge_coefficient": 12.953674740653714,
+    "exterior_relative_change": 7.830195327462874e-06,
+    "direct_cubic_only_charge_coefficient": 1240.0150317771001,
+    "full_to_direct_cubic_flux_ratio": 0.010446303455757604,
+    "exterior_flux_max_relative_drift": 3.002668558238497e-09,
+    "largest_response_relative_residual": 1.0292761789848968e-13,
+    "energy_curvature_checks": [
+      {
+        "step": 0.002,
+        "energy_coefficient": 73.77441774281124
+      },
+      {
+        "step": 0.001,
+        "energy_coefficient": 73.77278507192386
+      },
+      {
+        "step": 0.0005,
+        "energy_coefficient": 73.77237704986328
+      }
+    ],
+    "excitation_energy_coefficient": 73.77224104250975,
+    "amplitude_equation_coefficient": 0.05839075393188048,
+    "half_amplitude_time_at_alpha_001": 6422249667.087371
+  },
+  {
+    "Q": 500,
+    "kappa": 0.1,
+    "dr": 0.1,
+    "L": 30.0,
+    "omega": 0.3603633662873606,
+    "Omega": 0.22173742198429922,
+    "mode_normalization": "max absolute real amplitude displacement = alpha",
+    "central_mode_amplitude": 0.226490430928181,
+    "second_source_step_difference": 3.1976861260063064e-05,
+    "source_step_checks": [
+      {
+        "source_step": 0.004,
+        "source_norm": 17.08706469160733,
+        "upper_amplitude_real": -0.040455862168735694,
+        "upper_amplitude_imag": -0.004355457741283876,
+        "outgoing_charge_coefficient": 12.926403775224445,
+        "outgoing_energy_coefficient": 13.257004724368672
+      },
+      {
+        "source_step": 0.002,
+        "source_norm": 17.08665954304607,
+        "upper_amplitude_real": -0.04045236664140027,
+        "upper_amplitude_imag": -0.0043550761565292586,
+        "outgoing_charge_coefficient": 12.924169741581116,
+        "outgoing_energy_coefficient": 13.254713553902468
+      },
+      {
+        "source_step": 0.001,
+        "source_norm": 17.086556163900056,
+        "upper_amplitude_real": -0.04045166735253851,
+        "upper_amplitude_imag": -0.0043549927033953535,
+        "outgoing_charge_coefficient": 12.923722356897814,
+        "outgoing_energy_coefficient": 13.254254727073036
+      }
+    ],
+    "charge_flux_coefficient": 12.923425106604032,
+    "energy_flux_coefficient": 13.253949874415058,
+    "farther_exterior_charge_coefficient": 12.9230790040842,
+    "exterior_relative_change": -2.6781021051136555e-05,
+    "direct_cubic_only_charge_coefficient": 1237.6996602623503,
+    "full_to_direct_cubic_flux_ratio": 0.010441487156799174,
+    "exterior_flux_max_relative_drift": 3.0077133006400913e-09,
+    "largest_response_relative_residual": 3.2059070543090475e-13,
+    "energy_curvature_checks": [
+      {
+        "step": 0.002,
+        "energy_coefficient": 75.57999470009236
+      },
+      {
+        "step": 0.001,
+        "energy_coefficient": 75.578373667895
+      },
+      {
+        "step": 0.0005,
+        "energy_coefficient": 75.57796811852313
+      }
+    ],
+    "excitation_energy_coefficient": 75.57783293539917,
+    "amplitude_equation_coefficient": 0.0568739573836739,
+    "half_amplitude_time_at_alpha_001": 6593527464.077022
+  },
+  {
+    "Q": 500,
+    "kappa": 0.1,
+    "dr": 0.075,
+    "L": 30.0,
+    "omega": 0.3603621396203683,
+    "Omega": 0.2217520088504747,
+    "mode_normalization": "max absolute real amplitude displacement = alpha",
+    "central_mode_amplitude": 0.22667230567139499,
+    "second_source_step_difference": 3.1976562049061196e-05,
+    "source_step_checks": [
+      {
+        "source_step": 0.004,
+        "source_norm": 19.737474443423228,
+        "upper_amplitude_real": -0.04046915661585763,
+        "upper_amplitude_imag": -0.004233681932076404,
+        "outgoing_charge_coefficient": 12.932240685320005,
+        "outgoing_energy_coefficient": 13.263540976170146
+      },
+      {
+        "source_step": 0.002,
+        "source_norm": 19.737005246730973,
+        "upper_amplitude_real": -0.04046557860784753,
+        "upper_amplitude_imag": -0.004233321727572793,
+        "outgoing_charge_coefficient": 12.929954957651454,
+        "outgoing_energy_coefficient": 13.261196692350358
+      },
+      {
+        "source_step": 0.001,
+        "source_norm": 19.73688340607941,
+        "upper_amplitude_real": -0.040464730266595014,
+        "upper_amplitude_imag": -0.004233408511232823,
+        "outgoing_charge_coefficient": 12.929424431151947,
+        "outgoing_energy_coefficient": 13.260652574734829
+      }
+    ],
+    "charge_flux_coefficient": 12.929193093321496,
+    "energy_flux_coefficient": 13.260415310453395,
+    "farther_exterior_charge_coefficient": 12.928930382711604,
+    "exterior_relative_change": -2.0319180632166756e-05,
+    "direct_cubic_only_charge_coefficient": 1238.4738370781693,
+    "full_to_direct_cubic_flux_ratio": 0.010439617460005688,
+    "exterior_flux_max_relative_drift": 3.01208602504488e-09,
+    "largest_response_relative_residual": 5.171180087890482e-13,
+    "energy_curvature_checks": [
+      {
+        "step": 0.002,
+        "energy_coefficient": 76.24241109027707
+      },
+      {
+        "step": 0.001,
+        "energy_coefficient": 76.24079310630805
+      },
+      {
+        "step": 0.0005,
+        "energy_coefficient": 76.2403888074914
+      }
+    ],
+    "excitation_energy_coefficient": 76.24025404121919,
+    "amplitude_equation_coefficient": 0.05640867630850845,
+    "half_amplitude_time_at_alpha_001": 6647913486.731411
+  },
+  {
+    "Q": 500,
+    "kappa": 0.1,
+    "dr": 0.1,
+    "L": 40.0,
+    "omega": 0.3603633662873606,
+    "Omega": 0.221737421984827,
+    "mode_normalization": "max absolute real amplitude displacement = alpha",
+    "central_mode_amplitude": 0.22649043093208393,
+    "second_source_step_difference": 3.197687658206734e-05,
+    "source_step_checks": [
+      {
+        "source_step": 0.004,
+        "source_norm": 17.08706465457703,
+        "upper_amplitude_real": 0.030533072371580552,
+        "upper_amplitude_imag": -0.008516635162896016,
+        "outgoing_charge_coefficient": 12.927341253931488,
+        "outgoing_energy_coefficient": 13.257966179706827
+      },
+      {
+        "source_step": 0.002,
+        "source_norm": 17.086659412126053,
+        "upper_amplitude_real": 0.030530402200350363,
+        "upper_amplitude_imag": -0.008515892780044958,
+        "outgoing_charge_coefficient": 12.925080843562203,
+        "outgoing_energy_coefficient": 13.255647957913222
+      },
+      {
+        "source_step": 0.001,
+        "source_norm": 17.086567309062126,
+        "upper_amplitude_real": 0.030529655506208574,
+        "upper_amplitude_imag": -0.00851574702707665,
+        "outgoing_charge_coefficient": 12.924462323756355,
+        "outgoing_energy_coefficient": 13.255013619072287
+      }
+    ],
+    "charge_flux_coefficient": 12.924327417358972,
+    "energy_flux_coefficient": 13.254875262358496,
+    "farther_exterior_charge_coefficient": 12.923981314747396,
+    "exterior_relative_change": -2.6779158435075168e-05,
+    "direct_cubic_only_charge_coefficient": 1237.7898613143989,
+    "full_to_direct_cubic_flux_ratio": 0.010441455227008189,
+    "exterior_flux_max_relative_drift": 2.6246460560486184e-09,
+    "largest_response_relative_residual": 2.6350050236839295e-13,
+    "energy_curvature_checks": [
+      {
+        "step": 0.002,
+        "energy_coefficient": 75.57999466456522
+      },
+      {
+        "step": 0.001,
+        "energy_coefficient": 75.57837363947328
+      },
+      {
+        "step": 0.0005,
+        "energy_coefficient": 75.57796789114946
+      }
+    ],
+    "excitation_energy_coefficient": 75.57783264170818,
+    "amplitude_equation_coefficient": 0.05687792853227732,
+    "half_amplitude_time_at_alpha_001": 6593067111.914835
+  }
+]
