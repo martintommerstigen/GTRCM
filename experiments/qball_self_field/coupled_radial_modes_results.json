@@ -1,0 +1,671 @@
+[
+  {
+    "Q": 100,
+    "kappa": 0.03,
+    "dr": 0.15,
+    "L": 30.0,
+    "n": 200,
+    "omega": 0.6450753632852286,
+    "charge_left_null_residual": 6.423710742544385e-15,
+    "largest_real_part_lambda_squared": 7.480686734999525e-15,
+    "max_absolute_imaginary_part_lambda_squared": 0.0,
+    "positive_lambda_squared": [],
+    "near_zero_lambda_squared": [
+      [
+        7.480686734999525e-15,
+        0.0
+      ],
+      [
+        -0.12548998834408578,
+        0.0
+      ],
+      [
+        -0.13894196532113087,
+        0.0
+      ]
+    ],
+    "lowest_angular_frequencies": [
+      0.3542456610095398,
+      0.3727491989543785,
+      0.40310151905348185,
+      0.44361369037712606,
+      0.4923042205261397,
+      0.5471201306109785,
+      0.6063764678376958,
+      0.6695383194682667
+    ],
+    "frequencies_near_measured_band": [
+      1.315904353495877,
+      1.3969428608056778,
+      1.4524679003794732,
+      1.5197943226495387
+    ],
+    "continuum_threshold": 0.35492463671477137,
+    "tangent_checks": [
+      {
+        "step": 0.0001,
+        "relative_tangent_error": 4.051571514394139e-08
+      },
+      {
+        "step": 5e-05,
+        "relative_tangent_error": 1.012385712195875e-08
+      },
+      {
+        "step": 1e-05,
+        "relative_tangent_error": 4.220930434887763e-10
+      }
+    ],
+    "fixed_geometry_comparison": null,
+    "stationary_residual": 3.1585845050585704e-14
+  },
+  {
+    "Q": 100,
+    "kappa": 0.03,
+    "dr": 0.1,
+    "L": 30.0,
+    "n": 300,
+    "omega": 0.6452043281597005,
+    "charge_left_null_residual": 1.2583737706172358e-14,
+    "largest_real_part_lambda_squared": 0.0,
+    "max_absolute_imaginary_part_lambda_squared": 0.0,
+    "positive_lambda_squared": [],
+    "near_zero_lambda_squared": [
+      [
+        0.0,
+        0.0
+      ],
+      [
+        -0.12539453270755113,
+        0.0
+      ],
+      [
+        -0.13884342158629964,
+        0.0
+      ]
+    ],
+    "lowest_angular_frequencies": [
+      0.3541109045307009,
+      0.37261699046916746,
+      0.40297755012614894,
+      0.4435095503515645,
+      0.4922390705070908,
+      0.5471216118235124,
+      0.606475505457616,
+      0.6697548911209694
+    ],
+    "frequencies_near_measured_band": [
+      1.3178814019968517,
+      1.3988137719205875,
+      1.4544605025444415,
+      1.5230935348674173
+    ],
+    "continuum_threshold": 0.3547956718402995,
+    "tangent_checks": [
+      {
+        "step": 0.0001,
+        "relative_tangent_error": 3.8987128276749266e-08
+      },
+      {
+        "step": 5e-05,
+        "relative_tangent_error": 9.755561869521729e-09
+      },
+      {
+        "step": 1e-05,
+        "relative_tangent_error": 4.942872173492948e-10
+      }
+    ],
+    "fixed_geometry_comparison": null,
+    "stationary_residual": 6.200595592531499e-14
+  },
+  {
+    "Q": 100,
+    "kappa": 0.03,
+    "dr": 0.075,
+    "L": 30.0,
+    "n": 400,
+    "omega": 0.6452493786339162,
+    "charge_left_null_residual": 2.17931820408652e-14,
+    "largest_real_part_lambda_squared": 1.1514091120777513e-13,
+    "max_absolute_imaginary_part_lambda_squared": 0.0,
+    "positive_lambda_squared": [],
+    "near_zero_lambda_squared": [
+      [
+        1.1514091120777513e-13,
+        0.0
+      ],
+      [
+        -0.12536119404411847,
+        0.0
+      ],
+      [
+        -0.13880900316708006,
+        0.0
+      ]
+    ],
+    "lowest_angular_frequencies": [
+      0.3540638276414557,
+      0.3725708028913163,
+      0.4029342410618045,
+      0.44347317022055527,
+      0.4922163121134603,
+      0.5471221259652128,
+      0.6065101082003638,
+      0.6698306324923586
+    ],
+    "frequencies_near_measured_band": [
+      1.3185719949844552,
+      1.399463680177557,
+      1.455165930932141,
+      1.524250672508443
+    ],
+    "continuum_threshold": 0.3547506213660838,
+    "tangent_checks": [
+      {
+        "step": 0.0001,
+        "relative_tangent_error": 3.762382439012336e-08
+      },
+      {
+        "step": 5e-05,
+        "relative_tangent_error": 9.419054219992475e-09
+      },
+      {
+        "step": 1e-05,
+        "relative_tangent_error": 6.521715905316731e-10
+      }
+    ],
+    "fixed_geometry_comparison": null,
+    "stationary_residual": 1.258437798412615e-13
+  },
+  {
+    "Q": 100,
+    "kappa": 0.03,
+    "dr": 0.1,
+    "L": 40.0,
+    "n": 400,
+    "omega": 0.6452043281597083,
+    "charge_left_null_residual": 9.437803279629301e-15,
+    "largest_real_part_lambda_squared": 8.293834155132548e-14,
+    "max_absolute_imaginary_part_lambda_squared": 0.0,
+    "positive_lambda_squared": [],
+    "near_zero_lambda_squared": [
+      [
+        8.293834155132548e-14,
+        0.0
+      ],
+      [
+        -0.12423697381920297,
+        0.0
+      ],
+      [
+        -0.13138610178387572,
+        0.0
+      ]
+    ],
+    "lowest_angular_frequencies": [
+      0.3524726568390844,
+      0.36247220829171956,
+      0.3791329303591427,
+      0.40207924034982334,
+      0.4306675312226754,
+      0.4641993923138169,
+      0.501932613849559,
+      0.5431230450947684
+    ],
+    "frequencies_near_measured_band": [
+      1.3553778744319125,
+      1.4136734514862346,
+      1.4578074394034608,
+      1.5121192463519786,
+      1.5777413600376575
+    ],
+    "continuum_threshold": 0.3547956718402917,
+    "tangent_checks": [
+      {
+        "step": 0.0001,
+        "relative_tangent_error": 3.89925525439456e-08
+      },
+      {
+        "step": 5e-05,
+        "relative_tangent_error": 9.746530895149433e-09
+      },
+      {
+        "step": 1e-05,
+        "relative_tangent_error": 5.322802443621696e-10
+      }
+    ],
+    "fixed_geometry_comparison": null,
+    "stationary_residual": 5.306866057708248e-14
+  },
+  {
+    "Q": 100,
+    "kappa": 0.03,
+    "dr": 0.1,
+    "L": 60.0,
+    "n": 600,
+    "omega": 0.6452043281597083,
+    "charge_left_null_residual": 9.437803279629301e-15,
+    "largest_real_part_lambda_squared": 4.5897706697436364e-14,
+    "max_absolute_imaginary_part_lambda_squared": 0.0,
+    "positive_lambda_squared": [],
+    "near_zero_lambda_squared": [
+      [
+        4.5897706697436364e-14,
+        0.0
+      ],
+      [
+        -0.12377307184523546,
+        0.0
+      ],
+      [
+        -0.12697176587664744,
+        0.0
+      ]
+    ],
+    "lowest_angular_frequencies": [
+      0.3518139733513089,
+      0.35633097799187685,
+      0.363387521365058,
+      0.37338811233672653,
+      0.38616914141034586,
+      0.40157734743833134,
+      0.41945226849297135,
+      0.43962336193606977
+    ],
+    "frequencies_near_measured_band": [
+      1.3073336598383698,
+      1.3511664638909584,
+      1.3933013334656588,
+      1.4301865392394593,
+      1.4629636004689854,
+      1.5017410698562643,
+      1.5452964723786442,
+      1.5906184396323924
+    ],
+    "continuum_threshold": 0.3547956718402917,
+    "tangent_checks": [
+      {
+        "step": 0.0001,
+        "relative_tangent_error": 3.8992552544033685e-08
+      },
+      {
+        "step": 5e-05,
+        "relative_tangent_error": 9.746530894131884e-09
+      },
+      {
+        "step": 1e-05,
+        "relative_tangent_error": 5.322802477084277e-10
+      }
+    ],
+    "fixed_geometry_comparison": {
+      "lowest_angular_frequencies": [
+        0.3518547960191916,
+        0.35637744403908705,
+        0.36346921757141165,
+        0.37351503361619975,
+        0.38635294441072465,
+        0.4018311897274633,
+        0.4197912168610026,
+        0.4400648768134336
+      ],
+      "largest_real_part_lambda_squared": 6.097588532560036e-13,
+      "max_absolute_imaginary_part_lambda_squared": 0.0
+    },
+    "stationary_residual": 5.306866057708248e-14
+  },
+  {
+    "Q": 500,
+    "kappa": 0.1,
+    "dr": 0.15,
+    "L": 30.0,
+    "n": 200,
+    "omega": 0.36036656596896477,
+    "charge_left_null_residual": 7.33416730046556e-15,
+    "largest_real_part_lambda_squared": 8.526512829121202e-14,
+    "max_absolute_imaginary_part_lambda_squared": 0.0,
+    "positive_lambda_squared": [],
+    "near_zero_lambda_squared": [
+      [
+        8.526512829121202e-14,
+        0.0
+      ],
+      [
+        -0.049148744238019945,
+        0.0
+      ],
+      [
+        -0.2972770195351936,
+        0.0
+      ]
+    ],
+    "lowest_angular_frequencies": [
+      0.22169516061028474,
+      0.5452311615591993,
+      0.5845622951988103,
+      0.6061785640211019,
+      0.6309997610442221,
+      0.6665944451881646,
+      0.7123339963819358,
+      0.766081475366631
+    ],
+    "frequencies_near_measured_band": [
+      1.315831257877494,
+      1.3426772935461597,
+      1.3631211601179152,
+      1.3799512490860246,
+      1.424525611561547,
+      1.4382277776073593,
+      1.47642980576526,
+      1.5131522814667766,
+      1.5341341113196252,
+      1.5849450388266388,
+      1.5988145329904329
+    ],
+    "continuum_threshold": 0.6396334340310352,
+    "tangent_checks": [
+      {
+        "step": 0.0001,
+        "relative_tangent_error": 4.147323953047145e-08
+      },
+      {
+        "step": 5e-05,
+        "relative_tangent_error": 1.0364879944938796e-08
+      },
+      {
+        "step": 1e-05,
+        "relative_tangent_error": 4.450964205735794e-10
+      }
+    ],
+    "fixed_geometry_comparison": null,
+    "stationary_residual": 3.5416114485542494e-14
+  },
+  {
+    "Q": 500,
+    "kappa": 0.1,
+    "dr": 0.1,
+    "L": 30.0,
+    "n": 300,
+    "omega": 0.3603633662873606,
+    "charge_left_null_residual": 8.984198322310354e-15,
+    "largest_real_part_lambda_squared": -2.8421709430404007e-13,
+    "max_absolute_imaginary_part_lambda_squared": 0.0,
+    "positive_lambda_squared": [],
+    "near_zero_lambda_squared": [
+      [
+        -2.8421709430404007e-13,
+        0.0
+      ],
+      [
+        -0.04916748430818777,
+        0.0
+      ],
+      [
+        -0.2971946571276902,
+        0.0
+      ]
+    ],
+    "lowest_angular_frequencies": [
+      0.22173742198417426,
+      0.5451556265211708,
+      0.5845655384739777,
+      0.606212678888715,
+      0.6310267455005357,
+      0.6666072904995367,
+      0.7123564530006377,
+      0.766139968319353
+    ],
+    "frequencies_near_measured_band": [
+      1.3159180572831484,
+      1.342692800984595,
+      1.3651366408527668,
+      1.3801616806452877,
+      1.424594199978881,
+      1.4409247719739267,
+      1.4766124481022305,
+      1.5163580906252139,
+      1.5343872459635413,
+      1.5880096138154924,
+      1.599877343640202
+    ],
+    "continuum_threshold": 0.6396366337126393,
+    "tangent_checks": [
+      {
+        "step": 0.0001,
+        "relative_tangent_error": 4.0630573163445815e-08
+      },
+      {
+        "step": 5e-05,
+        "relative_tangent_error": 1.0159609983643457e-08
+      },
+      {
+        "step": 1e-05,
+        "relative_tangent_error": 5.495243490782207e-10
+      }
+    ],
+    "fixed_geometry_comparison": null,
+    "stationary_residual": 5.490052856771399e-14
+  },
+  {
+    "Q": 500,
+    "kappa": 0.1,
+    "dr": 0.075,
+    "L": 30.0,
+    "n": 400,
+    "omega": 0.3603621396203683,
+    "charge_left_null_residual": 1.2449700604197359e-14,
+    "largest_real_part_lambda_squared": -5.568823031968613e-13,
+    "max_absolute_imaginary_part_lambda_squared": 0.0,
+    "positive_lambda_squared": [],
+    "near_zero_lambda_squared": [
+      [
+        -5.568823031968613e-13,
+        0.0
+      ],
+      [
+        -0.04917395342799535,
+        0.0
+      ],
+      [
+        -0.2971658547694858,
+        0.0
+      ]
+    ],
+    "lowest_angular_frequencies": [
+      0.22175200884771112,
+      0.5451292092426215,
+      0.584566531796852,
+      0.6062246083157846,
+      0.6310363208910174,
+      0.6666118892077525,
+      0.7123643649146534,
+      0.7661604440738901
+    ],
+    "frequencies_near_measured_band": [
+      1.3159532831052607,
+      1.342698545130469,
+      1.3658272985269604,
+      1.3802490414391841,
+      1.4246180276123916,
+      1.4418676587617925,
+      1.4766742661736532,
+      1.5174824709486212,
+      1.5344724555098133,
+      1.588998996580814
+    ],
+    "continuum_threshold": 0.6396378603796318,
+    "tangent_checks": [
+      {
+        "step": 0.0001,
+        "relative_tangent_error": 3.983332153755046e-08
+      },
+      {
+        "step": 5e-05,
+        "relative_tangent_error": 9.961157637685511e-09
+      },
+      {
+        "step": 1e-05,
+        "relative_tangent_error": 6.948166336455823e-10
+      }
+    ],
+    "fixed_geometry_comparison": null,
+    "stationary_residual": 7.593925488436071e-14
+  },
+  {
+    "Q": 500,
+    "kappa": 0.1,
+    "dr": 0.1,
+    "L": 40.0,
+    "n": 400,
+    "omega": 0.3603633662873606,
+    "charge_left_null_residual": 8.984198322310354e-15,
+    "largest_real_part_lambda_squared": -1.8872926668265285e-13,
+    "max_absolute_imaginary_part_lambda_squared": 0.0,
+    "positive_lambda_squared": [],
+    "near_zero_lambda_squared": [
+      [
+        -1.8872926668265285e-13,
+        0.0
+      ],
+      [
+        -0.04916748430894729,
+        0.0
+      ],
+      [
+        -0.2971944879889727,
+        0.0
+      ]
+    ],
+    "lowest_angular_frequencies": [
+      0.22173742198588692,
+      0.5451554713923109,
+      0.5844591021875409,
+      0.6037450656905824,
+      0.6187368759303253,
+      0.6376712709673219,
+      0.6627626738048906,
+      0.6935000031548221
+    ],
+    "frequencies_near_measured_band": [
+      1.3123202003850798,
+      1.3203206248484418,
+      1.3341261467183572,
+      1.3527919210854171,
+      1.3740582610974277,
+      1.379374519003061,
+      1.408535269126215,
+      1.4330155528721469,
+      1.4434541880618899,
+      1.481973374267458,
+      1.491253634212717,
+      1.5237674895290407,
+      1.549214809829287,
+      1.568744711933147
+    ],
+    "continuum_threshold": 0.6396366337126393,
+    "tangent_checks": [
+      {
+        "step": 0.0001,
+        "relative_tangent_error": 4.0627469887227504e-08
+      },
+      {
+        "step": 5e-05,
+        "relative_tangent_error": 1.016113865581261e-08
+      },
+      {
+        "step": 1e-05,
+        "relative_tangent_error": 5.517287196552065e-10
+      }
+    ],
+    "fixed_geometry_comparison": null,
+    "stationary_residual": 5.492828414332962e-14
+  },
+  {
+    "Q": 500,
+    "kappa": 0.1,
+    "dr": 0.1,
+    "L": 60.0,
+    "n": 600,
+    "omega": 0.3603633662873606,
+    "charge_left_null_residual": 8.984198322310353e-15,
+    "largest_real_part_lambda_squared": 3.979039320256561e-13,
+    "max_absolute_imaginary_part_lambda_squared": 0.0,
+    "positive_lambda_squared": [],
+    "near_zero_lambda_squared": [
+      [
+        3.979039320256561e-13,
+        0.0
+      ],
+      [
+        -0.049167484308757725,
+        0.0
+      ],
+      [
+        -0.29719448788643243,
+        0.0
+      ]
+    ],
+    "lowest_angular_frequencies": [
+      0.22173742198545948,
+      0.5451554712982641,
+      0.5844580923502314,
+      0.6035600452441228,
+      0.6154025701483976,
+      0.6240911823895197,
+      0.6343253868020814,
+      0.6474682906078782
+    ],
+    "frequencies_near_measured_band": [
+      1.3121533445390174,
+      1.3183823892906694,
+      1.3322746554867457,
+      1.342013579046976,
+      1.3513873898401054,
+      1.355444457524473,
+      1.365244860936963,
+      1.3807182776552789,
+      1.393865033411937,
+      1.3992525688895017,
+      1.4193595142784163,
+      1.4336189628026654,
+      1.4417616917679887,
+      1.4659050132322975,
+      1.4734281425415936,
+      1.4917095526219528,
+      1.5131507600605258,
+      1.519282217088463,
+      1.5470561905441529,
+      1.5540478515406584,
+      1.5773248427094255,
+      1.5935323029353639
+    ],
+    "continuum_threshold": 0.6396366337126393,
+    "tangent_checks": [
+      {
+        "step": 0.0001,
+        "relative_tangent_error": 4.0627469887227464e-08
+      },
+      {
+        "step": 5e-05,
+        "relative_tangent_error": 1.016113865581187e-08
+      },
+      {
+        "step": 1e-05,
+        "relative_tangent_error": 5.517287195066822e-10
+      }
+    ],
+    "fixed_geometry_comparison": {
+      "lowest_angular_frequencies": [
+        0.2784469284876696,
+        0.5491238660441993,
+        0.5900683243962851,
+        0.6084792227516002,
+        0.6186840187341479,
+        0.6271118343390514,
+        0.637217831801556,
+        0.6495700251685126
+      ],
+      "largest_real_part_lambda_squared": -6.442225225500309e-13,
+      "max_absolute_imaginary_part_lambda_squared": 0.0
+    },
+    "stationary_residual": 5.492828414332962e-14
+  }
+]
