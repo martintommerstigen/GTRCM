@@ -1,0 +1,233 @@
+{
+  "runs": [
+    {
+      "dx": 0.1,
+      "dt": 0.04,
+      "outer_radius": 100.0,
+      "J": 20.0,
+      "infinite_domain_compliance": 0.13029124102715076,
+      "predicted_local_Q": 0.9789865895309344,
+      "predicted_source_energy": 7.513832716712924,
+      "predicted_static_energy": 11.191803449533296,
+      "predicted_radiated_excess_energy": 8.808196550466704,
+      "predicted_q_at_r2": 0.29896590460761674,
+      "sampled_max_relative_energy_error": 0.0009964096668822365,
+      "final_Q_error": -7.801324031220247e-10,
+      "snapshots": [
+        {
+          "t": 0.0,
+          "Q": 0.0,
+          "source_energy": 20.0,
+          "field_energy": 0.0,
+          "total_energy": 20.0,
+          "cycle_turns": 0.0,
+          "radial_canonical_energy_outside_r5": 0.0,
+          "outgoing_kinetic_peak_radius": null,
+          "q_at_r2": 0.0,
+          "q_at_r25": 0.0
+        },
+        {
+          "t": 10.0,
+          "Q": 0.9789869426746545,
+          "source_energy": 7.513830063250556,
+          "field_energy": 12.467581293349731,
+          "total_energy": 19.981411356600287,
+          "cycle_turns": 0.6215020664547081,
+          "radial_canonical_energy_outside_r5": 8.789600237731285,
+          "outgoing_kinetic_peak_radius": 10.100000000000001,
+          "q_at_r2": 0.2989617929970572,
+          "q_at_r25": 6.821489942719341e-181
+        },
+        {
+          "t": 20.0,
+          "Q": 0.978986595339634,
+          "source_energy": 7.513832673067329,
+          "field_energy": 12.467578687959001,
+          "total_energy": 19.981411361026332,
+          "cycle_turns": 1.219433877037983,
+          "radial_canonical_energy_outside_r5": 8.789607501404703,
+          "outgoing_kinetic_peak_radius": 20.0,
+          "q_at_r2": 0.2989642160930522,
+          "q_at_r25": 1.2381835132882843e-22
+        },
+        {
+          "t": 40.0,
+          "Q": 0.978986589911855,
+          "source_energy": 7.513832713850751,
+          "field_energy": 12.467578646905292,
+          "total_energy": 19.98141136075604,
+          "cycle_turns": 2.4152974954412496,
+          "radial_canonical_energy_outside_r5": 8.789607840965488,
+          "outgoing_kinetic_peak_radius": 40.0,
+          "q_at_r2": 0.29896659598037617,
+          "q_at_r25": 0.023915018803083655
+        },
+        {
+          "t": 60.0,
+          "Q": 0.978986588750802,
+          "source_energy": 7.513832722574709,
+          "field_energy": 12.467578638346877,
+          "total_energy": 19.981411360921587,
+          "cycle_turns": 3.611161113886909,
+          "radial_canonical_energy_outside_r5": 8.789607858709523,
+          "outgoing_kinetic_peak_radius": 59.900000000000006,
+          "q_at_r2": 0.2989659255350841,
+          "q_at_r25": 0.023917206835703298
+        }
+      ]
+    },
+    {
+      "dx": 0.05,
+      "dt": 0.02,
+      "outer_radius": 100.0,
+      "J": 20.0,
+      "infinite_domain_compliance": 0.1299535965442644,
+      "predicted_local_Q": 0.9777033795202441,
+      "predicted_source_energy": 7.523480730964009,
+      "predicted_static_energy": 11.201346999173483,
+      "predicted_radiated_excess_energy": 8.798653000826517,
+      "predicted_q_at_r2": 0.299349786897387,
+      "sampled_max_relative_energy_error": 0.0002479946174579695,
+      "final_Q_error": -2.97983859809392e-13,
+      "snapshots": [
+        {
+          "t": 0.0,
+          "Q": 0.0,
+          "source_energy": 20.0,
+          "field_energy": 0.0,
+          "total_energy": 20.0,
+          "cycle_turns": 0.0,
+          "radial_canonical_energy_outside_r5": 0.0,
+          "outgoing_kinetic_peak_radius": null,
+          "q_at_r2": 0.0,
+          "q_at_r25": 0.0
+        },
+        {
+          "t": 10.0,
+          "Q": 0.977703693057927,
+          "source_energy": 7.523478372069662,
+          "field_energy": 12.471876238796362,
+          "total_energy": 19.995354610866023,
+          "cycle_turns": 0.6223114691750863,
+          "radial_canonical_energy_outside_r5": 8.794005955992656,
+          "outgoing_kinetic_peak_radius": 10.15,
+          "q_at_r2": 0.2993504539450967,
+          "q_at_r25": 0.0
+        },
+        {
+          "t": 20.0,
+          "Q": 0.977703379521941,
+          "source_energy": 7.523480730951242,
+          "field_energy": 12.471873879920174,
+          "total_energy": 19.995354610871416,
+          "cycle_turns": 1.2210110434297319,
+          "radial_canonical_energy_outside_r5": 8.79400760977631,
+          "outgoing_kinetic_peak_radius": 20.150000000000002,
+          "q_at_r2": 0.29934985794722097,
+          "q_at_r25": 6.156310647007279e-40
+        },
+        {
+          "t": 40.0,
+          "Q": 0.9777033795151822,
+          "source_energy": 7.523480731002091,
+          "field_energy": 12.471873879864448,
+          "total_energy": 19.99535461086654,
+          "cycle_turns": 2.41841019101926,
+          "radial_canonical_energy_outside_r5": 8.794007611362982,
+          "outgoing_kinetic_peak_radius": 40.1,
+          "q_at_r2": 0.29934981239486314,
+          "q_at_r25": 0.023947878639559602
+        },
+        {
+          "t": 60.0,
+          "Q": 0.9777033795199461,
+          "source_energy": 7.52348073096625,
+          "field_energy": 12.471873879900011,
+          "total_energy": 19.99535461086626,
+          "cycle_turns": 3.61580933860882,
+          "radial_canonical_energy_outside_r5": 8.794007611602936,
+          "outgoing_kinetic_peak_radius": 60.050000000000004,
+          "q_at_r2": 0.29934980858428467,
+          "q_at_r25": 0.023947997940082576
+        }
+      ]
+    },
+    {
+      "dx": 0.025,
+      "dt": 0.01,
+      "outer_radius": 100.0,
+      "J": 20.0,
+      "infinite_domain_compliance": 0.12987315310300265,
+      "predicted_local_Q": 0.9773972900635726,
+      "predicted_source_energy": 7.525783941569486,
+      "predicted_static_energy": 11.20362435661647,
+      "predicted_radiated_excess_energy": 8.79637564338353,
+      "predicted_q_at_r2": 0.29944142873559787,
+      "sampled_max_relative_energy_error": 6.193043154247845e-05,
+      "final_Q_error": -3.952393967665557e-14,
+      "snapshots": [
+        {
+          "t": 0.0,
+          "Q": 0.0,
+          "source_energy": 20.0,
+          "field_energy": 0.0,
+          "total_energy": 20.0,
+          "cycle_turns": 0.0,
+          "radial_canonical_energy_outside_r5": 0.0,
+          "outgoing_kinetic_peak_radius": null,
+          "q_at_r2": 0.0,
+          "q_at_r25": 0.0
+        },
+        {
+          "t": 10.0,
+          "Q": 0.9773975900988465,
+          "source_energy": 7.525781683569178,
+          "field_energy": 12.473057027969565,
+          "total_energy": 19.998838711538745,
+          "cycle_turns": 0.6225046594374318,
+          "radial_canonical_energy_outside_r5": 8.795212957722546,
+          "outgoing_kinetic_peak_radius": 10.175,
+          "q_at_r2": 0.2994421596047958,
+          "q_at_r25": 0.0
+        },
+        {
+          "t": 20.0,
+          "Q": 0.9773972900634929,
+          "source_energy": 7.5257839415700865,
+          "field_energy": 12.473054769968586,
+          "total_energy": 19.998838711538674,
+          "cycle_turns": 1.2213875172018611,
+          "radial_canonical_energy_outside_r5": 8.79521435490836,
+          "outgoing_kinetic_peak_radius": 20.175,
+          "q_at_r2": 0.2994414305324461,
+          "q_at_r25": 2.1382801097743186e-73
+        },
+        {
+          "t": 40.0,
+          "Q": 0.9773972900635408,
+          "source_energy": 7.525783941569726,
+          "field_energy": 12.473054769968915,
+          "total_energy": 19.99883871153864,
+          "cycle_turns": 2.419153232144415,
+          "radial_canonical_energy_outside_r5": 8.79521435492043,
+          "outgoing_kinetic_peak_radius": 40.175000000000004,
+          "q_at_r2": 0.2994414295964052,
+          "q_at_r25": 0.023955310485393413
+        },
+        {
+          "t": 60.0,
+          "Q": 0.977397290063533,
+          "source_energy": 7.525783941569784,
+          "field_energy": 12.47305476996883,
+          "total_energy": 19.998838711538614,
+          "cycle_turns": 3.61691894708647,
+          "radial_canonical_energy_outside_r5": 8.79521435492143,
+          "outgoing_kinetic_peak_radius": 60.175000000000004,
+          "q_at_r2": 0.2994414285079596,
+          "q_at_r25": 0.023955313849817812
+        }
+      ]
+    }
+  ],
+  "limitations": "background, coupling and source core assumed; uniform q shift not a symmetry; finite observation before wall return; local relaxation does not mean global static equilibrium"
+}
