@@ -43,12 +43,12 @@ def dtn(freq,mass,L,R):
     return complex(ans.y[0,-1])
 
 
-def calculation(sol,Q,kappa,dr,L,Rout=2000):
+def calculation(sol,Q,kappa,dr,L,Rout=2000,return_state=False):
     model=Model(kappa,dr,L);ans,fun=model.stationary(sol,Q)
     if max(abs(fun(ans.x)))>2e-8:raise RuntimeError(ans.message)
     z=ans.x;n=model.n;f=z[:n];pi=z[n:2*n];w=z[-1]
     C,D,J,g=matrices(model,z)
-    vals,vecs=eig(C@D)
+    vals,lefts,vecs=eig(C@D,left=True,right=True)
     eligible=np.where((vals.real< -1e-6)&(abs(vals.imag)<1e-7))[0]
     chosen=eligible[np.argmax(vals.real[eligible])]
     Omega=np.sqrt(-vals[chosen].real)
@@ -139,7 +139,7 @@ def calculation(sol,Q,kappa,dr,L,Rout=2000):
         curv.append(dict(step=h,energy_coefficient=float(coeff)))
     energycoef=(4*curv[-1]['energy_coefficient']-curv[-2]['energy_coefficient'])/3
     damping=3*Omega*qflux/(2*energycoef)
-    return dict(Q=Q,kappa=kappa,dr=dr,L=L,omega=float(w),Omega=float(Omega),
+    result=dict(Q=Q,kappa=kappa,dr=dr,L=L,omega=float(w),Omega=float(Omega),
         mode_normalization='max absolute real amplitude displacement = alpha',
         central_mode_amplitude=float(X[0]),second_source_step_difference=float(np.linalg.norm(s2a-s2b)/np.linalg.norm(s2)),
         source_step_checks=third,charge_flux_coefficient=qflux,energy_flux_coefficient=float((w+3*Omega)*qflux),
@@ -151,6 +151,36 @@ def calculation(sol,Q,kappa,dr,L,Rout=2000):
         energy_curvature_checks=curv,excitation_energy_coefficient=float(energycoef),
         amplitude_equation_coefficient=float(damping),
         half_amplitude_time_at_alpha_001=float(15/(4*damping*.01**4)))
+    if return_state:
+        def zero_source(alpha):
+            states=alpha*orbit1
+            residual=np.array([rhs(s)-F0-J@s for s in states])
+            return np.mean(residual,axis=0)/alpha**2
+        zero=(4*zero_source(.002)-zero_source(.004))/3
+        mean_q2=4*np.pi*np.dot(model.weights,X[:n]*X[n:]-Y[:n]*Y[n:])
+        ell=8*np.pi*np.r_[model.weights*pi,model.weights*f]
+        carrier_direction=np.r_[-f,pi]
+        aug=np.block([[D,carrier_direction[:,None]],[ell[None,:],np.zeros((1,1))]])
+        static=dense_solve(aug,np.r_[-zero[2*n:],-mean_q2])
+        x0=static[:-1];w2=static[-1]
+        z0=np.r_[x0,np.zeros(2*n)]
+        def fundamental_source(alpha):
+            states=alpha*orbit1+alpha**2*(z0+np.real(np.exp(2j*angles[:,None])*v2[None,:]))
+            residual=np.array([rhs(s)-F0-J@s for s in states])
+            return 2*np.mean(residual*np.exp(-1j*angles[:,None]),axis=0)/alpha**3
+        one=(4*fundamental_source(.002)-fundamental_source(.004))/3
+        lx=lefts[:,chosen].conj()
+        ly=(lx@C)/(1j*Omega)
+        left=np.r_[lx,ly]
+        Lwv=np.r_[v1[2*n:3*n],-v1[3*n:],-v1[:n],v1[n:2*n]]
+        Omega2=(left@(one+w2*Lwv))/(1j*(left@v1))
+        result['carrier_shift_coefficient']=float(w2)
+        result['mode_shift_coefficient_real']=float(Omega2.real)
+        result['mode_shift_coefficient_imag']=float(Omega2.imag)
+        result['static_equation_residual']=float(np.linalg.norm(aug@static-np.r_[-zero[2*n:],-mean_q2]))
+        return result,dict(model=model,f=f,pi=pi,omega=w,Omega=Omega,
+              v1=v1,v2=v2,v3=v3,z0=z0,omega2=w2,Omega2=Omega2.real)
+    return result
 
 
 def main():
