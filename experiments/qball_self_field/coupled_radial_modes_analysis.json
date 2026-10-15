@@ -1,0 +1,40 @@
+{
+  "Q": 500,
+  "kappa": 0.1,
+  "dr": 0.1,
+  "L": 60,
+  "full_lowest_frequency": 0.22173742198545948,
+  "fixed_geometry_lowest_frequency": 0.2784469284876696,
+  "relative_frequency_shift": -0.20366360947206996,
+  "radial_cycles_per_phase_cycle": 0.615316213381806,
+  "harmonics": [
+    {
+      "n": 1,
+      "upper_sideband_frequency": 0.5821007882728201,
+      "propagates_at_infinity": false,
+      "wave_number": null
+    },
+    {
+      "n": 2,
+      "upper_sideband_frequency": 0.8038382102582795,
+      "propagates_at_infinity": false,
+      "wave_number": null
+    },
+    {
+      "n": 3,
+      "upper_sideband_frequency": 1.025575632243739,
+      "propagates_at_infinity": true,
+      "wave_number": 0.22760794681237512
+    },
+    {
+      "n": 4,
+      "upper_sideband_frequency": 1.2473130542291986,
+      "propagates_at_infinity": true,
+      "wave_number": 0.7455131489454574
+    }
+  ],
+  "radiation_threshold": 0.6396366337126393,
+  "max_stationary_residual": 1.258437798412615e-13,
+  "largest_real_part_lambda_squared": 3.979039320256561e-13,
+  "max_imaginary_part_lambda_squared": 0.0
+}
