@@ -13,7 +13,7 @@ from coupled_radial_modes import Model
 from third_harmonic import calculation
 
 
-def evolve(state,alpha,T=400,L=240,step_factor=.2):
+def evolve(state,alpha,T=400,L=240,step_factor=.2,record_flux=False):
     inner=state['model'];dr=inner.dr;model=Model(inner.kappa,dr,L)
     n=model.n;ni=inner.n
     correction=alpha*state['v1'].real+alpha**2*(state['z0']+state['v2'].real)
@@ -35,7 +35,16 @@ def evolve(state,alpha,T=400,L=240,step_factor=.2):
         g=model.geometry(psi,mom)
         q=8*np.pi*np.dot(model.weights,np.imag(psi.conj()*mom))
         mass=8*np.pi/inner.kappa*np.exp(-g['I'][-1])*g['acc'][-1]
-        rows.append([t]+[z for j in indices for z in [psi[j].real,psi[j].imag]])
+        record_row=[t]+[z for j in indices for z in [psi[j].real,psi[j].imag]]
+        if record_flux:
+            ids=np.array(indices[1:])
+            uf=(psi[ids]+psi[ids+1])/2
+            du=(psi[ids+1]-psi[ids])/dr
+            bf=(g['B'][ids]+g['B'][ids+1])/2
+            record_row.extend([x for u in uf for x in [u.real,u.imag]])
+            record_row.extend([x for u in du for x in [u.real,u.imag]])
+            record_row.extend(bf.tolist())
+        rows.append(record_row)
         qs.append(q);ms.append(mass)
     record(0);start=time.monotonic()
     for it in range(steps):
@@ -49,12 +58,13 @@ def evolve(state,alpha,T=400,L=240,step_factor=.2):
        max_relative_mass_drift=float(max(abs(np.array(ms)/ms[0]-1))))
 
 
-def analyse(data,state,alpha):
+def analyse(data,state,alpha,windows=None):
     t=data[:,0];signals=data[:,1::2]+1j*data[:,2::2]
     harmonics=np.arange(-4,5)
     predicted=np.array([state['omega']+alpha**2*state['omega2'],state['Omega']+alpha**2*state['Omega2']])
     out=[]
-    for lo,hi in [(100,200),(200,300),(300,400),(200,400)]:
+    if windows is None:windows=[(100,200),(200,300),(300,400),(200,400)]
+    for lo,hi in windows:
         use=(t>=lo)&(t<=hi);tt=t[use];ss=signals[use]
         def fit(freq,signal):
             A=np.exp(1j*tt[:,None]*(freq[0]+freq[1]*harmonics[None,:]))
