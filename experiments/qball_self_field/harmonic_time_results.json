@@ -1,0 +1,1502 @@
+[
+  {
+    "alpha": 0.02,
+    "dr": 0.1,
+    "dt": 0.02,
+    "T": 400,
+    "L": 240,
+    "seconds": 18.848289453000007,
+    "probe_radii": [
+      0.05,
+      15.05,
+      20.05,
+      25.05
+    ],
+    "max_relative_charge_drift": 2.0309232073856265e-10,
+    "max_relative_mass_drift": 7.50951510264386e-06,
+    "harmonic_fits": [
+      {
+        "window": [
+          100,
+          200
+        ],
+        "omega_fit": 0.36032164448113424,
+        "Omega_fit": 0.2216490346626996,
+        "omega_predicted": 0.36032167692816414,
+        "Omega_predicted": 0.22164926671686122,
+        "centre_rms_residual": 1.0745269993607273e-05,
+        "probe_rms_residual": [
+          1.0487845077209198e-07,
+          7.538454747295646e-08,
+          4.0403297579384466e-08
+        ],
+        "upper_third_coefficient": [
+          [
+            -0.07387728377145454,
+            -0.009453260575651476
+          ],
+          [
+            0.03295266115218894,
+            0.04706541301223576
+          ],
+          [
+            0.021814717954014396,
+            -0.04302170363203769
+          ]
+        ],
+        "expected_upper_third_coefficient": [
+          [
+            -0.07226947715633183,
+            -0.0071878420692581164
+          ],
+          [
+            0.034404593537059915,
+            0.04575980258576451
+          ],
+          [
+            0.019733005543840405,
+            -0.04315882402893004
+          ]
+        ],
+        "measured_to_expected_magnitude": [
+          1.025522495154441,
+          1.003562597057894,
+          1.0164435780764065
+        ],
+        "measured_to_expected_phase": [
+          0.028134492973577105,
+          0.033861306652076095,
+          0.04044164751436955
+        ]
+      },
+      {
+        "window": [
+          200,
+          300
+        ],
+        "omega_fit": 0.36032164697852564,
+        "Omega_fit": 0.22164852165633744,
+        "omega_predicted": 0.36032167692816414,
+        "Omega_predicted": 0.22164926671686122,
+        "centre_rms_residual": 1.0183245242574338e-05,
+        "probe_rms_residual": [
+          1.245378136414797e-07,
+          5.5509821799815914e-08,
+          3.529150775008663e-08
+        ],
+        "upper_third_coefficient": [
+          [
+            -0.07350052528992161,
+            -0.004865293717998259
+          ],
+          [
+            0.0347217951368962,
+            0.047151038039196645
+          ],
+          [
+            0.019537710640706064,
+            -0.04262030942219111
+          ]
+        ],
+        "expected_upper_third_coefficient": [
+          [
+            -0.07226947715633183,
+            -0.0071878420692581164
+          ],
+          [
+            0.034404593537059915,
+            0.04575980258576451
+          ],
+          [
+            0.019733005543840405,
+            -0.04315882402893004
+          ]
+        ],
+        "measured_to_expected_magnitude": [
+          1.0142556431528034,
+          1.0228035538445708,
+          0.9879691751580585
+        ],
+        "measured_to_expected_phase": [
+          -0.03303529949371066,
+          0.009948270892963974,
+          0.0009877897611466587
+        ]
+      },
+      {
+        "window": [
+          300,
+          400
+        ],
+        "omega_fit": 0.36032168297696937,
+        "Omega_fit": 0.2216490153097945,
+        "omega_predicted": 0.36032167692816414,
+        "Omega_predicted": 0.22164926671686122,
+        "centre_rms_residual": 9.644678718581913e-06,
+        "probe_rms_residual": [
+          9.64985327494184e-08,
+          4.08080385962879e-08,
+          2.5388792000055633e-08
+        ],
+        "upper_third_coefficient": [
+          [
+            -0.06894077678664717,
+            -0.006264780074381391
+          ],
+          [
+            0.034302925358491505,
+            0.04566470780574219
+          ],
+          [
+            0.020565198894490662,
+            -0.042100613453857225
+          ]
+        ],
+        "expected_upper_third_coefficient": [
+          [
+            -0.07226947715633183,
+            -0.0071878420692581164
+          ],
+          [
+            0.034404593537059915,
+            0.04575980258576451
+          ],
+          [
+            0.019733005543840405,
+            -0.04315882402893004
+          ]
+        ],
+        "measured_to_expected_magnitude": [
+          0.9531682181341483,
+          0.9976052617706259,
+          0.9873343920544143
+        ],
+        "measured_to_expected_phase": [
+          -0.00850986151497813,
+          0.00042223507963823164,
+          0.02554666942601681
+        ]
+      },
+      {
+        "window": [
+          200,
+          400
+        ],
+        "omega_fit": 0.3603216640012213,
+        "Omega_fit": 0.22164916280264763,
+        "omega_predicted": 0.36032167692816414,
+        "Omega_predicted": 0.22164926671686122,
+        "centre_rms_residual": 1.0874379970492996e-05,
+        "probe_rms_residual": [
+          1.1375591743181318e-07,
+          5.0024263923589e-08,
+          3.1826304404598854e-08
+        ],
+        "upper_third_coefficient": [
+          [
+            -0.0712830948097974,
+            -0.0056268306978285165
+          ],
+          [
+            0.034492754909384436,
+            0.04629901653088992
+          ],
+          [
+            0.020091882579769474,
+            -0.042394038830553406
+          ]
+        ],
+        "expected_upper_third_coefficient": [
+          [
+            -0.07226947715633183,
+            -0.0071878420692581164
+          ],
+          [
+            0.034404593537059915,
+            0.04575980258576451
+          ],
+          [
+            0.019733005543840405,
+            -0.04315882402893004
+          ]
+        ],
+        "measured_to_expected_magnitude": [
+          0.9845618177482132,
+          1.0084632226405252,
+          0.9885814314202636
+        ],
+        "measured_to_expected_phase": [
+          -0.020359814714813185,
+          0.0043920089294350265,
+          0.013735955284157502
+        ]
+      }
+    ],
+    "perturbative_preparation": {
+      "Q": 500,
+      "kappa": 0.1,
+      "dr": 0.1,
+      "L": 30,
+      "omega": 0.3603633662873606,
+      "Omega": 0.22173742198429922,
+      "mode_normalization": "max absolute real amplitude displacement = alpha",
+      "central_mode_amplitude": 0.226490430928181,
+      "second_source_step_difference": 3.1976861260063064e-05,
+      "source_step_checks": [
+        {
+          "source_step": 0.004,
+          "source_norm": 17.08706469160733,
+          "upper_amplitude_real": -0.040455862168735694,
+          "upper_amplitude_imag": -0.004355457741283876,
+          "outgoing_charge_coefficient": 12.926403775224445,
+          "outgoing_energy_coefficient": 13.257004724368672
+        },
+        {
+          "source_step": 0.002,
+          "source_norm": 17.08665954304607,
+          "upper_amplitude_real": -0.04045236664140027,
+          "upper_amplitude_imag": -0.0043550761565292586,
+          "outgoing_charge_coefficient": 12.924169741581116,
+          "outgoing_energy_coefficient": 13.254713553902468
+        },
+        {
+          "source_step": 0.001,
+          "source_norm": 17.086556163900056,
+          "upper_amplitude_real": -0.04045166735253851,
+          "upper_amplitude_imag": -0.0043549927033953535,
+          "outgoing_charge_coefficient": 12.923722356897814,
+          "outgoing_energy_coefficient": 13.254254727073036
+        }
+      ],
+      "charge_flux_coefficient": 12.923425106604032,
+      "energy_flux_coefficient": 13.253949874415058,
+      "farther_exterior_charge_coefficient": 12.9230790040842,
+      "exterior_relative_change": -2.6781021051136555e-05,
+      "direct_cubic_only_charge_coefficient": 1237.6996602623503,
+      "full_to_direct_cubic_flux_ratio": 0.010441487156799174,
+      "exterior_flux_max_relative_drift": 3.0077133006400913e-09,
+      "largest_response_relative_residual": 3.2059070543090475e-13,
+      "energy_curvature_checks": [
+        {
+          "step": 0.002,
+          "energy_coefficient": 75.57999470009236
+        },
+        {
+          "step": 0.001,
+          "energy_coefficient": 75.578373667895
+        },
+        {
+          "step": 0.0005,
+          "energy_coefficient": 75.57796811852313
+        }
+      ],
+      "excitation_energy_coefficient": 75.57783293539917,
+      "amplitude_equation_coefficient": 0.0568739573836739,
+      "half_amplitude_time_at_alpha_001": 6593527464.077022,
+      "carrier_shift_coefficient": -0.10422339799111278,
+      "mode_shift_coefficient_real": -0.2203881685949531,
+      "mode_shift_coefficient_imag": 6.814647981666447e-08,
+      "static_equation_residual": 3.2248227868451454e-13
+    }
+  },
+  {
+    "alpha": 0.04,
+    "dr": 0.1,
+    "dt": 0.02,
+    "T": 400,
+    "L": 240,
+    "seconds": 18.610961936000024,
+    "probe_radii": [
+      0.05,
+      15.05,
+      20.05,
+      25.05
+    ],
+    "max_relative_charge_drift": 2.238847995883475e-10,
+    "max_relative_mass_drift": 1.5258270494422632e-05,
+    "harmonic_fits": [
+      {
+        "window": [
+          100,
+          200
+        ],
+        "omega_fit": 0.36019630540340064,
+        "Omega_fit": 0.2213836035269484,
+        "omega_predicted": 0.3601966088505748,
+        "Omega_predicted": 0.2213848009145473,
+        "centre_rms_residual": 6.529069373589218e-05,
+        "probe_rms_residual": [
+          9.618356546581266e-07,
+          7.11331321397503e-07,
+          3.821334198691511e-07
+        ],
+        "upper_third_coefficient": [
+          [
+            -0.07310786471347352,
+            -0.011045338213128732
+          ],
+          [
+            0.030977938649432588,
+            0.04791088675008283
+          ],
+          [
+            0.023807319633558484,
+            -0.041823108951708245
+          ]
+        ],
+        "expected_upper_third_coefficient": [
+          [
+            -0.07226947715633183,
+            -0.0071878420692581164
+          ],
+          [
+            0.034404593537059915,
+            0.04575980258576451
+          ],
+          [
+            0.019733005543840405,
+            -0.04315882402893004
+          ]
+        ],
+        "measured_to_expected_magnitude": [
+          1.0180581509392728,
+          0.9965541080477913,
+          1.0140844654742605
+        ],
+        "measured_to_expected_phase": [
+          0.05081584355957304,
+          0.07072217178824192,
+          0.08865305004660783
+        ]
+      },
+      {
+        "window": [
+          200,
+          300
+        ],
+        "omega_fit": 0.3601963562870633,
+        "Omega_fit": 0.22138187423302208,
+        "omega_predicted": 0.3601966088505748,
+        "Omega_predicted": 0.2213848009145473,
+        "centre_rms_residual": 5.759068711599443e-05,
+        "probe_rms_residual": [
+          1.1083860966171552e-06,
+          5.051889329181055e-07,
+          3.37166256909055e-07
+        ],
+        "upper_third_coefficient": [
+          [
+            -0.0739481871001826,
+            -0.0058776470731953705
+          ],
+          [
+            0.0332769040781561,
+            0.04793689656561553
+          ],
+          [
+            0.02096379424061932,
+            -0.04178615062484974
+          ]
+        ],
+        "expected_upper_third_coefficient": [
+          [
+            -0.07226947715633183,
+            -0.0071878420692581164
+          ],
+          [
+            0.034404593537059915,
+            0.04575980258576451
+          ],
+          [
+            0.019733005543840405,
+            -0.04315882402893004
+          ]
+        ],
+        "measured_to_expected_magnitude": [
+          1.0214160339209142,
+          1.0192888035354706,
+          0.9851223847644749
+        ],
+        "measured_to_expected_phase": [
+          -0.01981630685032912,
+          0.037875048644658245,
+          0.03616015871921372
+        ]
+      },
+      {
+        "window": [
+          300,
+          400
+        ],
+        "omega_fit": 0.3601965638122769,
+        "Omega_fit": 0.22138358555707577,
+        "omega_predicted": 0.3601966088505748,
+        "Omega_predicted": 0.2213848009145473,
+        "centre_rms_residual": 5.328817935714253e-05,
+        "probe_rms_residual": [
+          8.529698637643796e-07,
+          3.58386935352492e-07,
+          2.2380637950862765e-07
+        ],
+        "upper_third_coefficient": [
+          [
+            -0.06843946422885779,
+            -0.00628777985038933
+          ],
+          [
+            0.033010409206009325,
+            0.04618685565506233
+          ],
+          [
+            0.02205065198960309,
+            -0.04067747488751591
+          ]
+        ],
+        "expected_upper_third_coefficient": [
+          [
+            -0.07226947715633183,
+            -0.0071878420692581164
+          ],
+          [
+            0.034404593537059915,
+            0.04575980258576451
+          ],
+          [
+            0.019733005543840405,
+            -0.04315882402893004
+          ]
+        ],
+        "measured_to_expected_magnitude": [
+          0.9463230143800627,
+          0.9916169485528439,
+          0.975002015177288
+        ],
+        "measured_to_expected_phase": [
+          -0.007516467195765778,
+          0.024151993275176857,
+          0.06790573584798032
+        ]
+      },
+      {
+        "window": [
+          200,
+          400
+        ],
+        "omega_fit": 0.36019643759613423,
+        "Omega_fit": 0.2213841677907908,
+        "omega_predicted": 0.3601966088505748,
+        "Omega_predicted": 0.2213848009145473,
+        "centre_rms_residual": 5.987076228970018e-05,
+        "probe_rms_residual": [
+          1.007167114831853e-06,
+          4.447782999456428e-07,
+          2.934427489753114e-07
+        ],
+        "upper_third_coefficient": [
+          [
+            -0.07118723331824062,
+            -0.00605514955464145
+          ],
+          [
+            0.03317014345709423,
+            0.04695717026850248
+          ],
+          [
+            0.02148951638087689,
+            -0.04127980273859186
+          ]
+        ],
+        "expected_upper_third_coefficient": [
+          [
+            -0.07226947715633183,
+            -0.0071878420692581164
+          ],
+          [
+            0.034404593537059915,
+            0.04575980258576451
+          ],
+          [
+            0.019733005543840405,
+            -0.04315882402893004
+          ]
+        ],
+        "measured_to_expected_magnitude": [
+          0.9837282646899195,
+          1.0042013232971099,
+          0.980663114478903
+        ],
+        "measured_to_expected_phase": [
+          -0.014277637978674419,
+          0.029682599491206038,
+          0.051136739623024924
+        ]
+      }
+    ],
+    "perturbative_preparation": {
+      "Q": 500,
+      "kappa": 0.1,
+      "dr": 0.1,
+      "L": 30,
+      "omega": 0.3603633662873606,
+      "Omega": 0.22173742198429922,
+      "mode_normalization": "max absolute real amplitude displacement = alpha",
+      "central_mode_amplitude": 0.226490430928181,
+      "second_source_step_difference": 3.1976861260063064e-05,
+      "source_step_checks": [
+        {
+          "source_step": 0.004,
+          "source_norm": 17.08706469160733,
+          "upper_amplitude_real": -0.040455862168735694,
+          "upper_amplitude_imag": -0.004355457741283876,
+          "outgoing_charge_coefficient": 12.926403775224445,
+          "outgoing_energy_coefficient": 13.257004724368672
+        },
+        {
+          "source_step": 0.002,
+          "source_norm": 17.08665954304607,
+          "upper_amplitude_real": -0.04045236664140027,
+          "upper_amplitude_imag": -0.0043550761565292586,
+          "outgoing_charge_coefficient": 12.924169741581116,
+          "outgoing_energy_coefficient": 13.254713553902468
+        },
+        {
+          "source_step": 0.001,
+          "source_norm": 17.086556163900056,
+          "upper_amplitude_real": -0.04045166735253851,
+          "upper_amplitude_imag": -0.0043549927033953535,
+          "outgoing_charge_coefficient": 12.923722356897814,
+          "outgoing_energy_coefficient": 13.254254727073036
+        }
+      ],
+      "charge_flux_coefficient": 12.923425106604032,
+      "energy_flux_coefficient": 13.253949874415058,
+      "farther_exterior_charge_coefficient": 12.9230790040842,
+      "exterior_relative_change": -2.6781021051136555e-05,
+      "direct_cubic_only_charge_coefficient": 1237.6996602623503,
+      "full_to_direct_cubic_flux_ratio": 0.010441487156799174,
+      "exterior_flux_max_relative_drift": 3.0077133006400913e-09,
+      "largest_response_relative_residual": 3.2059070543090475e-13,
+      "energy_curvature_checks": [
+        {
+          "step": 0.002,
+          "energy_coefficient": 75.57999470009236
+        },
+        {
+          "step": 0.001,
+          "energy_coefficient": 75.578373667895
+        },
+        {
+          "step": 0.0005,
+          "energy_coefficient": 75.57796811852313
+        }
+      ],
+      "excitation_energy_coefficient": 75.57783293539917,
+      "amplitude_equation_coefficient": 0.0568739573836739,
+      "half_amplitude_time_at_alpha_001": 6593527464.077022,
+      "carrier_shift_coefficient": -0.10422339799111278,
+      "mode_shift_coefficient_real": -0.2203881685949531,
+      "mode_shift_coefficient_imag": 6.814647981666447e-08,
+      "static_equation_residual": 3.2248227868451454e-13
+    }
+  },
+  {
+    "alpha": 0.01,
+    "dr": 0.1,
+    "dt": 0.02,
+    "T": 400,
+    "L": 240,
+    "seconds": 19.515049207000004,
+    "probe_radii": [
+      0.05,
+      15.05,
+      20.05,
+      25.05
+    ],
+    "max_relative_charge_drift": 1.933151416722012e-10,
+    "max_relative_mass_drift": 3.742081757796001e-06,
+    "harmonic_fits": [
+      {
+        "window": [
+          100,
+          200
+        ],
+        "omega_fit": 0.3603529404697255,
+        "Omega_fit": 0.22171533343116034,
+        "omega_predicted": 0.3603529439475615,
+        "Omega_predicted": 0.22171538316743972,
+        "centre_rms_residual": 1.4987408162462077e-06,
+        "probe_rms_residual": [
+          1.218859822074984e-08,
+          8.455670776936377e-09,
+          4.550852228683728e-09
+        ],
+        "upper_third_coefficient": [
+          [
+            -0.07406314363358832,
+            -0.008668454288670234
+          ],
+          [
+            0.033679388917889706,
+            0.046558089031001754
+          ],
+          [
+            0.02108348694810169,
+            -0.04322502888635641
+          ]
+        ],
+        "expected_upper_third_coefficient": [
+          [
+            -0.07226947715633183,
+            -0.0071878420692581164
+          ],
+          [
+            0.034404593537059915,
+            0.04575980258576451
+          ],
+          [
+            0.019733005543840405,
+            -0.04315882402893004
+          ]
+        ],
+        "measured_to_expected_magnitude": [
+          1.0267487683180003,
+          1.0037033328748188,
+          1.0134177314442698
+        ],
+        "measured_to_expected_phase": [
+          0.017378443192857064,
+          0.01843694472204175,
+          0.02496817037292724
+        ]
+      },
+      {
+        "window": [
+          200,
+          300
+        ],
+        "omega_fit": 0.3603529406355099,
+        "Omega_fit": 0.2217151910174268,
+        "omega_predicted": 0.3603529439475615,
+        "Omega_predicted": 0.22171538316743972,
+        "centre_rms_residual": 1.4434002755907914e-06,
+        "probe_rms_residual": [
+          1.4565189418240306e-08,
+          6.3911252693312425e-09,
+          3.8597903440193275e-09
+        ],
+        "upper_third_coefficient": [
+          [
+            -0.07301217253998252,
+            -0.00487801918047213
+          ],
+          [
+            0.034780563288319515,
+            0.046972941006966966
+          ],
+          [
+            0.019400157594473385,
+            -0.04271248664751908
+          ]
+        ],
+        "expected_upper_third_coefficient": [
+          [
+            -0.07226947715633183,
+            -0.0071878420692581164
+          ],
+          [
+            0.034404593537059915,
+            0.04575980258576451
+          ],
+          [
+            0.019733005543840405,
+            -0.04315882402893004
+          ]
+        ],
+        "measured_to_expected_magnitude": [
+          1.0075578800916025,
+          1.020910804746292,
+          0.988533000588869
+        ],
+        "measured_to_expected_phase": [
+          -0.03242097568482437,
+          0.007331793121790141,
+          -0.0024964632029333424
+        ]
+      },
+      {
+        "window": [
+          300,
+          400
+        ],
+        "omega_fit": 0.360352945719886,
+        "Omega_fit": 0.2217153211619135,
+        "omega_predicted": 0.3603529439475615,
+        "Omega_predicted": 0.22171538316743972,
+        "centre_rms_residual": 1.3889176743421887e-06,
+        "probe_rms_residual": [
+          1.1381880868762592e-08,
+          4.6378146950981455e-09,
+          2.8350634697317154e-09
+        ],
+        "upper_third_coefficient": [
+          [
+            -0.06949168283870849,
+            -0.0064028259521294465
+          ],
+          [
+            0.03480103588504062,
+            0.04579846296946401
+          ],
+          [
+            0.020091698472205665,
+            -0.04267855908056449
+          ]
+        ],
+        "expected_upper_third_coefficient": [
+          [
+            -0.07226947715633183,
+            -0.0071878420692581164
+          ],
+          [
+            0.034404593537059915,
+            0.04575980258576451
+          ],
+          [
+            0.019733005543840405,
+            -0.04315882402893004
+          ]
+        ],
+        "measured_to_expected_magnitude": [
+          0.960895383511026,
+          1.0047142029425744,
+          0.9940008902600685
+        ],
+        "measured_to_expected_phase": [
+          -0.0072542667280311906,
+          -0.005104967365196115,
+          0.011149263595299967
+        ]
+      },
+      {
+        "window": [
+          200,
+          400
+        ],
+        "omega_fit": 0.3603529431437923,
+        "Omega_fit": 0.22171536132016875,
+        "omega_predicted": 0.3603529439475615,
+        "Omega_predicted": 0.22171538316743972,
+        "centre_rms_residual": 1.5587262816574775e-06,
+        "probe_rms_residual": [
+          1.3336785565238575e-08,
+          5.7792537637332e-09,
+          3.53888094503715e-09
+        ],
+        "upper_third_coefficient": [
+          [
+            -0.07134434649647216,
+            -0.005719988758473624
+          ],
+          [
+            0.03475959710571464,
+            0.04626691762125419
+          ],
+          [
+            0.01980854211512677,
+            -0.04272522633585695
+          ]
+        ],
+        "expected_upper_third_coefficient": [
+          [
+            -0.07226947715633183,
+            -0.0071878420692581164
+          ],
+          [
+            0.034404593537059915,
+            0.04575980258576451
+          ],
+          [
+            0.019733005543840405,
+            -0.04315882402893004
+          ]
+        ],
+        "measured_to_expected_magnitude": [
+          0.985504271146735,
+          1.0108064043576754,
+          0.9923662574433494
+        ],
+        "measured_to_expected_phase": [
+          -0.019129618065681205,
+          0.0003628655316171737,
+          0.00528721454898736
+        ]
+      }
+    ],
+    "perturbative_preparation": {
+      "Q": 500,
+      "kappa": 0.1,
+      "dr": 0.1,
+      "L": 30,
+      "omega": 0.3603633662873606,
+      "Omega": 0.22173742198429922,
+      "mode_normalization": "max absolute real amplitude displacement = alpha",
+      "central_mode_amplitude": 0.226490430928181,
+      "second_source_step_difference": 3.1976861260063064e-05,
+      "source_step_checks": [
+        {
+          "source_step": 0.004,
+          "source_norm": 17.08706469160733,
+          "upper_amplitude_real": -0.040455862168735694,
+          "upper_amplitude_imag": -0.004355457741283876,
+          "outgoing_charge_coefficient": 12.926403775224445,
+          "outgoing_energy_coefficient": 13.257004724368672
+        },
+        {
+          "source_step": 0.002,
+          "source_norm": 17.08665954304607,
+          "upper_amplitude_real": -0.04045236664140027,
+          "upper_amplitude_imag": -0.0043550761565292586,
+          "outgoing_charge_coefficient": 12.924169741581116,
+          "outgoing_energy_coefficient": 13.254713553902468
+        },
+        {
+          "source_step": 0.001,
+          "source_norm": 17.086556163900056,
+          "upper_amplitude_real": -0.04045166735253851,
+          "upper_amplitude_imag": -0.0043549927033953535,
+          "outgoing_charge_coefficient": 12.923722356897814,
+          "outgoing_energy_coefficient": 13.254254727073036
+        }
+      ],
+      "charge_flux_coefficient": 12.923425106604032,
+      "energy_flux_coefficient": 13.253949874415058,
+      "farther_exterior_charge_coefficient": 12.9230790040842,
+      "exterior_relative_change": -2.6781021051136555e-05,
+      "direct_cubic_only_charge_coefficient": 1237.6996602623503,
+      "full_to_direct_cubic_flux_ratio": 0.010441487156799174,
+      "exterior_flux_max_relative_drift": 3.0077133006400913e-09,
+      "largest_response_relative_residual": 3.2059070543090475e-13,
+      "energy_curvature_checks": [
+        {
+          "step": 0.002,
+          "energy_coefficient": 75.57999470009236
+        },
+        {
+          "step": 0.001,
+          "energy_coefficient": 75.578373667895
+        },
+        {
+          "step": 0.0005,
+          "energy_coefficient": 75.57796811852313
+        }
+      ],
+      "excitation_energy_coefficient": 75.57783293539917,
+      "amplitude_equation_coefficient": 0.0568739573836739,
+      "half_amplitude_time_at_alpha_001": 6593527464.077022,
+      "carrier_shift_coefficient": -0.10422339799111278,
+      "mode_shift_coefficient_real": -0.2203881685949531,
+      "mode_shift_coefficient_imag": 6.814647981666447e-08,
+      "static_equation_residual": 3.2248227868451454e-13
+    }
+  },
+  {
+    "alpha": 0.02,
+    "dr": 0.075,
+    "dt": 0.01499981250234372,
+    "T": 400,
+    "L": 240,
+    "seconds": 30.89160736900004,
+    "probe_radii": [
+      0.0375,
+      15.0375,
+      19.9875,
+      25.0125
+    ],
+    "max_relative_charge_drift": 4.968703226637672e-11,
+    "max_relative_mass_drift": 4.226563300235853e-06,
+    "harmonic_fits": [
+      {
+        "window": [
+          100,
+          200
+        ],
+        "omega_fit": 0.36032037536841827,
+        "Omega_fit": 0.22166350424399414,
+        "omega_predicted": 0.36032040759487033,
+        "Omega_predicted": 0.22166378933839892,
+        "centre_rms_residual": 1.0772368921770679e-05,
+        "probe_rms_residual": [
+          1.0505779987004223e-07,
+          7.623026902344227e-08,
+          4.105267447007761e-08
+        ],
+        "upper_third_coefficient": [
+          [
+            -0.07383920244368641,
+            -0.009854453704481653
+          ],
+          [
+            0.031786124999443034,
+            0.04803997082702179
+          ],
+          [
+            0.02237691073729629,
+            -0.042778910828381846
+          ]
+        ],
+        "expected_upper_third_coefficient": [
+          [
+            -0.072273044463219,
+            -0.007608717584311286
+          ],
+          [
+            0.0332966002869757,
+            0.046756554028795076
+          ],
+          [
+            0.020302748600821055,
+            -0.04296099696569998
+          ]
+        ],
+        "measured_to_expected_magnitude": [
+          1.0250634947362394,
+          1.0035383146767016,
+          1.0160181586954387
+        ],
+        "measured_to_expected_phase": [
+          0.02778328829691598,
+          0.03429014131190124,
+          0.04046627313528569
+        ]
+      },
+      {
+        "window": [
+          200,
+          300
+        ],
+        "omega_fit": 0.3603203768337448,
+        "Omega_fit": 0.2216629984887621,
+        "omega_predicted": 0.36032040759487033,
+        "Omega_predicted": 0.22166378933839892,
+        "centre_rms_residual": 1.0188310412039105e-05,
+        "probe_rms_residual": [
+          1.2524508785789086e-07,
+          5.629766104635477e-08,
+          3.562560894765774e-08
+        ],
+        "upper_third_coefficient": [
+          [
+            -0.07347900835904295,
+            -0.005300006409045649
+          ],
+          [
+            0.03360481391010512,
+            0.0482265267614803
+          ],
+          [
+            0.02012398802448395,
+            -0.04244339096004929
+          ]
+        ],
+        "expected_upper_third_coefficient": [
+          [
+            -0.072273044463219,
+            -0.007608717584311286
+          ],
+          [
+            0.0332966002869757,
+            0.046756554028795076
+          ],
+          [
+            0.020302748600821055,
+            -0.04296099696569998
+          ]
+        ],
+        "measured_to_expected_magnitude": [
+          1.0137252843403748,
+          1.0240285080220706,
+          0.9885446680886959
+        ],
+        "measured_to_expected_phase": [
+          -0.032886184854237624,
+          0.010235506367816423,
+          0.001267523518468526
+        ]
+      },
+      {
+        "window": [
+          300,
+          400
+        ],
+        "omega_fit": 0.36032041143406696,
+        "Omega_fit": 0.22166361420280015,
+        "omega_predicted": 0.36032040759487033,
+        "Omega_predicted": 0.22166378933839892,
+        "centre_rms_residual": 9.638506917871326e-06,
+        "probe_rms_residual": [
+          9.704068559495963e-08,
+          4.1227737722594764e-08,
+          2.587630762005907e-08
+        ],
+        "upper_third_coefficient": [
+          [
+            -0.06898403968861992,
+            -0.006636952018551615
+          ],
+          [
+            0.033251051547927464,
+            0.046569983505424635
+          ],
+          [
+            0.021100653304769738,
+            -0.0419145255191396
+          ]
+        ],
+        "expected_upper_third_coefficient": [
+          [
+            -0.072273044463219,
+            -0.007608717584311286
+          ],
+          [
+            0.0332966002869757,
+            0.046756554028795076
+          ],
+          [
+            0.020302748600821055,
+            -0.04296099696569998
+          ]
+        ],
+        "measured_to_expected_magnitude": [
+          0.9536292104801222,
+          0.9968928751758275,
+          0.987569424231121
+        ],
+        "measured_to_expected_phase": [
+          -0.008976264962191066,
+          -0.0012429097305210928,
+          0.024904118793117054
+        ]
+      },
+      {
+        "window": [
+          200,
+          400
+        ],
+        "omega_fit": 0.36032039444102465,
+        "Omega_fit": 0.2216636802038235,
+        "omega_predicted": 0.36032040759487033,
+        "Omega_predicted": 0.22166378933839892,
+        "centre_rms_residual": 1.0862991228433291e-05,
+        "probe_rms_residual": [
+          1.1432730309158274e-07,
+          5.072611275944132e-08,
+          3.2197504521263866e-08
+        ],
+        "upper_third_coefficient": [
+          [
+            -0.07128469003551574,
+            -0.006042796369353789
+          ],
+          [
+            0.033413690941833156,
+            0.04729579411281059
+          ],
+          [
+            0.02065240996739373,
+            -0.042205487444263806
+          ]
+        ],
+        "expected_upper_third_coefficient": [
+          [
+            -0.072273044463219,
+            -0.007608717584311286
+          ],
+          [
+            0.0332966002869757,
+            0.046756554028795076
+          ],
+          [
+            0.020302748600821055,
+            -0.04296099696569998
+          ]
+        ],
+        "measured_to_expected_magnitude": [
+          0.9844219022210065,
+          1.008842665225484,
+          0.9888602287183794
+        ],
+        "measured_to_expected_phase": [
+          -0.020323291014073055,
+          0.0037545826106768006,
+          0.013598646543538852
+        ]
+      }
+    ],
+    "perturbative_preparation": {
+      "Q": 500,
+      "kappa": 0.1,
+      "dr": 0.075,
+      "L": 30,
+      "omega": 0.3603621396203683,
+      "Omega": 0.2217520088504747,
+      "mode_normalization": "max absolute real amplitude displacement = alpha",
+      "central_mode_amplitude": 0.22667230567139499,
+      "second_source_step_difference": 3.1976562049061196e-05,
+      "source_step_checks": [
+        {
+          "source_step": 0.004,
+          "source_norm": 19.737474443423228,
+          "upper_amplitude_real": -0.04046915661585763,
+          "upper_amplitude_imag": -0.004233681932076404,
+          "outgoing_charge_coefficient": 12.932240685320005,
+          "outgoing_energy_coefficient": 13.263540976170146
+        },
+        {
+          "source_step": 0.002,
+          "source_norm": 19.737005246730973,
+          "upper_amplitude_real": -0.04046557860784753,
+          "upper_amplitude_imag": -0.004233321727572793,
+          "outgoing_charge_coefficient": 12.929954957651454,
+          "outgoing_energy_coefficient": 13.261196692350358
+        },
+        {
+          "source_step": 0.001,
+          "source_norm": 19.73688340607941,
+          "upper_amplitude_real": -0.040464730266595014,
+          "upper_amplitude_imag": -0.004233408511232823,
+          "outgoing_charge_coefficient": 12.929424431151947,
+          "outgoing_energy_coefficient": 13.260652574734829
+        }
+      ],
+      "charge_flux_coefficient": 12.929193093321496,
+      "energy_flux_coefficient": 13.260415310453395,
+      "farther_exterior_charge_coefficient": 12.928930382711604,
+      "exterior_relative_change": -2.0319180632166756e-05,
+      "direct_cubic_only_charge_coefficient": 1238.4738370781693,
+      "full_to_direct_cubic_flux_ratio": 0.010439617460005688,
+      "exterior_flux_max_relative_drift": 3.01208602504488e-09,
+      "largest_response_relative_residual": 5.171180087890482e-13,
+      "energy_curvature_checks": [
+        {
+          "step": 0.002,
+          "energy_coefficient": 76.24241109027707
+        },
+        {
+          "step": 0.001,
+          "energy_coefficient": 76.24079310630805
+        },
+        {
+          "step": 0.0005,
+          "energy_coefficient": 76.2403888074914
+        }
+      ],
+      "excitation_energy_coefficient": 76.24025404121919,
+      "amplitude_equation_coefficient": 0.05640867630850845,
+      "half_amplitude_time_at_alpha_001": 6647913486.731411,
+      "carrier_shift_coefficient": -0.10433006374490424,
+      "mode_shift_coefficient_real": -0.22054878018943727,
+      "mode_shift_coefficient_imag": 3.778483726372112e-08,
+      "static_equation_residual": 9.159508205468807e-13
+    }
+  },
+  {
+    "alpha": 0.02,
+    "dr": 0.1,
+    "dt": 0.01,
+    "T": 400,
+    "L": 240,
+    "seconds": 38.26380614699997,
+    "probe_radii": [
+      0.05,
+      15.05,
+      20.05,
+      25.05
+    ],
+    "max_relative_charge_drift": 6.942113550678641e-12,
+    "max_relative_mass_drift": 7.509593413335125e-06,
+    "harmonic_fits": [
+      {
+        "window": [
+          100,
+          200
+        ],
+        "omega_fit": 0.3603216443643205,
+        "Omega_fit": 0.2216490347634601,
+        "omega_predicted": 0.36032167692816414,
+        "Omega_predicted": 0.22164926671686122,
+        "centre_rms_residual": 1.0745430375042697e-05,
+        "probe_rms_residual": [
+          1.048768892056507e-07,
+          7.53836897382226e-08,
+          4.0403444261473364e-08
+        ],
+        "upper_third_coefficient": [
+          [
+            -0.07387723796802531,
+            -0.009453283162607486
+          ],
+          [
+            0.03295266903513993,
+            0.04706543603537142
+          ],
+          [
+            0.02181472869610098,
+            -0.04302169148418761
+          ]
+        ],
+        "expected_upper_third_coefficient": [
+          [
+            -0.07226947715633183,
+            -0.0071878420692581164
+          ],
+          [
+            0.034404593537059915,
+            0.04575980258576451
+          ],
+          [
+            0.019733005543840405,
+            -0.04315882402893004
+          ]
+        ],
+        "measured_to_expected_magnitude": [
+          1.025521909054001,
+          1.0035630054586255,
+          1.016443452138473
+        ],
+        "measured_to_expected_phase": [
+          0.028134871840284226,
+          0.03386142408783749,
+          0.04044196002977588
+        ]
+      },
+      {
+        "window": [
+          200,
+          300
+        ],
+        "omega_fit": 0.3603216468549849,
+        "Omega_fit": 0.22164852175320376,
+        "omega_predicted": 0.36032167692816414,
+        "Omega_predicted": 0.22164926671686122,
+        "centre_rms_residual": 1.0183413392302214e-05,
+        "probe_rms_residual": [
+          1.2453507804972715e-07,
+          5.550918048621506e-08,
+          3.529149905202773e-08
+        ],
+        "upper_third_coefficient": [
+          [
+            -0.07350053125706654,
+            -0.004865359129858964
+          ],
+          [
+            0.03472181898173481,
+            0.04715101847683732
+          ],
+          [
+            0.01953770239407406,
+            -0.042620327642099075
+          ]
+        ],
+        "expected_upper_third_coefficient": [
+          [
+            -0.07226947715633183,
+            -0.0071878420692581164
+          ],
+          [
+            0.034404593537059915,
+            0.04575980258576451
+          ],
+          [
+            0.019733005543840405,
+            -0.04315882402893004
+          ]
+        ],
+        "measured_to_expected_magnitude": [
+          1.0142557846249307,
+          1.0228035256706915,
+          0.9879694517527094
+        ],
+        "measured_to_expected_phase": [
+          -0.03303441877586339,
+          0.009947744896451359,
+          0.0009874679319482654
+        ]
+      },
+      {
+        "window": [
+          300,
+          400
+        ],
+        "omega_fit": 0.36032168285001337,
+        "Omega_fit": 0.22164901534086734,
+        "omega_predicted": 0.36032167692816414,
+        "Omega_predicted": 0.22164926671686122,
+        "centre_rms_residual": 9.644814880436665e-06,
+        "probe_rms_residual": [
+          9.649657068925561e-08,
+          4.080800079368769e-08,
+          2.5389164787875977e-08
+        ],
+        "upper_third_coefficient": [
+          [
+            -0.06894081115940695,
+            -0.006264792455669156
+          ],
+          [
+            0.0343028862958639,
+            0.04566470347306864
+          ],
+          [
+            0.02056519701063467,
+            -0.04210060649656135
+          ]
+        ],
+        "expected_upper_third_coefficient": [
+          [
+            -0.07226947715633183,
+            -0.0071878420692581164
+          ],
+          [
+            0.034404593537059915,
+            0.04575980258576451
+          ],
+          [
+            0.019733005543840405,
+            -0.04315882402893004
+          ]
+        ],
+        "measured_to_expected_magnitude": [
+          0.9531687049045316,
+          0.9976047914609418,
+          0.9873342429019132
+        ],
+        "measured_to_expected_phase": [
+          -0.008509728329026956,
+          0.0004227363619226573,
+          0.025546698471752376
+        ]
+      },
+      {
+        "window": [
+          200,
+          400
+        ],
+        "omega_fit": 0.36032166387734527,
+        "Omega_fit": 0.22164916281414362,
+        "omega_predicted": 0.36032167692816414,
+        "Omega_predicted": 0.22164926671686122,
+        "centre_rms_residual": 1.0874546622496671e-05,
+        "probe_rms_residual": [
+          1.1375356610391959e-07,
+          5.002391781011033e-08,
+          3.182648688689125e-08
+        ],
+        "upper_third_coefficient": [
+          [
+            -0.07128311848643613,
+            -0.005626870000529308
+          ],
+          [
+            0.034492745457968994,
+            0.04629900488462179
+          ],
+          [
+            0.02009188133146433,
+            -0.04239404374886002
+          ]
+        ],
+        "expected_upper_third_coefficient": [
+          [
+            -0.07226947715633183,
+            -0.0071878420692581164
+          ],
+          [
+            0.034404593537059915,
+            0.04575980258576451
+          ],
+          [
+            0.019733005543840405,
+            -0.04315882402893004
+          ]
+        ],
+        "measured_to_expected_magnitude": [
+          0.9845621853301245,
+          1.0084629608801712,
+          0.9885815138085909
+        ],
+        "measured_to_expected_phase": [
+          -0.02035929282480858,
+          0.004392019693197178,
+          0.01373588634141392
+        ]
+      }
+    ],
+    "perturbative_preparation": {
+      "Q": 500,
+      "kappa": 0.1,
+      "dr": 0.1,
+      "L": 30,
+      "omega": 0.3603633662873606,
+      "Omega": 0.22173742198429922,
+      "mode_normalization": "max absolute real amplitude displacement = alpha",
+      "central_mode_amplitude": 0.226490430928181,
+      "second_source_step_difference": 3.1976861260063064e-05,
+      "source_step_checks": [
+        {
+          "source_step": 0.004,
+          "source_norm": 17.08706469160733,
+          "upper_amplitude_real": -0.040455862168735694,
+          "upper_amplitude_imag": -0.004355457741283876,
+          "outgoing_charge_coefficient": 12.926403775224445,
+          "outgoing_energy_coefficient": 13.257004724368672
+        },
+        {
+          "source_step": 0.002,
+          "source_norm": 17.08665954304607,
+          "upper_amplitude_real": -0.04045236664140027,
+          "upper_amplitude_imag": -0.0043550761565292586,
+          "outgoing_charge_coefficient": 12.924169741581116,
+          "outgoing_energy_coefficient": 13.254713553902468
+        },
+        {
+          "source_step": 0.001,
+          "source_norm": 17.086556163900056,
+          "upper_amplitude_real": -0.04045166735253851,
+          "upper_amplitude_imag": -0.0043549927033953535,
+          "outgoing_charge_coefficient": 12.923722356897814,
+          "outgoing_energy_coefficient": 13.254254727073036
+        }
+      ],
+      "charge_flux_coefficient": 12.923425106604032,
+      "energy_flux_coefficient": 13.253949874415058,
+      "farther_exterior_charge_coefficient": 12.9230790040842,
+      "exterior_relative_change": -2.6781021051136555e-05,
+      "direct_cubic_only_charge_coefficient": 1237.6996602623503,
+      "full_to_direct_cubic_flux_ratio": 0.010441487156799174,
+      "exterior_flux_max_relative_drift": 3.0077133006400913e-09,
+      "largest_response_relative_residual": 3.2059070543090475e-13,
+      "energy_curvature_checks": [
+        {
+          "step": 0.002,
+          "energy_coefficient": 75.57999470009236
+        },
+        {
+          "step": 0.001,
+          "energy_coefficient": 75.578373667895
+        },
+        {
+          "step": 0.0005,
+          "energy_coefficient": 75.57796811852313
+        }
+      ],
+      "excitation_energy_coefficient": 75.57783293539917,
+      "amplitude_equation_coefficient": 0.0568739573836739,
+      "half_amplitude_time_at_alpha_001": 6593527464.077022,
+      "carrier_shift_coefficient": -0.10422339799111278,
+      "mode_shift_coefficient_real": -0.2203881685949531,
+      "mode_shift_coefficient_imag": 6.814647981666447e-08,
+      "static_equation_residual": 3.2248227868451454e-13
+    }
+  }
+]
