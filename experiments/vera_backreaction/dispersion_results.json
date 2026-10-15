@@ -1,0 +1,69 @@
+{
+  "rows": [
+    {
+      "N": 32,
+      "k": 0.19634954084936207,
+      "lambda_1": 0.038429439193539104,
+      "conserved_unscreened_speed": 0.1957195266528374,
+      "conserved_screened_speed": 1.0173974135794583,
+      "projected_unscreened_speed": 0.9983943930356184,
+      "crossover_speed": 0.8893637763947034
+    },
+    {
+      "N": 64,
+      "k": 0.09817477042468103,
+      "lambda_1": 0.009630546655606228,
+      "conserved_unscreened_speed": 0.09809594271467854,
+      "conserved_screened_speed": 1.004400259615813,
+      "projected_unscreened_speed": 0.9995984531496791,
+      "crossover_speed": 0.7001399324777655
+    },
+    {
+      "N": 128,
+      "k": 0.04908738521234052,
+      "lambda_1": 0.0024090875896552147,
+      "conserved_unscreened_speed": 0.04907752937407578,
+      "conserved_screened_speed": 1.0011033025622582,
+      "projected_unscreened_speed": 0.9998996042161418,
+      "crossover_speed": 0.44056781436918957
+    },
+    {
+      "N": 256,
+      "k": 0.02454369260617026,
+      "lambda_1": 0.0006023626075915597,
+      "conserved_unscreened_speed": 0.024542460552171616,
+      "conserved_screened_speed": 1.000276028891046,
+      "projected_unscreened_speed": 0.9999749004870501,
+      "crossover_speed": 0.23835088837996476
+    },
+    {
+      "N": 512,
+      "k": 0.01227184630308513,
+      "lambda_1": 0.00015059632171091815,
+      "conserved_unscreened_speed": 0.01227169229401597,
+      "conserved_screened_speed": 1.0000690199400162,
+      "projected_unscreened_speed": 0.9999937250863254,
+      "crossover_speed": 0.12180319453504253
+    }
+  ],
+  "screening_length": 1.0390434606175136,
+  "projector_remote_entry": -0.03125,
+  "polynomial_checks": [
+    {
+      "kinetic_power": 1,
+      "measured_exponent": 1.999986420772875,
+      "expected": 2
+    },
+    {
+      "kinetic_power": 2,
+      "measured_exponent": 2.999979631159312,
+      "expected": 3
+    },
+    {
+      "kinetic_power": 3,
+      "measured_exponent": 3.99997284154575,
+      "expected": 4
+    }
+  ],
+  "assumptions": "homogeneous fixed graph, canonical one-scalar quadratic H, kinetic f(L), finite-degree size-independent polynomial, conserved q sum, static Hessian kappa L"
+}
