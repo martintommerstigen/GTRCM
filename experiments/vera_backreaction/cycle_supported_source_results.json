@@ -1,0 +1,77 @@
+{
+  "N": 32,
+  "chi": 1.5449218750000022,
+  "lambda_eff": 0.8764062499999998,
+  "Omega": 1.3698197874173084,
+  "angular_momentum": 1.3698197874173084,
+  "z0": 0.3089843750000005,
+  "nonzero_source": [
+    [
+      0,
+      0.18750000000000022
+    ],
+    [
+      1,
+      -0.1875000000000004
+    ]
+  ],
+  "fixed_J_effective_radial_curvature": 9.2584375,
+  "runs": [
+    {
+      "radial_perturbation": 0.0,
+      "energy_max_absolute_error": 5.773159728050814e-15,
+      "angular_momentum_max_error": 4.440892098500626e-15,
+      "radius_range": [
+        0.9999999999999983,
+        1.0000000000000018
+      ],
+      "net_source_max_error": 2.801578413702554e-17,
+      "positive_source_node_range": [
+        0.1874999999999987,
+        0.18750000000000053
+      ],
+      "phi_max_deviation_from_stationary": 3.1225022567582528e-15,
+      "exact_cycle_max_error": 3.858025010572419e-14
+    },
+    {
+      "radial_perturbation": 0.01,
+      "energy_max_absolute_error": 7.993605777301127e-15,
+      "angular_momentum_max_error": 5.773159728050814e-15,
+      "radius_range": [
+        0.9900726720093883,
+        1.01
+      ],
+      "net_source_max_error": 2.8663594935085523e-17,
+      "positive_source_node_range": [
+        0.18705956004187158,
+        0.18799447412473944
+      ],
+      "phi_max_deviation_from_stationary": 0.0001960227651003621
+    }
+  ],
+  "critical_h_for_positive_quartic": 0.5688945076278219,
+  "status": "exact initialized rotating solution and finite-time perturbation; local stationary dipole, not monopole or generated physical mass",
+  "fixed_amplitude_two_edge_interactions_3D": [
+    {
+      "separation": 2,
+      "Pcut_axial": -0.027832126931285936,
+      "Pcut_transverse": 0.013914156117010142,
+      "cross_energy_axial": 0.0006262228559539337,
+      "cross_energy_transverse": -0.0003130685126327282
+    },
+    {
+      "separation": 4,
+      "Pcut_axial": -0.0030697869399573287,
+      "Pcut_transverse": 0.0015329861213458397,
+      "cross_energy_axial": 6.90702061490399e-05,
+      "cross_energy_transverse": -3.4492187730281395e-05
+    },
+    {
+      "separation": 8,
+      "Pcut_axial": -0.0003260082490930301,
+      "Pcut_transverse": 0.00016109677591370167,
+      "cross_energy_axial": 7.3351856045931776e-06,
+      "cross_energy_transverse": -3.624677458058288e-06
+    }
+  ]
+}
