@@ -1,0 +1,252 @@
+[
+  {
+    "check": "background",
+    "branch": -1,
+    "omega": 0.7,
+    "y": 0.1427922118166097,
+    "f": 0.37787856755392957,
+    "mu2": -0.8976623054671232,
+    "gap_squared": 1.0623376945328764,
+    "sound_speed_squared": -0.8449877191469111,
+    "density": 0.1748926424276051,
+    "pressure": -0.03495627484732759,
+    "charge_density": 0.19990909654325356
+  },
+  {
+    "branch": -1,
+    "omega": 0.7,
+    "f": 0.37787856755392957,
+    "mu2": -0.8976623054671232,
+    "H": 1.0623376945328764,
+    "k": 0.5882608645334607,
+    "points": 64,
+    "dt": 0.002,
+    "T": 12.0,
+    "analytic_mode_rate": 0.3205936805239727,
+    "low_omega_squared": -0.10278030799190707,
+    "max_relative_energy_drift": 6.661338147750939e-16,
+    "max_relative_charge_drift": 8.881784197001252e-16,
+    "initial_amplitude": 1.0000000000005496e-05,
+    "final_amplitude": 0.00046858098420170366,
+    "fitted_growth_rate": 0.32059367262017147,
+    "analytic_amplification": 46.85811313611718,
+    "measured_amplification": 46.858098420170364,
+    "snapshots": [
+      {
+        "t": 0.0,
+        "amplitude": 1.0000000000005496e-05,
+        "phase_component": -1.0000000000000003e-05
+      },
+      {
+        "t": 2.0,
+        "amplitude": 1.8987340248723734e-05,
+        "phase_component": -1.8987340272966497e-05
+      },
+      {
+        "t": 4.0,
+        "amplitude": 3.605190893886301e-05,
+        "phase_component": -3.60519093814225e-05
+      },
+      {
+        "t": 6.0,
+        "amplitude": 6.845298568614597e-05,
+        "phase_component": -6.845298862681423e-05
+      },
+      {
+        "t": 8.0,
+        "amplitude": 0.0001299740108043,
+        "phase_component": -0.00012997402879601336
+      },
+      {
+        "t": 10.0,
+        "amplitude": 0.00024678606141638514,
+        "phase_component": -0.00024678618308724554
+      },
+      {
+        "t": 12.0,
+        "amplitude": 0.00046858098420170366,
+        "phase_component": -0.00046858180900301706
+      }
+    ]
+  },
+  {
+    "branch": -1,
+    "omega": 0.7,
+    "f": 0.37787856755392957,
+    "mu2": -0.8976623054671232,
+    "H": 1.0623376945328764,
+    "k": 0.5882608645334607,
+    "points": 128,
+    "dt": 0.001,
+    "T": 12.0,
+    "analytic_mode_rate": 0.3205936805239727,
+    "low_omega_squared": -0.10278030799190707,
+    "max_relative_energy_drift": 6.661338147750939e-16,
+    "max_relative_charge_drift": 6.661338147750939e-16,
+    "initial_amplitude": 9.999999999995154e-06,
+    "final_amplitude": 0.00046858098419801125,
+    "fitted_growth_rate": 0.320593672620046,
+    "analytic_amplification": 46.85811313611718,
+    "measured_amplification": 46.858098419801124,
+    "snapshots": [
+      {
+        "t": 0.0,
+        "amplitude": 9.999999999995154e-06,
+        "phase_component": -1e-05
+      },
+      {
+        "t": 2.0,
+        "amplitude": 1.8987340248778675e-05,
+        "phase_component": -1.8987340272821055e-05
+      },
+      {
+        "t": 4.0,
+        "amplitude": 3.605190893843816e-05,
+        "phase_component": -3.60519093813933e-05
+      },
+      {
+        "t": 6.0,
+        "amplitude": 6.84529856855694e-05,
+        "phase_component": -6.845298862612556e-05
+      },
+      {
+        "t": 8.0,
+        "amplitude": 0.0001299740108033462,
+        "phase_component": -0.00012997402879507097
+      },
+      {
+        "t": 10.0,
+        "amplitude": 0.00024678606141419657,
+        "phase_component": -0.0002467861830851263
+      },
+      {
+        "t": 12.0,
+        "amplitude": 0.00046858098419801125,
+        "phase_component": -0.00046858180899866236
+      }
+    ]
+  },
+  {
+    "check": "background",
+    "branch": 1,
+    "omega": 0.7,
+    "y": 1.1905411215167236,
+    "f": 1.0911192059150658,
+    "mu2": 7.484328972133789,
+    "gap_squared": 9.444328972133789,
+    "sound_speed_squared": 0.7924680508500785,
+    "density": 0.6265888390538763,
+    "pressure": 0.5401414600325127,
+    "charge_density": 1.666757570123413
+  },
+  {
+    "branch": 1,
+    "omega": 0.7,
+    "f": 1.0911192059150658,
+    "mu2": 7.484328972133789,
+    "H": 9.444328972133789,
+    "k": 0.5882608645334607,
+    "points": 64,
+    "dt": 0.002,
+    "T": 12.0,
+    "analytic_mode_rate": 0.5241871762423678,
+    "low_omega_squared": 0.2747721957369471,
+    "max_relative_energy_drift": 2.4424906541753444e-15,
+    "max_relative_charge_drift": 1.3322676295501878e-15,
+    "initial_amplitude": 1.0000000000020973e-05,
+    "final_amplitude": 9.999750723857249e-06,
+    "max_amplitude_error_over_initial": 1.0058628311103738e-08,
+    "snapshots": [
+      {
+        "t": 0.0,
+        "amplitude": 1.0000000000020973e-05,
+        "phase_component": 0.0
+      },
+      {
+        "t": 2.0,
+        "amplitude": 4.989805160238025e-06,
+        "phase_component": 8.922370842259533e-05
+      },
+      {
+        "t": 4.0,
+        "amplitude": -5.020368975875233e-06,
+        "phase_component": 8.904178384095933e-05
+      },
+      {
+        "t": 6.0,
+        "amplitude": -9.999937668164512e-06,
+        "phase_component": -3.6347821870981273e-07
+      },
+      {
+        "t": 8.0,
+        "amplitude": -4.959179129050168e-06,
+        "phase_component": -8.940452093801943e-05
+      },
+      {
+        "t": 10.0,
+        "amplitude": 5.050870242898538e-06,
+        "phase_component": -8.885874946122013e-05
+      },
+      {
+        "t": 12.0,
+        "amplitude": 9.999750723857249e-06,
+        "phase_component": 7.269519076150104e-07
+      }
+    ]
+  },
+  {
+    "branch": 1,
+    "omega": 0.7,
+    "f": 1.0911192059150658,
+    "mu2": 7.484328972133789,
+    "H": 9.444328972133789,
+    "k": 0.5882608645334607,
+    "points": 128,
+    "dt": 0.001,
+    "T": 12.0,
+    "analytic_mode_rate": 0.5241871762423678,
+    "low_omega_squared": 0.2747721957369471,
+    "max_relative_energy_drift": 1.1102230246251565e-15,
+    "max_relative_charge_drift": 5.551115123125783e-16,
+    "initial_amplitude": 1.0000000000017184e-05,
+    "final_amplitude": 9.999750723511105e-06,
+    "max_amplitude_error_over_initial": 1.003092059284963e-08,
+    "snapshots": [
+      {
+        "t": 0.0,
+        "amplitude": 1.0000000000017184e-05,
+        "phase_component": 0.0
+      },
+      {
+        "t": 2.0,
+        "amplitude": 4.989805160625368e-06,
+        "phase_component": 8.92237084230449e-05
+      },
+      {
+        "t": 4.0,
+        "amplitude": -5.020368976248221e-06,
+        "phase_component": 8.904178384145667e-05
+      },
+      {
+        "t": 6.0,
+        "amplitude": -9.99993766847952e-06,
+        "phase_component": -3.6347821839243033e-07
+      },
+      {
+        "t": 8.0,
+        "amplitude": -4.959179129119208e-06,
+        "phase_component": -8.940452093949712e-05
+      },
+      {
+        "t": 10.0,
+        "amplitude": 5.050870242899595e-06,
+        "phase_component": -8.885874946340812e-05
+      },
+      {
+        "t": 12.0,
+        "amplitude": 9.999750723511105e-06,
+        "phase_component": 7.269519057624676e-07
+      }
+    ]
+  }
+]
