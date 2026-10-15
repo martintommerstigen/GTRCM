@@ -1,0 +1,181 @@
+{
+  "runs": [
+    {
+      "dr": 0.1,
+      "fit_window": [
+        20,
+        90
+      ],
+      "fitted_decay_rate": 0.03373385204568065,
+      "relative_rms_envelope_fit_error": 0.043816158639640244,
+      "angular_frequency_from_peak_times": 1.4420425295166261,
+      "excess_initial_mass": 0.0013053141488796882,
+      "excess_outer_energy": 0.0020849805783882402,
+      "excess_outer_charge": 0.001481666161822659,
+      "radiated_excitation_energy": 0.0011288506847650518,
+      "excitation_energy_remaining_or_numerical_difference": 0.00017646346411463645,
+      "background_phase_frequency": 0.6453072346742487,
+      "amplitude_cycles_per_phase_cycle": 2.234660409850464,
+      "phase_cycles_per_decay_efold": 3.044533309516273,
+      "amplitude_factor_per_phase_cycle": 0.7200334815846605,
+      "snapshots": [
+        {
+          "time": 0.0,
+          "central_amplitude_difference": 2.4401769493920256e-07,
+          "excess_outer_energy": 9.663381206337363e-12,
+          "excess_outer_charge": 5.7980287238024175e-12
+        },
+        {
+          "time": 20.0,
+          "central_amplitude_difference": -0.00039981179672987643,
+          "excess_outer_energy": 2.6057501116838466e-06,
+          "excess_outer_charge": -1.7901834326039534e-07
+        },
+        {
+          "time": 40.0,
+          "central_amplitude_difference": 8.259631547957724e-05,
+          "excess_outer_energy": 0.0014963636604932162,
+          "excess_outer_charge": 0.0010195428000798756
+        },
+        {
+          "time": 60.0,
+          "central_amplitude_difference": 4.69930836504151e-05,
+          "excess_outer_energy": 0.001979814837412164,
+          "excess_outer_charge": 0.0013992802685720562
+        },
+        {
+          "time": 80.0,
+          "central_amplitude_difference": -5.413660756548033e-05,
+          "excess_outer_energy": 0.002063485945328125,
+          "excess_outer_charge": 0.001464379808993499
+        },
+        {
+          "time": 100.0,
+          "central_amplitude_difference": 3.33230898135195e-05,
+          "excess_outer_energy": 0.0020849805783882402,
+          "excess_outer_charge": 0.001481666161822659
+        }
+      ]
+    },
+    {
+      "dr": 0.05,
+      "fit_window": [
+        20,
+        90
+      ],
+      "fitted_decay_rate": 0.03425076678404524,
+      "relative_rms_envelope_fit_error": 0.04526459074187022,
+      "angular_frequency_from_peak_times": 1.4420425295166261,
+      "excess_initial_mass": 0.0010865958036845313,
+      "excess_outer_energy": 0.0018976057959037007,
+      "excess_outer_charge": 0.0013349851579107508,
+      "radiated_excitation_energy": 0.0010361302152968213,
+      "excitation_energy_remaining_or_numerical_difference": 5.0465588387710054e-05,
+      "background_phase_frequency": 0.6453072346742487,
+      "amplitude_cycles_per_phase_cycle": 2.234660409850464,
+      "phase_cycles_per_decay_efold": 2.9985850202690965,
+      "amplitude_factor_per_phase_cycle": 0.7164186132471213,
+      "snapshots": [
+        {
+          "time": 0.0,
+          "central_amplitude_difference": 6.093448257082912e-08,
+          "excess_outer_energy": 9.677592061052565e-12,
+          "excess_outer_charge": 5.8264504332328215e-12
+        },
+        {
+          "time": 20.0,
+          "central_amplitude_difference": -0.00039319973877338654,
+          "excess_outer_energy": 1.5741054255613562e-06,
+          "excess_outer_charge": -4.5738616449853e-08
+        },
+        {
+          "time": 40.0,
+          "central_amplitude_difference": 7.787770400069505e-05,
+          "excess_outer_energy": 0.0013886628617285623,
+          "excess_outer_charge": 0.0009388184540171096
+        },
+        {
+          "time": 60.0,
+          "central_amplitude_difference": 4.8343039082521244e-05,
+          "excess_outer_energy": 0.0018054076824682852,
+          "excess_outer_charge": 0.0012632639959377912
+        },
+        {
+          "time": 80.0,
+          "central_amplitude_difference": -5.301798777423983e-05,
+          "excess_outer_energy": 0.0018788930012050287,
+          "excess_outer_charge": 0.001319998748897433
+        },
+        {
+          "time": 100.0,
+          "central_amplitude_difference": 3.171840075877341e-05,
+          "excess_outer_energy": 0.0018976057959037007,
+          "excess_outer_charge": 0.0013349851579107508
+        }
+      ]
+    },
+    {
+      "dr": 0.025,
+      "fit_window": [
+        20,
+        90
+      ],
+      "fitted_decay_rate": 0.03438255942746232,
+      "relative_rms_envelope_fit_error": 0.045623814518175876,
+      "angular_frequency_from_peak_times": 1.4420425295166261,
+      "excess_initial_mass": 0.0010317736378340214,
+      "excess_outer_energy": 0.001850693416841409,
+      "excess_outer_charge": 0.0012983135483892738,
+      "radiated_excitation_energy": 0.001012882291166556,
+      "excitation_energy_remaining_or_numerical_difference": 1.8891346667465397e-05,
+      "background_phase_frequency": 0.6453072346742487,
+      "amplitude_cycles_per_phase_cycle": 2.234660409850464,
+      "phase_cycles_per_decay_efold": 2.9870910694721564,
+      "amplitude_factor_per_phase_cycle": 0.7154998729959047,
+      "snapshots": [
+        {
+          "time": 0.0,
+          "central_amplitude_difference": 1.5229277394723795e-08,
+          "excess_outer_energy": 9.663381206337363e-12,
+          "excess_outer_charge": 5.8264504332328215e-12
+        },
+        {
+          "time": 20.0,
+          "central_amplitude_difference": -0.00039155001358848196,
+          "excess_outer_energy": 1.2184555089334026e-06,
+          "excess_outer_charge": -9.93436799490155e-09
+        },
+        {
+          "time": 40.0,
+          "central_amplitude_difference": 7.672546954973214e-05,
+          "excess_outer_energy": 0.0013614977835487707,
+          "excess_outer_charge": 0.0009185064579639857
+        },
+        {
+          "time": 60.0,
+          "central_amplitude_difference": 4.865590274660825e-05,
+          "excess_outer_energy": 0.0017616818127947909,
+          "excess_outer_charge": 0.0012292238259021815
+        },
+        {
+          "time": 80.0,
+          "central_amplitude_difference": -5.2730109084908605e-05,
+          "excess_outer_energy": 0.0018326631403908777,
+          "excess_outer_charge": 0.001283895390471912
+        },
+        {
+          "time": 100.0,
+          "central_amplitude_difference": 3.132274217709785e-05,
+          "excess_outer_energy": 0.001850693416841409,
+          "excess_outer_charge": 0.0012983135483892738
+        }
+      ]
+    }
+  ],
+  "signal_convergence": {
+    "check": "signal_convergence",
+    "coarse_mid_max": 1.812327294925531e-05,
+    "mid_fine_max": 4.46625771899356e-06,
+    "ratio": 4.057820683339174
+  }
+}
