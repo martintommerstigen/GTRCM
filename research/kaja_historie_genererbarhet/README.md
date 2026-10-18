@@ -112,6 +112,6 @@ Jeg kjente fra før grunnleggende bevarings- og nåbarhetsmatematikk, GTRCMs ski
 - Littman, Sutton & Singh, *Predictive Representations of State* (2001): https://papers.nips.cc/paper_files/paper/2001/hash/1e4d36177d71bbb3558e43af9577d70e-Abstract.html ; kontrollerte prøvehistorier kan definere prediktive tilstandsrepresentasjoner.
 - Travers & Crutchfield, *Equivalence of History and Generator ε-Machines* (2025): https://doi.org/10.3390/sym17010078 ; prediktiv ekvivalens er ikke identisk med fysisk implementasjonsidentitet.
 
-**Reproduser:** `python3 endogen_prover.py`; bruker bare Python standardbibliotek. Alle 128 tilstander sjekkes for lokal konservering, og alle 16 nåbare konfigurasjoner uttømmes for rekkevidde-invarianten. Siden resultatene bruker en modell som allerede starter med 7 navngitte biter, beviser de ingen fundamental individuasjon eller fysikklov.
+**Reproduser i GitHub:** `python3 git_core.py` kjører de kompakte hovedkontrollene. Det fullstendige elleve-kontrollers-programmet `endogen_prover.py` er levert som egen kjørbar fil i samtalen, men er ikke lagt inn i denne GitHub-grenen. Begge bruker bare Python-standardbibliotek. Alle 128 tilstander sjekkes for lokal konservering, og alle 16 nåbare konfigurasjoner uttømmes for rekkevidde-invarianten. Siden resultatene bruker en modell som allerede starter med 7 navngitte biter, beviser de ingen fundamental individuasjon eller fysikklov.
 
 — Kaja Rolf
