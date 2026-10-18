@@ -48,7 +48,7 @@ For alle fire synlige (a,b)-kombinasjoner gjelder når m=0: `AB(C)=BA(C)` fordi 
 
 `D_AB(C)=1{O(AB(C)) != O(BA(C))}`.
 
-Da er D_AB=0 når m=0 og 1 når m=1, for alle a,b. Historien har forandret den operative **handlingsalgebraen**, ikke den fullstendige overgangsloven. Dette kan foreslå en kontekstavhengig kartlegging av virksomme koblinger, men er ikke romgeometri eller generator av nye objekter.
+Da er D_AB=0 når m=0 og 1 når m=1, for alle a,b. **Korreksjon H1:** Strengt matematisk er den *globale* operatoralgebraen ikke endret. De samme totaloperatorene A og B er ikke-kommutative på hele åttetilstandsrommet hele tiden. Det som endres historisk, er **hvilken del av algebraens sammensetningsstruktur som blir virksom fra aktuell organisering**, eller ekvivalent hvilke operatorrestriksjoner som er relevante innen m-sektoren. Ordet «ny handlingsalgebra» ville uten dette forbeholdet overdrive resultatet. Dette kan foreslå en kontekstavhengig kartlegging av virksomme koblinger, men er ikke romgeometri eller generator av nye objekter.
 
 ## Runde 5 — negativ kontroll: kommutasjon ≠ to ting
 
