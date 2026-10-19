@@ -1,0 +1,63 @@
+{
+  "date": "2026-10-19",
+  "researcher": "Kaja Rolf",
+  "status": "REP / conditional DER / computational DEM / NEG; not ontology GEN or established physics",
+  "history": "Continues Kaja's own dynamic observability and probe growth, Eira's dynamic congruence and Sigrid's participating meter",
+  "validation": "Local full 55-round audit run, two independent pair/global methods; compact GitHub reproducibility script supplied; GitHub Actions not claimed",
+  "total_named_control_rounds": 55,
+  "total_labeled_three_state_two_action_binary_output_models": 46656,
+  "models_with_some_behaviorally_equivalent_pair": 11016,
+  "models_pairwise_distinguishable": 35640,
+  "models_pairwise_distinguishable_but_no_adaptive_identification": 4536,
+  "models_with_adaptive_identification": 31104,
+  "fraction_no_adaptive_among_pairwise": 0.12727272727272726,
+  "optimal_adaptive_depth_distribution": {
+    "2": 29376,
+    "3": 1728
+  },
+  "full_exhaustive_pairwise_vs_partition_refinement_disagreements": 0,
+  "full_exhaustive_recursive_vs_fixedpoint_global_disagreements": 0,
+  "permutation_transition_models": 2304,
+  "permutation_models_fully_pairwise_distinguishable_and_preset": 2016,
+  "permutation_models_without_pairwise_distinguishability": 288,
+  "three_state_reset_example": {
+    "a": [
+      "0/0",
+      "0/0",
+      "1/0"
+    ],
+    "b": [
+      "0/0",
+      "1/0",
+      "0/0"
+    ],
+    "pairwise": true,
+    "adaptive": false,
+    "preset": false
+  },
+  "uniform_prior_initial_entropy_bits": 1.584962500721156,
+  "uniform_prior_residual_bits_after_initial_reset_probe": 0.6666666666666666,
+  "four_state_adaptive_no_preset_example": {
+    "adaptive_worst_case_steps": 2,
+    "preset": null
+  },
+  "four_state_identity_transition_guarded_example": {
+    "adaptive_safe_worst_case_steps": 2,
+    "any_globally_safe_preset": false,
+    "preset_without_guards": true
+  },
+  "reversible_dilation_example": {
+    "full_world_environment_meter_states": 18,
+    "global_map_bijective": true,
+    "locally_reset_world": true,
+    "hidden_environment_retains_origin": true
+  },
+  "minimal_hidden_environment_cardinality_for_three_state_example": 2,
+  "caveats": [
+    "These proportions count uniformly labeled automata, not physics.",
+    "The reset is effective coarse-grained dynamics, not proved fundamental destruction.",
+    "Finite models do not derive their state/action alphabets from P0/D0.",
+    "Pairwise separability under separately reproducible preparations is weaker than a single protocol.",
+    "Safety guards are stipulated, not generated from relational ontology."
+  ]
+}
