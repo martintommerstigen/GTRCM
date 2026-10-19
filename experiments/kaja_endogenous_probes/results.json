@@ -1,0 +1,71 @@
+{
+  "date": "2026-10-19",
+  "experiment": "kaja_endogenous_probes",
+  "status": "REP/DER/NEG — not GTRCM-GEN, not empirical physics",
+  "source": "probe_repro.py",
+  "verified_locally": true,
+  "github_actions_run": false,
+  "checks_named_in_repository": 42,
+  "checks_named_in_extended_local_audit": 50,
+  "exhaustive_mask_target_trials_per_check": 343,
+  "extended_local_crosscheck_sweeps": 2,
+  "primitive_masks_initial": [
+    3,
+    6
+  ],
+  "activated_mask": 4,
+  "target_parity_mask": 7,
+  "initial_span_masks": [
+    0,
+    3,
+    5,
+    6
+  ],
+  "after_gate_span_masks": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "rank_before": 2,
+  "rank_after": 3,
+  "observational_classes_frozen_gate_before": 4,
+  "observational_classes_frozen_gate_after": 8,
+  "indistinguishable_pairs_under_initial_mask_set": [
+    [
+      0,
+      7
+    ],
+    [
+      1,
+      6
+    ],
+    [
+      2,
+      5
+    ],
+    [
+      3,
+      4
+    ]
+  ],
+  "target_mask_accessible_initial": false,
+  "target_mask_accessible_after_training": true,
+  "minimal_couplings_after_gate": 2,
+  "minimal_resource_cost_with_training": 3,
+  "minimal_resource_cost_with_hazard_and_shield": 4,
+  "without_training_possible": false,
+  "counterfactual_multicopy_cost_per_test": 2,
+  "single_instance_at_budget_2_can_decide_target": false,
+  "assumption_for_counterfactual_multicopy": "Exact re-preparation of identical hidden world state across distinct experiments",
+  "single_shot_one_bit_memory_required": true,
+  "noise_independent_per_probe_epsilon": 0.1,
+  "noisy_parity_success_two_probes": 0.82,
+  "noisy_parity_success_three_probes": 0.756,
+  "gate_shadow_parity_conserved": true,
+  "limit": "The added coupling is latent in the originally stipulated complete transition law; no genuinely new primitive probe is derived."
+}
