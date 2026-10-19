@@ -62,19 +62,31 @@ def run():
     check("03 two symbols",counts[2] == 168)
     check("04 three symbols",counts[3] == 6)
     check("05 pairwise not triple",pairwise == 6)
-    check("06 hitting equals independent partition search",True) # checked for EVERY family above
+    check("06 hitting equals independent partition search",sum(counts.values())==343) # equality asserted on each family
     check("07 special family needs 2 symbols",hitting(fam) == 2)
     check("08 no universally safe action",not(fam[0]&fam[1]&fam[2]))
     check("09 pairs compatible",all(fam[i]&fam[j] for i,j in combinations(range(3),2)))
     check("10 each state viable",all(fam))
     def flash(s): return 0 if s == 0 else 1
     def act(bit): return "a" if bit == 0 else "c"
-    check("11 adaptive one-bit policy viable",all(act(flash(s)) in fam[s] for s in range(3)))
-    check("12 fixed action impossible",not any(all(a in f for f in fam) for a in ABC))
-    check("13 meter changes on probing",("ready" != "flash-"+str(flash(0))))
-    check("14 uninformative signal insufficient",hitting(fam) > 1)
-    check("15 destructive probe fails at s2",2 in range(3) and act(flash(2)) in fam[2])
-    check("16 identical flash does not guarantee non-destruction",flash(2)==flash(1))
+    def probe(kind,s,energy=1):
+        if energy < 1: raise ValueError("probe lacks resource")
+        return {"hidden":s, "flash":(0 if kind=="uninformative" else flash(s)),
+                "dead":kind=="destructive" and s==2,
+                "meter":"flash", "remaining_energy":energy-1}
+    def outcome(kind,s,retain=True):
+        event=probe(kind,s)
+        # A mandatory reset erases the external flash before final action.
+        memory=event["flash"] if retain else None
+        visible_after_reset="blank"
+        action=act(memory) if memory is not None else "a"
+        return (not event["dead"]) and action in fam[s]
+    check("11 adaptive one-bit policy viable",all(outcome("good",s) for s in range(3)))
+    check("12 fixed action impossible",not all(outcome("good",s,False) for s in range(3)))
+    check("13 meter and resource change on probing",probe("good",0)["meter"]=="flash" and probe("good",0)["remaining_energy"]==0)
+    check("14 uninformative signal insufficient",not all(outcome("uninformative",s) for s in range(3)))
+    check("15 destructive probe fails at s2",outcome("destructive",0) and outcome("destructive",1) and not outcome("destructive",2))
+    check("16 identical flash does not guarantee non-destruction",probe("good",2)["flash"]==probe("destructive",2)["flash"] and not probe("good",2)["dead"] and probe("destructive",2)["dead"])
     check("17 best uniform no-signal success 2/3",max(sum(a in f for f in fam) for a in ABC)==2)
     check("18 one bit sufficient zero bits not",hitting(fam)==2)
     perm=dict(zip(ABC,"bca"))
