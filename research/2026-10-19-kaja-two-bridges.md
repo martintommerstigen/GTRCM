@@ -73,3 +73,28 @@ og integrasjon av den transversale gradienten langs en rett uperturbert bane med
 `python3 experiments/kaja_cross_branch_audit/bridge_checks.py`
 
 Kontrollerer to uavhengige endelige søk over 343 handlingsfamilier, eksempel med tilbakevirkende meter og minne, støyregnskap og den svaktfeltlige optiske integralen (36 navngitte kontroller). Et tilsvarende, mer omfattende program ble også kjørt lokalt under samtalen, med samme antall kontroller; GitHub-koden er et kompakt reproduksjonsforsøk og ikke attestert som kjørt av GitHub Actions. Ingen beregningskontroll teller som uavhengig fysisk evidens når de deler samme modellpremiss.
+
+
+## En felles, mer abstrakt kontroll: fiberkriteriet for forklaring kontra handling
+
+**Setning F (prediksjon fra en begrenset observasjon):** For en gitt modellklasse `M`, observasjonsfunksjon `O:M→Y` og predikert størrelse `F:M→Z` finnes en veldefinert funksjon `f:O(M)→Z` slik at `F=f∘O` **hvis og bare hvis** `O(m1)=O(m2) ⇒ F(m1)=F(m2)`.
+
+*Bevis:* Hvis `F=f∘O`, gir like O lik F. Omvendt: Definer `f(y)=F(m)` for en vilkårlig `m` i fiberen `O⁻¹(y)`. Forutsetningen sikrer at valget av m ikke påvirker verdien. □
+
+**Setning V (robust handling fra en begrenset observasjon):** La hver modell/situasjon `m` ha et ikke-tomt sett av trygge videreføringer `A(m)`. En observasjonsbasert, deterministisk policy `π:O(M)→A` som er trygg for alle situasjoner finnes **hvis og bare hvis**
+
+`⋂_{m:O(m)=y} A(m) ≠ ∅`
+
+for hvert faktisk mulig `y`.
+
+*Bevis:* Policyens handling må ligge i alle trygge sett i fiberen, nødvendighet. Hvis snittet er ikke-tomt, velges en handling fra snittet for hver fiber, tilstrekkelig. For uendelige familier kan formell valgstruktur kreves; våre undersøkte familier er endelige. □
+
+**Avgjørende forskjell:** F krever at målstørrelsen er *identisk* over fiberen. V krever bare at en *felles tilstrekkelig handling* finnes. Situasjonene 1 og 2 i tretilstandseksemplet er forskjellige og kan fortsatt behandles robust som én meldingsklasse fordi begge tillater `c`.
+
+**Gravitasjonsanvendelse:** Velg `O(m)` som `A(r)` (hele lokale klokkeprofilen) i den statisk-isotrope metriske modellklassen, og `F(m)` som lysavbøyningsvinkel. To modeller med samme A og forskjellige B (eksempel `γ=-1` og `γ=1`) ligger i samme O-fiber, men har ulik F. Det finnes derfor ikke én lysavbøyningsfunksjon av **bare** A på denne ubegrensede klassen. For å få en slik prediksjon må enten en fysisk lov redusere modellklassen ved å binde B til A, eller prøverepertoaret utvides (for eksempel med optisk respons). Dette er et logisk resultat for modellen, ingen utestet påstand om hva GTRCM fysisk velger.
+
+**Operativ tilbakevirkningsgrense:** Ved fysisk aktive sonder må `O` omfatte både utfall og de tilstands-/ressursendringene som er relevante for fortsettelsesprøven. Det er *post-probe* trygge mengder som må inngå i fiberkriteriet. Samme signal fra en skadelig og en bevarende probe garanterer ikke samme robusthet.
+
+**Historisk læringskobling:** Endret repertoar kan raffinere fibrene; endret fysisk respons kan i tillegg endre selve `A(m)`. Disse er forskjellige mekanismer. En historisk port kan åpne en ny handling, men det utleder ikke en ny fundamental overgangslov. Kajas tidligere nåbarhetsteorem begrenser tolkningen av 'flere muligheter'.
+
+**Hvorfor dette resultatet betyr noe:** Det gir et felles *logisk* rammeverk for identifiserbarhet og kontroll, ikke en påstand om at klokker og læring fysisk er én mekanisme. Faktoriserings- og fibersetningene er standard mengde-/kontrollteori. Arbeidets bidrag er en kildebevart integrasjon som gjør våre to åpne GEN-problemer skarpere.
