@@ -44,3 +44,20 @@ Do not silently call this `GEN`: the gate, basic sensor couplings, resource mode
 Find a rigorous, representation-independent criterion under which the set of actually achievable couplings and the organizational boundary **change because of the relational continuation itself**, without installing the wanted test as a latent predicate in its selection or training rule. Include viability of the measuring relation and provenance of external copied preparations. Then challenge it with a static-algebra span counterexample and a dynamic viability counterexample.
 
 This research branch and draft PR preserve older branches and negative results; no merge to GTRCM, RustWorld, or 525 is made.
+
+
+## Dynamisk observabilitet — nødvendig korreksjon
+
+Den første span-grensen forutsetter en **frosset verden** under prøvekoblingene. Hvis samme sensor følger en valgt invertibel dynamikk `T`, må prøverepertoaret inkludere `g, gT, gT², ...`. Dette kan ha høyere rang uten en tredje primitiv sensor.
+
+Kjør:
+
+```bash
+python3 experiments/kaja_endogenous_probes/dynamic_observability.py
+```
+
+For ett sensorbit, `g=001`, og en syklisk treposisjonsvidereføring, gir tre etterfølgende avlesninger maskene `001,010,100` og rang 3. En samlet bijektiv verden+meter-operasjon returnerer verden etter tre anvendelser og bevarer en registrert paritetsforskjell i meteren. Den generelle klassifikasjonen ble kontrollert for alle **168** invertible 3×3-matriser over GF₂, alle **7** ikke-null sensorer og alle **7** ikke-null målmasker: **8232** fiber-vs.-radrom-sjekker. Rangfordeling over 1176 modell/sensor-par: **168 rang-1, 336 rang-2, 672 rang-3**. Se [dynamisk rapport](../../research/2026-10-19-kaja-dynamic-observability.md) og [resultatmanifest](dynamic_results.json).
+
+**Bevart negativt resultat:** full observabilitet er ikke robust persistens. En fysisk prøve kan gå utenfor det området som karakteriserer den valgte organiseringen, selv om hele syklusen matematisk returnerer til startkonfigurasjonen. Dette er ikke ny fundamental sensor/klokke; `T` og målermasken er antatt.
+
+Den dynamiske korrigeringen blir ført som et tillegg, ikke ved å slette den statiske motmodellen.
