@@ -111,6 +111,19 @@ def run():
     check("34 index is sqrt(B/A)",abs(index(u,1)**2-(1+2*u)/(1-2*u))<1e-12)
     check("35 conformal index unity at several strengths",all(abs(index(v,-1)-1)<1e-14 for v in (.00001,.01,.1)))
     check("36 gamma family linear weak response",all(abs(bend(u,g)/(2*u)-(1+g))<1e-4 for g in (0,1,2)))
+    # Fibers: predictive identification vs sufficient robust control.
+    observation={0:0,1:1,2:1}
+    safe_fibers={y:set.intersection(*(set(fam[s]) for s in range(3) if observation[s]==y))
+                 for y in (0,1)}
+    check("37 blank observation has no robust action",not(fam[0]&fam[1]&fam[2]))
+    check("38 active outcome fibers admit robust policy",all(safe_fibers.values()))
+    check("39 robust policy need not identify each state",observation[1]==observation[2] and "c" in safe_fibers[1])
+    check("40 same clock profile distinct bending",
+          abs(bend(u,1)-bend(u,-1))>3.9*u)
+    check("41 optical observation separates clock-equivalent metrics",
+          index(u,1)!=index(u,-1))
+    check("42 same clock cannot factor bending through clock-only data",
+          alpha==sqrt(1-2*u) and bend(u,1)!=bend(u,-1))
     print("PASS",len(checks),"checks")
     print("343 families",counts,"pairwise-only obstruction",pairwise)
     for g in (-1,0,1):
