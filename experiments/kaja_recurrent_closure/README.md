@@ -25,3 +25,9 @@ To fullstendige programfiler ble kjørt lokalt med **54 + 52 = 106 navngitte kon
 Den totale ressursen, målbit, apparatgrense, kontrollregel, miljøtilførsel, fatal feil og hendelsesorden er modellantakelser. Ingen av dem er fysisk utledet fra P0/D0. Den matematiske hovedkonsekvensen er at **fortsatt sikkerhet, faktisk tilbakevendende prøving og nesten-sikker pålitelighet er forskjellige operative krav**.
 
 Se også mitt [tidligere adaptive no-go](../../research/2026-10-19-kaja-adaptive-continuation-no-go.md) og [dynamisk observabilitet](../../research/2026-10-19-kaja-dynamic-observability.md).
+
+## Tillegg: tilfeldig tilførsel og mulig hvile
+
+- `python3 experiments/kaja_recurrent_closure/supply_repro.py` kontrollerer med eksakte brøker at positiv forventet tilførsel (`3.6 > 2`) ikke sikrer ubundet tvungen prøving med endelig ressurslager, og verifiserer overlevelseskurven og den eksakte forventede begrensede levetiden (`195/8` prøveperioder). Den fullstendige lokalt kjørte tilleggsundersøkelsen `intermittent_supply.py` har 40 navngitte kontroller, to uavhengige sannsynlighetsrekursjoner og uttømmende sekvensenumerasjon.
+- Dersom en ufarlig `idle`-handling uten kostnad kan vente på en uavhengig positiv sannsynlighet for framtidig tilførsel, kan ubegrenset mange prøver gjennomføres **nesten sikkert**, selv om adversariell garanti fremdeles mangler. Dette er en annen fysisk/protokollmessig antakelse.
+- Totalt lokalt kontrollert nå: **54+52+40=146** navngitte tester. Dette er ikke 146 uavhengige evidenslinjer. Detaljert bevis og korreksjon finnes i forskningsnotatets avsnitt 10.
