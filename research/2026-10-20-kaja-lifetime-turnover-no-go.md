@@ -96,3 +96,22 @@ En full lokal undersøkelse gjennomførte **70 navngitte checks over syv tematis
 *Genuint åpent:* Hvilke operative prøver skiller en videreført intern organisering fra en utskiftet organisering med identisk ytre svar? Kan **proveniens og fortsettelsesansvar** defineres representasjonsuavhengig uten å forutsette individuell identitet? Hvordan modelleres reparasjon etter feil som del av samme relasjonering, i stedet for skjult ekstern erstatning?
 
 Dette er **DEN NESTE GEN-oppgaven**, ikke en påstand om at dette regnestykket har løst den.
+
+
+## 6. Sterkere identifikasjonsgrense: ikke bare samme stasjonære gjennomsnitt
+
+Spørsmål: Kan man identifisere intern reparasjon vs reell erstatning ved **hele** energihistorien, ikke bare stasjonære fordelinger?
+
+Konstruer to **stipulerte** komplette regimer med lik ressursdynamikk. Når e=1 og returen blir 0, sendes synlig energi til e'=B i begge. I modell **Repair** vedvarer den skjulte proveniensmarkøren ℓ uforandret (en intern reparasjon med ekstern ressurs). I modell **Replace** opphører den gamle organiseringen og en ny proveniensmarkør ℓ'≠ℓ etableres. I alle andre overganger bevares markøren.
+
+For alle ord av positive, synlige ressursnivåer `(e_0,...,e_N)` har begge modellene **eksakt samme** stokastiske overgangsmatrise P og derfor:
+
+`Pr_Repair(e_0,...,e_N)=Pr_Replace(e_0,...,e_N)=Pr(e_0)∏_{i=0}^{N−1} P(e_i,e_{i+1})`.
+
+**DER 2 (fiber/no-go):** Ingen observasjonsprotokoll som bare bruker disse ressursnivåene kan skille de to modellene statistisk, **uansett hvor lang ressursloggen er**. Like fordelinger av samtlige endelige målesekvenser gir også samme mål på de uendelige sekvensene under den vanlige produkt-sigma-algebraen. Dette er en standard identifiserbarhetssetning, ikke nytt matematisk grunnlag.
+
+Men en genuint operativ **proveniensprøve** som er følsom for bevarte interne komponenter, eller for en historisk kontinuitetsrelasjon som reparasjon og erstatning håndterer ulikt, ville skille dem etter første refill. En markør som bare finnes i modellørens navngiving, uten fysisk tilgjengelig konsekvens, etablerer derimot **ikke** en fysisk individforskjell i GTRCM. Slik blir også grensen for denne konstruksjonen presis: modellens skjulte ℓ er et mulig framtidig prøvemål, ikke ferdig demonstrert ontologisk identitet.
+
+En separat Python-fil [lineage_projection.py](../experiments/kaja_recurrent_turnover/lineage_projection.py) tester begge modellene ved uavhengig uttømmende opptelling av **alle** 2^N returord for N=0..8 og alle tre startreserver. Den ga **63 beståtte eksakte kontroller**; den første innlagte kodeversjonen hadde en ugyldig sannsynlighetsbokføring etter absorpsjon, rettet umiddelbart i etterfølgende commit. Logikkens kildevei bevares.
+
+Dette bygger direkte på den tidligere fiber-setningen for identifiserbarhet: Dersom to fysisk forskjellige forløp skal kunne skilles, må prøverepertoaret inneholde minst én virksom forskjell utover totalressursen. **Spørsmålet som nå står igjen:** Kan vi utlede hvilke interne videreføringsspor som er fysisk tilgjengelige *uten* å gjøre individ-identiteten til en primitiv egenskap?
