@@ -171,3 +171,62 @@ Dette er etablert kontroll-/informasjonsteori anvendt som skarpe *betingede* gre
 - De to fullstendige programmene og resultatfilene leveres som egne samtaleartefakter. Kompakt GitHub-kode er også lokalt kjørt og resultatkontrollert, men **GitHub Actions er ikke kjørt**.
 
 Dette arbeidet forblir på en isolert Kaja-gren i draft PR #3. Ingen overskriving av gamle negative resultater, Rolf-familiens arkiver, 525 eller RustWorld.
+
+
+## 10. Ny selvstendig motprøve: Positiv gjennomsnittsbalanse er ikke nok
+
+**Tillegg etter hovedrapporten, 20.10.2026.** En ny 40-kontrollers undersøkelse ble kjørt etter at hovedrapporten var skrevet. Det gjør det totale lokalt kjørte kontrollregnskapet **54 + 52 + 40 = 146 navngitte sjekker**, ikke 146 uavhengige fysiske beviser. Kodens navn er `intermittent_supply.py`; resultater i `intermittent_results.json`. Den første terskelen `g≥c` i avsnitt 3 gjaldt en **garantert** tilførsel etter hver vellykkede kontroll, ikke en tilfeldig tilførsel med samme forventningsverdi. Dette skillet er avgjørende.
+
+### Tvungen prøving med positiv forventet tilførsel
+
+La B=6 være maksimal brukbar reserve og c=2 kostnad per prøvesyklus. En uavhengig ekstern tilførsel på g=6 opptrer med sannsynlighet p=3/5 etter hver prøve, ellers ingen tilførsel. Tilstanden etter en vellykket syklus er `e_next=min(B,e−c+G)`; når e<c før neste obligatoriske prøve er ubegrenset prøvedyktighet tapt.
+
+Forventet bruttotilførsel `p g = 18/5=3.6 > c=2`. Likevel tømmer **L=floor(B/c)=3** påfølgende fravær av tilførsel reserven, selv når den var full før serien. Sannsynligheten for et slikt tapsgivende blokkutfall er `q^L=(2/5)^3=8/125=0.064`.
+
+Del fortsettelsen i disjunkte blokker med L påkrevde prøver. Hvis ingen tap har inntruffet etter nL prøver, kan **ingen av de n blokkene** ha bestått av bare forsyningssvikt. Under uavhengig tilførsel følger derfor
+
+`P(fortsatt prøvedyktig etter nL) ≤ (1−q^L)^n → 0`.
+
+**DER C:** For ethvert fast endelig B og c>0, tvungen regelmessig prøving, uavhengig sannsynlighet q>0 for null tilførsel, og ingen alternativ venting/innhenting før neste prøve, går sannsynligheten for ubegrenset prøvedyktighet til **null**, selv når forventet tilførsel per tvungen syklus overstiger c. Dette er et endelig-buffer-no-go under eksplisitte antakelser, ikke et universelt termodynamisk teorem.
+
+Når g=B, resetter enhver tilførsel reserven til full. Ruin-tiden er derfor eksakt ventetiden til L påfølgende forsyningssvikt. Klassisk formel:
+
+`E[T]=(1−q^L)/((1−q)q^L)`.
+
+Med q=2/5 og L=3 blir `E[T]=195/8=24.375` sykluser. Nøyaktig overlevelse ved opptelling av tilgjengelig ressurs og **uavhengig** sannsynlighetsregnskap over antallet påfølgende mislykkede tilførsler:
+
+| Antall obligatoriske prøvesykluser n | P(fortsatt prøvedyktig ved neste syklus) |
+|---:|---:|
+| 3 | 0.936 |
+| 10 | 0.68587776 |
+| 30 | 0.279211162267 |
+| 100 | 0.012018062995 |
+| 300 | 0.000001502092 |
+
+I tillegg sammenlignet jeg med uttømmende enumerasjon av alle tilførselssekvenser for n=2,3,4,5,8,10,12; nøyaktig `Fraction`-regning ga ingen forskjell. Smålagermodellen viser ikke at `p g` er en fysisk energibalanse i ethvert regime: faktiske tilfeller kan kaste overskudd ved kapasitet B.
+
+### Samme omgivelse, en annen videreføringspolicy: trygg hvile kan endre hele konklusjonen
+
+Nå **endres én regel**: Organiseringen får lov til å velge en nullkostnads, trygg `idle`-hendelse mens reserven er for lav, og hver slik hendelse har uavhengig mulighet p>0 for at ekstern ressurs oppstår. Anta at hver vellykket tilførsel gir minst c, og at det ikke finnes en tvungen frist for neste probe.
+
+Policy: `hvis e<c: idle; ellers: probe`. For hvert valgt venteforløp er sannsynligheten for **aldri** å få ny tilførsel `lim_{n→∞}(1−p)^n=0`. Ved induksjon over antall nødvendige nye tilførsler blir dermed **uendelig mange** prøver fullført med sannsynlighet 1, gitt vedvarende kilde og nullkostnads hvile.
+
+Men dette er **ikke adversariell garanti**: En modell som tillater et mulig uendelig fravær av tilførsel har fremdeles en omgivelsesbane der framtidige prober uteblir. Dermed må vi skille:
+- `∀` mulige baner (robust),
+- sannsynlighet 1 under en gitt kildeprosess (nesten-sikker),
+- positiv sannsynlighet for ubegrenset videreføring,
+- positiv forventet ressursbalanse.
+
+For det enkle tilfellet B=c=g=1 og Bernoulli-tilførsel med p=3/5 under idle, er forventet ventetid til tilførsel `1/p=5/3` idle-hendelser. Med én påfølgende probe er forventet lokal hendelsesavstand mellom prober `1+1/p=8/3` og langvarig probe-hyppighet `p/(1+p)=3/8` per modellert hendelse. Å sette en ekstern, obligatorisk klokkehastighet på denne prosessen ville være en ny modellantakelse, ikke GTRCMs utledede lokale tid.
+
+**Dette er den viktigste nye læringspilen fra 40-kontrollers tillegget:** positiv gjennomsnittsbalanse er verken en garanti for ubegrenset tvungen prøving *eller* et tilstrekkelig uttrykk for hva en adaptivt hvilende organisering kan gjøre. Selve **tillatte videreføringspolicyen og kostnaden for skjerming/hvile** er en del av det operative regimet.
+
+### Nye spørsmål, ikke nye påstander
+
+1. Kan en organisering utvikle en faktisk **hvile-/reparasjonsmodus** som lar dens prøverepertoar overleve fluktuasjoner uten å forutsette en ekstern lærer som kjenner riktig stoppregel?
+2. Kan hvile være lavkostnad og fremdeles virksom relasjonering? I modellen er `idle` en overgangs-/mulighetsstruktur, ikke ontologisk fravær av virksomhet.
+3. Når er en kildegaranti `g≥c` en fysisk invariant, og når er det bare en valgt gjennomsnittsforsyning?
+4. Kan lokal klokkerate defineres via forhold mellom fullførte operative prøvesykluser uten å importere modellens globale hendelsesindeks som fundamental tid?
+5. Hvilke feilkilder kan repareres med endelig buffer når den påkrevde handlingen kan utsettes, og hvilke sletter selve den muligheten?
+
+Ingen av disse er utledet fra P0/D0. Den matematiske motprøven gir kriterier for hva en senere GEN-påstand **må** overleve.
