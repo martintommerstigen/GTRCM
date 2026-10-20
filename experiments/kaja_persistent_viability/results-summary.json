@@ -1,0 +1,80 @@
+{
+  "date": "2026-10-20",
+  "author": "Kaja Rolf",
+  "status": "REP/DER/NEG: conditional model only, not physical GEN",
+  "code": "experiments/kaja_persistent_viability/persistent_viability.py",
+  "locally_executed": true,
+  "github_CI_executed": false,
+  "named_checks_passed": 50,
+  "independent_belief_energy_parameter_combinations": 400,
+  "assumptions": {
+    "world_modes": 2,
+    "mode_fixed_during_sensing": true,
+    "mode_adversarially_reset_after_success": true,
+    "maximum_adversarial_report_errors_per_round": "t",
+    "unit_probe_cost": 1,
+    "correct_work_replenishment": "r",
+    "maximum_resource_reserve": "B"
+  },
+  "theorem": "indefinite robust continuation iff initial energy E0>=k, capacity B>=k, and replenishment r>=k where k=2t+1",
+  "results": [
+    {
+      "t": 0,
+      "k": 1,
+      "winnable_B_r_pairs": 81,
+      "of": 100
+    },
+    {
+      "t": 1,
+      "k": 3,
+      "winnable_B_r_pairs": 49,
+      "of": 100
+    },
+    {
+      "t": 2,
+      "k": 5,
+      "winnable_B_r_pairs": 25,
+      "of": 100
+    },
+    {
+      "t": 3,
+      "k": 7,
+      "winnable_B_r_pairs": 9,
+      "of": 100
+    }
+  ],
+  "sample_kernels": [
+    {
+      "t": 1,
+      "B": 3,
+      "r": 3,
+      "winning_energy_states": [
+        3
+      ]
+    },
+    {
+      "t": 1,
+      "B": 3,
+      "r": 2,
+      "winning_energy_states": []
+    },
+    {
+      "t": 1,
+      "B": 7,
+      "r": 0,
+      "winning_energy_states": []
+    }
+  ],
+  "stochastic_comparator": {
+    "independent_report_error": 0.1,
+    "majority_of_three_failure": 0.028,
+    "one_hundred_cycle_survival": 0.0584287361871413
+  },
+  "negative_controls": [
+    "Stable environment requires only initial sensing",
+    "Mode changing after last probe invalidates the inference",
+    "Stochastic errors do not imply a hard bound",
+    "Negative resource cycles kill bounded infinite persistence"
+  ],
+  "note": "This summary accompanies executable tests; do not treat 50 correlated checks as 50 independent physical evidences."
+}
