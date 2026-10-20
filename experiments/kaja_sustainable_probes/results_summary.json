@@ -1,0 +1,54 @@
+{
+  "date": "2026-10-19",
+  "author": "Kaja Rolf",
+  "status": "REP/DER/DEM/NEG; not GTRCM-GEN or established physics",
+  "local_extended_script": "sustainable_probes.py",
+  "local_extended_checks_passed": 63,
+  "github_compact_script": "experiments/kaja_sustainable_probes/repro.py",
+  "compact_verified_locally": true,
+  "github_actions_verified": false,
+  "tested_partial_observation_games": 900,
+  "independent_kernel_horizon_agreements": 900,
+  "resource_iff_cases": 224,
+  "steering_threshold_cases": 72,
+  "active_vs_passive_flip_class": {
+    "active_only_winning": 14,
+    "passive_only_winning": 0,
+    "scope": "9 possible nonempty two-mode environment relations x capacities 1..5 x probe cost 1..2 x service cost 1..2 x reward 0..4"
+  },
+  "theorem_fresh_environment": {
+    "necessary_sufficient": "capacity >= probe_cost + service_cost and income >= probe_cost + service_cost"
+  },
+  "theorem_persistent_environment": {
+    "necessary_sufficient": "capacity >= probe_cost + service_cost and income >= service_cost",
+    "requires": "retained post-probe mode and known deterministic next mode"
+  },
+  "theorem_stabilization": {
+    "environment": [
+      "0 -> {0,1}",
+      "1 -> {1}"
+    ],
+    "probe_effect": "report prior mode, then flip mode",
+    "necessary_sufficient_at_income_equal_service_cost": "capacity >= 2*probe_cost + service_cost",
+    "noninformative_second_probe": "conditional on knowing current mode zero, probe report is deterministic but flips mode to stable one",
+    "passive_sensor": "not indefinitely viable for finite capacity"
+  },
+  "correction": {
+    "initial_expectation": "active flip could be worse than passive in 900-case family",
+    "actual": "active flip improved 14 cases and never underperformed in that tested family",
+    "destructive_probe_variant": "hazard upon probing mode 0 gives an explicit example where passive can be viable and destructive active is not"
+  },
+  "noise": {
+    "epsilon": 0.1,
+    "one_probe_accuracy": 0.9,
+    "three_vote_accuracy": 0.972,
+    "five_vote_accuracy": 0.99144,
+    "survival_after_100_rounds": {
+      "one_probe": 0.000026561398887587544,
+      "three_vote": 0.05842873618714263,
+      "five_vote": 0.4232955168125683
+    },
+    "infinite_strict_no_error_survival_for_fixed_independent_positive_error": 0
+  },
+  "caution": "All modes, actions, resources, rewards, probe-effects, and service constraints are stipulated. No fundamental physics or consciousness claims."
+}

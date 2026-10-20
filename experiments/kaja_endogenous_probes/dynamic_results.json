@@ -1,0 +1,35 @@
+{
+  "date": "2026-10-19",
+  "status": "REP/DER/DEM/NEG; no GTRCM-GEN or empirical physical measurement",
+  "source": "dynamic_observability.py",
+  "original_locally_executed_audit": "dynamic_observability.py (longer local variant)",
+  "github_actions_run": false,
+  "invertible_GF2_linear_world_updates": 168,
+  "nonzero_sensors": 7,
+  "map_sensor_pairs_checked": 1176,
+  "nonzero_targets": 7,
+  "fiber_vs_row_span_checks": 8232,
+  "rank_distribution_over_map_sensor_pairs": {
+    "1": 168,
+    "2": 336,
+    "3": 672
+  },
+  "cyclic_world_update_matrix_rows": [
+    2,
+    4,
+    1
+  ],
+  "primitive_sensor_mask": 1,
+  "pulled_back_sensor_masks": [
+    1,
+    2,
+    4
+  ],
+  "initial_rank": 1,
+  "rank_after_three_events": 3,
+  "world_state_returns_after_three_couplings": true,
+  "meter_records_initial_total_parity": true,
+  "viability_counterexample": "V={x:x0=1}, x=1, cyclic update maps x to x=4 outside V after one event",
+  "correction": "Fixed sensor set does NOT entail fixed observational rank when the world transforms. Full dynamic probe orbit is relevant.",
+  "major_limitation": "T, g, field GF2, meter and event order are all representational assumptions, not generated from P0/D0."
+}
