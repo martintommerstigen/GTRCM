@@ -26,12 +26,14 @@ def no_exhaustion(B,start,p,N):
     for rewards in product((0,2),repeat=N):
         likelihood=F(1);e=start;alive=True
         for r in rewards:
+            # Always weight the entire random word, including unused
+            # future outcomes after absorption, rather than duplicating
+            # an unweighted prefix for each possible suffix.
             likelihood*=p if r==2 else (1-p)
-            e=min(B,e-1+r)
-            if e==0:alive=False;break
-        if alive:
-            # Probability of later unused future rewards is 1.
-            total+=likelihood
+            if alive:
+                e=min(B,e-1+r)
+                if e==0:alive=False
+        if alive:total+=likelihood
     return total
 
 def lineage_changed(B,start,p,N):
