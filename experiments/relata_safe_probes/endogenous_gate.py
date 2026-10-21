@@ -91,5 +91,41 @@ def audit():
     print("known_m_survives_from_B_13/4_but_serial_probe_does_not: yes")
 
 
+
+def grammar_audit():
+    """Check local threshold dynamics against the effective forbidden words.
+    This is an independent, exhaustive finite-length language check.
+    """
+    from itertools import product
+
+    def accepts(word):
+        trace = F(0)
+        for event in word:
+            if event == "1":
+                if trace > F(3, 10):
+                    return False
+                trace = F(1)
+            else:
+                trace *= F(1, 2)
+        return True
+
+    counts = []
+    for n in range(16):
+        allowed = 0
+        for letters in product("01", repeat=n):
+            word = "".join(letters)
+            expected = "11" not in word and "101" not in word
+            observed = accepts(word)
+            assert observed == expected, (word, observed, expected)
+            allowed += int(observed)
+        counts.append(allowed)
+    for n in range(3, len(counts)):
+        assert counts[n] == counts[n - 1] + counts[n - 3]
+    assert counts[:11] == [1, 2, 3, 4, 6, 9, 13, 19, 28, 41, 60]
+    print("exhaustive_grammar_words_including_epsilon:", sum(2**n for n in range(16)))
+    print("grammar_counts_n0_to_n10:", counts[:11])
+
+
 if __name__ == "__main__":
     audit()
+    grammar_audit()
