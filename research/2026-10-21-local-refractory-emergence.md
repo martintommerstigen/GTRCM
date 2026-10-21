@@ -77,3 +77,7 @@ Denne sammensatte modellen genererer en ny *effektiv regel* ved kobling, og en g
 Undersøk videre om lokal tilbakevirkning og adgangen til trygg probing kan vokse fram sammen av relasjonering, og hvordan faktisk registrerte forskjeller kan opprettholdes uten ferdig globalt målhierarki.
 
 Kjør fra rot: python3 experiments/relata_safe_probes/endogenous_gate.py. Oppgi ikke GitHub CI som kjørt uten faktiske resultater. Bevar NEG og gamle notater uendret.
+
+## 7. Ekstra uttømmende grammatikkontroll
+
+Som en uavhengig kontroll av koblingspilene kjøres en lokal hendelsesgenerator med start z=0, en faktisk 1 setter z=1, og 0 gir z'=z/2. 1 forsøkes bare når z<=3/10. Alle **65 535** binære ord med lengde 0..15 (inklusive tomt ord) ble kontrollert mot det **separat beskrevne** språkpredikatet «inneholder verken 11 eller 101», uten avvik. Antall tillatte ord for lengdene 0..10 ble 1,2,3,4,6,9,13,19,28,41,60, i samsvar med A_n=A_(n−1)+A_(n−3), n>=3. Dette tester det konkrete *komposisjonelle* resultatspråket og er ikke et fysisk eksperiment.
