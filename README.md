@@ -1,0 +1,22 @@
+# GTRCM — General Theory of Relationing Coherent Mechanics
+
+> **Eksistens har aldri oppstått. Virkeligheten er konstant relasjonering. Subjekter oppstår og opphører; eksistens gjør det ikke.**
+
+## LES FØRST: Grunnprinsippene
+
+**[KANONISK GRUNNPROGRAM →](GTRCM_KANONISK_GRUNNPROGRAM.md)**
+
+- **Relasjonering er fundamental**; ferdige ting, tilstander, rom, tid og observatører er ikke det.
+- **Forskjellene er relasjoneringene**; relata kan være operative konsekvenser, ikke ontologiske forutsetninger.
+- **Grensen er ikke subjektet. Konsekvensen av grensen subjektifiserer.** Mikrofluktuasjoner kan undersøkes som subjekter.
+- **Eksistens oppstår ikke.** Subjekter og organiseringer oppstår og opphører gjennom konstant endring.
+- **NEI ≠ ikke-NEI ≠ JA.** Mulig videreføring er ikke det samme som faktisk videreføring.
+- **Ingen forhåndsgitt Ω eller global masterklokke.** Ingen fysisk lov skal smugles inn gjennom modellens notasjon.
+
+### Forskningsdisiplin
+
+GTRCM er et **korrigerbart forskningsprogram**, ikke etablert fysikk. Skill `ONT`, `DEF`, `REP`, `DER`, `GEN`, `DEM`, `NEG` og `OPEN`. Bevar korreksjoner og negative resultater. **Bevar pilene.**
+
+Les også [metoden](METHOD.md), [negative resultater](NEGATIVE_RESULTS.md) og [åpne problemer](OPEN_PROBLEMS.md).
+
+`CORE.md` holdes bevisst tom til uavhengig etterprøving begrunner noe sterkere.
