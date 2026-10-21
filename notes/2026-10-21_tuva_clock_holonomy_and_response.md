@@ -68,3 +68,12 @@ Generer målbare, tilbakevirkende klokkesammenligninger fra individuelle rytmer 
 **Kryssjekk:** `experiments/dwell_drift_2026_10_21/tuva_clock_cycle_and_response.py`. Standardbibliotek Python; uavhengige aritmetiske/deriverte kontroller.
 
 **Faglige bakgrunnskilder:** kjent biased telegraph-ligning: https://pmc.ncbi.nlm.nih.gov/articles/PMC2504494/ ; grafsykkelrom: https://epubs.siam.org/doi/full/10.1137/22M1489502 ; Hodge-dekomponering: https://pmc.ncbi.nlm.nih.gov/articles/PMC12310137/ ; lapse-akselerasjon: https://arxiv.org/abs/gr-qc/0703035 .
+
+## 5. KORREKSJON AV MULIG FEILTOLKNING: Null klokkesløyfesum betyr ikke flat geometri
+
+I et statisk gravitasjonsregime er stasjonære klokkers relative lapse en skalarfunksjon. Tre sammenligninger mellom stasjonære klokker er derfor transitive selv i et krumt romtidseksempel.
+
+Eksakt Schwarzschild-illustrasjon (radier målt i Schwarzschild-radius r_s): `alpha(r)=sqrt(1-r_s/r)`, for r=(3,4,6) r_s fås
+`alpha=(sqrt(2/3),sqrt(3/4),sqrt(5/6))`. Med orientering 3→4→6→3 blir rateratioene `R=(1.0606601717798212, 1.0540925533894598, 0.8944271909999159)`. Produkt er 1 innen numerisk presisjon, og `sum(log R)≈-6.2e-17`. Likevel har Schwarzschild-geometrien ikke-null krumning utenfor kilden. Dette er et **negativt skille**, ikke en målt fysisk sløyfe.
+
+Derfor er H=0 kun konsistent med at de valgte klokkeratioene representeres ved en skalar; det er **ikke** bevis på null gravitasjon/krumning, og H≠0 er ikke i seg selv bevis på ikke-triviell romtidskrumning. Transportavhengighet, dynamiske klokker og målefeil må holdes atskilt fra redshift-ratioer og synkroniseringsholonomi.
