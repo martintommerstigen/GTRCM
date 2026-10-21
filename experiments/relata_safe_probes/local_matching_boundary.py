@@ -157,4 +157,9 @@ if __name__ == "__main__":
     viability()
     stochastic_boundary()
     gradient_sensitive_choice()
+    a, b, k, eps, r0, rmin = .2, .3, .5, .05, .2, .05
+    gap = b - a
+    C = a/2 - gap/4 * math.log((a+b)/gap)
+    assert C > 0 and C/k <= r0-rmin < 2*C/(k+eps)
+    print("selective-only viable buffer interval:", C/k, 2*C/(k+eps))
     print("All finite checks passed (not empirical physics validation).")
