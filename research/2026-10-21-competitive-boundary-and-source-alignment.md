@@ -122,3 +122,28 @@ Ved omkobling fra {1,2}/{3,4} til {2,3}/{4,1} har hvert nytt par nøyaktig ett m
 - Negativt resultat skal ikke overskrives av «lærings-» eller «selvorganisert-» retorikk: lokal matching velger feil med positiv sannsynlighet, og stokastisk grenseforfall kan gi sikker eventuell ruin.
 
 **Reproduksjon:** \`python3 experiments/relata_safe_probes/local_matching_boundary.py\` (standardbibliotek). Fullstendige kant-permutasjoner for N=4,6,8; eksakte rekursjonssannsynligheter, analytisk 2-type ODE fram til cap, numerisk rotkontroll og eksakt CTMC stasjonær fordeling. Lokal modellkontroll er ikke fysisk evidens eller CI-status.
+
+
+## 8. Generelt eksistensintervall for fordel ved selektiv binding (DER)
+
+I den ubegrensede 2-type reservereduksjonen, anta b>a>0, k>epsilon>0, og sett delta=b-a og
+
+    C(a,b)=a/2-(delta/4)*ln[(a+b)/delta].
+
+Fordi (a+b)/delta=1+2a/delta og ln(1+x)<x for x>0, følger C>0. Minste deficit-reserve er r0-C/K. Med samme kantvektbudsjett har selektiv komplementær matching K_good=k og uniform 4-kantvekting K_uniform=(k+epsilon)/2. Dermed finnes et **ikke-tomt intervall av disponible buffere** hvor selektiv matching er videreførbar mens uniform nettverksfordeling ikke er det:
+
+    C/k <= r0-rmin < 2*C/(k+epsilon).
+
+Dette intervallet er ikke-tomt fordi k>epsilon innebærer 1/k<2/(k+epsilon). Ved a=.2,b=.3 blir C=.059764052189..., og med k=.5,epsilon=.05 er intervallet [0.1195281044...,0.2173238261...). Valgt r0-rmin=.15 ligger der.
+
+Den generelle ulikheten er bevist uten øvre cap. Med **endelig cap** må det i tillegg kontrolleres at overskuddsreserven ikke når taket på en måte som ødelegger minimumsargumentet; det er eksplisitt verifisert for eksemplet med B=.5 og tilhørende t_cap. Det ville være feil å anvende ubegrenset-kriteriet automatisk ved vilkårlig liten B.
+
+Dette eksemplet viser at fordelen ikke krever større totalt nettverksbudsjett: den følger av hvordan relevant drift *projiseres* på de operative koblingsmodusene. Samtidig følger det ikke at alle miljøer favoriserer lokal matching: endre belastningen, og den gunstige orienteringen kan endres.
+
+## 9. Ingen kanonisk paridentitet ved omkobling
+
+De to mulige matchingene er A={{1,2},{3,4}} og B={{2,3},{4,1}}. Antallet felles posisjoner mellom hvert gammelt og hvert nytt par gir overlappmatrisen
+
+    [[1,1],[1,1]].
+
+Dermed kan ikke størst medlemskapsoverlapp alene definere en entydig A-par→B-par etterfølger. Hendelsesvei (brudd og ny kobling) kan gi historiske kausalspor, men ikke automatisk identitet. Dette konkretiserer forskjellen mellom *relatum som operativ gruppe* og kontinuitet i relasjonering.
