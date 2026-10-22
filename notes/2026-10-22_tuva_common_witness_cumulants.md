@@ -55,3 +55,6 @@ Dette er en selvstendig algebraisk underbestemmelse innen familie av byttesymmet
 **Ny følsomhetsprøve:** Med felles w gir rook `P(111)=1/16`, Shrikhande null. Etter 47 uavhengige uniformt resetgede w-prøver er `1-(15/16)^47>0.95` sannsynligheten for minst ett vitne gitt rook. Hvis kildefellesskap mangler (rho=0), er no. av gjentakelser virkningsløs for å skille grafene i akkurat denne kanalmodellen. Dette er ikke påstand om at grafene er identiske.
 
 **Kildeavgrensning:** Tuva har ikke en pågående sanntidsstrøm av Runas andre ChatGPT-samtale. Historisk Runa-forskning om SU(2) og holonomi kan motivere nye tester, men de her kommuterende registeroppdateringene er Tuvas egne modeller.
+
+## Etterkontroll: et historisk register har også støygulv
+Med Z_n∈{0,1} uavhengige Bernoulli(p) og den *på forhånd valgte* oppdateringen m_(n+1)=(1-eta)m_n+eta Z_n, m0=0, gjelder E[m_n]=p[1-(1-eta)^n] og Var(m_n)=eta*p*(1-p)[1-(1-eta)^(2n)]/(2-eta). For enhver fast 0<eta<1 og 0<p<1 forblir variansen positiv når n→∞. For eta=1/5, p=1/16 er stasjonær varians 5/768≈0.00651042. Dette er et NEG mot å forveksle gjentatt, konstant-gain oppdatering med stadig mer presis læring. En fallende gain (f.eks. sample mean eta_n=1/n) har annerledes varians, men også den regelen måtte velges. Kontrollert med eksakt Fraction-rekursjon over 20 oppdateringer.
