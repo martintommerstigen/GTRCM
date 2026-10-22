@@ -127,5 +127,46 @@ def audit():
     print('transmission_warning_limit',str(ALPHA/(ALPHA+BETA)))
     print('all finite and exact checks passed; no real-world validation')
 
+
+def environmental_drift_audit():
+    """Check that perfect memory can become stale when its object changes."""
+    u=Q(1,20000)   # S -> T, invented context-transition rate
+    v=Q(19,20000)  # T -> S, giving stationary toxic prior 1/20
+    assert u/(u+v)==PRIOR
+    lam_x=1-u-v
+    p0=posterior(1-SENS,SPEC,2)
+    risk=lambda g: PRIOR+(p0-PRIOR)*lam_x**g
+    assert risk(29)<GAIN/(GAIN+LOSS)<risk(30)
+    print('unchanged_two_root_message_risk_at_29_30',float(risk(29)),float(risk(30)))
+
+    # Simultaneous current-state (X_g) and cultural-label (M_g) Markov channels.
+    # The channels update independently *given their earlier current state*.
+    joint={
+        (1,1):PRIOR*SENS, (1,0):PRIOR*(1-SENS),
+        (0,1):(1-PRIOR)*(1-SPEC),(0,0):(1-PRIOR)*SPEC
+    }
+    for g in range(13):
+        ptox=sum(p for (x,m),p in joint.items() if x==1)
+        psafe=1-ptox
+        assert ptox==PRIOR
+        warn_t=joint[1,1]/ptox
+        warn_s=joint[0,1]/psafe
+        predicted=(SENS-(1-SPEC))*(lam_x*(1-ALPHA-BETA))**g
+        assert warn_t-warn_s==predicted, (g,warn_t,warn_s,predicted)
+
+        newer={(x,m):Q(0) for x in (0,1) for m in (0,1)}
+        for (x,m),mass in joint.items():
+            for next_x in (0,1):
+                px=((1-v) if next_x else v) if x else (
+                    u if next_x else (1-u))
+                for next_m in (0,1):
+                    pm=((1-BETA) if next_m else BETA) if m else (
+                        ALPHA if next_m else (1-ALPHA))
+                    newer[next_x,next_m]+=mass*px*pm
+        assert sum(newer.values())==1
+        joint=newer
+    print('joint_environment_and_cultural_channel_verified_exactly_for_g0_to_12')
+
 if __name__=='__main__':
     audit()
+    environmental_drift_audit()
