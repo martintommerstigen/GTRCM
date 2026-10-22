@@ -132,6 +132,15 @@ def main():
         print("attempts", m, "expected count contrast", factor**m,
               "chance of no reset attempts", (1-float(p))**m)
     assert (1-p/Fraction(N))**100 == Fraction(49, 50)**100
+    # Full local rewritability destroys all nonconstant exact invariants:
+    # from any state all 16 targets are reachable in at most 4 resets.
+    for initial in STATES:
+        for target in STATES:
+            state = initial
+            for i in range(N):
+                state = U(state, i, target[i])
+            assert state == target
+    print("16x16 all-to-all reset reachability: PASS")
     print("PASS")
 
 
