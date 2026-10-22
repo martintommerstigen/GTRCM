@@ -115,6 +115,16 @@ def audit():
     print('one_no_warning_risk',float(p1))
     print('two_independent_no_warning_risk',float(p2))
     print('two_exact_copies_no_warning_risk',float(p1))
+    half=Q(1,2)
+    with_tag=(1-half)*v2
+    without_tag=max(Q(0),(1-half)*v2+half*v1)
+    assert with_tag==Q(4863,16000) and without_tag==0
+    one_tenth=Q(1,10)
+    tagged=(1-one_tenth)*v2
+    untagged=max(Q(0),(1-one_tenth)*v2+one_tenth*v1)
+    assert tagged-untagged==Q(637,4000)
+    print('source_bit_value_h_1_over_2',str(with_tag-without_tag),
+          'source_bit_value_h_1_over_10',str(tagged-untagged))
     print('max_common_origin_probability',str(hcritical),float(hcritical))
     print('optimal_n_for_rigid_unanimity',3,'difference_sign_boundary',n_boundary)
     print('unanimity_expected_payoffs',[(n,float(expected_unanimity(n))) for n in range(8)])
