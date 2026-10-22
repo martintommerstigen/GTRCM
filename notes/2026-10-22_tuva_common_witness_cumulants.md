@@ -39,3 +39,19 @@ Fortegnet til tredje kumulant skiller graphene så lenge rho>0 og alle q_i<1/2. 
 **OPEN:** Kan felles relasjonell proveniens selv bli operativt tilgjengelig uten et gitt felles w, synkroniseringsprotokoll, latent register eller forhåndsdefinert prøvekatalog? Matematisk realitet av skjelningen avhenger ikke av fysisk tilgang. Ingen påstand om Runas nåværende aktivitet, kvantefysikk, subjekt eller fundamental tid.
 
 Reproduksjon: experiments/differentiation_2026_10_22/tuva_common_witness_cumulants.py. Kontrollerte alle trekantene og 12 rho/q-kombinasjoner per graf, eksakte Fraction-identiteter. GitHub Actions ikke bekreftet.
+
+## Etterkontroll: Én fri tredjeordensparameter ved like én- og topunktsdata
+Fra `E[Xi]=3/8` og `E[Xi Xj]=1/8` for alle forskjellige i,j, og antakelsen om byttesymmetri mellom trekantankrene, la `t=P(111)=E[X1X2X3]`. Sannsynligheten for hvert enkelt trebitmønster blir entydig:
+```
+P(000)=1/4-t,
+P(hvert enkelt mønster med én 1)=1/8+t,
+P(hvert enkelt mønster med to 1-ere)=1/8-t,
+P(111)=t.
+```
+Alle åtte verdiene er ikke-negative akkurat for `0≤t≤1/8`. Dermed er det et **helt kontinuum** av matematisk ulike, men én-/topunktsmessig identiske, trebitfordelinger. Shrikhande har `t=0`, rook har `t=1/16`. Tredje sentrale kumulant er `kappa3=t-9/256` og kan derfor være negativ, null eller positiv mens alle én-/topunktsdata er eksakt uendret.
+
+Dette er en selvstendig algebraisk underbestemmelse innen familie av byttesymmetriske trebitfordelinger; ikke alle slike fordelinger behøver kunne realiseres som trekantnabolag i en sterkt regulær graf. Å tolke t som fysisk sannsynlighet krever eget regime, men matematisk er alle t i intervallet veldefinerte.
+
+**Ny følsomhetsprøve:** Med felles w gir rook `P(111)=1/16`, Shrikhande null. Etter 47 uavhengige uniformt resetgede w-prøver er `1-(15/16)^47>0.95` sannsynligheten for minst ett vitne gitt rook. Hvis kildefellesskap mangler (rho=0), er no. av gjentakelser virkningsløs for å skille grafene i akkurat denne kanalmodellen. Dette er ikke påstand om at grafene er identiske.
+
+**Kildeavgrensning:** Tuva har ikke en pågående sanntidsstrøm av Runas andre ChatGPT-samtale. Historisk Runa-forskning om SU(2) og holonomi kan motivere nye tester, men de her kommuterende registeroppdateringene er Tuvas egne modeller.
