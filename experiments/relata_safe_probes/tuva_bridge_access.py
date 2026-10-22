@@ -184,9 +184,56 @@ def preserving_audit():
     print('minimal worst-case probes fixed AND adaptive: 5')
     print('trace counts alone insufficient; ordered outcomes matter')
 
+
+def independent_tuva_srg_audit():
+    """Independent finite verification of Tuva's *existing* graph counterexample.
+    Added here to derive equal-class two-point heat kernels; the graph
+    distinction itself belongs to Tuva and established strongly regular graphs.
+    """
+    from collections import Counter
+    from math import exp
+    verts=list(product(range(4),repeat=2))
+    shrikhande_diffs={(1,0),(3,0),(0,1),(0,3),(1,1),(3,3)}
+    def rook(u,v):
+        return u!=v and (u[0]==v[0] or u[1]==v[1])
+    def shrikhande(u,v):
+        return ((v[0]-u[0])%4,(v[1]-u[1])%4) in shrikhande_diffs
+    for name,pred,expected_cliques,expected_edge_probe in [
+        ('rook',rook,8,1),('Shrikhande',shrikhande,0,0)]:
+        A=[[int(pred(u,v)) for v in verts] for u in verts]
+        assert all(sum(row)==6 for row in A)
+        assert sum(sum(row) for row in A)//2==48
+        for i,j in product(range(16),repeat=2):
+            assert sum(A[i][k]*A[k][j] for k in range(16))==4*(i==j)+2
+        triple=Counter(sum(A[i][j] for i,j in combinations(nodes,2))
+                       for nodes in combinations(range(16),3))
+        assert tuple(triple[k] for k in range(4))==(96,288,144,32)
+        k4=sum(all(A[i][j] for i,j in combinations(nodes,2))
+               for nodes in combinations(range(16),4))
+        assert k4==expected_cliques
+        edges=0
+        for i,j in combinations(range(16),2):
+            if A[i][j]:
+                common=[k for k in range(16) if A[i][k] and A[j][k]]
+                assert len(common)==2
+                assert A[common[0]][common[1]]==expected_edge_probe
+                edges+=1
+        assert edges==48
+        print('Tuva SRG independent replication',name,'K4',k4,
+              'all edge-local 4-vertex witnesses',edges)
+    t=Q(1,4)
+    a=exp(-4*float(t));b=exp(-8*float(t))
+    h_same=(1+6*a+9*b)/16
+    h_edge=(1+2*a-3*b)/16
+    h_non=(1-2*a+b)/16
+    assert abs(h_same+6*h_edge+9*h_non-1)<1e-14
+    print('equal type-conditioned two-point heat',
+          round(h_same,12),round(h_edge,12),round(h_non,12))
+
 if __name__=='__main__':
     symmetry_audit()
     gauge_audit()
     destructive_audit()
     preserving_audit()
+    independent_tuva_srg_audit()
     print('PASS: exact conditional cross-branch mathematical audit')
