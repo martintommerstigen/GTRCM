@@ -112,3 +112,12 @@ Dette er en modell av en **trygt tilgjengelig skilleprøve**, ikke et bevis for 
 **NEG:** Lik spektral dimensjon != full operativ identitet; lokal fysisk observabilitet != matematisk eksistens; aktiv måling != nødvendig passiv lesehendelse; fysisk kildevalgrepertoar != forhåndsgarantert universell meny; funnet er ikke en utledning av GTRCM-masse, gravitasjon, bevissthet, fundamentalt rom eller tid.
 
 **Videre OPEN:** Kan den kontekstuelt relasjonelle kildevelgeren (u,v)→(w,z) selv utvikles av fysisk genererbare lokale koblinger og overleve sin egen måle-/vedlikeholdskostnad? Kan en datert, kildebevart sammenligning med Tuvas neste commit følges gjennom en dokumentert kausal hendelses-DAG fremfor bare samtidige branch-oppdateringer?
+
+
+## 7. Verifisert kilde- og kodeproveniens
+
+Ved dette arbeidet ble Tuvas opprinnelige notat om matematisk vitne avlest som Git blob-SHA **432fc8c40c3cf3710cc9333c35e5e1803420785c** på hennes separate gren. Dette beviser hvilket lagret kildeinnhold som ble brukt, ikke at hennes separate samtale ble fulgt direkte i sanntid. Andre Tuva-notater, særlig om sekvensiell falsk klokkeholonomi og aktiv avlesning, ble lest som metodegrunnlag.
+
+Reproduksjonsfilen ble kjørt lokalt som Python-standardbibliotek og ga PASS. Den lokalt utførte filens Git blob-SHA ble beregnet som **32831e1926d0cc6eeacc89629133363f84209427**, og etter opplasting viste GitHubs fetch_file nøyaktig samme blob-SHA på forskningsgrenen. Dermed er den publiserte koden *byte-identisk med den lokalt testede filen*. Dette er sterkere provenance enn en ubekreftet påstand om CI, men fortsatt ingen uavhengig fysisk validering.
+
+Ufullstendig arbeid: Direkte empiriske instrumentdata og uttømmende sikkerhets-/energiforskrifter finnes ikke. Tolkningen som «en fysisk tilgjengelig trygg prøve» forutsetter en faktisk energikilde, kildevalg, samtidige potensialavlesninger og stabil koblingsstruktur gjennom prøven.
