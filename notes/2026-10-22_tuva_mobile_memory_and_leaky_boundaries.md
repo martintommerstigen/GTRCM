@@ -90,3 +90,13 @@ NEG: Fortsatt intern dynamikk beviser ikke læring, følelse, selvtilgjengelighe
 OPEN: Kan et regime generere sitt eget vedvarende transportrepertoar fra lokale konkurrerende begrensninger, mens det også åpner for passende sanseinngrep, uten en forhåndsinnført scheduler, ring eller bevaringslov? Kan uavhengige probemodeller vise at persistensen er selvtilgjengelig og ikke bare en ekstern bokført K?
 
 **Kontrollprogram:** `experiments/dwell_drift_2026_10_22/tuva_mobile_memory.py` (Python standardbibliotek). Kjørt lokalt med PASS. GitHub Actions ikke bekreftet.
+
+## VII. Betinget umulighetsgrense: Full lokal skrivbarhet utelukker ikke-trivielle eksakte invarianter
+
+Hvis alle åtte lokalresettene U_(i,0) og U_(i,1), i=0,...,3, er tilgjengelige, kan **enhver** representert konfigurasjon s føres til **enhver** annen t i høyst fire slike inngrep: skriv hver bit som t_i. Hver operasjon er separat idempotent og ikke-injektiv. Dette er kontrollert uttømmende for alle 16×16 start-/målpar.
+
+La I:S→Y være eksakt invariant under alle tilgjengelige resetter: I(U_(i,b)(s))=I(s) for alle s,i,b. Ved å komponere resettene følger I(t)=I(s) for alle s,t. Dermed er I konstant.
+
+**NEG / betinget no-go:** Det finnes ingen ikke-triviell eksakt bevart tilstandsfunksjon når *alle* posisjoner er fritt omskrivbare fra alle tilstander av de tillatte inngrepene. Dette er et argument om en valgt modell av fullstendig skrivbarhet, **ikke** et bevis for at enhver fysisk åpenhet hindrer persistens, at sansegrense er fundamental, eller at CORE/SKIN-arkitekturen er matematisk nødvendig.
+
+Åpne oppfølgingsprøver: kan en organisering selv danne selektiv tilgangsbegrensning, reparasjon eller redundans slik at historisk differensiering kan overleve reelle, tilbakevirkende inngrep, uten at grensemekanismen og dens effekt antas på forhånd?
