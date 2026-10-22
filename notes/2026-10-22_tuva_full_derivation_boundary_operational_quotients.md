@@ -92,3 +92,18 @@ Tre gjensidig ulike, men balansekompatible lukninger:
 Alle tre bevarer `Σ_i q_i` på en lukket graf fordi `1ᵀ B=0`. Den samme lokale balansen og samme graf gir både dempet diffusjon, relakserende oscillasjon og udempet bølgemodus. Dette er eldre, allerede kjent GTRCM-DER fra transportprogrammet, her brukt som eksplisitt **modellseleksjonsfalsifikasjon** av en påstått full fysikkutledning.
 
 Ingen av de tre lovene ble generert fra P0/D0. Å hevde at kontinuitet *alene* gir bølger, fysiske hastigheter, treghet eller universell gravitasjon ville bevise for mye. Det gjenstående GEN-kravet er en virkningsbegrunnet utvelgelse av flukslov, skala, koblinger, relevante observables og eksperimentelle tester. Egenverdier og vekstrater er for en matematiske prøveparameter, ikke fysisk egen tid.
+
+## Etterkontroll 2 — lokal Γ i stedet for et globalt «alle mulige» uten ekstra bevis
+
+For et matematisk PARTIELT regime kan ikke alle ord i A* antas tilgjengelige fra enhver organisering. Tilordne derfor hver aktuell historisk organisering h en prefixlukket mengde `Gamma[h]⊆A*` av **faktisk tillatte** framtidige kontrollord i denne representasjonen. En betinget respons `F_h(w)` er definert bare når `w∈Gamma[h]`.
+
+Definer
+```
+h ≈ h' iff (Gamma[h]=Gamma[h']) AND
+          (for all w in Gamma[h]: F_h(w)=F_h'(w)).
+```
+For enhver handling a som er tillatt i begge, krever vi den essensielle konsistensbetingelsen `Gamma[ha]={w: aw∈Gamma[h]}` samt `F_ha(w)=F_h(aw)`. Med denne *forutsatte* videreføringskonsistensen følger `h≈h' => ha≈h'a` ved prefiksargument. Dermed er en partiell operativ kvotient mulig uten å hevde at alle handlinger kan utføres fra alle organiseringer.
+
+**Status:** Dette erstatter den totalt tilgjengelige A*-modellen med lokale domener, men utleder IKKE Γ, alfabetet A, selve reaksjonsreglene eller den relevante fysiske betydningen. Det er en styrket matematisk REP/DER og en tydeligere grense for fysisk GEN.
+
+Hvis to historiske organiseringer har samme output for alle felles realiserbare ord, men **ulike tilgjengelige ord**, er de nå differensiert av forskjellen i genererbarhet. Dette samsvarer med GTRCMs «NEI vs ikke-NEI vs JA» bare på regimerepresentasjonsnivå; man må ikke forveksle matematiske mulighetsmengder med ontologisk nødvendighet.
