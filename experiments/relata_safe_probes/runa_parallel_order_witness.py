@@ -136,6 +136,27 @@ def audit():
         ((0,0),(0,1,1,0)):(1,1),
         ((0,0),(0,0,1,1)):(1,1)
     }
+    # Only two combined observations are historically ambiguous:
+    # each has one world under A and one under B (four of twelve).
+    marginal=Counter()
+    for (history,now),source_counts in collisions.items():
+        assert source_counts==(1,1)
+        marginal[(history,now)]+=sum(source_counts)
+    assert sum(marginal.values())==4
+    assert Q(sum(marginal.values()),12)==Q(1,3)
+    # With an origin label supplied ONLY for these two cases,
+    # every joint (trace,state,optional-label) outcome identifies A/B.
+    labelled=Counter()
+    for hypothesis,word in enumerate((ORDER_A,ORDER_B)):
+        for start in STATES:
+            old,final=execute(start,word)
+            key=(old,final)
+            label=hypothesis if key in collisions else None
+            labelled[(old,final,label,hypothesis)]+=1
+    summary=Counter()
+    for (old,final,label,hypothesis),count in labelled.items():
+        summary[(old,final,label)]+=count
+    assert max(summary.values())==1
     by_prefix=initial_beliefs()
     for n in range(7):
         max_correct=sum(adaptive_best_correct_count(tuple(sorted(belief)),n)
