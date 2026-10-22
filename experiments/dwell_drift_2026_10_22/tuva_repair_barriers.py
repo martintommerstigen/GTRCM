@@ -120,6 +120,16 @@ def main():
                   'T=',round(float(T),6),
                   'repairs=',round(float(R),6),
                   'noise_events=',round(float(n*e*T),6))
+    # If reading itself flips bits with the SAME generator as background
+    # noise, only epsilon+delta is identifiable from the observed CTMC.
+    e=F(1,100); delta=F(1,200)
+    disturbed=stats(3,e+delta,'local')[0]
+    intact=stats(3,e,'local')[0]
+    assert disturbed==(
+        1+6*(e+delta))/(6*(e+delta)**2)
+    assert float(disturbed)<float(intact)
+    print('3-bit active probe effect: T_undisturbed=',round(float(intact),6),
+          'T_with_probe=',round(float(disturbed),6))
     assert local5(e)>local7(e)
     assert stats(7,e,'global')[0]>stats(5,e,'global')[0]
     print('local5: e^2*T -> 3/28; local7: e^2*T -> 2/21')
