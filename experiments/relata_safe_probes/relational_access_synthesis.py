@@ -66,6 +66,10 @@ def error_enumeration():
         Q(9,50),Q(53,250),Q(301,1250),Q(1667,6250)]
     assert [error_rate(n,NU) for n in range(3)]==[
         Q(9,50),Q(301,1250),Q(4532,15625)]
+    # Same marginal sensor error can yield very different XOR error by correlation.
+    assert Q(1,5)-2*Q(0)==Q(1,5)
+    assert Q(1,5)-2*Q(1,100)==Q(9,50)
+    assert Q(1,5)-2*Q(1,10)==0
     print('memory-only q gap0..3:',[str(error_rate(i)) for i in range(4)])
     print('memory-plus-frame-drift q gap0..2:',
           [str(error_rate(i,NU)) for i in range(3)])
