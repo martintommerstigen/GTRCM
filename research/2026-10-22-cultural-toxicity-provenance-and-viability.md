@@ -150,3 +150,22 @@ Endres både miljøtilstanden X_g og varslingsetiketten M_g gjennom uavhengige M
 Dette er kontrollert ved eksakt 4-tilstands joint-distribusjon for g=0..12. Dermed kan *kildetrofasthet* og *aktuell relevans* falle separat og multiplikativt under spesifiserte forutsetninger. Et historisk spor i nåværende organisering er ikke et privilegert vindu til en fysisk eksisterende fortid.
 
 **NEG:** Høy overføringsfidelitet beviser verken fortsatt aktualitet, fysisk kompatibilitet eller individuasjonskontinuitet. Nye relasjoneringer mot omgivelsene kan være nødvendige for å vurdere om historiske kriterier fortsatt gjelder.
+
+
+## 9. Den økonomiske verdien av bare én relevant proveniensforskjell (DER 53)
+
+I det eksakte 2-meldings-mixtureksemplet over, la Z∈{SHARED,INDEPENDENT} angi om to no-warning-meldinger har felles evidensrot. P(SHARED)=h uavhengig av matens T/S-klasse (REP). La V1=−637/400=−1.5925 være *ex ante nytten per kandidat* av å spise når ett originalt no-warning forekommer, og V2=4863/8000=.607875 ved to uavhengige no-warning. Abstain gir 0. Hvis mottaker vet Z, spiser den bare i INDEPENDENT-tilfellet under de valgte payoffene, og dermed
+
+    U_tag=(1−h)*V2.
+
+Hvis den kun ser to no-warning-meldinger uten Z, er beste valg innen den avgrensede policyfamilien «spis etter 00 eller avstå»
+
+    U_no_tag=max(0,(1−h)*V2+h*V1).
+
+Følgelig er verdien av proveniensavlesningen (før lagrings-/verifikasjonskostnad)
+
+    V_metadata=(1−h)*V2−max(0,(1−h)*V2+h*V1).
+
+Ved h=1/2 er uten metadata beste politikk å avstå: U_no_tag=0, med én binær kildeklasse er U_tag=.3039375 per kandidat. En kostnad kappa per kandidat for å opprettholde/bruke denne kildeforskjellen er derfor forsvarlig i denne modellen iff kappa<.3039375. Ved h=.1 er metadataverdien .15925. Dette gir et *ressursbundet* kriterium for når bevart proveniens er operativt verdifull.
+
+Det er IKKE et universelt krav om å bevare alt av historiske detaljer. Bare de historiske forskjellene som har faktisk betydning for beslutnings- eller videreføringskriteriet er nødvendige. I dette lille problemet er én binær proveniensklassifikasjon tilstrekkelig for valget, selv om den ekte kildehistorien kan være langt mer komplisert. Uten kostnad kan mer informasjon ignoreres; med kostnad er det et eget operativt spørsmål hva som er verdt å videreføre.
