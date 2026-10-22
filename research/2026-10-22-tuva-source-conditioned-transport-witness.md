@@ -152,3 +152,20 @@ For S er a=0 og C_plus,S=1/4+(1/2)e^(−4t)+(5/4)e^(−8t).
 Ved t*=ln2/4 får vi eksakt C_plus,R=15/16, C_plus,S=13/16, gap=1/8. Dette er testet over samtlige 48 adaptive kanteksempler i begge grafer, ved fire t-verdier, i den **oppdaterte byte-identiske reproduksjonsfilen**.
 
 **Begrensning:** Symmetrisk +/+ påvirkning krever ingen arbitrær pluss/minus-orientering på w,z, men den trenger fortsatt (a) faktisk identifikasjon av felles naboposisjoner, (b) koordinert to-puls-kontakt og (c) en fysisk måte å kombinere lokale responser på. En global matematisk readout er ikke automatisk en lokal fysisk prosess. Den positive impulsen kan ikke tolkes som en stasjonær kilde i en helt lukket graf uten sluk; dette er kun *transient* transport. Asynkrone pulser eller målereaksjon kan gi andre observerte kontraster, og Tuvas aliasing-advarsler gjelder fortsatt. Derfor er den nye prøven en sterkere **modellkonstruksjon**, ikke ferdig GEN fra relasjoneringens minimum.
+
+
+## 9. NEG: Lokal «ingen respons» er ikke en etablert manglende forbindelse uten prøvegaranti
+
+Den matematiske K4-kontrasten har en helt presis kantindikator A_wz∈{0,1}. Men **fysisk lokal skillelighet** via en melding langs w–z krever en faktisk tilgjengelig protokoll. REP: ved en eksisterende direkte kant sendes en *autentisert én-hopp-respons*, men svarforsinkelsen ℓ kan være et vilkårlig positivt endelig antall lokale oppdateringshendelser; ved manglende kant kommer ingen respons.
+
+For ethvert endelig probevindu n er «ingen respons innen n» mulig både ved
+- kant fraværende, og
+- kant til stede med faktisk leveranse først ved ℓ>n.
+
+Probesporene er identiske 0^n. Dermed kan **ingen test som bare observerer fravær av ACK i et endelig vindu** både avslutte med sikker NEI for fraværende kant og aldri feilklassifisere en eksisterende, vilkårlig forsinket kant. Dette er klassisk asynkron failure-detector-underbestemmelse og gjelder bare den angitte kommunikasjonsmodellen.
+
+Med en *uavhengig etablert øvre latensgrense* B og en autentisert garantert én-hopp-respons kan manglende svar etter B derimot støtte et modellspesifikt NEI. Uten dette er «ingen respons enda» bare **ikke-JA / ikke etablert NEI**, ikke bevis for matematisk A_wz=0. En videresendt ACK gjennom andre kanter beviser heller ikke direkte w–z-adjacens uten kanalautentisering.
+
+En mulig lokal konstruksjon kan la naboposisjoner til en valgt kant u–v sende et felles merket signal; bare de to felles naboene w,z får begge og aktiverer identiske impulser. Dette er **REP** om lokale porter, sammenfallende signaler, kildeproveniens og transport / readout, ikke et bevis for at disse kapasitetene genereres fra atomos. Prosessen kan fysisk differensiere posisjonene uten en privilegert ferdig global observatør, men måle- og reaksjonsordenen må fortsatt kontrolleres slik Tuvas sekvensielle aliasing-moteksempler krever.
+
+Denne NEG-avgrensningen beskytter skillet mellom **matematisk definert ulikhet**, **fysisk potensiell virkning**, og **faktisk trygt tilgjengelig forskjell** i GTRCM. Den matematiske Shrikhande/rook-forskjellen krever ingen fysisk legitimering, mens en påstand om fysisk oppdaget fravær gjør det.
