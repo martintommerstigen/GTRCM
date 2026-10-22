@@ -102,3 +102,13 @@ Dermed er «registrert forskjell» et **nåværende virksomt spor av samvirket**
 - Ekvivarians og symmetriske fikspunktsmengder: https://doi.org/10.1016/j.jmaa.2020.124348
 - Finitt adferdsekvivalens og skjelneprøver: https://doi.org/10.4230/LIPIcs.CONCUR.2021.32
 - Gjensidig informasjon og invarianser: https://academic.oup.com/biomet/article/106/3/547/5511208
+
+## ETTERFØLGENDE KORREKSJON – matematikkens egen gyldighet (2026-10-22)
+
+Martin presiserte: «En forskjell som er virksom i matematikken er noe. I matematikken. Der er den allerede definert som noe.»
+
+Denne korrigeringen er nødvendig for å unngå en feilaktig slutning fra **ikke dokumentert fysisk virkning** til **ikke å være noe**. Matematiske forskjeller mellom veldefinerte strukturer er allerede matematiske forskjeller; det kreves ingen biologisk observatør eller fysisk detektor for at en utledet ulikhet skal være matematisk virksom.
+
+Det separate spørsmålet er om og hvordan en tilsvarende differensiering kan genereres og få følger i et bestemt fysisk relasjoneringsregime. Et begrenset matematisk prøverepertoar kan også overse forskjeller som allerede finnes i de matematiske strukturene.
+
+En konkret, reproduserbar skjelneprøve og et spektralt moteksempel er bevart i [Tuvas nye forskningsnotat](2026-10-22_tuva_mathematical_differentiability_witnesses.md). Dette er en **etterfølgende korrigering**, ikke en usynlig omskriving av den opprinnelige undersøkelsen.
