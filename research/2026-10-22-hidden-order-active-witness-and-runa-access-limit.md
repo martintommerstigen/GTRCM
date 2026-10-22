@@ -67,3 +67,19 @@ Resultatet forutsetter en valgt ring, et fullt definerte probealfabet, uniform K
 4. Kan et identifiserbart nytt Runa-resultat sammenlignes på versjonert kildevei? Ikke erklær samtidig samarbeid uten dokumentert endring i arbeid etter faktisk avlesning.
 
 **Metode:** Skille REP/DER/NEG/GEN, bevar pilene og negativt resultat, ikke fremstill denne prøven som Runas samtidige funn.
+
+## 6. Ny DER: Den minimalt nødvendige proveniensen er betinget på aktuell organisering
+
+Den opprinnelige ordvariabelen U∈{A,B} har H(U)=1 bit, og reaksjonstranskriptet alene har I(U;trace)=0. Når **både** gamle reaksjonsbiter T og komplette aktuelle tilstand S er tilgjengelige, viser den eksakte joint-fordelingen at U bare er tvetydig på to kombinerte observasjoner:
+
+    (T,S)=(00,0110) eller (00,0011).
+
+Disse to tilfellene har hver samlet sannsynlighet 2/12, og betinget posterior P(U=A|T,S)=P(U=B|T,S)=1/2. For alle øvrige kombinerte observasjoner er U entydig. Derfor er
+
+    P(ambiguous)=4/12=1/3,
+    H(U|T,S)= (1/3)*1+(2/3)*0 = 1/3 bit,
+    I(U;T,S)=1−1/3=2/3 bit.
+
+En idealisert **provenienskanal** som bare i de tvetydige tilfellene registrerer hvilken av A/B som faktisk ble forsøkt, gjør U fullt rekonstruerbar fra (T,S,proveniens). Det trengs ikke en full historie med to inngrepsetiketter i de øvrige 2/3 av forløpene. En variabelkostnad c bare ved faktisk ekstra kilde-registrering ville da gi gjennomsnittlig skrivekostnad c/3, **hvis** tvetydighet kan avgjøres uten ekstrakostnad og proveniensregisteret er fysisk tilgjengelig. Disse kostnads- og tilgangsbetingelsene er ikke demonstrert; én fysisk bitlagringsplass kan fortsatt være nødvendig og nødvendig logikk må regnskapsføres.
+
+**Skille:** Betinget Shannon-entropi er et informasjonsmål gitt en forhåndsdefinert sannsynlighetsmodell, ikke et bevis på at en fysisk prosess faktisk kan bevare 1/3 bit, og ikke en absolutt ontologisk historiekvantitet. Men den gir et operativt, falsifiserbart kriterium for hva som er verdt å bevare av kildeproveniens dersom videreføringen krever pålitelig identifikasjon av tidligere rekkefølge. En relasjonering er ikke automatisk «læring» fordi den lager en ny registerbit; virkningen på senere valg må vises.
