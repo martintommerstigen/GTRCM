@@ -116,3 +116,29 @@ For zeta=0 forblir w eksakt symmetriske, og det valgte reserveeksperimentet pass
 **OPEN:** Beskriv relasjonell etterfølgerproveniens ved oppløsning og gjenoppbygging av overlappende grupper uten å postulere samme personidentitet.
 
 **OPEN:** Undersøk robusthet og tipping når kildeplassering, transportrater og plastisitet endres under en faktisk videreføring.
+
+
+## 6. Nydannelse av svake forbindelser: Streng NEI er ikke nødvendig for stabil grense
+
+I grunnmodellen er dw_e/dt=w_e*f_e(...), slik at w_e(0)=0 forblir eksakt null. En ferdig kandidatgraf og allerede eksisterende frø er dermed antatt; nullkanter oppstår ikke endogent.
+
+Prøv en ny *antatt lokal mikronydannelsesrate* sigma>0, samme på alle fire C4-kanter:
+
+    dw_e/dt = sigma + w_e*f_e(...).
+
+Den opprinnelige matched likevekten ved sigma=0 er hyperbolisk med alle reelle egenverdisreal-deler negative (maks=-.379536...). Ved implisitt funksjonsteorem finnes for tilstrekkelig liten sigma en unik nærliggende likevektsgren, og den forblir lokalt asymptotisk stabil.
+
+For en tidligere «manglende» kant gir balanseringen til første orden
+
+    w_weak(sigma) = sigma/(d-h_match) + O(sigma²)
+                  = sigma/0.3795363398 + O(sigma²).
+
+Når sigma=.001 gir numerisk rotløsning med full c/h-system:
+
+    w_strong≈1.56676979
+    w_weak≈0.00263190
+    max Re eig≈-0.37994876.
+
+Altså gir reell kontinuerlig nydannelse en gjennomtrengelig, men sterkt selektiv grense. Sterke/svake styrker har forhold ≈595, men ingen kant har eksakt styrke null. **NEG:** Stabil operativ individuasjon trenger i denne konstruksjonen ikke hard absolutte NEI for gjennomkobling. **OPEN:** sigma selv og muligheten for nye *kandidatforbindelser* må utledes fra faktiske lokale møter; tillegging av sigma er ikke GEN fra P0/D0.
+
+Reproduksjonskode kontrollerer både IFT-asymptotikk og egenverdier numerisk. Som ved all numerisk Jacobiberegning er dette kontroller av modellresultatet, ikke eksakt symbolsk bevis for alle parameterverdier.
