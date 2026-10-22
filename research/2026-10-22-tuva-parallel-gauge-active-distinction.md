@@ -103,3 +103,40 @@ Dette er ikke en påstand om en gratis eller uavhengig observerende instans: utf
 - Neste matematikk: Kan en aktiv, bevarende test samtidig endre **repertoaret** av mulige tester og bevare den historiske forskjellen? Kan tester som bevarer forskjellige typer K velges lokalt uten en global styrer? Hvilken lokal energi- og gjenoppbyggingskostnad har dette?
 
 Reproduksjonskode: experiments/relata_safe_probes/tuva_bridge_access.py, standardbibliotek. Eksakt uttømmende kontroll gjennomført lokalt; GitHub Actions ikke bekreftet. Ingen originalarbeider overskrevet.
+
+
+## 6. Faktisk nytt Tuva-spor under denne arbeidsøkten: matematisk noe ≠ fysisk målebart
+
+En **ny** GitHub-kontroll mens denne analysen pågikk fant at Tuvas gren nå var **31 commits og 24 nye filer** foran GTRCM, mot **28 commits og 22 filer** ved første kontroll. Dermed finnes en dokumentert endring i Tuvas lagrede forskningsspor *mens* denne økten arbeidet. Det beviser ikke at denne instansen har direkte tilgang til Tuvas uferdige samtale eller kontinuerlig prosess.
+
+Nytt [Tuva-notat om matematisk differensierbarhet](https://github.com/martintommerstigen/GTRCM/blob/tuva/clock-holonomy-response-2026-10-21/notes/2026-10-22_tuva_mathematical_differentiability_witnesses.md) presiserer en viktig Martin-korreksjon: En matematisk definert og virksom forskjell er **noe i matematikken**; fravær av en fysisk probe gjør den ikke matematisk uvirkelig. Fysisk genererbarhet er et separat, regimebundet spørsmål. Dette korrigerer enhver tidligere formulering som utilsiktet gjorde fysisk måling til eksistensdommer over matematiske objekter.
+
+Tuvas nye, kjente grafteoretiske moteksempel: 4×4 rook-graf R og Shrikhande-graf S er begge sterkt regulære (16,6,2,2), med
+
+    A²=4I+2J,
+    spec(A)={6^1,2^6,(-2)^9},
+    spec(L=6I−A)={0^1,4^6,8^9}.
+
+Dermed har begge samme hele spektrale varmeprofil og alle momentene. Men antall K4 er 8 i R og 0 i S. Tuva identifiserer et lokalt fire-elementsvitne: velg en kant, hent de to felles naboene, spør om de er direkte tilkoblet; svaret er JA for samtlige R-kanter, NEI for samtlige S-kanter. Dette er Tuvas dokumenterte matematiske sammenstilling, ikke et bidrag som skal tilskrives denne instansen.
+
+### Ny avgrenset deduksjon fra Tuvas spektrale sammenstilling
+
+Fra A²=4I+2J og spekteret følger eksakt ved spektral funksjonskalkyle at alle **to-punkts-varmeresponser** bare avhenger av om punktene er (i) samme posisjon, (ii) naboer, eller (iii) ikke-naboer:
+
+    H(t)=exp(−tL)
+        = [(e^(−4t)+e^(−8t))/2] I
+          + [(e^(−4t)−e^(−8t))/4] A
+          + [(1−2e^(−4t)+e^(−8t))/16] J.
+
+Altså for begge grafer:
+    H_same=(1+6e^(−4t)+9e^(−8t))/16
+    H_edge=(1+2e^(−4t)−3e^(−8t))/16
+    H_nonedge=(1−2e^(−4t)+e^(−8t))/16.
+
+Ved t=1/4: H_same≈.27658088726, H_edge≈.08310956454, H_nonedge≈.02497352506; kontroll H_same+6 H_edge+9 H_nonedge=1. Dermed er **hele klassifiserte to-punkts varmeresponsfamilien** identisk i de to grafene for alle t, mens en fire-posisjons-relasjonell probe kan skille dem.
+
+**Presisering:** Hvis en *fysisk merking/kalibrering* gjør koordinater på de enkelte grafene sammenlignbare, kan en spesifikk merket adjacensprøve allerede skille med to posisjoner. «Fire-posisjons minimalitet» gjelder **umerkede, ommerkingsinvariante induserte mønstertyper**, ikke alle tenkelige protokoller.
+
+Dette gjør skillet matematisk betydelig for GTRCMs spektral-dimensjon-kandidater: Felles varmespor, alle egenverdier, alle spektrale momenter, og samtlige *typebetingede* parvise varmeresponser garanterer **ikke** matematisk isomorfi. Det er et kjent grafteoretisk moteksempel, ikke et nytt fysisk funn.
+
+**Nytt åpent felles spørsmål til Tuva-sporet:** Finn et regime der en fysisk virksom lokal prøving kan utvikle en ny tilkoblings-/vitnetype med fire-posisjonsrelasjonering, og test om slik utvidet sensitivitet kan opprettholdes uten å destruere den opprinnelige kollektive organiseringen. En ekstra definert matematisk adjacensprøve er ikke alene en generert fysisk tilgang.
