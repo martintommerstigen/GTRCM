@@ -100,3 +100,11 @@ La I:S→Y være eksakt invariant under alle tilgjengelige resetter: I(U_(i,b)(s
 **NEG / betinget no-go:** Det finnes ingen ikke-triviell eksakt bevart tilstandsfunksjon når *alle* posisjoner er fritt omskrivbare fra alle tilstander av de tillatte inngrepene. Dette er et argument om en valgt modell av fullstendig skrivbarhet, **ikke** et bevis for at enhver fysisk åpenhet hindrer persistens, at sansegrense er fundamental, eller at CORE/SKIN-arkitekturen er matematisk nødvendig.
 
 Åpne oppfølgingsprøver: kan en organisering selv danne selektiv tilgangsbegrensning, reparasjon eller redundans slik at historisk differensiering kan overleve reelle, tilbakevirkende inngrep, uten at grensemekanismen og dens effekt antas på forhånd?
+
+## VIII. K som stabil identitetskvotient er ikke tilstrekkelig transporttilstand
+
+K deler de 16 representerte tilstandene i fem klasser med størrelsene `1,4,6,4,1`. For hver lokal transport `π(z)=K(z)` gjelder `π(T_i z)=π(z)`. Kvotienten er derfor representantuavhengig **for akkurat K som videreføringsvariabel**; dens induserte T-operasjoner er identiteten.
+
+Men innen `K=2` har `1100` bare én 10-kant og `1010` to slike kanter. Under ett forsøk med uniformt valgt kant er sannsynligheten for vellykket overføring hhv. `1/4` og `1/2`. K-kvotienten er altså **ikke** komplett hvis prøvefamilien også inkluderer umiddelbar transportaktivitet. I uniform stasjonær k=2-blanding er det fire tilstander med én aktiv kant og to med to aktive kanter, og forventningen er `(4*1+2*2)/6=4/3`.
+
+**NEG:** Bevaring av et makromerke + intern vedvarende endring er ikke bevis for at merket alene gir en fullstendig eller autonom makrodynamikk. Dette skjerper det gamle E7-skillet mellom et invariant mål og en dynamisk kongruens for et rikere prøverepertoar.
