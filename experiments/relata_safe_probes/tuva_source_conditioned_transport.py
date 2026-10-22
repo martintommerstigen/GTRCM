@@ -92,6 +92,16 @@ def audit_graph(kind):
           'unconditioned pair-response histogram:',hist)
     return A,witnesses
 
+def symmetric_pulse_response(A,i,j,t):
+    # Identical +1 impulses at i and j; read summed response at i and j.
+    # Unlike dipole current, this requires no arbitrary source/sink orientation.
+    a=A[i][j]
+    p0=Q(1,4)
+    p4=Q(1,2)+Q(a,2)
+    p8=Q(5,4)-Q(a,2)
+    assert p0+p4+p8==2
+    return float(p0)+float(p4)*exp(-4*t)+float(p8)*exp(-8*t)
+
 def audit_comparison():
     Ar,wr=audit_graph('rook')
     As,ws=audit_graph('shrikhande')
@@ -113,6 +123,24 @@ def audit_comparison():
     assert abs(.5*(exp(-4*tstar)-exp(-8*tstar))-float(max_delta))<1e-12
     # Integral of heat difference over [0,infinity] equals resistance gap.
     assert Q(1,2)*(Q(1,4)-Q(1,8))==delta
+
+    # A symmetric local probe avoids assigning opposite source/sink labels.
+    # Two *identical* impulses at w and z, jointly read at both sites:
+    # Cplus_adj(t)=1/4+e^-4t+3/4 e^-8t;
+    # Cplus_nonadj(t)=1/4+1/2 e^-4t+5/4 e^-8t.
+    for t in (0.,log(2)/4,0.25,1.):
+        r_values={round(symmetric_pulse_response(Ar,w,z,t),12)
+                  for _,_,w,z in wr}
+        s_values={round(symmetric_pulse_response(As,w,z,t),12)
+                  for _,_,w,z in ws}
+        assert len(r_values)==len(s_values)==1
+        r_val=r_values.pop();s_val=s_values.pop()
+        expected=.5*(exp(-4*t)-exp(-8*t))
+        assert abs(r_val-s_val-expected)<1e-11
+        print('symmetric +/+ pulse t',round(t,6),'rook',r_val,
+              'Shrikhande',s_val,'gap',round(expected,9))
+    assert abs(symmetric_pulse_response(Ar,*wr[0][2:],tstar)-Q(15,16))<1e-12
+    assert abs(symmetric_pulse_response(As,*ws[0][2:],tstar)-Q(13,16))<1e-12
 
     # Adding identical shunt conductance g to the selected source/sink pair
     # reduces its resistance by Sherman-Morrison rank-one update.
