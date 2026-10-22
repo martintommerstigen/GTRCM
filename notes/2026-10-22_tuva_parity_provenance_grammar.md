@@ -70,3 +70,33 @@ Begge grafer, bittyper, fargemeldinger, grammatikken for korrelert aggregering o
 - Forskjell standard k-WL versus folklore k-FWL: https://par.nsf.gov/servlets/purl/10299993
 - 3-WL-svikt for dette grafparet: https://openreview.net/pdf?id=5cAI0qXxyv
 - 4-klikkforskjell og strukturelt sterkere prøver: https://proceedings.neurips.cc/paper/2021/file/157792e4abb490f99dbd738483e0d2d4-Supplemental.pdf
+
+## ETTERKONTROLL: Generelt endelig teorem for sterk regularitet (DER)
+
+Den rene paritetsforskjellen er ikke bare et spesielt maskinresultat for disse to grafene. La G,H være to **enkle sterkt regulære grafer med samme** parametere `(v,k,lambda,mu)`. Velg ordnet firetuple av fire *distinkte* elementer. For ethvert merket kantkrav F som er en **ekte delmengde** av de seks mulige parene, er antallet injektive realiseringer av F bestemt bare av `(v,k,lambda,mu)`.
+
+**Bevis ved de ti mulige isomorfitypene av F med 0 til 5 påkrevde kanter:** Skriv `(v)_4=v(v-1)(v-2)(v-3)`. Antall merkede injektive realiseringer av hvert representativt F:
+```
+ingen kanter:          (v)_4
+én kant:              v k (v-2)(v-3)
+to tilstøtende:       v k (k-1)(v-3)
+to disjunkte:         v k (v k - 4 k + 2)
+triangel + isolert:   v k lambda (v-3)
+vei P4:               v k ((k-1)^2 - lambda)
+3-stjerne:            v k (k-1)(k-2)
+triangel + hale:      v k lambda (k-2)
+fire-syklus C4:       v k lambda(lambda-1) + v(v-k-1)mu(mu-1)
+diamant K4 minus kant: v k lambda(lambda-1).
+```
+Disse følger ved å velge et ordnet kantpar, eventuelt felles nabo(er), andre distinkte naboer og et fjerde element. En 4-syklus telles via de to motsatte elementene og deres felles naboer. Selv om de opplistede representative maskene har forskjellig merking, har alle isomorfe kantkrav samme antall realiseringer ved ommerking av de fire tupleposisjonene. Alle ti uttrykkene er eksakt kontrollert mot tellingene for rook og Shrikhande; eksempel (v,k,lambda,mu)=(16,6,2,2): P4=2208, C4=480, diamant=192 positive realiseringer i **begge**.
+
+Den eneste ikke nødvendigvis parameterbestemte positive kantkravstypen er hele `K4`, med `24·#K4(G)` ordnede realiseringer. Skriv `D=24(#K4(G)-#K4(H))`. For et **eksakt** seksbitsmønster s med `|s|` tilstedeværende kanter bruker vi inklusjon–eksklusjon over de `6-|s|` kantene som skal være fraværende. Alle egentlige positive delkrav kanselleres mellom G og H; bare full `K4` gir et gjenstående ledd. Dermed:
+```
+Count_G(s)-Count_H(s) = D · (-1)^(6-|s|).
+P_G(s)-P_H(s) = D/(v)_4 · (-1)^(6-|s|).
+```
+For rook minus Shrikhande: `D=24·8=192`, og siden 6 er partall får vi `192(-1)^|s|`, akkurat som i kontrollprogrammet.
+
+**Presis tolkning:** Innen *denne kategorien av sterkt regulære grafer med faste parametere*, er hele forskjellen mellom induserte fire-elementsmønsterfordelinger én-dimensjonal og kontrollert av forskjellen i `#K4`. Dette innebærer **ikke** at to SRG-er med samme K4 må være isomorfe eller at andre/fem-elementsmønstre ikke kan skille dem. Det er et bevist, kategoriavgrenset matematisk resultat. Det gir heller ingen automatisk fysisk skjelneprotokoll.
+
+**Korreksjons-/proveniensregel:** Dette beviset er etterfølgende arbeid etter den empiriske 64-mask-tellingen; den tidligere opptellingen bevares. Den kjente sterke regulariteten og inklusjon–eksklusjon er etablerte matematiske teknikker, ikke en påstand om ny grunnmatematikk.
