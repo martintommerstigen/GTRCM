@@ -146,11 +146,34 @@ def source_alignment(bias,zu):
         assert not failed and min_r>.19
         assert abs(w[1])+abs(w[3])<1e-4
 
+
+def nucleation_audit(zm):
+    """Small, nonzero edge nucleation preserving a hyperbolic stable boundary."""
+    from scipy.optimize import root
+    strong=math.sqrt(zm)
+    initial=equilibrium(np.array([strong,0,strong,0]))
+    for sigma, weak_target in ((1e-5,2.63476e-5),(1e-3,0.00263190)):
+        def perturbed(y):
+            result=ode(y,4)
+            result[:4]+=sigma
+            return result
+        solved=root(perturbed,initial,tol=1e-11)
+        assert np.linalg.norm(perturbed(solved.x),ord=np.inf)<1e-8
+        weak=float(solved.x[1])
+        assert weak>0 and abs(weak-weak_target)<5e-7
+        top=max(e.real for e in eigvals(jacobian(perturbed,solved.x)))
+        assert top<-.37
+        print('new-edge rate',sigma,'weak strength',weak,
+              'linear asymptotic',sigma/(D-avail(zm)),
+              'maximum eigenvalue real part',top)
+        initial=solved.x
+
 def main():
     zm,zu=equilibrium_audit()
     seeded_audit(zm)
     source_alignment(0,zu)
     source_alignment(3,zu)
+    nucleation_audit(zm)
     print('All local model checks passed; this is not physical validation.')
 
 if __name__=='__main__':
