@@ -137,3 +137,19 @@ Varier regler, koblingsarkitektur og feilkorrelasjoner. Kan lokale, historiebeti
 Program: `experiments/dwell_drift_2026_10_22/tuva_repair_barriers.py`; eksakt `fractions.Fraction`-lineæralgebra på symmetrireduserte generatorer. Programmet er kjørt lokalt i denne sesjonen og ga PASS, inkludert eksakte n=3-, n=5- og n=7-kontroller for flere rasjonale ε og stasjonaritetsligninger. GitHub Actions er ikke verifisert.
 
 Bakgrunn: Chen & Redner, *Majority rule dynamics in finite dimensions* (Phys. Rev. E 71, 036101, 2005; https://doi.org/10.1103/PhysRevE.71.036101); Forgoston & Moore, *A Primer on Noise-Induced Transitions* (SIAM Review 2018, https://doi.org/10.1137/17M1142028); CTMC-hitting-ligninger er standard (`Q_T T=-1`), se https://www.statslab.cam.ac.uk/~jrn10/Markov/s13.pdf . Modellreglene og måledefinisjonene her er eksplisitt valgt; ingen påstand om ny matematisk prioritet.
+
+## 8. NEG: tilbakevirkende observasjon er aliasert med spontan forstyrrelse
+
+Legg til en aktiv probe som på hver representerte bit kan utløse samme 0↔1-skifte med uavhengig rate δ per bit. Dette er et **nytt antatt fysisk inngrep** i modellens prosess, ikke en passiv observasjon. I generatoren opptrer ε og δ kun gjennom summen
+```
+epsilon_eff = epsilon + delta.
+```
+Fra et *enkelt* observert videreføringsforløp er bakgrunnsrate ε og probeskapte feil δ ikke identifiserbare hver for seg uten uavhengig kalibrering eller av/på-inngrep.
+
+Med n=3, r=1 er passeringstiden under aktiv prøving eksakt
+```
+T_probe=(1+6*(epsilon+delta))/(6*(epsilon+delta)^2).
+```
+Ved ε=.01 og δ=.005 blir T_probe=807.407407, mot T_undisturbed=1766.666667. Reparasjonsregelen ble ikke endret. En endret observert persistens kan dermed være endret *prøvekopling*, ikke endret egenmekanisme. Dette skjerper behovet for uavhengig prøveproveniens, forskjell mellom tilgjengelig og lagret spor, og bevaring av ONT/REP/DER/NEG-status.
+
+Hvis prøvingen virker på annen måte enn tilfeldig bitflip eller påvirker r, gjelder ikke denne enkle summeringen; da må måleprotokollens faktiske tilbakeslag modelleres separat.
