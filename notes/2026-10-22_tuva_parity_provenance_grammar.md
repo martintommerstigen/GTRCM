@@ -100,3 +100,25 @@ For rook minus Shrikhande: `D=24·8=192`, og siden 6 er partall får vi `192(-1)
 **Presis tolkning:** Innen *denne kategorien av sterkt regulære grafer med faste parametere*, er hele forskjellen mellom induserte fire-elementsmønsterfordelinger én-dimensjonal og kontrollert av forskjellen i `#K4`. Dette innebærer **ikke** at to SRG-er med samme K4 må være isomorfe eller at andre/fem-elementsmønstre ikke kan skille dem. Det er et bevist, kategoriavgrenset matematisk resultat. Det gir heller ingen automatisk fysisk skjelneprotokoll.
 
 **Korreksjons-/proveniensregel:** Dette beviset er etterfølgende arbeid etter den empiriske 64-mask-tellingen; den tidligere opptellingen bevares. Den kjente sterke regulariteten og inklusjon–eksklusjon er etablerte matematiske teknikker, ikke en påstand om ny grunnmatematikk.
+
+## ETTERKONTROLL 2: Lukket prøverepertoar kan ikke lære fram en umulig skjelning (betinget NEG/DER)
+
+La G,H være to definerte matematiske organiseringer, og la `A` være et **fast, begrenset** repertoar av lovlige tester. Anta den sterke betingelsen at for hver mulig tilgjengelig prøvehistorie h og enhver lovlig valgt handling a∈A har de to organiseringene *samme* betingede fordeling av neste prøveresultat:
+```
+P_G(Y_next=y | h,a) = P_H(Y_next=y | h,a)
+```
+for alle h,a,y. En adaptiv algoritme velger neste test utelukkende fra tilgjengelig h, eventuelt med egen randomisering som har samme regel i begge regimer.
+
+**DER ved induksjon på testlengde:** Tom historie har samme fordeling. Hvis historiefordelingene er like etter n prøver, er også policyens fordeling over neste handling lik. Ved antatt lik betinget respons blir den nye historiefordelingen lik ved n+1. Dermed er samtlige endelige transkriptfordelinger identiske. Ingen beslutningsregel som bare ser disse transkriptene kan skille G fra H bedre enn forutgående informasjon tillater.
+
+Dette er et klassisk *indistinguishability/data-processing*-argument, ikke en ny ontologisk lov. Det **krever** betinget likhet etter alle mulige tidligere intervensjoner; likhet av én enkelt statisk statistikk er ikke nok til dette no-go-resultatet. Standard 3-WL-ekvivalens viser at *gjentatt anvendelse av akkurat den definerte raffineringsregelen* ikke skiller dette paret. Man kan ikke herfra utlede at **alle** adaptive tester er utilstrekkelige: korrelert 3-FWL og firekantsparitet er eksplisitte moteksempler når repertoaret utvides.
+
+**OPERATIV grense:** Hvis en prosess faktisk *genererer* en ny sensitivitet for felles proveniens, har den utvidet sitt operative testrepertoar. Hvis den bare gjentar det opprinnelige, har den ikke. Den matematiske forskjellen mellom G og H har i begge tilfeller allerede matematisk status. Spørsmålet som står igjen for GTRCM er **hvordan** en slik utvidelse selv blir en genererbar videreføring uten at høyereordens aggregasjonen er en innført primitiv.
+
+### Støyens ekstra prøveøkonomiske konsekvens
+Ved feilrate q og uavhengige avlesninger av de seks kantene er paritetsutfallet Bernoulli med parametre:
+```
+p_R(q) = [1+(17/65)(1-2q)^6]/2
+p_S(q) = [1-(9/455)(1-2q)^6]/2.
+```
+Differansen i parametre er `(64/455)(1-2q)^6`. For q nær 1/2, hvor begge sannsynligheter nærmer seg 1/2, skalerer per-prøveinformasjonen kvadratisk med differansen, altså som `(1-2q)^12`. Dermed må antall uavhengige prøver ved fast ønsket feilnivå typisk vokse omtrent som `|1-2q|^-12`, selv om den *algebraiske differensen* bare dempes med sjette potens. Dette er en asymptotisk, protokollavhengig prøvekostnad, ingen universell informasjonslov.
