@@ -79,3 +79,16 @@ Undersøk endogene kilder til repertoarutvidelse som *selv blir en tilgjengelig 
 `experiments/differentiation_2026_10_22/tuva_operational_quotient_no_go.py` standard Python. Lokalt PASS: N=2..9; ultrametrikk/trekant N=2..7; cycle p=2,3,5; eksplorasjon for eps=0,1/100,1/20,1. GitHub Actions ikke verifisert.
 - Myhill-Nerode og behavioral equivalence: https://cs.ru.nl/~jrot/coalg18/coalg-lect13.pdf
 - Generell partisjonsraffinering og skjelneformler: https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.CONCUR.2021.32
+
+## Etterkontroll — kontinuitet og lokal balanse velger IKKE dynamikken
+
+Ta den samme representerte rettede 4-ringen og dens insidensmatrise B; `L=BBᵀ` har eksakte egenverdier `(0,2,2,4)`. Anta *lokal balanse* `q_dot=-Bj`, og spør hva som følger om man IKKE allerede har utledet fluksloven.
+
+Tre gjensidig ulike, men balansekompatible lukninger:
+1. **Diffusjon** `j=κ Bᵀq` → `q_dot=-κLq`; ved κ=1 er ikke-null modalvekst `-2,-2,-4`.
+2. **Relakserende fluks** `τ j_dot+j=κBᵀq` → `τ q_ddot+q_dot+κLq=0`; ved τ=κ=1 og L-eigenverdi 2 gir modalrøtter `(-1±i√7)/2`; ved λ=4 gir `(-1±i√15)/2`.
+3. **Reversibel flukslov** `j_dot=c² Bᵀq` → `q_ddot=-c²Lq`; ved c=1 gir λ=2 `±i√2`, λ=4 `±2i`.
+
+Alle tre bevarer `Σ_i q_i` på en lukket graf fordi `1ᵀ B=0`. Den samme lokale balansen og samme graf gir både dempet diffusjon, relakserende oscillasjon og udempet bølgemodus. Dette er eldre, allerede kjent GTRCM-DER fra transportprogrammet, her brukt som eksplisitt **modellseleksjonsfalsifikasjon** av en påstått full fysikkutledning.
+
+Ingen av de tre lovene ble generert fra P0/D0. Å hevde at kontinuitet *alene* gir bølger, fysiske hastigheter, treghet eller universell gravitasjon ville bevise for mye. Det gjenstående GEN-kravet er en virkningsbegrunnet utvelgelse av flukslov, skala, koblinger, relevante observables og eksperimentelle tester. Egenverdier og vekstrater er for en matematiske prøveparameter, ikke fysisk egen tid.
