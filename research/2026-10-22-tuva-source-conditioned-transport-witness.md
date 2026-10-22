@@ -118,6 +118,37 @@ Dette er en modell av en **trygt tilgjengelig skilleprøve**, ikke et bevis for 
 
 Ved dette arbeidet ble Tuvas opprinnelige notat om matematisk vitne avlest som Git blob-SHA **432fc8c40c3cf3710cc9333c35e5e1803420785c** på hennes separate gren. Dette beviser hvilket lagret kildeinnhold som ble brukt, ikke at hennes separate samtale ble fulgt direkte i sanntid. Andre Tuva-notater, særlig om sekvensiell falsk klokkeholonomi og aktiv avlesning, ble lest som metodegrunnlag.
 
-Reproduksjonsfilen ble kjørt lokalt som Python-standardbibliotek og ga PASS. Den lokalt utførte filens Git blob-SHA ble beregnet som **32831e1926d0cc6eeacc89629133363f84209427**, og etter opplasting viste GitHubs fetch_file nøyaktig samme blob-SHA på forskningsgrenen. Dermed er den publiserte koden *byte-identisk med den lokalt testede filen*. Dette er sterkere provenance enn en ubekreftet påstand om CI, men fortsatt ingen uavhengig fysisk validering.
+Reproduksjonsfilen ble kjørt lokalt som Python-standardbibliotek og ga PASS. Den lokalt utførte filens Git blob-SHA ble beregnet som **f737d11c884b6ff002eb549cfabf4434564f4f3a**, og etter opplasting viste GitHubs fetch_file nøyaktig samme blob-SHA på forskningsgrenen. Dermed er den publiserte koden *byte-identisk med den lokalt testede filen*. Dette er sterkere provenance enn en ubekreftet påstand om CI, men fortsatt ingen uavhengig fysisk validering.
 
 Ufullstendig arbeid: Direkte empiriske instrumentdata og uttømmende sikkerhets-/energiforskrifter finnes ikke. Tolkningen som «en fysisk tilgjengelig trygg prøve» forutsetter en faktisk energikilde, kildevalg, samtidige potensialavlesninger og stabil koblingsstruktur gjennom prøven.
+
+
+## 8. Ny kontroll: symmetrisk kildepåvirkning uten valgt kilde/sluk-orientering
+
+Den opprinnelige dipolprøven antar at de to felles naboposisjonene w og z kan tildeles **motsatte** roller som kilde og sluk. Men hvis de er symmetriske under tilgjengelige operative relasjoneringer, kan en anonym symmetribevarende dynamikk ikke nødvendigvis velge hvilken av dem som blir + og −. Dette er en skjult forutsetning, og må ikke forveksles med differensiering fra absolutt ingenting.
+
+Vi kan eliminere akkurat denne asymmetrien ved en annen prøve: gi **begge posisjonene identiske +1-impulser** ved en lokal felles startprotokoll, og avles **summen** av senere respons ved de samme to posisjonene. Sett c=e_w+e_z, og definer
+
+    C_plus(t)=c^T exp(−tL)c.
+
+For de to SRGene, med a=A_wz, kan projektorvektene utledes eksakt:
+
+    c^T P0 c=1/4,
+    c^T P4 c=1/2+a/2,
+    c^T P8 c=5/4−a/2.
+
+Dermed
+
+    C_plus,a(t)=1/4+(1/2+a/2)e^(−4t)+(5/4−a/2)e^(−8t).
+
+For R er a=1 og C_plus,R=1/4+e^(−4t)+(3/4)e^(−8t).
+For S er a=0 og C_plus,S=1/4+(1/2)e^(−4t)+(5/4)e^(−8t).
+
+**Et robust kontekstuelt skille uten motsatt kilderolle:**
+
+    C_plus,R(t)−C_plus,S(t)
+       =1/2[e^(−4t)−e^(−8t)].
+
+Ved t*=ln2/4 får vi eksakt C_plus,R=15/16, C_plus,S=13/16, gap=1/8. Dette er testet over samtlige 48 adaptive kanteksempler i begge grafer, ved fire t-verdier, i den **oppdaterte byte-identiske reproduksjonsfilen**.
+
+**Begrensning:** Symmetrisk +/+ påvirkning krever ingen arbitrær pluss/minus-orientering på w,z, men den trenger fortsatt (a) faktisk identifikasjon av felles naboposisjoner, (b) koordinert to-puls-kontakt og (c) en fysisk måte å kombinere lokale responser på. En global matematisk readout er ikke automatisk en lokal fysisk prosess. Den positive impulsen kan ikke tolkes som en stasjonær kilde i en helt lukket graf uten sluk; dette er kun *transient* transport. Asynkrone pulser eller målereaksjon kan gi andre observerte kontraster, og Tuvas aliasing-advarsler gjelder fortsatt. Derfor er den nye prøven en sterkere **modellkonstruksjon**, ikke ferdig GEN fra relasjoneringens minimum.
