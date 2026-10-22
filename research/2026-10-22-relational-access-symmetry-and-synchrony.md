@@ -90,3 +90,25 @@ Det aktuelle *systemregisteret alene* kan nå ikke skille opprinnelig R=0 fra R=
 - **OPEN:** Løft tilgangsstruktur fra parvis ikke-transitiv sammenligning til et konsistent rammeverk for dynamisk konstruerte vitner, uten at uobserverbare testmenyer tas for fysisk observerte forskjeller.
 
 Bevar historikk og resultatpilene. Kjør: python3 experiments/relata_safe_probes/relational_access_synthesis.py. Ingen GitHub Actions er kjørt eller påstått; endelig enumerering er ikke fysisk evidens.
+
+
+## 7. Lukket løsning for størst tillatt lokal avlesningsavstand
+
+Hvis risikokrave er q_Delta<=qmax<1/2 og feilstørrelsene eps,mu,nu er i (0,1/2), fås
+
+    (1−2eps)^2 * [(1−2mu)(1−2nu)]^Delta >= 1−2qmax.
+
+Ved ikke-tom mulighetsmengde og a=(1−2mu)(1−2nu)<1 blir
+
+    Delta <= log[(1−2qmax)/(1−2eps)^2] / log(a).
+
+For eps=.1,mu=.05,qmax=.25 og nu=0 er høyresiden ~2.3430037, så maksimalt heltallig gap er 2. Med nu=.05 er den ~1.1715018, så maksimalt gap er 1. Ressurskravet r0>=5+Delta/2 påvirker bare mulige gap som allerede tilfredsstiller sannsynlighetskravet. En nødvendig fysisk minimumsavstand Delta_min=2 gir da **ingen** akseptabel denne-type undersøkelse når nu=.05, uansett reserve. Risikokrav er ikke robust overlevelsesgaranti.
+
+## 8. Sammenfallende forstyrrelser kan kansellere
+
+For samtidige lokale lese-feil N_A,N_B er paritetsfeilen
+
+    q=P(N_A XOR N_B=1)
+      =P(N_A=1)+P(N_B=1)−2P(N_A=1,N_B=1).
+
+Ved samme marginale sensorfeil 0.1 kan korrelasjonen endre q fra 0 (helt felles flips, P11=.1) til 0.2 (aldri samtidige flips, P11=0); uavhengige feil gir q=.18. Dermed er fysisk målekoordinering / korrelasjon ikke erstattbart med en enkelt «støystyrke». Felles *samtidig* ommerking kansellerer, men felles endring **mellom** asynkrone målinger kan se ut som relasjonell forskjell. Større nettverkskobling eller informasjonstetthet garanterer ikke en bedre relasjonell avlesning.
