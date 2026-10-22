@@ -47,4 +47,13 @@ if __name__=="__main__":
     for name in ("rook","shrikhande"):
         print(name,verify(name))
     assert (F(5,6)**17)<F(1,20)
+    # A probe adds identical PARALLEL edge conductance g to the chosen
+    # pair in both graphs. Inverse-resistance difference is unchanged.
+    r,s=F(5,16),F(3,8)
+    for g in (F(0),F(1),F(3),F(100)):
+        rr,ss=r/(1+g*r),s/(1+g*s)
+        assert ss-rr==8/((8+3*g)*(16+5*g))
+        assert 1/rr-1/ss==F(8,15)
+    # Different probe: 'set edge to present' does NOT add in rook.
+    assert F(5,16)-F(3,11)==F(7,176)
     print("PASS")
