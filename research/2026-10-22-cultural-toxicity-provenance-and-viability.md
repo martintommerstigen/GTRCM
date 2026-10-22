@@ -131,3 +131,22 @@ Dette konkretiserer tidligere DER om operativ ekvivalens: (samme tekst, felles e
 5. Hvordan forener vi risikobetinget handling med NEI / ikke-NEI / JA? Et posterior p>0 gir ikke et etablert fysisk NEI, og et p<pcrit gir bare valgt risikotolerert handling, ikke sikker fysisk JA.
 
 Reproduksjon: \`python3 experiments/relata_safe_probes/cultural_provenance.py\` (standardbibliotek; eksakt brøkregning, full gjennomgang av 511 meldingssekvenser for n=0..8, kanalberegninger og assert-tester). Ingen GitHub Actions/empirisk verifikasjon er påstått.
+
+
+## 8. Endret omgivelse gjør perfekt overførte spor mindre aktuelle (DER 52)
+
+Et annet NEG/DER enn transkripsjonstap: Opphavsbeskjeden M0 beholdes **perfekt**, men egenskapen den tidligere beskrev, endres gjennom en lokal miljø-Markov-prosess. Sett u=P(S→T), v=P(T→S), og behold risikoandel pi=u/(u+v). Gitt opprinnelig betinget anslag p0=P(X0=T|M0), følger (Markovsk transport, ikke fundamental tid)
+
+    p_(g+1)=u+(1-u-v)*p_g
+    p_g=pi+(p0-pi)*(1-u-v)^g.
+
+Velg u=1/20000=.00005, v=19/20000=.00095, pi=.05. To uavhengige originale no-warning-signaler gir p0≈.000582835495. Med perfekt bevart innhold, men endret miljø, er p29≈.0019960493 < pcrit=.002 og p30≈.00204405325>pcrit. Den samme informasjonen kan dermed falle ut av en risikotolerert handlingsmengde selv uten kopieringsfeil. Dette er ikke et empirisk anslag på giftighetsendring for en gitt soppart; «endret miljø» kan også være forskjellig relevant kontekst eller artsidentifikasjon.
+
+Endres både miljøtilstanden X_g og varslingsetiketten M_g gjennom uavhengige Markov-kanaler fra sine tidligere verdier, og X0 har sin stasjonære fordeling pi, følger eksakt
+
+    P(M_g=1|X_g=T) − P(M_g=1|X_g=S)
+      = (s−false_positive)*(1-u-v)^g*(1-alpha-beta)^g.
+
+Dette er kontrollert ved eksakt 4-tilstands joint-distribusjon for g=0..12. Dermed kan *kildetrofasthet* og *aktuell relevans* falle separat og multiplikativt under spesifiserte forutsetninger. Et historisk spor i nåværende organisering er ikke et privilegert vindu til en fysisk eksisterende fortid.
+
+**NEG:** Høy overføringsfidelitet beviser verken fortsatt aktualitet, fysisk kompatibilitet eller individuasjonskontinuitet. Nye relasjoneringer mot omgivelsene kan være nødvendige for å vurdere om historiske kriterier fortsatt gjelder.
