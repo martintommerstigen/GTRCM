@@ -85,3 +85,25 @@ Kode: `experiments/differentiation_2026_10_22/tuva_contextual_transport.py` med 
 - https://mathworld.wolfram.com/ShrikhandeGraph.html
 - https://mathworld.wolfram.com/StronglyRegularGraph.html
 - https://www.mdpi.com/2227-7390/13/4/549
+
+## G. Sjette uavhengige prøve: Samme aktive tilbakevirkning i begge systemer
+
+La en probe legge en **ekstra parallell ledningsevne** `g≥0` mellom det relasjonelt utvalgte paret `w,z` i **begge** grafer (også der det allerede er en kant). Det er ikke det samme som bare å «sette adjacency-biten til sann»; en parallell leder endrer også eksisterende kant.
+
+Med `b=e_w-e_z` endrer aktiv prøve Laplacianen til `L_g=L+g bbᵀ`. Den kjente Sherman–Morrison-identiteten for effektiv motstand mellom paret gir
+```
+R(g)=R(0)/(1+g R(0)), dvs. 1/R(g)=1/R(0)+g.
+R_R(g)=5/(16+5g);   R_S(g)=3/(8+3g).
+R_S(g)-R_R(g)=8/[(8+3g)(16+5g)]>0 for alle endelige g≥0.
+```
+Når g→∞ blir forskjellen i **selve motstanden** 0, men **forskjellen i invers motstand** er eksakt invariant:
+```
+1/R_R(g)-1/R_S(g)=16/5-8/3=8/15.
+```
+Kontroll: g=0: (5/16,3/8); g=1: (5/21,3/11); g=3: (5/31,3/17); g=100: (5/516,3/308). Full kontroll med eksakte Fraction-tall. Denne invariansen avhenger av at identisk g legges til *mellom de samme relasjonelt valgte endepunktene i hver prøve* og av ledningsnettets lineære lover. Ukjent eller ulik g mellom systemene bryter den praktiske sammenlignbarheten.
+
+Hvis proben i stedet **setter adjacency true** som en ren bit-operasjon: rook endres ikke og beholder R=5/16, mens Shrikhande får en ny enhetsledning og R=3/11. Dermed blir ja/nei-avlesningen lik, men nettverkets lineære respons forblir ulik (`5/16-3/11=7/176`). Vær nøye med å skille dette fra samme ekstra parallell-kobling i begge grafer.
+
+**Læring av falsifikasjonen:** Større probe-kobling trenger ikke bety mer tilgjengelig skjelning i rå respons; under g→∞ forsvinner forskjellen i R, mens en fornuftig valgt annen invariant overlever. Ingen av størrelsene får automatisk ontologisk prioritet. Dette er kjent lineær nettverksteori, ikke ny fysisk GEN-utledning.
+
+Faglig bakgrunn til rank-one edge-update: https://doi.org/10.1007/s13278-023-01137-1
