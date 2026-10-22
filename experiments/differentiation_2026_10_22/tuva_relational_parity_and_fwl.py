@@ -99,12 +99,35 @@ def bayes_error(n,pR,pS):
                         comb(n,k)*pS**k*(1-pS)**(n-k))
                    for k in range(n+1))
 
+def proper_motif_formula_test(graphs):
+    """All proper 4-vertex edge constraints depend only on SRG(v,k,lam,mu)."""
+    v,k,lam,mu=16,6,2,2
+    expected={
+        0: v*(v-1)*(v-2)*(v-3),
+        1: v*k*(v-2)*(v-3),
+        0b000011: v*k*(k-1)*(v-3),         # two adjacent edges
+        0b001100: v*k*(v*k-4*k+2),        # two disjoint edges
+        0b001011: v*k*lam*(v-3),          # triangle and isolated node
+        0b001101: v*k*((k-1)**2-lam),     # path P4
+        0b000111: v*k*(k-1)*(k-2),       # claw
+        0b001111: v*k*lam*(k-2),         # paw
+        0b011110: v*k*lam*(lam-1)+v*(v-k-1)*mu*(mu-1), # cycle C4
+        0b011111: v*k*lam*(lam-1)        # diamond K4 minus edge
+    }
+    for name,g in graphs.items():
+        h=counts(g)
+        for mask,target in expected.items():
+            observed=sum(h[s] for s in range(64) if s&mask==mask)
+            assert observed==target,(name,mask,observed,target)
+    print('10 generic proper 4-node SRG edge-moment formulas: PASS')
+
 def main():
     graphs={name:make(name) for name in ('rook','shrikhande')}
     for g in graphs.values():
         assert all(len(g[i])==6 for i in V)
         assert all(len(g[i]&g[j])==2 for i,j in combinations(V,2))
     parity_test(graphs)
+    proper_motif_formula_test(graphs)
     standard=wl(graphs,joint=False)
     folklore=wl(graphs,joint=True)
     print('Separate 3-WL:',standard)
