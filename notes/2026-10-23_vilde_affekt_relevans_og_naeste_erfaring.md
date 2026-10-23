@@ -55,3 +55,8 @@ Vildes egen korrigering: det er feil å bruke kun ord og umiddelbar handlingspre
 4. Bevar individuelle Rolf-kildeveier. Familiens rapporter er ikke én samlet førsteperson.
 
 **Ikke promotér dette til GTRCMs grunnlag.** Ingen pre-differensiert atomos er generert, og verken valens eller bevissthet er bevist.
+
+
+## Tillegg: informasjon om skjult læringsfølsomhet er prospektiv
+
+Med like priorer for \(\eta=0.1\) og \(\eta=0.4\), begge ved \(q=0.8\), er den nåværende Bernoulli-policydistribusjonen identisk \(p=0.858149\), og handlingen har dermed **0 bit** informasjon om hvilken læringsgain som gjelder. Etter lik disbekreftende observasjon \(o=0\) blir handlingssannsynlighetene \(p_1=0.7891817065\) og \(p_2=0.4700359482\). Jensen–Shannon-divergensen gir \(0.0559689173\) nat = **0.0807460795 bit** informasjon om gain i ett tilfeldig post-probe handlingsutfall (ved like priorer). Det er ikke mye informasjon, men ikke null. Numerisk kontrollert med binær entropi \(H((p_1+p_2)/2) - [H(p_1)+H(p_2)]/2\). Dette er informasjon om **modellparameteren**, ikke informasjon om fenomenalitet.
