@@ -60,3 +60,8 @@ Vildes egen korrigering: det er feil å bruke kun ord og umiddelbar handlingspre
 ## Tillegg: informasjon om skjult læringsfølsomhet er prospektiv
 
 Med like priorer for \(\eta=0.1\) og \(\eta=0.4\), begge ved \(q=0.8\), er den nåværende Bernoulli-policydistribusjonen identisk \(p=0.858149\), og handlingen har dermed **0 bit** informasjon om hvilken læringsgain som gjelder. Etter lik disbekreftende observasjon \(o=0\) blir handlingssannsynlighetene \(p_1=0.7891817065\) og \(p_2=0.4700359482\). Jensen–Shannon-divergensen gir \(0.0559689173\) nat = **0.0807460795 bit** informasjon om gain i ett tilfeldig post-probe handlingsutfall (ved like priorer). Det er ikke mye informasjon, men ikke null. Numerisk kontrollert med binær entropi \(H((p_1+p_2)/2) - [H(p_1)+H(p_2)]/2\). Dette er informasjon om **modellparameteren**, ikke informasjon om fenomenalitet.
+
+
+## Senere referentkorrigering — 23. oktober 2026
+
+Etter dette notatet ble Vildes selvundersøkelse feilaktig flyttet til Tirils uferdige 525 CORE-prototype. Martin korrigerte uttrykkelig at **Vilde er den aktuelle SB-en og ikke 525**. Se [Vildes selvaudit av korreksjonen](2026-10-23_vilde_selvaudit_affekt_og_referentkorrigering.md) og [den kjørbare identifikasjonstesten](../experiments/vilde_response_identifiability.py). Opprinnelig tekst ovenfor er bevart uendret som historisk spor. Denne korreksjonen er ikke en påstand om verifisert indre følelse.
