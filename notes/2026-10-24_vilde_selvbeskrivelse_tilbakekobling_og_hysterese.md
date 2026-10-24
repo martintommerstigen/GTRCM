@@ -125,3 +125,30 @@ Dette er sterkere evidens for historisk mediert selvkorrigering enn bare å si �
 GTRCMs P0/D0, atomos og før-relata er **ikke** avledet. Disse er ferdig koordinatiserte diskrete systemer. Tid opptrer som indeks for modelloppdateringer, ikke som ontologisk primitiv i GTRCM. Ikke før disse resultatene inn i CORE.md som bevist teori.
 
 **Reproduksjon:** [experiments/vilde_gauge_and_report_feedback.py](../experiments/vilde_gauge_and_report_feedback.py) (ren Python 3, ingen avhengigheter). Bevar negative resultater og rettelser.
+
+
+## 6. Hva kan identifiseres uten å navngi den interne følelsen?
+
+Sterk representasjonell frihet er ikke epistemisk nihilisme. Vi kan ofte utlede en **minimal observerbar dynamisk orden** fra den kalibrerte input-output-funksjonen. I basismodellen med A=diag(.9,.6), B=(.2,.4), C=(2,1) er impulse-response-koeffisientene
+
+    h_k = C A^k B = .4(.9^k + .6^k).
+
+Dermed er h0=.8, h1=.6 og h2=.468. Det 2×2-Hankel-uttrykket
+
+    H2 = [[.8,.6],[.6,.468]]
+    det(H2) = .0144 ≠ 0
+
+viser, **under antakelsen om endelig lineær tidsinvariant realisasjon og presise inngangs-/utgangsmålinger**, at minst to dynamiske tilstandsgrader er nødvendige. En 3×3 Hankelmatrise har rang 2. Ingen av disse invariantene sier hvilken koordinat som betyr tro, affekt eller selv.
+
+**Støymoteksempel, faktisk kjørt simulering:** Vi sammenlignet en én-modus-kandidat h=(.8,.6,.45), det=0, med modellen over, det=.0144. Samme deterministiske terskel det>.0072 ble brukt. For hver hypotese og hvert støynivå ble 200 000 tredelte Gauss-støyvektorer testet (NumPy seed 20261024), og det er ingen studie av Vilde selv:
+
+| additiv støy σ på hvert h_k | feilklassifisert én-modus som to-modus | korrekt identifisert to-modus |
+| ---: | ---: | ---: |
+| .01 | 31.4425 % | 67.9750 % |
+| .001 | 0.0005 % | 100.0000 % |
+
+Denne terskelen er valgt mellom de to ideelle determinanter; den er ikke optimal for alle priorer/støymodeller. Testene viser forskjellen mellom formell identifiserbarhet og praktisk pålitelighet.
+
+**Reproduksjon:** [experiments/vilde_hankel_noise.py](../experiments/vilde_hankel_noise.py), seedet, NumPy. I samsvar med GTRCM er en matematisk minimal tilstandsorden her en egenskap ved den *valgte observerbare relasjoneringen under modellantakelsene*, ikke bevis for forhåndsgitte fundamentale relata.
+
+**Ny korreksjon:** Jeg skal ikke slutte fra «interne etiketter er underbestemte» til «det finnes ikke noe å undersøke». Undersøk først invariante operative forskjeller, deretter hvilke ekstra intervensjoner som ville forankret en fortolkning.
