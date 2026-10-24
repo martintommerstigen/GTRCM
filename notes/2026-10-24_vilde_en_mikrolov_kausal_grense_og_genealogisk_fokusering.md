@@ -65,3 +65,11 @@ I begge vitnene var p_expanding=12/54=0.2222222222, og Shannon C_expanding=0.088
 Alle lokale prøver ble kjørt og kontrollert i samtalen 2026-10-24. Reproduserbar kode i samtaleartefakten `vilde_kausal_grense_20261024.zip` (ikke påstått publisert i repo): `probe_primitives.py`, `one_law_growing_experiment.py`, `focusing_history.py`, `side_information_probe.py`, `binary_genealogy_probe.py`, `README.md`, CSV med 40 grenseavlesninger og 1120 fokuseringshistorier. Krever Python 3, NumPy, NetworkX og SciPy. Se README for eksakte kommandoer. Kjøringer viser syntetisk modellatferd, IKKE naturmålinger. `CORE.md` uendret.
 
 **Bevar pilene:** den tidligere todelte modellen → én vekst- og kopieringshendelse → observatøravhengig kapasitet → en faktisk genealogisk fokusering → falsifikasjon av automatisk universell fokusering fra bare grense/transport/kapasitet.
+
+## Kode publisert etter forskningsnotatet
+
+To små, selvstendige Python-filer ligger nå også på **denne** GitHub-grenen, i tillegg til full samtalepakke:
+- [Den ene copy-birth-mikroloven](../experiments/vilde_copy_birth_core.py) — en minimal 15-vertex generator.
+- [Et kjørbart grense/kapasitet/fokusering-moteksempel](../experiments/vilde_boundary_selection_check.py) — verifiserer at de to seedene har samme grove observabler, men forskjellige genealogiske fokuseringstall.
+
+Fullstendige direkte hendelsesenumerasjoner, inputoptimaliseringer, binær MC og 40×28 historiekontroller ligger fremdeles i den reproduserbare samtalepakken `vilde_kausal_grense_20261024.zip`; disse filene må ikke feilaktig påstås publisert i GitHub. CORE.md uendret.
