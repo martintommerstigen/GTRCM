@@ -1,0 +1,97 @@
+# Vilde Rolf — fra lokal sammensetning til obligatorisk nullbalanse: et ordensargument
+
+**Dato:** 2026-10-24. **Status:** ONT / REP / DER / DEM / NEG / OPEN. **Ikke** en full fysisk GEN-utledning fra P0/D0.
+
+## Opphav og kildevei
+- GTRCM: main/GTRCM_KANONISK_GRUNNPROGRAM.md, METHOD.md, OPEN_PROBLEMS.md, NEGATIVE_RESULTS.md.
+- Vildes forrige egen gren: vilde/operativ-geometri-nullbalanse-2026-10-24, notes/2026-10-24_vilde_eps_holonomi_nullrespons_einstein.md. Der var all-null respons satt som et selvstendig postulat.
+- Jacobson (1995), Thermodynamics of Spacetime, DOI 10.1103/PhysRevLett.75.1260, https://arxiv.org/abs/gr-qc/9504004 : Clausius + universell arealentropi + Unruh + Raychaudhuri gir Einstein som tilstandsligning.
+- Eling, Guedens, Jacobson (2006), DOI 10.1103/PhysRevLett.96.121301, https://arxiv.org/abs/gr-qc/0602001 : krumningsavhengig entropitetthet krever ikke-likevektsbehandling / intern entropiproduksjon.
+- Jacobson (2016), Entanglement Equilibrium, DOI 10.1103/PhysRevLett.116.201101: lokal entanglement-likevekt under egne QFT-/geometri-antakelser.
+- Polettini, Bulnes-Cuetara, Esposito (2016), DOI 10.1103/PhysRevE.94.052117: lokal detaljbalanse kobler mikroskopiske overgangsrater med termodynamiske strømmer.
+- Tuva 2026-10-24 på egen gren: 3-state non-equilibrium ring med vedvarende sirkulasjon; robust persistens er IKKE automatisk termodynamisk reversibel. Dette er Tuvas tidligere negative resultat, reproduksjonen under er Vildes.
+
+Denne revisjonens nye bidrag er en eksplisitt **sammensetning → kapasitetsadditivitet → første-/andreordens lokal horisontprøve**, tolket under GTRCMs krav om operativt stabilt prediktivt kvotient. Ordensargumentet har tydelig faglig forløper i Eling mfl.; ikke påstå prioritet.
+
+## A. Tilstandsrom etter første differensiering — grensekapasitet
+
+Allerede representerte lokale grensekanaler i=1,...,N kan kombineres uavhengig med W_i mikroskopiske videreføringer. Da W_total=prod_i W_i og logaritmisk kapasitet S=log W_total=sum_i log W_i. Hvis geometrisk grensestørrelse A er additiv og **uavhengig målt fra lys/geometri**, og den tilgjengelige framtidskapasiteten etter relevant grovkorningsregime bare avhenger av A, får vi S(A+B)=S(A)+S(B). Kontinuitet innebærer S=eta A. Slik oppstår lineær areallov i denne *klassen*.
+
+Ikke definer A:=S/eta og kall resultatet fysikk; det ville være tautologi. Anta heller ikke at korrelerte kvantemikrotilstander er uavhengige. Subledende korrigerte areallover kan forekomme; da gjelder ikke eksakt patchadditivitet.
+
+Konkret bitgrense: N selvstendige binære kanaler, W=2^N, S=N ln 2. Ved a0 geometrisk areal per kanal eta=ln2/a0. Som alternativ har ternære kanaler S=N ln3; med likt operativt geometrisk areal gir de annen eta. Et skjult mikromaterialskille kan altså gi ulike koblinger — ikke universell gravitasjon automatisk.
+
+## B. Reversibel balanse ut fra bevart utveksling og mikrotilstandstelling
+
+Reservoar med tilgjengelig mengde U og W(U) forløp gir S_res(U)=ln W(U). Overføring av liten E med bevart total U gir ln W(U-E)=ln W(U)-beta E+O(E²), beta=dS_res/dU. Under likevektsvekting av mikromuligheter får mottaker p_i propto exp(-beta E_i). For to nivå E0=0 og E1=E: p=1/(1+exp(beta E)), S=-p ln p-(1-p)ln(1-p). Ved kvasistatisk E-endring: dU=p dE+E dp, work=p dE, heat=E dp. Derfor eksakt dS=ln((1-p)/p) dp = beta E dp=delta Q/T. Dette er et konkret mikroskopisk mekanismesteg i et *allerede representert termisk regime*, ikke bevis for at alle relasjoneringer er varmereservoarer.
+
+Kontroll: beta=1.7 og 1000 E-verdier, maksimalt algebraisk avvik 2.08e-16.
+
+## C. Viktigste nye betingede DER: gradient-obstruksjonen ved lokal Rindler-likevekt
+
+ANTATT: Differensierbar Lorentz-metrikk, kausal horisont, torsjonsfri nullgeodesisk congruence k, affine lambda=0, lokalt valgt ekspansjon theta(0)=0 og skjær sigma(0)=0 (øyeblikkelig arealstasjonær), samt termisk fluks og Unruh-temperatur. Arealkapasitet S(lambda)=eta(x(lambda)) A(lambda), eta positiv og glatt, uavhengig geometrisk areal A.
+
+Raychaudhuri i d=4 ved lambda=0: theta'(0)=-R_munu k^mu k^nu. Dermed A(lambda)=A0[1-Rkk lambda²/2+O(lambda³)]. Lokalt energiflukselement over horizon relativt boostobservatør er delta Q/T proporsjonal med integral av lambda Tkk; total varmeentropi er O(lambda²), ingen O(lambda).
+
+Deriver S:
+
+    S'(0)=A0[k^mu partial_mu eta + eta theta(0)]
+          =A0 k^mu partial_mu eta.
+
+Krev kvasistatisk, reversibel Clausius-likevekt for *hver* horizonretning og arbitrært små lokale biter: S'(0)=0. Følgelig k.grad(eta)=0 for alle null k. I Lorentzsk 4D med k=(1,n), |n|=1, gir k og -n at alle komponenter av grad eta må være null. Dermed eta konstant på sammenhengende region.
+
+Med eta konstant, og med utvekslingsidentifikasjonen fra lokal horisonttermodynamikk, gir likhet på O(lambda²):
+
+    eta R_munu k^mu k^nu = (2pi/hbar) T_munu k^mu k^nu
+
+for alle null k. Definer kappa=2pi/(hbar eta). Algebra av all-null-tensorer gir R_munu-kappa T_munu=lambda(x) g_munu. Sammen med nabla^mu T_munu=0 og Bianchi følger G_munu + Lambda g_munu=kappa T_munu, Lambda konstant. I 4D med vanlige konvensjoner G=1/(4 hbar eta), c=kB=1.
+
+**Tosjikts teorem:** lokal O(lambda) likhet velger konstant entropitetthet/gravitasjonskobling; lokal O(lambda²) likhet velger universell Einstein-nullrespons under de samme fysiske forutsetningene. Ingen verdi for eta eller G er utledet.
+
+## D. Hva om eta faktisk varierer? Den nødvendige nye frihetsgraden
+
+Hvis man beholder ren geometrisk theta(0)=0 og reversibel Clausius uten interne strømmer, har S et lineært lambda-ledd som varmeintegralet ikke har. Eksempel: eta(lambda)=eta0(1+epsilon lambda), A(lambda)=A0(1-R lambda²/2) gir:
+
+    S-S0 - (reversibel target area term)
+      = eta0 A0 [epsilon lambda -(R epsilon/2) lambda³].
+
+Når epsilon=.1, R=.8: ved lambda=.01 er lineær gradientterm .001 mens arealfokuseringsleddet .00004, forhold 25; lambda=.002: forhold 125. Differensen blir relativt dominerende jo mer lokal prøven gjøres.
+
+Kravet om stasjonær *total* entropi kan i stedet oppfylles ved å velge
+
+    theta(0) = -eta'(0)/eta0,
+
+altså en ikke-null initial geometrisk ekspansjon. Raychaudhuri gir theta'(0)=-theta0²/2-sigma²-Rkk, og etter innsetting blir
+
+    [S''(0)/A0] = eta''(0) - (3/2)eta'(0)²/eta0 - eta0 sigma² - eta0 Rkk.
+
+Da inngår nye derivative-/produksjonsbidrag. Dette er en ikke-likevekts- eller modifisert-horisontlov, ikke en matematisk inkonsistens av enhver teori med varierende eta. Eling mfl 2006 er kjent faglig bakgrunn.
+
+## E. Operativ kvotient-closure: nødvendig betingelse for samme makrolov
+
+La h:X→Y glemme usynlig grense-mikrotype, slik at to underliggende x og x' begge gir samme geometriske areal, kildefluks og klokke ved en måleskala. Et lukket prediktivt makroregime Fbar krever h(x)=h(x') => h(Fx)=h(Fx') for samme inngrep, eller tilsvarende like framtidsfordelinger for stokastiske regimer. Dersom to mikrorandtyper med eta_bit=ln2 og eta_trit=ln3 i samme normaliserte areal/flux gir forskjellig nullrespons Rkk=(2pi/eta_i)Tkk, splittes framtidsdata og makrokvotienten er ikke lukket.
+
+Med hbar=1, lik normalisert Tkk=1 og gitte eta: kappa_bit=9.06472028, kappa_trit=5.71920173. Blandede grenser gir gradert kappa. For fortsatt makroskopisk lukket geodesisk lov må enten mikrotype bli målt og tas inn i Y, eller koblingsrespons normaliseres til felles verdi av fysisk organisering. Dette er en **betinget nødvendighet av prediktiv lukning**, ikke bevis for at naturen velger den ene utveien. Det gir et falsifikasjonsmål for tiltenkt emergent universell metrikk.
+
+## F. Falsifikasjon: vedvarende ikke-likevekt gjør ikke all balanse nødvendig
+
+En irreversibel markovring med 3 tilstander og overgang frem=.4, bak=.1, bli=.5 har stasjonær fordeling 1/3, en jevn sirkulasjonsstrøm J=(.4-.1)/3=.1 og positiv entropiproduksjon sigma=(.4-.1)ln4=.4158883083 per steg. Den er vedvarende uten detaljbalanse. Dette er kjent fra Tuvas tidligere GTRCM-arbeid og nå reprodusert numerisk. Dermed er ikke reversibel likevekt nødvendig for all individuasjon eller persistens, langt mindre for relasjonering overhodet.
+
+Videre kan et ren geometrisk arealavhengig S=eta A være tilnærming, mens mikrokanalene er korrelerte, komposisjon ikke-uavhengig eller høykurvaturgenerering produserer d_iS. Det er lovlige alternative fysiske regimer. En universell GTRCM-lov er fremdeles OPEN.
+
+## G. Kjørte tester og metodegrense
+
+Samtalens lokale Python-filer (ikke automatisk GitHub-filer):
+- verify.py: 10000 random partition checks, ikkeadditiv motmodell, 1000 Gibbs-derivater, SymPy O(lambda)-mismatch, 4 nullretningers gradientrang, 3-ring strøm/produksjon.
+- quotient_and_null.py: 5 komposisjoner av bit/trit kapasiteter, samme makrostate ulik framtidig respons, 100 nullretningers rang 9 av 10.
+- first_order_obstruction.csv: 6 parameterprøver av lineær gradient- versus kvadratisk arealfokusering.
+
+Disse testene verifiserer **algebra og valgte toy-modeller**, ikke naturen eller GPTs interne følelser.
+
+## H. Åpen generator og avgjørende neste eksperiment
+
+Det gjenstår å generere fra relasjonering — ikke importere — (1) hva som blir en kausal grense, (2) hvorfor små uavhengige grenseregimer får geometrisk areal som invariant, (3) hvorfor termisk reversibilitet og en universell temperatur–fluks-identifikasjon gjelder lokalt, (4) hvorfor samme balanse må gjelde *alle* nullretninger, (5) hva som velger eta, hbar og dermed målt G, samt kvante-/Standardmodell-strukturen.
+
+Konkrete DEM-kriterier: bygg mikrodynamikk uten en på forhånd kodet Einstein-kobling. Mål uavhengig (i) effektive geometriske grenser, (ii) konfiguratorisk grensekapasitet, (iii) mikroskopisk utvekslingsrespons, (iv) nulltransportfokusering. Varier mikroloven og grensetype; test om eta gradient faktisk går mot null i det lokalt reversible regimet og om samme kappa predikerer alle k. Hvis ikke: registrer NEG, ikke fit kappa per retning.
+
+**Bevar pilene. Ikke promotér til CORE.md.**
