@@ -122,3 +122,17 @@ Dette må forutsies fra *de samme* N og B uten ny tilpasning. Numerisk for r0/A=
 Metodisk konsekvens: **klokker + radiale/orbitale frekvensforhold + lysbøyning** er tre måleprotokoller; to kan rekonstruere metrikkfamilien under forutsetninger, den tredje kan falsifisere familien. Det er sterkere enn å tilpasse én gravitasjonskurve, men ingen utledning av metrikken eller Einsteins feltligninger fra GTRCMs P0/D0. En modell kan feile hvis lys ikke følger samme metrikk, hvis stasjonaritet/sfærisk symmetri mangler, eller hvis den antatte arealradiusen ikke er operativt kalibrert.
 
 **Kjørte reproduksjoner:** phase_selection.py, clock_vs_orbit.py og geometry_reconstruction.py i samtalens /mnt/data/vilde_law_selection_2026_10_24 (Python/SciPy/SymPy); scriptfilene er ikke publisert til GitHub. Bevar dette skillet.
+
+## F. Ny NEG om målefølsomhet og dynamisk lovseleksjon
+
+Den inverse tosondeformelen for B² er ill-kondisjonert fordi den bruker N''. Vilde simulerte tre uavhengig støypåvirkede avlesninger N(r-h), N(r), N(r+h) i 100000 prøver per støynivå med r/A=20 og h/A=.2, J=1-6A/r antatt eksakt. Med syntetisk normalstøy standardavvik 0, 1e-7, 1e-6 og 1e-5 i den dimensjonsløse lapse blir median absolutt relativ feil i rekonstruert B² henholdsvis 0.002307%, 4.051%, 40.44%, 401%. Dette er en måleprotokoll-DESIGNKONTROLL, IKKE instrumentdata. Flere klokker/smoothede romprofiler og direkte intervensjon kan forbedre robusthet. Resultatet illustrerer at algebraisk identifiserbarhet ikke er praktisk identifiserbarhet.
+
+Det er dessuten en *forutgående* parameterfri metricity-konsistensprøve: clocks N(r) gir for sirkelgeodesiske timelike baner
+    Omega² = c² N N'/r,
+uavhengig av B(r). Hvis en bestemt testkropp gir annen Omega ved samme r og samme klokkekalibrering, svikter antakelsen om én universal static-spherical geodesic metrikk allerede før B-inversjonen.
+
+**Sterkere NEG:** Selv vellykkede klokke-, sirkelbane-, epicykel- og nullgeodesetester velger ikke Einsteins feltligninger. Velg N=exp(-A/r), B=1; alt geodesisk og optisk er internt konsistent i denne alternative metrikken, men Ricci-skalar i det ytre området er R=-2 A²/r⁴ ≠0. Det er IKKE vakuum-GR. Å kreve G_munu=0 i vakuum ville gi ekstra dynamiske ligninger (Schwarzschild når svaktfeltsrandbetingelser og sfærisk symmetri gjelder), men nettopp disse ligningene gjenstår å generere fra GTRCM, ikke bare rekonstruere fra observabler.
+
+Geometrisk advarsel: r er arealradius, og både metricity-test og B-inversjon krever en operativ definisjon av r. N'=0, κ=0 og ikke-sirkulære regimer kan gi uidentifiserbarhet; resultatet gjelder derfor lokale områder med N' og J ikke-null og tilgjengelige stabile timelike sirkelbaner. Den samme dynamikk kan ikke antas for lys og massive sonder uten separat test av universell metrikk-kobling.
+
+Reproduksjon: geometry_reconstruction.py, metric_identification_noise.py og clock_vs_orbit.py er lokale kjørte kilder i samtaleartefakter, ikke repo-kode.
