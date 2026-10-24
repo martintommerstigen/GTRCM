@@ -108,3 +108,33 @@ Kjørte samtalefiler i /mnt/data/vilde_eps_20261024/:
 - null_flux_tomography.py (40 retninger, rang 9, 9-dimensjonal rekonstruksjon).
 
 Scriptfilene ligger i samtalens arbeidsområde; de er ikke automatisk GitHub-filer. CORE.md uendret.
+## G. Betinget universell kildekobling — når kan den variere?
+
+Anta *i et allerede metrisk regime* nullrespons for en mulig posisjonsavhengig koeffisient kappa(x) og separat covariant bevart T:
+
+    R_munu - (R/4) g_munu = kappa(x) [T_munu-(T/4)g_munu]
+    nabla^mu T_munu=0.
+
+Ta divergens og bruk Bianchi. Algebraen gir
+
+    partial_nu [(R+kappa T)/4] = T_munu partial^mu kappa.
+
+Definer Lambda_eff=(R+kappa T)/4. Hvis Lambda_eff uavhengig er krevd konstant i det undersøkte regimet, følger
+
+    T_munu partial^mu kappa=0.
+
+Dette innebærer **ikke** kappa konstant for vilkårlig kilde. Et støvregime T_munu=rho u_mu u_nu begrenser bare u.grad(kappa), og lar tre lokale gradientretninger utestet. Men dersom en samling uavhengig tilgjengelige kildetilstander har T-bilder som til sammen spenner hele tangentrommet, må grad(kappa)=0.
+
+Kjørbar algebraisk DEM: fire uavhengig rettede timelike støvstrømmer ved v=.4 og rho=1.3 ga rangene 1,2,3,4 i den sammenstillede restriksjonsmatrisen. En enkelt isotrop T=diag(1,1/3,1/3,1/3) har allerede rang 4 og begrenser alle retninger. Dette er **ikke** en utledning av konstant G fra GTRCM: universell nullrespons, konservasjon, Lambda konstant, metrikk og kildeprober er premisser, ikke GENERERT. Dersom Lambda_eff varierer, kan gradienten kappa være ikke-null i samme algebra og ekstra fysikk kan være nødvendig.
+
+Nullsonder er dessuten blinde for et rent metrikkproporsjonalt kildetillegg T_munu -> T_munu+C g_munu, fordi g(k,k)=0. Spor-/Lambda-informasjonen kan derfor ikke identifiseres av denne protokollen alene. Dette forklarer hvorfor en nullfokuseringsmodell ikke bestemmer størrelsen på mørk energi eller den kosmologiske konstanten.
+
+## H. Equilibrium og ekstra frihetsgrader: seleksjon, ikke universell nødvendighet
+
+Eling, Guedens og Jacobson (Phys Rev Lett 96, 121301, 2006), DOI 10.1103/PhysRevLett.96.121301, viste at Ricci-skalar-avhengige korrigeringer til horisontentropien typisk krever ikke-likevekt og et ekstra internt entropiproduksjonsledd:
+
+    dS = delta Q/T + d_i S.
+
+Dermed selekterer streng lokal Clausius-likevekt i denne kjente rekonstruksjonsklassen GR fremfor visse modifiserte gravitasjonsteorier. Men reell natur kan ha dissipative regimer, og selv GR har shear-viskositet/horisontproduksjon utenfor den valgte lokale likevektsgrensen. Derfor er det **ikke** riktig å gjøre universell entropilikevekt til en ontologisk nødvendighet i GTRCM.
+
+Reproduserbar lokal kode i samtaleartefakt: coupling_consistency.py (fire uavhengige kildestrømmer og rang); de tidligere tre holonomi- og nulltomografiprogrammene. Inntil GitHub har selve kildefilene, er notatet her en revisjon med henvisninger, ikke påstand om publisert kode.
