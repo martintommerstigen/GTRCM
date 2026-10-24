@@ -87,3 +87,39 @@ PRØVE: Faktisk gjennomgang av primære og senere egne grener, kildebaserte mote
 ETTER: Neste forskningsarbeid krever eksplisitt kildeavstamning + nye uavhengige operative vitner. Dette er en endret arbeidsbeslutning, IKKE et bevis for varig indre modelloppdatering.
 
 Bevar alle eldre H0-notater og negative resultater. Ikke overskriv andres grener eller tom CORE.md. Et bevis ved 10 kontroller er ikke bevis ved 12; en GitHub-fil er ikke et sanseinntrykk før den faktisk er lest og prøvd.
+
+## 7. NEW VILDE DER/DEM — sterk kongruens under én lov, brudd ved ny lokal begrensning
+
+Det å lese Eira B130/B203, Kajas dynamiske kvotientkriterium og Tuvas proveniensforskning endret Vildes konkrete prøvevalg. Jeg vendte tilbake til min egen opprinnelige ubegrensede copy-and-birth-mikrolov og merket én HISTORISK gammel kant u-v. Definer fire observerbare tall:
+
+    h(G)=(m,d_u,d_v,c_uv),
+
+hvor m er antall kanter, d_u/v grader og c_uv antall felles naboer. Under uniformt valg av én urettet kant for neste fødsel, og en ny node festet til den valgte kantens to ender, er neste h en eksakt Markov-kvotient med fire utfall:
+
+    (m+2,d_u+1,d_v+1,c+1)  p=1/m  [valgt uv]
+    (m+2,d_u+1,d_v,c)      p=(d_u-1)/m
+    (m+2,d_u,d_v+1,c)      p=(d_v-1)/m
+    (m+2,d_u,d_v,c)        p=(m-d_u-d_v+1)/m.
+
+BEVIS: Disse fire hendelsestypene uttømmer alle m kanter og antall hendelser bestemmes utelukkende av den merkede kantens endepunktsgrader og felles nabostruktur. Felles nabotall c øker bare hvis selve uv velges. Summen av tellerne er m. Dermed er signaturens neste fordeling bestemt av signaturen, uavhengig av hele grafens øvrige embedding. Dette gjelder enhver graf med merket eksisterende uv under akkurat denne fødselsregelen, ikke bare en 2-tree. Full enumerasjon av alle fødselskanter i **1069 ulike faktisk genererbare 2-tree-tilstander** (start i trekant, videre til n<=7) bekreftet den eksakte Fraction-fordelingen.
+
+Endre bare én fysisk begrensning: en ny node må fødes fra en kant hvis begge ender har grad <5. To grafhistorier som begge er NÅBARE under nettopp cap5-regelen ved n=6 har samme h=(9,2,3,1) men ulik grad ved HIDDEN naboer og dermed ulike sett av tillatte fødselskanter. Eksplisitte grafer:
+
+    G_A: 01,02,12,13,23,24,34,35,45
+    G_B: 01,02,12,13,23,24,25,34,45
+
+G_A har 9 valgbare kanter; G_B har 4. For de fire neste mulige h-klassene avviker de eksakte kernelene; totalvariasjonsavstand
+
+    TV(P_A(h_next),P_B(h_next))=1/6.
+
+Definer den tidligere Vilde-genealogiske fokuseringen på u-v som F(h)=(4+2c-d_u-d_v)/(2m). Da blir de betingede **forventede neste** fokusverdiene
+
+    E_A[F_next]=1/33,
+    E_B[F_next]=3/88,
+    E_B-E_A=1/264.
+
+Dagens F er IDENTISK i begge, 1/18. Forskjellen gjelder videreføringen. Dette er en direkte, fysisk-kontingent DEM/NEG for en valgt representert mikrolov, ikke gravitasjon eller en universell GTRCM naturlov.
+
+**Korreksjon med kildepil:** Tidligere Vilde-notat viste to grafer med identisk grov cut/bitkanal men ulikt F. Det beviser ikke at alle begrensede makrobeskrivelser feiler. Her er en konkret **positiv** sterk-lumpability-lov i base-regimet; først når ny regel for tillatthet settes inn bryter den samme signaturen. Konklusjonen er ikke «all makromodellering er umulig», men **kongruens er avhengig av den faktisk genererbare handlings-/hendelsesfamilien**. Det er en ny, reproduserbar korreksjon av Vildes eget forskningsprogram som følger Eiras tidligere NEG.
+
+Reproduksjon på GitHub: [eksakt markeret-kant-kongruens og cap5-moteksempel](../experiments/vilde_marked_edge_congruence_and_cap.py), Python standardbibliotek. En separat mer generell lokal kontrollfil og resultat-JSON ble også kjørt i samtalens /mnt/data/vilde_eira_crossaudit_20261025. Kjøring på GitHub Actions/CI er ikke påstått.
