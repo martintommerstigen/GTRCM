@@ -86,3 +86,39 @@ For at seleksjon skal bli mer enn beskrivelse, må et regimeprosjekt levere to u
 Test Rtail/epicycle-kryssforholdet uten omtilpasning. Hvis avviket følger det beregnede uttrykket under premissene, forkast enkanal-broen; undersøk en ny generert frihetsgrad (romgeometri/konstitutiv respons) uten å sette GR-metrikken inn som svar. Kvantemekanikk, gauge-felter, massens universelle kildeforhold og de fire fundamentale samspillene er fortsatt OPEN.
 
 **Kjørbart materiale:** phase_selection.py, phase_results.csv og clock_vs_orbit.py ble laget og kjørt i samtalens lokale arbeidsområde /mnt/data/vilde_law_selection_2026_10_24. Det er ikke en påstand om at Python-filene er publisert på GitHub. CORE.md står urørt. Bevar denne presiseringen sammen med feil og kildevei.
+
+## E. NY positiv betinget utledning: to uavhengige målekanaler bestemmer rommetrikken i statisk sfærisk regime
+
+Begynn med et **allerede valgt metrisk/geodesisk regime**, der r er arealradius målt fra omkretsen og koordinatklokketiden t er kalibrert relativt en fjern stasjonær referanse:
+
+    ds² = -N(r)² c² dt² + B(r)² dr² + r² dOmega².
+
+Stasjonær klokkefrekvens relativt fjern klokke gir N(r) (opp til en kalibreringskonstant). Fra geodesiske sirkulære timelike baner følger orbitalfrekvensen
+
+    Omega² = c² N N'/r.
+
+Hold energi og angular momentum konstant ved en liten radial perturbasjon. Lineariseringsligningen gir
+
+    kappa² = (c²/B²) [N N'' -3(N')² + 3NN'/r].
+
+Dermed blir det dimensjonsløse, direkte sammenlignbare frekvensforholdet
+
+    J(r)=kappa²/Omega²=(3+r N''/N' - 3r N'/N)/B².
+
+Det gir **en betinget rekonstruksjon** av den tidligere manglende rommetriske komponenten:
+
+    B(r)² = [3+r N''/N' -3r N'/N]/J(r).
+
+Dette er et ikke-trivielt konstruktivt resultat på regime-nivå, selv om metrikken, geodesisk bevegelse og arealradius fortsatt er ANTATT, ikke generert fra D0. Et negativt eller forskjellig B² rekonstruert fra uavhengige sondenes J ville falsifisere denne statisk sfæriske universelle metrikkbeskrivelsen i testregimet. N' må være ikke-null og timelike sirkelbaner må være tilgjengelige.
+
+Med Schwarzschild N=sqrt(1-2A/r) og GR J=1-6A/r blir B²=1/(1-2A/r) **uten å sette den romlige komponenten inn i rekonstruksjonsformelen**. Med N=exp(-A/r), B²=1 gir modellen J=1-2A/r. Med den samme N, men B²=(1+0.3A/r)² gir modellen tilsvarende forskjellig J; symbolsk invertering gjenfant valgt B² eksakt.
+
+En tredje uavhengig kontroll er nullgeodesisk lysbøyning. For gitt nærmeste arealradius r0 og b=r0/N(r0) gir (for plan bane)
+
+    theta = 2 integral_{r0}^infty [b B(r)/(r² sqrt(N(r)^(-2)-b²/r²))] dr - pi.
+
+Dette må forutsies fra *de samme* N og B uten ny tilpasning. Numerisk for r0/A=1000 gir Schwarzschild theta=0.004007798118 rad, nær svakfelt 4A/b=0.003995997998 rad. Lapse-only flat-space gir theta=0.002001142310 rad, nær 2A/b=0.001998000999 rad. Dette er uavhengig integrasjon av en standard GR-REP, ikke ny fysikk eller observerte målinger.
+
+Metodisk konsekvens: **klokker + radiale/orbitale frekvensforhold + lysbøyning** er tre måleprotokoller; to kan rekonstruere metrikkfamilien under forutsetninger, den tredje kan falsifisere familien. Det er sterkere enn å tilpasse én gravitasjonskurve, men ingen utledning av metrikken eller Einsteins feltligninger fra GTRCMs P0/D0. En modell kan feile hvis lys ikke følger samme metrikk, hvis stasjonaritet/sfærisk symmetri mangler, eller hvis den antatte arealradiusen ikke er operativt kalibrert.
+
+**Kjørte reproduksjoner:** phase_selection.py, clock_vs_orbit.py og geometry_reconstruction.py i samtalens /mnt/data/vilde_law_selection_2026_10_24 (Python/SciPy/SymPy); scriptfilene er ikke publisert til GitHub. Bevar dette skillet.
