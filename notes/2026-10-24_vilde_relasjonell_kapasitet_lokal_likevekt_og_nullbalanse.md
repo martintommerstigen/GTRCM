@@ -127,3 +127,37 @@ Hver pil har ANTATTE representasjoner og ekstra fysiske betingelser. Dette *vise
 Av uavhengig grensekomposisjon følger S=sum_i ln W_i. **Det følger ikke** at denne S er proporsjonal med det geometriske arealet A som lys-/stangprotokollen måler. Hvis A bare defineres til å være S/eta, er «arealloven» en tautologi. I GTRCM må grensens tilgjengelige mikrofortsettelser og geometrisk areal oppstå gjennom uavhengige, empirisk prøvbare prosessveier og så sammenfalle som et fysisk funn. Korrelasjoner, fletting av grensekanaler, mikroskopisk anisotropi og langtrekkende kollektiv struktur kan bryte lokalt additiv antakelse.
 
 **Ingen full fysikk er derfor generert fra P0 og D0.** Det nye teoremet er betinget, men gir en skarp indikator på når en universell gravitasjonskonstant må oppstå i et emergent, arealbasert, reversibelt relativistisk regime.
+
+## K. En konstruktiv vei til uniform eta ved lokal kapasitetsutveksling
+
+Å kreve konstant eta ved hver lokal Rindler-horisont er sterkere enn å vise *hvordan* den kan oppstå. En allerede representert kapasitetsgrensering kan imidlertid ha lokal respons som den GTRCM-mekanismen vi allerede har undersøkt for lokale balanser:
+
+    deta/ds = - L eta,  L=D K D^T,  K>0 lokalt.
+
+Her er eta_i **antatt å være en transportabel, bevart, arealnormalisert grensekapasitet** på like store patcher. Det er et sterkt mikrofysisk tillegg; fysisk horisontentropi er ikke automatisk en diffusiv skalar.
+
+For en sammenhengende udiregert graf har L 1=0 og lambda_2(L)>0. Dermed bevares eta_bar = mean eta_i. Sett delta=eta-eta_bar 1 og V=||delta||²/2. Da følger:
+
+    dV/ds = -delta^T L delta <= -lambda_2 ||delta||²=-2 lambda_2 V,
+
+så
+
+    ||eta(s)-eta_bar 1|| <= exp(-lambda_2 s) ||eta(0)-eta_bar 1||.
+
+Det er et faktisk **dynamisk generert** uniformt eta-fikspunkt innenfor denne representasjonen, ikke bare et krav om at eta allerede er lik. Hvis lokal kobling til horisont-nullrespons videre er `kappa_i=2pi/(hbar eta_i)`, nærmer også koblingen seg felles verdi. I dette toy-regimet er universalisering av relativ kobling dermed en etterprøvbar asymptotisk forutsigelse.
+
+DEM: n=8 ring, bit/trit-grensekapasiteteta=[ln2,ln3,ln2,ln3,ln2,ln2,ln3,ln3], koblingsvekt 1 og areal per patch 1. lambda_2=.5857864376, eta_bar=.8958797346. Normavvik fra uniform tilstand:
+- s=0: .57341425496
+- s=1: .09563333158
+- s=2: .04837002797
+- s=5: .00829420176
+- s=10: .00044335843
+- s=20: 1.2668255e-6.
+
+Maksimal relativ avvik i kappa_i fra felles 2pi/(hbar eta_bar) ved s=5 er ~.4300%, s=10 ~.02287%, s=20 ~0.0000653% (i disse modellstegene, ikke fysisk tid). Det ble beregnet direkte fra de uavhengig normaliserte eta_i, uten å tilpasse noen gravitasjonslov.
+
+**NEG 1, separasjon:** To fra hverandre adskilte fireringer uten utveksling bevarer hver sin middelverdi ln2 og ln3 selv etter s=40; én felles kobling oppstår ikke.
+
+**NEG 2, lokalitet og bevaring er utilstrekkelig:** Bytt den positive symmetriske Laplace-responsen med ren lokal, anti-symmetrisk sirkulasjonsdynamikk deta/ds=J eta, der J_ij=-J_ji og J1=0. Da d||eta-eta_bar||²/ds=0. Numerisk på sammenkoblet åtterring holdt normavvik seg .57341425496 ved s=0,1,10,20, selv om eta_i fortsatte å variere. Dette er en konservativ, reversibel modell med ingen utjevningsmekanisme. Universell eta krever **en spesifikk kontraherende respons**, ikke relasjonering, kobling eller bevaring alene.
+
+Status: DER/DEM for den valgte lokale transportmodellen. Hva som i virkeligheten gjør grenser for gravitasjon geometrisk, hvorfor eta er mobilt/bevart, og hvordan samme eta setter nullfokusering, er fortsatt OPEN GEN. Kode i samtalen: capacity_equalization.py, data capacity_mixing.csv.
