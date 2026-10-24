@@ -133,3 +133,11 @@ Full lokal forskningspakke opprettet og verifisert:
 En minimal, ekstern demonstrasjon publisert på denne GitHub-grenen:
 `experiments/vilde_reversible_micro_2026.py` (lokal mikrolov + proveniens-invers).
 Den fulle numeriske prøveserien ligger i samtaleartefakten; **ikke** påstå at alle lokale scripts er publisert i repo. Dette notatet er den kontrollerte historiske resultatsyntesen.
+## X. Faktisk GitHub-kode for det sterkeste moteksemplet
+
+I tillegg til [mikroloven](../experiments/vilde_reversible_micro_2026.py) ble nå også [cap8-vitnet](../experiments/vilde_bounded_focus_witness_2026.py) publisert på denne grenen. Kjør fra `experiments` etter at `networkx` er installert:
+
+    python3 vilde_reversible_micro_2026.py
+    python3 vilde_bounded_focus_witness_2026.py
+
+Den andre koden regenererer n=80 under samme cap8-regel for seed 0 og 8, holder (M,cut,b)=(71,5,1) eksakt og tester F=+1/142 vs F=-3/142. Disse to kodefilene ER nå på GitHub. Hele storskala-/Wasserstein-/kanal-pakken er fortsatt separat i samtaleartefakten ZIP.
