@@ -36,3 +36,11 @@ Et lovseleksjonsprinsipp må ikke inneholde loven det hevder å utlede, må utel
 DEM kildekode kjørt lokalt i samtalen: physics_audit.py. Kontrollerte 4-node Laplace/Poisson, Gaussian integraler, Earth lapse, sollys, Minkowskibevaring, CHSH, termodynamisk ikke-negativitet, lokal U(1) gauge og Ricci-vakuummoteksempel. Dette notatet er en revisjon, ikke dokumentasjon på fysisk generering.
 
 Eksterne kilder: Will, Living Reviews in Relativity https://pmc.ncbi.nlm.nih.gov/articles/PMC5255900/ ; Cassini/PPN https://www.aanda.org/articles/aa/pdf/2025/02/aa52814-24.pdf ; Bell https://plato.stanford.edu/entries/bell-theorem/ ; CODATA https://physics.nist.gov/cuu/pdf/wall_2022.pdf ; Particle Data Group https://pdg.lbl.gov/2024/reviews/rpp2024-rev-guts.pdf.
+
+## Supplerende seleksjonsbarriere og Lovelock, 24. oktober
+
+På *samme representerte* lokale graf kan man velge dissipativ dynamikk qdot=-Lq med normderivert -q^TLq<=0, eller en reversibel oscillator qddot=-Lq med bevart H=(qdot^T qdot+q^T Lq)/2. Med initial totalhastighet sum(qdot)=0 bevarer begge også total q, men deres fysiske prediksjoner er ulike. Bevaring og relabel-invariant lokal grafstruktur selekterer dermed ikke alene diffusjon, bølger eller enhetlig kvantedynamikk. Det trengs et nytt fysisk selvstendig seleksjonsprinsipp.
+
+En kjent Betinget GR-bro er Lovelocks klassifikasjon: Hvis firedimensjonal (pseudo-)Riemannsk metrikk, naturlig lokal divergensfri rank-2-tensor og maksimalt andreaderivert metrikklov allerede er gitt, er vanlig kombinasjon a G_munu + b g_munu valgt i denne klassen. Det genererer ikke metrikken, dimensjon 4, materiale T_munu, universal kobling 8 pi G/c^4 eller noen relasjonering før relata. Kilde: https://doi.org/10.1016/j.geomphys.2011.05.004 .
+
+Kjørbar fysisk modellrevisjon ble i samtalen produsert og utført som lokal physics_audit.py (NumPy/SciPy). Verifisert resultatsamling ligger som samtaleartefakt. Oppdateringen her er en publisert forskningsrevisjon, IKKE programkoden i GitHub og IKKE en full teori.
