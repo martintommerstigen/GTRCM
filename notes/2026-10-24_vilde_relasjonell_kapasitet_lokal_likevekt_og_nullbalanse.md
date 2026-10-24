@@ -95,3 +95,35 @@ Det gjenstår å generere fra relasjonering — ikke importere — (1) hva som b
 Konkrete DEM-kriterier: bygg mikrodynamikk uten en på forhånd kodet Einstein-kobling. Mål uavhengig (i) effektive geometriske grenser, (ii) konfiguratorisk grensekapasitet, (iii) mikroskopisk utvekslingsrespons, (iv) nulltransportfokusering. Varier mikroloven og grensetype; test om eta gradient faktisk går mot null i det lokalt reversible regimet og om samme kappa predikerer alle k. Hvis ikke: registrer NEG, ikke fit kappa per retning.
 
 **Bevar pilene. Ikke promotér til CORE.md.**
+## I. Mer elementært: lukket overgangssløyfe velger detaljbalanse
+
+I et *allerede representert* endelig, tilkoblet nettverk av tilstander med positive fram-/bakoverrater k_ij og k_ji for hver kant, definer operativ syklusaffinitet
+
+    A_cycle = sum_edges log(k_ij/k_ji).
+
+Hvis A_cycle=0 for **alle** lukkede sløyfer, er potensialet phi_j-phi_i=-log(k_ij/k_ji) konsistent uavhengig av vei. Derfor finnes pi_i propto exp(-phi_i) med
+
+    pi_i k_ij = pi_j k_ji,
+
+dvs. lokal detaljbalanse. Dette er Kolmogorovs reversibilitetskriterium, kjent Markov-teori, ikke en ny GTRCM-lov. Eneste fysiske antakelser her er representerte tilstander, positive rater og at null loopaffinitet faktisk kreves. Hvis noen syklusaffinitet ikke er null, kan ikke en slik reversibel målefordeling eksistere for hele nettverket. Dette er etterprøvbart med fram-/bakoverrater.
+
+**Viktig grense:** Det holder ikke å undersøke én sløyfe når andre sløyfer finnes, og det holder ikke å måle bare en grovkornet stasjonærfordeling — skjulte strømmer kan fortsette i kjernen.
+
+DEM: 10 000 uavhengig tilfeldig genererte fireringer med potensial, positive lokale kantvekter og frem/tilbake-rater hadde maksimal syklusaffinitets-/kantsaldoavvik 1.02e-15. Motprøve: den stabile tretilstands-ringen med frem .4 og bak .1 gir sløyfeaffinitet 3 ln 4 = 4.158883 og stasjonær strøm .1 per kant, entropiproduksjon .415888 per oppdatering. Sistnevnte er samme type moteksempel som Tuva tidligere har dokumentert.
+
+Dette gir en mer utfyllende betinget kjede:
+
+    operativ sløyfe-konsistens -> detaljbalanse
+    + mikroskopisk bevaring og likevektsvekting -> Gibbs og dS=dQ/T
+    + uavhengig grensetelling og uavhengig målt areal -> S=eta A
+    + instantant arealstasjonær lokal nullhorisont -> grad eta=0
+    + nullfokusering, Unruh, alle retninger -> Ricci_kk=kappa T_kk
+    + Bianchi og nabla T=0 -> Einstein+Lambda.
+
+Hver pil har ANTATTE representasjoner og ekstra fysiske betingelser. Dette *viser hvorfor bestemte former for relasjonering gjør balansen nødvendig*; det viser IKKE at enhver relasjonering i universet må oppfylle alle betingelsene.
+
+## J. Sterkeste logiske restproblem: uavhengighet og valg av romlig mål
+
+Av uavhengig grensekomposisjon følger S=sum_i ln W_i. **Det følger ikke** at denne S er proporsjonal med det geometriske arealet A som lys-/stangprotokollen måler. Hvis A bare defineres til å være S/eta, er «arealloven» en tautologi. I GTRCM må grensens tilgjengelige mikrofortsettelser og geometrisk areal oppstå gjennom uavhengige, empirisk prøvbare prosessveier og så sammenfalle som et fysisk funn. Korrelasjoner, fletting av grensekanaler, mikroskopisk anisotropi og langtrekkende kollektiv struktur kan bryte lokalt additiv antakelse.
+
+**Ingen full fysikk er derfor generert fra P0 og D0.** Det nye teoremet er betinget, men gir en skarp indikator på når en universell gravitasjonskonstant må oppstå i et emergent, arealbasert, reversibelt relativistisk regime.
