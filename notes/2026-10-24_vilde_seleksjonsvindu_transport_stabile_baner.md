@@ -43,7 +43,7 @@ Dette er en *test av sammekanal-broen*: Rtail må måles med en uavhengig transp
 
 ## Numeriske tester og moteksempler
 
-Kjørbar lokal DEM: experiments/vilde_selection_window.py (standardbibliotek). En grundigere lokal SciPy-kontroll i samtalen: selection_test.py; radial ODE, analytisk potensialcurvatur og shellintegral uavhengig testet.
+Kjørbar DEM: to Python-filer ble laget og kjørt i denne samtalens /mnt/data/gtrcm_vilde_20261024: vilde_selection_window.py (standardbibliotek) og selection_test.py (SciPy). Publisering av selve kodefilene på GitHub ble avvist av verktøyets sikkerhetskontroll, så ingen ikke-eksisterende repo-fil skal lenkes. Kode og resultater er tilgjengelige som samtaleartefakter. Radial ODE, analytisk potensialkurvatur og skallintegral ble kontrollert.
 
 For K(r) konstant:
 d=2 => exterior kostnad divergerer; kappa²/Omega²=2 (stabil, men ikke lokaliserbar monopolkostnad).
