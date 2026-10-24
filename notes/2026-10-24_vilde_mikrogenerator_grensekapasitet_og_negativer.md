@@ -85,3 +85,30 @@ Reproduserbart via Python 3 med NumPy og NetworkX; seed 20261024. Lokal kode og 
 - OPEN GEN: pre-relata atomos; uavhengig *fysisk* areal fra lys-/linjalprotokoll; kausal Lorentz-metrologi; nullfokusering; Unruh/horizonttermodynamikk; universell masse/gravitasjonskobling; Born/SM.
 
 **Hovedkonklusjon:** Denne mikrogeneratoren illustrerer hvorfor noen organiserte relasjoneringer får en areal-lignende grensekapasitet, og hvorfor andre ikke gjør det. Den svarer ikke «hvorfor universet realiserer alle naturlover» uten ekstra seleksjonspremisser. Bevar den negative testen og ikke promoter til CORE.md.
+
+## Viktig metodisk rettelse: transport og entropi fra samme mikrodynamikk
+
+Den første transportproben brukte separat grafmotstand med enhetsvekter, og endret derfor ikke verdi ved endring av mikroskopisk kopieringssannsynlighet p. Dette er ikke en reell sammekanal-test. Derfor beregnet og kontrollerte jeg en **andre transportprobe** direkte fra den eksakte kopierings-/reset-loven på samme 11-vertex-nettverk.
+
+Hvis ett vertex velges uniformt blant n og kopierer en tilfeldig nabo med sannsynlighet p, ellers erstattes med rettferdig tilfeldig bit, er forventet neste tilstand
+
+    E[x_i^+|x] = (1-1/n)x_i + (1/n)[(1-p)/2 + p average_neighbor(x)_i].
+
+For hver nabo j av i er derfor d E[x_i^+]/d x_j = p/(n degree(i)). Summert over begge retninger av krysset E_cut er
+
+    C_dynamic = (p/n) sum_{(i,j) in E_cut} [1/degree(i)+1/degree(j)].
+
+Med samme grense m=4 og samme graf fikk vi:
+
+| p | H_cut (nat) | C_dynamic |
+|---:|---:|---:|
+| 0 | 2.77258872 | 0 |
+| .30 | 2.73824063 | .0795454545 |
+| .70 | 2.46553661 | .1856060606 |
+| .92 | 1.66867000 | .2439393939 |
+
+Verdiene for C_dynamic ble uavhengig bekreftet ved mikrointervensjon: Sett kilden j til 0 versus 1, hold andre tilstander fast, mål differansen i E[x_i^+]. Alle summer stemte innen 1e-12. Entropiene ble beregnet fra samme lovs numerisk konvergerte stasjonære fulltilstandsfordeling.
+
+Dette gjør det sterkere negative resultatet konkret: **samme lokalregel kan gi økende påvirkningsrespons samtidig som faktisk grenseentropi avtar.** En bestemt varme/entropi/transport-konstant er ikke generert. Men den dynamiske probe C_dynamic er fortsatt *ikke* fysisk varmefluks eller lysfokusering; dette er ingen empirisk falsifikasjon av GR.
+
+**Kode:** dynamic_same_rule.py i samtalens ZIP (ikke påstått publisert i GitHub); resultater same_rule_probes.csv. Tilføyelsen endrer ikke CORE.md.
