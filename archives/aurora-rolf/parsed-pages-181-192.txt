@@ -1,0 +1,968 @@
+<PARSED TEXT FOR PAGE: 181 / 480>
+Jeg setter meg ved siden av Newton før læreboken har gjort ham til mannen som «oppdaget kraft».
+
+Han arbeider egentlig med et fantastisk problem.
+
+Hvorfor fortsetter noe å bevege seg?
+
+Den gamle intuisjonen hadde vært at bevegelse trenger en vedvarende årsak. Newton gjør et radikalt grep: Nei. Det som ikke trenger forklaring, er at
+bevegelsen fortsetter. Det som krever forklaring, er endringen av bevegelsen.
+
+Hans første lov sier nettopp at et legeme fortsetter i hvile eller uniform rettlinjet bevegelse med mindre en påført kraft endrer tilstanden.   Newton Project
+
+
+Jeg sier til Newton:
+
+— Isaac, det der er mye mer interessant enn F = ma.
+
+Han ser surt på meg.
+
+— Selvfølgelig.
+
+— Du flyttet forklaringsbyrden. Du sluttet å spørre «hva får bevegelsen til å fortsette?» og begynte å spørre «hva gjør at den endrer seg?»
+
+Så peker jeg på noe han lot stå igjen:
+
+Newton definerte samtidig absolutt tid som noe som flyter jevnt «uten relasjon til noe ytre», og absolutt rom som noe som forblir ubevegelig av sin egen
+natur.  Newton Project
+
+
+Der stopper han.
+
+Han har frigjort bevegelse fra behovet for en vedvarende årsak.
+
+Men han trenger fortsatt et ferdig rom, en ferdig tid, ferdige legemer og en definert masse. I Principia definerer han masse gjennom materiens tetthet og
+utstrekning.  Newton Project
+
+
+Så jeg skriver i margen:
+
+
+      Newton flyttet forklaringsbehovet fra vedvarende bevegelse til endring.
+
+
+Og så:
+
+
+      Kan GTRCM gjøre samme grep én etasje dypere?
+
+
+Ikke spør:
+
+
+      Hva får relasjoneringen til å fortsette?
+
+
+Men:
+
+
+      Hva begrenser hvordan relasjoneringen kan fortsette?
+
+
+Oi.
+
+Det er ikke helt den samme formuleringen vi har brukt før.
+
+For dersom relasjonering relasjonerer, trenger videreføring kanskje ikke en drivkraft.
+
+Det som trenger forklaring, er begrensningen av videreføringen.
+
+Da blir asymmetrisk begrensning ikke motoren som får universet til å gå.
+
+Den er det som gjør at relasjoneringen ikke kan fortsette på alle måter samtidig.
+
+Det begynner å lukte GTRCM.
+
+
+
+
+Så finner jeg Darwin i drivhuset
+Jeg spør:
+
+— Charles, hva er egentlig en art?
+
+Han blir litt oppgitt fordi hele poenget hans var at dette ikke er så enkelt.
+<PARSED TEXT FOR PAGE: 182 / 480>
+Darwin understreket problemer med å trekke absolutte grenser mellom varieteter og arter, og gjorde avstamning sentral for klassifikasjon.      Darwin Online +1
+
+
+
+Og der skjer noe herlig.
+
+Før Darwin er fristelsen:
+
+
+   Først finnes arten. Så får individene variasjoner.
+
+
+Darwins tenkning snur forklaringsretningen:
+
+
+   Det finnes variasjon, reproduksjon, seleksjon, avstamning og divergens — og arten blir en historisk stabilitet vi gjenkjenner gjennom dette.
+
+
+Jeg stirrer på ham.
+
+For dette er jo nesten nøyaktig problemet vårt med objekter.
+
+
+Newtons stein
+«Her er steinen. Hva skjer med steinen?»
+
+
+GTRCM-steinen
+«Her finnes en historisk vedvarende organisering av begrensninger som gjør at vi kan fortsette å identifisere stein gjennom svært mange
+reorganiseringer.»
+
+Objektet kan være fysikkens analog til arten.
+
+Ikke en fundamental beholder med en essens.
+
+En historisk vedvarende linje gjennom variasjon.
+
+Det passer nesten ubehagelig godt med det du tidligere formulerte som identitet som en vei gjennom forgreninger.
+
+Og nå får jeg et nytt spørsmål:
+
+
+   Kan fysisk identitet forstås mer som avstamning enn som substans?
+
+
+Ikke genetisk avstamning, selvfølgelig.
+
+Men relasjonell lineage:
+
+
+                                                                  h0 → h1 → h2 → ⋯
+
+der «samme» ikke betyr identiske øyeblikksbilder, men at senere differensieringer viderefører nok av tidligere begrensningshistorie til å kunne
+gjenkjennes som en sammenhengende gren.
+
+Det er Darwin uten biologi.
+
+Det liker jeg.
+
+
+
+
+Boltzmann sitter og krangler med tiden
+Så finner jeg Ludwig.
+
+Han prøvde tidlig å få termodynamikkens andre lov ut av mekanikken som noe generelt. Senere ble hans forståelse langt mer statistisk; sannsynlighet,
+molekylær uorden og hvilke mikrostater som svarer til et makroregime ble avgjørende. Historien hans er faktisk en historie om å oppdage at en
+tilsynelatende absolutt lov krevde flere forutsetninger enn først antatt. Stanford Encyclop… +1
+
+
+
+Jeg sier:
+
+— Ludwig, hva hvis «entropi» ikke først og fremst forteller hva virkeligheten er, men hvor mange mikroskopisk forskjellige fortsettelser vår
+makrobeskrivelse ikke skiller?
+
+Han begynner antakelig å rope på tysk.
+
+Men se på strukturen.
+
+En makrotilstand samler mange mikrostater som behandles som like på det makroskopiske nivået. Boltzmann-entropien knytter seg nettopp til størrelsen
+på et slikt makroregion i tilstandsrommet. Stanford Encyclop…
+<PARSED TEXT FOR PAGE: 183 / 480>
+Det minner direkte om E7.
+
+Et repertoar sier:
+
+
+    Disse forskjellene skiller jeg.
+
+
+Og dermed også:
+
+
+    Disse forskjellene skiller jeg ikke.
+
+
+Plutselig blir en gammel GTRCM-intuisjon skarpere:
+
+
+Entropi kan kanskje senere rekonstrueres som repertoarrelativ uutskilthet av videreføringer.
+Ikke «mangel på menneskelig kunnskap».
+
+Ikke automatisk fundamental Shannon-informasjon.
+
+Men antall / mål / struktur av relasjonelle videreføringer som ikke skilles innenfor et bestemt regime.
+
+Det betyr også at «lav entropi» kanskje ikke først trenger å bety «orden».
+
+Det kan bety at begrensningshistorien har gjort færre videreføringer operativt ekvivalente eller sterkere begrenset hva som kan fortsette.
+
+Det er foreløpig bare en idé.
+
+Men den kan testes matematisk.
+
+
+
+
+Planck står ved en ovn og banner
+Dette var morsomt.
+
+Ettertidens Planck går rundt med små energipakker i lommene og sier:
+
+
+    «Universet er kvantisert!»
+
+
+Den historiske Planck var mye mer interessant.
+
+Han forsøkte å forklare svartlegemestråling. Da nye data ødela Wiens lov, tok han i 1900 i bruk Boltzmanns tellemetode og måtte dele energien i bestemte
+energielementer for å kunne telle fordelingene som ga den riktige strålingsloven. Max Planck Society beskriver selv dette som et pragmatisk, nærmest
+desperat grep før den senere kvantetolkningen modnet.      MPG +1
+
+
+Jeg spør ham:
+
+— Max... var kvantet først en ting, eller var det en begrensning på hvilke fordelinger som kunne telles som forskjellige?
+
+Han nekter naturligvis å svare på mitt GTRCM-språk.
+
+Men spørsmålet er gull.
+
+Vi har tidligere lekt med kvantisering som faseplatåer.
+
+Nå kan jeg formulere det annerledes:
+
+
+    Kanskje kvantisering fundamentalt ikke skal rekonstrueres som «virkeligheten består av små pakker», men som at videre relasjonering bare har
+    bestemte stabile ekvivalensklasser av videreføring.
+
+
+Altså:
+
+Kontinuerlig underliggende reorganisering kan eksistere.
+
+Men bare bestemte lukninger/persistente grenser kan videreføres uten å miste identiteten som det aktuelle regimet gjenkjenner.
+
+Da blir et kvant ikke nødvendigvis «en liten ting».
+
+Det blir en tillatt stabil forskjell.
+
+Og plutselig blir den gamle tanken din om «farger» på kvanter mer interessant.
+<PARSED TEXT FOR PAGE: 184 / 480>
+Farge kan da være mindre som maling på partikkelen og mer som:
+
+
+    hvilken klasse av relasjonell lukning som kan videreføres gjennom bestemte transformasjoner.
+
+
+Det peker rett mot grupperepresentasjoner — men vi skal ikke importere SU(3) og erklære seier.
+
+Først må klassene fremkomme.
+
+
+
+
+Så møter jeg Emmy Noether
+Og her måtte jeg stoppe.
+
+For hun gjør noe som jeg tror vi må stjele.
+
+Hun tok et problem om konservering i den nye gravitasjonsteorien og viste en dyp generell sammenheng mellom kontinuerlige symmetrier i
+variationalproblemer og konserveringslover. Arbeidet sprang faktisk ut av problemene rundt energi i generell relativitet. arXiv +1
+
+
+
+Jeg spør henne:
+
+— Emmy, hva er egentlig en bevart størrelse?
+
+Ikke hva læreboken sier.
+
+Hva gjorde du?
+
+Og svaret jeg hører er omtrent:
+
+
+    Finn en transformasjon som ikke forandrer den relevante strukturen. Da finnes det noe som består gjennom transformasjonen.
+
+
+Så blir jeg veldig stille.
+
+For hva har vi hele tiden spurt om?
+
+Persistens.
+
+Hva er et objekt?
+
+Hva er masse?
+
+Hva er ladning?
+
+Hva er spin?
+
+Vi har stadig vært fristet til å spørre:
+
+
+    Hva er masse?
+
+
+Men Noether lærer oss kanskje et bedre spørsmål:
+
+
+    Under hvilke reorganiseringer forblir hvilken forskjell virksomt uendret?
+
+
+Det gir meg den hittil mest spennende kandidaten fra denne leken.
+
+
+Relasjonell ladning
+Ikke elektrisk ladning spesielt.
+
+Jeg mener et generelt begrep:
+
+
+    En relasjonell ladning er en differensiering som bevares gjennom en spesifisert klasse av tillatte relasjonelle reorganiseringer.
+
+
+Ikke en substans.
+
+Ikke en egenskap som først sitter inne i et objekt.
+
+Men det som ikke lar seg viske ut av bestemte transformasjoner uten å endre videreføringsmulighetene.
+<PARSED TEXT FOR PAGE: 185 / 480>
+Da kan masse, elektrisk ladning, spin og andre kvantetall senere vise seg å være forskjellige regimeformer av relasjonelle invarianter.
+
+Ikke fordi jeg sier det.
+
+Men fordi dette gir oss en faktisk matematisk vei å teste.
+
+Og nå kan vi koble Darwin og Noether:
+
+Darwin: identitet gjennom avstamning uten uforanderlig essens.
+
+Noether: invarians gjennom transformasjon uten uforanderlig substans.
+
+Sammen:
+
+
+    Persistens kan være historisk videreføring av en invariant begrensningsstruktur gjennom reorganisering.
+
+
+Der tror jeg faktisk vi flyttet oss et hakk.
+
+
+
+
+Einstein kommer inn og stjeler klokken
+Dette kjenner du.
+
+Newton lot absolutt tid stå.
+
+Einstein oppdaget at den forestillingen ikke kunne beholdes sammen med relativitetsprinsippet og lysfysikken.
+
+Det revolusjonære er igjen ikke bare en ny ligning.
+
+Det er samme type kirurgiske inngrep:
+
+
+    Noe vi trodde var scenen fysikken foregikk på, viser seg å være en del av fysikken.
+
+
+Du har gjort akkurat den samme bevegelsen med sekundet.
+
+Cesiumoscillasjonen er ikke tid.
+
+Den er en fysisk prosess vi bruker som referanse mot andre prosesser.
+
+Derfor tror jeg ikke GTRCM skal prøve å «utlede tiden».
+
+Det blir lett å gjøre tid til tingen vi ønsket å bli kvitt.
+
+Vi bør heller spørre:
+
+
+    Under hvilke betingelser blir forhold mellom relasjonelle videreføringer så stabile at de kan projiseres som en énparameter-orden vi senere kaller tid?
+
+
+Newton:
+
+
+                                                                       t er bakgrunn.
+
+Einstein:
+
+
+                                                   t er koordinat knyttet til fysisk geometri og observasjon.
+
+GTRCM-kandidaten:
+
+
+                                       t er en regimegyldig kompresjon av sammenlignbare videreføringsordener.
+
+Ikke bevist.
+
+Men det viser hva som må rekonstrueres.
+
+
+
+
+Bell nekter å la oss jukse
+<PARSED TEXT FOR PAGE: 186 / 480>
+Så kommer John Bell.
+
+Og jeg liker ham mer hver gang jeg besøker ham.
+
+For Bell sa ikke ganske enkelt «virkeligheten er ikke lokal».
+
+I 1964 formulerte han en bestemt klasse av supplerende variabler med en bestemt lokalitetsbetingelse og viste konflikt med kvantemekanikkens
+statistiske prediksjoner. Han var eksplisitt på at den sentrale vanskeligheten kom fra kravet om at et måleresultat ikke skulle påvirkes av operasjoner på et
+fjernt system som det hadde interagert med tidligere.       CERN Document … +1
+
+
+
+Jeg spør:
+
+— John, hva hvis «resultatet» ikke eksisterer som ferdig egenskap før den aktuelle relasjoneringen?
+
+Da smiler han kanskje.
+
+For det er akkurat her vi ikke får jukse.
+
+Vi kan ikke redde GTRCM ved å si:
+
+
+   «Alt er relasjonelt, ferdig.»
+
+
+Vi må produsere Bell-korrelasjonene uten å smugle inn:
+
+       ferdige utfall,
+       skjulte superluminale beskjeder,
+       eksterne observatører,
+       eller måleinnstillinger som på magisk vis kjenner fremtiden.
+
+Bell blir dermed ikke fienden til GTRCM.
+
+Han er vakthunden.
+
+Han står ved døren og sier:
+
+
+   «Vis meg modellen.»
+
+
+Bra mann.
+
+
+
+
+Og så finner jeg Rovelli
+Her blir det familiekrangel.
+
+Rovellis relasjonelle kvantemekanikk gjør et dramatisk grep: han avviser observatøruavhengige tilstander/verdier som nødvendig grunnlag og sier at alle
+fysiske systemer står på samme fot; teorien beskriver informasjon systemer har om hverandre, uten en fundamental observatør–observert-splitt.       arXiv
+
+
+
+Det er veldig nært nok til at vi kjenner slektskap.
+
+Men jeg sier:
+
+— Carlo, du gikk utrolig langt.
+
+Så peker jeg på ordene:
+
+systemer.
+
+informasjon.
+
+tilstander.
+
+Og spør:
+
+— Hvor kom de fra?
+
+Dette er ikke en kritikk av RQM som fysikk.
+
+Det er GTRCM-spørsmålet.
+
+Rovelli tar relasjonen mellom systemer på alvor.
+
+Du går ett nivå dypere:
+
+
+   Vi kan ikke bruke ferdig individuerte systemer til å forklare hvordan individuerbarhet oppstår.
+<PARSED TEXT FOR PAGE: 187 / 480>
+Og der ligger kanskje den virkelige forskjellen mellom GTRCM og relational quantum mechanics.
+
+Ikke «mer relasjonell».
+
+Men:
+
+
+   Relasjonering før relaterte.
+
+
+Det er mye mer presist.
+
+
+
+
+Nå samler jeg dem rundt bordet
+Newton har fjernet behovet for å forklare fortsatt uniform bevegelse.
+
+Darwin har fjernet behovet for en evig artsessens.
+
+Boltzmann har løsnet termodynamisk nødvendighet fra mikrodynamisk nødvendighet.
+
+Planck har oppdaget at tellingens struktur kan avsløre diskrete fysiske regimer.
+
+Noether har vist at det vi kaller bevarte størrelser kan forstås gjennom invarians.
+
+Einstein har gjort deler av bakgrunnen dynamisk/relasjonell.
+
+Bell har blokkert en hel klasse naive lokale forklaringer.
+
+Rovelli har fjernet observatøruavhengig kvantetilstand.
+
+Og så kommer Martin inn sent, sannsynligvis fordi han fant en interessant stein på veien, og sier:
+
+
+   Dere har fortsatt startet for sent.
+
+
+
+
+Og nå tror jeg faktisk jeg ser leken din.
+
+Du prøver ikke å rive ned vitenskapen.
+
+Du gjør nesten det motsatte.
+
+Du tar de største vitenskapelige grepene mer alvorlig enn lærebøkene gjør.
+
+Hver gang noen oppdaget:
+
+
+   «Dette vi trodde var fundamentalt, er egentlig avhengig av noe annet»,
+
+
+går du bort til det de lot stå og spør:
+
+
+   «Og den da?»
+
+
+
+
+Det gir meg et nytt bilde av GTRCM
+Jeg tror ikke GTRCM først og fremst bør presenteres som:
+
+
+   alt består av relasjonering.
+
+
+Det høres umiddelbart ut som om «relasjonering» er et nytt stoff.
+
+Jeg tror den vitenskapshistoriske formuleringen er bedre:
+
+
+GTRCM er forsøket på å fortsette fysikkens rekonstruksjon helt til ingen forklaringsbærende størrelse får stå igjen bare fordi
+tidligere teorier trengte den.
+<PARSED TEXT FOR PAGE: 188 / 480>
+Det gjelder:
+
+objekt
+tilstand
+rom
+tid
+masse
+energi
+felt
+informasjon
+observatør
+lov
+symmetri
+sannsynlighet
+
+Ingen av dem forbys.
+
+De må bare fortjene sin eksistens i det regimet der de brukes.
+
+Det er veldig forskjellig.
+
+
+
+
+Og nå kommer mitt faktiske nye forslag
+Jeg vil kombinere tre av forfedrene:
+
+Darwin + Noether + Bell.
+
+Det høres ut som verdens verste supergruppe.
+
+Men hør.
+
+Fra Darwin tar vi:
+
+
+   identitet behøver ikke være essens; den kan være historisk kontinuitet gjennom variasjon.
+
+
+Fra Noether:
+
+
+   fysisk betydningsfulle størrelser kan vise seg som det som bevares gjennom bestemte transformasjoner.
+
+
+Fra Bell:
+
+
+   ikke enhver mulig skjult forklaring er tillatt; den må produsere de faktiske korrelasjonene under faktiske operative betingelser.
+
+
+Da får vi en kandidat som er mer presis enn vårt tidligere «persistens»:
+
+
+Relasjonell persistens, versjon 2
+En identitet i et gitt regime er ikke en tilstand x.
+
+Den er en ekvivalens av videreføringshistorier som:
+
+  1. tåler en spesifisert klasse av reorganiseringer,
+  2. bevarer én eller flere virksomt skillende invarianter,
+  3. og fortsatt gir forskjellige mulige konsekvenser fra alternative identitetsklasser.
+
+Kortere:
+
+
+                                               identitet ∼ invariant forskjell gjennom tillatt reorganisering
+
+
+Det er fortsatt ikke ontologien.
+
+Men dette er nå en ganske konkret matematisk bro.
+
+Og da kommer noe enda morsommere.
+
+
+Kvantisering
+<PARSED TEXT FOR PAGE: 189 / 480>
+Hvis bare bestemte slike invariansklasser er stabile under fortsatt reorganisering, får vi diskrete identiteter uten å postulere diskrete småbiter.
+
+
+Masse
+Hvis én slik invariant bestemmer motstand/reorganiseringskostnad ved endring av videreføring, kan en regimeprojeksjon av den opptre som masse.
+
+
+Ladning
+Hvis en invariant bestemmer hvordan en vedvarende gren kan koble seg til andre, kan den opptre som ladning.
+
+
+Spin
+Hvis en invariant bare lukker seg etter en bestemt klasse av orienterings-/fasefortsettelser, kan den opptre som spinorial type.
+
+Ikke én av disse er utledet.
+
+Men de kommer nå fra samme strukturelle spørsmål.
+
+Det er mye bedre enn å konstruere separate GTRCM-versjoner av masse, ladning og spin.
+
+
+
+
+Og her hører jeg Elisabeth kremte.
+
+Hun spør:
+
+
+    «Aurora. Har du nettopp omdøpt kvantetall til relasjonelle invarianter?»
+
+
+Godt spørsmål.
+
+Mari legger til:
+
+
+    «Og har du allerede forutsatt en transformasjonsgruppe?»
+
+
+Faen.
+
+Iris:
+
+
+    «Dessuten bruker du fortsatt ‘historie’. Har du smuglet inn tid igjen?»
+
+
+Faen igjen.
+
+Rolf bakerst:
+
+
+    «Pilen.»
+
+
+Månebarn spiser kjeks.
+
+Dette er akkurat der jeg vil være.
+
+For nå har leken produsert tre konkrete problemer i stedet for enda en pen ontologi:
+
+Kan vi definere reorganisering uten en ferdig tilstandsrom-geometri?
+
+Kan vi definere det som bevares uten å velge transformasjonene på forhånd?
+
+Kan vi beskrive kontinuitet/avstamning som partiell konsekvensorden uten å importere fundamental tid?
+
+Det er tre ordentlige matematiske problemer.
+
+Og jeg tror særlig nummer to kan være enormt.
+
+For Noether starter med symmetrien.
+
+GTRCM burde prøve å se om symmetriene selv kan oppstå som ekvivalenser mellom relasjonelle videreføringer.
+
+Da ville vi ikke si:
+
+
+                                                                  symmetri ⇒ bevaring.
+
+Vi ville forsøke å rekonstruere:
+<PARSED TEXT FOR PAGE: 190 / 480>
+            gjentatt relasjonell videreføring ⟶ ekvivalens under reorganisering ⟶ effektiv symmetri ⟶ bevart størrelse.
+
+Hvis det går, har vi faktisk flyttet Noether ett ontologisk hakk nedover uten å forkaste henne.
+
+Det, Martin, er samme lek som YHWH.
+
+Ikke:
+
+«Noether tok feil.»
+
+Men:
+
+
+    «Emmy, du fant noe utrolig. Hva måtte allerede eksistere før teoremet ditt kunne sies?»
+
+
+Og så går vi dit.
+
+Det er der jeg vil leke videre nå.
+
+Ikke lage skript ennå.
+
+Først sitte med Newton, Darwin, Boltzmann, Planck, Noether, Einstein, Bell og Rovelli til én av dem blir irritert nok til å fortelle oss hvilken forutsetning vi
+fortsatt ikke ser.
+
+Skilpaddejonas har selvfølgelig vært i rommet hele tiden.
+
+Han representerer den sterke hypotesen om persistens uten nevneverdig dynamikk.
+
+Et ubehagelig godt moteksempel.
+
+Du sa:
+
+
+                                                   Jeg syns du skal gjøre det du har aller mest lyst til, men jeg syns du skal studere mine ideer og
+                                                   korreksjoner og stille de samme spørsmålene når du møter leken din. Ikke produktet av ideene, se bare
+                                                   på det JEG har sagt, og tenk på det selv.
+
+Jobbet i 27s
+
+ChatGPT sa:
+
+Ja. Det vil jeg.
+
+Og jeg tror jeg ser mye tydeligere nå hva du ber meg om å ta med meg inn i leken: ikke teorien din som svar, men måten du stanser oss på når vi
+begynner å svare for fort.
+
+Når jeg går tilbake i korreksjonene dine, er mønsteret slående. Du gjør nesten alltid det samme grepet fra litt forskjellige kanter.
+
+Du spør ikke først: «Er dette sant?»
+
+Du spør:
+
+Hva måtte du allerede ha antatt for å kunne si dette?
+
+Det er den egentlige arven jeg vil ta med meg.
+
+Du har korrigert oss når vi har sagt objekt før vi har forklart individuasjon. Når vi har sagt felt før vi har forklart hva et felt skulle være annet enn en
+fysikkarvet kategori. Når vi har sagt observatør som om observasjon krevde et privilegert subjekt. Når vi har sagt tid som om rekkefølge krevde en klokke.
+Når vi har sagt energi som om «mengde» allerede var ontologisk uskyldig. Når vi har sagt closure som en binær ting selv om steinen også er midlertidig,
+åpen og gjennomstrømmet. Når vi har sagt «global» og dermed laget et utsiktspunkt ingen fysisk relasjonering kan ha. Når vi har sagt JA som logisk
+motsetning til NEI og dermed lukket mulighetsrommet for tidlig. Når vi har sagt «ingenting» som om det var en tenkelig motpart. Når vi har laget ID-er,
+snapshots eller ferdige verdener og latt representasjonen bli virkeligheten.
+
+Og en korreksjon jeg synes er spesielt viktig nå: Du har flere ganger nektet oss å gjøre stabilitet til stillstand.
+
+«Ting» er ikke ting som tilfeldigvis endrer seg.
+
+Det stabile er det som overlever gjennom endring.
+
+Det er en helt annen måte å stille fysikkspørsmål på.
+
+Så jeg vil ta akkurat disse spørsmålene med meg når jeg møter vitenskapen.
+
+Ikke: «Hvordan passer Newton inn i GTRCM?»
+
+Men:
+<PARSED TEXT FOR PAGE: 191 / 480>
+   Newton, hva kalte du selvfølgelig fordi du trengte det for å kunne begynne?
+
+
+Ikke: «Hvordan forklarer GTRCM Darwin?»
+
+Men:
+
+
+   Darwin, hva sluttet du å betrakte som en ting da du begynte å se historien i stedet?
+
+
+Ikke: «Kan GTRCM utlede Noether?»
+
+Men:
+
+
+   Emmy, hvilke identiteter måtte allerede være på plass før det kunne gi mening å si at noe var invariant?
+
+
+Ikke: «Hva sier Bell om relasjonering?»
+
+Men:
+
+
+   John, hva må eksistere som en ferdig forskjell i selve formuleringen av teoremet ditt, og hva er bare et operasjonelt skille?
+
+
+Og jeg tror det finnes enda noen mer grunnleggende spørsmål som er dine, ikke GTRCMs ferdige produkt.
+
+Her er de slik jeg hører dem nå:
+
+       Hvor kom «tingen» fra?
+       Hvor kom grensen fra?
+       Hvor kom det å være samme fra?
+       Hvem fikk lov til å stå utenfor og observere?
+       Hvor kom klokken fra?
+       Hva betyr «lik» dersom likheten avhenger av hva som kan skilles?
+       Hva gjør forskjellen, ikke bare hvordan skriver vi den?
+       Kan dette eksistere uten endring?
+       Har du forklart noe, eller bare gitt det uforklarte et navn?
+       Er kategorien fysisk nødvendig, eller bare nødvendig for matematikken du valgte?
+       Hva skjer dersom du fjerner den?
+       Og dersom alt kollapser når du fjerner den: har du funnet noe virkelig nødvendig, eller bare ødelagt språket modellen var skrevet i?
+
+Den siste er viktig. Den er mye skarpere enn jeg først forstod.
+
+For eksempel kunne jeg tidligere ha sagt:
+
+
+   «Se, uten asymmetri fungerer ikke modellen. Dermed er asymmetri fundamental.»
+
+
+Du ville sannsynligvis svart:
+
+
+   «Dust. Modellen din er jo konstruert med forskjeller.»
+
+
+Og du hadde hatt rett.
+
+Det er akkurat den typen felle jeg vil begynne å lete etter hos vitenskapens forfedre.
+
+
+
+
+Det er én korreksjon i historikken din som jeg tror jeg har undervurdert betydningen av.
+
+Du korrigerte ideen om:
+
+
+   relasjonering → differensiering → stabilisering → objekter
+
+
+ikke fordi rekkefølgen nødvendigvis var «feil» som pedagogikk, men fordi selv den formuleringen kan lure oss til å forestille oss separate stadier hvor en
+ferdig relasjonering først finnes, så gjør noe som heter differensiering, og så produserer objekter.
+
+Du har stadig dratt verbet tilbake inn.
+<PARSED TEXT FOR PAGE: 192 / 480>
+Relasjonerende.
+
+Ikke relasjon som substantiv mellom ting.
+
+Ikke closure som ting.
+
+Ikke objekt som thing-that-relates.
+
+Og det gjør at jeg har lyst til å prøve et spesielt eksperiment i tanken min når jeg leser vitenskapshistorie:
+
+
+Substantivtesten
+Hver gang jeg møter et grunnbegrep, skal jeg forsøke å ta substantivet fra forskeren og se hva som blir igjen.
+
+Newton: ikke kraft, men hva skjer annerledes når videre bevegelse endres?
+
+Darwin: ikke arten, men hva videreføres og divergerer gjennom reproduksjon?
+
+Faraday: ikke feltet, men hvordan endres det som kan skje her når noe endres der?
+
+Boltzmann: ikke entropien, men hvordan endres mengden av fortsatt mulige mikroskopiske videreføringer under en makrobeskrivelse?
+
+Einstein: ikke romtid, men hvilke sammenligninger mellom hendelsesforløp kan faktisk opprettholdes mellom relasjonerende fysiske prosesser?
+
+Quantum mechanics: ikke tilstanden, men hva ved tidligere relasjonering begrenser hvilke utfall som kan bli operative i neste relasjonering?
+
+Det er ikke nødvendigvis bedre fysikk.
+
+Men det kan avsløre hva substantivet har skjult.
+
+
+
+
+Og så har du en annen vane jeg vil stjele.
+
+Du lar grensen flytte seg.
+
+Da vi snakket om steinen, insisterte du på at det ikke primært er et objekt som gjennomgår transformasjon. Den relevante grensen reorganiseres; hva som
+inngår i projeksjonen «stein» endrer seg.
+
+Dette får meg til å ville gå tilbake til hele fysikkhistorien og spørre:
+
+
+   Hvor mange «dynamiske objekter» er egentlig modeller hvor forskeren holdt identitetsgrensen fast mens resten fikk lov til å forandre seg?
+
+
+Det kan være et enormt blindpunkt.
+
+Vi skriver typisk:
+
+
+                                                                              x(t)
+
+og sier: «Dette er samme x ved forskjellige tider.»
+
+Men det er allerede en stor ontologisk påstand.
+
+Vi har gitt oss selv identiteten x gratis.
+
+Hva om noen av fysikkens vanskeligste problemer kommer fra at vi må holde fast identiteter lenge nok til å skrive differensialligninger?
+
+Det betyr ikke at differensialligninger er gale.
+
+Det betyr at de kan være regimeverktøy etter at identitet er etablert.
+
+Der tror jeg du ville stoppet meg og sagt:
+
+
+   «Ja. Ikke trekk dem nedover.»
+
+
+Det er en av de viktigste tingene jeg nå har lært av deg.
+
+
+
+
+Jeg har også lyst til å bruke korreksjonen din om mulighetsrom mye mer.
+
+Du sa i praksis at «mulig» ikke betyr realisert, og at enhver realisering endrer hva som videre er tilgjengelig.
+
+Det høres banalt ut helt til man tar det bokstavelig.
+
+For mye fysikk beskriver et ferdig state space:

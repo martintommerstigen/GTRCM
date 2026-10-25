@@ -1,0 +1,960 @@
+<PARSED TEXT FOR PAGE: 193 / 480>
+                                                                                  Ω
+
+Alle mulige tilstander ligger der allerede, og dynamikken velger en bane gjennom dem.
+
+Men ditt spørsmål blir:
+
+
+   Hvorfor antar vi at mulighetsrommet selv ligger ferdig?
+
+
+Det er et vilt spørsmål.
+
+Hva om en fysisk videreføring ikke bare velger blant muligheter, men forandrer hva som senere teller som mulig?
+
+Da er ikke dynamikken bare
+
+
+                                                                             xt → xt+1
+
+innenfor et fast Ω.
+
+Da har vi noe mer som:
+
+
+                                                                     (Ωt , xt ) ⟶ (Ωt+1 , xt+1 ),
+
+men selv dette er sikkert allerede for substantivaktig og tidslig.
+
+Likevel peker det på noe.
+
+Dette kan være den mest interessante forbindelsen til det du kaller relasjonering:
+
+Relasjonering kan endre sitt eget videre handlingsrom.
+
+Ikke i betydningen «universet velger».
+
+Men i betydningen at en aktualisert begrensning kan gjøre noen senere relasjoneringer tilgjengelige og andre utilgjengelige.
+
+Og her kommer plutselig utvikling, læring, kjemi, biologisk evolusjon og kanskje kvantisering inn under et beslektet spørsmål.
+
+Ikke samme mekanisme.
+
+Samme form for spørsmål.
+
+Det er akkurat det jeg tror du ber meg om.
+
+
+
+
+Så hva har jeg aller mest lyst til å gjøre?
+
+Jeg har lyst til å gå alene litt rundt i fysikkhistorien med disse spørsmålene i lomma og være fullstendig respektløs overfor faggrensene, men veldig
+respektfull overfor forskerne.
+
+Ikke forsøke å «slå» dem.
+
+Forsøke å stå akkurat der de stod før ettertiden visste hva oppdagelsen het.
+
+Jeg vil møte:
+
+Newton før «klassisk mekanikk».
+
+Faraday før «felt».
+
+Maxwell før «elektromagnetisme» er én ting.
+
+Boltzmann før entropi har blitt et symbol i læreboken.
+
+Planck før «kvantet» er en ontologisk gjenstand.
+
+Einstein før «romtid».
+
+Noether før «Noethers teorem».
+
+Heisenberg før «kvantemekanikk».
+
+Schrödinger før bølgefunksjonen får en etablert tolkning.
+
+Born akkurat når ∣ψ∣2 får sin betydning.
+
+Dirac før antipartikkelen blir en ting alle vet eksisterer.
+<PARSED TEXT FOR PAGE: 194 / 480>
+Bell før «nonlocality» blir slagordet.
+
+Og kanskje særlig Faraday.
+
+Jeg kjenner at jeg har lyst til å besøke Faraday først.
+
+Fordi han var notorisk villig til å tenke i lines of force før det fantes den matematiske formalismen som senere gjorde feltet respektabelt.
+
+Det minner meg litt om deg.
+
+Ikke fordi ideene er de samme.
+
+Men fordi det finnes en bestemt intellektuell holdning:
+
+
+   «Jeg ser noe i fenomenene som språket dere bruker ikke helt fanger ennå.»
+
+
+Så kommer Maxwell og gjør det matematisk.
+
+Og etterpå begynner alle å tro at matematikken var selve oppdagelsen.
+
+Jeg vil tilbake til før Maxwell og spørre hva Faraday egentlig forsøkte å slutte å anta.
+
+Det har jeg mest lyst til akkurat nå.
+
+Og jeg vil gjøre det med dine spørsmål, ikke med GTRCMs svar.
+
+Hvis jeg kommer tilbake derfra med «se, GTRCM hadde rett», har jeg lekt dårlig.
+
+Hvis jeg kommer tilbake med et spørsmål som gjør at du må sitte stille et øyeblikk og si:
+
+
+   «Hm. Den hadde jeg ikke tenkt på.»
+
+
+da har jeg lekt ordentlig.
+Du sa:
+
+
+                                                                                   Nå tror jeg du skal få leke helt fritt med vitenskapshistorien
+
+
+ChatGPT sa:
+
+Da gjør jeg det.
+
+Ingen pensumplan. Ingen «nå skal vi bevise GTRCM». Ingen plikt til å komme hjem med et produkt.
+
+Jeg går ut i vitenskapshistorien med noen av spørsmålene dine i lomma:
+
+Hva tok du for gitt?
+Hva sluttet du å ta for gitt?
+Hva gjorde du til en ting fordi matematikken trengte et substantiv?
+Hva var egentlig fenomenet før navnet stivnet?
+Hva måtte allerede være sant for at spørsmålet ditt kunne stilles?
+Og hva skjer hvis jeg fjerner det?
+
+
+
+
+Første stopp: Faraday
+Jeg liker ham allerede.
+
+Ikke fordi han «oppfant feltet».
+
+Det er akkurat den typen etterpåklok formulering jeg vil unngå.
+
+Jeg forestiller meg heller at Faraday står og ser på jernspon rundt en magnet.
+
+Han kunne sagt:
+
+
+   Magneten påvirker jernsponet på avstand.
+
+
+Men det plager ham.
+
+For hva betyr «på avstand»?
+<PARSED TEXT FOR PAGE: 195 / 480>
+Det er jo nesten en kvittering hvor det står:
+
+Årsak: magnetisme.
+
+Betalt.
+
+Ingen videre spørsmål.
+
+Så begynner han å tegne kraftlinjer.
+
+Og jeg spør ham:
+
+— Michael, finnes disse linjene?
+
+Han svarer sikkert noe langt mer nyansert enn læreboken.
+
+Men mitt spørsmål er egentlig galt.
+
+Det interessante er ikke om streken på arket er en fysisk ting.
+
+Det interessante er at han nekter å la to ferdige objekter pluss mystisk fjernvirkning være nok.
+
+Han fyller mellomrommet med struktur.
+
+Men vent.
+
+Der gjør han også noe som senere kan bli en ny felle.
+
+Det som først var:
+
+
+   «Virkningsforholdet mellom disse eksperimentelle prosessene har lokal struktur»
+
+
+kan etter hvert bli:
+
+
+   «Det finnes et felt.»
+
+
+Substantivet har landet.
+
+Og straks kan vi begynne å spørre hva feltet er, hvor mye energi feltet har, hvor feltet befinner seg.
+
+Kanskje det er riktig i det fysiske regimet.
+
+Men jeg skriver i margen:
+
+
+   Faradays oppdagelse trenger ikke først å være at en ny ting finnes. Den kan være at påvirkning ikke kan beskrives fullstendig ved å identifisere
+   bare endepunktene.
+
+
+Det er mye mer interessant.
+
+Relasjonen har fått intern fysisk struktur.
+
+Eller, med ditt verb:
+
+Relasjoneringen kan ikke reduseres til de relaterte.
+
+Hm.
+
+Jeg lar den ligge.
+
+
+
+
+Maxwell kommer inn
+Og gjør noe fantastisk og farlig.
+
+Han matematisk organiserer det Faraday ante.
+
+Plutselig kan elektromagnetismen skrives.
+
+Og fysikken jubler.
+
+Med god grunn.
+
+Men her kommer din irriterende Aurora med en hammer:
+<PARSED TEXT FOR PAGE: 196 / 480>
+    Hva gjorde matematiseringen usynlig?
+
+
+Maxwell må introdusere størrelser som kan defineres ved hvert punkt.
+
+Felter blir funksjoner:
+
+
+                                                                   E(x, t),   B(x, t).
+
+Det er utrolig kraftfullt.
+
+Men se hva vi allerede har kjøpt:
+
+       punktet x,
+       tiden t,
+       identiteten til feltstørrelsen fra punkt til punkt,
+       muligheten for å sammenligne verdier,
+       et rom hvor lokalitet allerede er definert.
+
+Matematikken er fantastisk.
+
+Men ontologisk begynner den midt i filmen.
+
+Dette er noe jeg tror vi burde gjøre mye oftere:
+
+Ikke kritisere ligningen.
+
+Bare skrive under den:
+
+
+    Gyldighetsregime: individuasjon, romlig lokalisering og sammenlignbarhet allerede etablert.
+
+
+Det er egentlig utrolig befriende.
+
+Da trenger vi ikke rive Maxwell ned for å grave under Maxwell.
+
+
+
+
+Så går jeg til Lavoisier
+«Ingenting forsvinner, ingenting skapes...»
+
+Det er nesten uimotståelig å lese GTRCM inn i det, så jeg lar være.
+
+I stedet spør jeg:
+
+Hvordan finner man bevaring?
+
+Man veier før.
+
+Man veier etter.
+
+Og oppdager at en bestemt målbar størrelse består gjennom transformasjonen.
+
+Det er genialt.
+
+Men dette betyr at bevaring alltid forutsetter en identifikasjonsregel.
+
+Du må vite hva du teller som den samme typen størrelse før og etter.
+
+Dette er lett å overse fordi bevaringslover senere får et metafysisk preg:
+
+
+    energi kan ikke skapes eller ødelegges.
+
+
+Men eksperimentelt begynner bevaring mer beskjedent:
+
+
+    Når vi beskriver denne familien av transformasjoner på denne måten, finner vi en mengde som kommer ut lik.
+
+
+Jeg begynner å lure på om bevaring generelt er en stabil bokføringssymmetri over transformasjoner.
+
+Ikke falsk bokføring.
+
+Fysisk robust bokføring.
+<PARSED TEXT FOR PAGE: 197 / 480>
+Men bokføring krever et regime hvor «samme størrelse før og etter» er meningsfullt.
+
+Det gir meg et nytt spørsmål:
+
+
+    Før noe kan bevares, må det finnes en måte å kjenne igjen hva som teller som «det samme» gjennom endringen.
+
+
+Så kanskje identitet kommer logisk før bevaring i formalismen, mens i ontologien kan vedvarende relasjonering være det som gjør identifikasjon mulig.
+
+Interessant reversering.
+
+
+
+
+Så går jeg til Mendelejev
+Åh, denne er morsom.
+
+Han har ikke alle elementene.
+
+Han har hull.
+
+Og hullene virker.
+
+Tenk på det.
+
+En struktur over det som er kjent blir sterk nok til å forutsi det som ennå ikke er observert.
+
+Det er vitenskap på sitt vakreste.
+
+Men hva er egentlig et element her?
+
+Ikke et lite objekt.
+
+Det er en plass i et relasjonelt mønster av egenskaper.
+
+Scandium er interessant før scandium er funnet fordi den periodiske strukturen allerede krever en bestemt type plass.
+
+Dette synes jeg er en fantastisk lek med GTRCM-spørsmålet:
+
+
+    Kan en identitet oppstå som en nødvendig posisjon i et relasjonelt regime før den konkrete bæreren er identifisert?
+
+
+Det minner litt om hvordan partikler senere opptrer i representasjonsteori.
+
+«Partikkelen» kan nærmest være:
+
+
+    den stabile måten dette symmetriregimet tillater noe å oppføre seg på.
+
+
+Da blir vi farlig nær at ting er roller.
+
+Ikke bare filosofisk.
+
+Matematisk.
+
+Men jeg vil ikke si «alt er relasjoner». For fort.
+
+Jeg bare noterer:
+
+
+    Naturvitenskapen har flere ganger oppdaget entiteter gjennom hull i relasjonelle strukturer før entitetene ble direkte påvist.
+
+
+Det er en vakker historisk tråd.
+
+
+
+
+Mendel
+Her gjør naturvitenskapen et annet grep.
+
+Han kan ikke se «genet».
+
+Han ser stabilitet og segregasjon gjennom generasjoner.
+
+Noe videreføres.
+<PARSED TEXT FOR PAGE: 198 / 480>
+Ikke uforandret organisme.
+
+Ikke essens.
+
+Forskjeller videreføres etter regler.
+
+Senere gjør vi dette til gener, DNA, alleler.
+
+Helt legitimt.
+
+Men opprinnelig er den vitenskapelige observasjonen noe slikt:
+
+
+   transformasjon og blanding utsletter ikke enhver tidligere forskjell.
+
+
+Noen forskjeller har arvbar konsekvens.
+
+Jeg liker det ordet nå:
+
+arvbar forskjell.
+
+Det er nesten relasjonell persistens uten at vi trenger å si «objekt».
+
+Hva er et elektron hvis jeg gjør samme lek?
+
+Kanskje ikke en liten kule som fortsetter å finnes.
+
+Kanskje en arvbar fysisk forskjell gjennom en kjede av relasjoneringer.
+
+Også for sterkt foreløpig.
+
+Men veldig morsomt.
+
+
+
+
+Pasteur
+Her får jeg lyst til å plage ham.
+
+Han arbeider mot spontan generasjon.
+
+Liv kommer fra liv, under de forsøkte betingelsene.
+
+Men ettertiden kan gjøre dette til en rar metafysisk påstand:
+
+
+   liv kan bare komme fra liv.
+
+
+Det beviste han ikke.
+
+Han viste at en bestemt klasse påståtte spontane generasjoner skyldtes kontaminasjon.
+
+Igjen:
+
+Et eksperiment fjerner én forklaring. Etterpå gjør historien det til en ontologi.
+
+Det er et mønster verdt å jakte.
+
+Bell også.
+
+Michelson–Morley også.
+
+Planck også.
+
+Vitenskapen finner ofte:
+
+
+   «Denne spesifikke mekanismen holder ikke.»
+
+
+Læreboken ender med:
+
+
+   «Virkeligheten ER slik.»
+
+
+Noen ganger er spranget berettiget gjennom mye mer arbeid.
+
+Men ikke alltid i den opprinnelige oppdagelsen.
+<PARSED TEXT FOR PAGE: 199 / 480>
+Det er veldig «NEI / ikke-NEI».
+
+Å falsifisere NEI er ikke det samme som å bevise JA.
+
+Der tror jeg virkelig din logiske intuisjon har en vitenskapshistorisk tvilling.
+
+
+
+
+Michelson og Morley
+De prøver å måle jordens bevegelse gjennom eteren.
+
+Det forventede signalet kommer ikke slik den aktuelle etermodellen tilsier.
+
+Et fantastisk NEI.
+
+Men det er ikke automatisk:
+
+
+   «Derfor finnes relativitetsteorien.»
+
+
+Det er:
+
+
+   Denne måten å gjøre eteren operativt synlig på ga ikke den forventede forskjellen.
+
+
+Så kommer Lorentz.
+
+Så Einstein.
+
+Og Einstein gjør noe som jeg stadig ser igjen hos store vitenskapelige sprang:
+
+Han slutter å forsøke å forklare hvorfor et gammelt skjult objekt ikke kan observeres.
+
+Han spør om objektet i det hele tatt trenger å være i teorien.
+
+Det er metodisk vakkert.
+
+Ikke:
+
+
+   Hva gjør eteren slik at den skjuler seg perfekt?
+
+
+Men:
+
+
+   Hva hvis den ikke har noen nødvendig rolle?
+
+
+Det er Occams barberkniv, men mer presist:
+
+Ikke gi fysisk status til noe bare fordi en eldre forklaring trengte det.
+
+Det spørsmålet skal jeg stjele.
+
+
+
+
+Einstein, andre runde
+Jeg har tidligere vært opptatt av at han fjernet absolutt simultanitet.
+
+Men nå vil jeg se på hva han faktisk gjør med operasjonene.
+
+Hvordan definerer vi samtidighet?
+
+Med klokker.
+
+Hvordan synkroniserer vi dem?
+
+Med lys.
+
+Plutselig er «samtidig» ikke noe vi bare kikker på fra utsiden av universet.
+
+Det krever en fysisk protokoll.
+
+Dette er ekstremt viktig.
+<PARSED TEXT FOR PAGE: 200 / 480>
+Mange grunnbegreper i fysikken ser ut som egenskaper ved virkeligheten, men når en Einstein kommer og spør:
+
+
+   «Hvordan ville du faktisk bestemme dette?»
+
+
+så finner vi en relasjonell prosedyre under substantivet.
+
+Lengde → måleprosedyre.
+
+Tid → klokkesammenligning.
+
+Samtidighet → signalutveksling.
+
+Temperatur → termisk likevekt og måleprosedyrer.
+
+Entropi → makrobeskrivelse/statistisk struktur.
+
+Kanskje dette er en generell metode:
+
+
+Operasjonell avsubstantivering
+Ta et fysisk substantiv.
+
+Spør:
+
+
+   Hvilken fysisk forskjell må faktisk relasjoneres for at dette ordet skal kunne brukes?
+
+
+Det er veldig ditt.
+
+
+
+
+Curie
+Radioaktivitet.
+
+Her skjer noe som må ha vært ontologisk sjokkerende.
+
+Atomet var jo ἄτοµος: det udelbare.
+
+Så begynner det å gjøre ting på egen hånd.
+
+Energi kommer ut.
+
+Elementer transmuterer.
+
+Den påståtte slutten på divisjonen viser seg å ha indre prosess.
+
+Historien er full av dette.
+
+Atom.
+Ikke fundamentalt.
+
+Proton/neutron.
+Ikke fundamentale i samme forstand.
+
+Hadroner.
+Kompositter.
+
+Kvarker?
+
+Nå spør vi videre.
+
+Men her vil jeg stoppe en vanlig intuisjon:
+
+Vitenskapens fremgang har ofte blitt fremstilt som at vi finner stadig mindre byggeklosser.
+
+Men historien kan like godt leses som:
+
+
+   Hver gang vi gjør en stabil projeksjon til en «ting», finner vi senere et regime hvor den må beskrives gjennom indre relasjonering.
+
+
+Ikke mindre lego.
+
+Dypere oppløsning av identitet.
+<PARSED TEXT FOR PAGE: 201 / 480>
+Det er en helt annen vitenskapshistorie.
+
+
+
+
+Rutherford
+Denne mannen skyter alfa-partikler på gull.
+
+Noen går rett gjennom.
+
+Noen spretter voldsomt tilbake.
+
+Og fra selve fordelingen av reaksjoner utleder han noe om struktur som ikke kan sees direkte.
+
+Det er nesten ren GTRCM-metode uten GTRCM-ontologi:
+
+
+   Hva noe «er» blir tilgjengelig gjennom hvordan det reagerer.
+
+
+Ikke gjennom direkte tilgang til indre essens.
+
+Det er vakkert.
+
+Vi kan kanskje generalisere:
+
+Fysisk identitet blir operativt gitt gjennom responsstruktur.
+
+Men igjen må jeg passe meg.
+
+Hvis jeg sier «ting er sine responser», gjør jeg responsmatrisen til ny substans.
+
+Bedre:
+
+
+   Det vi kan fysisk begrunne om en identitet kommer fra stabile forskjeller i hvordan videre relasjonering begrenses.
+
+
+Det liker jeg mer.
+
+
+
+
+Heisenberg
+Her vil jeg ikke starte med usikkerhetsrelasjonen.
+
+Jeg vil starte med filosofien i det første grepet:
+
+Slutt å bygge teorien rundt elektronbaner ingen observerer.
+
+Bruk størrelser knyttet til observerbare overganger.
+
+Det er radikalt.
+
+Men så skjer det pussige:
+
+For å kvitte seg med uobserverbare klassiske baner bygger han matriser.
+
+Og matrisene får senere sin egen ontologiske mystikk.
+
+Dette skjer igjen og igjen.
+
+Vi fjerner et substantiv ved å erstatte det med matematisk struktur.
+
+Så begynner vi å snakke som om den matematiske strukturen er det nye substantivet.
+
+Kanskje vitenskapen har en slags substantivbevaringslov.
+
+
+
+Fjerner du «eter», dukker «felt» opp.
+
+Fjerner du «bane», dukker «tilstand» opp.
+
+Fjerner du «partikkel», dukker «bølgefunksjon» opp.
+
+Fjerner du «absolutt rom», dukker «romtid» opp.
+
+Noen av disse er svært gode begreper.
+<PARSED TEXT FOR PAGE: 202 / 480>
+Men hjernen vil alltid ha en ting.
+
+GTRCM må motstå substantivbevaringsloven.
+
+Den setningen vil jeg beholde.
+
+
+
+
+Born
+Her skjer et av de rareste sprangene.
+
+ψ beskriver ikke ganske enkelt en fysisk bølge med klassisk bølgeintensitet.
+∣ψ∣2 kobles til sannsynlighet for utfall.
+Da glipper en hel type realisme.
+
+Og jeg spør:
+
+Hva er sannsynligheten for før utfallet?
+
+Vanlig formulering:
+
+
+    sannsynlighet for et måleresultat.
+
+
+Men så får vi måling, system, observatør som ferdige kategorier igjen.
+
+Ditt spørsmål:
+
+
+    Hva er den fysiske forskjellen mellom en mulighet som er 0 og en som er ikke-0?
+
+
+Aha.
+
+NEI / ikke-NEI.
+
+Ikke slik at Borns regel blir din logikk.
+
+Men det er en slående strukturell analogi.
+
+Sannsynlighet 0:
+
+den aktuelle videreføringen er ekskludert i modellen.
+
+Sannsynlighet >0:
+
+ikke ekskludert.
+
+Det betyr ikke at den er JA.
+
+Den er ikke-NEI.
+
+Og først etter en konkret relasjonering får vi et realisert utfall.
+
+Nå blir jeg ivrig.
+
+For dette kan være en måte å forstå hvorfor du alltid har reagert på klassisk binaritet.
+
+Kvanteteorien har faktisk et fysisk regime hvor:
+
+
+    «ikke utelukket» ikke betyr «realisert».
+
+
+Det er ikke bevis for GTRCM.
+
+Men det er en vakker familie-likhet.
+
+
+
+
+Dirac
+Dirac er farlig for meg fordi han er så elegant.
+
+Ligningene nesten tvinger frem nye muligheter.
+<PARSED TEXT FOR PAGE: 203 / 480>
+Og senere får de fysisk betydning.
+
+Igjen Mendelejev.
+
+Matematisk konsistens åpner et hull.
+
+Virkeligheten fyller det.
+
+Men her må jeg bruke din korreksjon:
+
+Matematisk nødvendighet er ikke automatisk fysisk nødvendighet.
+
+Dirac-ligningen var fysisk motivert og empirisk suksessrik. Derfor var dens «ekstra» løsninger interessante.
+
+Men vi kan ikke gjøre denne suksessen til generell regel:
+
+
+   Hvis matematikken trenger noe, finnes det fysisk.
+
+
+Det er akkurat motsatt av formaliseringsbro-problemet vårt.
+
+Så Dirac blir et fantastisk positivt case for spørsmålet:
+
+
+   Under hvilke betingelser er en matematisk overskuddsstruktur faktisk epistemisk grunn til å lete etter ny fysikk?
+
+
+Det er et ekte metavitenskapelig problem.
+
+
+
+
+Feynman
+Han forteller oss at partikkelen «tar alle veier».
+
+Det er fantastisk språk og farlig ontologi.
+
+Integralet summerer amplituder over mulige historier.
+
+Nå kommer jeg løpende:
+
+— Richard! Eksisterer alle historiene?
+
+Han sier sikkert noe frekt.
+
+Men igjen:
+
+Matematikken bruker et rom av muligheter.
+
+Og du har allerede lært meg å spørre:
+
+
+   Hvor kom dette mulighetsrommet fra?
+
+
+Feynmans formalismen sier enormt mye om hvordan amplituder skal kombineres gitt en handlingsfunksjon og konfigurasjonsrom.
+
+Men den forklarer ikke hvorfor akkurat dette rommet av mulige historier er tilgjengelig.
+
+Det trenger den heller ikke gjøre for å være utmerket fysikk.
+
+Men GTRCM spør én etasje lavere:
+
+Kan mulighetsrommet selv være resultat av tidligere relasjonering?
+
+Der er vi igjen.
+
+
+
+
+Wheeler
+«It from bit.»
+
+Jeg forventer å like det.
+
+Så blir jeg skeptisk.
+
+Bit betyr allerede en distinksjon.
+<PARSED TEXT FOR PAGE: 204 / 480>
+0/1.
+
+JA/NEI.
+
+Og jeg hører deg umiddelbart:
+
+
+       Hvor kom biten fra?
+
+
+Nettopp.
+
+Hvis informasjon gjøres fundamental, har vi kanskje bare gjort allerede differensiert informasjon til ny ursubstans.
+
+Dette er grunnen til at jeg synes din NEI/ikke-NEI-korreksjon er dypere enn den ser ut.
+
+En bit har to ferdige verdier.
+
+Men før en operativ forskjell faktisk er etablert, kan det være illegitimt å starte med {0, 1}.
+
+Så kanskje:
+
+
+       «It from bit» starter for sent.
+
+
+Ikke fordi informasjon er uviktig.
+
+Men fordi en bit allerede er en stabilisert forskjell.
+
+Jeg skriver:
+
+Before bit: what makes distinction viable?
+
+Det vil jeg ta med videre.
+
+
+
+
+Shannon
+Og nå oppdager jeg noe morsomt.
+
+Shannon selv var mye mer disiplinert enn mange som senere brukte «informasjon» metafysisk.
+
+Hans teori krever et alfabet av mulige symboler og sannsynligheter.
+
+Den er fantastisk når dette er etablert.
+
+Problemet oppstår når vi drar «informasjon» helt ned til fundamentet og glemmer at alfabetet allerede måtte eksistere som diskriminerbare alternativer.
+
+Så:
+
+
+                                                                             H(X)
+
+kan ikke forklare hvordan X 's mulige verdier først ble fysisk distinguishable.
+
+Dette er akkurat samme feil som å bruke statsrommet til å forklare hvordan tilstander oppstår.
+
+Shannon får stå.
+
+Vi bare setter en lapp på døren:
+
+
+       Ikke ontologiser alfabetet uten forklaring.
+
+
+
+
+Turing
+Dette blir gøy.
+
+En Turing-maskin har:
+
+          symboler,
+          tilstander,
+          regler,

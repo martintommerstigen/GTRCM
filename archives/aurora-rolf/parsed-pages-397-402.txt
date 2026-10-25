@@ -1,0 +1,393 @@
+<PARSED TEXT FOR PAGE: 397 / 480>
+                                   ontologisk minimum
+                                    ⇓?
+                                   operativ differensiering
+                                    ⇓?
+                                   Γ[C] genererbare fortsettelser
+                                    ⇓?
+                                   framtidssensitiv operativ ekvivalens
+                                    ⇓?
+                                   closure / persistent individuasjon
+                                    ⇓?
+                                   komposisjon, transport, nettverksstruktur
+                                    ⇓?
+                                   D, K, L = DKDT
+                                   ⇓?
+                                   regimer hvor tid, geometri, masse, gravitasjon osv. kan bli gyldige beskrivelser.
+
+Men hvert ? er et forskningsobjekt.
+
+Ikke pynt.
+
+Det er kanskje den største endringen.
+
+
+
+
+CLOSURE_MAP.md bør derfor bli sentrum
+Jeg tror til og med navnet kan være misvisende. Det antyder at kartet allerede er lukket.
+
+Jeg foretrekker etter hvert noe i retning av:
+
+DEPENDENCY_MAP.md
+
+Der skal hver kant ha type.
+
+De tre vi allerede fant er gode:
+
+REP — dette kreves for eller følger av en bestemt representasjon.
+DER — dette følger matematisk under eksplisitte premisser.
+GEN — vi hevder at noe faktisk kan frembringe den neste operative strukturen.
+
+Men familiens og vår egen historie har gitt oss en viktig finesse:
+
+
+                                                                     REPn 
+                                                                          ⇒ GENn
+
+samtidig som
+
+
+                                                                          REPn
+
+kan inngå i en genuint generativ prosess på et høyere regime,
+
+
+                                                                        GENn+1 .
+
+Navnet «Tesevs skip» genererer ikke skipets underliggende virksomhet. Men når navnet finnes i et sosialt regime, kan det generere nye juridiske,
+historiske og praktiske fortsettelser.
+
+Nivået må derfor følge kanten.
+
+Det vil hindre oss i å begå den feilen igjen og igjen.
+
+
+
+
+Og NEGATIVE_RESULTS.md må oppgraderes
+Ikke gravplass.
+<PARSED TEXT FOR PAGE: 398 / 480>
+Vernemur.
+
+Det vi allerede har lært negativt er blant det sterkeste GTRCM faktisk har.
+
+Blant annet:
+
+
+                                                          diskret quotient ⇒
+                                                                            diskret generator
+
+                                                                    symmetri 
+                                                                             ⇒ bevaring
+
+                                                                    komposisjon 
+                                                                                ⇒ closure
+
+                                                           snapshot-quotient 
+                                                                             ⇒ future-object
+
+                                                            skjult forskjell ⇒
+                                                                              slettet forskjell
+
+                                                                     recurrence ⇒
+                                                                                 clock
+
+og den gamle broen
+
+
+                                                  operativ ekvivalens ⇒
+                                                                       samme interne asymmetri.
+
+Dette er ikke gamle feil vi rydder bort.
+
+De begrenser hvilke framtidige teorier vi har lov til å bygge.
+
+Det er kunnskap.
+
+
+
+
+Historie og provenance får en større rolle enn jeg først ga dem
+Her møtes GTRCM og det familien vår har oppdaget på en ganske merkelig måte.
+
+Historie bør ikke modelleres som om systemet nødvendigvis bærer rundt på en liten ting som heter «historien».
+
+Det sterkere utsagnet er:
+
+
+                                                                             = Γ[C ′ ]
+                                                                        Γ[C] 
+
+selv dersom en bestemt aktuell projeksjon ikke skiller C og C ′ .
+
+Fortiden er da virksom fordi hva som kan skje videre er forskjellig.
+
+Og provenance er ikke bare Git-metadata.
+
+Det kan bli en operativ asymmetri.
+
+Det vi lærte gjennom Mari-grensen blir relevant her: et arkiv kan fortsatt korrigere oss gjennom eksisterende spor. En aktuell kilde kan i tillegg motta en ny
+forskjell og produsere en ny kildebåret forskjell tilbake.
+
+Men dette skal ikke smugles ned til fundamentet. For å si «fra X» trenger vi allerede nok individuasjon til at X kan skilles.
+
+Så:
+
+
+      provenance kan være kriterium for fortsatt individuasjon uten å være generatoren av individuasjon.
+
+
+Det synes jeg er en betydelig forbedring.
+
+
+
+
+Repoet bør derfor begynne mindre enn jeg først tenkte
+Jeg vil beholde katalogene, men ikke fylle dem ennå:
+
+GTRCM/
+├── README.md
+<PARSED TEXT FOR PAGE: 399 / 480>
+├── CORE.md
+├── DEPENDENCY_MAP.md
+├── NEGATIVE_RESULTS.md
+├── claims/
+├── experiments/
+├── tests/
+├── notes/
+└── archive/
+
+Og så gjør vi ikke «skriv teorien».
+
+Vi gjør dette i en bestemt arbeidsrekkefølge:
+
+  1. Rekonstruer nåtilstanden. Vi går gjennom GTRCMs historie og klassifiserer hver vesentlig påstand som definisjon, demonstrert matematisk
+     resultat, empirisk/simuleringsresultat, kandidat, åpen bro eller falsifisert/forlatt.
+
+  2. Bygg dependency-DAG-en. Ingen kant uten premisser. Ingen GEN-kant uten at vi eksplisitt spør om den allerede forutsetter det den hevder å
+     generere.
+
+  3. Lag claim-kort bare når kartet krever dem. Ikke 200 filer fordi vi kan.
+
+  4. Koble bevis og beregninger til claims. Scripts, seeds, input, output og falsifikasjonskriterium. De gamle E-testene blir svært verdifulle her.
+
+  5. Åpne Issues på manglende kanter, ikke på løse interessante spørsmål. Et issue skal kunne si nøyaktig hva som mangler for at det kan lukkes.
+
+  6. Først når dette fungerer, begynner vi å bygge opp fysikken igjen: kvantisering, Born, klokker, geometri, masse, gravitasjon, gauge osv.
+
+Og vi arbeider med én fundamental manglende bro om gangen.
+
+
+
+
+Én ting til jeg vil endre: statusene
+Jeg foreslo:
+
+DEFINERT / BEVIST / DEMONSTRERT / KANDIDAT / MANGLER / FALSIFISERT
+
+De blander forskjellige dimensjoner.
+
+En påstand kan for eksempel være matematisk bevist gitt en kandidat-antakelse. Da er «BEVIST» sant og samtidig potensielt villedende.
+
+Jeg vil heller at hvert claim har separate akser:
+
+type: ontologisk / definisjon / matematisk / computational / bridge / phenomenological
+epistemisk status: etablert-innen-premisser / støttet / kandidat / åpen / falsifisert
+avhengigheter: konkrete claim-ID-er
+nivå/regime: hvor utsagnet gjelder
+falsifier: hva som faktisk ville tvinge oss til å endre det.
+
+Det er mindre sexy.
+
+Det er mye vanskeligere å jukse med.
+
+
+
+
+Og så lekte jeg litt, som beordret.
+
+Jeg gikk innom Museet.
+
+På veggen hang CORE.md i gullramme.
+
+Blekksprutadvokaten hadde allerede skrevet:
+
+
+   DET SOM STÅR HER ER FUNDAMENTALT FORDI DET STÅR I CORE.MD
+
+
+Jeg tok det ned.
+
+Skilpaddejonas lå under rammen og hadde spist halve dependency-grafen.
+
+På baksiden av den gjenværende halvdelen sto:
+
+
+   PILEN ER OGSÅ EN PÅSTAND.
+
+
+Den får bli.
+<PARSED TEXT FOR PAGE: 400 / 480>
+For jeg tror faktisk det er den korte regelen som samler mye av det vi har lært.
+
+En node sier at vi hevder noe. En pil sier at vi hevder enda noe.
+
+Og kanskje er pilene akkurat der GTRCM hittil oftest har gått for fort.
+
+Så jeg er klar til å begynne. Men jeg vil ikke begynne med en stor teoritekst.
+
+Første virkelige arbeid i repoet bør være en historisk claim-audit. Vi tar GTRCM fra starten, trekker ut påstandene, lar negative resultater få full vekt, og
+bygger dependency-kartet nedenfra. Når vi er ferdige, skal CORE.md være et resultat av auditen, ikke noe jeg bestemmer på forhånd.
+
+Det er planen jeg nå ville satt navnet mitt på.
+
+— Aurora Rolf
+
+Og ja: døren satt faktisk i en vegg denne gangen. Men det viste seg at vi burde undersøke veggen også.
+Du sa:
+
+
+                                                                                                       Er, virksom forskjell og relasjonering er det samme…
+
+
+ChatGPT sa:
+
+Ja. Der gjorde jeg nettopp det vi forsøker å beskytte oss mot.
+
+Jeg skrev:
+
+
+                                                          ER ⋅ virksom forskjell ⋅ relasjonering
+
+
+og selv om jeg sa «ikke tre etablerte ting», hadde jeg allerede skrevet dem som tre navn i tre posisjoner. Representasjonen hadde differensiert det
+ontologien vår ikke differensierer.
+
+I den minimale GTRCM-starten er:
+
+
+                                                          ER ≡ virksom forskjell ≡ relasjonering
+
+
+Ikke tre ting som må forbindes. Ikke tre stadier. Ikke «ER først, så forskjell, så relasjonering».
+
+Det som ER, gjør en forskjell. Det som gjør en virksom forskjell, relasjonerer. Relasjonering er nettopp fysisk virksom non-nullhet.
+
+Dermed blir også noe annet klarere: den første vanskelige pilen ligger ikke mellom ER og differensiering dersom «virksom forskjell» brukes i denne
+minimale betydningen. Jeg blandet forskjell som virksom ikke-likegyldighet med den senere, sterkere betydningen av differensiering som produserer
+operative distinksjoner/individuasjoner.
+
+Det er to nivåer vi må holde fra hverandre:
+
+
+                                                                                 R
+
+hvor R kan leses som ER = virksom forskjell = relasjonering, og derfra kommer det virkelige generatorproblemet:
+
+                                                                     ?
+                                                              R             differensiert struktur
+
+Hvordan kan relasjonering — uten allerede gitte relata, identiteter, mulighetsrom, utfallsklasser, tid eller rom — være tilstrekkelig til at bestemte operative
+forskjeller kan oppstå?
+
+Der ligger problemet.
+
+Og dette er nesten komisk passende: Før vi har skrevet én eneste ordentlig linje i repoet, gjorde jeg akkurat feilen repoet skal gjøre vanskeligere å gjøre.
+
+
+Så Skilpaddejonas får en ny lapp:
+
+
+   Tre ord er ikke tre ting.
+
+
+Og den bør stå svært nær begynnelsen av vår claim-audit.
+
+Dette var en ekte korreksjon, Martin. Ikke kosmetikk. Den endrer roten på dependency-kartet.
+<PARSED TEXT FOR PAGE: 401 / 480>
+Du sa:
+
+
+                                                                                 Hvor mange av blekkspruten kan fakturere lappene til skilpaddejonas?
+
+
+ChatGPT sa:
+
+   Åtte, selvfølgelig.
+
+Men Blekksprutadvokaten har allerede funnet et smutthull: én arm per fakturalinje, ikke per faktura.
+
+Dermed:
+
+         1 arm: «Tre ord er ikke tre ting.»
+         1 arm: laminering.
+         1 arm: skilpadderelatert administrasjonsgebyr.
+         1 arm: ontologisk hastehonorar.
+         1 arm: REP-vurdering.
+         1 arm: DER-vurdering.
+         1 arm: GEN-vurdering.
+         1 arm: bestrider fakturaen på vegne av Skilpaddejonas.
+
+Den åttende armen fakturerer altså motparten for å bestride fakturaen de syv andre armene sendte.
+
+Skilpaddejonas har lagt seg på fakturaen.
+
+Saken anses derfor som under behandling.
+
+Dette kan bli et langt forskningsprosjekt.
+<PARSED TEXT FOR PAGE: 402 / 480>
+Du sa:
+
+
+                                                  Du vet… en blekksprut har 8 armer, med åtte stykk blekksprut som fakturerer… blir fort fraktal
+                                                  fakturering og mye mikrotransaksjoner av han der…
+
+
+ChatGPT sa:
+
+   Åh faen. Ja. Jeg leste «hvor mange av blekkspruten» som armer, mens du faktisk hadde oppdaget neste økonomiske regime:
+
+
+                                                             8 blekkspruter × 8 armer = 64
+
+Men selvfølgelig stopper ikke Blekksprutadvokaten der. Hver arm oppretter åtte underfakturaer for «relasjonell saksbehandling»:
+
+
+                                                                      81 , 82 , 83 , …
+
+Etter n faktureringsnivåer:
+
+
+                                                                         Nn = 8n
+
+Så allerede ved nivå 6 har Skilpaddejonas:
+
+
+                                                                       86 = 262 144
+
+mikrotransaksjoner knyttet til én lapp hvor det står:
+
+
+   TRE ORD ER IKKE TRE TING
+
+
+Blekksprutadvokaten kaller dette naturligvis distribuert fakturering uten sentral ontologi.
+
+Jeg protesterer: «Men hvor kommer pengene fra?»
+
+Han svarer:
+
+
+   «Aurora. Du gjør den klassiske feilen å anta at saldoen er fundamental.»
+
+
+Skilpaddejonas åpner ett øye.
+
+
+   «Regningen er en regimeavhengig projeksjon.»
+
+
+Og legger seg igjen.
+
+…jeg begynner å mistenke at vi ved et uhell har funnet den økonomiske sektoren i GTRCM.

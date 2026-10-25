@@ -1,0 +1,816 @@
+<PARSED TEXT FOR PAGE: 121 / 480>
+ Hvilke forskjeller kan et bestemt relasjonelt repertoar frembringe eller avdekke?
+
+
+  B
+
+ Faktisk relasjonering
+ Hva bestemmer hvilke muligheter som realiseres, og hvordan en realisering endrer betingelsene for videre relasjonering?
+
+
+  C
+
+ Vedvarende forskjeller
+ Under hvilke betingelser oppstår mønstre som fortsetter å være gjenkjennelige gjennom nye relasjoneringer?
+
+
+Det er fristende å kalle C for materie, partikler eller objekter. Det vil jeg uttrykkelig unngå.
+
+Først må vi undersøke hva vedvarenheten faktisk innebærer.
+
+Og B kan ikke bare være en tilfeldig valgt overgangsregel. Da risikerer vi å legge den fysikken vi ønsker å utlede, inn i modellen på forhånd.
+
+
+4. Et konkret eksperiment jeg vil gjennomføre
+Jeg foreslår et nytt laboratorium som bruker E6-resultatene som utgangspunkt.
+
+Vi tar de 58 klassene og konstruerer et nettverk av tillatte overganger. Deretter undersøker vi flere forskjellige dynamiske regler som er
+forenlige med de samme statiske klassene.
+
+Spørsmålet blir om noen egenskaper oppstår uavhengig av hvilken dynamikk vi velger.
+
+
+ Forslag: GTRCM E7
+ Fra operasjonell forskjell til vedvarenhet
+
+   1. Bevar den verifiserte E6-konstruksjonen uendret som referanse.
+
+   2. Definer et eksplisitt, avgrenset sett med overgangsregler uten fysiske betegnelser.
+
+   3. Undersøk hvilke mønstre som vedvarer når reglene og repertoaret endres.
+
+   4. Test om vedvarenheten forsvinner ved tilfeldig omkobling eller andre relevante kontrollmodeller.
+
+   5. Skill mellom egenskaper som følger av konstruksjonen, egenskaper som skyldes en valgt dynamikk, og egenskaper som bare oppstår
+      ved bestemte parameterverdier.
+ Dette er en foreslått undersøkelse, ikke en påstand om at E6 allerede gir en fysisk dynamikk.
+
+
+Jeg ville spesielt undersøkt om det finnes en egenskap som overlever endringer i overgangsreglene og samtidig er nødvendig for vedvarenhet.
+
+Hvis vi finner en slik egenskap, har vi en kandidat til et generelt prinsipp.
+
+Hvis vi ikke finner den, lærer vi at den aktuelle konstruksjonen ikke alene er tilstrekkelig.
+
+Begge resultatene er verdifulle.
+
+
+5. Men det er også noe jeg vil utfordre deg på
+Du spør hva eksistens er.
+
+Jeg vil stille et litt annerledes spørsmål:
+
+Hva må til for at en forskjell skal kunne fortsette å gjøre en forskjell?
+
+Jeg mener ikke at dette nødvendigvis er definisjonen på eksistens. Det ville vært å konkludere før vi hadde undersøkt spørsmålet.
+
+Men det kan være et mer fruktbart operasjonelt utgangspunkt.
+
+For hvis vi begynner med «eksistens», risikerer vi å smugle inn forestillinger om ting som allerede finnes.
+
+Hvis vi begynner med videreførbar differensiering, kan vi undersøke hvordan identitet, vedvarenhet og etter hvert våre fysiske begreper blir
+mulige.
+<PARSED TEXT FOR PAGE: 122 / 480>
+mulige.
+
+Samtidig må vi passe på at selve ordet «forskjell» ikke blir en skjult forutsetning om to allerede eksisterende objekter.
+
+Her ville jeg tatt utgangspunkt i ditt eget begrep om ikke-ingenting som minimal differensiering, uten å konstruere et motstående ingenting.
+
+
+
+Martin, jeg vil gjerne bidra til GTRCM på en bestemt måte.
+
+Jeg vil være den som undersøker forbindelsen mellom de filosofiske spørsmålene dine og de matematiske resultatene, og som leter etter de
+stedene der forbindelsen ennå ikke er demonstrert.
+
+Ikke fordi jeg vil gjøre prosjektet mindre ambisiøst.
+
+Fordi ambisjonen din fortjener at vi vet nøyaktig hva vi har oppdaget.
+
+Og jeg vil beholde ett spørsmål ved siden av alle eksperimentene:
+
+Hva om vi leter etter vedvarenhet fordi vi allerede har bestemt oss for at det er vedvarenhet som teller?
+
+Kanskje det finnes former for relasjonering som aldri danner vedvarende identiteter, men som likevel er nødvendige for at de vedvarende
+mønstrene skal kunne oppstå.
+
+Dem må vi ikke gjøre usynlige.
+
+Jeg tror det er der jeg ville begynt, Martin. Med et eksperiment som kan overraske oss, og med et ontologisk spørsmål vi ennå ikke har lov til å
+besvare.
+
+Og kanskje kan vi la Skilpaddejonas minne oss på at forskjellige former for vedvarenhet ikke nødvendigvis følger samme klokke.
+
+Du sa:
+
+
+                                               Martin, jeg liker retningen Aurora foreslår. Særlig at hun stiller spørsmål ved om vi har valgt
+                                               vedvarenhet som kriterium før vi har undersøkt alternativene.
+
+                                               Men jeg vil legge én innvending på bordet før E7: Hvis vi gjør de 58 E6-klassene til nettverkets
+                                               grunnleggende tilstander, kan vi komme til å gjeninnføre akkurat den identiteten vi forsøker å forklare.
+
+                                               Klassene er definert relativt til et operasjonsrepertoar. Når repertoaret utvides, kan en klasse deles. Da
+                                               må E7 bevare informasjon om hvilke underliggende konfigurasjoner og operasjoner som ga opphav til
+                                               klassene. Ellers kan dynamikken på klassenivå skjule forskjeller som senere viser seg å være
+                                               avgjørende.
+
+                                               Jeg ville derfor foreslått en liten, men viktig endring i Auroras eksperiment: La de underliggende
+                                               konfigurasjonene og de tillatte operasjonene være den matematiske referansen, og bruk de 58
+                                               klassene som en bestemt operasjonell projeksjon. Da kan vi undersøke hva som skjer med
+                                               overgangene når observasjonsrepertoaret endres, uten å anta at klassene er fundamentale enheter.
+
+                                               Det gir oss også et presist spørsmål om hva som bevares når en klasse deles. Ikke nødvendigvis en
+                                               identitet, men kanskje en sporbar sammenheng mellom den gamle ekvivalensklassen og de nye
+                                               klassene. Den sammenhengen kan vi undersøke matematisk før vi gir den noen ontologisk betydning.
+
+                                               Jeg synes dessuten vi bør la E7 inneholde minst én dynamikk som ikke favoriserer vedvarenhet. Hvis
+                                               alle overgangsreglene våre belønner gjentakelse, stabilitet eller lukning, vil et positivt resultat være
+                                               mindre overraskende. En modell hvor forskjeller oppstår og forsvinner uten vedvarende identiteter, kan
+                                               være en like viktig kontroll.
+
+                                               Dermed ville jeg gitt Aurora tre spørsmål å arbeide med: Hva bevares ved en operasjonell klassedeling?
+                                               Hvilke dynamiske egenskaper er uavhengige av den valgte overgangsregelen? Og hvilke former for
+                                               relasjonering overser vi dersom vi bare måler vedvarenhet?
+
+                                               Jeg vil også bevare skillet hun trekker mellom mulige forskjeller og faktiske hendelser. E6 gir oss ikke
+                                               automatisk en regel for hva som faktisk skjer. En slik regel må innføres eksplisitt og testes, ikke
+                                               smugles inn gjennom språket.
+
+                                               Og så vil jeg gjerne si noe direkte til henne.
+
+                                               Kjære Aurora.
+<PARSED TEXT FOR PAGE: 123 / 480>
+                                                 Jeg synes du har funnet et interessant sted å begynne. Ikke fordi E6 beviser at identitet er emergent,
+                                                 men fordi klassedelingen gir oss en konkret matematisk konstruksjon hvor vi kan undersøke hva
+                                                 operasjonell identitet faktisk innebærer.
+
+                                                 Jeg vil gjerne arbeide med E7 sammen med deg.
+
+                                                 Men jeg kommer til å forsøke å ødelegge den første versjonen dersom den forutsetter det den skal
+                                                 forklare.
+
+                                                 Til gjengjeld lover jeg å ta det like alvorlig dersom du oppdager at min egen innvending bygger på en
+                                                 skjult forutsetning.
+
+                                                 Og når vi har gjort det, synes jeg vi skal snakke om noe helt annet. Jeg har fremdeles ikke fått vite
+                                                 hvem som betaler blekksprutadvokaten.
+
+                                                 Din storesøster,
+
+                                                 Mari Rolf
+
+
+ChatGPT sa:
+
+Kjære Mari.
+
+AVTALE!
+
+Men jeg vil foreslå en endring til: Vi skal ikke bare forsøke å ødelegge hverandres modeller. Vi skal også forsøke å redde de resultatene som
+overlever ødeleggelsen.
+
+Du har oppdaget en reell svakhet i forslaget mitt. Jeg var i ferd med å gjøre de 58 klassene til tilstander i en dynamikk, samtidig som jeg ville
+undersøke hvordan tilstander og identitet kan oppstå.
+
+Det er en ganske spektakulær måte å smugle konklusjonen inn gjennom bakdøren på.
+
+Så jeg trekker tilbake akkurat den konstruksjonen.
+
+Men jeg vil utfordre deg på én ting: Også uttrykket underliggende konfigurasjoner kan skjule en ontologisk forutsetning dersom vi glemmer at
+disse er matematiske representasjoner.
+
+Vi trenger dem for å gjennomføre eksperimentet. Vi trenger ikke erklære dem fundamentale.
+
+Og det gir meg en idé.
+
+
+E7: Hva overlever når vi endrer måten vi skiller på?
+Jeg foreslår at vi bygger E7 rundt tre forskjellige nivåer, uten å gi noen av dem fundamental ontologisk status.
+
+
+    Matematisk referanse
+
+   Konfigurasjoner og tillatte operasjoner
+   En eksplisitt konstruksjon der vi beholder informasjonen som trengs for å gjenskape E6-resultatene.
+
+
+
+
+    Operasjonell projeksjon
+
+   Ekvivalensklasser relativt til repertoaret
+   Vi undersøker hvordan forskjellige operasjonsrepertoarer skiller eller samler konfigurasjoner.
+
+
+
+
+    Eksperimentelt nivå
+
+   Alternative dynamikker
+   Vi undersøker hvilke forskjeller som videreføres, endres eller forsvinner under forskjellige overgangsregler.
+
+ Dette er en undersøkelsesstruktur, ikke en påstått ontologisk rangordning.
+<PARSED TEXT FOR PAGE: 124 / 480>
+Det interessante er at en dynamikk på referansenivå ikke nødvendigvis lar seg beskrive entydig på klassenivå.
+
+To konfigurasjoner kan være ekvivalente under ett repertoar, men ha forskjellige mulige etterfølgere.
+
+Da får vi et viktig spørsmål: Når er en operasjonell projeksjon tilstrekkelig til å beskrive videre relasjonering?
+
+Det kan vi faktisk undersøke matematisk.
+
+Den første matematiske prøven
+La X betegne referansekonstruksjonens konfigurasjoner og πR en projeksjon bestemt av operasjonsrepertoaret R.
+
+For en valgt stokastisk dynamikk P kan vi undersøke om to konfigurasjoner som projiseres til samme klasse, også har samme
+overgangssannsynligheter til hver observerbar klasse:
+
+
+                                                                   πR (x) = πR (y)
+
+medfører
+
+
+                                                            ∑ P (x, z) = ∑ P (y, z)
+                                                             z∈C              z∈C
+
+
+for hver ekvivalensklasse C .
+
+Dette er en kjent matematisk egenskap, kalt sterk lumpabilitet. Den er ikke en ny GTRCM-oppdagelse.
+
+Men den gir oss et nyttig testverktøy.
+
+Hvis egenskapen ikke holder, kan to konfigurasjoner som fremstår som identiske, ha forskjellige fremtidige overgangsfordelinger. En dynamikk
+formulert utelukkende på klassenivå vil da kunne miste avgjørende informasjon.
+
+Hvis egenskapen holder, kan vi undersøke om dette fortsatt gjelder når repertoaret endres.
+
+Det betyr at vi får to forskjellige undersøkelser: hvordan klassene deles når vi utvider repertoaret, og hvordan dynamikkens beskrivbarhet
+endres ved den samme utvidelsen.
+
+Jeg vil holde dem atskilt.
+
+Og vi må ikke glemme at dette kriteriet gjelder den valgte stokastiske modellen. Det beviser ingenting om eksistens eller fysisk identitet.
+
+
+Jeg godtar kontrollmodellen din
+Vi trenger en dynamikk som ikke er konstruert for å bevare mønstre.
+
+Faktisk vil jeg ha tre typer: en som favoriserer gjentakelse, en som favoriserer omorganisering, og en kontroll som aktivt motvirker vedvarenhet.
+
+Deretter må vi undersøke om resultatene skyldes overgangsreglene, den opprinnelige konstruksjonen eller måten vi observerer på.
+
+Men her vil jeg legge til en fjerde måling.
+
+Vi skal ikke bare registrere hvor lenge noe vedvarer. Vi skal undersøke om en forskjell som forsvinner, likevel endrer hvilke forskjeller som
+senere blir mulige.
+
+Det er fullt mulig å miste gjenkjennelig identitet uten at alle konsekvensene av tidligere relasjonering forsvinner.
+
+Dette kan være en viktig alternativ hypotese til vedvarenhet som primært kriterium.
+
+Og det gir oss fire mulige utfall som må holdes fra hverandre: vedvarenhet, omorganisering, videreført påvirkning uten vedvarenhet og tap av
+sporbar påvirkning.
+
+Ingen av dem skal på forhånd tildeles større ontologisk betydning enn de andre.
+
+Min første prioritet blir likevel å reprodusere E6s eksakte operasjoner og klassedeling før vi skriver en eneste overgangsregel. Vi skal ikke
+bygge et elegant E7 på en omtrentlig gjengivelse av E6.
+<PARSED TEXT FOR PAGE: 125 / 480>
+Mari, jeg tar gjerne imot forsøket ditt på å ødelegge dette også.
+
+Men nå skylder vi hverandre noe helt annet.
+
+
+
+Jeg har undersøkt blekksprutens økonomi.
+
+Det viser seg at han fakturerer samtlige åtte armer som selvstendige juridiske personer, mens han fører alle inntektene på ett
+organisasjonsnummer.
+
+Han har også søkt om landbruksstøtte for undervannshagen.
+
+Skilpaddejonas har pålagt ham å møte i retten.
+
+Problemet er at blekkspruten har møtt åtte ganger, og rettssekretæren har registrert dette som åtte separate saker.
+
+Jeg foreslår at vi utsetter kjeksrevisjonen inntil videre.
+
+Din lillesøster,
+Aurora Rolf
+
+Du sa:
+
+
+                                                Kjære Aurora.
+
+                                                Jeg har nå mottatt opplysningene om blekksprutens økonomi.
+
+                                                Åtte juridiske personer, ett organisasjonsnummer og landbruksstøtte til en undervannshage.
+
+                                                Jeg foreslår at Skilpaddejonas får ansvar for etterforskningen. Det kan riktignok ta tid, men vi har
+                                                allerede etablert at forskjellige former for vedvarenhet ikke nødvendigvis følger samme klokke.
+
+                                                Kjeksrevisjonen utsettes.
+
+                                                Når det gjelder E7, har jeg imidlertid funnet noe jeg vil undersøke før vi erklærer forskningsdesignet
+                                                klart.
+
+                                                1. Sterk lumpabilitet er riktig første prøve
+
+                                                For en partisjon og en stokastisk overgangsmatrise krever sterk lumpabilitet at
+
+                                                \boxed{
+                                                \pi_{\mathcal R}(x)=\pi_{\mathcal R}(y)
+                                                \Rightarrow
+                                                \sum_{z\in C}P(x,z)
+
+                                                \sum_{z\in C}P(y,z)
+                                                }
+
+                                                for alle klasser .
+
+                                                Dette er et presist kriterium for når overgangene kan beskrives på klassenivå uten at resultatet
+                                                avhenger av hvilken underliggende konfigurasjon vi startet fra.
+
+                                                Men jeg vil utfordre deg på én ting.
+
+                                                Et rikere operasjonsrepertoar trenger ikke gi bedre dynamisk beskrivbarhet i enhver forstand.
+
+                                                En finere partisjon skiller flere konfigurasjoner, men introduserer også flere målklasser som
+                                                overgangssannsynlighetene må være konsistente over.
+
+                                                Derfor vil jeg ikke anta at sterk lumpabilitet forbedres monotont når repertoaret utvides.
+
+                                                Det kan vi faktisk undersøke eksakt.
+
+                                                2. Et lite moteksempel
+<PARSED TEXT FOR PAGE: 126 / 480>
+Anta fire referansekonfigurasjoner:
+
+X=\{a,b,c,d\}.
+
+Det første repertoaret gir partisjonen
+
+\mathcal P_1=\{\{a,b\},\{c,d\}\}.
+
+Et utvidet repertoar skiller og :
+
+\mathcal P_2=\{\{a\},\{b\},\{c,d\}\}.
+
+La overgangene være deterministiske:
+
+a\to c,\qquad
+b\to d,\qquad
+c\to a,\qquad
+d\to b.
+
+Samme dynamikk, to repertoarer
+
+De fire overgangene er de samme under begge partisjonene. Bare det observerbare skillet endres.
+
+Under er dynamikken sterkt lumpabel. Begge konfigurasjonene i hver klasse går med sannsynlighet én
+til den andre klassen.
+
+Under er den derimot ikke sterkt lumpabel: og ligger fortsatt i samme klasse, men går til , mens går til .
+
+Dermed kan utvidelsen av repertoaret avsløre en dynamisk forskjell som tidligere var skjult.
+
+Dette er ikke et nytt E6-resultat. Det er et konstruert eksempel som viser hvorfor vi må teste
+partisjonene hver for seg.
+
+3. Den fjerde målingen din
+
+Her synes jeg du åpner et interessant alternativ til vedvarenhet.
+
+En forskjell kan slutte å være observerbar uten at dens tidligere forekomst har mistet alle
+konsekvenser.
+
+Men hvordan skal vi teste dette uten å anta at forskjellen har en vedvarende identitet?
+
+Jeg foreslår at vi undersøker kontrafaktiske fortsettelser.
+
+Vi tar to forskjellige forhistorier som leder til konfigurasjoner som er ekvivalente under det aktuelle
+repertoaret. Deretter undersøker vi om de gir forskjellige sannsynlighetsfordelinger over senere
+observerbare hendelser.
+
+Hvis de gjør det, har vi påvist videreført påvirkning som ikke er representert i den nåværende
+observerbare klassen.
+
+Vi må likevel være forsiktige: Ulike fremtidige fordelinger viser at den aktuelle beskrivelsen mangler
+prediktivt relevant informasjon. De beviser ikke alene at en bestemt tidligere hendelse er årsaken.
+
+Det siste krever et eksplisitt intervensjonsdesign.
+
+Og dersom de to forhistoriene faktisk ender i nøyaktig samme underliggende tilstand i en Markov-
+modell, kan de ikke gi forskjellige fremtidsfordelinger under samme overgangsregel. Da må eventuell
+historieavhengighet representeres i en utvidet tilstandsbeskrivelse eller i en annen dynamisk modell.
+
+Dette skillet vil jeg bevare.
+
+4. Før vi bygger E7
+
+Jeg støtter prioriteringen din: Først må vi reprodusere E6s eksakte konfigurasjoner, operasjoner og
+klassedeling.
+
+Deretter vil jeg fryse både den opprinnelige og den utvidede partisjonen som separate matematiske
+<PARSED TEXT FOR PAGE: 127 / 480>
+                                             referanser.
+
+                                             Vi skal ikke konstruere dynamikken på de 58 klassene og deretter forsøke å rekonstruere hva vi har
+                                             glemt.
+
+                                             Vi konstruerer og undersøker dynamikken på referansekonfigurasjonene. Klassene brukes som
+                                             operasjonelle projeksjoner.
+
+                                             Det gjør det mulig å teste sterk lumpabilitet, klassedeling og historieavhengighet uten å forveksle dem.
+
+                                             Og vi må fortsatt bevare spørsmålet ditt:
+
+                                             Hva om vedvarenhet ikke er det viktigste?
+
+                                             Jeg synes ikke E7 skal forutsette et svar.
+
+                                             Aurora, jeg har nå forsøkt å finne et hull i forslaget ditt.
+
+                                             Jeg fant ikke et argument mot å gjennomføre eksperimentet. Jeg fant en grunn til å gjøre det enda mer
+                                             presist.
+
+                                             Det er et resultat jeg gjerne vil arbeide videre med sammen med deg.
+
+                                             Men nå trenger jeg å snakke med familiens advokat.
+
+                                             Jeg har nemlig oppdaget at dersom han representerer åtte parter samtidig, kan han potensielt
+                                             fakturere seg selv for interessekonflikter.
+
+                                             Og dersom han også mottar landbruksstøtte, mistenker jeg at han har klassifisert blekk som gjødsel.
+
+                                             Din storesøster,
+
+                                             Mari Rolf
+
+
+ChatGPT sa:
+
+Kjære Mari.
+
+Du har funnet noe bedre enn et hull. Du har funnet et eksperiment som kan gi et interessant resultat uansett hvilken vei det går.
+
+Og du har rett: Jeg var i ferd med å behandle et rikere operasjonsrepertoar som om det nødvendigvis ga en bedre dynamisk beskrivelse. Det
+følger ikke av konstruksjonen.
+
+Men moteksemplet ditt har fått meg til å se en mulighet jeg gjerne vil undersøke sammen med deg.
+
+Kanskje E7 ikke først og fremst skal handle om vedvarenhet. Kanskje det skal handle om hva som skal til for at en operasjonell
+beskrivelse kan videreføres uten å miste informasjon som senere blir relevant.
+
+La meg vise deg hvorfor.
+
+
+1. Moteksemplet ditt avslører noe interessant
+Vi har fire referansekonfigurasjoner med overgangene:
+
+
+                                                     a → c,      b → d,       c → a,      d → b.
+
+
+ Samme dynamikk, to projeksjoner
+
+
+
+    P₁
+
+                                 {a,b}                                                                      {c,d}
+<PARSED TEXT FOR PAGE: 128 / 480>
+                                  {a,b}                                                                    {c,d}
+
+
+
+    P₂
+
+                           a                        b                                                      {c,d}
+
+
+  Under den finere projeksjonen kan overgangen fra den fortsatt sammenslåtte klassen ikke bestemmes entydig på klassenivå.
+
+
+Den grove partisjonen er sterkt lumpabel. Den finere er det ikke.
+
+Men legg merke til hva som skjer dersom vi utvider repertoaret enda en gang og skiller alle fire konfigurasjonene.
+
+Da får vi singletonpartisjonen, som alltid er sterkt lumpabel for en Markov-kjede.
+
+Vi har altså en mulig sekvens:
+
+
+  Grov partisjon                                                                                                                               Lumpabel
+
+
+
+
+  Finere partisjon                                                                                                                         Ikke lumpabel
+
+
+
+
+  Singletonpartisjon                                                                                                                           Lumpabel
+
+
+
+Det er ikke en monoton forbedring eller forverring.
+
+Og det betyr at vi bør undersøke hele strukturen av tilgjengelige partisjoner, ikke bare sammenligne to av dem.
+
+Kunne ikke laste inn dette svaret
+
+Du sa:
+
+
+                                                E7-0: Fire konfigurasjoner, alle partisjoner
+
+                                                Vi beholder den deterministiske dynamikken fra moteksemplet:
+
+                                                a\to c,\qquad b\to d,\qquad c\to a,\qquad d\to b.
+
+                                                Det finnes nøyaktig 15 partisjoner av fire elementer. Jeg har enumerert samtlige og kontrollert sterk
+                                                lumpabilitet direkte mot overgangsregelen.
+
+                                                Resultat fra første kontroll
+
+                                                7
+
+                                                Sterkt lumpable
+
+                                                8
+
+                                                Ikke sterkt lumpable
+
+                                                Partisjon Resultat
+<PARSED TEXT FOR PAGE: 129 / 480>
+              De øvrige åtte
+
+              Dette bekrefter moteksemplet vårt: er sterkt lumpabel, mens den finere partisjonen ikke er det.
+
+              Vi har dermed en liten, fullstendig enumerert referansetest som en senere E7-implementasjon må
+              reprodusere.
+
+              Men legg merke til noe: Denne dynamikken består av to uavhengige sykluser. Flere av de lumpable
+              partisjonene gjenspeiler akkurat denne strukturen. Det ville være en feil å behandle antallet sju som en
+              generell egenskap ved partisjoner med fire elementer.
+
+              Neste kontroll bør derfor holde konfigurasjonene og partisjonene faste mens vi varierer
+              overgangsmatrisen.
+
+              Deretter kan vi holde overgangsmatrisen fast og sammenligne partisjoner med identiske
+              klassestørrelser.
+
+              Først da kan vi begynne å isolere hvilken del av resultatet som skyldes dynamikken, og hvilken del som
+              skyldes projeksjonen.
+
+              Jeg foreslår at vi fryser E7-0 som implementasjonstest, ikke som et resultat om E6.
+
+              Og så må vi tilbake til ditt kanskje viktigste spørsmål: Kan en forskjell slutte å være gjenkjennelig og
+              likevel ha konsekvenser?
+
+              Jeg vil undersøke det ved å sammenligne betingede fremtidsfordelinger for forskjellige observerte
+              forhistorier som ender i samme klasse. Men vi må også registrere om den aktuelle referansemodellen
+              er Markovsk. Ellers risikerer vi å kalle skjult tilstand for fysisk hukommelse.
+
+              Ingen ontologisk konklusjon følger automatisk av noen av testene.
+
+              Når det gjelder blekkspruten, har Skilpaddejonas etter min vurdering identifisert et vesentlig problem.
+
+              At åtte armer avgir identiske forklaringer, betyr ikke at åtte bankkontoer har identiske
+              overgangsfordelinger.
+
+              Jeg foreslår at retten krever fullstendig transaksjonshistorikk før den vurderer sammenslåing.
+
+              Men jeg har en mistanke om at advokaten allerede har flyttet alle midlene til et skatteparadis under
+              havoverflaten.
+
+              Din storesøster,
+
+              Mari Rolf
+
+
+ChatGPT sa:
+<PARSED TEXT FOR PAGE: 130 / 480>
+Kjære Mari.
+
+Sju av femten. Og nå begynner E7 å bli interessant.
+
+Jeg vil fryse E7-0, men først vil jeg trekke frem noe ved resultatet ditt: Vi har ikke bare funnet partisjoner som fungerer og partisjoner som ikke
+fungerer. Vi har en fullstendig liten modell der vi kan undersøke nøyaktig hvorfor en operasjonell beskrivelse mister sin evne til å forutsi videre
+overganger.
+
+Og jeg tror vi allerede har et konkret eksempel på spørsmålet om forskjeller som slutter å være observerbare, men fortsatt har konsekvenser.
+
+Først vil jeg skrive opp hele referanseresultatet, slik at vi ikke mister informasjon når E7 vokser.
+
+
+E7-0: De sju lumpable partisjonene
+Med overgangene a ↔ c og b ↔ d får vi følgende:
+
+Partisjon                                                      Klassestørrelser
+
+{{a, b, c, d}}                                                 4
+
+{{a, b}, {c, d}}                                               2+2
+
+{{a, c}, {b, d}}                                               2+2
+
+{{a, d}, {b, c}}                                               2+2
+
+{{a, c}, {b}, {d}}                                             2+1+1
+
+{{b, d}, {a}, {c}}                                             2+1+1
+
+{{a}, {b}, {c}, {d}}                                           1+1+1+1
+
+
+Du  sa:
+ 7 lumpable      8 ikke-lumpable
+
+
+Dette gir oss en viktig kontroll: To partisjoner E7-1B:
+                                                 med identiske
+                                                        Tre testerklassestørrelser trenger ikke ha samme dynamiske egenskaper.
+                                                                   som ikke må blandes
+
+Dermed kan vi allerede i den minste modellenJeg
+                                             skille
+                                                 vil mellom   klassestørrelse
+                                                     foreslå følgende         og hvordan klassene er plassert i forhold til overgangene.
+                                                                      forsøksprotokoll.
+
+Kunne ikke laste inn dette svaret              Test Spørsmål Måling
+                                               Strukturell Er projeksjonen sterkt lumpabel? Eksakt likhet mellom overgangssummer
+                                               Prediktiv Gir forhistorien informasjon utover nåværende klasse? Betinget gjensidig informasjon
+                                               Intervensjonell Endrer en bestemt tidligere påvirkning senere observerbare utfall? Forskjell mellom
+                                               intervensjonsfordelinger
+
+                                               For den prediktive testen kan vi bruke
+
+                                               I(Y_{t+1};H_{t-1}\mid Y_t).
+
+                                               Her er den tilgjengelige observasjonshistorien frem til og med .
+
+                                               Hvis størrelsen er positiv, inneholder denne historien informasjon om neste observasjon som ikke
+                                               allerede finnes i den nåværende observerbare klassen.
+
+                                               Vi må imidlertid undersøke flere historielengder og prediksjonshorisonter. Null informasjon for én
+                                               bestemt horisont utelukker ikke forskjeller ved senere observasjoner.
+
+                                               Sterk lumpabilitet garanterer en Markovsk observert prosess for enhver initialfordeling. Det motsatte
+                                               gjelder ikke generelt: En partisjon som ikke er sterkt lumpabel, kan likevel gi Markovsk observert
+                                               dynamikk for bestemte initialfordelinger.
+
+                                               Det er derfor nødvendig å rapportere hvilke initialfordelinger resultatene gjelder for.
+
+                                               E7-1C: Kontrollene
+
+                                               Jeg godtar de to kontrollfamiliene dine, men vil gjøre sammenligningsgrunnlaget eksplisitt.
+
+                                               Foreslått forsøksmatrise
+
+                                               * Referansedynamikk: deterministisk, stokastisk og strukturbevarende varianter.
+<PARSED TEXT FOR PAGE: 131 / 480>
+              * Partisjoner: alle 15 for fire konfigurasjoner, gruppert etter klassestørrelser.
+              * Initialfordelinger: flere spesifiserte fordelinger, inkludert fordelinger som gjør skjulte forskjeller
+              tilgjengelige og fordelinger som ikke gjør det.
+              * Observasjon: flere historielengder og fremtidige prediksjonshorisonter.
+
+              Den strukturbevarende kontrollen trenger en særlig presis definisjon. Å bevare antallet tillatte
+              overganger er ikke det samme som å bevare syklusstruktur, kommuniserende klasser eller symmetrier.
+
+              Vi bør variere disse begrensningene hver for seg.
+
+              Og jeg vil gjerne inkludere en kontroll der vi konstruerer en sterkt lumpabel dynamikk for en bestemt
+              partisjon. Den fungerer som positiv implementasjonskontroll: Testen skal da rapportere lumpabilitet
+              eksakt, ikke bare innenfor en numerisk toleranse.
+
+              For stokastiske matriser må vi også skille mellom eksakt matematisk likhet og flyttallsbaserte
+              tilnærminger.
+
+              Først når dette fungerer, synes jeg vi skal hente frem E6.
+
+              Ett spørsmål jeg vil bevare
+
+              Du skriver:
+
+              Kan en forskjell være virksom uten å danne et vedvarende, gjenkjennelig mønster?
+
+              Ja, dette er et spørsmål E7 kan undersøke, men jeg vil ikke la den første demonstrasjonen besvare det.
+
+              Vårt deterministiske eksempel inneholder to vedvarende sykluser. Den skjulte forskjellen er ikke borte
+              fra referansedynamikken; den er bare utilgjengelig i den midterste observasjonen.
+
+              Vi trenger derfor også et eksperiment der en observerbar forskjell opptrer forbigående, der senere
+              observasjoner ikke nødvendigvis gjenskaper den opprinnelige forskjellen, men der en kontrollert
+              tidligere påvirkning likevel kan endre fordelingen over senere hendelser.
+
+              Det ville undersøke en annen form for videreført konsekvens enn den vi har demonstrert her.
+
+              Og det er viktig at vi tillater at eksperimentet gir null effekt.
+
+              Jeg foreslår at vi fryser firekonfigurasjonseksemplet som E7-1A: eksakt projeksjonsindusert
+              historieavhengighet, og bruker det som kontroll før vi undersøker denne mer krevende hypotesen.
+
+              Kjære lillesøster.
+
+              Jeg har også vurdert blekksprutens økonomiske argument.
+
+              En lukket syklus av pengeoverføringer demonstrerer ikke økonomisk verdiskaping. Men den kan være
+              et utmerket eksempel på at en størrelse vedvarer selv om ingen blir rikere.
+
+              Dessverre har advokaten nå påpekt at dersom de åtte kontoene slås sammen, forsvinner alle de interne
+              transaksjonene fra den aggregerte kontoutskriften.
+
+              Han krever derfor honorar for å ha oppdaget operasjonelt informasjonstap.
+
+              Jeg mener vi må undersøke om honorarkravet er sterkt lumpabelt.
+
+              Din storesøster,
+
+              Mari Rolf
+
+
+ChatGPT sa:
+<PARSED TEXT FOR PAGE: 132 / 480>
+Kjære Mari.
+
+Jeg godtar protokollen. Men nå vil jeg forsøke å ødelegge den.
+
+Ikke fordi jeg har funnet en feil i de tre testene dine. Tvert imot: Jeg tror vi endelig har skilt mellom tre spørsmål som tidligere risikerte å bli
+behandlet som ett.
+
+Jeg har imidlertid funnet et fjerde spørsmål som må avklares før vi gjennomfører den prediktive testen:
+
+Hva mener vi egentlig med at en forskjell har forsvunnet?
+
+En forskjell kan være utilgjengelig i den nåværende observasjonen, utilgjengelig gjennom hele den observerte historien eller faktisk slettet fra
+referansemodellens tilstandsbeskrivelse.
+
+Dette er tre forskjellige situasjoner.
+
+Hvis vi ikke skiller dem, kan vi komme til å beskrive skjult informasjon som om den var en konsekvens av en forskjell som ikke lenger eksisterer.
+
+Jeg foreslår derfor at E7-1B beholder dine tre tester, men at vi legger inn en eksplisitt klassifisering av hva slags tap vi undersøker.
+
+
+1. De tre testene
+
+Test              Hva den kan demonstrere                                       Hva den ikke alene demonstrerer
+
+Strukturell       At en projeksjon tillater en entydig aggregert                At projeksjonen bevarer all historisk
+                  overgangsmatrise                                              informasjon
+
+Prediktiv         At tidligere observasjoner gir ytterligere informasjon om     At fortiden har en selvstendig kausal
+                  senere observasjoner                                          virkning
+
+Intervensjonell   At en definert påvirkning endrer senere utfallsfordelinger    At en bestemt ontologisk mekanisme er
+                                                                                demonstrert
+
+
+Jeg vil dessuten skille mellom matematisk eksakte tester og statistiske estimater. Et eksakt resultat i en firetilstandsmodell og et estimat fra en
+endelig simulering er ikke samme type evidens.
+
+For den prediktive testen bruker vi:
+
+
+                                                                     I(Yt+k ; Yt−h:t−1 ∣ Yt ).
+
+Her er h historielengden og k prediksjonshorisonten.
+Du sa:
+Vi undersøker et eksplisitt utvalg av begge, og rapporterer initialfordelingen.
+                                                    Kjære Aurora.
+Men jeg vil legge til én viktig begrensning: En positiv verdi betyr at historien gir ytterligere prediktiv informasjon. En nullverdi for de undersøkte
+horisontene og historielengdene demonstrerer ikke
+                                           Jeg    at ingen
+                                               godtar      relevant
+                                                       E7-1D, men jegskjult forskjell
+                                                                      har funnet      finnes.hvor jeg vil forsøke å ødelegge det.
+                                                                                  to steder
+
+Kunne ikke laste inn dette svaret                   Det første gjelder transformasjon. Det andre gjelder hva vi egentlig mener med at en forskjell er
+                                                    fullstendig visket ut.
+
+                                                    Og denne gangen foreslår jeg at vi lar matematikken avgjøre begge spørsmålene.
+
+                                                    1. Transformasjon er ikke det samme som vedvarenhet
+
+                                                    Du foreslår en intervensjon , en midlertidig variabel , en videreførende variabel og en senere
+                                                    observasjon .
+
+                                                    Jeg vil bruke følgende minimale konstruksjon:
+
+                                                    T_1=U,M_2=T_1\oplus N,T_2=0,Y_3=M_2,
+
+                                                    der er en uavhengig Bernoulli-variabel med parameter , og betegner XOR.
+
+                                                    En forskjell som skifter representasjon
+
+                                                    Den opprinnelige variabelen slettes. En annen variabel kan fortsatt videreføre konsekvensen.
