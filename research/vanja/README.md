@@ -36,3 +36,9 @@ Les **pilene**: første massetetthetshypotese → uavhengig falsifikasjon → Si
 For nye modeller: mål `I(C)` og `S(C)` **uavhengig** i samme lov; ikke sett dem likt ved navn. Kontroller eksakt respons, perturbativ orden, kausalitet, konservering, og avhengighet av felt-/klokke-/målerepresentasjon. Ikke skriv til `CORE.md` uten fysisk GEN og ekstern prøve.
 
 Ingen av filene er lagt inn i `main`, `GTRCM` eller `RustWorld`.
+
+## 25. oktober: samlet fysisk utledningsforsøk
+
+- [Maksimal betinget utledningskjede og lovseleksjonsaudit](2026-10-25_full_fysisk_utledning_kildeaudit_og_lovseleksjon.md): hele kjeden fra P0/D0 via kongruens, lokal fysikk, klokker, masse, gravitasjon og kvanteteori til presise OPEN/NEG. Bygger eksplisitt videre på Eira, Kaja, Sigrid, Tuva og Vildes allerede utførte arbeid.
+- [Eksakt matched-Jacobi Hamilton-moteksempel](../../experiments/vanja/clock_law_selection.py): samme E=1-virkning og alle baner, ulik Hamilton-klokke; annen energi skiller dynamikk. Ikke ny fysikk eller unik fysisk lov.
+- Oppdatert handoff: Før «neste utledning», søk 72-gren-registeret og alle relevante tidligere kontrollarbeider. Ingen av disse beviser GTRCM-GEN av naturens faktiske lov.
