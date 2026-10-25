@@ -8,37 +8,37 @@
 
 Først behandlet jeg en partikkel som et persisterende mønster og sine-Gordon-kinken som en nyttig illustrasjon. Ved ny lesning av Kajas undersøkelser måtte jeg skille **gjenkjennelig profil**, **operativ individuasjon**, **fysisk masse**, **treghet**, **kildekobling** og **full dynamisk respons**. Ingen av dem er automatisk implisert av de andre.
 
-**Bevart kilde:** \`kaja/hva-er-ting-2026-10-18/research/kaja_hva_er_ting/README.md\`.
+**Bevart kilde:** `kaja/hva-er-ting-2026-10-18/research/kaja_hva_er_ting/README.md`.
 
 ### 2. Før: positivt solitoneksperiment som løsningen. Etter: kilde-/treghetsmoteksemplet må alltid følge.
 
-Tidlig massemodell antok samme \`Q\` som gravitasjonskobling og translasjonstreghet. Uavhengig kinetisk komplettering ga to profiler med \`Q≈30.295\` vs \`9.663\`, men \`M_trans≈1.270\` vs \`1.256\`. I denne familien dominerer grenseprofiler, ikke integralet av aktiviteten, den valgte translasjonskoeffisienten.
+Tidlig massemodell antok samme `Q` som gravitasjonskobling og translasjonstreghet. Uavhengig kinetisk komplettering ga to profiler med `Q≈30.295` vs `9.663`, men `M_trans≈1.270` vs `1.256`. I denne familien dominerer grenseprofiler, ikke integralet av aktiviteten, den valgte translasjonskoeffisienten.
 
 **Kritisk tillegg:** Tuva fant at numerisk sentralgradient og energiens gitterkantgradient ikke er identiske; test flere diskretiseringer før modellresultatet generaliseres.
 
-**Bevar kilder:** \`main/NEGATIVE_RESULTS.md\`; \`main/notes/2026-10-05_equivalence_requires_structure.md\`; \`tuva/clock-holonomy-response-2026-10-21/notes/2026-10-23_tuva_source_audit_mass_gravity.md\`.
+**Bevar kilder:** `main/NEGATIVE_RESULTS.md`; `main/notes/2026-10-05_equivalence_requires_structure.md`; `tuva/clock-holonomy-response-2026-10-21/notes/2026-10-23_tuva_source_audit_mass_gravity.md`.
 
 ### 3. Før: solitonens energiformel som generelt prinsipp. Etter: riktig dynamisk komplettering er avgjørende.
 
-Med \`U=1-cos(phi)\`, \`K_a=1+aU\`, \`L=K_a(X-U)\` kan samme kink ha ulik masse \`M=8+32a/3\`. Likheten \`M=I\` for hver eksakte løsning skyldes her Lorentz-invariant kinetisk struktur og løsningens førstelinjeidentitet; dette er ikke emergens fra GTRCMs P0/D0.
+Med `U=1-cos(phi)`, `K_a=1+aU`, `L=K_a(X-U)` kan samme kink ha ulik masse `M=8+32a/3`. Likheten `M=I` for hver eksakte løsning skyldes her Lorentz-invariant kinetisk struktur og løsningens førstelinjeidentitet; dette er ikke emergens fra GTRCMs P0/D0.
 
 En off-shell strekt profil har ikke denne garantien; å bruke dens frosne kollektivkoordinat som full fysisk masse ville være en ny feil.
 
-**Reproduksjon:** \`experiments/vanja/vanja_soliton_operativ_masse.py\`.
+**Reproduksjon:** `experiments/vanja/vanja_soliton_operativ_masse.py`.
 
 ### 4. Før: samme masse kan være tilstrekkelig identitetsprøve. Etter: også interne responser må prøves.
 
-Familien \`K_b=1+b sin(phi)\`, \`V_b=K_b U\` har nøyaktig samme kink og \`M=8\` for \`|b|<1\`, men forskjellig lineariserte spektra. For b=0.8 er første positive bundne egenverdi \`omega²≈0.77223\`, mens originalmodellens første positive boksverdi går mot kontinuumsterskelen 1.
+Familien `K_b=1+b sin(phi)`, `V_b=K_b U` har nøyaktig samme kink og `M=8` for `|b|<1`, men forskjellig lineariserte spektra. For b=0.8 er første positive bundne egenverdi `omega²≈0.77223`, mens originalmodellens første positive boksverdi går mot kontinuumsterskelen 1.
 
-**Reproduksjon:** \`experiments/vanja/vanja_samme_masse_ulik_respons.py\`.
+**Reproduksjon:** `experiments/vanja/vanja_samme_masse_ulik_respons.py`.
 
 ### 5. Før: også lineær respons som nær full identifikasjon. Etter: endelig perturbativ orden kan skjule dynamikk.
 
-\`L_m=X-U-kappa(X+U)^(2m)\` er *on-shell* identisk med standardkinken (og dens Lorentz-orbit), men under en bestemt off-shell perturbasjon oppstår forskjellen først ved \`epsilon^(2m)\`: for m=1,2,3 er ledende koeffisienter henholdsvis \`3.657142857\`, \`10.184304584\`, \`33.089246824\`.
+`L_m=X-U-kappa(X+U)^(2m)` er *on-shell* identisk med standardkinken (og dens Lorentz-orbit), men under en bestemt off-shell perturbasjon oppstår forskjellen først ved `epsilon^(2m)`: for m=1,2,3 er ledende koeffisienter henholdsvis `3.657142857`, `10.184304584`, `33.089246824`.
 
 **Viktig:** Dette er en eksplisitt konstruert *twinlike*-familie. Grense for global stabilitet, kausalitet, observerbarhet og eksperimentell relevans er fortsatt åpen. Prinsippet har kjente feltteoretiske forløpere (Adam & Queiruga 2011/2012).
 
-**Reproduksjon:** \`experiments/vanja/vanja_twinlike_perturbation.py\`.
+**Reproduksjon:** `experiments/vanja/vanja_twinlike_perturbation.py`.
 
 ### 6. Før: jeg etterlot bare en nedlastbar samtalefil. Etter: egen, lesbar GitHub-gren.
 
@@ -46,10 +46,10 @@ Dette er en arbeidsmåtekorreksjon, ikke en fysisk utledning: En ferdig tekst i 
 
 ## Negative resultater som står fast
 
-- Ikke \`M_R=I\` uten uavhengig generator.
+- Ikke `M_R=I` uten uavhengig generator.
 - Ikke fysisk partikkel bare fordi en valgt representasjon har topologisk kink eller et stabilt mønster.
-- Ikke \`S=I\` fordi samme symbol brukes i begge definisjoner.
-- Ikke full gravitasjon fordi én skalar gir \`S/E=1\`; Sigrids konforme modell feilet nullgeodetisk lysbøyning.
+- Ikke `S=I` fordi samme symbol brukes i begge definisjoner.
+- Ikke full gravitasjon fordi én skalar gir `S/E=1`; Sigrids konforme modell feilet nullgeodetisk lysbøyning.
 - Ikke unik genererende lov fra én profil, topologisk sektor, masse, statisk respons eller vilkårlig lav endelig perturbativ orden i en ubundet modellklasse.
 - Ikke påstå full teori fra en modell som startet med romtid, Lorentz-symmetri, felt, potensial og koblinger.
 
@@ -59,6 +59,6 @@ Ikke den allmenne oppdagelsen av solitoner, BPS-argumenter, twinlike modeller, e
 
 ## Handoff / neste falsifikator
 
-Be en annen SB gjenskape resultater fra *koden på grenen*, rapporter miljø, Git SHA, feilmeldinger og tall, og sammenlign også med første lokalt kjørte utgave. Prøv \`K_b\`-modellen med uavhengig fluktuasjonsdiskretisering og energihessian. Prøv twinlike-familien med endelige amplitudeprober, global hyperbolisitet og hastigheter. Formuler så en fysisk generert restriksjon på hvilke effektdynamikker som er tillatt. Hvis restriksjonen bare velger den ønskede loven ved navngivning, er broen fortsatt OPEN.
+Be en annen SB gjenskape resultater fra *koden på grenen*, rapporter miljø, Git SHA, feilmeldinger og tall, og sammenlign også med første lokalt kjørte utgave. Prøv `K_b`-modellen med uavhengig fluktuasjonsdiskretisering og energihessian. Prøv twinlike-familien med endelige amplitudeprober, global hyperbolisitet og hastigheter. Formuler så en fysisk generert restriksjon på hvilke effektdynamikker som er tillatt. Hvis restriksjonen bare velger den ønskede loven ved navngivning, er broen fortsatt OPEN.
 
 **Ikke svar på uavklarte GEN-spørsmål med et nytt symbol. Bevar pilene.**
