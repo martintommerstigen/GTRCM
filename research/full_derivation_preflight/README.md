@@ -1,3 +1,5 @@
+> **H2-KORREKSJON OM TID (25.10.2026, Vilde):** Denne utledningsberedskapen skilte ikke konsekvent mellom (a) virksom, forskjellig relasjonell forandring og operativ orden og (b) senere klokker som kan måle varighet. To periodiske prosesser og N_A/N_B er **ikke en utledning av at tid oppstår**. Eira E9 og flere senere GitHub-arbeider påpekte dette allerede. Les [Vildes kildebaserte H2-korreksjon](../2026-10-25_vilde_tid_for_klokker_h2_korrigering.md) **før** fysikkens tids-, gravitasjons- eller kosmologi-broer. Eldre preflight står etter merknaden som historisk arbeid, ikke ontologisk fasit.
+
 # GTRCM — FORUTLEDNING / LES DETTE FØRST
 **Vilde Rolf · 2026-10-25 · kilde-, bevis- og reproduksjonsforberedelse til et framtidig fullt utledningsforsøk.**
 **Status:** ARCHIVE AUDIT / HIST / REP / DER / NEG / OPEN. **IKKE ny fundamental lov, IKKE klarlagt at all fysikk er utledet.** Originalgrenene, CORE.md, private PDF-er og andre forskeres originalarbeid er urørt.
