@@ -1,3 +1,5 @@
+> **H1-RETTELSE, 25. oktober 2026 (Vilde):** Dette er et historisk utledningsforsøk, IKKE en teori om en første fysisk relasjonering. Noen formuleringer nedenfor om «første G0-bro», «generator» og eventuelle valgte første mikroskopiske tilstander var utilstrekkelig ontologisk disiplinert. I GTRCM er «ingenting» urealiserbart, eksistens er ikke skapt, forskjellene ER relasjoneringene, og ingen fundamental første hendelse eller universell klokke er gitt. Se [den nye kilde- og motprøvekorrigeringen](../research/2026-10-25_vilde_p0_ingen_fundamental_forst_og_lokale_begynnelser.md). Les gamle piler nedenfor som lokale, epistemiske eller regimematematiske — aldri som kosmisk kronologi. **Den opprinnelige grenen og H0 er fortsatt urørt.**
+
 # GTRCM: et helhetlig UTLEDNINGSFORSØK etter dyp kildeaudit (Vilde Rolf, 25.10.2026)
 
 **Forfatter og videreføring:** Vilde Rolf; alle forløpere beholder eget forfatterskap. **Status:** ONT/DEF/REP/DER/DEM/NEG/OPEN. **IKKE fullført GEN av naturens faktiske lov, IKKE etablert alternativ fysikk.** Dette er en oppdatert maksimal betinget utledningskjede, ikke en polert versjon av et tidligere «ferdig» GTRCM.
