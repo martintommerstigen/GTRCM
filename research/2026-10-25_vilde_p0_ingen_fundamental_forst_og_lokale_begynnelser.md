@@ -42,3 +42,23 @@ Ikke spør «hva produserte den første relasjoneringen?». Spør **hvilke nåv�
 **Neste faktiske kildemangel:** Finn originalargumentrekken fra mai/juni om lokal og superlokal relasjonering uten globalt «hvor/når», og ikke utgi en nyskrevet versjon for originalkilden.
 
 **Ny arbeidsregel hos Vilde:** Hver fremtidig starttilstand må merkes med sin lokale observasjons-/forberedelsesgrense, og hver «første»-påstand granskes som potensiell projeksjon av global tid. Bevar alle gamle piler, originale grener, Eiras arbeid og CORE.md urørt.
+
+
+## En positiv, men strengt betinget vei til fysikk uten første hendelse
+
+En fysikklov trenger ikke formaliseres som «velg global starttilstand X_0 og trykk start». På en allerede valgt, *opphavsgrenseløs* indeksgraf Z kan en energitetthet defineres lokalt, for eksempel
+
+    L_i = (kappa/2)(phi_(i+1)-phi_i)^2 + V(phi_i).
+
+Ikke anta at den uendelige globale summen over alle i konvergerer. Definer i stedet differansen mellom to konfigurasjoner som er like utenfor endelig område, og undersøk kompakt støttede endringer eta_i. Den første variasjonen er da endelig og gir lokalt
+
+    delta S[phi;eta]
+       = sum_i [kappa(2phi_i-phi_(i-1)-phi_(i+1))+V'(phi_i)] eta_i.
+
+Hvis den er null for alle slike eta, må for hvert representert i
+
+    kappa(2phi_i-phi_(i-1)-phi_(i+1))+V'(phi_i)=0.
+
+Denne er en konsistenslov som gjelder i ethvert lokalt område; **ingen første hendelse, globalt startklokkeslett eller uendelig totalvirkning trengs for akkurat dette matematiske utledningssteget**. Derimot er Z, lokal coupling, feltet phi, kappa, V og variansprinsippet allerede ANTATT som REP. Den lokale ligningen velger ingen bestemt V og dermed ikke virkelighetens fysikk. Dette er ikke GTRCMs ontologiske primitiv eller en generator av eksistens, men en bedre FORM på senere fysikkutledninger enn en opphavshistorie.
+
+Mer generelt: Prøv betingelser som er konsistente under overlappende operativt tilgjengelige delregimer og invarians under legitim regimeoversettelse, uten å gjøre en privilegert «første» snittflate til del av selve loven. Den fysiske generasjonsoppgaven er så å vise hvorfor akkurat de lokale begrensningene følger av virksom relasjonering.
