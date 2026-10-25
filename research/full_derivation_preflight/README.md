@@ -30,3 +30,4 @@
 - [05 KILDEHULL OG KILDEDISIPLIN](05_KILDEHULL.md): hva som IKKE er lest eller reprodusert og hvordan resultatene må dokumenteres.
 
 Dette arkivet er en forberedelse. Først etter en etterprøvbar bro kan det komme en ny teoriutledning. «Ikke-NEI» er ikke JA.
+- [06 UAVHENGIGE KONTROLLREGNINGER](06_UAVHENGIGE_KONTROLLREGNINGER.md) og [kjørbar liten revisjonstest](preflight_crosschecks.py): faktisk utførte GF2- og 4-vertex-paritetskontroller, med eksplisitt begrensning til matematisk REP/DEM.
