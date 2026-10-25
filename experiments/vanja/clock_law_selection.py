@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Matched Jacobi-metric Hamiltonians; 10 independent checks. REP/DER/DEM/NEG only."""
+"""Matched Jacobi-metric Hamiltonians; analytic and numerical checks. REP/DER/DEM/NEG only."""
 import math
 import json
 import numpy as np
@@ -19,12 +19,16 @@ def dynamics(t,z,k=1.0,model=1):
     return [px/v,py/v,(px*px+py*py-2)*k*x/(v*v),0.]
 
 def euler_path(k):
-    # q=(s,s), p=(1,1) for E=1; finish when x=1
+    # q=(s,s), p=(1,1) for E=1; finish when x=1.
+    # Integrate the physical abbreviated action p.dq along the ODE.
+    def extended(t,z):
+        x,y,px,py=z[:4]
+        return dynamics(t,z[:4],k,1)+[(px*px+py*py)/f(x,k)]
     def event(t,z):return z[0]-1
     event.terminal=True
     event.direction=1
-    ans=solve_ivp(lambda t,z:dynamics(t,z,k,1),(0,7),[0,0,1,1],events=event,rtol=2e-12,atol=2e-13,max_step=.008)
-    return ans.t[-1],ans.y[:,-1],max(abs(H(ans.y[:,i],k,1)-1) for i in range(ans.y.shape[1]))
+    ans=solve_ivp(extended,(0,7),[0,0,1,1,0],events=event,rtol=2e-12,atol=2e-13,max_step=.008)
+    return ans.t[-1],ans.y[:4,-1],ans.y[4,-1],max(abs(H(ans.y[:4,i],k,1)-1) for i in range(ans.y.shape[1]))
 
 def higher_energy(k,delta=.1):
     x0=1.
@@ -39,16 +43,14 @@ def higher_energy(k,delta=.1):
 def main():
     vals=[]
     for k in [.2,.5,1,2]:
-        t,z,err=euler_path(k)
+        t,z,W,err=euler_path(k)
         exact=1+k/3
-        W=quad(lambda s:2.,0,1)[0]
-        rho=2 # kinetic density on E=1 shell
         yend,curv,end=higher_energy(k)
         curvature_formula=-2*.1*k/(1+.1*(1+k))
         assert abs(t-exact)<3e-11
         assert np.max(np.abs(z-[1,1,1,1]))<5e-11
         assert err<1e-12
-        assert W==2
+        assert abs(W-2)<3e-11
         assert abs(curv-curvature_formula)<1e-12
         assert yend<.5 and k>0
         vals.append({'k':k,'E1_Jacobi_geodesic':'q(s)=(s,s)',
