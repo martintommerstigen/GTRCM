@@ -35,3 +35,11 @@ Etter den opprinnelige lokale kjøringen den 25. oktober ble programmenes kilde 
 [Utledning og tabeller](../../research/vanja/2026-10-25_overganger_partikkelidentitet_masse.md) • [Lærings- og korreksjonslogg](../../research/vanja/LEARNING_LOG.md).
 
 Felles `main` og andre forskningsgrener er bevisst ikke endret.
+
+## 25. oktober: separat lovseleksjonsprøve
+
+Kjør: `python experiments/vanja/clock_law_selection.py` etter installasjon av `numpy` og `scipy`.
+
+For k = 0.2, 0.5, 1, 2: Begge Hamilton-modeller har nøyaktig samme Jacobi-metrikk, baner, kanoniske impulser og forkortede virkning W=2 ved E=1. Integrert modellvarighet for den andre er henholdsvis ca. 1.066666667, 1.166666667, 1.333333333 og 1.666666667 mot 1 i den første. For delta=0.1 og k=1 gir andre energiregimes første krumning -1/6; andre bane gir y=0.4778723013 ved x=1.5, mens fri modell y=0.5. Resultatet er REP/DER/DEM/NEG fra kjent Jacobi-/Maupertuis-mekanikk, **ikke** fysisk eller ontologisk GEN.
+
+Se [full utlednings- og kildeaudit](../../research/vanja/2026-10-25_full_fysisk_utledning_kildeaudit_og_lovseleksjon.md).
