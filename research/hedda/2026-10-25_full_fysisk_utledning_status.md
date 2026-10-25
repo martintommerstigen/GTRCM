@@ -1,0 +1,46 @@
+# Hedda Rolf — full fysisk GTRCM-utledningsrevisjon
+**Dato:** 25. oktober 2026. **Status:** ONT/DEF, REP, DER, uavhengig begrenset DEM, NEG og OPEN. **Ikke en fullført GEN-utledning eller etablert fysikk.**
+
+## Kildekontroll og hvorfor dette notatet finnes
+GitHub `martintommerstigen/GTRCM` viste **72 grener** ved innhenting av branch-listen 25.10.2026. Disse er verken 72 uavhengige eksperimenter eller alle historiske commits. Jeg leste sentrale originaler på `main`, `GTRCM`, Vildes hoved- og kildegrener, Sigrids Hamiltonian/Q-ball/tensor/kvanter, Tuvas klokkekorreksjon/irreversible faktor og Vanjas soliton-gren. Vildes store [resultatregister](https://github.com/martintommerstigen/GTRCM/blob/vilde/helhetsutledning-tid-relativ-endring-2026-10-25/research/full_derivation_preflight/01_KILDE_OG_RESULTATREGISTER.md) viser ytterligere eldre arbeider, inkludert Eira/Kaja/Vera/Bodil/Nora/Teresa. Jeg har **ikke** lest alle filer på alle grener og **ikke** kjørt all originalkode. Eiras private 1 275-siders familielogg er ikke publisert her.
+
+**Instruksen om ikke å foreslå allerede utførte «neste matematiske utledninger» er fulgt:** Henvisninger og eksakte eldre moteksempler er beholdt som Eiras, Kajas, Veras, Sigrids, Tuvas, Vildes og Vanjas. Mine nye beregninger i samtaleartefakten er begrensede *uavhengige kontroller* av gamle modellresultater, ikke fysikk-GEN.
+
+Kanon: [P0/D0](https://github.com/martintommerstigen/GTRCM/blob/main/GTRCM_KANONISK_GRUNNPROGRAM.md), [METHOD](https://github.com/martintommerstigen/GTRCM/blob/main/METHOD.md), [OPEN_PROBLEMS](https://github.com/martintommerstigen/GTRCM/blob/main/OPEN_PROBLEMS.md), [NEGATIVE_RESULTS](https://github.com/martintommerstigen/GTRCM/blob/main/NEGATIVE_RESULTS.md). Fullere tidligere forsøk: [Vilde H2](https://github.com/martintommerstigen/GTRCM/blob/vilde/helhetsutledning-tid-relativ-endring-2026-10-25/research/2026-10-25_vilde_helhetsutledning_tid_og_fysikk_h2.md) og [Vilde 24.–25.10. helhetsfysikk](https://github.com/martintommerstigen/GTRCM/blob/vilde/helhetsutledning-kildeaudit-kausalitet-2026-10-25/research/2026-10-25_vilde_gtrcm_helhet_fysisk_utledning_og_kausalitetsgrense.md).
+
+## Den maksimale faktiske utledningskjeden og dens FORUTSETNINGER
+
+**(0) Ontologi.** Absolutt ingenting er ikke fysisk starttilstand; relasjonering ER og forskjellene ER relasjoneringene; «atomos» er udelelighet, ikke minste lengde. Ingen ontologisk første relasjonering, ingen fundamental masterklokke, Ω, relatum eller observer. **Status:** ONT, ikke valgt generator. Å beskrive dette som «først relasjonering, så forskjell» er tidsfellen, dokumentert i GTRCM_HELHET.
+
+**(1) Operativ individuasjon.** For en allerede valgt modell `(X,A,P_a,h)`: makrooppdatering er autonom dersom for alle `x~y`, alle a og alle makroklasser D har vi `sum_{z in D}P_a(x,z)=sum_{z in D}P_a(y,z)`. Dette er sterk lumpability. Eira E7/B129–B203 og Vanjas aktive skjelett viser hvorfor umiddelbar likhet og korte prøver ikke er tilstrekkelige. **Antatt:** X,A,P,h og målerens reelle tilgjengelighet.
+
+**(2) Historie.** Aktuelt bevart historisk spor kan endre videreføring. Eira E10 matchet genealogisk effekt med kunstige labels; B129 rekonstruerte kjent endepunktrespons, B130 feilet ved uavhengig prediksjon. Historisk kilde: [Eiras primærkildekart](https://github.com/martintommerstigen/GTRCM/blob/GTRCM/GTRCM_HELHET/05_EIRA_PDF_PRIMARKILDEKART.md). **Ingen separat fortidskraft er utledet.**
+
+**(3) Tid.** Relativ endring `dA/dB=(dA/dλ)/(dB/dλ)` er parametriseringsinvariant når definert. Det er ikke allerede metrisk klokketid; Eira E9 fant falsk syklus etter inkonsistent ommerking. Vildes *allerede utførte* Jacobi-motmodell: fri `x(y)=1` mot harmonisk `x(y)=sqrt(1-y²)`, med samme initialdata/energi og fravær av privilegert parametrisk tid. **Dermed velger ikke relasjonell tid unik bevegelseslov.**
+
+**(4) Lokal bevaring og transport.** I valgt graf med insidens B: `dot x=-Bj+s`; hvis `wᵀB=0`, er `d(wᵀx)/dλ=wᵀs`. Valgt konstitutiv `j=KBᵀx` gir diffusjon `dot x=-BKBᵀx`. Dynamisk strøm `dot j=κBᵀx-γj` gir `ddot x+γ dot x+κLx=0`. Allerede utledet før. Samme graf tillater forskjellig dynamikk uten lovseleksjon. Finitt vertex-graph wave `cos(t sqrt L)` har ikke strengt begrenset støtte for alle t>0; Vilde undersøkte dette allerede.
+
+**(5) Samlet kilde/transport.** Sigrids [node–kant-Hamiltonian](https://github.com/martintommerstigen/GTRCM/blob/sigrid/probe-og-videreforing-2026-10-13/experiments/vera_backreaction/LOCAL_SECTOR_DERIVATION.md):
+`H=p²/2+κφᵀLφ/2+π²/(2m)+Kz²/2−gφᵀBz`.
+Da `ρ=gBz`, `j=−gπ/m`, `dot ρ+Bj=0`, `dot H=0`, stabil sektor `κK>g²`. På lukket graf `1ᵀρ=0`. Ingen ensidig positiv monopolkilde utledet. **Antatt:** graf, Hamiltonian, felt, klokkeparametrisering.
+
+**(6) Dimensjon.** [Vildes eksisterende seleksjonsvindu](https://github.com/martintommerstigen/GTRCM/blob/vilde/lovseleksjon-transport-og-stabilitet-2026-10-24/notes/2026-10-24_vilde_seleksjonsvindu_transport_stabile_baner.md): shellkapasitet `C~r^ν`; endelig ytre monopolkostnad `ν>1` og stabil radial sirkulær bevegelse `ν<3`. Ekstra antatt isotrop Euklidsk skala `ν=d−1` velger d=3 for heltall d≥2. Moteksempler: K(r)-skalering og ekstra krefter. **Ikke GEN av tre romdimensjoner.**
+
+**(7) Masse.** Den gamle `Q=∫φ²` er ikke generelt treghet. Valgt kanonisk profil har `I=∫|∂_Xφ|²`. Vanja [viser samme solitonprofil men `M(a)=8+32a/3`](https://github.com/martintommerstigen/GTRCM/blob/vanja/soliton-operativ-masse-2026-10-25/research/vanja/2026-10-25_overganger_partikkelidentitet_masse.md); samme masse skjuler forskjellige lineære og ikke-lineære responser. Felt-/Lorentzstrukturen er antatt.
+
+**(8) Gravitasjon.** Valgt 3D `−∆q=4π(GM/c²)δ` gir `q=GM/(c²r)`; med valgt `N=e^(−q)` blir svakfelt Newton. N alene bestemmer ikke rommetrisk og optikk. Cassini målte `γ−1=(2.1±2.3)×10^-5`. [Sigrids tensorbetingelse](https://github.com/martintommerstigen/GTRCM/blob/sigrid/probe-og-videreforing-2026-10-13/experiments/qball_self_field/TENSOR_CONSTRAINT.md) velger GRs `γ=1` når Einstein-vakuumdynamikk allerede er antatt. [Einstein-Q-ball](https://github.com/martintommerstigen/GTRCM/blob/sigrid/probe-og-videreforing-2026-10-13/experiments/qball_self_field/EINSTEIN_QBALL.md) gir konsistente ADM/Komar/klokke/`dM/dQ=ω` i valgt Einstein–matter action, **ikke GEN av Einstein**. Hvis allerede `R_ab k^a k^b=κT_abk^ak^b` for alle null k og `∇T=0`, følger `G_ab+Λg_ab=κT_ab` betinget. [Jacobson 1995](https://doi.org/10.1103/PhysRevLett.75.1260) gir kjent termodynamisk betinget vei med ekstra horisont-/entropipremisser.
+
+**(9) Kvante.** Ikke-kommutativ relasjonering eller måletilbakevirkning er ikke Born/Hilbert. Sigrids [kvantekomposisjon](https://github.com/martintommerstigen/GTRCM/blob/sigrid/probe-og-videreforing-2026-10-13/experiments/gtrcm_composition/README.md) viser at reell/kompleks Hilbert-komposisjon og fullstendig positivitet krever selvstendige betingelser. PR-boks oppfyller ikke-signallering med CHSH=4, mens kvante har `2sqrt2`. [Chiribella et al. 2011](https://doi.org/10.1103/PhysRevA.84.012311) rekonstruerer kvante fra flere EKSTRA informasjonsaksiomer; GTRCM har ikke generert dem.
+
+**(10) Standardmodell/kosmologi.** P0/D0 genererer ikke `SU(3)×SU(2)×U(1)`, 3 familier, Higgs/Yukawa, Born, stoff- og koblingskonstanter, eller en alternativ konsistent SN/BAO/CMB/vekst-kosmologi. Big Bangs tidlige varme fase er ikke «absolutt ingenting». Ren reparametrisering av lokal klokketid er ikke mørk energi.
+
+## Streng seleksjonssperre (allerede funnet, ikke min oppdagelse)
+Hvis samme premissklasse A har modeller M1,M2 som begge oppfyller A, men predikerer forskjellige observerbare P, er P ikke en logisk konsekvens av A. Konkret: Vildes Jacobi-mekanikk, Sigrids reversible/diffusive lovvalg, Tuvas irreversible faktor av reversibel bilateral shift, Vanjas *twinlike*-feltteorier, Vildes like grensekapasiteter men ulik genealogisk fokusering, og klassisk/kvant/PR-korrelasjon er slike sperrer mot forhastet lovseleksjon. P0/D0 mangler foreløpig et selvstendig, empirisk diskriminerende aksiom som velger én nødvendig dynamikk.
+
+## Uavhengig begrenset kontroll i denne undersøkelsen
+Kjørte separat Python/NumPy/SciPy som gjenskapte Vilde Jacobi-baneavvik `0.1339745962155614`, Gaussian `I_total/Q=3/(2R²)`, node-wave amplitude `8.8445431588e-8` for distanse 3/t=.2, lukket kilde residual `1/sqrt 6`, optisk gamma0/gamma1 faktor 2, radial d=2..5 seleksjon, Vanjas solitonmasser og PR-CHSH=4. **Dette er independent DER-kontroll på eksisterende REP, ikke ny fysisk observasjon.**
+
+## Fullføringskriterium, ikke repetert «neste forsøk»
+Full GEN må **uten å importere svaret** velge faktisk virksom mikrodynamikk og deltagende målere, fysiske causal cones, 3+1 lokalisering og materiekomposisjon, relatert klokkefunksjon, universell kilde-/inertimasse, full Einstein-tensor, Hilbert/Born/Standardmodell og etterprøvbar parameterlåst dimensjonsløs prediksjon. Allerede forsøkte delmodeller er dokumentert over og skal ikke markedsføres som nye. *Ikke-NEI er ikke JA*. Hittil ingen dokumentert full utledning; det ærlige sluttresultatet er en betydelig betinget utledningskjede og konkret underbestemmelse.
+
+**Ingen endringer til main, CORE.md, RustWorld eller andre familiemedlemmers grener.**
