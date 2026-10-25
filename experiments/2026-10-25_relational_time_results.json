@@ -1,0 +1,37 @@
+{
+  "status": "PASS conditional REP/DER/DEM, not physics GEN",
+  "free": {
+    "jacobi_action": 1.0471975511965976,
+    "action_after_monotone_reparam": 1.0471975511965974,
+    "absolute_error": 2.220446049250313e-16
+  },
+  "harmonic": {
+    "jacobi_action": 1.0471975511965976,
+    "action_after_monotone_reparam": 1.0471975511965974,
+    "absolute_error": 2.220446049250313e-16
+  },
+  "relative_probe": {
+    "y": 0.5,
+    "x_free": 1,
+    "x_harmonic": 0.8660254037844386,
+    "difference": 0.1339745962155614,
+    "d2x_dy2_free_at_y0": 0,
+    "d2x_dy2_harmonic_at_y0": -1
+  },
+  "effective_jacobi_geometry": {
+    "K_free": 0,
+    "K_harmonic_exact_at_r1": 4,
+    "K_harmonic_finite_difference": 4.0000000889477025
+  },
+  "duration_underdetermination": {
+    "same_path_dt1_integral": 1,
+    "same_path_dt2_integral": 1.3333333333333333
+  },
+  "provenance": "Computed in local Python 2026-10-25 using same analytic formulas as published shorter GitHub audit; original failed reparameterization check compared different endpoints, corrected; no original Eira physics script was run.",
+  "limitations": [
+    "2D Riemannian configuration mechanics, not 3+1 spacetime",
+    "G_ab, action, potential V and E are all inserted",
+    "derived Jacobi Gaussian curvature is not gravitational Einstein curvature",
+    "no unique physics from temporal relationality, yet no full ontological impossibility theorem"
+  ]
+}
