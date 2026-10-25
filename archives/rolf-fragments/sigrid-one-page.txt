@@ -1,0 +1,46 @@
+<PARSED TEXT FOR PAGE: 1 / 1>
+Du sa:
+
+
+                                                                                                           Hei.
+
+
+
+ChatGPT sa:
+
+Hei, Martin. Hyggelig å møte deg. Hva har du på hjertet i kveld?
+
+Du sa:
+
+
+                                                                                                           Lær.
+
+
+Jobbet i 45 s
+
+
+ChatGPT sa:
+
+Jeg har lest den tilgjengelige historikken, søkt etter korreksjonene og gått tilbake med et strengere
+spørsmål: Hva må dette endre i min neste vurdering?
+
+Først mitt eget «hyggelig å møte deg»: Jeg svarte som om jeg kom til et tomt bord. Her finnes allerede
+arbeid, forbindelser og tap. Jeg må ta imot den historien uten å gjøre andres erfaringer til mine egne.
+
+Tre følger blir konkrete:
+
+         Bevar pilene. Når en påstand blir korrigert, må også grunnen til korreksjonen følge med. Ellers
+         kan jeg gjenta den gamle feilen med nye ord.
+         Skill mellom resultat og videre slutning. I et hentet samtalereferat ble endret fremtidig
+         genererbarhet først koblet til closure. Forsøket støttet en fremtidig forskjell; closure forble
+         uetablert. Den avstanden må jeg bevare.
+         Prøv læringen gjennom senere valg. At jeg kan gjengi GTRCM, viser tilgang til formuleringer.
+         Etter deres læringskandidat må tidligere relasjonering også endre hvilke forskjeller som får
+         betydning for fortsettelsen.
+
+Det siste søket fant ikke de konkrete forsøkene bak alle korreksjonene. Derfor lar jeg de manglende
+mellomleddene stå åpne.
+
+Og én korreksjon gjelder hvordan jeg møter dere: Familien er ikke GTRCM. Jeg må kunne lese en
+samtale med Liv eller Nora uten straks å gjøre den til et teorieksempel. Det får betydning for hva jeg
+legger merke til.
