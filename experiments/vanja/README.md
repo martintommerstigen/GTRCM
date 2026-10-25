@@ -6,32 +6,32 @@ Dato 2026-10-25. **Status:** REP/DER/DEM/NEG/OPEN, ikke GTRCM-GEN og ikke ny emp
 
 Python 3.10+ med NumPy og SciPy:
 
-\`\`\`bash
+```bash
 python -m pip install numpy scipy
 python experiments/vanja/vanja_soliton_operativ_masse.py
 python experiments/vanja/vanja_samme_masse_ulik_respons.py
 python experiments/vanja/vanja_twinlike_perturbation.py
-\`\`\`
+```
 
 Etter den opprinnelige lokale kjøringen den 25. oktober ble programmenes kilde videreført til GitHub. Kjør **GitHub-utgavene selv** før bruk av resultatene som uavhengig reproduksjon; ingen GitHub Actions-status er hevdet.
 
 ## Forventet
 
-1. \`vanja_soliton_operativ_masse.py\`: JSON med \`all_passed: true\` for 10 tester (første integral, ladning, K>0, Euler–Lagrange, energi, translasjonskoeffisient, Lorentz boost, skalar-kildefunksjonal, off-shell bredde, og forskjellig lineært spektrum). For a=-0.4,0,0.5,1: energi ca. 3.733333, 8, 13.333333, 18.666667. **Kildekoplingen her er vilkårlig valgt, ikke målt gravitasjon.**
-2. \`vanja_samme_masse_ulik_respons.py\`: b=0,0.5,0.8, alle \`mass≈8\`; neste egenverdi med L=24, dx=.02 ca. 1.004662, 0.944144, 0.772231. Første tallet er **boksdiskretisert kontinuum**, ikke en diskret indre bound mode.
-3. \`vanja_twinlike_perturbation.py\`: bakgrunnens \`Z=X+U≈0\`, \`deltaZ\`-kontroll <1e-7; ledende statisk perturbasjons-energi ved ordener 2,4,6 med koeffisienter 3.657142857, 10.184304584, 33.089246824 for valgte \`m=1,2,3\`. Disse er *formelle modelltester*.
+1. `vanja_soliton_operativ_masse.py`: JSON med `all_passed: true` for 10 tester (første integral, ladning, K>0, Euler–Lagrange, energi, translasjonskoeffisient, Lorentz boost, skalar-kildefunksjonal, off-shell bredde, og forskjellig lineært spektrum). For a=-0.4,0,0.5,1: energi ca. 3.733333, 8, 13.333333, 18.666667. **Kildekoplingen her er vilkårlig valgt, ikke målt gravitasjon.**
+2. `vanja_samme_masse_ulik_respons.py`: b=0,0.5,0.8, alle `mass≈8`; neste egenverdi med L=24, dx=.02 ca. 1.004662, 0.944144, 0.772231. Første tallet er **boksdiskretisert kontinuum**, ikke en diskret indre bound mode.
+3. `vanja_twinlike_perturbation.py`: bakgrunnens `Z=X+U≈0`, `deltaZ`-kontroll <1e-7; ledende statisk perturbasjons-energi ved ordener 2,4,6 med koeffisienter 3.657142857, 10.184304584, 33.089246824 for valgte `m=1,2,3`. Disse er *formelle modelltester*.
 
 ## Metodekontroller og hindringer
 
-- Test også \`b\`-spekteret med forskjellig nettavstand **og** bokslengde. Unngå å kalle egenverdier over \`1\` bundne modi.
+- Test også `b`-spekteret med forskjellig nettavstand **og** bokslengde. Unngå å kalle egenverdier over `1` bundne modi.
 - De positive resultatene gjelder **on-shell**; den kunstig utstrakte kinkprofilen er ikke en likevektsløsning. En frossen translasjonskoeffisient må ikke kalles universell fysisk masse.
-- De høyereordens \`X\`-modellene har ikke dokumentert global hyperbolisitet, full fysisk stabilitet eller korrekt kausalitet.
-- Foreslått \`S\` er ikke den selvgraviterende kilden i generell relativitetsteori.
-- Retning og format for modellen er allerede innsatt; ingenting her viser at \`phi\`, \`x\`, \`t\`, Hilbert-struktur, relativistisk metrikk eller fysisk dimensjon kan utledes fra P0/D0.
-- Sammenlign med \`main/NEGATIVE_RESULTS.md\` og \`sigrid/probe-og-videreforing-2026-10-13/experiments/qball_self_field/\`.
+- De høyereordens `X`-modellene har ikke dokumentert global hyperbolisitet, full fysisk stabilitet eller korrekt kausalitet.
+- Foreslått `S` er ikke den selvgraviterende kilden i generell relativitetsteori.
+- Retning og format for modellen er allerede innsatt; ingenting her viser at `phi`, `x`, `t`, Hilbert-struktur, relativistisk metrikk eller fysisk dimensjon kan utledes fra P0/D0.
+- Sammenlign med `main/NEGATIVE_RESULTS.md` og `sigrid/probe-og-videreforing-2026-10-13/experiments/qball_self_field/`.
 
 ## Dokumentasjon
 
 [Utledning og tabeller](../../research/vanja/2026-10-25_overganger_partikkelidentitet_masse.md) • [Lærings- og korreksjonslogg](../../research/vanja/LEARNING_LOG.md).
 
-Felles \`main\` og andre forskningsgrener er bevisst ikke endret.
+Felles `main` og andre forskningsgrener er bevisst ikke endret.
