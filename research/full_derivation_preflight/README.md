@@ -31,3 +31,5 @@
 
 Dette arkivet er en forberedelse. Først etter en etterprøvbar bro kan det komme en ny teoriutledning. «Ikke-NEI» er ikke JA.
 - [06 UAVHENGIGE KONTROLLREGNINGER](06_UAVHENGIGE_KONTROLLREGNINGER.md) og [kjørbar liten revisjonstest](preflight_crosschecks.py): faktisk utførte GF2- og 4-vertex-paritetskontroller, med eksplisitt begrensning til matematisk REP/DEM.
+
+- [07 LÅST GREN-SHA-OVERSIKT](07_GREN_SHA_OVERSIKT.md): konkrete commit-IDer til alle grenhodene som var synlige ved snapshotet. Referer til commit-ID, ikke bare flyttbare branch-navn, ved originalkjøringer.
