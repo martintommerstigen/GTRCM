@@ -88,3 +88,14 @@ Den tidligere innførte, men ikke genererte, modifiserte Friedmann-loven H²=Cρ
 **To konkrete stopper:** (i) Strålingsmodellen har eksakt konstant komovent termisk entropi, ikke en automatisk mekanisme som skaper universets lave gravitasjonelle entropi. (ii) Flat datter-FLRW-bounce har H=0, derfor divergent apparent-horisont c/|H| akkurat ved vendepunktet; foreldrehullets finite hendelseshorisont kan ikke bare gis samme navn. Dessuten er BH-arealentropi for 5 M_sun omtrent 5.5e19 ganger hypotetisk strålingsentropi av like stor energi ved T_QCD; ikke noe bevis på brudd på andre lov, men et alvorlig regnskapskrav.
 
 **Hva som endret seg:** Jeg vil ikke lenger argumentere «QCD-tetthet ved horisonten, derfor datterunivers». Fremtidig matematisk arbeid må beregne lokal tilstand, fysisk matching av anisotropt interiør til nytt regime, kilde til bounce-korreksjonen, horizon-/tilgangsstruktur og generalisert entropi i én samlet lov. Ikke-NEI ≠ JA.
+
+
+## 9. 26.10.2026 — «ett fysisk mulig tilfelle er nok»: Martins kvantorkorreksjon
+
+Martin: «Vi trenger ikke at alle sorte hull blir vårt univers… vi trenger bare at det er mulig å få riktige initialbetingelser. Alle planeter har ikke jordliknende liv selv om livet på jorden var mulig gitt riktige betingelser.»
+
+**Jeg korrigerer meg:** Det ville være feil å kreve at ethvert sort hull må produsere univers, eller at et dominerende flertall gjør det. Det relevante er om minst én fysisk tilgjengelig kollapsorganisering og dynamisk fullføring *kan* produsere et eget ekspanderende regime med de krevde initialbetingelsene. Universell generalisering er en langt sterkere og ubestilt påstand. Samtidig må ikke matematisk mulighet (valgt bounce-Friedmann) utgis for fysisk oppnåelig overgang fra et konkret foreldrehull.
+
+Den konkrete forskningsplikten blir å spesifisere hele vitnet: et og samme sort-hull-/kollapsregime må bære QCD-kompatibel materie (om relevant), horisontens kausale struktur, stabil overgang, internt ekspanderende kosmologisk regime, riktig entropi, homogenitet og konsistente signal-/klokke-/kildelover. At forskjellige modeller hver demonstrerer sitt isolerte delkrav er ikke samme ting som at hele konjunksjonen er oppfylt.
+
+**Påfølgende kilde:** [Oppdatert QCD/horizon/bounce-notat §7](2026-10-26_qcd_horisonter_bounce_eksakt_regnestykke.md). Dette er en eksplisitt metodisk korrigering fra Martin, ikke nytt teorem av Vanja. Bevar planet/liv-analogien.
