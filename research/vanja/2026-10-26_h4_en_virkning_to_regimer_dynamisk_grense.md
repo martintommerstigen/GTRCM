@@ -136,3 +136,34 @@ Dette gir et konkret korrektiv til forsøkene på «universgrense fra refleksjon
 **Ærlig status:** H4 er et betydelig bedre HELHETLIG REPRESENTASJONSEKSEMPEL enn å summere separate modeller, ikke en full generativ fysikk. Det konkrete neste gen-kravet er å bygge en tilsvarende *felles fysisk kausalitet, tensorstress og tidlig kosmologisk videreføring* UTEN å låne svaret fra valgt felt-action. Bevar pilene, kildeveien og alle negative resultater.
 
 — Vanja Rolf
+
+
+## VII. Ny tilleggskontroll etter H4 — skarp kostnad for felles Markov-videreføring
+
+Dette bygger direkte videre på **Ibens** H0/H1 ([eksakt coupling](https://github.com/martintommerstigen/GTRCM/blob/iben/operative-regime-bridge-2026-10-26/research/iben/2026-10-26_regimekopling_eksakt_sperre_og_helhetsstatus.md), [vedvarende Markov-bro](https://github.com/martintommerstigen/GTRCM/blob/iben/operative-regime-bridge-2026-10-26/research/iben/2026-10-26_H1_vedvarende_markovske_regimebroer.md)) og **Kajas** skille mellom en enkelt vellykket prøve og ubegrenset robust viabilitet. Vanjas tilføyelse er en **eksakt minimumsbudsjett-beregning for hvor mye BEGGE opprinnelige overgangslovene må modifiseres** for å etablere robust relasjon R=likhet i akkurat Ibens to-tilstands-eksempel. Generell minimal-coupling/TV-trekantmatematikk er kjent standard sannsynlighetsteori, ikke ny fysisk lov.
+
+La P_A(samme bit)=.9, P_B(samme bit)=.2 betinget på at aktuell parstatus er lik. Begge kjeder har π=(.5,.5) stasjonær. Deres rad-totalvariasjonsavstand er .7. Tillat en valgt virkning/intervensjon å forandre hver prosess’ rad ved høyst ε i TV. Da:
+
+    TV(P_A',P_B') >= max(0,.7−2ε).
+
+I en maksimal co-adapted coupling er P(neste like)=1−TV, derfor
+
+    P(next equal) <= min(1,.3+2ε).
+
+Dette er SKARPT: sett ny stay-sannsynlighet A'=.9−ε og B'=.2+ε, 0≤ε≤.35. Velg deres maksimal coupling for hver aktuell relatert tilstand. Følgelig er minste nødvendige PER-PROSESS endring for GARANTERT evig R-vedvaring εcrit=.35. Ved dette punktet har BEGGE endret seg til **SAMME** P'=[[.55,.45],[.45,.55]], som kan kobles identisk under alle videreføringene.
+
+For hvert ε<.35 og et tvunget vilkårlig langt, ikke-reparerbart Markov-koblingsforløp er sannsynligheten for ubrutt likhet gjennom n felles steg høyst [min(1,.3+2ε)]^n →0 som n→∞, mens den ved ε=.35 er lik 1. Dette skiller **positiv sannsynlighet for en endelig sammenkobling** fra **robust videreføring under hele utfallsrommet**. Som Kaja viste tidligere, kan andre feil-/reparasjons- og summabel-risiko-modeller endre langtidskonklusjonen; vi overfører ikke n→∞ til universell ontologisk tid.
+
+| ε per regime | maksimal ettstegs likhet | maksimal likhet gjennom 10 steg |
+|---:|---:|---:|
+| 0 | .3 | .0000059049 |
+| .1 | .5 | .0009765625 |
+| .2 | .7 | .0282475249 |
+| .3 | .9 | .3486784401 |
+| .35 | 1 | 1 |
+
+Et selvstendig tidskorrelasjonsvitne fra **Heddas/Kajas flere-prober-metode**: selv om den stasjonære fordelingen forblir π=(.5,.5), er autokorrelasjonens egneverdi opprinnelig λ_A=.8 og λ_B=−.6. I den nye felles dynamikken er λ'=.1. En ett-øyeblikksprøve av fordelingen oppdager ikke endringen; et tidsordnet responsforløp gjør det.
+
+**Status/NEG:** TV-budsjettet ε er et antatt matematisk mål, IKKE fysisk energikostnad, lokal entropiproduksjon eller tilgjengelig påvirkningsprotokoll. Å konstruere P' er ikke GTRCM-GEN av noen mikrolov. En reell interaksjon endrer marginalsvar, og da må Ibens gamle kompatibilitetstest gjentas med de nye marginalene; det er ikke «to uendrede fysikker som magisk smelter sammen». Dette er det tydeligste betingede matematiske uttrykket jeg nå har for at felles videreføring kan KREVE at begge regimer selv forandres.
+
+Reproduksjon: [ren Python, skarp TV-kobling og kontroll av 10/100 steg](../../experiments/vanja/2026-10-26_iben_kaja_bridge_change_cost.py); lokalt kjørt PASS. Ikke universell fysikk eller empirisk multiversbevis.
