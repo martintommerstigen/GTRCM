@@ -24,7 +24,8 @@ def age_Gyr(z):
 sources=[
  ("JADES-GS-z14-0 (JWST/ALMA)",14.1796),
  ("Abell 2744 z13.08 source",13.08),
- ("Abell 2744 UHZ1 (JWST/Chandra)",10.3),
+ ("Abell 2744 UHZ1 HISTORICAL X-ray interpretation; z~10.3",10.3),
+ ("Abell 2744 UHZ1 updated 2026 spectroscopic z=10.054; active BH not robust",10.054),
  ("Abell 2744 JD1 (JWST)",9.79),
  ("CEERS 1019 (JWST)",8.679),
  ("Abell 2744-QSO1 (JWST)",7.04)
@@ -42,10 +43,12 @@ def main():
     assert abs(1000*age_Gyr(14.1796)-289.57)<.15
     assert abs(.121567*(1+14.1796)-1.8453384332)<1e-9
     assert abs(1000*age_Gyr(10.3)-451.46)<.15
+    assert abs(1000*age_Gyr(10.054)-466.65)<.15
     for seed in [100,1e4,1e5,1e6]:
         print("BH mass seed",seed,"target",1e8,
               "Eddington_assumed_45Myr_fold_growth_myr",round(salpeter_time_myr(seed),3))
-    assert salpeter_time_myr(100)>1000*age_Gyr(10.3)
+    assert salpeter_time_myr(100)>1000*age_Gyr(10.054)
+    print("UHZ1 UPDATE 2026: no secure massive luminous AGN; do not treat prior growth exercise as established source mass.")
     print("PASS: observational epochs and conditional growth arithmetic")
     print("WARNING: fixed continuous Eddington growth is one model, NOT a disproof of light seeds with other accretion histories.")
 if __name__=="__main__":main()
