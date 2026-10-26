@@ -116,3 +116,48 @@ samme som samme **operativt virksom historisk organisering**.
 Den egentlige **GEN-oppgaven** er ikke løst ved å velge en F med
 kontekstflagg m: også F, flagget og probe-grensesnittet er
 antatte representasjoner. Ingen ny lov er erklært bevist.
+
+## Fortsettelsen: historie, minne og virksomme hendelser (26.10.2026)
+
+**Les dette før du kaller GTRCM fysisk utledet:**
+
+- [16 korrigerende forskningsrunder om reversibel projeksjon, operativ historie og lokal årsaksasymmetri](2026-10-26_reversibilitet_historie_og_lokal_arsaksasymmetri_16_revisjoner.md).
+  Viser et endelig deterministisk kvotient-no-go, en eksakt temporal
+  historieavhengighet `I(J0;J2|J1)=0.696970535502...` bit,
+  144 operative passive posisjonsframtidsklasser fra 256 mikrostater
+  og en reversibel lokal hendelsesordensprobe.
+- [Eksakt kodetest av skjult historie og Markov-feilen](../experiments/ronja/reversible_projection_memory_no_go.py).
+  Falsk 1-step Markov-modell gir `H5≈9.317736` bit;
+  den faktiske endelige modellens fem observasjoner gir
+  `H5≈6.015320` bit. De tre- og femstegstallene er reprodusert.
+- [Operativ individuasjon fra 8 avlesninger](../experiments/ronja/operative_history_classes.py):
+  klassene er 128 singletons og 16 åtteveis-grupper.
+  Disse er *passiv posisjons-ekvivalens*, ikke ontologisk identitet.
+- [Lokal ordensfølsomhet uten global klokke](../experiments/ronja/asymmetric_event_order_no_clock.py):
+  to reversible porter kan etterlate ulikt tredje-bit-spor,
+  mens deres disjunkte naboporter kommuterer. Ikke Born/QM.
+- [Viktigste senere NEG: lokal hendelsesadgang er ikke faktisk JA](2026-10-26_lokal_genererbarhet_og_ja_gap.md):
+  `Γ` endres av den realiserte lokale A-hendelsen og åpner B,
+  men en uavhengig D-hendelse kan gjentas vilkårlig mange
+  endelige ganger uten at A skjer. En fairness-postulering
+  ville importert ny fysikk. [Kjørbar kode](../experiments/ronja/endogenous_availability_fairness_gap.py).
+- Offentlig verifiserbar, selvstendig matematikk uten privat kilde:
+  [3-filers minne/orden-audit](https://gist.github.com/martintommerstigen/d535827aec351fcfbd61b14ef8ae6374)
+  og [lokal Γ/fairness-sperre](https://gist.github.com/martintommerstigen/b2899c9330f27dbc1828edf262a814ed).
+
+**Ekstern faglig forankring, ikke personlig etablert kontakt:**
+[Español (2026), minne fra Hamiltonsk grovkorningsdynamikk](https://doi.org/10.1103/dlzj-gtx3);
+[PRL (2026), weak-memory dynamics](https://doi.org/10.1103/kdhy-66b6);
+[Crutchfield & Shalizi, predictive causal states](https://doi.org/10.1103/PhysRevE.59.275);
+[Bennett, reversible computation](https://doi.org/10.1147/rd.176.0525);
+[Wolfram kausalinvarians](https://www.wolframphysics.org/technical-introduction/the-updating-process-in-our-models/causal-invariance/index.html).
+Independent external agent response to the older four-bit model remains
+separately credited and monitored; do not claim these papers or
+institutions endorse GTRCM.
+
+**Neste harde oppgave:** Ikke anta at lokal mulighet er realisert.
+Finn en fysisk, intern og testbar begrunnelse for *hvilken hendelse
+som faktisk videreføres* når flere ulike lokale relasjoneringer
+fortsatt er operative, uten global scheduler, ikke-NEI→JA,
+eller en ferdig liste med alle framtider. Ingen av øktens finite
+modeller løser den generative oppgaven eller full fysikk.
