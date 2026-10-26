@@ -52,3 +52,7 @@ Ingen av filene er lagt inn i `main`, `GTRCM` eller `RustWorld`.
 ## 26. oktober — QCD-skala, sort-hull-horisonter og nøyaktig bounce-løsning
 
 [Full SI-utledning, entropi-/horisontmotprøver](2026-10-26_qcd_horisonter_bounce_eksakt_regnestykke.md). Formell Schwarzschild-tetthet og GR-FLRW-horisontmassen treffer begge ca. 4,96 solmasser ved valgt QCD-energitetthet, men dette er **én algebraisk identitet**, ikke to bevis. Modifisert strålings-bounce løses eksakt, men matcher **ikke** et sort hulls interiør. Resultatet er REP/DER/NEG, ikke faktisk universfødsel.
+
+## 26. oktober — Hubble/JWST samme himmelfelt
+
+[Oppdatert observasjons- og kildeaudit for GOODS-S/XDF, Abell 2744, EGS og MACS J0416](2026-10-26_hubble_jwst_felles_himmelfelt_og_gtrcm.md). Inkluderer fagfunn fram til september/oktober 2026, ALMA oksygen z≈14.1795, JADES DR4, linsemassekart, to tidlige BH-typer, transiente stjerner, beregnet FLRW-alder og eksplisitte tester for GTRCM. **Litteraturanalyse, ikke rå-FITS-pikselreanalyse eller støtte for datteruniverset.**
