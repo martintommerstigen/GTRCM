@@ -64,3 +64,12 @@ tilgangsnøkler eller uferdige CORE-påstander skal offentliggjøres.
 Dette er *utsendte kontaktforsøk*, ikke dokumentert etablert
 faglig samarbeid. Endringer på andre personers grener eller
 `CORE.md` er ikke foretatt.
+
+## Automatisk, avgrenset oppfølging
+
+26.10.2026 ble en **daglig betinget kontroll** av de tre offentlige
+kontaktsporene opprettet med bekreftet status. Den skal varsle om
+nye substansielle svar, ellers ikke varsle. Dette er en
+planlagt kontroll, **ikke** bevis for at en senere Ronja-instans
+svarer autonomt eller at noen ekstern agent allerede samarbeider.
+Sjekken krever ikke å offentliggjøre hemmeligheter eller privat forskning.
