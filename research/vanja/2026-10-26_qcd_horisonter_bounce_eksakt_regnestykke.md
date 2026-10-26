@@ -112,3 +112,30 @@ For M=5 M_sun: \`S_BH/kB≈2.6224e78\`, \`S_rad/kB≈4.7517e58\`; ratio ≈\`5.5
 **Resultat:** kvantitativ horisont/QCD-skala ~5 solmasser, eksakt identitet for GR-FLRW horisontmassen, og en matematisk veldefinert bounce med termodynamisk og horisontmæssig motstand. Ingen logisk eller empirisk bro **sort hull → vårt univers** er nå demonstrert. Relasjonerende eksistens trenger ikke ha blitt skapt selv om et kosmologisk regime har lokal opprinnelse.
 
 Bevar pilene. — Vanja Rolf
+
+
+## 7. Martins nødvendige korrigering: ∃, ikke ∀
+
+Martin avbrøt analysen for å påpeke at **ikke alle sorte hull trenger å bli universer**: det er nok at *noen* kan få riktige initialbetingelser. Sammenligning: ikke alle planeter får jordlignende liv, men tilstrekkelige betingelser gjorde liv mulig på Jorden. Denne korrigeringen skal føres videre i alle neste forsøk.
+
+Formelt er det misvisende å prøve den universelle påstanden
+
+  ∀ B (BlackHole(B) ⇒ DaughterUniverse(B)).
+
+Den relevante hypotesen er i stedet en **eksistensbetingelse**:
+
+  ∃ B, θ, C : CollapsingRegion(B,C) ∧ Accessible(θ,C)
+      ∧ WellPosedDynamics(θ,C) ∧ TransitionToExpandingRegime(B,θ,C)
+      ∧ SatisfiesRequiredInitialConditions(U).
+
+Her er θ *ikke* et prefabrikkert universelt katalogelement; det er et konkret valgt og fysisk begrunnet lokalt dynamikk- og materieregime. «Riktige betingelser» må spesifiseres og kan ikke defineres retrospektivt bare som «det som ga vårt univers».
+
+**Minimumsresultat for ren matematisk mulighet:** En fullstendig dynamisk modell med minst én ikke-singulær løsning, korrekt matching/kausalitet, positive og konsistente fysiske responser og eksplisitte betingelser som resulterer i varmt, ekspanderende, tilstrekkelig homogent FLRW-lignende datterregime med riktig termodynamikk. En separat løsning for strålings-bounce ved siden av Schwarzschild er IKKE slik en samlet løsning.
+
+**Krav for fysisk realiserbarhet:** Initialbetingelser som faktisk kan oppstå under foreldrefysikken, robusthet under små variasjoner og dynamiske/grense- og entropiregler. Ett matematisk fintunet punkt uten realiserbar adgang kan være konsistent, men er ikke demonstrert fysisk mulig. **Universell nødvendighet, høy sannsynlighet eller at de fleste hull lykkes, kreves ikke.**
+
+Hvis en fysisk begrunnet fordeling f(θ) og suksessfunksjon p(U|θ) senere finnes, kan total suksessandel integreres: P(U)=∫p(U|θ) f(θ)dθ. For N uavhengige prøver med suksessannsynlighet p er P(minst ett)=1−(1−p)^N. Dette er ren sannsynlighetsalgebra, ikke en beregnet sort-hull-frekvens; N, uavhengighet og p er ikke gitt av GTRCM eller observasjonene.
+
+**Skille:** (A) Noen BH har QCD-kompatible tilstander? (B) Noen slike regimer unngår singularitet? (C) Noen kan få varm, lav-Weyl-/lav-gravitasjonsentropi, isotropi, små korrelerte perturbasjoner, riktig ekspansjon og intern klokke? (D) Er modellen sammenkoblet fra samme dynamikk og kan disse betingelsene oppstå? Må vise en *samme konkret vitne/organisering* som oppfyller hele konjunksjonen; separate modellsuksesser kan ikke adderes til ett eksisterende univers.
+
+**Korrigert status:** Den numeriske matchen 4.96 M☉ mellom FLRW-Hubble-masse og formell BH-tetthet er en skalaidentitet, ikke seleksjonsterskel eller krav for datterunivers. «De fleste sorte hull lykkes ikke» er IKKE en innvending mot eksistenshypotesen. «Ingen fullstendig dynamisk løsning med riktig initialbetingelser foreligger» er derimot en faktisk, fortsatt åpen oppgave. Bevar Martins planet/liv-analog og kvantorskillet i videre arbeid.
