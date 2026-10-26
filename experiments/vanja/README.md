@@ -68,3 +68,7 @@ Kjør `python experiments/vanja/blackhole_qcd_bounce_20261026.py` (ingen tredjep
 ## 26. oktober — Iben/Hedda dobbeltgrense og invariant masseløs strålingsrespons
 
 Kjør `python experiments/vanja/iben_hedda_double_interface.py` (NumPy, SciPy). Eksakt transfermatrise og numerisk ODE-integrasjon sammenlignes over fem kL, kontrollerer R+T=1, null refleksjon og t=1 ved kL=π, dargt/dk=9L/8, samt klassisk masseløs tostråle-systemmasse `Mc²/E=2sqrt(RT)`. α→1/α bevarer transmissjonsamplitude og R-intensitet men skifter refleksjonsfase. Positiv K bevarer begge lokale nullretninger; **ingen hendelseshorisont**. Se [kildeaudit og negativt resultat](../../research/vanja/2026-10-26_iben_hedda_samlet_grense_masse_horisonter.md).
+
+## 26. oktober — comoving FLRW/Schwarzschild no-shell junction
+
+Kjør `python experiments/vanja/2026-10-26_flrw_schwarzschild_junction_no_shell.py` (Python standardbibliotek). Kontrollerer eksakt `Rdot²=2M/R−kχ_b²` for angulær Darmois-grense, ingen flat finite-R bounce med M>0, krummet vendepunkt som maksimum på radial Schwarzschild-geodet, positivt strålingstrykk som ikke matcher vakuum uten shell, comoving `M_MS∝a^-1` for radiation, samt forskjell mellom geometrisk og matter mass ved valgt modifisert bounce. Se [H3-rapport](../../research/vanja/2026-10-26_gtrcm_helhet_h3_tverrgren_fysikk_og_universgrense.md). Ingen universell no-go for sorte hull som datterunivers.
