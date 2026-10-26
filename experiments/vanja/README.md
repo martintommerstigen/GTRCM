@@ -83,3 +83,7 @@ python experiments/vanja/2026-10-26_iben_kaja_bridge_change_cost.py
 ```
 
 Første simulerer **en valgt felles φ–χ-action**, med kink, differensiert massespektrum, uavhengig glatt-step ODE/refleksjonsformel og fullt koblet ikke-lineær recoil med finere dx/dt og konservasjonskontroller. Andre viderefører Ibens eksisterende Hall-coupling ved å utlede minste per-regime TV-endring ε=.35 for perfekt varig synkronisering av hennes binære Markov-marginaler, og viser at den stasjonære π er uendret selv om tidsautokorrelasjon endres. Ingen numerisk vellykket toy betyr at naturen har valgt modellen. [H4-rapport](../../research/vanja/2026-10-26_h4_en_virkning_to_regimer_dynamisk_grense.md).
+
+## 26. oktober — H5: innleiring, skjult fase og historietest for Ibens H2
+
+Kjør: `python experiments/vanja/2026-10-26_iben_h2_hidden_phase_embedding.py` (NumPy+SciPy). Sjekker Ibens to binære P, q=.55/.60 alternative valg, 2-state kontinuerlig innleirbarhet og positiv determinant; bygger stasjonær, ikke-reversibel 64-state ringgenerator med bit-observasjon, velger én samplingsvarighet etter Ibens q=.2, og tester **uavhengig lag 2/3/4 + tre-tidshistorie** uten refitting. Rapport: [H5](../../research/vanja/2026-10-26_h5_iben_siste_h2_skjult_fase_og_lovendring.md). Dette er REP/DER/DEM/NEG, ingen empirisk andre universer, energi eller GTRCM mikrogenerator.
