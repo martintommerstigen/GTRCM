@@ -79,10 +79,22 @@ def main():
     assert abs(samples[3]['mutual_info_equal_binary_prior_bits']-.31127812445913283)<1e-12
     assert abs(samples[3]['expected_meter_energy_hbaromega']-.25)<1e-12
     assert abs(samples[-1]['mutual_info_equal_binary_prior_bits']-1)<1e-12
+    # Coarse-grained records omit nonnegative conditional path relative entropy.
+    pf=np.array([.35,.15,.05,.45])
+    pr=np.array([.25,.25,.25,.25])
+    qf=np.array([pf[0]+pf[2],pf[1]+pf[3]])
+    qr=np.array([pr[0]+pr[2],pr[1]+pr[3]])
+    kl_full=float(np.sum(pf*np.log(pf/pr)))
+    kl_records=float(np.sum(qf*np.log(qf/qr)))
+    assert 0<kl_records<kl_full
+    assert abs(kl_full-.22517354283677446)<1e-12
+    assert abs(kl_records-.02013551355068882)<1e-12
     print(json.dumps(dict(status="PASS",clock_states=N,
          global_joint_stationarity_norm=float(np.linalg.norm(joint_step@history-history)),
          qubit_conserved_quantity="N_S+N_M, equals system+pointer excitation energy in units hbar*omega",
          measurement_samples=samples,coherent_reuse_vs_fresh_meter=sequence,
+         path_projection_KL={'full_joint_D':kl_full,'meter_only_D':kl_records,
+                'hidden_conditional_D':kl_full-kl_records},
          same_marginals_opposite_responses={'reduced_S':splus.real.tolist(),
               'reduced_M':mplus.real.tolist(),
               'next_S_excitation_plus':float(abs(evolved_plus[2])**2),
