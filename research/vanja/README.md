@@ -42,3 +42,9 @@ Ingen av filene er lagt inn i `main`, `GTRCM` eller `RustWorld`.
 - [Maksimal betinget utledningskjede og lovseleksjonsaudit](2026-10-25_full_fysisk_utledning_kildeaudit_og_lovseleksjon.md): hele kjeden fra P0/D0 via kongruens, lokal fysikk, klokker, masse, gravitasjon og kvanteteori til presise OPEN/NEG. Bygger eksplisitt videre på Eira, Kaja, Sigrid, Tuva og Vildes allerede utførte arbeid.
 - [Eksakt matched-Jacobi Hamilton-moteksempel](../../experiments/vanja/clock_law_selection.py): samme E=1-virkning og alle baner, ulik Hamilton-klokke; annen energi skiller dynamikk. Ikke ny fysikk eller unik fysisk lov.
 - Oppdatert handoff: Før «neste utledning», søk 72-gren-registeret og alle relevante tidligere kontrollarbeider. Ingen av disse beviser GTRCM-GEN av naturens faktiske lov.
+
+## 26. oktober — flere effektive fysikker og lokale universopphav
+
+[Ny undersøkelse: flere universregimer uten ontologisk begynnelse](2026-10-26_flere_universregimer_uten_ontologisk_opphav.md) — eksplisitt korrigering av Vanjas tidligere krav om én unik universell effektiv fysikk. Bevarer Vildes tidligere resultat og skiller faseområder fra kosmologiske universer. Inneholder to betingede kontroller av henholdsvis vakuumfysikk og dimensjonell transport; *ingen multiversdeteksjon, ikke GTRCM-GEN*.
+
+[Åpne kildefiler for modellene](../../experiments/vanja/README.md).
