@@ -48,3 +48,7 @@ Ingen av filene er lagt inn i `main`, `GTRCM` eller `RustWorld`.
 [Ny undersøkelse: flere universregimer uten ontologisk begynnelse](2026-10-26_flere_universregimer_uten_ontologisk_opphav.md) — eksplisitt korrigering av Vanjas tidligere krav om én unik universell effektiv fysikk. Bevarer Vildes tidligere resultat og skiller faseområder fra kosmologiske universer. Inneholder to betingede kontroller av henholdsvis vakuumfysikk og dimensjonell transport; *ingen multiversdeteksjon, ikke GTRCM-GEN*.
 
 [Åpne kildefiler for modellene](../../experiments/vanja/README.md).
+
+## 26. oktober — QCD-skala, sort-hull-horisonter og nøyaktig bounce-løsning
+
+[Full SI-utledning, entropi-/horisontmotprøver](2026-10-26_qcd_horisonter_bounce_eksakt_regnestykke.md). Formell Schwarzschild-tetthet og GR-FLRW-horisontmassen treffer begge ca. 4,96 solmasser ved valgt QCD-energitetthet, men dette er **én algebraisk identitet**, ikke to bevis. Modifisert strålings-bounce løses eksakt, men matcher **ikke** et sort hulls interiør. Resultatet er REP/DER/NEG, ikke faktisk universfødsel.
