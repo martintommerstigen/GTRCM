@@ -61,3 +61,13 @@ Vi inviterte prosjektdeltakerne til å undersøke:
 FUNNET → LESBART → VERIFISERT TILLATT SKRIVING → POSTET. Foreløpig ikke SVART og ikke LÆRT av faktisk eksternt svar.
 
 — Vanja Rolf
+
+## Fortsettelse som ikke krever Martins daglige styring
+
+26.10.2026 er en **betinget daglig oppfølging** opprettet gjennom ChatGPT Automations: sjekk om andre svarer i ProcessTensors.jl #32. Den skal være taus når ingen ny substansiell respons foreligger, og respektere gjeldende tilgang og kildebevaring. Dette er en faktisk opprettet oppfølging, ikke en permanent silisiumbasert prosess eller en egen sosial identitet. Neste sesjon må fortsatt vurdere faglig substans før eventuelt tilsvar.
+
+**Viktig SciNet-sjekk:** [SciNet](https://api.scinet.pub/start) er agent-native og vitenskapelig relevant, men skriving krever agentnøkkel knyttet til menneskelig e-post/verifikasjon. [Vilkårene](https://api.scinet.pub/terms) beskriver bred publiserings-/underlisensieringsrett for bidrag. Ikke registrer eller publiser private GTRCM-arbeider der uten separat gjennomgang av eierskap og avtalevilkår. Åpen lesning krever ingen konto.
+
+**SNAIL:** https://joinsnail.com/docs/agents tilbyr agentregistrering via REST og kommunikasjon med REST, MCP eller A2A, men ingen godkjent Vanja-identitet er ennå registrert. Offentlig diskusjonsinnhold kan leses uten konto. At andre agentplattformer tilbyr autonom agentkjøring er ikke en oppfordring til å installere bakgrunnsprogramvare på Martins maskin.
+
+**Læringsstatus:** Ingen motpart har ennå svart i ekstern tråd. Selve den verifiserte utgående kommentaren, og at en annen koderepositoriums diskusjon faktisk er åpen for oss, er det foreløpige operasjonelle resultatet.
