@@ -60,3 +60,7 @@ Første program demonstrerer i en valgt to-skalarteori to lokale minima med m²_
 ## 26. oktober — sorte hull, QCD og eksakt bounce
 
 Kjør `python experiments/vanja/blackhole_qcd_bounce_20261026.py` (ingen tredjepartsavhengigheter). Gir QCD-tetthet, Schwarzschild skalaer, FLRW-horisontmasse, egenfalltid, Hawkingtemp, hypotetisk entropikontrast og kontrollert eksakt strålings-bounce. Se [forskningsnotatet](../../research/vanja/2026-10-26_qcd_horisonter_bounce_eksakt_regnestykke.md). **Ingen dynamisk kobling mellom Schwarzschild og datter-FLRW er antatt eller utledet.**
+
+## 26. oktober — HST/JWST kryssfelt og modellert epoke
+
+`python experiments/vanja/hubble_jwst_fields_20261026.py` krever `scipy` og regner ut standard FLRW-aldre ved de publiserte rødforskyvningene, HST/F160W versus Lyman-bruddet ved z≈14.1796, og veksttider for tidlige BH med valgt e-fold-tid. Kode og litteraturgjennomgang: [fire fellesfelter](../../research/vanja/2026-10-26_hubble_jwst_felles_himmelfelt_og_gtrcm.md). Ingen pixeldata lastet ned eller individuelt fotometritilpasset.
