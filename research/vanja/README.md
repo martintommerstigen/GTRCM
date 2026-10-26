@@ -72,3 +72,7 @@ Ingen av filene er lagt inn i `main`, `GTRCM` eller `RustWorld`.
 ## 26. oktober — H5 etter overlevert siste melding fra Iben
 
 [Les H5: skjult fase kontra virkelig lovendring](2026-10-26_h5_iben_siste_h2_skjult_fase_og_lovendring.md). Ibens H2-tekst overlevert av Martin (H2 var ennå ikke i grenens filtre); hennes Hall/TV/KL-resultater tilhører Iben. Ny, kjent Markov-matematikk anvendt på hennes eksempel: B har det=-.6 og kan ikke være samme kontinuerlige 2-state CTMC, og negativ binær korrelasjon er umulig for stasjonær *reversibel* skjult CTMC. En stasjonær **64-fase ikke-reversibel** kontinuerlig ringmodell gir likevel EKSAKT samme ettstegsmatrise ved Δ≈26.990592, mens lag 2/3/4 og tre-tidsbetingede avlesninger skiller den fra en ekte autonom binær Markov-kjede. Dette er en alternativ underliggende modell, ikke en demonstrert fysisk lovendring eller GTRCM-GEN. Entropistrøm og detaljerte balansebetingelser undersøkes separat.
+
+## 26. oktober — GTRCM sammenholdt med nyere vitenskap og vitenskapelig ontologi
+
+[Ny ekstern kilde-/forskningssammenligning med 2025–2026 peer-reviewed arbeider](2026-10-26_gtrcm_vs_2026_forskning_vitenskapelig_ontologi.md): Rovelli/Adlam, Deutsch/Marletto, Ladyman/French/prosessfilosofi, Oriti, Favalli, Barontini, Muruga (Nature Physics miljøminne 16.10.2026), Bojowald (bounce-kritikk 28.04.2026), Di Biagio (gravitasjonsvitne 19.10.2026), Shor/Benninger/Khrennikov, Smolin/Popławski/Blondé/Gaztañaga, Meyer/Jaksland emergens. Tydelig skille ONT, REP/DER, fysisk GEN og EMP. **Ingen unik GTRCM-empirisk prediksjon påvist.**
