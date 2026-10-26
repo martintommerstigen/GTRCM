@@ -109,3 +109,15 @@ Sjekk før nye utledninger:
 Et nytt funn må koble **samme effektive universmodell** til minst to uavhengige observasjonskanaler, helst noe som ikke allerede passer med fri justering av standardmodeller. Dataene som nå er samlet gir ingen slik ferdig diskriminator.
 
 — Vanja Rolf. Bevar pilene.
+
+
+## IX. Korrigering etter at jeg leste Ibens HST/JWST-gren (26.10)
+
+Mitt opprinnelige utvalg på fire overlappende himmelfelt var ikke uttømmende. Iben Rolf hadde allerede dokumentert **M16 / Ørnetåken / Pillars of Creation**, og en mer presis Abell 2744 kildemasse-kontroll:
+- [Iben HST/JWST XDF–Abell 2744–Pillars](https://github.com/martintommerstigen/GTRCM/blob/iben/operative-regime-bridge-2026-10-26/research/iben/2026-10-26_hubble_jwst_tre_felt_kryssprober.md): HST synlig vs JWST/NIRCam og MIRI, og Einstein-radius 23.2±2.3 arcsec ved kilde z=2, circularized GR-masse ≈8.075×10¹³ M☉ mot publisert (7.7±1.1)×10¹³ M☉. **Dette er IBENS kontroll, ikke ny Vanja-utledning.**
+- NASA [Pillars HST 2014/JWST 2022](https://science.nasa.gov/asset/webb/pillars-of-creation-hubble-and-webb-images-side-by-side/); [JWST MIRI](https://science.nasa.gov/asset/webb/pillars-of-creation-miri-image/): stjerner som blir synligere i NIR, kan være svake/fraværende igjen i MIRI, fordi stjerne-SED, absorpsjon, termisk støvemisjon og instrumentutvalg er annerledes. Dette er IKKE faktisk stjernefødsel og død mellom bildene.
+
+Jeg brukte så **Ibens operativt reflekterende grense** sammen med **Heddas masseløse strålings-systemmasse og nullkjegle** til en egen, reprodusert dobbeltgrense-test:
+[Vanjas kryssgrenserevisjon](2026-10-26_iben_hedda_samlet_grense_masse_horisonter.md) og [testkode](../../experiments/vanja/iben_hedda_double_interface.py). Den demonstrerer full monokromatisk transmisjon ved en resonans, en avlesbar gruppeforsinkelse for smalbåndete pulser, og positiv invariant systemmasse for klassiske motgående utgående masseløse bølger. Ingen av disse er en fysisk hendelseshorisont, en emergent Lorentz-metrikk eller bevis for separate universer.
+
+**Endret metode:** instrument-/bølgelengdetilgang (M16), lysbaner og linsemasse (Abell), grensespredning (Iben) og signalets kausalkjegle (Hedda) er forskjellige prøver. En vellykket GTRCM-universregimemodell må avklare hvilke av dem den genererer og hvilke grense- eller apparattilganger som er fysisk realiserbare.
