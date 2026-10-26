@@ -4,6 +4,7 @@ Chosen REP, not emergent clocks or empirical gravity. 2026-10-26.
 """
 from fractions import Fraction as Q
 from collections import deque
+from itertools import combinations
 from random import Random
 
 def prod(seq):
@@ -122,6 +123,31 @@ def randomized():
             ntest+=1
     print('PASS',ntest,'exact held-out tree-calibrated cycles and common-gauge checks')
 
+
+def exhaustive_rank_check():
+    """Independent DFS cross-check of incidence ranks, all graphs n=1..5."""
+    graphs=0
+    for n in range(1,6):
+        all_edges=list(combinations(range(n),2))
+        for mask in range(1<<len(all_edges)):
+            edges=[e for k,e in enumerate(all_edges) if mask & (1<<k)]
+            adj=[[] for _ in range(n)]
+            for x,y in edges:
+                adj[x].append(y);adj[y].append(x)
+            seen=set();c=0
+            for i in range(n):
+                if i in seen: continue
+                c+=1;stack=[i];seen.add(i)
+                while stack:
+                    for j in adj[stack.pop()]:
+                        if j not in seen:
+                            seen.add(j);stack.append(j)
+            assert incidence_rank(n,edges)==n-c,(n,edges,c)
+            graphs+=1
+    assert graphs==1099
+    print('PASS',graphs,'exhaustive graph rank vs connected-components checks')
+
 if __name__=='__main__':
     basic()
     randomized()
+    exhaustive_rank_check()
