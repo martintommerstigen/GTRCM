@@ -60,6 +60,20 @@ def main():
     for n in range(N):
         conditional=math.sqrt(N)*history[4*n:4*n+4]
         assert np.linalg.norm(conditional-np.linalg.matrix_power(u,n)@psi0)<1e-12
+    # Same S and M marginals; distinct SYSTEM-METER RELATIONAL PHASES.
+    psi_plus=np.array([0,1j/math.sqrt(2),1/math.sqrt(2),0],dtype=complex)
+    psi_minus=np.array([0,-1j/math.sqrt(2),1/math.sqrt(2),0],dtype=complex)
+    def marginals(psi):
+        rho=np.outer(psi,psi.conj()).reshape(2,2,2,2)
+        return np.einsum('imjm->ij',rho),np.einsum('imin->mn',rho)
+    splus,mplus=marginals(psi_plus)
+    sminus,mminus=marginals(psi_minus)
+    assert np.allclose(splus,np.eye(2)/2) and np.allclose(mplus,np.eye(2)/2)
+    assert np.allclose(splus,sminus) and np.allclose(mplus,mminus)
+    evolved_plus=u@psi_plus
+    evolved_minus=u@psi_minus
+    assert abs(abs(evolved_plus[2])**2-1)<1e-12
+    assert abs(abs(evolved_minus[1])**2-1)<1e-12
     samples=[measurement_probe(t) for t in
              (0,math.pi/12,math.pi/6,math.pi/4,math.pi/3,math.pi/2)]
     assert abs(samples[3]['mutual_info_equal_binary_prior_bits']-.31127812445913283)<1e-12
@@ -69,6 +83,10 @@ def main():
          global_joint_stationarity_norm=float(np.linalg.norm(joint_step@history-history)),
          qubit_conserved_quantity="N_S+N_M, equals system+pointer excitation energy in units hbar*omega",
          measurement_samples=samples,coherent_reuse_vs_fresh_meter=sequence,
+         same_marginals_opposite_responses={'reduced_S':splus.real.tolist(),
+              'reduced_M':mplus.real.tolist(),
+              'next_S_excitation_plus':float(abs(evolved_plus[2])**2),
+              'next_S_excitation_minus':float(abs(evolved_minus[2])**2)},
          assumptions=[
              "Hilbert space, Born rule, chosen qubits, observer partition, interaction, quantum clock, conditional readout are imported REP.",
              "Reused coherent meter is not classical memory; recording would require additional physically modeled degrees.",
