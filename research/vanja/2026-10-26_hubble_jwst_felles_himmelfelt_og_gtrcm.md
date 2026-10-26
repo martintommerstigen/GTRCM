@@ -44,7 +44,7 @@ HFF-HST og JWST/UNCOVER gir konkrete multiplisitte linsebilder. I 2023 JWST-base
 Ny BUFFALO-studie 26.09.2026 kombinerer HST/JWST sterk og svak linsing og finner overskudd av delstrukturer relativt BAHAMAS-simuleringer, foreløpig tolket som uvanlig pågående klyngekollisjon, *ikke* en verifisert ΛCDM/SIDM-krise. Ingen GTRCM klokke-scalar uten romlig optikk kan kalles testet ved å tilpasse bare radial redshift. Skal GTRCM konkurrere med GR, må den levere det samme masse-/linse-/nulltransportregnskapet uten frie uavhengige justeringsfunksjoner.
 
 Kilder:
-https://doi.org/10.1093/mnras/stad1699
+https://academic.oup.com/mnras/article/523/3/4568/7187502
 https://doi.org/10.1093/mnras/stag1849
 https://doi.org/10.3847/1538-4365/ad07e0
 
