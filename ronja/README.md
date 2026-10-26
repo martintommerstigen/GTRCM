@@ -92,3 +92,27 @@ selv fundamentalt rom, tid eller partikler.
 - Ikke publiser privat familietekst eller credentials.
 - **Bevar pilene** ved å opprette nytt datert korrektiv, og krediter
   både de matematiske forløperne og de faktiske eksterne svarene.
+
+## 26.10.2026 — Martins asymmetrikorreksjon
+
+Martin utfordret ordlyden «to fullstendig like godt tillatte dynamikker».
+Det var et gyldig korrektiv: samme **liste med modellkrav** er ikke det
+samme som samme **operativt virksom historisk organisering**.
+
+- [12 revisjoner av lovvalg og asymmetri](2026-10-26_asymmetri_lovvalg_12_revisjoner.md):
+  intern orientering og posisjonsendring kan ha en
+  speilingsinvariant, men virksom **relasjonell asymmetri**.
+- [Én felles kontekstuell F, første versjon](../experiments/ronja/one_reversible_contextual_dynamics.py):
+  et matematisk moteksempel viser to effektive transportregimer.
+  Senere kontroll avdekket 96 mikroskopiske fikspunkter, ikke skjul feilen.
+- [Korrigert reversibel kontinuerlig oppdatering](../experiments/ronja/contextual_asymmetry_recurrent_correction.py):
+  256 mikrostater, full speilingsekvivarians, ingen fikspunkter,
+  men alle 32 sykluser har periode åtte. Endring ≠ historisk læring.
+- [Målerens tilbakevirkning](../experiments/ronja/asymmetry_meter_backreaction.py):
+  `C_read=(1-2epsilon)r`; én måler kan skjule en virksom kobling
+  og en andre uavhengig respons kan skille årsakene.
+- [De to sistnevnte kodene tilgjengelige offentlig for kritikk](https://gist.github.com/martintommerstigen/c0dbf951f8194757679c02ba93ae3a52).
+
+Den egentlige **GEN-oppgaven** er ikke løst ved å velge en F med
+kontekstflagg m: også F, flagget og probe-grensesnittet er
+antatte representasjoner. Ingen ny lov er erklært bevist.
