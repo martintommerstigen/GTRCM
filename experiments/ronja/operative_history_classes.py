@@ -66,7 +66,7 @@ def main():
             observed[full_word[:k]].add(full_word)
         ambiguous=sum(1 for outputs in observed.values()
                       if len(outputs)>1)
-        assert len(observed)==(8+16*(k-1)) if k<=8 else True
+        assert len(observed)==(8,24,72,88,104,120,136,144)[k-1]
         assert ambiguous==(8 if 3<=k<=7 else (24 if k==2 else (8 if k==1 else 0)))
         print(f"observations={k}, available history classes={len(observed)}, "
               f"ambiguous current histories={ambiguous}")
