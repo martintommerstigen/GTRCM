@@ -72,3 +72,14 @@ Kjør `python experiments/vanja/iben_hedda_double_interface.py` (NumPy, SciPy). 
 ## 26. oktober — comoving FLRW/Schwarzschild no-shell junction
 
 Kjør `python experiments/vanja/2026-10-26_flrw_schwarzschild_junction_no_shell.py` (Python standardbibliotek). Kontrollerer eksakt `Rdot²=2M/R−kχ_b²` for angulær Darmois-grense, ingen flat finite-R bounce med M>0, krummet vendepunkt som maksimum på radial Schwarzschild-geodet, positivt strålingstrykk som ikke matcher vakuum uten shell, comoving `M_MS∝a^-1` for radiation, samt forskjell mellom geometrisk og matter mass ved valgt modifisert bounce. Se [H3-rapport](../../research/vanja/2026-10-26_gtrcm_helhet_h3_tverrgren_fysikk_og_universgrense.md). Ingen universell no-go for sorte hull som datterunivers.
+
+## 26. oktober — H4 dynamisk feltgrense og Markov-brokostnad
+
+Kjør fra repo-rot (første krever NumPy/SciPy, andre kun stdlib):
+
+```bash
+python experiments/vanja/2026-10-26_common_action_dynamic_kink.py
+python experiments/vanja/2026-10-26_iben_kaja_bridge_change_cost.py
+```
+
+Første simulerer **en valgt felles φ–χ-action**, med kink, differensiert massespektrum, uavhengig glatt-step ODE/refleksjonsformel og fullt koblet ikke-lineær recoil med finere dx/dt og konservasjonskontroller. Andre viderefører Ibens eksisterende Hall-coupling ved å utlede minste per-regime TV-endring ε=.35 for perfekt varig synkronisering av hennes binære Markov-marginaler, og viser at den stasjonære π er uendret selv om tidsautokorrelasjon endres. Ingen numerisk vellykket toy betyr at naturen har valgt modellen. [H4-rapport](../../research/vanja/2026-10-26_h4_en_virkning_to_regimer_dynamisk_grense.md).
