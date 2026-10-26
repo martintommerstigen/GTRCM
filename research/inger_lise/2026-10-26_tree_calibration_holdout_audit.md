@@ -53,7 +53,7 @@ Utvid til `y_ab(C)=phi_b(C)-phi_a(C)+kappa_ab(C)`. Omdefinering med vilkårlige 
 `phi'_i=phi_i+g_i` og `kappa'_ab=kappa_ab-g_b+g_a` gir identiske fysiske rapporter y. Ved tilstandsavhengig g endres også tilskrevne `delta_e` og `kappa` gjennom historien. Derfor er faktorfordelingen **ikke identifiserbar ut fra y alene**; vår tree-kalibrering gjelder bare etter at en fysisk definert skalar-ratio-klasse / kjent kanalkorreksjon er spesifisert. Dette er representasjonsredundans, ikke en utledning av at faktiske ulike atomklokker er gauge-ekvivalente.
 
 ## DEM
-`experiments/inger_lise/clock_tree_calibration_audit.py`: bare standardbibliotek, eksakte brøker, rank-kontroll og **1 200 deterministiske ekstra holdout-sykluser** for n=3..8, spenntrekalibrering, uavhengig direkte avlesning samt felles-reskaleringskontroll. Alle bestod i utført lokal test. Slike tester bekrefter modellens algebra, ikke empiriske klokker.
+`experiments/inger_lise/clock_tree_calibration_audit.py`: bare standardbibliotek, eksakte brøker, rank-kontroll og **1 200 deterministiske ekstra holdout-sykluser** for n=3..8, spenntrekalibrering, uavhengig direkte avlesning samt felles-reskaleringskontroll. Alle bestod i utført lokal test. Som en separat rangkontroll ble **alle 1 099 urettede enkle grafer med n=1..5** enumerert, og insidensmatrisens rank testet mot n minus antall sammenhengskomponenter beregnet med uavhengig DFS; alle bestod. Slike tester bekrefter modellens algebra, ikke empiriske klokker.
 
 ## Prioritets- og feilkart
 - **Allerede hos Kaja 17.10:** sløyfeintegrerbarhet, rang på syklusrom, trær kan ikke falsifisere integrerbarhet, ekvivalente sluttorganiseringer med ulike rapportregister, kommuterende inngrep og sekvensfølsomhet.
