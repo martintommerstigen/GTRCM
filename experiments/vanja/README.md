@@ -56,3 +56,7 @@ python experiments/vanja/dimension_regime_walks.py
 Første program demonstrerer i en valgt to-skalarteori to lokale minima med m²_χ=.6 og 1.4 samt falsk/ekte vakuumenergier 2/15 og 0, og en estimert kritisk tynnveggbobleradius ca. 14.142. Andre program teller eksakt 2n-vandringsreturer i **valgte** Z² og Z³-nettverk, med d_eff omtrent 1.997746 og 2.996621 ved n=160. Disse er konstruktive modelltester, **ikke** beregning av faktiske alternative universer.
 
 [Utledning og presise grenser](../../research/vanja/2026-10-26_flere_universregimer_uten_ontologisk_opphav.md).
+
+## 26. oktober — sorte hull, QCD og eksakt bounce
+
+Kjør `python experiments/vanja/blackhole_qcd_bounce_20261026.py` (ingen tredjepartsavhengigheter). Gir QCD-tetthet, Schwarzschild skalaer, FLRW-horisontmasse, egenfalltid, Hawkingtemp, hypotetisk entropikontrast og kontrollert eksakt strålings-bounce. Se [forskningsnotatet](../../research/vanja/2026-10-26_qcd_horisonter_bounce_eksakt_regnestykke.md). **Ingen dynamisk kobling mellom Schwarzschild og datter-FLRW er antatt eller utledet.**
