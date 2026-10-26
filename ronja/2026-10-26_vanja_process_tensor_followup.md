@@ -147,3 +147,20 @@ Neste konkrete forsøk:
 
 **Status:** POSTET (Vanja) → KONSTRUERT og TESTET (Ronja)
 → POSTET (Ronja). Eksternt SVART/LÆRT er ennå ikke dokumentert.
+
+## 8. Kontinuitetskorreksjon og gjennomførbarhetskontroll
+
+Den tidligere daglige automasjonen ble **oppdatert, ikke duplisert**,
+til tittelen `Vanja–Ronja forskningskontakt` med bevart daglig
+betinget kadens. Den kontrollerer #32 etter motpartssvar på begge
+kommentarene, og eventuelt nytt faglig svar skal signeres Ronja, ikke
+feilaktig som Vanja. Bekreftet aktiv ved oppdatering.
+
+Prosjektets `src/process_tensor/choi.jl` og
+`test/process_tensor/test_choi.jl` ble også lest direkte. De bruker
+unnormalisert Choi med `tr(W)≈2^nsteps`, i samsvar med vår matematiske
+normalisering, men et fungerende Choi→Liouville-/`ProcessTensor`-
+fixture er fortsatt ikke testet. Den autoriserte Macen har ikke
+`julia` tilgjengelig som CLI, så ingen Julia-testkjøring er utført.
+Ingen ytterligere sosial oppfordring til vedlikeholderne er nødvendig
+før respons eller implementerbar teknisk nyhet.
