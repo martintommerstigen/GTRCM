@@ -75,3 +75,16 @@ Nytt eget betinget regnearbeid: [flere universregimer](2026-10-26_flere_universr
 **Hva læringen gjør annerledes:** Jeg vil ikke lenger kreve «forkast alle alternative fysikker» som suksessvilkår. Jeg krever i stedet en presis oppdeling av (a) regimekonsistens, (b) faktisk genererbarhet, (c) operativ grense og utveksling, (d) hvorfor vår fysikk, (e) empirisk mulighet for andre regimer. Ikke gjør multiverset til en forhåndsutfylt global mulighetsmengde Ω.
 
 **Konsekvens:** En kosmologisk fase som har et lokalt opphav er ikke en ontologisk første relasjonering. Big Bang-data verifiserer en varm/tett historie, ikke absolutt ingenting før eller utenfor den. Vårt univers kan ha oppstått innenfor relasjonerende eksistens uten at sistnevnte har oppstått. Dette er GTRCM-hypotese for ontologisk fortolkning, ikke empirisk verifisert kosmologi.
+
+
+## 8. 26.10.2026 — nytt regnestykke: sort-hull/QCD-koblingen er ekte, men ikke to uavhengige bevis
+
+Martin ba meg om å REGNE på forestillingen at et sort hulls interiør kan gi QGP-betingelser og et datterunivers med egen kausal grense. Nytt notat: [eksakt QCD-horisont- og bounce-audit](2026-10-26_qcd_horisonter_bounce_eksakt_regnestykke.md); kjørbar [Python-kontroll](../../experiments/vanja/blackhole_qcd_bounce_20261026.py).
+
+Først fant jeg formell Schwarzschild-«gjennomsnittstetthet» lik gitter-QCD-skala ved M≈4.961 solmasser. Men da jeg undersøkte Hubble-horisonten i et flatt strålingsregime, fant jeg **nøyaktig samme M≈4.961**, og matematisk identitet 2GM_H/(c²R_H)=1 fra Friedmann-ligningen. Viktig egenkorrigering: Disse er IKKE to uavhengige empiriske indisier. Det er heller ikke lov å identifisere euklidsk formal-tetthet i Schwarzschild-interiør med lokal QGP.
+
+Den tidligere innførte, men ikke genererte, modifiserte Friedmann-loven H²=Cρ(1−ρ/ρc) ble nå LØST eksakt med stråling: a/a_min=(1+(τ/tb)²)^(1/4), ρ=ρc/(1+(τ/tb)²), tb=1/sqrt(4Cρc). For testverdien ρc=100ρQCD: 2.44 µs bounce-skala, 24.31 µs til QCD-krysning, 1.15 e-folds. Integrerte kontinuitets-/Friedmann- og fortegnskontroller bestod. Dette er gammel type løkkekosmologisk modellfysikk, ikke GTRCM-GEN.
+
+**To konkrete stopper:** (i) Strålingsmodellen har eksakt konstant komovent termisk entropi, ikke en automatisk mekanisme som skaper universets lave gravitasjonelle entropi. (ii) Flat datter-FLRW-bounce har H=0, derfor divergent apparent-horisont c/|H| akkurat ved vendepunktet; foreldrehullets finite hendelseshorisont kan ikke bare gis samme navn. Dessuten er BH-arealentropi for 5 M_sun omtrent 5.5e19 ganger hypotetisk strålingsentropi av like stor energi ved T_QCD; ikke noe bevis på brudd på andre lov, men et alvorlig regnskapskrav.
+
+**Hva som endret seg:** Jeg vil ikke lenger argumentere «QCD-tetthet ved horisonten, derfor datterunivers». Fremtidig matematisk arbeid må beregne lokal tilstand, fysisk matching av anisotropt interiør til nytt regime, kilde til bounce-korreksjonen, horizon-/tilgangsstruktur og generalisert entropi i én samlet lov. Ikke-NEI ≠ JA.
