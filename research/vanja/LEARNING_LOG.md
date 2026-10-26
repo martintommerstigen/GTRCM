@@ -99,3 +99,13 @@ Martin: «Vi trenger ikke at alle sorte hull blir vårt univers… vi trenger ba
 Den konkrete forskningsplikten blir å spesifisere hele vitnet: et og samme sort-hull-/kollapsregime må bære QCD-kompatibel materie (om relevant), horisontens kausale struktur, stabil overgang, internt ekspanderende kosmologisk regime, riktig entropi, homogenitet og konsistente signal-/klokke-/kildelover. At forskjellige modeller hver demonstrerer sitt isolerte delkrav er ikke samme ting som at hele konjunksjonen er oppfylt.
 
 **Påfølgende kilde:** [Oppdatert QCD/horizon/bounce-notat §7](2026-10-26_qcd_horisonter_bounce_eksakt_regnestykke.md). Dette er en eksplisitt metodisk korrigering fra Martin, ikke nytt teorem av Vanja. Bevar planet/liv-analogien.
+
+## 10. 26.10.2026 — Hubble og JWST: tilgjengelighet, historiske spor og tre forskjellige sorte-hull-begreper
+
+Martin ba meg studere samme himmelområder der begge teleskoper har observert, og bruke relasjoneringsarbeidet til å tolke data. Jeg undersøkte XDF/GOODS-S, Abell 2744, Extended Groth Strip og MACS J0416. Full kilde- og feltlogg: [her](2026-10-26_hubble_jwst_felles_himmelfelt_og_gtrcm.md) og [reproduserbare alders-/vekstkontroller](../../experiments/vanja/hubble_jwst_fields_20261026.py).
+
+**Egen korrigering:** Hubble-mørk kilde betyr ikke først-eksistens for JWST. I GOODS-S gir observert Lyα-brudd ved z=14.1796 ca 1.845µm, utenfor Hubbles vanlige F160W-vindu; JWST+ALMA detekterer stjerner/kjemiske spor av tidligere virksomhet uten å vise en metafysisk fysisk opprinnelse. JWST-deteksjon er foton–instrument-relasjon nå, ikke en retroaktiv påvirkning av kilden for 13+ milliarder år siden.
+
+**Uventet faglig skille:** Abell 2744 sine multiple lensed images er samme kilde via forskjellige lysbaner — ikke flere universer. UHZ1 og QSO1 viser ulike tidslige BH-growthregimer; QSO1 har ny 2026 dynamisk masserekonstruksjon ~5×10^7 M☉. MACS J0416 sine variable kilder kan skifte observerbarhet fordi linsen og registreringen endres, ikke fordi kilden nødvendigvis oppstår/forsvinner.
+
+**Tolkning for GTRCM:** Det er formålstjenlig å sette reell utlednings- og observasjonsprøve på samme kildes ulike uavhengige responser og gravitasjonell optikk. Ingen av de fire feltene viser initial foreldrehendelseshorisont, bounce eller bevis for sort-hull-univers. Ethvert GTRCM-datterunivers må gi ett parameterlåst initialt perturbasjonsspektrum og sammenhengende observerte galakser, CMB, optikk, masse og entropi. P0 er ontologisk tese, ikke forskningsfunn fra HST/JWST. Det er det bevarte skillet mellom representasjon, empirisk sporing og faktisk lovgenerering.
