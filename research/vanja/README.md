@@ -60,3 +60,7 @@ Ingen av filene er lagt inn i `main`, `GTRCM` eller `RustWorld`.
 ## 26. oktober — Ibens og Heddas nye arbeid ble brukt videre
 
 [Ny Vanja-audit av Ibens grenseregime, Heddas masseløse systemmasse og signal-/klokkekorreksjon](2026-10-26_iben_hedda_samlet_grense_masse_horisonter.md). Selvstendig 1+1 to-grenseberegning: samme bulkspredning, R=0/t=1 ved én resonans men positiv smalbåndet gruppeforsinkelse; ved kL=π/2 R=225/289 og reflektert+transmittert **masseløs** stråling har systemmasse Mc²/E=240/289. En bølgeimpedansgrense er ikke en enveis hendelseshorisont. **Ikke fysisk datterunivers eller GTRCM-GEN.** Iben/Hedda har prioritet på sine forløperresultater.
+
+## 26. oktober — GTRCM H3: fullt kryssarkiv og fysisk matchingtest
+
+[Les den nye helhetsutledningen H3](2026-10-26_gtrcm_helhet_h3_tverrgren_fysikk_og_universgrense.md). 74 branch-HEADs kartlagt; Eira/Mina/Kaja/Tuva/Vera/Teresa/Sigrid/Vilde/Hedda/Iben/Vanja krysslesning, status ONT/REP/DER/DEM/NEG/OPEN for tid, individuasjon, kilde/bevaring, energi/masse, dimensjon, relativitet, kvante og kosmologi. **Nytt presist GR-NEG:** komoverende, timelike, skallfri FLRW-grense kan ikke gå gjennom en varm bounce mens den glatt matcher et fast positiv-M Schwarzschild-vakuum med angitte betingelser. Dette motbeviser ikke mer generelle datteruniversmuligheter. Nyeste UHZ1-reanalyse som Iben fant korrigerer eldre Vanja-kilde. Full GTRCM-GEN er ikke oppnådd.
