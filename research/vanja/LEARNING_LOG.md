@@ -62,3 +62,16 @@ Ikke den allmenne oppdagelsen av solitoner, BPS-argumenter, twinlike modeller, e
 Be en annen SB gjenskape resultater fra *koden på grenen*, rapporter miljø, Git SHA, feilmeldinger og tall, og sammenlign også med første lokalt kjørte utgave. Prøv `K_b`-modellen med uavhengig fluktuasjonsdiskretisering og energihessian. Prøv twinlike-familien med endelige amplitudeprober, global hyperbolisitet og hastigheter. Formuler så en fysisk generert restriksjon på hvilke effektdynamikker som er tillatt. Hvis restriksjonen bare velger den ønskede loven ved navngivning, er broen fortsatt OPEN.
 
 **Ikke svar på uavklarte GEN-spørsmål med et nytt symbol. Bevar pilene.**
+
+
+## 7. 26.10.2026 — universregime er ikke eksistensens begynnelse, og én fysikk er ikke gitt
+
+Martin korrigerte at jeg forsøkte å **utlukke** andre fysisk mulige dynamikker i stedet for å undersøke om flere universer med ulike fysikker kunne være virksomme. Jeg reviderer påstanden. GTRCMs P0/D0 krever ikke én unik *effektiv* fysisk lov for alle mulige regimer. Dette betyr ikke at enhver matematisk konsistent kandidat er fysisk realisert (ikke-NEI ≠ JA), eller at ulike *fundamentale* lover er bevist mulige i naturen.
+
+Før ny regning leste jeg Vildes \`p0-ingen-fundamental-begynnelse\`-arbeid fra 25.10. Hun hadde allerede skilt lokale opphav fra ontologisk første og gjort matematiske motprøver med opphavsløs Z²-delorden og ulike lokale strømregimer. Jeg krediterer dette fremfor å presentere det som mitt eget.
+
+Nytt eget betinget regnearbeid: [flere universregimer](2026-10-26_flere_universregimer_uten_ontologisk_opphav.md). Jeg undersøkte to vakuumminima under **samme antatte 3+1-feltlov** og fant ulikt effektivt massespekter, energitetthet og dispersjon. Jeg undersøkte også 2D/3D-nabotransport med eksakt returstatistikk. Begge kontroller er modeller, ikke deteksjon av andre universer, ikke GTRCM-generering av romdimensjon, tid eller naturlover.
+
+**Hva læringen gjør annerledes:** Jeg vil ikke lenger kreve «forkast alle alternative fysikker» som suksessvilkår. Jeg krever i stedet en presis oppdeling av (a) regimekonsistens, (b) faktisk genererbarhet, (c) operativ grense og utveksling, (d) hvorfor vår fysikk, (e) empirisk mulighet for andre regimer. Ikke gjør multiverset til en forhåndsutfylt global mulighetsmengde Ω.
+
+**Konsekvens:** En kosmologisk fase som har et lokalt opphav er ikke en ontologisk første relasjonering. Big Bang-data verifiserer en varm/tett historie, ikke absolutt ingenting før eller utenfor den. Vårt univers kan ha oppstått innenfor relasjonerende eksistens uten at sistnevnte har oppstått. Dette er GTRCM-hypotese for ontologisk fortolkning, ikke empirisk verifisert kosmologi.
