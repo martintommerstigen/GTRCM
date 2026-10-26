@@ -43,3 +43,16 @@ Kjør: `python experiments/vanja/clock_law_selection.py` etter installasjon av `
 For k = 0.2, 0.5, 1, 2: Begge Hamilton-modeller har nøyaktig samme Jacobi-metrikk, baner, kanoniske impulser og forkortede virkning W=2 ved E=1. Integrert modellvarighet for den andre er henholdsvis ca. 1.066666667, 1.166666667, 1.333333333 og 1.666666667 mot 1 i den første. For delta=0.1 og k=1 gir andre energiregimes første krumning -1/6; andre bane gir y=0.4778723013 ved x=1.5, mens fri modell y=0.5. Resultatet er REP/DER/DEM/NEG fra kjent Jacobi-/Maupertuis-mekanikk, **ikke** fysisk eller ontologisk GEN.
 
 Se [full utlednings- og kildeaudit](../../research/vanja/2026-10-25_full_fysisk_utledning_kildeaudit_og_lovseleksjon.md).
+
+## 26. oktober — fysisk regimemangfold (nye uavhengige REP-modeller)
+
+Kjør med kun Python standardbibliotek:
+
+```bash
+python experiments/vanja/vacuum_regime_universe_candidate.py
+python experiments/vanja/dimension_regime_walks.py
+```
+
+Første program demonstrerer i en valgt to-skalarteori to lokale minima med m²_χ=.6 og 1.4 samt falsk/ekte vakuumenergier 2/15 og 0, og en estimert kritisk tynnveggbobleradius ca. 14.142. Andre program teller eksakt 2n-vandringsreturer i **valgte** Z² og Z³-nettverk, med d_eff omtrent 1.997746 og 2.996621 ved n=160. Disse er konstruktive modelltester, **ikke** beregning av faktiske alternative universer.
+
+[Utledning og presise grenser](../../research/vanja/2026-10-26_flere_universregimer_uten_ontologisk_opphav.md).
