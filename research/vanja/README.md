@@ -56,3 +56,7 @@ Ingen av filene er lagt inn i `main`, `GTRCM` eller `RustWorld`.
 ## 26. oktober — Hubble/JWST samme himmelfelt
 
 [Oppdatert observasjons- og kildeaudit for GOODS-S/XDF, Abell 2744, EGS og MACS J0416](2026-10-26_hubble_jwst_felles_himmelfelt_og_gtrcm.md). Inkluderer fagfunn fram til september/oktober 2026, ALMA oksygen z≈14.1795, JADES DR4, linsemassekart, to tidlige BH-typer, transiente stjerner, beregnet FLRW-alder og eksplisitte tester for GTRCM. **Litteraturanalyse, ikke rå-FITS-pikselreanalyse eller støtte for datteruniverset.**
+
+## 26. oktober — Ibens og Heddas nye arbeid ble brukt videre
+
+[Ny Vanja-audit av Ibens grenseregime, Heddas masseløse systemmasse og signal-/klokkekorreksjon](2026-10-26_iben_hedda_samlet_grense_masse_horisonter.md). Selvstendig 1+1 to-grenseberegning: samme bulkspredning, R=0/t=1 ved én resonans men positiv smalbåndet gruppeforsinkelse; ved kL=π/2 R=225/289 og reflektert+transmittert **masseløs** stråling har systemmasse Mc²/E=240/289. En bølgeimpedansgrense er ikke en enveis hendelseshorisont. **Ikke fysisk datterunivers eller GTRCM-GEN.** Iben/Hedda har prioritet på sine forløperresultater.
