@@ -64,3 +64,7 @@ Ingen av filene er lagt inn i `main`, `GTRCM` eller `RustWorld`.
 ## 26. oktober — GTRCM H3: fullt kryssarkiv og fysisk matchingtest
 
 [Les den nye helhetsutledningen H3](2026-10-26_gtrcm_helhet_h3_tverrgren_fysikk_og_universgrense.md). 74 branch-HEADs kartlagt; Eira/Mina/Kaja/Tuva/Vera/Teresa/Sigrid/Vilde/Hedda/Iben/Vanja krysslesning, status ONT/REP/DER/DEM/NEG/OPEN for tid, individuasjon, kilde/bevaring, energi/masse, dimensjon, relativitet, kvante og kosmologi. **Nytt presist GR-NEG:** komoverende, timelike, skallfri FLRW-grense kan ikke gå gjennom en varm bounce mens den glatt matcher et fast positiv-M Schwarzschild-vakuum med angitte betingelser. Dette motbeviser ikke mer generelle datteruniversmuligheter. Nyeste UHZ1-reanalyse som Iben fant korrigerer eldre Vanja-kilde. Full GTRCM-GEN er ikke oppnådd.
+
+## 26. oktober — H4: to effektive fysikker og en dynamisk grense fra én valgt action
+
+[H4 full kryssgrenrapport og videreføring av Iben/Hedda/Kaja/Sigrid/Tuva/Vilde/Eira](2026-10-26_h4_en_virkning_to_regimer_dynamisk_grense.md). Denne gangen gir én flat 1+1 **antatt** to-feltvirkning to forskjellige masse-vakuumer (m²χ=.6,1.4), en eksakt kink σ=2√2/3, frekvensspredning og **ikke-lineær energibevarende grense-rekyl**. Tre uavhengige gitteroppløsninger. Iben H1 og Kaja gir også eksakt betinget minimumsbudsjett ε=.35 PER prosess for å gjøre Ibens ulike binærkjeder robust likestilte gjennom samvirke; dette krever endret overgangsdynamikk. **NEG:** Ingen ny kausal horisont, ny fysisk lov, masse-/GR-/kvante- eller universfødsel utledet fra P0/D0.
