@@ -67,6 +67,19 @@ def survival(n,B,r):
     return sum((F(comb(n,k))*r**k*(1-r)**(n-k)
                 for k in range(min(n,B)+1)),F(0))
 
+def survival_dp(n,B,r):
+    """Independent finite-resource dynamic-program recurrence; no binomial coefficients."""
+    v=[F(0)]*(B+1)
+    v[0]=F(1)
+    for _ in range(n):
+        nxt=[F(0)]*(B+1)
+        for b in range(B+1):
+            nxt[b]+=v[b]*(1-r)
+            if b<B:
+                nxt[b+1]+=v[b]*r
+        v=nxt
+    return sum(v,F(0))
+
 def bern_kl(p,q):
     a,b=float(p),float(q)
     return a*log(a/b)+(1-a)*log((1-a)/(1-b))
@@ -81,6 +94,10 @@ def main():
             result['repair_probability']=str(h)
             result['survival_B3_N10']=float(survival(10,3,h))
             cases.append(result)
+    # An independent finite-state recursion confirms the closed binomial survival law.
+    for c in (F(0),F(2,25),F(1,10)):
+        repair=u+v-2*c
+        assert survival_dp(10,3,repair)==survival(10,3,repair)
     for w,stay in ((F(1,2),F(11,20)),(F(4,7),F(3,5))):
         expected=None
         for c in (F(0),F(2,25),F(1,10)):
