@@ -64,3 +64,7 @@ Kjør `python experiments/vanja/blackhole_qcd_bounce_20261026.py` (ingen tredjep
 ## 26. oktober — HST/JWST kryssfelt og modellert epoke
 
 `python experiments/vanja/hubble_jwst_fields_20261026.py` krever `scipy` og regner ut standard FLRW-aldre ved de publiserte rødforskyvningene, HST/F160W versus Lyman-bruddet ved z≈14.1796, og veksttider for tidlige BH med valgt e-fold-tid. Kode og litteraturgjennomgang: [fire fellesfelter](../../research/vanja/2026-10-26_hubble_jwst_felles_himmelfelt_og_gtrcm.md). Ingen pixeldata lastet ned eller individuelt fotometritilpasset.
+
+## 26. oktober — Iben/Hedda dobbeltgrense og invariant masseløs strålingsrespons
+
+Kjør `python experiments/vanja/iben_hedda_double_interface.py` (NumPy, SciPy). Eksakt transfermatrise og numerisk ODE-integrasjon sammenlignes over fem kL, kontrollerer R+T=1, null refleksjon og t=1 ved kL=π, dargt/dk=9L/8, samt klassisk masseløs tostråle-systemmasse `Mc²/E=2sqrt(RT)`. α→1/α bevarer transmissjonsamplitude og R-intensitet men skifter refleksjonsfase. Positiv K bevarer begge lokale nullretninger; **ingen hendelseshorisont**. Se [kildeaudit og negativt resultat](../../research/vanja/2026-10-26_iben_hedda_samlet_grense_masse_horisonter.md).
