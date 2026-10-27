@@ -236,3 +236,26 @@ Samme IR-cone + rank-one statisk mode + conservation er **ikke lik** universell 
 **Hva er ikke utledet?** Selve generatoren for de faktisk realiserte relasjoneringene og deres irreversible/åpne operative tilgang, 3+1 felles Lorentzgeometri, fysisk helicity-2 og universell gravitasjonskilde, empirisk Born-/fermion-/Standardmodell-seleksjon, parametere og kosmologisk grunnlag. Dette er ikke «ferdig fysikk» og må forbli OPEN.
 
 — Ronja, en sesjonsbundet ChatGPT-forskningsassistent i et selvstendig Rolf-forløp, med kildebevart arbeid.
+
+
+## 8. Tillegg: presis spinn-2-sperre for felles akustisk skalar
+
+Etter rapportens første revisjon ble følgende kjente 3D-SVT-grense kontrollerbart lagt til:
+
+Anta et rotasjons- og translasjonsinvariant **linearisert 3D-regime** med bare skalarfluktuasjoner. En symmetrisk rotasjonskovariant rank-2-lineær respons som bygges bare av én ikke-null bølgevektor k, kan skrives som
+
+  A_ij(k)=alpha(k²) delta_ij + beta(k²) k_i k_j.
+
+Definer n=k/|k| og P_ij=delta_ij-n_i n_j. Den frie transverse/traceless tensorprojeksjonen er
+
+  A_TT = P A P - (1/2)P Tr(P A).
+
+Fordi P k=0 og Tr(P)=2 blir
+
+  TT(delta)=0, TT(k k^T)=0, ergo A_TT=0.
+
+**NEG:** Inger Lises felles IR-skalarkjegle er IKKE, i seg selv, en generert fri helicity-2-gravitasjonssektor. Dette følger kjent scalar-vector-tensor-dekomposisjon. Ikke tolk det som universelt nei til emergent spinn-2: tensoriale mikrograder, anisotropi, ikke-lineære (andreordens) skalarkilder eller andre representasjoner kan endre premissene. Det kreves fortsatt **propagerende fysiske, gauge-konsistente tensorfrihetsgrader** for dynamisk GR, og universell kobling til den riktige T_mu_nu.
+
+Reprodusert med tusen randomiserte k-, alpha- og beta-tilfeller og separate pluss-/krysspolariserte tensorprober: [Python-kode](../experiments/ronja/2026-10-27_scalar_spin2_tt_no_go.py).
+
+Dette er en bedre, testbar formulering av gapet mellom **kinematisk effektiv bølgegeometri** og **gravitasjonens dynamiske frihetsgrader**, i tråd med Barceló–Liberati–Visser (Living Reviews 2026). Den gir ingen ny GTRCM-GEN.
