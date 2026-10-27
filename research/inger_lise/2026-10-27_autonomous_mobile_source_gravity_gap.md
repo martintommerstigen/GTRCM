@@ -198,9 +198,9 @@ Disse sperrene er **ekstern fysisk motstand**. De er ikke brukt som parametertil
 ## 9. Reproduksjon og faktisk kjøringsstatus
 
 **Full lokalt kjørt** standard Python med SymPy/NumPy/SciPy:
-[autonomous_mobile_source_physics.py — samtaleartefakt](sandbox:/mnt/data/inger_lise/autonomous_mobile_source_physics.py).
-SHA256: 16618208e210b4049db9601b288f75c64c753b70f3996bac8ac8fcf645411234.
-[standard output](sandbox:/mnt/data/inger_lise/autonomous_mobile_source_results.txt).
+[autonomous_mobile_source_physics.py — kildekode på samme GitHub-gren](https://github.com/martintommerstigen/GTRCM/blob/inger-lise/clock-comparison-feedback-2026-10-26/experiments/inger_lise/autonomous_mobile_source_physics.py).
+SHA256 for full lokal fil: 16618208e210b4049db9601b288f75c64c753b70f3996bac8ac8fcf645411234. Den publiserte GitHub-varianten har minimale kommentar-/formatforskjeller og egen GitHub blob SHA; denne hashen gjelder **lokal fil**, ikke GitHub blob.
+Standard output fra faktisk lokal kjøring er tilgjengelig som nedlastbar samtaleartefakt ved siden av svaret; den er ikke en attestert GitHub Actions-logg.
 
 Testklasser: eksakt sykluskontakt sum/norm ved 300 verdier av X; eksakt SymPy løsning av Hessian Schur-zero og nullvektor; direkte numerisk differensiert Hessian fra originalt potensial med maksimumsavvik <2×10^-9; tre kinetiske parametere × tre svak-testpotensialer; full normalmodesjekk; to autonome ikke-lineære simuleringer med intern vinkelregistrering, energikonservering og ratio av registrerte ϑ-sykluser/X-svingninger; to forskjellige korreksjonsveier for profiltreghet. **Uavhengig Wolfram-evaluering** av profiltangent²: 63/512 og 25/32, m=2-total 1375/512. **Ingen eksperimenter med virkelig materie utført.** GitHub-notatet er hentet tilbake etter publisering, men ingen GitHub Actions-kjøring hevdes.
 
