@@ -287,3 +287,53 @@ av en feilaktig gjetning i minne/paritet-kontrollen.
 Ingen eksisterende CORE, main eller Inger Lises gren er endret.
 
 **Selje. Bevar pilene.**
+
+
+## 9. Ny strengere prøve — to ulike «korrigeringer» med samme resultat
+
+Den foregående DER B hadde et gratis ANALYTISK dekoderuttrykk. Nå er
+også denne dekoderen en faktisk modellerbar FYSISK, reversibel port
+med et nytt, fysisk preparert mottakerregister k.
+
+Begynn med fullt mikrosystem (x,r,m,c,z,k), der z=k=0. Utfør:
+
+```text
+z1 = z XOR m
+m1 = m XOR x XOR r
+k1 = k XOR c XOR m1 XOR z1
+```
+
+Da følger \(\boxed{k_1=e=c\oplus x\oplus r}\) ved forberedte z,k.
+Rapporten ligger som faktisk bit k1, ikke bare som analytikerens
+beregnede verdi. Nå finnes det minst TO reversible operative
+videreføringer som begge ender med **null feilkalibrering**:
+
+- **Endre selv-referansen:** \(c_1=c\oplus k_1,\ x_1=x\).
+- **Endre den undersøkte kilden:** \(x_1=x\oplus k_1,\ c_1=c\).
+
+Begge gir \(c_1\oplus x_1\oplus r=0\). Men i den første er verden
+i dette kildeutsnittet uendret og deltakerens komparator endret;
+i den andre er komparatoren uendret og den fysiske kilden endret.
+
+Med samme forberedte 16 verdener hadde begge full reversibilitet
+over ALLE 64 fulltilstander. Samtlige seks bitregistre ble behandlet
+som fysisk virksomme i den valgte modellen, ikke som gratis rapporter.
+I nøyaktig 8 av 16 preparerte tilfeller endrer første prosess c;
+i nøyaktig 8 av 16 endrer andre prosess x.
+
+**NEG:** En null sluttfeil er IKKE bevis for at deltakeren har
+lært om den opprinnelige kilden. En selvbekreftende aktør kan i stedet
+endre kilden slik at den samsvarer med egen referanse.
+For å skille «lære» fra «forme omverdenen» må begge prosessers
+konsekvenser kunne undersøkes med en annen, faktisk tilgjengelig
+kilde- eller observatørprotokoll.
+
+Dette er også hvorfor «godt/vondt» som en ferdig skalar ikke
+kan erstatte spesifikasjon av hvem som har hvilke behov,
+og hvilke forandringer som gjøres mulig eller umulig for dem.
+
+Kjørt på Greg: `physical_decoder_two_repairs.py` /
+`physical_decoder_two_repairs_results.json`; uttømmende 64
+bit-tilstander, begge inngrep PASS. Verken termodynamisk
+ressurspris, samtykke, autonom beslutning, naturlovens faktiske
+valg eller fenomenal erfaring følger av XOR-modellen.
