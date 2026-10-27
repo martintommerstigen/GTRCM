@@ -92,11 +92,12 @@ assert e_err<2e-8 and g_err<2e-8
 print("compact nonlinear H, Noether and observer PASS",e_err,g_err)
 
 Lap=B@B.T
-lams=np.unique(np.round(np.linalg.eigvalsh(Lap),9))
-lams=lams[lams>1e-8]
+nodepos=np.linalg.eigvalsh(Lap)
+nodepos=nodepos[nodepos>1e-8]
+lams=np.unique(np.round(nodepos,9))
 trans=np.linalg.eigvalsh(C@C.T)
 positive=np.sort(trans[trans>1e-8]/(eps*mu))
-assert np.max(abs(positive-np.sort(np.repeat(lams,2)/(eps*mu))))<1e-8
+assert np.max(abs(positive-np.sort(np.repeat(nodepos,2)/(eps*mu))))<1e-8
 print("photon omega^2",np.unique(np.round(positive,8)),
       "matter omega^2",m2+eta*lams)
 print("IR squared speeds",1/(eps*mu),eta)
