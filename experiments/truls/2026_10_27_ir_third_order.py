@@ -5,7 +5,7 @@ Independent finite-matrix REP/DER/DEM/NEG, 2026-10-27.
 No GTRCM physical GEN is claimed. The graph, M, T, wave parameter,
 linearization and effective eigenvalue equation are ASSUMED.
 
-Reproduce with: python /mnt/data/truls_gtrcm_ir_tredjeorden.py
+Reproduce from the repository root: python experiments/truls/2026_10_27_ir_third_order.py
 Requires sympy and numpy. This preserved source is published on Truls' research branch; not CORE.
 """
 from __future__ import annotations
