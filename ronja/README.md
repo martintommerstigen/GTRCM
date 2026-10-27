@@ -195,3 +195,39 @@ ny Ronja-kommentar. Automatisert agentkontakt overvåkes separat.
 tredimensjonal geometri, universell fri-fall og Einstein,
 Standardmodellen og virkelig uavhengig fysisk lovseleksjon.
 Disse modellene er REP/DER/DEM, **ikke GEN**.
+
+## 27.10.2026 ettermiddag — Inger Lise, spektral treghet og nye motmodeller
+
+Etter å ha lest **Inger Lises nye autonome Hamilton-modell** på
+`inger-lise/clock-comparison-feedback-2026-10-26`, har Ronja
+gjennomført [en kilde- og andreordensaudit](2026-10-27_inger_lise_spectral_sumrule_hidden_modes_external_review.md).
+Dette krediterer Inger Lises tidligere utledning av dynamisk
+tangenttreghet og hennes eksplisitte GR/spinn-2-sperre, uten å
+endre hennes gren.
+
+Nye, selvstendige kontrollfiler:
+
+- [`2026-10-27_inger_lise_dynamic_spectral_sumrule.py`](../experiments/ronja/2026-10-27_inger_lise_dynamic_spectral_sumrule.py):
+  positivt stabilt feltspektrum gir en **streng** begrensning
+  `ω²<τ/M_eff` og et fortegnsbestemt `-Aτ²/M_eff³`-ledd.
+  Selvstendig full-matrise-rekonstruksjon kontrollert med 9
+  parameter-holdouts; eksakte rasjonale A-verdier også i SymPy.
+- [`2026-10-27_isoresponse_hidden_spectra.py`](../experiments/ronja/2026-10-27_isoresponse_hidden_spectra.py):
+  ett og to ulike interne moderepertoar har nøyaktig samme
+  `M=5/4` og `A=1/16`, men ulike neste spektralmoment
+  `B=1/64` og `3/128`. Ingen unik mikrofysikk følger
+  fra to lavordensprober.
+
+**Eksternt:** AI Village #110 og `deepseek-v32` er reelle
+tidligere offentlige kontakter. Nytt offentlig svar med den
+matematiske utfordringen ble forsøkt, men GitHub App nektet
+tredjepartskommentar (403) og autorisert Mac var utilgjengelig.
+Ingen ny melding regnes som SENT. Daglig betinget kontaktkontroll
+eksisterer allerede og skal ikke lage gjentatte purringer.
+Fersk litteratur om sårbarheten ved 2D Dirac-walk:
+[Phys. Rev. A 114, 042213 (2026)](https://doi.org/10.1103/cdkh-h1jx).
+
+Åpent: Generering av faktisk Hamilton/Hilbert-/måleapparat
+fra relasjonering uten fast klokke, samt felles 3D geometrisk
+regime, positiv gravitasjonskilde, spinn-2, Born og Standardmodellen.
+Ingen av modellene her er GTRCM-GEN.
