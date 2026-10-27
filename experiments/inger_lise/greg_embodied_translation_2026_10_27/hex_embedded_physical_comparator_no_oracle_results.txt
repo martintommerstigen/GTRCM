@@ -1,0 +1,9 @@
+PASS 512/512 local joint-field-meter-reference-comparator states reversible and N/P-preserving
+PASS with physically prepared r=z=0, actual output z_new equals physically encountered input n0(s), even for UNKNOWN m
+reference_noise=0.00 readout_noise=0.00 mutual_information_at_fixed_input_p034_bit=0.924818705 effective_noise=0.00000
+reference_noise=0.01 readout_noise=0.00 mutual_information_at_fixed_input_p034_bit=0.847054882 effective_noise=0.01000
+reference_noise=0.05 readout_noise=0.05 mutual_information_at_fixed_input_p034_bit=0.498036180 effective_noise=0.09500
+reference_noise=0.10 readout_noise=0.10 mutual_information_at_fixed_input_p034_bit=0.289452315 effective_noise=0.18000
+reference_noise=0.20 readout_noise=0.20 mutual_information_at_fixed_input_p034_bit=0.086024223 effective_noise=0.32000
+reference_noise=0.50 readout_noise=0.00 mutual_information_at_fixed_input_p034_bit=0.000000000 effective_noise=0.50000
+OPEN: who constructs and resets r,z; how stores many successive observed distinctions; how compares physical clocks; NO free external full-state oracle

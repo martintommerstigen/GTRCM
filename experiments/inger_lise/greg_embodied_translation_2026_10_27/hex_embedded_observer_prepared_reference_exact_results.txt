@@ -1,0 +1,9 @@
+PASS exact 256/256 joint field+two-meter-bit states bijective; N,Px,Py conserved for all
+PASS with record reference r=0, current observer pair reveals input n0 with no inverse-oracle
+PREP_NOISE eps=0.00: I(n0;m_new)=0.000000000 bit; I(n0;(m_new,r_new))=0.924818705 bit; bound=0.924818705
+PREP_NOISE eps=0.01: I(n0;m_new)=0.000000000 bit; I(n0;(m_new,r_new))=0.847054882 bit; bound=0.847054882
+PREP_NOISE eps=0.05: I(n0;m_new)=0.000000000 bit; I(n0;(m_new,r_new))=0.652915757 bit; bound=0.652915757
+PREP_NOISE eps=0.10: I(n0;m_new)=0.000000000 bit; I(n0;(m_new,r_new))=0.483199783 bit; bound=0.483199783
+PREP_NOISE eps=0.20: I(n0;m_new)=-0.000000000 bit; I(n0;(m_new,r_new))=0.251314313 bit; bound=0.251314313
+PREP_NOISE eps=0.50: I(n0;m_new)=0.000000000 bit; I(n0;(m_new,r_new))=0.000000000 bit; bound=0.000000000
+RESULT: mere coupling does not guarantee lasting accessible traces, second prepared physical bit can rescue local causal observation
