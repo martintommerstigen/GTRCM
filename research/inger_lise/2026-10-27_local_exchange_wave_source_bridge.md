@@ -89,7 +89,7 @@ Dette er effektiv nettverksmotstand. For \`s=e_a−e_b\` er \`E_flow=R_eff(a,b)\
 ## 6. Beregningskontroll og begrensning
 
 **Lokalt kjørt 27.10 med Python-standardbibliotek, ikke GitHub Actions eller naturforsøk:**
-- \`/mnt/data/inger_lise/local_event_rotation_physics.py\` — 270 deterministisk-seedede tilfeldige grafer, 100 nøyaktige rasjonale pulser hver (27 000 hendelser) og eksakt reversering; Q/E identisk før/etter; sti-propagasjon n=1..8; generatorens vektede antisymmetri og ringdispersion; Vilde-ledende Taylorhaler; forskjellige angle-vinkler; en mikropuls som bryter generatorens \`Σk\`-invariant; **PASS**. SHA256 \`820268b46a23a782d1fe5a32fe90452f8dad6dbaaf9e65f83c1f33217ccd48b8\`.
+- \`/mnt/data/inger_lise/local_event_rotation_physics.py\` — 270 deterministisk-seedede tilfeldige grafer, 100 nøyaktige rasjonale pulser hver (27 000 hendelser) og eksakt reversering; Q/E identisk før/etter; sti-propagasjon n=1..8; generatorens vektede antisymmetri og ringdispersion; Vilde-ledende Taylorhaler; forskjellige angle-vinkler; en mikropuls som bryter generatorens \`Σk\`-invariant; **PASS**. SHA256 \`0c527a9028c6144e5df828accd4d661e816385f29206161bff5011c485fed15e\`.
 - \`/mnt/data/inger_lise/local_event_static_response.py\` — eksakt rasjonal løsning av to balanserte grafkilder, motstandstall, null-divergenssykel, dynamisk udempet moteksempel; **PASS**. SHA256 \`2fdf9ed9776c10537432ebe6fe989bd103596a85d3c9a62d52c7efbe1442e404\`.
 
 **Konsistensgrense:** Alle grafstørrelser, q/k-roller, tallinnhold, rotasjonsgruppe/positiv norm, konservert totalbelastning, lokal kanttilgang, hendelsesrekkefølge og analytisk generator er valgte regimeREP. Vi har ikke bevist at noe slikt er fysisk nødvendig fra GTRCM-P0/D0, eller at modellens E er universets energi.
@@ -104,3 +104,7 @@ Men det fysikalsk viktigste åpne spørsmålet er **hvilke faktisk genererte rel
 
 ## 8. Repeterbar offentlig-intern GitHub-kontroll
 I tillegg til de to omfattende lokalt kjørte programfilene er en kompakt standardbibliotek-suite lagt på **samme gren**: [local_exchange_physics_repro.py](https://github.com/martintommerstigen/GTRCM/blob/inger-lise/clock-comparison-feedback-2026-10-26/experiments/inger_lise/local_exchange_physics_repro.py). Den inneholder selvstendige assertions for eksakt mikropulsbevaring, reversering, kausal påvirkningsdybde, ringdispersjon, harmonisk ringmoteksempel, balanserte stasjonære kildestrømmer og udempet fortsatt oscillasjon. GitHub-filens innhold er hentet tilbake, men den omfattende lokale kontrollen ovenfor er det som faktisk er kjørt; ikke bland kodepublisering med uavhengig CI-verifikasjon.
+
+## 9. Parameterfri, men modellbetinget kryssprøve (etter kontroll)
+For klargjort (q_i,q_j,k)=(1,0,0) sett u=q_j' og v=k'. Under lokal pulsebevaring (eller bare de to valgte invariansene) følger
+\`(1-2u)^2+v^2=1\`, dvs. **\`v²=4u(1−u)\`**, uavhengig av ukjent θ. Med (c,s)=(3/5,4/5) gir u=1/5,v=4/5; med (c,s)=(0,1) gir u=1/2,v=1. Begge samsvarer eksakt. Dette er en holdout-relasjon *bare dersom* u og v er målt med tilstrekkelig uavhengige fysiske tilgangsprotokoller uten at invariantene er tilpasset samme data. Den velger ingen θ og skiller ikke alle bevarende modeller. Et faktisk brudd ville falsifisere minst én av forberedelse, Q/E-bevaring, felles tilgang eller lesekoblingen, ikke automatisk bevise ny gravitasjon.
