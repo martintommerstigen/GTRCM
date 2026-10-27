@@ -1,0 +1,6 @@
+PASS independent NumPy reproduced all 14 GPU Fourier/conservation samples rule 0 max_absolute_cos_error 9.5121609774651e-05
+PASS independent NumPy reproduced all 14 GPU Fourier/conservation samples rule 53 max_absolute_cos_error 4.837597134610405e-05
+PASS independent NumPy reproduced all 14 GPU Fourier/conservation samples rule 61 max_absolute_cos_error 5.754881522079813e-05
+PASS independent NumPy reproduced all 14 GPU Fourier/conservation samples rule 90 max_absolute_cos_error 6.67085168970516e-05
+PASS independent NumPy reproduced all 14 GPU Fourier/conservation samples rule 127 max_absolute_cos_error 6.409086927305907e-05
+PASS independent 5-rule GPU microphysics audit all 70 sample points

@@ -1,0 +1,10 @@
+MICRO_DIFFERING_INPUT_PATTERNS [(13, 13, 22), (22, 22, 13), (41, 50, 41), (50, 41, 50)]
+OUTPUT_CHANNEL 0 EXACT_RESPONSE_DIFFERENCE -(p_2 - p_5)*(p_0*p_1*p_3 - p_0*p_1*p_4 + p_0*p_3*p_4 - p_0*p_3 - p_1*p_3*p_4 + p_1*p_4)
+OUTPUT_CHANNEL 1 EXACT_RESPONSE_DIFFERENCE (p_2 - p_5)*(p_0*p_1*p_3 - p_0*p_1*p_4 + p_0*p_3*p_4 - p_0*p_3 - p_1*p_3*p_4 + p_1*p_4)
+OUTPUT_CHANNEL 2 EXACT_RESPONSE_DIFFERENCE 0
+OUTPUT_CHANNEL 3 EXACT_RESPONSE_DIFFERENCE -(p_2 - p_5)*(p_0*p_1*p_3 - p_0*p_1*p_4 + p_0*p_3*p_4 - p_0*p_3 - p_1*p_3*p_4 + p_1*p_4)
+OUTPUT_CHANNEL 4 EXACT_RESPONSE_DIFFERENCE (p_2 - p_5)*(p_0*p_1*p_3 - p_0*p_1*p_4 + p_0*p_3*p_4 - p_0*p_3 - p_1*p_3*p_4 + p_1*p_4)
+OUTPUT_CHANNEL 5 EXACT_RESPONSE_DIFFERENCE 0
+EXACT_PHYSICAL_PREPARE_RATIONAL {p_0: 3/20, p_1: 13/50, p_2: 37/100, p_3: 12/25, p_4: 59/100, p_5: 7/10}
+EXACT_DIFFERENCE [758307/50000000, -758307/50000000, 0, 758307/50000000, -758307/50000000, 0]
+PASS difference vanishes for uniform p and all its first derivatives, nonzero at 2nd order

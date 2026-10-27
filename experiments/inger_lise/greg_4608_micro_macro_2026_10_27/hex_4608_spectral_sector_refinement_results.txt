@@ -1,0 +1,5 @@
+MICRO_COLLISION_SPECTRAL_CLASSES {'additional_stationary': 2350, 'strict_gap': 2258}
+REPRESENTATIVE_CLASSES
+additional_stationary index 0 nonhydro_eigenvalues [1. 1. 1.]
+strict_gap index 53 nonhydro_eigenvalues [0.93463939 0.69786784 0.76017661]
+PASS independent hydrodynamic projected eigenvalue theorem on 3 unrelated directions, all rules share R.

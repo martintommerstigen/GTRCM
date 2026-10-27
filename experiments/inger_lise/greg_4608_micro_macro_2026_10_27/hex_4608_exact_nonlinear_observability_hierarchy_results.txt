@@ -1,0 +1,11 @@
+MAX_NONLINEAR_PROBE_ORDER 0 DISTINGUISHABLE_MICRO_RULE_CLASSES 1 size_histogram [(4608, 1)] largest_alias_class 4608
+MAX_NONLINEAR_PROBE_ORDER 1 DISTINGUISHABLE_MICRO_RULE_CLASSES 506 size_histogram [(1, 58), (2, 132), (4, 90), (6, 42), (8, 28), (10, 24), (14, 34), (16, 12), (18, 12), (19, 6), (20, 6), (22, 24), (26, 6), (32, 12), (40, 4), (46, 2), (54, 6), (56, 8)] largest_alias_class 56
+MAX_NONLINEAR_PROBE_ORDER 2 DISTINGUISHABLE_MICRO_RULE_CLASSES 4512 size_histogram [(1, 4438), (2, 54), (3, 18), (4, 2)] largest_alias_class 4
+MAX_NONLINEAR_PROBE_ORDER 3 DISTINGUISHABLE_MICRO_RULE_CLASSES 4608 size_histogram [(1, 4608)] largest_alias_class 1
+MAX_NONLINEAR_PROBE_ORDER 4 DISTINGUISHABLE_MICRO_RULE_CLASSES 4608 size_histogram [(1, 4608)] largest_alias_class 1
+MAX_NONLINEAR_PROBE_ORDER 5 DISTINGUISHABLE_MICRO_RULE_CLASSES 4608 size_histogram [(1, 4608)] largest_alias_class 1
+MAX_NONLINEAR_PROBE_ORDER 6 DISTINGUISHABLE_MICRO_RULE_CLASSES 4608 size_histogram [(1, 4608)] largest_alias_class 1
+ALL_DENSITY_LINEAR_ALIASED_PAIRS_MIN_NONLINEAR_DEGREE {2: 5472}
+WITNESSES(rule_a,rule_b,Walsh_subset,output_bit,coeff_a_numerator_over64,coeff_b) {2: (1, 192, 5, 0, 2, -2)}
+PHYSICAL_PREPARATION_SEPARATES 1 192 degree 2 P_input [0.15 0.26 0.37 0.48 0.59 0.7 ] out_response_diff [ 0.01516614 -0.01516614  0.          0.01516614 -0.01516614  0.        ]
+PASS exact Walsh transform and conditional higher-order law discriminability

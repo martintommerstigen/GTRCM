@@ -1,0 +1,17 @@
+PASS all four collision laws produce EXACTLY identical density, N, Px, Py at EVERY measured instant
+THEORETICAL_DIFFUSION_FACTOR_PER_LOCAL_PAIR_MATCHING_ROUND 0.9975923633360985
+MODE_RMS_VS_NO_FIT_MARKOV_EXPECTATION 0.0019925199074686778 MAX 0.004012523034103432
+step 0 observed 1.0 predicted 1.0 error 0.0
+step 40 observed 0.9084778 predicted 0.9080811 error 0.0003967
+step 80 observed 0.8238925 predicted 0.8246113 error -0.0007188
+step 160 observed 0.6796189 predicted 0.6799838 error -0.0003648
+step 240 observed 0.5609907 predicted 0.5607223 error 0.0002684
+step 400 observed 0.37956 predicted 0.3812821 error -0.001722
+step 600 observed 0.2319453 predicted 0.2354342 error -0.0034889
+step 800 observed 0.1431784 predicted 0.145376 error -0.0021976
+step 1000 observed 0.0879897 predicted 0.0897668 error -0.0017771
+step 1200 observed 0.053505 predicted 0.0554293 error -0.0019242
+step 1400 observed 0.0318362 predicted 0.0342265 error -0.0023903
+HAS_NEGATIVE_MODAL_EXCURSIONS False
+FIRST_10 [1.         0.90847784 0.82389245 0.7485498  0.67961893 0.61762859
+ 0.56099068 0.5085802  0.46157194 0.41866138]

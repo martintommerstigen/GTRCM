@@ -1,0 +1,17 @@
+MINIMAL_NONADAPTIVE_SINGLE_MICROSTATE_READOUT_PROBES 11
+SELECTED_FULL_MICRO_PREPARATIONS [9, 18, 11, 13, 19, 21, 25, 26, 27, 45, 41]
+PASS all 4608 laws uniquely decode with only 11 local state preparations
+REMOVE_PREP 9 UNIQUE_LAWS 2304
+REMOVE_PREP 18 UNIQUE_LAWS 2304
+REMOVE_PREP 11 UNIQUE_LAWS 2304
+REMOVE_PREP 13 UNIQUE_LAWS 2304
+REMOVE_PREP 19 UNIQUE_LAWS 2304
+REMOVE_PREP 21 UNIQUE_LAWS 2304
+REMOVE_PREP 25 UNIQUE_LAWS 2304
+REMOVE_PREP 26 UNIQUE_LAWS 2304
+REMOVE_PREP 27 UNIQUE_LAWS 2304
+REMOVE_PREP 45 UNIQUE_LAWS 2304
+REMOVE_PREP 41 UNIQUE_LAWS 2304
+COMBINATORIAL_INFO_LOWER_BOUND 12.169925001442312
+CONDITIONAL_OPTIMALITY_PROOF: For each independent size-2 collision class, at least one state must be probed; for each size-3 class, at least two must be probed to identify all 3! permutations. Here there are seven classes of size 2 and two of size 3, so 7*1+2*2=11 in the worst case.
+OPEN physical reset/preparation/readout costs and endogenous decoding

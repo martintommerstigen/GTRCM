@@ -1,0 +1,2 @@
+PASS joint all-uniform-p linear probing plus independent second-order mixed-channel response separates all 4608 laws
+CONSTRAINT: assumes programmable channel-resolved nonuniform physical preparations and response readouts

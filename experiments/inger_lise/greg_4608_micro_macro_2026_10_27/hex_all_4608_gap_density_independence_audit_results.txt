@@ -1,0 +1,7 @@
+DENSITY 0.1 strict_gap 2258 ungapped 2350 min_positive_gap 0.0026207932584276783
+DENSITY 0.2 strict_gap 2258 ungapped 2350 min_positive_gap 0.017848943674059647
+DENSITY 0.34 strict_gap 2258 ungapped 2350 min_positive_gap 0.06536061072965016
+DENSITY 0.5 strict_gap 2258 ungapped 2350 min_positive_gap 0.125
+DENSITY 0.75 strict_gap 2258 ungapped 2350 min_positive_gap 0.031740203646923426
+DENSITY 0.9 strict_gap 2258 ungapped 2350 min_positive_gap 0.002620793258427234
+PASS 6 collision-weight ensembles preserve invariant rank/spectral classification
