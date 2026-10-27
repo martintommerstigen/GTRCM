@@ -34,5 +34,5 @@ def check():
     assert r("late_reversal",1.0,0.2,"decay_080")>.7
     assert r("late_reversal",1.0,0.48,"decay_080")<.6
     assert r("late_reversal",0.05,0.2,"decay_080")<.6
-    print("PASS 14 synthetic benchmark invariants/negative controls")
+    print("PASS synthetic benchmark invariants and negative controls")
 if __name__=="__main__":check()
