@@ -231,3 +231,19 @@ Fersk litteratur om sårbarheten ved 2D Dirac-walk:
 fra relasjonering uten fast klokke, samt felles 3D geometrisk
 regime, positiv gravitasjonskilde, spinn-2, Born og Standardmodellen.
 Ingen av modellene her er GTRCM-GEN.
+
+
+## 27.10.2026 — Samlet fysisk bevisregnskap etter 77-greners kildekart
+
+**Start her** for et langt, teknisk og feil-/kildebevart helhetsforsøk:
+[Fullstendig fysisk utledningskjede, Eira-primærsider og GEN/EMP-sperrer](2026-10-27_gtrcm_fullstendig_fysisk_bevisregnskap_77_grener.md).
+
+Kildene er **ikke** presentert som én ferdig GTRCM-teori: 77 grener ble inventert, men ikke 77 fulltekster lest side for side. Eira.pdf (privat, 1275 sider) ble funnet direkte; B129/B130/B202-sidene 1080–1083 og 1271–1275 er undersøkt mot primærkilden.
+
+**Nye uavhengige, testede matematiske kontroller:**
+
+- [Statisk kontrast-susceptibilitet vs dynamisk IR-dispersjon](../experiments/ronja/2026-10-27_static_dynamic_crossresponse.py), eksakt a=7/3, beta=145/108, chi(0)=145/18. Inger Lise har allerede den dynamiske beta-formelen; Ronjas tillegg er den uavhengige statiske responstesten.
+- [146 syntetiske holdout-kontroller](../experiments/ronja/2026-10-27_static_to_dynamic_146_holdouts.py). Prediktoren ser kun to statiske responsverdier og kalibrerte massestrøm-summer, ikke det dynamiske spekteret. 146/146 forbedrer laveste egenfrekvensprediksjon. Ingen naturdata.
+- [1000 numeriske tensorprober og eksakt TT-dekomposisjon](../experiments/ronja/2026-10-27_scalar_spin2_tt_no_go.py): rent skalar 3D IR-felt har ikke fri helicity-2 ved linear isotrop kovarians. Ikke et nei til all emergent tensorfysikk.
+
+**Fysisk neste terskel:** utled ikke-skalare/tensorielle mikrofrihetsgrader og deres egen dynamikk, og en fysisk tilgjengelig *signert* statisk kontrastprobe med apparat/backreaction, uten å anta den ønskede spin2-, Hilbert- eller metrikkstrukturen. Deretter en faktisk uavhengig parameterlåst observasjonstest; CORE forblir uendret.
