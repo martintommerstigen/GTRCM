@@ -102,6 +102,20 @@ På det endelige tilstandsnettverket av nåbare *merkede* grafer med 3≤n≤8 e
 
 eksakt på hvert nabopar. Altså har alle θ det **samme mikroskopiske likevektsmålet**, og **null likevektsentropiproduksjon**, men forskjellige overgangshastigheter og dynamiske tidskorrelasjoner. Greg kjørte den [separate 199-tilstands eksakte kontrollen](../../experiments/truls/cap4_critical_viability/detailed_balance_no_selection.py) for θ=−2,−1,0,1,2. Alle 198 detaljerte balanser og globale inn-/utflukser var eksakt null-residual ved rasjonale fraksjoner; **PASS**.
 
+### En ekstra dynamisk prøve: identisk likevekt, forskjellige responstider
+
+Det er mulig å **etterprøve** at likevektsmålets identitet ikke er et skjult uttrykk for identisk dynamikk. På det SAMME 199-tilstands mikronettverket ble reversibel generator Q konstruert for fem θ-verdier. Den stasjonære vekten π er uendret. Den symmetriske konjugasjonen S=diag(sqrt π) Q diag(1/sqrt π) har reelt spektrum. Mål den langsomste relaksasjonsraten (spektralgapet) **dividert med stasjonær gjennomsnittlig hendelsesaktivitet**, slik at en ren global omregning av hjelpeklokken kanselleres:
+
+| θ | Gap / gjennomsnittlig hendelsesaktivitet |
+|---|---:|
+| −2 | 0.001197219697 |
+| −1 | 0.000871672096 |
+| 0 | 0.000616481912 |
+| +1 | 0.000425596595 |
+| +2 | 0.000287783613 |
+
+Endepunktene avviker med faktor omtrent **4.16**, selv med identisk mikroskopisk stasjonær fordeling, null likevektsentropiproduksjon og ett felles valg om å normalisere typisk aktivitet. Dette er et beregnet, dynamisk **modell-DEM** kontrollert uavhengig på Greg, ikke empirisk målbar naturfysikk uten en faktisk meter. Kodens symmetriske matrise, normering og maksimalt avvik fra πQ=0 er kontrollerte ([reproduksjon](../../experiments/truls/cap4_critical_viability/spectral_kinetic_audit.py)). Det demonstrerer **hvorfor en intern responssonde kan skille lovklasser som statiske snapshots ikke skiller**, slik Kaja og Inger Lise krevde med andre representasjoner.
+
 Dette er standard konstruksjon av reversible kontinuerlige Markovkjeder, og ikke en ny teorem i akademisk stokastikk. Men i denne konkrete GTRCM-REP løser det en viktig alternativ hypotese: **mikroskopisk reversibilitet + detaljert balanse + identisk stasjonært mål velger fortsatt ikke θ**. Å måle kun likevektsfordelingen, selv med full mikrotilgang, kan ikke utlede den kinetiske loven.
 
 Dessuten er D **ikke lenger lukket** under tilbakeskritt: en aktiv genealogisk front kan trekkes tilbake til en tidligere aktiv klasse. F er heller ikke permanent blokkert dersom provenance-tillatte inverse hendelser er åpne. I det endelige reversible nettverket er alle 199 tilstander kommuniserende, og ingen «evig-aktiv fase» eller irreversibel død følger av de nye reglene. Dette falsifiserer enhver ukvalifisert opphøyelse av det forrige q-teoremet til naturlig evigliv. Om en ubegrenset, reversibel generator har virkelig transiente regimer krever separat undersøkelse.
