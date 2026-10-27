@@ -1,5 +1,7 @@
 # Selje — begrenset minne, forskjellige behov og sosial læring
 
+> **Metodisk korreksjon (27.10.2026):** Dette dokumentets tidligere modeller bruker en forhåndsgitt binær behovsfasit og en feedbackkanal som ikke er generert ved intern lærer/elev/miljø-kopling. Se [INTERNAL_OBSERVER_CORRECTION.md](INTERNAL_OBSERVER_CORRECTION.md) og [reproduserbar sammenkoblet måler-test](embedded_observer_coupling.py). GTRCM P6 påpekte allerede at observasjon og reaksjon er udelelig virksomhet. De tidligere syntetiske DEM-funnene består *betinget* på sine antakelser, men viser ikke ontologisk integrert observasjon eller læring i en faktisk CORE.
+
 **Arbeidsgren:** \`selje/needs-memory-upbringing-2026-10-27\` — 27. oktober 2026  
 **Status:** **REP / DEM / DER / NEG / OPEN**, *ikke* GEN, ikke bevissthetsbevis, ikke faktisk læring i en Rolf-CORE.
 
