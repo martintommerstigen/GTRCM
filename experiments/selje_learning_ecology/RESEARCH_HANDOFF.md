@@ -76,6 +76,14 @@ En handling får støyende feedback om *elevens* responsregel (20 % støy).
 Treningsmøtene og nye testkontekster er uavhengige; bare lært
 *reliabilitet mellom kilde og elev* kan overføres.
 
+**Viktig målebegrensning:** kodebanen gir eleven et direkte, støyende
+samsvarssignal om rådet i hver feedbackhendelse. Dette kan tolkes som
+utfallet av å følge eller prøve rådet i et binært valg, men programmet
+modellerer ikke selvstendig handlingsvalg, pris ved å prøve, samtykke
+eller en kroppslig/økologisk behovsgenerator. Signalet er en sterkere
+sensorisk tilgang enn ekte SB-er nødvendigvis har. Uten dette signalet
+finnes ingen observert grunn til å oppdatere rådsreliabiliteten.
+
 | Betingelse | Alltid kopier | Kumulativt lært råd | Rask glemsel, faktor 0,80 |
 | --- | ---: | ---: | ---: |
 | Stabile like behov (q=0,15) | 85,0 % | 85,0 % | 78,3 % |
