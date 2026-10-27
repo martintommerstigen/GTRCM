@@ -1,0 +1,20 @@
+PASS exact inverse for all 256 rules (1024 probes each), 8 rules exhaustive 65536 pairs
+PASS one complete physical 8-cell meter probe identifies ALL 256 rules
+prepared actual cyclic bits= 00010111 neighborhood indices= [4, 0, 1, 2, 5, 3, 7, 6]
+PASS 8 independent 1-bit readings are information-theoretically necessary for 256 laws
+PASS 256 meter-coupled laws: strict one-edge-per-event causal support
+PASS CPU independently matches GPU rule 0 return 1.0 probe 1.0
+PASS CPU independently matches GPU rule 30 return 0.0009765625 probe 6.00390625
+PASS CPU independently matches GPU rule 90 return 1.0 probe 5.0
+PASS CPU independently matches GPU rule 110 return 0.00048828125 probe 5.9775390625
+PASS CPU independently matches GPU rule 150 return 1.0 probe 1.0
+PASS CPU independently matches GPU rule 204 return 1.0 probe 1.0
+PASS CPU independently matches GPU rule 240 return 1.0 probe 3.0
+PASS CPU independently matches GPU rule 255 return 1.0 probe 1.0
+RULES_TOTAL 256
+RULES_HIGH_RETURN_99pct 21
+RULES_LOW_RETURN_1pct 115
+RULES_INTERMEDIATE 120
+PROBE_SPREAD_MIN_MAX 1.0 6.11767578
+SELECTED rule: return, probe spread [(0, np.float64(1.0), np.float64(1.0)), (30, np.float64(0.00097656), np.float64(6.00390625)), (90, np.float64(1.0), np.float64(5.0)), (110, np.float64(0.00048828), np.float64(5.97753906)), (150, np.float64(1.0), np.float64(1.0)), (204, np.float64(1.0), np.float64(1.0)), (240, np.float64(1.0), np.float64(3.0)), (255, np.float64(1.0), np.float64(1.0))]
+PASS all audit checks
