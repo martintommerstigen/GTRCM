@@ -1,0 +1,3 @@
+PASS reversible field-meter transition on ALL 128 exact joint local states; N,Px,Py invariant
+PASS meter is both affected by actual incoming n0 and controls active collision
+WARN meter energy, reset cost, preparation, coherent autonomous clock NOT generated

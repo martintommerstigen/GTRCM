@@ -1,0 +1,20 @@
+ACTIVE_METER_FINAL_OCCUPANCY_FRACTION 0.5000033378601074
+ACTIVE_PASSIVE_DENSITY_MODE_RMS_DIFF 0.009868392549142607 MAX 0.019208753099720477
+MODE 0 window 400 omega 0.040077018019610826 axial_c 0.8164423068421153 damping 0.00024158637204763577 rms 0.00046653773113899423 offset 1.5170309791021625e-05
+MODE 0 window 800 omega 0.04007955841983807 axial_c 0.8164940594505757 damping 0.0002502252967489243 rms 0.0008637187508790285 offset -0.00011089595817558568
+MODE 0 window 1400 omega 0.04008637953427893 axial_c 0.8166330180529 damping 0.00025728070991708153 rms 0.0015896994774192673 offset -4.34571087722455e-05
+MODE 1 window 400 omega 0.04007987552521374 axial_c 0.8165005194682422 damping 0.0002645258552528615 rms 0.0003353040326268778 offset 9.596250431108336e-05
+MODE 1 window 800 omega 0.04008405605650031 axial_c 0.8165856845522752 damping 0.00027219037867234533 rms 0.000723376541373538 offset -4.8232970890186906e-05
+MODE 1 window 1400 omega 0.04008938372635304 axial_c 0.8166942189512798 damping 0.0002780248480705823 rms 0.0012633864362536164 offset 2.9383081070936422e-06
+sample 0 passive 1.0 active 1.0 meter_fraction 0.0 meter_correlated_cos_over_initial 0.0
+sample 20 passive 0.6963 active 0.69844 meter_fraction 0.499856 meter_correlated_cos_over_initial 0.0004
+sample 40 passive -0.02622 active -0.02209 meter_fraction 0.499914 meter_correlated_cos_over_initial 0.000174
+sample 80 passive -0.98037 active -0.97755 meter_fraction 0.500157 meter_correlated_cos_over_initial 0.000849
+sample 160 passive 0.95647 active 0.95222 meter_fraction 0.499779 meter_correlated_cos_over_initial 0.000148
+sample 320 passive 0.89693 active 0.89077 meter_fraction 0.500087 meter_correlated_cos_over_initial 0.000691
+sample 480 passive 0.82601 active 0.81679 meter_fraction 0.499799 meter_correlated_cos_over_initial 0.001185
+sample 800 passive 0.65547 active 0.64446 meter_fraction 0.499797 meter_correlated_cos_over_initial -2.2e-05
+sample 1000 passive -0.56092 active -0.54763 meter_fraction 0.499555 meter_correlated_cos_over_initial 1.1e-05
+sample 1200 passive -0.41507 active -0.40412 meter_fraction 0.499891 meter_correlated_cos_over_initial 0.000372
+sample 1400 passive 0.63432 active 0.61511 meter_fraction 0.500003 meter_correlated_cos_over_initial 0.000398
+PASS internal observer physically alters acoustic sector, while N/P remain unchanged

@@ -1,0 +1,3 @@
+MODE_ACTIVE=0 site_bits=4194304 count=8556017 px=-3681 py=3179 exact_reversal_mismatch=0
+MODE_ACTIVE=1 site_bits=4194304 count=8556017 px=-3681 py=3179 exact_reversal_mismatch=0
+PASS coupled physical internal meter, active and passive, sites=4194304 steps=1400 forward_backward=23488102400 time_ms=745.101
