@@ -112,7 +112,7 @@ GTRCM kan ikke løse det ved å definere gravitasjonslading = inertialkoeffisien
 
 ## 6. Reproduserbar DEM og kontrollregnskap
 
-`experiments/inger_lise/connected_relational_modes_2026_10_27.py`, kun Python/NumPy/SciPy, lokalt kjørt og kilde publisert på Inger Lises gren. Resultatloggen er lokal samtaleartefakt.
+[Kjørbar GitHub-kilde](https://github.com/martintommerstigen/GTRCM/blob/inger-lise/clock-comparison-feedback-2026-10-26/experiments/inger_lise/connected_relational_modes_2026_10_27.py) bygger på den lokalt kjørte kontrollen med de samme modellpåstandene (publisert versjon forkortet); lokalkontrollen er kjørt med NumPy/SciPy og eksakte Python-brøker. Github Actions er ikke attestert. Resultatloggen er lokal samtaleartefakt.
 
 - 210 uavhengige deterministisk-seedede *sammenhengende* grafer med 2–8 sektorer og varierte positive `m,t,C`, eksakte `Fraction`-verdier for a,beta og direkte løsing av `C y=f`, plus numeriske generaliserte egenverdier for fire langbølgeregimer: **alle PASS**. I to syntetiske tilfeller var `beta=0` fordi de tilfeldige hastighetsratiene tilfeldigvis var identiske — **ikke** numerisk underløp.
 - To-sektor eksakte brøker, ekstern Wolfram-serie, og gitt k4-formel: **PASS**.
