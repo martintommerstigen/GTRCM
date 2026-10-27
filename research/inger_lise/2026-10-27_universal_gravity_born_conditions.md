@@ -98,6 +98,23 @@ Og for A: `omega_A²=k²−k⁴/12+O(k⁶)`, altså **ikke eksakt Lorentz-spredn
 
 ## 6. Reproduserbare kontroller
 
-[relational_universality_quantum_audit.py](../../experiments/inger_lise/relational_universality_quantum_audit.py) — Python standardbibliotek + SymPy. Testet lokalt: eksakt rank/nullrom av 6-arts prosessgraf (3 frakoblede komponenter → 1 med 2 ekstra forbindelser); elastisk 1+1 på-skall Ward-moteksempel, koblingspresisjon på 5-kants kjede; qubit-projeksjonsregel som ikke er Born; Bell- vs klassisk-mixture- felleskorrelasjon med identiske marginaler; PR-boks med normalisering/ingen signalering og CHSH=4; lokal to-hastigheters grafbølgedispersjon og k⁴-avvik. Dette **kontrollerer modellen**, ikke Weinbergs/Gleasons fulle matematiske teoremer eller eksperimentelle fysikk.
+`relational_universality_quantum_audit.py` — lokalt kjørbar Python/SymPy-kode, levert som egen samtaleartefakt. Opplasting av denne kodefilen til GitHub ble ikke fullført; ikke presenter den som publisert der. Testet lokalt: eksakt rank/nullrom av 6-arts prosessgraf (3 frakoblede komponenter → 1 med 2 ekstra forbindelser); elastisk 1+1 på-skall Ward-moteksempel, koblingspresisjon på 5-kants kjede; qubit-projeksjonsregel som ikke er Born; Bell- vs klassisk-mixture- felleskorrelasjon med identiske marginaler; PR-boks med normalisering/ingen signalering og CHSH=4; lokal to-hastigheters grafbølgedispersjon og k⁴-avvik. Dette **kontrollerer modellen**, ikke Weinbergs/Gleasons fulle matematiske teoremer eller eksperimentelle fysikk.
 
 — Inger Lise
+
+## 7. Uavhengig relativistisk kinematikk-prøve, ny gjennomgang
+
+Det kreves mer enn «lokalitet» og relative klokker for å få *akkurat* Lorentzgeometri. I en allerede valgt homogen lineær 1+1 boostfamilie med en gruppe-/komposisjonslov har vi de mulige transformasjonene:
+
+\[
+\begin{pmatrix}x'\\t'\end{pmatrix}=
+\frac{1}{\sqrt{1-Kv^2}}
+\begin{pmatrix}1&-v\\-Kv&1\end{pmatrix}
+\begin{pmatrix}x\\t\end{pmatrix}.
+\]
+
+Eksakt symbolsk kontroll viser at sammensetningen gir v⊕u=(v+u)/(1+Kvu), og at invariantformen er t²−Kx². For **K>0** er det en endelig invariant hastighet c=1/√K (Lorentz-typen); men **K=0** gir (x−vt,t), Galilei-kinematikk, som også oppfyller komposisjon. En *felles endelig fysisk signalfront* og K>0 må begrunnes gjennom operative interaksjoner før relasjonelle klokker kan påstås å generere Einstein-spesialrelativitet. En dimensjonsløs grafhendelsesdybde er ikke automatisk klokketid. Dette er kjent Ignatowsky-lignende kinematikk, brukt som betinget kontroll og ikke en ny utledning. Lokalt kjørte SymPy-tester passerer for begge familier.
+
+### Metodisk slutning
+
+Både universell helicity-2-kobling og Gleason/Born er eksempler på **konsistens på tvers av realiserbare prøvekontekster**, men bare etter at to helt ulike matematisk-fysiske strukturer er valgt. Å gi felles navn «relasjonell konsistens» kan ikke erstatte den uavhengige genereringen av Hilbert-effekter, realistisk spinn-2 og Lorentzstruktur. Eiras B130 må følges: gjenbruk ikke forutsatt fasit som dynamisk prediksjon.
