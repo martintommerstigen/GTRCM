@@ -1,0 +1,8 @@
+PASS physical meter changes following event: Counter({4: 70, 3: 56, 5: 56, 2: 28, 6: 28, 1: 8, 7: 8, 0: 1, 8: 1})
+PASS mean 4 cells changed on second event across all 256 laws
+PASS present two-layer trace is necessary for deterministic Markov closure
+SIZE 8 high 26 low 0 intermediate 230 rule30 0.07763672 rule110 0.09228516 rule240 1.0
+SIZE 12 high 21 low 115 intermediate 120 rule30 0.00097656 rule110 0.00048828 rule240 1.0
+SIZE 16 high 16 low 157 intermediate 83 rule30 0.0 rule110 0.0 rule240 1.0
+SIZE 20 high 8 low 169 intermediate 79 rule30 0.0 rule110 0.0 rule240 0.0
+PASS size and capacity audit
