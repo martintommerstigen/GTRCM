@@ -1,0 +1,4 @@
+PASS inverse for 32768 random complete system–meter–archives–token events
+PASS fully local 5-tour token co-locates distinct 32-bit traces for all 256 rules; prep 53 143 feedback_bit1_laws 128
+PASS fully local 5-tour token co-locates distinct 32-bit traces for all 256 rules; prep 86 147 feedback_bit1_laws 128
+PASS physical token fifth-tour collection; sixth-tour actual controlled backreaction

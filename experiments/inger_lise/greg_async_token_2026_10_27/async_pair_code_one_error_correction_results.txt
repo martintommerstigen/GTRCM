@@ -1,0 +1,3 @@
+PASS full single-bit correction: 16384 of 16384
+minimum Hamming distance 4 pairs distance4 1
+PASS 32/32 single preparation flips destroy perfect injectivity

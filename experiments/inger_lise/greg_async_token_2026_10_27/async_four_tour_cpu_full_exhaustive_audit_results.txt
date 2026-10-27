@@ -1,0 +1,5 @@
+PASS independent CPU EXACTLY matches 65536 GPU prep counts
+PASS winning physical initial preparations [(53, 143), (86, 147)]
+PASS max distinguishable 256, only 2 of 65536
+MIN 75 MEAN 233.11378479003906 CPU_seconds 2.1283582460000616
+PASS physical four-layer memory/tour-token exact inverse, 51200 random events
