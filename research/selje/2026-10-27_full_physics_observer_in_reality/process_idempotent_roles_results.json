@@ -1,0 +1,44 @@
+{
+  "model": "T3 transformation semigroup, effective states and composition imported",
+  "source_generators": [
+    [
+      1,
+      2,
+      0
+    ],
+    [
+      1,
+      0,
+      2
+    ],
+    [
+      0,
+      1,
+      1
+    ]
+  ],
+  "number_composed_processes": 27,
+  "number_idempotent_local_identity_roles": 10,
+  "idempotents_by_image_size": {
+    "2": 6,
+    "1": 3,
+    "3": 1
+  },
+  "all_100_homsets_formula": "card Hom(e,f)=rank(f)**rank(e)",
+  "category_associative_and_all_1000_compositions_checked": true,
+  "full_9_state_reversible_completion_of_rank2_projection": true,
+  "prepared_reversible_lift": "(x,0) -> (q(x),x); lost source distinction moves to physical reservoir",
+  "status": [
+    "REP",
+    "DER",
+    "DEM",
+    "NEG",
+    "OPEN"
+  ],
+  "limits": [
+    "Original 3-state set is an imported representation, NOT ontically generated relata.",
+    "Mathematical idempotents are not human subjects nor phenomenality.",
+    "Karoubi envelope is established mathematics, not new category-theory priority.",
+    "Physical ancilla needs preparation; arbitrary permutation completion not actual nature."
+  ]
+}
