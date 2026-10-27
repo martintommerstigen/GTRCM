@@ -215,6 +215,12 @@ Dette er en **skjermet** statisk respons ved valgbart u, mens fysisk FRYST q=0 h
 
 Ikke bruk denne screening-formelen som om den var et resultat om dynamisk kompleks-amplitude-vakuum i §5: det er forskjellige fysiske regimer med forskjellige variabler.
 
+### 7a. Uavhengig kilde/energi-moteksempel i DEN SAMME dynamikken
+
+Bevar eksakt de samme to Gauss-ladningene q_a=+1 og q_b=−1 (alle andre q=0), og det samme løste elektriske feltet E=−B^T(BB^T)^+q, altså G=q+BE=0 i begge tilfeller. Velg bare forskjellig aktuell, ladet materiekonfigurasjon ved node a: z_a=r, p_a=i/r og ved node b: z_b=1, p_b=−i. Dette gir identisk q uansett r>0. Resten z=p=0, A=0, registrator X=P=0. Hele kompakte Hamiltonfunksjonen fra §1 er brukt, uten å endre parametere eller feltbegrensning.
+
+Ved r=1 ble full H=**6.54440813362382**, og ved r=2 ble H=**15.94440813362382**, mens elektrisk kildevektor, total kilde, elektrisk felt og elektrisk feltenergi **0.09440813362381989** var identiske. Ved r=3 var H=36.69996368917938. Dermed er gauge-ladningen ikke identisk med total energi selv innen én og samme mikrodynamikk. Dette er IKKE et uavhengig målt inertialmasse-resultat eller et motbevis mot det fysiske ekvivalensprinsippet i GR: modellen inneholder ikke en GR-metrikk eller selvstendig test av gravitasjonell kilde. Det er en presis kilde/energi-advarsel i den konkrete representasjonen, i tråd med Vanjas og Sigrids tidligere uavhengige negative tester.
+
 ## 8. Observerinkludert DEM — faktisk kjøring og krysskontroll
 
 Programmer kjørt i samtalens kontrollerte Python-miljø (NumPy/SciPy), med det samme eksplisitte 3D-komplekset, L=3:
