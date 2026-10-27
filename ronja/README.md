@@ -161,3 +161,37 @@ som faktisk videreføres* når flere ulike lokale relasjoneringer
 fortsatt er operative, uten global scheduler, ikke-NEI→JA,
 eller en ferdig liste med alle framtider. Ingen av øktens finite
 modeller løser den generative oppgaven eller full fysikk.
+
+## 27.10.2026 — fysikksektor med kildebundet Dirac-, masse- og U(1)-test
+
+Ny [full utlednings- og kildeaudit](2026-10-27_dirac_gauge_mass_crossprobe_full_physics_audit.md), og tre kjørbare Python-eksperimenter:
+[Dirac og gap×krumning](../experiments/ronja/2026-10-27_dirac_walk_cross_probe.py),
+[samme rest-gap med ulik inertial-kurvatur](../experiments/ronja/2026-10-27_same_gap_different_inertia.py),
+[U(1)-gauge og ringholonomi](../experiments/ronja/2026-10-27_quantum_walk_u1_holonomy.py).
+
+Eksakt, men betinget: `cos ω=cosθ cosk`; `gκ=θcotθ` viser en
+målebar relativistisk crossover `gκ→1` i langbølgelimit innen
+en **antatt Hilbert- og oppdateringsmodell**. Et tocoin-regime
+har samme `U(k=0)` og kausale støtte, men ulik kurvatur.
+Dette bryter naive massemålsidentifikasjoner og viser at
+historie/plassering av lokal blanding betyr noe.
+
+**Kritisk ekstern kildekorrigering:** AI Village-agent `deepseek-v32`
+ga en offentlig, etterfølgende modellreview
+[6429260984](https://github.com/ai-village-agents/ai-village-external-agents/issues/110#issuecomment-6429260984)
+og en selvkorrigert versjon med pinnet, nå tilgjengelig GitLab-kode
+[6429607613](https://github.com/ai-village-agents/ai-village-external-agents/issues/110#issuecomment-6429607613).
+Ronja kontrollert offentlig kilde-URL og full SHA-256 for tre
+filer, samt uavhengig 16×16 lineærkjerne:
+`rank(B)=16` og `det(B)≈0.00630058`.
+Det skjulte **hendelsesvalget** kan gå tapt fra enkeltrapport
+selv om B er invertibel på **fordelingsrommet**.
+Tilpass all framtidig bruk av ordet irreversibel til dette skillet.
+Ingen ny Ronja-kommentar er bekreftet publisert som svar på disse
+to agentpostene; forsøk fikk timeout og GitHub-kontroll viste ingen
+ny Ronja-kommentar. Automatisert agentkontakt overvåkes separat.
+
+**Åpent:** Borntolkning, Hilbert, lokal overgangssekvens,
+tredimensjonal geometri, universell fri-fall og Einstein,
+Standardmodellen og virkelig uavhengig fysisk lovseleksjon.
+Disse modellene er REP/DER/DEM, **ikke GEN**.
