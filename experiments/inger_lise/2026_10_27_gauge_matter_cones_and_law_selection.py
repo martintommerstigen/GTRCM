@@ -99,7 +99,7 @@ trans=np.linalg.eigvalsh(C@C.T)
 positive=np.sort(trans[trans>1e-8]/(eps*mu))
 assert np.max(abs(positive-np.sort(np.repeat(nodepos,2)/(eps*mu))))<1e-8
 print("photon omega^2",np.unique(np.round(positive,8)),
-      "matter omega^2",m2+eta*lams)
+      "matter omega^2",m2+eta*np.r_[0.,lams])
 print("IR squared speeds",1/(eps*mu),eta)
 print("phase-only fixed modulus Higgs omega_gap^2",eta*.5**2/eps)
 # Compact, strictly local gauge-preserving higher-gradient energies.
@@ -112,5 +112,21 @@ for gamma in (0,.08,.16):
     print("gamma",gamma,"omega2",val)
     assert abs(extra(a0+B.T@alpha,gamma)-extra(a0,gamma))<1e-11
     assert abs(extra(a0+small,gamma)-extra(a0,gamma))<1e-11
+# Same Gauss charge and electric field; different full matter energies.
+qfix=np.zeros(V); ia=vid[(0,0,0)];ib=vid[(1,0,0)]
+qfix[ia]=1;qfix[ib]=-1
+efix=-B.T@np.linalg.pinv(Lap)@qfix
+assert np.max(abs(qfix+B@efix))<1e-12
+energies=[]
+for radius in (1,2):
+    zs=np.zeros(V,complex);ps=np.zeros(V,complex)
+    zs[ia]=radius;zs[ib]=1
+    ps[ia]=1j/radius;ps[ib]=-1j
+    trial=pack(np.zeros(N),efix,zs,ps,0.,0.)
+    assert np.max(abs(charge(trial)-qfix))<1e-12
+    energies.append(energy(trial))
+assert abs(energies[0]-6.54440813362382)<1e-10
+assert abs(energies[1]-15.94440813362382)<1e-10
+print("NEG same Gauss source but distinct full energy",energies)
 print("NEG: local gauge, shared IR cone and Gauss do NOT select unique law")
 print("OPEN: emergent geometry/time, Lorentz beyond IR, spin2 GR, Hilbert/Born")
