@@ -1,0 +1,17 @@
+q= 2 K= 4 reserve0=>2fronts reserve1=>1front+1record reserve2=>0fronts+2records; order-sensitive if R1; inverse exact.
+q= 3 K= 6 reserve0=>2fronts reserve1=>1front+1record reserve2=>0fronts+2records; order-sensitive if R1; inverse exact.
+q= 4 K= 8 reserve0=>2fronts reserve1=>1front+1record reserve2=>0fronts+2records; order-sensitive if R1; inverse exact.
+q= 5 K=10 reserve0=>2fronts reserve1=>1front+1record reserve2=>0fronts+2records; order-sensitive if R1; inverse exact.
+q= 6 K=12 reserve0=>2fronts reserve1=>1front+1record reserve2=>0fronts+2records; order-sensitive if R1; inverse exact.
+q= 7 K=14 reserve0=>2fronts reserve1=>1front+1record reserve2=>0fronts+2records; order-sensitive if R1; inverse exact.
+q= 8 K=16 reserve0=>2fronts reserve1=>1front+1record reserve2=>0fronts+2records; order-sensitive if R1; inverse exact.
+q= 9 K=18 reserve0=>2fronts reserve1=>1front+1record reserve2=>0fronts+2records; order-sensitive if R1; inverse exact.
+q=10 K=20 reserve0=>2fronts reserve1=>1front+1record reserve2=>0fronts+2records; order-sensitive if R1; inverse exact.
+q=11 K=22 reserve0=>2fronts reserve1=>1front+1record reserve2=>0fronts+2records; order-sensitive if R1; inverse exact.
+q=12 K=24 reserve0=>2fronts reserve1=>1front+1record reserve2=>0fronts+2records; order-sensitive if R1; inverse exact.
+q=13 K=26 reserve0=>2fronts reserve1=>1front+1record reserve2=>0fronts+2records; order-sensitive if R1; inverse exact.
+q=14 K=28 reserve0=>2fronts reserve1=>1front+1record reserve2=>0fronts+2records; order-sensitive if R1; inverse exact.
+q=15 K=30 reserve0=>2fronts reserve1=>1front+1record reserve2=>0fronts+2records; order-sensitive if R1; inverse exact.
+q=16 K=32 reserve0=>2fronts reserve1=>1front+1record reserve2=>0fronts+2records; order-sensitive if R1; inverse exact.
+PASS all q=2..16; both measurement orders; R=0..3; two memories + shared resource; critical survivor regenerates; 120 total cases
+CONSERVATION_SCOPE: eps*(bond_count + reserve) invariant only for chosen sensing contact; q-birth may require additional real fuel/energy.

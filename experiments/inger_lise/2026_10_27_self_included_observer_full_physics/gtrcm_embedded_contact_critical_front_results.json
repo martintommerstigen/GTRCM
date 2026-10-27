@@ -1,0 +1,1000 @@
+{
+  "status": "REP/DER/DEM/NEG; not GEN",
+  "source": "Truls/Vilde q-tree, independent physical contact extension",
+  "general_q": [
+    {
+      "q": 2,
+      "K": 4,
+      "birth_network_n": 6,
+      "preexisting_observer_id": 6,
+      "before_active_cliques": 2,
+      "fronts": [
+        [
+          0,
+          2
+        ],
+        [
+          4,
+          5
+        ]
+      ],
+      "degree_multisets": [
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "saturating_tips": [
+        0,
+        4
+      ],
+      "distance_between_tips": 2,
+      "slack_before_including_observer": 10,
+      "slack_after_two_contacts": 6,
+      "active_after_two_contacts": 0,
+      "energy_counter_before": 13,
+      "energy_counter_after": 13
+    },
+    {
+      "q": 3,
+      "K": 6,
+      "birth_network_n": 8,
+      "preexisting_observer_id": 8,
+      "before_active_cliques": 2,
+      "fronts": [
+        [
+          0,
+          1,
+          3
+        ],
+        [
+          5,
+          6,
+          7
+        ]
+      ],
+      "degree_multisets": [
+        [
+          4,
+          5,
+          3
+        ],
+        [
+          5,
+          4,
+          3
+        ]
+      ],
+      "saturating_tips": [
+        1,
+        5
+      ],
+      "distance_between_tips": 1,
+      "slack_before_including_observer": 18,
+      "slack_after_two_contacts": 14,
+      "active_after_two_contacts": 0,
+      "energy_counter_before": 22,
+      "energy_counter_after": 22
+    },
+    {
+      "q": 4,
+      "K": 8,
+      "birth_network_n": 10,
+      "preexisting_observer_id": 10,
+      "before_active_cliques": 2,
+      "fronts": [
+        [
+          0,
+          1,
+          2,
+          4
+        ],
+        [
+          6,
+          7,
+          8,
+          9
+        ]
+      ],
+      "degree_multisets": [
+        [
+          5,
+          6,
+          7,
+          4
+        ],
+        [
+          7,
+          6,
+          5,
+          4
+        ]
+      ],
+      "saturating_tips": [
+        2,
+        6
+      ],
+      "distance_between_tips": 1,
+      "slack_before_including_observer": 28,
+      "slack_after_two_contacts": 24,
+      "active_after_two_contacts": 0,
+      "energy_counter_before": 34,
+      "energy_counter_after": 34
+    },
+    {
+      "q": 5,
+      "K": 10,
+      "birth_network_n": 12,
+      "preexisting_observer_id": 12,
+      "before_active_cliques": 2,
+      "fronts": [
+        [
+          0,
+          1,
+          2,
+          3,
+          5
+        ],
+        [
+          7,
+          8,
+          9,
+          10,
+          11
+        ]
+      ],
+      "degree_multisets": [
+        [
+          6,
+          7,
+          8,
+          9,
+          5
+        ],
+        [
+          9,
+          8,
+          7,
+          6,
+          5
+        ]
+      ],
+      "saturating_tips": [
+        3,
+        7
+      ],
+      "distance_between_tips": 1,
+      "slack_before_including_observer": 40,
+      "slack_after_two_contacts": 36,
+      "active_after_two_contacts": 0,
+      "energy_counter_before": 49,
+      "energy_counter_after": 49
+    },
+    {
+      "q": 6,
+      "K": 12,
+      "birth_network_n": 14,
+      "preexisting_observer_id": 14,
+      "before_active_cliques": 2,
+      "fronts": [
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          6
+        ],
+        [
+          8,
+          9,
+          10,
+          11,
+          12,
+          13
+        ]
+      ],
+      "degree_multisets": [
+        [
+          7,
+          8,
+          9,
+          10,
+          11,
+          6
+        ],
+        [
+          11,
+          10,
+          9,
+          8,
+          7,
+          6
+        ]
+      ],
+      "saturating_tips": [
+        4,
+        8
+      ],
+      "distance_between_tips": 1,
+      "slack_before_including_observer": 54,
+      "slack_after_two_contacts": 50,
+      "active_after_two_contacts": 0,
+      "energy_counter_before": 67,
+      "energy_counter_after": 67
+    },
+    {
+      "q": 7,
+      "K": 14,
+      "birth_network_n": 16,
+      "preexisting_observer_id": 16,
+      "before_active_cliques": 2,
+      "fronts": [
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          7
+        ],
+        [
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ]
+      ],
+      "degree_multisets": [
+        [
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          7
+        ],
+        [
+          13,
+          12,
+          11,
+          10,
+          9,
+          8,
+          7
+        ]
+      ],
+      "saturating_tips": [
+        5,
+        9
+      ],
+      "distance_between_tips": 1,
+      "slack_before_including_observer": 70,
+      "slack_after_two_contacts": 66,
+      "active_after_two_contacts": 0,
+      "energy_counter_before": 88,
+      "energy_counter_after": 88
+    },
+    {
+      "q": 8,
+      "K": 16,
+      "birth_network_n": 18,
+      "preexisting_observer_id": 18,
+      "before_active_cliques": 2,
+      "fronts": [
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          8
+        ],
+        [
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17
+        ]
+      ],
+      "degree_multisets": [
+        [
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          8
+        ],
+        [
+          15,
+          14,
+          13,
+          12,
+          11,
+          10,
+          9,
+          8
+        ]
+      ],
+      "saturating_tips": [
+        6,
+        10
+      ],
+      "distance_between_tips": 1,
+      "slack_before_including_observer": 88,
+      "slack_after_two_contacts": 84,
+      "active_after_two_contacts": 0,
+      "energy_counter_before": 112,
+      "energy_counter_after": 112
+    },
+    {
+      "q": 9,
+      "K": 18,
+      "birth_network_n": 20,
+      "preexisting_observer_id": 20,
+      "before_active_cliques": 2,
+      "fronts": [
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          9
+        ],
+        [
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19
+        ]
+      ],
+      "degree_multisets": [
+        [
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          9
+        ],
+        [
+          17,
+          16,
+          15,
+          14,
+          13,
+          12,
+          11,
+          10,
+          9
+        ]
+      ],
+      "saturating_tips": [
+        7,
+        11
+      ],
+      "distance_between_tips": 1,
+      "slack_before_including_observer": 108,
+      "slack_after_two_contacts": 104,
+      "active_after_two_contacts": 0,
+      "energy_counter_before": 139,
+      "energy_counter_after": 139
+    },
+    {
+      "q": 10,
+      "K": 20,
+      "birth_network_n": 22,
+      "preexisting_observer_id": 22,
+      "before_active_cliques": 2,
+      "fronts": [
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          10
+        ],
+        [
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21
+        ]
+      ],
+      "degree_multisets": [
+        [
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          10
+        ],
+        [
+          19,
+          18,
+          17,
+          16,
+          15,
+          14,
+          13,
+          12,
+          11,
+          10
+        ]
+      ],
+      "saturating_tips": [
+        8,
+        12
+      ],
+      "distance_between_tips": 1,
+      "slack_before_including_observer": 130,
+      "slack_after_two_contacts": 126,
+      "active_after_two_contacts": 0,
+      "energy_counter_before": 169,
+      "energy_counter_after": 169
+    },
+    {
+      "q": 11,
+      "K": 22,
+      "birth_network_n": 24,
+      "preexisting_observer_id": 24,
+      "before_active_cliques": 2,
+      "fronts": [
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          11
+        ],
+        [
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23
+        ]
+      ],
+      "degree_multisets": [
+        [
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          11
+        ],
+        [
+          21,
+          20,
+          19,
+          18,
+          17,
+          16,
+          15,
+          14,
+          13,
+          12,
+          11
+        ]
+      ],
+      "saturating_tips": [
+        9,
+        13
+      ],
+      "distance_between_tips": 1,
+      "slack_before_including_observer": 154,
+      "slack_after_two_contacts": 150,
+      "active_after_two_contacts": 0,
+      "energy_counter_before": 202,
+      "energy_counter_after": 202
+    },
+    {
+      "q": 12,
+      "K": 24,
+      "birth_network_n": 26,
+      "preexisting_observer_id": 26,
+      "before_active_cliques": 2,
+      "fronts": [
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          12
+        ],
+        [
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25
+        ]
+      ],
+      "degree_multisets": [
+        [
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          12
+        ],
+        [
+          23,
+          22,
+          21,
+          20,
+          19,
+          18,
+          17,
+          16,
+          15,
+          14,
+          13,
+          12
+        ]
+      ],
+      "saturating_tips": [
+        10,
+        14
+      ],
+      "distance_between_tips": 1,
+      "slack_before_including_observer": 180,
+      "slack_after_two_contacts": 176,
+      "active_after_two_contacts": 0,
+      "energy_counter_before": 238,
+      "energy_counter_after": 238
+    },
+    {
+      "q": 13,
+      "K": 26,
+      "birth_network_n": 28,
+      "preexisting_observer_id": 28,
+      "before_active_cliques": 2,
+      "fronts": [
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          13
+        ],
+        [
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27
+        ]
+      ],
+      "degree_multisets": [
+        [
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          13
+        ],
+        [
+          25,
+          24,
+          23,
+          22,
+          21,
+          20,
+          19,
+          18,
+          17,
+          16,
+          15,
+          14,
+          13
+        ]
+      ],
+      "saturating_tips": [
+        11,
+        15
+      ],
+      "distance_between_tips": 1,
+      "slack_before_including_observer": 208,
+      "slack_after_two_contacts": 204,
+      "active_after_two_contacts": 0,
+      "energy_counter_before": 277,
+      "energy_counter_after": 277
+    },
+    {
+      "q": 14,
+      "K": 28,
+      "birth_network_n": 30,
+      "preexisting_observer_id": 30,
+      "before_active_cliques": 2,
+      "fronts": [
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          14
+        ],
+        [
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29
+        ]
+      ],
+      "degree_multisets": [
+        [
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          14
+        ],
+        [
+          27,
+          26,
+          25,
+          24,
+          23,
+          22,
+          21,
+          20,
+          19,
+          18,
+          17,
+          16,
+          15,
+          14
+        ]
+      ],
+      "saturating_tips": [
+        12,
+        16
+      ],
+      "distance_between_tips": 1,
+      "slack_before_including_observer": 238,
+      "slack_after_two_contacts": 234,
+      "active_after_two_contacts": 0,
+      "energy_counter_before": 319,
+      "energy_counter_after": 319
+    },
+    {
+      "q": 15,
+      "K": 30,
+      "birth_network_n": 32,
+      "preexisting_observer_id": 32,
+      "before_active_cliques": 2,
+      "fronts": [
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          15
+        ],
+        [
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31
+        ]
+      ],
+      "degree_multisets": [
+        [
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          15
+        ],
+        [
+          29,
+          28,
+          27,
+          26,
+          25,
+          24,
+          23,
+          22,
+          21,
+          20,
+          19,
+          18,
+          17,
+          16,
+          15
+        ]
+      ],
+      "saturating_tips": [
+        13,
+        17
+      ],
+      "distance_between_tips": 1,
+      "slack_before_including_observer": 270,
+      "slack_after_two_contacts": 266,
+      "active_after_two_contacts": 0,
+      "energy_counter_before": 364,
+      "energy_counter_after": 364
+    },
+    {
+      "q": 16,
+      "K": 32,
+      "birth_network_n": 34,
+      "preexisting_observer_id": 34,
+      "before_active_cliques": 2,
+      "fronts": [
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          16
+        ],
+        [
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33
+        ]
+      ],
+      "degree_multisets": [
+        [
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          16
+        ],
+        [
+          31,
+          30,
+          29,
+          28,
+          27,
+          26,
+          25,
+          24,
+          23,
+          22,
+          21,
+          20,
+          19,
+          18,
+          17,
+          16
+        ]
+      ],
+      "saturating_tips": [
+        14,
+        18
+      ],
+      "distance_between_tips": 1,
+      "slack_before_including_observer": 304,
+      "slack_after_two_contacts": 300,
+      "active_after_two_contacts": 0,
+      "energy_counter_before": 412,
+      "energy_counter_after": 412
+    }
+  ],
+  "q2_all_contact_choices": [
+    {
+      "edge": [
+        0,
+        4
+      ],
+      "initial_tip_degrees": [
+        3,
+        3
+      ],
+      "active_immediately": 0,
+      "frozen_after_at_most_births": 0,
+      "future_states_by_depth": [
+        {
+          "births_after_probe": 0,
+          "worlds": 1,
+          "frozen": 1,
+          "active": 0
+        }
+      ]

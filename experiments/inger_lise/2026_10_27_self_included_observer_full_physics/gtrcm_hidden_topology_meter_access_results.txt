@@ -1,0 +1,12 @@
+q 2 initial_dist 2 first_distance_gt2_after_local_births 2 dist_sequence [2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 8] ACTIVE_H_ALWAYS_SAME=True
+q 3 initial_dist 1 first_distance_gt2_after_local_births 4 dist_sequence [1, 2, 2, 2, 3, 3, 3, 4, 4, 4, 5, 5, 5, 6] ACTIVE_H_ALWAYS_SAME=True
+q 4 initial_dist 1 first_distance_gt2_after_local_births 6 dist_sequence [1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 4, 4, 4, 4] ACTIVE_H_ALWAYS_SAME=True
+q 5 initial_dist 1 first_distance_gt2_after_local_births 8 dist_sequence [1, 1, 1, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 4] ACTIVE_H_ALWAYS_SAME=True
+q 6 initial_dist 1 first_distance_gt2_after_local_births 10 dist_sequence [1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3] ACTIVE_H_ALWAYS_SAME=True
+q 7 initial_dist 1 first_distance_gt2_after_local_births 12 dist_sequence [1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 3, 3] ACTIVE_H_ALWAYS_SAME=True
+q 8 initial_dist 1 first_distance_gt2_after_local_births 14 dist_sequence [1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2] ACTIVE_H_ALWAYS_SAME=True
+q 9 initial_dist 1 first_distance_gt2_after_local_births 16 dist_sequence [1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2] ACTIVE_H_ALWAYS_SAME=True
+q 10 initial_dist 1 first_distance_gt2_after_local_births 18 dist_sequence [1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2] ACTIVE_H_ALWAYS_SAME=True
+q 11 initial_dist 1 first_distance_gt2_after_local_births 20 dist_sequence [1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2] ACTIVE_H_ALWAYS_SAME=True
+q 12 initial_dist 1 first_distance_gt2_after_local_births 22 dist_sequence [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2] ACTIVE_H_ALWAYS_SAME=True
+PASS exact same birth-only active Markov quotient versus different LOCAL MEDIATOR instrument availability

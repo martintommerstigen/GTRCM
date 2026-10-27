@@ -1,0 +1,16 @@
+q 2 uniform relative_birth_rate 1 single 1/2 both 1/4 MC 12326 / 50000
+q 2 port_factorial relative_birth_rate 2 single 1/3 both 1/9 MC 5655 / 50000
+q 3 uniform relative_birth_rate 1 single 1/2 both 1/4 MC 12407 / 50000
+q 3 port_factorial relative_birth_rate 6 single 1/7 both 1/49 MC 1054 / 50000
+q 4 uniform relative_birth_rate 1 single 1/2 both 1/4 MC 12605 / 50000
+q 4 port_factorial relative_birth_rate 24 single 1/25 both 1/625 MC 82 / 50000
+q 5 uniform relative_birth_rate 1 single 1/2 both 1/4 MC 12434 / 50000
+q 5 port_factorial relative_birth_rate 120 single 1/121 both 1/14641 MC 6 / 50000
+q 6 uniform relative_birth_rate 1 single 1/2 both 1/4 MC 2565 / 10000
+q 6 port_factorial relative_birth_rate 720 single 1/721 both 1/519841 MC 1 / 10000
+q 7 uniform relative_birth_rate 1 single 1/2 both 1/4 MC 2556 / 10000
+q 7 port_factorial relative_birth_rate 5040 single 1/5041 both 1/25411681 MC 0 / 10000
+q 8 uniform relative_birth_rate 1 single 1/2 both 1/4 MC 2435 / 10000
+q 8 port_factorial relative_birth_rate 40320 single 1/40321 both 1/1625783041 MC 0 / 10000
+PASS local competing event-rates versus physical endpoint sensor, two-front signal readout, unbiased 6sigma MC
+CAVEAT: meter physically prepositioned to current tips; no adaptive global front tracking; no fundamental poisson/master time claim.

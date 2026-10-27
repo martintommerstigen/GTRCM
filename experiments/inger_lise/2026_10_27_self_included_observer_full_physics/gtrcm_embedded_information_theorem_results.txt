@@ -1,0 +1,9 @@
+PREP uniform entropy_initial 2.0 info_min 4.440892098500626e-16 median 4.440892098500626e-16 info_max 4.440892098500626e-16 nonzero_protocols 0
+PREP prepared entropy_initial -0.0 info_min 0.0 median 0.9248187049730301 info_max 0.9248187049730301 nonzero_protocols 432
+PREP biased entropy_initial 1.3567796494470397 info_min 4.440892098500626e-16 median 0.33158206322136285 info_max 0.33158206322136285 nonzero_protocols 432
+CNOT 0 I_src_mprime 0.9248187049730301 H_initial_meter -0.0
+CNOT 0.05 I_src_mprime 0.6529157566162802 H_initial_meter 0.28639695711595625
+CNOT 0.5 I_src_mprime 2.220446049250313e-16 H_initial_meter 1.0
+REPEATED_CNOT_TO_SAME_RECORD_BIT: first x, second zero; no cumulative free memory
+SWAP_WITH_UNIFORM_INSTRUMENT: old_source_info_in_apparatus 0.9248187049730301 new_source_distribution [0.5, 0.5] source_entropy_gain 0.07518129502696991 full_state_bijection 8
+PASS 1728 exact finite nondemolition physical protocols, + controlled-CNOT, + destructive SWAP countermodel

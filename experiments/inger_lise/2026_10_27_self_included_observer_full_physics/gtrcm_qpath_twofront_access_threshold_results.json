@@ -1,0 +1,142 @@
+{
+  "status": "DER/DEM/NEG conditional graph repertoire",
+  "cases_checked": 615,
+  "inductive_path_power_theorem": true,
+  "rows": [
+    {
+      "q": 2,
+      "critical_capacity_K": 4,
+      "last_accessible_k": 1,
+      "first_inaccessible_k": 2,
+      "distance_at_k0": 2,
+      "distance_at_first_inaccessible": 3,
+      "max_k_verified": 12
+    },
+    {
+      "q": 3,
+      "critical_capacity_K": 6,
+      "last_accessible_k": 3,
+      "first_inaccessible_k": 4,
+      "distance_at_k0": 1,
+      "distance_at_first_inaccessible": 3,
+      "max_k_verified": 16
+    },
+    {
+      "q": 4,
+      "critical_capacity_K": 8,
+      "last_accessible_k": 5,
+      "first_inaccessible_k": 6,
+      "distance_at_k0": 1,
+      "distance_at_first_inaccessible": 3,
+      "max_k_verified": 20
+    },
+    {
+      "q": 5,
+      "critical_capacity_K": 10,
+      "last_accessible_k": 7,
+      "first_inaccessible_k": 8,
+      "distance_at_k0": 1,
+      "distance_at_first_inaccessible": 3,
+      "max_k_verified": 24
+    },
+    {
+      "q": 6,
+      "critical_capacity_K": 12,
+      "last_accessible_k": 9,
+      "first_inaccessible_k": 10,
+      "distance_at_k0": 1,
+      "distance_at_first_inaccessible": 3,
+      "max_k_verified": 28
+    },
+    {
+      "q": 7,
+      "critical_capacity_K": 14,
+      "last_accessible_k": 11,
+      "first_inaccessible_k": 12,
+      "distance_at_k0": 1,
+      "distance_at_first_inaccessible": 3,
+      "max_k_verified": 32
+    },
+    {
+      "q": 8,
+      "critical_capacity_K": 16,
+      "last_accessible_k": 13,
+      "first_inaccessible_k": 14,
+      "distance_at_k0": 1,
+      "distance_at_first_inaccessible": 3,
+      "max_k_verified": 36
+    },
+    {
+      "q": 9,
+      "critical_capacity_K": 18,
+      "last_accessible_k": 15,
+      "first_inaccessible_k": 16,
+      "distance_at_k0": 1,
+      "distance_at_first_inaccessible": 3,
+      "max_k_verified": 40
+    },
+    {
+      "q": 10,
+      "critical_capacity_K": 20,
+      "last_accessible_k": 17,
+      "first_inaccessible_k": 18,
+      "distance_at_k0": 1,
+      "distance_at_first_inaccessible": 3,
+      "max_k_verified": 44
+    },
+    {
+      "q": 11,
+      "critical_capacity_K": 22,
+      "last_accessible_k": 19,
+      "first_inaccessible_k": 20,
+      "distance_at_k0": 1,
+      "distance_at_first_inaccessible": 3,
+      "max_k_verified": 48
+    },
+    {
+      "q": 12,
+      "critical_capacity_K": 24,
+      "last_accessible_k": 21,
+      "first_inaccessible_k": 22,
+      "distance_at_k0": 1,
+      "distance_at_first_inaccessible": 3,
+      "max_k_verified": 52
+    },
+    {
+      "q": 13,
+      "critical_capacity_K": 26,
+      "last_accessible_k": 23,
+      "first_inaccessible_k": 24,
+      "distance_at_k0": 1,
+      "distance_at_first_inaccessible": 3,
+      "max_k_verified": 56
+    },
+    {
+      "q": 14,
+      "critical_capacity_K": 28,
+      "last_accessible_k": 25,
+      "first_inaccessible_k": 26,
+      "distance_at_k0": 1,
+      "distance_at_first_inaccessible": 3,
+      "max_k_verified": 60
+    },
+    {
+      "q": 15,
+      "critical_capacity_K": 30,
+      "last_accessible_k": 27,
+      "first_inaccessible_k": 28,
+      "distance_at_k0": 1,
+      "distance_at_first_inaccessible": 3,
+      "max_k_verified": 64
+    },
+    {
+      "q": 16,
+      "critical_capacity_K": 32,
+      "last_accessible_k": 29,
+      "first_inaccessible_k": 30,
+      "distance_at_k0": 1,
+      "distance_at_first_inaccessible": 3,
+      "max_k_verified": 68
+    }
+  ]
+}

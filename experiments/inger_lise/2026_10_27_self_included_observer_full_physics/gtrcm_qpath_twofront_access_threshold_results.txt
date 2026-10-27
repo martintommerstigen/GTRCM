@@ -1,0 +1,16 @@
+q 2 k_first_no_mediator 2 formula_d=ceil((k+3)/q) exact_q_path_graph_and_tip_degrees_PASS
+q 3 k_first_no_mediator 4 formula_d=ceil((k+3)/q) exact_q_path_graph_and_tip_degrees_PASS
+q 4 k_first_no_mediator 6 formula_d=ceil((k+3)/q) exact_q_path_graph_and_tip_degrees_PASS
+q 5 k_first_no_mediator 8 formula_d=ceil((k+3)/q) exact_q_path_graph_and_tip_degrees_PASS
+q 6 k_first_no_mediator 10 formula_d=ceil((k+3)/q) exact_q_path_graph_and_tip_degrees_PASS
+q 7 k_first_no_mediator 12 formula_d=ceil((k+3)/q) exact_q_path_graph_and_tip_degrees_PASS
+q 8 k_first_no_mediator 14 formula_d=ceil((k+3)/q) exact_q_path_graph_and_tip_degrees_PASS
+q 9 k_first_no_mediator 16 formula_d=ceil((k+3)/q) exact_q_path_graph_and_tip_degrees_PASS
+q 10 k_first_no_mediator 18 formula_d=ceil((k+3)/q) exact_q_path_graph_and_tip_degrees_PASS
+q 11 k_first_no_mediator 20 formula_d=ceil((k+3)/q) exact_q_path_graph_and_tip_degrees_PASS
+q 12 k_first_no_mediator 22 formula_d=ceil((k+3)/q) exact_q_path_graph_and_tip_degrees_PASS
+q 13 k_first_no_mediator 24 formula_d=ceil((k+3)/q) exact_q_path_graph_and_tip_degrees_PASS
+q 14 k_first_no_mediator 26 formula_d=ceil((k+3)/q) exact_q_path_graph_and_tip_degrees_PASS
+q 15 k_first_no_mediator 28 formula_d=ceil((k+3)/q) exact_q_path_graph_and_tip_degrees_PASS
+q 16 k_first_no_mediator 30 formula_d=ceil((k+3)/q) exact_q_path_graph_and_tip_degrees_PASS
+PASS 615 graphs validated independently against explicit P_N^q adjacency, shortest paths, active front capacities and local physical access

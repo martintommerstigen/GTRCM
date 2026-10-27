@@ -1,0 +1,602 @@
+[
+  {
+    "q": 2,
+    "K": 4,
+    "resource_reserve": 0,
+    "number_active_after": 2,
+    "record_LR_order": 0,
+    "record_RL_order": 0,
+    "full_contact_inversion": true,
+    "H_conserved_during_contacts": true
+  },
+  {
+    "q": 2,
+    "K": 4,
+    "resource_reserve": 1,
+    "number_active_after": 1,
+    "record_LR_order": 1,
+    "record_RL_order": 2,
+    "full_contact_inversion": true,
+    "H_conserved_during_contacts": true
+  },
+  {
+    "q": 2,
+    "K": 4,
+    "resource_reserve": 2,
+    "number_active_after": 0,
+    "record_LR_order": 3,
+    "record_RL_order": 3,
+    "full_contact_inversion": true,
+    "H_conserved_during_contacts": true
+  },
+  {
+    "q": 2,
+    "K": 4,
+    "resource_reserve": 3,
+    "number_active_after": 0,
+    "record_LR_order": 3,
+    "record_RL_order": 3,
+    "full_contact_inversion": true,
+    "H_conserved_during_contacts": true
+  },
+  {
+    "q": 3,
+    "K": 6,
+    "resource_reserve": 0,
+    "number_active_after": 2,
+    "record_LR_order": 0,
+    "record_RL_order": 0,
+    "full_contact_inversion": true,
+    "H_conserved_during_contacts": true
+  },
+  {
+    "q": 3,
+    "K": 6,
+    "resource_reserve": 1,
+    "number_active_after": 1,
+    "record_LR_order": 1,
+    "record_RL_order": 2,
+    "full_contact_inversion": true,
+    "H_conserved_during_contacts": true
+  },
+  {
+    "q": 3,
+    "K": 6,
+    "resource_reserve": 2,
+    "number_active_after": 0,
+    "record_LR_order": 3,
+    "record_RL_order": 3,
+    "full_contact_inversion": true,
+    "H_conserved_during_contacts": true
+  },
+  {
+    "q": 3,
+    "K": 6,
+    "resource_reserve": 3,
+    "number_active_after": 0,
+    "record_LR_order": 3,
+    "record_RL_order": 3,
+    "full_contact_inversion": true,
+    "H_conserved_during_contacts": true
+  },
+  {
+    "q": 4,
+    "K": 8,
+    "resource_reserve": 0,
+    "number_active_after": 2,
+    "record_LR_order": 0,
+    "record_RL_order": 0,
+    "full_contact_inversion": true,
+    "H_conserved_during_contacts": true
+  },
+  {
+    "q": 4,
+    "K": 8,
+    "resource_reserve": 1,
+    "number_active_after": 1,
+    "record_LR_order": 1,
+    "record_RL_order": 2,
+    "full_contact_inversion": true,
+    "H_conserved_during_contacts": true
+  },
+  {
+    "q": 4,
+    "K": 8,
+    "resource_reserve": 2,
+    "number_active_after": 0,
+    "record_LR_order": 3,
+    "record_RL_order": 3,
+    "full_contact_inversion": true,
+    "H_conserved_during_contacts": true
+  },
+  {
+    "q": 4,
+    "K": 8,
+    "resource_reserve": 3,
+    "number_active_after": 0,
+    "record_LR_order": 3,
+    "record_RL_order": 3,
+    "full_contact_inversion": true,
+    "H_conserved_during_contacts": true
+  },
+  {
+    "q": 5,
+    "K": 10,
+    "resource_reserve": 0,
+    "number_active_after": 2,
+    "record_LR_order": 0,
+    "record_RL_order": 0,
+    "full_contact_inversion": true,
+    "H_conserved_during_contacts": true
+  },
+  {
+    "q": 5,
+    "K": 10,
+    "resource_reserve": 1,
+    "number_active_after": 1,
+    "record_LR_order": 1,
+    "record_RL_order": 2,
+    "full_contact_inversion": true,
+    "H_conserved_during_contacts": true
+  },
+  {
+    "q": 5,
+    "K": 10,
+    "resource_reserve": 2,
+    "number_active_after": 0,
+    "record_LR_order": 3,
+    "record_RL_order": 3,
+    "full_contact_inversion": true,
+    "H_conserved_during_contacts": true
+  },
+  {
+    "q": 5,
+    "K": 10,
+    "resource_reserve": 3,
+    "number_active_after": 0,
+    "record_LR_order": 3,
+    "record_RL_order": 3,
+    "full_contact_inversion": true,
+    "H_conserved_during_contacts": true
+  },
+  {
+    "q": 6,
+    "K": 12,
+    "resource_reserve": 0,
+    "number_active_after": 2,
+    "record_LR_order": 0,
+    "record_RL_order": 0,
+    "full_contact_inversion": true,
+    "H_conserved_during_contacts": true
+  },
+  {
+    "q": 6,
+    "K": 12,
+    "resource_reserve": 1,
+    "number_active_after": 1,
+    "record_LR_order": 1,
+    "record_RL_order": 2,
+    "full_contact_inversion": true,
+    "H_conserved_during_contacts": true
+  },
+  {
+    "q": 6,
+    "K": 12,
+    "resource_reserve": 2,
+    "number_active_after": 0,
+    "record_LR_order": 3,
+    "record_RL_order": 3,
+    "full_contact_inversion": true,
+    "H_conserved_during_contacts": true
+  },
+  {
+    "q": 6,
+    "K": 12,
+    "resource_reserve": 3,
+    "number_active_after": 0,
+    "record_LR_order": 3,
+    "record_RL_order": 3,
+    "full_contact_inversion": true,
+    "H_conserved_during_contacts": true
+  },
+  {
+    "q": 7,
+    "K": 14,
+    "resource_reserve": 0,
+    "number_active_after": 2,
+    "record_LR_order": 0,
+    "record_RL_order": 0,
+    "full_contact_inversion": true,
+    "H_conserved_during_contacts": true
+  },
+  {
+    "q": 7,
+    "K": 14,
+    "resource_reserve": 1,
+    "number_active_after": 1,
+    "record_LR_order": 1,
+    "record_RL_order": 2,
+    "full_contact_inversion": true,
+    "H_conserved_during_contacts": true
+  },
+  {
+    "q": 7,
+    "K": 14,
+    "resource_reserve": 2,
+    "number_active_after": 0,
+    "record_LR_order": 3,
+    "record_RL_order": 3,
+    "full_contact_inversion": true,
+    "H_conserved_during_contacts": true
+  },
+  {
+    "q": 7,
+    "K": 14,
+    "resource_reserve": 3,
+    "number_active_after": 0,
+    "record_LR_order": 3,
+    "record_RL_order": 3,
+    "full_contact_inversion": true,
+    "H_conserved_during_contacts": true
+  },
+  {
+    "q": 8,
+    "K": 16,
+    "resource_reserve": 0,
+    "number_active_after": 2,
+    "record_LR_order": 0,
+    "record_RL_order": 0,
+    "full_contact_inversion": true,
+    "H_conserved_during_contacts": true
+  },
+  {
+    "q": 8,
+    "K": 16,
+    "resource_reserve": 1,
+    "number_active_after": 1,
+    "record_LR_order": 1,
+    "record_RL_order": 2,
+    "full_contact_inversion": true,
+    "H_conserved_during_contacts": true
+  },
+  {
+    "q": 8,
+    "K": 16,
+    "resource_reserve": 2,
+    "number_active_after": 0,
+    "record_LR_order": 3,
+    "record_RL_order": 3,
+    "full_contact_inversion": true,
+    "H_conserved_during_contacts": true
+  },
+  {
+    "q": 8,
+    "K": 16,
+    "resource_reserve": 3,
+    "number_active_after": 0,
+    "record_LR_order": 3,
+    "record_RL_order": 3,
+    "full_contact_inversion": true,
+    "H_conserved_during_contacts": true
+  },
+  {
+    "q": 9,
+    "K": 18,
+    "resource_reserve": 0,
+    "number_active_after": 2,
+    "record_LR_order": 0,
+    "record_RL_order": 0,
+    "full_contact_inversion": true,
+    "H_conserved_during_contacts": true
+  },
+  {
+    "q": 9,
+    "K": 18,
+    "resource_reserve": 1,
+    "number_active_after": 1,
+    "record_LR_order": 1,
+    "record_RL_order": 2,
+    "full_contact_inversion": true,
+    "H_conserved_during_contacts": true
+  },
+  {
+    "q": 9,
+    "K": 18,
+    "resource_reserve": 2,
+    "number_active_after": 0,
+    "record_LR_order": 3,
+    "record_RL_order": 3,
+    "full_contact_inversion": true,
+    "H_conserved_during_contacts": true
+  },
+  {
+    "q": 9,
+    "K": 18,
+    "resource_reserve": 3,
+    "number_active_after": 0,
+    "record_LR_order": 3,
+    "record_RL_order": 3,
+    "full_contact_inversion": true,
+    "H_conserved_during_contacts": true
+  },
+  {
+    "q": 10,
+    "K": 20,
+    "resource_reserve": 0,
+    "number_active_after": 2,
+    "record_LR_order": 0,
+    "record_RL_order": 0,
+    "full_contact_inversion": true,
+    "H_conserved_during_contacts": true
+  },
+  {
+    "q": 10,
+    "K": 20,
+    "resource_reserve": 1,
+    "number_active_after": 1,
+    "record_LR_order": 1,
+    "record_RL_order": 2,
+    "full_contact_inversion": true,
+    "H_conserved_during_contacts": true
+  },
+  {
+    "q": 10,
+    "K": 20,
+    "resource_reserve": 2,
+    "number_active_after": 0,
+    "record_LR_order": 3,
+    "record_RL_order": 3,
+    "full_contact_inversion": true,
+    "H_conserved_during_contacts": true
+  },
+  {
+    "q": 10,
+    "K": 20,
+    "resource_reserve": 3,
+    "number_active_after": 0,
+    "record_LR_order": 3,
+    "record_RL_order": 3,
+    "full_contact_inversion": true,
+    "H_conserved_during_contacts": true
+  },
+  {
+    "q": 11,
+    "K": 22,
+    "resource_reserve": 0,
+    "number_active_after": 2,
+    "record_LR_order": 0,
+    "record_RL_order": 0,
+    "full_contact_inversion": true,
+    "H_conserved_during_contacts": true
+  },
+  {
+    "q": 11,
+    "K": 22,
+    "resource_reserve": 1,
+    "number_active_after": 1,
+    "record_LR_order": 1,
+    "record_RL_order": 2,
+    "full_contact_inversion": true,
+    "H_conserved_during_contacts": true
+  },
+  {
+    "q": 11,
+    "K": 22,
+    "resource_reserve": 2,
+    "number_active_after": 0,
+    "record_LR_order": 3,
+    "record_RL_order": 3,
+    "full_contact_inversion": true,
+    "H_conserved_during_contacts": true
+  },
+  {
+    "q": 11,
+    "K": 22,
+    "resource_reserve": 3,
+    "number_active_after": 0,
+    "record_LR_order": 3,
+    "record_RL_order": 3,
+    "full_contact_inversion": true,
+    "H_conserved_during_contacts": true
+  },
+  {
+    "q": 12,
+    "K": 24,
+    "resource_reserve": 0,
+    "number_active_after": 2,
+    "record_LR_order": 0,
+    "record_RL_order": 0,
+    "full_contact_inversion": true,
+    "H_conserved_during_contacts": true
+  },
+  {
+    "q": 12,
+    "K": 24,
+    "resource_reserve": 1,
+    "number_active_after": 1,
+    "record_LR_order": 1,
+    "record_RL_order": 2,
+    "full_contact_inversion": true,
+    "H_conserved_during_contacts": true
+  },
+  {
+    "q": 12,
+    "K": 24,
+    "resource_reserve": 2,
+    "number_active_after": 0,
+    "record_LR_order": 3,
+    "record_RL_order": 3,
+    "full_contact_inversion": true,
+    "H_conserved_during_contacts": true
+  },
+  {
+    "q": 12,
+    "K": 24,
+    "resource_reserve": 3,
+    "number_active_after": 0,
+    "record_LR_order": 3,
+    "record_RL_order": 3,
+    "full_contact_inversion": true,
+    "H_conserved_during_contacts": true
+  },
+  {
+    "q": 13,
+    "K": 26,
+    "resource_reserve": 0,
+    "number_active_after": 2,
+    "record_LR_order": 0,
+    "record_RL_order": 0,
+    "full_contact_inversion": true,
+    "H_conserved_during_contacts": true
+  },
+  {
+    "q": 13,
+    "K": 26,
+    "resource_reserve": 1,
+    "number_active_after": 1,
+    "record_LR_order": 1,
+    "record_RL_order": 2,
+    "full_contact_inversion": true,
+    "H_conserved_during_contacts": true
+  },
+  {
+    "q": 13,
+    "K": 26,
+    "resource_reserve": 2,
+    "number_active_after": 0,
+    "record_LR_order": 3,
+    "record_RL_order": 3,
+    "full_contact_inversion": true,
+    "H_conserved_during_contacts": true
+  },
+  {
+    "q": 13,
+    "K": 26,
+    "resource_reserve": 3,
+    "number_active_after": 0,
+    "record_LR_order": 3,
+    "record_RL_order": 3,
+    "full_contact_inversion": true,
+    "H_conserved_during_contacts": true
+  },
+  {
+    "q": 14,
+    "K": 28,
+    "resource_reserve": 0,
+    "number_active_after": 2,
+    "record_LR_order": 0,
+    "record_RL_order": 0,
+    "full_contact_inversion": true,
+    "H_conserved_during_contacts": true
+  },
+  {
+    "q": 14,
+    "K": 28,
+    "resource_reserve": 1,
+    "number_active_after": 1,
+    "record_LR_order": 1,
+    "record_RL_order": 2,
+    "full_contact_inversion": true,
+    "H_conserved_during_contacts": true
+  },
+  {
+    "q": 14,
+    "K": 28,
+    "resource_reserve": 2,
+    "number_active_after": 0,
+    "record_LR_order": 3,
+    "record_RL_order": 3,
+    "full_contact_inversion": true,
+    "H_conserved_during_contacts": true
+  },
+  {
+    "q": 14,
+    "K": 28,
+    "resource_reserve": 3,
+    "number_active_after": 0,
+    "record_LR_order": 3,
+    "record_RL_order": 3,
+    "full_contact_inversion": true,
+    "H_conserved_during_contacts": true
+  },
+  {
+    "q": 15,
+    "K": 30,
+    "resource_reserve": 0,
+    "number_active_after": 2,
+    "record_LR_order": 0,
+    "record_RL_order": 0,
+    "full_contact_inversion": true,
+    "H_conserved_during_contacts": true
+  },
+  {
+    "q": 15,
+    "K": 30,
+    "resource_reserve": 1,
+    "number_active_after": 1,
+    "record_LR_order": 1,
+    "record_RL_order": 2,
+    "full_contact_inversion": true,
+    "H_conserved_during_contacts": true
+  },
+  {
+    "q": 15,
+    "K": 30,
+    "resource_reserve": 2,
+    "number_active_after": 0,
+    "record_LR_order": 3,
+    "record_RL_order": 3,
+    "full_contact_inversion": true,
+    "H_conserved_during_contacts": true
+  },
+  {
+    "q": 15,
+    "K": 30,
+    "resource_reserve": 3,
+    "number_active_after": 0,
+    "record_LR_order": 3,
+    "record_RL_order": 3,
+    "full_contact_inversion": true,
+    "H_conserved_during_contacts": true
+  },
+  {
+    "q": 16,
+    "K": 32,
+    "resource_reserve": 0,
+    "number_active_after": 2,
+    "record_LR_order": 0,
+    "record_RL_order": 0,
+    "full_contact_inversion": true,
+    "H_conserved_during_contacts": true
+  },
+  {
+    "q": 16,
+    "K": 32,
+    "resource_reserve": 1,
+    "number_active_after": 1,
+    "record_LR_order": 1,
+    "record_RL_order": 2,
+    "full_contact_inversion": true,
+    "H_conserved_during_contacts": true
+  },
+  {
+    "q": 16,
+    "K": 32,
+    "resource_reserve": 2,
+    "number_active_after": 0,
+    "record_LR_order": 3,
+    "record_RL_order": 3,
+    "full_contact_inversion": true,
+    "H_conserved_during_contacts": true
+  },
+  {
+    "q": 16,
+    "K": 32,
+    "resource_reserve": 3,
+    "number_active_after": 0,
+    "record_LR_order": 3,
+    "record_RL_order": 3,
+    "full_contact_inversion": true,
+    "H_conserved_during_contacts": true
+  }
+]

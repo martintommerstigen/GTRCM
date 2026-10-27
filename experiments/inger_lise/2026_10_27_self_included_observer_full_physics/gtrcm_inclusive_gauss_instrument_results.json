@@ -1,0 +1,11 @@
+{
+  "nodes": 40,
+  "edges": 160,
+  "events": 100000,
+  "total_H": 10324,
+  "omitting_meter_charge_false_violations": 99997,
+  "inclusive_G_all_zero": true,
+  "total_H_every_event_exact": true,
+  "sequence_inversion_exact": true,
+  "scientific_status": "conditional REP/DER/DEM/NEG; not physical GTRCM GEN"
+}
