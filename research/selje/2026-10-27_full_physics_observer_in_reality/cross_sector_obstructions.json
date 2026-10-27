@@ -1,0 +1,51 @@
+{
+  "status": [
+    "REP",
+    "DER",
+    "NEG",
+    "OPEN"
+  ],
+  "source": "explicit chosen 3D Gaussian, quantum box correlations, finite closed graph; not GTRCM laws",
+  "quantum": {
+    "no_signaling_pr_box": true,
+    "correlations": [
+      [
+        1.0,
+        1.0
+      ],
+      [
+        1.0,
+        -1.0
+      ]
+    ],
+    "CHSH_PR": 4.0,
+    "CHSH_classical_limit": 2.0,
+    "CHSH_quantum_limit": 2.8284271247461903
+  },
+  "mass": {
+    "three_dimensional_gaussian_profiles": {
+      "1.0": {
+        "Q": 5.568327996831708,
+        "I": 8.352491995247561,
+        "I_over_Q": 1.5,
+        "exact_I_over_Q": 1.5
+      },
+      "2.0": {
+        "Q": 44.54662397465366,
+        "I": 16.704983990495123,
+        "I_over_Q": 0.375,
+        "exact_I_over_Q": 0.375
+      },
+      "4.0": {
+        "Q": 356.3729917972293,
+        "I": 33.409967980990245,
+        "I_over_Q": 0.09375,
+        "exact_I_over_Q": 0.09375
+      }
+    }
+  },
+  "closed_poisson": {
+    "residual_for_single_positive_source": 0.5
+  },
+  "limits": "All structural laws chosen; no Lorentz/GR/Born/Standard Model derivation."
+}
