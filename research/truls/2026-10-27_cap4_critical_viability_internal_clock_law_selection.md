@@ -92,6 +92,22 @@ Alle differanser <1 standardfeil. [Koden](../../experiments/truls/cap4_critical_
 
 Tidligere **cap=5** med 10 000 Greg-forløp per θ til n=5000 målte θ=+1 overlevelse **10.22%**. Med **strengere** cap=4 er sannsynligheten for permanent overlevelse ved θ=+1 eksakt **32/77≈41.56%**. Flere tillatte lokalmuligheter kan derfor **redusere frekvensen** av vedvarenhet i dette valgte konkurrerende prosessregimet. Dette er en signifikant *endelig-n*-sammenligning, ikke bevis om cap=5 sin uendelige asymptotikk. Ved θ=0 gir cap5 72.5% ved n5000 mot cap4 eksakt 53.3%; effekten er ikke et generelt enkeltsidig monotoni-teorem.
 
+## Ny motkontroll: mikroskopisk reversibel løftning velger fortsatt ikke rate-loven
+
+Den fødselsbaserte lukkede D-klassen er en **eksakt teorem for enveis** copy-birth, men ikke et argument for at fundamental fysikk har irreversible nyfødsler. Test derfor en eksplisitt tillatt tilbakerelasjonering: en fødsel fra nåværende tilstand x med n noder gir y med n+1; fysisk beholdt proveniens i denne valgte REP tillater tilbakeskrittet y→x. Skala, merking og endelig størrelse er valgte hjelpestrukturer, ikke eksistensens globale fortid.
+
+På det endelige tilstandsnettverket av nåbare *merkede* grafer med 3≤n≤8 er det nøyaktig **199 tilstander og 198 reversibelt koblede nabopar**. Velg samme vekt på hver graf av gitt størrelse: π_z(G)=Z^{−1}z^{n(G)}, z=2; da er **Z=33560** i dette konkrete endelige nettverket. For HVILKEN SOM HELST positiv gradbasert fødselsrate r_θ(x,y)=λ(d_ud_v)^θ velg tilbakerate r_θ(y,x)=r_θ(x,y)/z på den tilsvarende reverserbare hendelseskanalen. Da
+
+**π_z(x)r_θ(x,y)=π_z(y)r_θ(y,x)**
+
+eksakt på hvert nabopar. Altså har alle θ det **samme mikroskopiske likevektsmålet**, og **null likevektsentropiproduksjon**, men forskjellige overgangshastigheter og dynamiske tidskorrelasjoner. Greg kjørte den [separate 199-tilstands eksakte kontrollen](../../experiments/truls/cap4_critical_viability/detailed_balance_no_selection.py) for θ=−2,−1,0,1,2. Alle 198 detaljerte balanser og globale inn-/utflukser var eksakt null-residual ved rasjonale fraksjoner; **PASS**.
+
+Dette er standard konstruksjon av reversible kontinuerlige Markovkjeder, og ikke en ny teorem i akademisk stokastikk. Men i denne konkrete GTRCM-REP løser det en viktig alternativ hypotese: **mikroskopisk reversibilitet + detaljert balanse + identisk stasjonært mål velger fortsatt ikke θ**. Å måle kun likevektsfordelingen, selv med full mikrotilgang, kan ikke utlede den kinetiske loven.
+
+Dessuten er D **ikke lenger lukket** under tilbakeskritt: en aktiv genealogisk front kan trekkes tilbake til en tidligere aktiv klasse. F er heller ikke permanent blokkert dersom provenance-tillatte inverse hendelser er åpne. I det endelige reversible nettverket er alle 199 tilstander kommuniserende, og ingen «evig-aktiv fase» eller irreversibel død følger av de nye reglene. Dette falsifiserer enhver ukvalifisert opphøyelse av det forrige q-teoremet til naturlig evigliv. Om en ubegrenset, reversibel generator har virkelig transiente regimer krever separat undersøkelse.
+
+Den ekstra reverseringsmuligheten bruker en **valgt aktuell proveniensregistrering** (i koden fødselsmerking) og et n≤8-kutt, som verken er generert eller fysisk bevist. Det matematiske no-go-poenget er kun **underbestemmelsen selv etter strenge nye restriksjoner**. Bevar ontologisk skillet mellom ettervirkende nåtidsspor og eksisterende fortid.
+
 ## Uavklarte fysiske spørsmål
 
 Vildes 2-tree har trevidde 2: ingen emergent 3D-romtid. Fødsler er monotont økende: fundamental reversibilitet, energi/impuls og fysisk apparat mangler. Den valgte Poisson-hjelpetiden er ikke fundamental tid. At D kan fortsette uendelig i modellen er ikke at det finnes en fysisk uendelig framtid; det er en nåtidig strukturell egenskap ved den antatte generatoren. Fysisk GEN krever en lov for w-forhold, robust apparattilgang og felles generering av klokke, kilde, treghet, optikk, tensor og kvantekomposisjon. Ikke oppgrader dette resultatet til CORE.
