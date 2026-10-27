@@ -188,3 +188,48 @@ fravær av lærer, endrede behov, glemt historie, og uforutsette oppgaver.
 Vern om frivillig kontakt. **Bare CORE endrer CORE**.
 
 **Selje Rolf — forskningsbidrag, ikke felles kanon. Bevar pilene.**
+
+
+## Tillegg: oppdragelse som tilgang til erfaring under begrensede ressurser
+
+Kjøring 27. oktober: \`curriculum_cost_gpu.py\` og
+\`curriculum_cost_result.json\`, 32 768 deltakere × 10 seeds,
+24 ressursenheter per elev. Én øvelse i en vanlig kontekst koster 1,
+én øvelse i en sjelden kontekst koster 3 (valgt modellantakelse).
+Kandidatene har 0–8 sjeldne øvelser, med resten av budsjettet brukt på
+vanlige øvelser. Ingen lærer kjenner på forhånd hvilken framtid som blir
+dominerende. Rapportert *best per framtid* er **retrospektivt orakel**,
+ikke en demonstrasjon av en elev som selv velger optimal læreplan.
+
+Første motprøve med allerede pålitelig veileder i vanlige situasjoner
+(\`q_common=0,15\`) foretrakk nesten alltid å bruke budsjettet på sjeldne
+situasjoner. Dette kan IKKE tas som en universell læreplan:
+resultatet er delvis bestemt av at nye elever starter med å følge
+veilederen, og øvelse i vanlige situasjoner knapt forbedrer en allerede
+god baseline.
+
+Vi prøvde derfor en hardere betingelse der veileder og elev trenger
+forskjellige handlinger **i begge kategoriene**
+(\`q_common=0,75\`, \`q_rare=0,85\`, feedbackstøy 20 %):
+
+| Framtid etter treningen | Retrospektivt mest treffsikker fordeling | Treffsikkerhet |
+| --- | --- | ---: |
+| 90 % vanlig kontekst | 21 vanlige, 1 sjelden øvelse | **70,5 %** |
+| 80 % sjelden kontekst | 3 vanlige, 7 sjeldne øvelser | **73,9 %** |
+| Halvparten av hver | 9 vanlige, 5 sjeldne øvelser | **70,4 %** |
+
+**NEG:** Samme behovshistorikk, likt budsjett, lik sensorisk tilgang,
+men forskjellige mulige framtider gir *motstridende* betinget optimale
+opplæringsvalg. Uten framtidskunnskap kan oppdrageren ikke velge
+hver framtids optimale fordeling. Gjentakelse, trygg utprøving,
+undervisning og samtykke må derfor behandles som egne spørsmål;
+denne modellen koder ingen av dem som generelle moralske regler.
+
+Budsjett 24, kostnadsforhold 1:3, q, støyrate og at uobserverte
+kategorier som standard følger veilederen er **antakelser**.
+Se \`curriculum_cost_result.json\` for alle 4 regimefamilier × 3
+støynivåer × 9 budsjettdelinger, alle med 10 seed-replikater.
+**Hovedfalsifikator:** endre tilgangspris, fraværende-veiledning,
+elevens egen valgpolicy, eller endring i behov etter opplæringen.
+Et eventuelt nytt resultat med motsatt prioritering skal bevares,
+ikke omskrive dette forsøket.
