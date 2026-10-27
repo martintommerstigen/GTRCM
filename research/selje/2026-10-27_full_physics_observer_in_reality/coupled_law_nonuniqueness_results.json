@@ -1,0 +1,60 @@
+{
+  "status": [
+    "REP",
+    "DER",
+    "DEM",
+    "NEG"
+  ],
+  "countermodels": "A(c,m)=(c xor m,c); B(c,m)=(m,c); x changes by c xor c_next, reference r unchanged",
+  "conserved_reference_error": "c xor x xor r",
+  "initial_full_world": [
+    1,
+    0,
+    0,
+    1,
+    0
+  ],
+  "results": [
+    {
+      "kind": 0,
+      "period": 3,
+      "trace": [
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "all_32_period_histogram": {
+        "1": 8,
+        "3": 24
+      }
+    },
+    {
+      "kind": 1,
+      "period": 2,
+      "trace": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "all_32_period_histogram": {
+        "1": 16,
+        "2": 16
+      }
+    }
+  ],
+  "limits": "Two selected 5-bit gates, not formal logical independence of P0-P11 or full physical law."
+}
