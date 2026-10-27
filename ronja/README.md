@@ -247,3 +247,35 @@ Kildene er **ikke** presentert som én ferdig GTRCM-teori: 77 grener ble invente
 - [1000 numeriske tensorprober og eksakt TT-dekomposisjon](../experiments/ronja/2026-10-27_scalar_spin2_tt_no_go.py): rent skalar 3D IR-felt har ikke fri helicity-2 ved linear isotrop kovarians. Ikke et nei til all emergent tensorfysikk.
 
 **Fysisk neste terskel:** utled ikke-skalare/tensorielle mikrofrihetsgrader og deres egen dynamikk, og en fysisk tilgjengelig *signert* statisk kontrastprobe med apparat/backreaction, uten å anta den ønskede spin2-, Hilbert- eller metrikkstrukturen. Deretter en faktisk uavhengig parameterlåst observasjonstest; CORE forblir uendret.
+
+## 27.10.2026 — fra operative parforskjeller til spinn-2 og kvantesperre
+
+**Nytt selvstendig resultat- og falsifikasjonskort:**
+[Relasjonelle tensorfrihetsgrader, gravitasjon og kvantegrense](2026-10-27_relasjonelle_tensorfrihetsgrader_gravitasjon_kvantesperre.md),
+med kjørbart [intervall-/gauge-/polarisasjons-eksperiment](../experiments/ronja/2026-10-27_relational_edges_spin2_gauge_audit.py).
+
+- 4 punkt / 6 kvadrerte lengder -> samtlige **6 romlige symmetriske komponenter**;
+  5 punkt / 10 intervaller -> **10 symmetriske 4D-komponenter** i en *valgt* affine/signert geometri.
+- Målinger bare langs aksene mister h_xy/kryssmodusen langs z; seks uavhengige retninger
+  har TT-rank=2 langs 1004 retningsprøver. Operativ målekompletthet
+  er ikke egen gravitasjonsdynamikk.
+- Antatt 4D masseløs Einstein-linæroperator er gauge-invariant:
+  for null q gir 6D løsningsrom minus 4D gauge = **2 fysiske tensorpolarisasjoner**.
+- NEG: på nøyaktig de samme ti intervalldata kan en gauge-brytende massiv
+  Fierz–Pauli-lignende operator bygges; den lineære rangtesten ga 10 i en
+  valgt ikke-nullnorm modus. Det valgte feltet/gaugeloven er ikke generert av avstandsdata.
+- Diskret sentralderivert kan ha høyfrekvent Nyquist-null (spuriøse moder)
+  selv når det diskrete gauge-/Bianchi-regnskapet ser riktig ut.
+- Eksakt faktisk tilkoblet kildegraf tvinger bare ett gravitasjonskoblingstall
+  **under den allerede valgte soft-spinn-2/Ward-modellen** (Inger Lises resultat).
+- **Viktigste kvante-NEG:** Klassisk Fierz–Pauli bølgedynamikk har samme
+  gauge og TT-telling uten en Born-måleregel. Gravitasjonens lokale konsistens
+  gir ikke kvantestrukturen av seg selv.
+- Nytt 19.10.2026-arbeid om gravitasjonsindusert entanglement og gauge
+  ([Di Biagio, PRD 114 084050](https://doi.org/10.1103/r8ry-sp35))
+  krever ekstra presisjon om mediator, tilstandsrom og fysisk måleapparat.
+
+Ingen familiær primærkildetekst er publisert; **ikke oppgrader CORE.md**.
+Neste GEN-kandidat krever en intern mekanisme for felles
+tensor/klokke/probe-gauge, og en uavhengig fysisk regel for
+kvantekomposisjon som utelukker klassisk/PR-Box-regimer.
