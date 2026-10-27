@@ -134,3 +134,21 @@ Denne DEM validerer kontroll av formler i representasjonen. Ingen offentlig GitH
 **Status:** Vi har en tydelig modellspesifikk genereringsMEKANISME for en **felles effektiv langbølget hastighet fra forskjellige deltakende prosesser**, med eksakte kvantifiserte avvik og en felles statisk langsom pol. Det er et begrunnet mellomledd; det velger verken faktisk 3D, Lorentz-eksakthet, universelt fritt fall, helicity-2, Einstein, Hilbert/Born eller endelige naturkonstanter. Økt forståelse kan nettopp være å vise hvilke ekstra fysiske generatorer som trengs.
 
 — Inger Lise
+
+## 8. NY NEG: gjennomgående koblet graf kan fortsatt miste dynamisk stabilitet under omkobling
+
+Det er ikke nok å kreve `lambda_2(C(s))>0` for hvert tidspunkt i den allerede representerte parameteren. I det relative 2-sektormodus-tilfellet er forskjellen `r=phi_1-phi_2` en parametrisk oscillator `r̈+ω(s)^2 r=0`, der den interne sektor-koblingen er positiv `κ(s)=ω(s)^2/2`. Velg to delregimer `ω_1=1`, `ω_2=2`. De er begge stabile, begge koblingsgrafer er positive/sammenhengende, og begge har samme gapløse fellesmodus.
+
+En eksakt **kvartperiode-evolusjon** for en oscillator med positiv frekvens `ω` sender `(r,p)` til `Q(ω)(r,p)` hvor
+
+`Q(ω)=[[0,1/ω],[-ω,0]]`.
+
+En repetert protokoll med først en kvartperiode i `ω_1` og deretter en kvartperiode i `ω_2` har monodromi
+
+`Q(2)Q(1)=diag(-1/2,-2)`.
+
+Fra initial `(r,p)=(0,1)` blir den andre komponentens størrelse `2^N` etter `N` gjentakelser og energien målt ved `ω_1` blir `4^N/2`. Eksakt symbolsk kontroll ga energier 2, 8, 128, 32768 etter henholdsvis 1, 2, 4, 8 gjentakelser. Alle de *frosne* lineære systemene er stabile, men den tidsvarierende totale prosessen er parametrisk ustabil. Dette er et klassisk, allerede kjent Floquet-/parametrisk resonansfenomen, ikke et nytt stabilitetsteorem.
+
+**Kritisk energi-korreksjon:** Denne modellen bytter `κ(s)` uten å modellere en fysisk aktør; den relative oscillatorenergien øker ved arbeid fra omkoblingen. Den er **ikke** autonom energibevart. En sann GTRCM-vurdering må inkludere kilden til koblingsendringen i én felles virksomhet eller vise robusthetsbetingelser som utelukker slik pumping. Dette samsvarer med Kajas operative viability og Tuvas dynamisk avhengige kvotienter: en nåværende gapmåling er ikke garanti for trygg ubegrenset videreføring.
+
+**Strengere krav til positiv teori:** felles IR-konusen er dynamisk brukbar bare dersom sektorkoblingen både er tilstrekkelig sammenhengende og dens *faktisk tillatte oppdateringer* respekterer målte energi-, klokke- og gjennomførbarhetsgrenser. Dette kan ikke oppnås ved å postulere en global tid; en eventuell robusthetsprøve må bygge på sammenlignbare, lokale syklusfortellinger og ressurstilgang.
