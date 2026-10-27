@@ -74,7 +74,7 @@ Hvis kun ett binært resultat D/F registreres:
 
 I_2 = 32t(t+3)²/[(t+2)²(t+4)²(t+6)].
 
-Ved t=1 er I_3=76/225, I_2=512/1575 og I_3/I_2=133/128. Dette er under standard uavhengige preparasjons- og apparatpremisser, ikke gratis allvitende observasjon. Forskjellen viser konkret at hvilken nåtidig måledistinksjon som bevares, avgjør hva som kan læres om tidligere effektivt lovvalg.
+Ved t=1 er I_3=76/225, I_2=512/1575 og I_3/I_2=133/128. **Eksakt informasjonstap:** I_3−I_2=4t³/[(t+2)²(t+4)(t+6)]>0 for alle 0<t<∞. Bare ved degenererte grenser kan full treutfallslogg og toutfallslogg nærme seg informasjonsmessig ekvivalens. Dette er under standard uavhengige preparasjons- og apparatpremisser, ikke gratis allvitende observasjon. Forskjellen viser konkret at hvilken nåtidig måledistinksjon som bevares, avgjør hva som kan læres om tidligere effektivt lovvalg.
 
 ## Greg-kontroll og ikke-monoton kapasitetsvirkning
 
