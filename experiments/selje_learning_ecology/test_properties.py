@@ -34,5 +34,12 @@ def check():
     assert r("late_reversal",1.0,0.2,"decay_080")>.7
     assert r("late_reversal",1.0,0.48,"decay_080")<.6
     assert r("late_reversal",0.05,0.2,"decay_080")<.6
+    curriculum=json.loads((HERE/"curriculum_cost_result.json").read_text())
+    school=curriculum["scenarios"]["both_need_independent_adaptation/noise=0.2"]["allocations"]
+    common_best=max(range(9),key=lambda i:school[str(i)]["future"]["mostly_common"]["mean"])
+    rare_best=max(range(9),key=lambda i:school[str(i)]["future"]["mostly_rare"]["mean"])
+    assert common_best==1 and rare_best==7, (common_best,rare_best)
+    assert school["1"]["future"]["mostly_common"]["mean"] > school["7"]["future"]["mostly_common"]["mean"]
+    assert school["7"]["future"]["mostly_rare"]["mean"] > school["1"]["future"]["mostly_rare"]["mean"]
     print("PASS synthetic benchmark invariants and negative controls")
 if __name__=="__main__":check()
