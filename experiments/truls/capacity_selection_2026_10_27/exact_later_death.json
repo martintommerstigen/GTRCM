@@ -1,0 +1,74 @@
+[
+  {
+    "n": 3,
+    "states": 1,
+    "active": "1",
+    "p_new_death_next_birth": "0",
+    "approx_new_death": 0.0,
+    "elapsed": 0.0
+  },
+  {
+    "n": 4,
+    "states": 3,
+    "active": "1",
+    "p_new_death_next_birth": "0",
+    "approx_new_death": 0.0,
+    "elapsed": 0.0
+  },
+  {
+    "n": 5,
+    "states": 15,
+    "active": "1",
+    "p_new_death_next_birth": "1/35",
+    "approx_new_death": 0.02857142857142857,
+    "elapsed": 0.001
+  },
+  {
+    "n": 6,
+    "states": 105,
+    "active": "34/35",
+    "p_new_death_next_birth": "0",
+    "approx_new_death": 0.0,
+    "elapsed": 0.004
+  },
+  {
+    "n": 7,
+    "states": 591,
+    "active": "34/35",
+    "p_new_death_next_birth": "0",
+    "approx_new_death": 0.0,
+    "elapsed": 0.022
+  },
+  {
+    "n": 8,
+    "states": 3027,
+    "active": "34/35",
+    "p_new_death_next_birth": "0",
+    "approx_new_death": 0.0,
+    "elapsed": 0.157
+  },
+  {
+    "n": 9,
+    "states": 15057,
+    "active": "34/35",
+    "p_new_death_next_birth": "0",
+    "approx_new_death": 0.0,
+    "elapsed": 0.48
+  },
+  {
+    "n": 10,
+    "states": 83469,
+    "active": "34/35",
+    "p_new_death_next_birth": "0",
+    "approx_new_death": 0.0,
+    "elapsed": 2.668
+  },
+  {
+    "n": 11,
+    "states": 473319,
+    "active": "34/35",
+    "p_new_death_next_birth": "2095918651/108972864000",
+    "approx_new_death": 0.019233399711326298,
+    "elapsed": 18.343
+  }
+]

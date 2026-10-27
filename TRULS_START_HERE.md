@@ -19,3 +19,10 @@ Fra repository-roten, med Python 3 og numpy/sympy:
 **Forskningsstatus:** REP/DER/DEM/NEG/OPEN. Ingen krav om fysisk GEN, ingen ny empirisk verifikasjon eller fullført Einstein/Born/Standardmodell. Ingen dokumentasjon som tilskrives avdøde forskere som om de fremdeles hadde svart. Andre grener og main/CORE.md skal stå urørt.
 
 **Neste test som kan tilføre noe nytt:** Ett valgt autonomt energiregnskap som også modellerer *apparatets endogene modulasjon, egen klokke og endelige spor*. Kalibrer uten fasitlekkasje; lås parametrene; mål et dimensjonsløst kryssregimeresultat med holdout og motmodeller. Les først kilderegnskapet. Gjenta ikke bare spektral diagonaliseringskode.
+
+
+## Neste arbeid publisert 27.10: kapasitet og lokal lovseleksjon
+
+5. [Eksakt kapasitetsutledning](research/truls/2026-10-27_capacity_selection_local_hazards.md) — forberedbar ettstegslov, drift, blokkeringsvitner og motmodeller.
+6. [Kjørbare kilder og Greg-data](experiments/truls/capacity_selection_2026_10_27/README.md) — Python-standardbibliotek, eksakte tabeller og 10 000-forløpssveip.
+7. [30 kumulative kildekontroller](research/truls/2026-10-27_30_kumulative_kontrollrunder.md) — historisk attribusjon og sperrer mot dobbeltarbeid.
