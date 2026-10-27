@@ -46,6 +46,8 @@ def verify():
     assert (q1,k1)!= (q2,k2)
     assert energy(q1,k1)==energy(q2,k2)==F(1,2)
     assert charge(q1)==charge(q2)==1
+    for q,k in ((q1,k1),(q2,k2)):
+        assert k[0]**2==4*q[1]*(1-q[1])
 
     # Infinitesimal generator: qdot=-Bk/2, kdot=B^T q.
     # On a ring: qddot=-Lq/2, omega(p)^2=2sin(p/2)^2.
