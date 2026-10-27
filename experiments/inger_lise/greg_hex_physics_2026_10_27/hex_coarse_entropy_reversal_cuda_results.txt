@@ -1,0 +1,5 @@
+REVERSAL mode=0 steps=1400 bit_state_mismatches=0 of 262144
+REVERSAL mode=1 steps=1400 bit_state_mismatches=0 of 262144
+REVERSAL mode=2 steps=1400 bit_state_mismatches=0 of 262144
+REVERSAL mode=3 steps=1400 bit_state_mismatches=0 of 262144
+PASS exact reversible 4 models of 262144 sites, 1400 steps forward and backward; MODELED_CELL_UPDATES=2936012800 elapsed_wall_ms=150.998

@@ -1,0 +1,36 @@
+GROUP (2, 0, 0) states [9, 18, 36] size 3
+GROUP (3, 0, 1) states [11, 38] size 2
+GROUP (3, -1, 1) states [13, 22] size 2
+GROUP (3, 1, 0) states [19, 37] size 2
+GROUP (3, 0, 0) states [21, 42] size 2
+GROUP (3, 0, -1) states [25, 52] size 2
+GROUP (3, -1, 0) states [26, 44] size 2
+GROUP (4, 0, 0) states [27, 45, 54] size 3
+GROUP (3, 1, -1) states [41, 50] size 2
+GROUP_COUNTS 53 nontrivial 9
+ALL_PRESERVING_REVERSIBLE_LOCAL_COLLISION_PERMUTATIONS 4608
+RANK 3 NULL_DIM 3 NULLSPACE [Matrix([
+[1],
+[2],
+[2],
+[1],
+[0],
+[0]]), Matrix([
+[-2],
+[-3],
+[-2],
+[ 0],
+[ 1],
+[ 0]]), Matrix([
+[2],
+[2],
+[1],
+[0],
+[0],
+[1]])]
+IND_N True
+IND_PX True
+IND_PY True
+OPPOSITE_PAIR 0 3
+OPPOSITE_PAIR 1 4
+OPPOSITE_PAIR 2 5

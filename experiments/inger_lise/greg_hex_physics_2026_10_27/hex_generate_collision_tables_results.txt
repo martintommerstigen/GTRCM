@@ -1,0 +1,5 @@
+IDENTITY nontrivial 0
+MIXED nontrivial 20
+REVERSE nontrivial 20
+SPARSE nontrivial 6
+PASSED all conserved particle number, 2D momentum, bijection, rotation-equivariance (mixed/reverse)

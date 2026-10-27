@@ -1,0 +1,8 @@
+L 2 collisions per macro 4 stream single-bond swaps 12 total microscopic local gates 16
+L 3 collisions per macro 9 stream single-bond swaps 36 total microscopic local gates 45
+L 4 collisions per macro 16 stream single-bond swaps 72 total microscopic local gates 88
+L 5 collisions per macro 25 stream single-bond swaps 120 total microscopic local gates 145
+L 7 collisions per macro 49 stream single-bond swaps 252 total microscopic local gates 301
+L 11 collisions per macro 121 stream single-bond swaps 660 total microscopic local gates 781
+PASS all local conservation and full exact inverse on 960 multi-event trajectories
+WARN: serialization of all gates is a PRESELECTED scheduler, not an emergent physical local time.

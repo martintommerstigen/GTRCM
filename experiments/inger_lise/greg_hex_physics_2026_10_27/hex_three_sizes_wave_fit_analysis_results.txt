@@ -1,0 +1,13 @@
+W 512 mode 0 sound_axial=0.999999965 damping=0.000000060 rmse=0.0000055 mode_amp_init=78455.09 conserved_mass=534919
+W 512 mode 1 sound_axial=0.816412525 damping=0.000256530 rmse=0.0008106 mode_amp_init=78455.09 conserved_mass=534919
+W 512 mode 2 sound_axial=0.816276275 damping=0.000268371 rmse=0.0013566 mode_amp_init=78455.09 conserved_mass=534919
+W 512 mode 3 sound_axial=0.834177890 damping=0.002323170 rmse=0.0035214 mode_amp_init=78455.09 conserved_mass=534919
+W 1024 mode 0 sound_axial=0.999999965 damping=0.000000060 rmse=0.0000055 mode_amp_init=314948.32 conserved_mass=2138121
+W 1024 mode 1 sound_axial=0.816362671 damping=0.000257332 rmse=0.0008957 mode_amp_init=314948.32 conserved_mass=2138121
+W 1024 mode 2 sound_axial=0.816399540 damping=0.000263177 rmse=0.0011921 mode_amp_init=314948.32 conserved_mass=2138121
+W 1024 mode 3 sound_axial=0.834551455 damping=0.002299811 rmse=0.0039512 mode_amp_init=314948.32 conserved_mass=2138121
+W 2048 mode 0 sound_axial=0.999999965 damping=0.000000061 rmse=0.0000056 mode_amp_init=1259238.62 conserved_mass=8555287
+W 2048 mode 1 sound_axial=0.816423724 damping=0.000263882 rmse=0.0008368 mode_amp_init=1259238.62 conserved_mass=8555287
+W 2048 mode 2 sound_axial=0.816366016 damping=0.000262496 rmse=0.0009707 mode_amp_init=1259238.62 conserved_mass=8555287
+W 2048 mode 3 sound_axial=0.834855493 damping=0.002324947 rmse=0.0037114 mode_amp_init=1259238.62 conserved_mass=8555287
+KINETIC_LONGWAVE_AXIAL_SPEED 0.816496580927726

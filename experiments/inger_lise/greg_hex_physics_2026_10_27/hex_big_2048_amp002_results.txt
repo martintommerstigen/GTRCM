@@ -1,0 +1,5 @@
+MODE=0 N=4194304 STEPS=1400 conservation mass initial=8557429 range[8557429,8557429] momentum_error=0
+MODE=1 N=4194304 STEPS=1400 conservation mass initial=8557429 range[8557429,8557429] momentum_error=0
+MODE=2 N=4194304 STEPS=1400 conservation mass initial=8557429 range[8557429,8557429] momentum_error=0
+MODE=3 N=4194304 STEPS=1400 conservation mass initial=8557429 range[8557429,8557429] momentum_error=0
+GPU_PASS WIDTH=2048 HEIGHT=2048 MODELS=4 STEPS=1400 CELL_UPDATES=23488102400 KX=16 KY=0 P0=0.34 AMP=0.02 WALL_ms=932.098

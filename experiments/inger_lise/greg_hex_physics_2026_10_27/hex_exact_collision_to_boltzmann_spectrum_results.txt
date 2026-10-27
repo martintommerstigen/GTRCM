@@ -1,0 +1,17 @@
+EXACT AXIAL SECOND MOMENT [[0.6666666666666666, -0.3333333333333333], [-0.3333333333333333, 0.6666666666666666]]
+SOUND ROOT FROM MICROSTATE-DERIVED LINEAR COLLISION-STREAM
+MODE 0 invariants 6 J_eigs [1. 1. 1. 1. 1. 1.] microPred_phase_speed 0.9999999999999928 microPred_decay 1.1102230246251565e-16 observed_speed 0.9999999697924797 observed_decay 4.012912961959772e-08
+MODE 3 invariants 5 J_eigs [1.       1.       1.       1.       1.       0.697868] microPred_phase_speed 1.0000000000000022 microPred_decay 3.33066907387547e-16 observed_speed 0.9999999698211106 observed_decay 4.0129104642022e-08
+MODE 6 invariants 4 J_eigs [1.       1.       1.       1.       0.395736 0.395736] microPred_phase_speed 0.8168520143590872 microPred_decay 0.0004633996450139054 observed_speed 0.8189411892083984 observed_decay 0.0005398100970583539
+MODE 9 invariants 3 J_eigs [1.       1.       1.       0.697868 0.395736 0.395736] microPred_phase_speed 0.8168520143590916 microPred_decay 0.00046339964501301677 observed_speed 0.8168768088754855 observed_decay 0.0005160358382656316
+MODE 15 invariants 3 J_eigs [1.      +0.j       1.      +0.j       1.      +0.j
+ 0.697868+0.j       0.706754+0.169306j 0.706754-0.169306j] microPred_phase_speed 0.817352812208027 microPred_decay 0.0008295602191978574 observed_speed 0.817052118468445 observed_decay 0.0008931916632833491
+MODE 21 invariants 3 J_eigs [1.      +0.j       1.      +0.j       1.      +0.j
+ 0.697868+0.j       0.10249 +0.169306j 0.10249 -0.169306j] microPred_phase_speed 0.8165579310573449 microPred_decay 0.00023135104495865879 observed_speed 0.816103333713931 observed_decay 0.0002845321648956278
+MODE 23 invariants 3 J_eigs [1.      +0.j       1.      +0.j       1.      +0.j
+ 0.697868+0.j       0.024668+0.214236j 0.024668-0.214236j] microPred_phase_speed 0.816527547852295 microPred_decay 0.00019209876334002523 observed_speed 0.8163759052937375 observed_decay 0.0002537346361787648
+MODE 34 invariants 3 J_eigs [1.      +0.j       1.      +0.j       1.      +0.j
+ 0.697868+0.j       0.024668+0.214236j 0.024668-0.214236j] microPred_phase_speed 0.8165275478522932 microPred_decay 0.00019209876333958105 observed_speed 0.8161834308284779 observed_decay 0.000268839840694564
+MODE 35 invariants 3 J_eigs [1.      +0.j       1.      +0.j       1.      +0.j
+ 0.697868+0.j       0.024668+0.124375j 0.024668-0.124375j] microPred_phase_speed 0.8165409486005252 microPred_decay 0.00020439805512914257 observed_speed 0.816395872040073 observed_decay 0.00026444656132378644
+MICRO_TO_MACRO_PREDICTION_CHECK_COMPLETED
