@@ -80,7 +80,24 @@ Begge har den **identiske** komplette tilgjengelige fellesfordelingen ved andre 
 
 Men kildens faktiske bortfallshazard, vitnets viskehastighet, fysisk kontaktfraksjon og minnelagringens egen viskehastighet er **alle forskjellige**. Her har observatørens virksomme historiedynamikk og kildens lov blitt gjensidig uidentifiserbare under det gitte operasjonelle målerepertoaret. Dette er et virkelig modellintern svarskille og ikke bare ommerking av den samme fullgeneratoren.
 
-Ingen **absolutt utenforstående** korrigering finnes. Løsningen krever en ytterligere **faktisk** intern sammenligningsvei som kalibrerer mu, eller en ny prøvesekvens som skiller C/D, med egen ressurs- og tilbakevirkningskostnad. Om en ny probe lar kilden/observeren endre seg, skal dens nye fysiske dynamikk regnes med på nytt.
+**En hel kontinuerlig lovfamilie, ikke bare dette paret.** Hold hele rapporterte fellesfordelingen fast til (131/144,7/144,1/48,1/48), og sett `kappa=1`. For en hvilken som helst positiv virkelig verdi `u=mu` i intervallet
+
+    0.2584806211 < u < 2.8337574052
+
+er alle følgende aktuelle hendelsesrater positive og `0<p<1`:
+
+    d(u) = (3u²+7u−1)/(2u+7),
+    e(u) = 1+u,
+    p(u) = (u+1)²(u+2)²/[8(3u²+7u−1)],
+    mu=u.
+
+Direkte symbolsk innsetting i **samtlige fire** observerbare fellesutkomster gir konstant fordeling over hele intervallet. Endepunktene kommer fra de to positive røttene til
+
+    −u⁴−6u³+11u²+44u−12=0,
+
+som er de to `p(u)=1`-grensene; begge er gyldige i grensetilfellet, men vi bruker et åpent intervall for streng `p<1`. Dette viser en eksakt **énparameterfamilie av fysisk inkompatible lovmekanismer** med fullstendig likt operativt resultat under en og samme faktisk representerte to-tick-protokoll. Selv uendelig mange identisk preparerte og avleste forsøk velger ikke hvilken `u` som gjelder. Dette følger av at de tre uavhengige observerbare dimensjonene `f,s,j` ikke generelt kan bestemme fire fysiske parametre; her er den ubestemte fiberen konstruert og alle rater kontrollert, ikke bare antatt ved dimensjonstelling.
+
+Ingen **absolutt utenforstående** korrigering finnes. Løsningen krever en ytterligere **faktisk** intern sammenligningsvei som kalibrerer mu, eller en ny prøvesekvens som skiller lovene, med egen ressurs- og tilbakevirkningskostnad. Om en ny probe lar kilden/observeren endre seg, skal dens nye fysiske dynamikk regnes med på nytt.
 
 ## Selvstendig kontroll, falsifikator og grense
 
