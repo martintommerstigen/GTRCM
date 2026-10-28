@@ -1,0 +1,162 @@
+[
+  {
+    "q": 2,
+    "law": "uniform",
+    "runs": 100000,
+    "hits": 0,
+    "p": 0.0,
+    "lambda_both": 1,
+    "nu": 1,
+    "rho": 1
+  },
+  {
+    "q": 2,
+    "law": "free_ports",
+    "runs": 100000,
+    "hits": 0,
+    "p": 0.0,
+    "lambda_both": 2,
+    "nu": 1,
+    "rho": 1
+  },
+  {
+    "q": 3,
+    "law": "uniform",
+    "runs": 100000,
+    "hits": 25082,
+    "p": 0.25082,
+    "lambda_both": 1,
+    "nu": 1,
+    "rho": 1
+  },
+  {
+    "q": 3,
+    "law": "free_ports",
+    "runs": 100000,
+    "hits": 7202,
+    "p": 0.07202,
+    "lambda_both": 6,
+    "nu": 1,
+    "rho": 1
+  },
+  {
+    "q": 4,
+    "law": "uniform",
+    "runs": 100000,
+    "hits": 45149,
+    "p": 0.45149,
+    "lambda_both": 1,
+    "nu": 1,
+    "rho": 1
+  },
+  {
+    "q": 4,
+    "law": "free_ports",
+    "runs": 100000,
+    "hits": 4882,
+    "p": 0.04882,
+    "lambda_both": 24,
+    "nu": 1,
+    "rho": 1
+  },
+  {
+    "q": 5,
+    "law": "uniform",
+    "runs": 100000,
+    "hits": 57530,
+    "p": 0.5753,
+    "lambda_both": 1,
+    "nu": 1,
+    "rho": 1
+  },
+  {
+    "q": 5,
+    "law": "free_ports",
+    "runs": 100000,
+    "hits": 1716,
+    "p": 0.01716,
+    "lambda_both": 120,
+    "nu": 1,
+    "rho": 1
+  },
+  {
+    "q": 6,
+    "law": "uniform",
+    "runs": 100000,
+    "hits": 65409,
+    "p": 0.65409,
+    "lambda_both": 1,
+    "nu": 1,
+    "rho": 1
+  },
+  {
+    "q": 6,
+    "law": "free_ports",
+    "runs": 100000,
+    "hits": 416,
+    "p": 0.00416,
+    "lambda_both": 720,
+    "nu": 1,
+    "rho": 1
+  },
+  {
+    "q": 7,
+    "law": "uniform",
+    "runs": 100000,
+    "hits": 70860,
+    "p": 0.7086,
+    "lambda_both": 1,
+    "nu": 1,
+    "rho": 1
+  },
+  {
+    "q": 7,
+    "law": "free_ports",
+    "runs": 100000,
+    "hits": 86,
+    "p": 0.00086,
+    "lambda_both": 5040,
+    "nu": 1,
+    "rho": 1
+  },
+  {
+    "q": 8,
+    "law": "uniform",
+    "runs": 50000,
+    "hits": 37281,
+    "p": 0.74562,
+    "lambda_both": 1,
+    "nu": 1,
+    "rho": 1
+  },
+  {
+    "q": 8,
+    "law": "free_ports",
+    "runs": 50000,
+    "hits": 7,
+    "p": 0.00014,
+    "lambda_both": 40320,
+    "nu": 1,
+    "rho": 1
+  },
+  {
+    "q": 9,
+    "law": "uniform",
+    "runs": 50000,
+    "hits": 38866,
+    "p": 0.77732,
+    "lambda_both": 1,
+    "nu": 1,
+    "rho": 1
+  },
+  {
+    "q": 9,
+    "law": "free_ports",
+    "runs": 50000,
+    "hits": 0,
+    "p": 0.0,
+    "lambda_both": 362880,
+    "nu": 1,
+    "rho": 1
+  }
+]
