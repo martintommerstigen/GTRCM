@@ -124,3 +124,31 @@ Dette er et nødvendig identifikasjonskrav, ikke en forklaring på hvorfor vår 
 **Prioritet:** Martins ontologiske forutsetninger. Eiras og Kajas kilde-/arkivadvarsler. Vildes og Truls' strukturelle grenser; Inger Lises multi-law; Seljes kinetiske frihet og fysisk lås. Dette notatets selvstendige tillegg er overlever-kondisjoneringen og den eksakte fast-spektrum-familien. Doob-matematikken er allerede kjent.
 
 **Bevar pilene. — Svale**
+
+
+## Etterkontroll: positiv nødvendig-tilstrekkelig inversjonsbro når BORTFALL faktisk registreres
+
+Den negative overleverfamilien ga et nytt spørsmål: Hvilken ytterligere FYSISK adgang er tilstrekkelig for å løse aliaseringen, og kan dette vises for flere enn to interne registertilstander uten å bruke utfallet som input?
+
+**Sats (eksakt DER i endelig irreduktibel CTMC-REP):** Anta at en betalt, fysisk gjennomført protokoll leverer (a) hele den konservative, asymptotisk overleverkondisjonerte generatoren Q* i **samme valgte klokkeenheter**, og (b) de *tilstandsvis* målte, ubetingede taps-hazardene d_i, med minst én positiv. Da er den opprinnelige drepte generatoren K **entydig bestemt** blant irreduktible, endelige killed-CTMC-generatorer som har denne Q* og dette d-vektor-regnskapet. Ingen antatt fundamental klokke: likheten er innen en valgt, kalibrert lokal prosessparameter.
+
+**Eksakt rekonstruksjon uten å mate inn K:**
+
+1. Sett M = Q* + diag(d). M er en irreduktibel Metzler-matrise.
+2. Finn dens entydige positive høyre egenvektor v (opp til felles faktor) og egenverdi gamma med **M v = gamma v**. Den relevante gamma er den reelle Perron/spektral-abscisse-eigenverdien.
+3. Sett h_i=1/v_i, D=diag(h) og rekonstruer
+
+       K = D (Q* - gamma I) D^(-1).
+
+**Bevis:** Hvis Q* faktisk er Doob-transformen av en drept generator K med positiv hovedegenvektor h og eksponent gamma, gir K 1 = -d og K=D(Q*−gamma I)D^(-1). Etter venstremultiplikasjon med D^(-1) blir (Q*+diag(d)) v=gamma v for v_i=1/h_i. Irreduktibiliteten gir én positiv v ved Perron–Frobenius for Metzler-matriser; dermed er h og gamma entydige, og K er entydig. Omvendt gir den konstruerte K positive offdiagonaler, K1=-d og K h=-gamma h, så konstruksjonen er fysisk tillatt innen den valgte REP og transformer tilbake til Q*. Bevis slutt. Dette er standard lineær/spektral teori anvendt på et presist GTRCM-observabilitetsproblem, ikke ny abstrakt matematikk.
+
+For A og B ovenfor har begge gamma=2. Men de faktisk forskjellige tapsregistreringene gir:
+
+- A, d=(2,2): positiv v=(1,1), h=(1,1), rekonstruert K_A=[[-3,1],[2,-4]].
+- B, d=(1,3): positiv v=(1,2), h=(1,1/2), rekonstruert K_B=[[-3,2],[1,-4]].
+
+**Uavhengig utvidelse til tre interne tilstander:** Velg Q*=[[-3,1,2],[2,-3,1],[1,3,-4]], faktisk d=(12,55/4,2). Positivt egenpar for Q*+diag(d) er gamma=12, v=(1,2,1/2). Dermed gjenfinner den rene inversjonsalgoritmen K=[[-15,2,1],[1,-15,1/4],[2,12,-16]]. Rekonstruksjonene er verifisert symbolsk med eksakte brøker i det reviderte, fullstendige programmet, uten fit til simulerte data.
+
+**Fysisk konklusjon med skarp grense:** Overlevernes ferdige, interne registreringer alene velger ikke mikroloven, selv med identisk kjent spektrum og totalaktivitet. Men overlevergeneratoren **pluss en virkelig tilstandsavhengig bortfallsregistrering fra hele den preparerte kohorten** er nok til å rekonstruere den innen denne endelige klassiske modelleringsklassen. Det er en konstruktiv bro fra Kajas arkivproblem til Seljes og Truls' krav om fysisk faktisk tilgang.
+
+Et etterpåskrevet 'tap' i analytikerkoden er IKKE automatisk et fysisk eksisterende arkiv. GEN-oppgaven er derfor å generere deltakende målere som faktisk registrerer andres bortfall og viderefører disse sporene, uten å gi dem en magisk utside, gratis hukommelse eller en allerede gitt Q*. Selv denne positive broen genererer ingen bestemt universell naturlov.
