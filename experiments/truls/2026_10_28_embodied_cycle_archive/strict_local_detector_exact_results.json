@@ -1,0 +1,50 @@
+[
+  {
+    "epsilon": "-1/10",
+    "sampled_lambda_microstate_root": "19/5",
+    "all_64_microstate_total_exit_rates_equal": true,
+    "all_8_physical_clock_edges_fixed": true,
+    "full_64_state_uniform_stationary": true,
+    "same_physical_rooted_S3_and_strict_locality": true,
+    "detector_target": "physically prepared vertex 1, first arrival writes actual source-winner bit",
+    "clock": "first root-local physical clock bit flip writes actual clock-winner bit",
+    "exact_detector_before_clock_blank": "18524/109619",
+    "exact_detector_before_clock_hidden_triangle": "159164/440469",
+    "floating_blank": 0.1689853036426167,
+    "floating_hidden": 0.3613511961114176,
+    "normalized_spectral_gap": 0.13349793078205882,
+    "transient_markov_states": 24
+  },
+  {
+    "epsilon": "0",
+    "sampled_lambda_microstate_root": "19/5",
+    "all_64_microstate_total_exit_rates_equal": true,
+    "all_8_physical_clock_edges_fixed": true,
+    "full_64_state_uniform_stationary": true,
+    "same_physical_rooted_S3_and_strict_locality": true,
+    "detector_target": "physically prepared vertex 1, first arrival writes actual source-winner bit",
+    "clock": "first root-local physical clock bit flip writes actual clock-winner bit",
+    "exact_detector_before_clock_blank": "2188/13183",
+    "exact_detector_before_clock_hidden_triangle": "19108/53523",
+    "floating_blank": 0.16597132670863993,
+    "floating_hidden": 0.3570053995478579,
+    "normalized_spectral_gap": 0.12562866886829624,
+    "transient_markov_states": 24
+  },
+  {
+    "epsilon": "1/10",
+    "sampled_lambda_microstate_root": "19/5",
+    "all_64_microstate_total_exit_rates_equal": true,
+    "all_8_physical_clock_edges_fixed": true,
+    "full_64_state_uniform_stationary": true,
+    "same_physical_rooted_S3_and_strict_locality": true,
+    "detector_target": "physically prepared vertex 1, first arrival writes actual source-winner bit",
+    "clock": "first root-local physical clock bit flip writes actual clock-winner bit",
+    "exact_detector_before_clock_blank": "364/2239",
+    "exact_detector_before_clock_hidden_triangle": "145916/414261",
+    "floating_blank": 0.16257257704332292,
+    "floating_hidden": 0.3522320469462489,
+    "normalized_spectral_gap": 0.11450917258437059,
+    "transient_markov_states": 24
+  }
+]
