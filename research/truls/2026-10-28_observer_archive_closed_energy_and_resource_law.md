@@ -95,7 +95,33 @@ Numerisk kontroll q=4, K=8, lambda=4!=24, nu=rho=1:
 
 [record_lifetime_exact.py](../../experiments/truls/2026_10_28_moving_front_observer/record_lifetime_exact.py) og [nøyaktige utfall q=3..14](../../experiments/truls/2026_10_28_moving_front_observer/record_lifetime_exact.json) bruker standardbibliotekets Fraction. Det tidligere **1,4-million-Greg-mikrograf**-sveip kontrollerte første-kontakten i samme treveis konkurranse; det er ikke feilaktig tatt til inntekt for etterkontakt-dynamikken, som ble kontrollert av de separate fullgraf- og fulltilstandstestene.
 
-## 5. Ekstern forskningskontroll, klare åpningspunkter
+## 5. En viktig ekstra DER: Ressursbegrensning endrer selve observerbarheten
+
+Bevaring av et valgt H er IKKE nok: selve overgangsGENERATOR må respektere hvilke kilder som faktisk har energibærende hendelsesressurser. En egen kontroll bruker derfor en bevisst ENKLERE, fullt endelig fysisk modell med to LOKALE og uavhengige kildereservoarer. Venstre og høyre fødselsfront har henholdsvis B_L og B_R faktisk preposisjonerte, aktuelle q-token-pakker (en pakke betaler for akkurat q strukturelle bonds). Mottakerport har ett faktisk signal-token og referanseklokken ett faktisk markør-token. Dette er en annen representasjonsforutsetning enn fullgrafkoden med ett f_v per vertex, og må IKKE fremstilles som den samme mikroloven. Ingen global allvitende fuel-gate finnes: hver kildes lov kan bare undersøke sin EGEN lokale pakkebeholdning.
+
+En kildefødsel har den VALGTE hazard lambda dersom dens lokale beholdning er minst én pakke; etter hendelsen reduseres nettopp denne beholdningen med én. Signalhendelser er tilgjengelige dersom signal-tokenet fortsatt finnes; referansetikk krever sitt eget markør-token. Signal og referansetikk avslutter dette enkeltforsøket. Eksakt samme lokale signaladgang m, T_m=m(m+1)/2, og fysisk preparert sender som før.
+
+Sett a=lambda*1_{B_R>0} og b=lambda*1_{B_L>0}. Den eksakte betingede sannsynligheten for en faktisk lokal signalregistrering før kildene fysisk mister avsenderadgangen eller referansen tikker er
+
+**P(m,B_L,B_R)=[nu*T_m+a*P(m-1,B_L,B_R-1)]/[a+b+nu*T_m+rho]**,
+
+med P(0,...) = 0. Etter den faktiske høyrefødselen har B_R blitt B_R-1; ingen fremtidig tilstand måles av den modellerte deltakeren, dette er bare en eksakt matematisk kontroll av den autonome valgte generatoren.
+
+**Eksakt eksempel:** q=4, λ=4!=24, nu=rho=1, m=2, én fysisk signal- og én klokketoken. Resultatene er betingede på følgende FAKTISK NÅVÆRENDE pakke-beholdninger, selv om kildegrafen og kildebiten er identiske:
+
+| Aktuelle kilderessurser | Høyre: 0 pakker | Høyre: 1 pakke | Høyre: 2+ pakker |
+|---|---|---|---|
+| Venstre: 0 pakker | **3/4 = 75 %** | **15/28 ≈ 53.57 %** | **51/364 ≈ 14.01 %** |
+| Venstre: 1+ pakker | **3/28 ≈ 10.71 %** | **51/676 ≈ 7.544 %** | **87/1300 ≈ 6.692 %** |
+
+Altså: **flere tilgjengelige fysiske kilderessurser kan REDUSERE sjansen for at denne bestemte fysiske måleren rekker å registrere signalet**, fordi kilden får flere faktisk realiserbare konkurrerende hendelser. Det er ikke en allmenn lov om at energi skader observasjon; dette er en eksakt operativ konkurranse i én spesifisert lovfamilie. Om målerens og kildens tilgjengelige ressurser må øke sammen, kan utfallet være helt annerledes. Det er derfor både kilden, klokke og sensor må utledes innen samme system.
+
+Som sterk uavhengig kontroll ble **50 ressurs-/q-/kilde-scenarier** for q=3..7 med q! fødselrate simulert med fysisk aktiverbare hendelser på Greg. **8 000 000 uavhengige forløp** gav i alle scenarier andel vellykket signal innen 6 standardfeil av den EKSAKTE brøkrekursjonen. Regnskapet og utfallsberegningen er publisert: [local_packet_budget_race.py](../../experiments/truls/2026_10_28_moving_front_observer/local_packet_budget_race.py) og [alle 50 resultater](../../experiments/truls/2026_10_28_moving_front_observer/local_packet_budget_race_results.json).
+
+**Metodegrense:** «En pakke kan følge fronten» krever eksplisitt fysisk transport-/lokalitetsmekanisme dersom den skal være en realistisk detaljmodell. Her er pakker definert som allerede lokalt tilgjengelige, og dermed er deres tilstedeværelse et REP-premiss, IKKE en generert GTRCM-følgeregel. Men selve kontrasten demonstrerer hvorfor å beregne sannsynlighetene FØR ressursene er ført inn i mikrotilstanden, slik eldre global scheduler-modeller lett gjør, kan gi feil svar. Differensierende observatør, egen klokke, og energibærende videreføring hører til samme aktuelle virkelighet.
+
+
+## 6. Ekstern forskningskontroll, klare åpningspunkter
 
 Dette er kjente matematiske mekanismer satt sammen til en ny, kontrollert GTRCM-REP, IKKE nye generelle teoremer om informasjonstermodynamikk. Relevante og uavhengige kilder er [Parrondo–Horowitz–Sagawa: Thermodynamics of information (2015)](https://www.nature.com/articles/nphys3230), [Srinivas–Avanzini–Esposito: Thermodynamics of Growth in Open Chemical Reaction Networks (2024)](https://doi.org/10.1103/PhysRevLett.132.268001) og [Muruga mfl.: The extraction of work from hidden degrees of freedom (16.10.2026)](https://www.nature.com/articles/s41567-026-03442-w). Ingen av dem dokumenterer GTRCM som faktisk fysikk; de er sammenligningsrammer for målerens termodynamiske kostnader, vekst med utvekslet arbeid og fysisk virksomme skjulte tilstander.
 
