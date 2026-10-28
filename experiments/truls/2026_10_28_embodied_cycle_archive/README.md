@@ -36,3 +36,22 @@ Seven accompanying JSON result sets were generated on Greg. Earlier source/clock
 - these results with GR, gauge, Born, empirical GTRCM confirmation or complete physics.
 
 No change to main, CORE or the other Rolf branches. Bevar pilene.
+
+
+## 28.10 second pass: STRICTER full-microstate activity law-selection audit (Selje cross-branch correction)
+
+For every individual one of the full 64 physical microstates, not merely on stationary average, preserve its exact total exit rate. Also hold ALL eight physical root-clock rates fixed, maintain physical S3 symmetry and prohibit the clock c from acting at peripheral (non-root) bonds. Actual transitions still are local token moves plus actual edge-archive bit flips or rootclock flips. The full reversible event graph has 64 physical fine states, 104 undirected channels; signed AND signless incidence rank=63, kernel dim41. Rooted-S3 orbits: 20 physical source-move classes, four clock classes; clock-fixed/exit-fixed leaves two mathematical freedoms, and ACTUAL locality of peripheral bond access reduces to **one**. Strict positivity precisely holds for ε∈(−4/5,2/5). Every one of the 64 current-state exit rates and all clock rates is identical at every ε.
+
+Dependencies are earlier files above, plus Python 3 / SymPy / NumPy (SciPy only for conditional MaxCal):
+
+- Run python3 fixed_local_escape_kinetic_kernel.py — all 104 event channels, exact unsigned/signed incidence, rooted-S3 orbit basis.
+- Run python3 strict_local_fixed_exit_kernel.py — all 48 remote-clock access restrictions; exact rank-one physical local kinetic kernel and 144 actually accessible local configurations.
+- Run python3 strict_local_detector_exact.py — full 64-state Q_ε, 24-state exact Fraction physical target-1 vs root-clock first-latch probability, two actual physically prepared archive states, ε=−1/10,0,+1/10.
+- Run python3 strict_local_detector_greg.py — 1.2 million INDEPENDENT physical source–archive–clock simulated trajectories; a prepared physical latch register sets winner=1 on actual target arrival or winner=2 on root clock flip; register remains present while source continues. The new latch protocol is NOT a closed reversible equilibrium protocol and needs physical preparation/reset.
+- Run python3 strict_local_kernel_analytic_checks.py — exact allowed ε-interval, bipartite signed vs unsigned rank=63, exact nonzero derivatives of physical winner probability P'(0).
+- Run python3 minimal_neighborhood_count_law_audit.py — an ADDITIONAL selective-indifference assumption (rate depends ONLY on count A, bond root/periphery type, root clock if incident) yields 8 features and rank8, hence UNIQUE law at FIXED all-64 rate vector. But a separate physically observable root microstate has two bonds with same A=2 and kinetic perturbations +1 vs −2, so count-only is **not implied** by relational ontology.
+- Run python3 physical_transition_maxcal_conditional.py — physically distinct actual state-to-state (not nominal event-alias) CTMC path entropy is strictly concave on ε∈(−4/5,2/5), with one conditional maximum ε*=−0.02392818744220828. This is a USEFUL BUT EXPLICITLY EXTRA inference postulate, not generated physics. SciPy needed.
+
+Each program writes matching JSON output beside itself. The 64-state physical token+clock generator is microreversible; a truly unoverwriteable first-winner register is an EXTRA recorder INTERVENTION and cannot itself inherit that closed generator's stationary detailed balance.
+
+[Source-credited 28.10 revised full research proof](../../../research/truls/2026-10-28_every_microstate_exit_fixed_physical_detector_kinetic_no_go.md). The only justified conclusion is that the tested physical constraints do NOT yet uniquely select nature's law. Neither GR/Einstein nor quantum/Born nor observer-consciousness has been generated.
