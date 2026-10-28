@@ -1,0 +1,80 @@
+[
+  {
+    "eta_epsilon": "-1/10",
+    "initial": "blank",
+    "L": 8,
+    "elementary_physical_ports": 300,
+    "initially_prepared_possible_tapes": 65610000000000000000,
+    "actual_bath_entropy_bits": 65.83054952396705,
+    "physical_winner_entropy_bits": 0.9766294277457267,
+    "final_joint_bath_and_winner_entropy_bits": 65.83054952396705,
+    "physically_required_bath_winner_mutual_information_bits": 0.9766294277457267,
+    "conditional_uncertainty_H_witness_given_bath_bits": 0,
+    "expected_port_prep_assumption": "uniform independent physically real existing ports, NOT generated from ontology"
+  },
+  {
+    "eta_epsilon": "-1/10",
+    "initial": "hidden_triangle",
+    "L": 8,
+    "elementary_physical_ports": 300,
+    "initially_prepared_possible_tapes": 65610000000000000000,
+    "actual_bath_entropy_bits": 65.83054952396705,
+    "physical_winner_entropy_bits": 1.34068586663664,
+    "final_joint_bath_and_winner_entropy_bits": 65.83054952396705,
+    "physically_required_bath_winner_mutual_information_bits": 1.34068586663664,
+    "conditional_uncertainty_H_witness_given_bath_bits": 0,
+    "expected_port_prep_assumption": "uniform independent physically real existing ports, NOT generated from ontology"
+  },
+  {
+    "eta_epsilon": "0",
+    "initial": "blank",
+    "L": 8,
+    "elementary_physical_ports": 300,
+    "initially_prepared_possible_tapes": 65610000000000000000,
+    "actual_bath_entropy_bits": 65.83054952396705,
+    "physical_winner_entropy_bits": 0.9759453396812114,
+    "final_joint_bath_and_winner_entropy_bits": 65.83054952396705,
+    "physically_required_bath_winner_mutual_information_bits": 0.9759453396812114,
+    "conditional_uncertainty_H_witness_given_bath_bits": 0,
+    "expected_port_prep_assumption": "uniform independent physically real existing ports, NOT generated from ontology"
+  },
+  {
+    "eta_epsilon": "0",
+    "initial": "hidden_triangle",
+    "L": 8,
+    "elementary_physical_ports": 300,
+    "initially_prepared_possible_tapes": 65610000000000000000,
+    "actual_bath_entropy_bits": 65.83054952396705,
+    "physical_winner_entropy_bits": 1.3414191485686415,
+    "final_joint_bath_and_winner_entropy_bits": 65.83054952396705,
+    "physically_required_bath_winner_mutual_information_bits": 1.3414191485686415,
+    "conditional_uncertainty_H_witness_given_bath_bits": 0,
+    "expected_port_prep_assumption": "uniform independent physically real existing ports, NOT generated from ontology"
+  },
+  {
+    "eta_epsilon": "1/10",
+    "initial": "blank",
+    "L": 8,
+    "elementary_physical_ports": 300,
+    "initially_prepared_possible_tapes": 65610000000000000000,
+    "actual_bath_entropy_bits": 65.83054952396705,
+    "physical_winner_entropy_bits": 0.9752429011485626,
+    "final_joint_bath_and_winner_entropy_bits": 65.83054952396705,
+    "physically_required_bath_winner_mutual_information_bits": 0.9752429011485626,
+    "conditional_uncertainty_H_witness_given_bath_bits": 0,
+    "expected_port_prep_assumption": "uniform independent physically real existing ports, NOT generated from ontology"
+  },
+  {
+    "eta_epsilon": "1/10",
+    "initial": "hidden_triangle",
+    "L": 8,
+    "elementary_physical_ports": 300,
+    "initially_prepared_possible_tapes": 65610000000000000000,
+    "actual_bath_entropy_bits": 65.83054952396705,
+    "physical_winner_entropy_bits": 1.3422061961830347,
+    "final_joint_bath_and_winner_entropy_bits": 65.83054952396705,
+    "physically_required_bath_winner_mutual_information_bits": 1.3422061961830347,
+    "conditional_uncertainty_H_witness_given_bath_bits": 0,
+    "expected_port_prep_assumption": "uniform independent physically real existing ports, NOT generated from ontology"
+  }
+]
