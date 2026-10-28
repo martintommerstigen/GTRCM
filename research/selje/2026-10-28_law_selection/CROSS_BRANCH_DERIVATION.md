@@ -108,3 +108,16 @@ En kandidat som hevder å velge lovene må levere, **før datafit**:
 **Kreditering:** Fra Truls' ene konservasjonsregnskap, Vildes betingede seleksjonsvindu, Inger Lises fysiske tilgangsgrenser, Iben og Hedda/Vanja sine korrelasjons-/regimebro-sperrer, til Seljes selvstendige graf-rank-/prøvebudsjett-kontroller. De to nye kontrollene er anvendelser av kjente algebraiske og statistiske teoremer, ikke påståtte matematiske førstefunn.
 
 **Bevar pilene.**
+
+
+## 8. Viktig selvkritikk: Analytikerens «hvem vant?» er ikke automatisk deltakerens registrering
+
+Dette er en *reell korreksjon* oppdaget under ny revisjon 28. oktober. I den opprinnelige første-passasjeberegningen stoppet analytikerkoden straks den interne målerbiten eller den lokale referanseklokken endret seg. Koden hadde dermed tilgang til hendelsesrekkefølgen. Men dersom **begge** prosesser senere hadde fortsatt fritt, ville et endelig `m=k=1` ikke fortelle et internt individ hvem som kom først. Det ville gjenta Martins problem: Vi hadde smuglet inn *fysisk tilgjengelig* observasjon gjennom et gratis analyseutfall.
+
+**Korrigert modell:** Legg til en faktisk preparert fysisk treverdi-register `w∈{0,1,2}` sammen med kilden `x∈C4`, målerbit `m` og klokke `k`. Når `w=0,m=0,k=0` får hver kildeovergang fortsatt sin fysiske rate; en målerflipp setter **fysisk** `(m,k,w)=(1,0,1)`, en klokketikk setter `(0,1,2)`. Etter første slik hendelse fryses **målekappløpet**, mens kildeprosessen kan fortsette; `w` kan da ikke overskrives. Dette krever en ekstra faktisk port-/låse-mekanisme og en preparert recorder. Hele måleprotokollen med fysisk lås er *ikke* en uforstyrret detaljert-balansert likevektsprosess, selv om den opprinnelige 8-state kilde–måler-dynamikken er det.
+
+Betinget matematisk DER: Sannsynligheten for `w=1` fra initial `x=0,m=k=w=0` løser de samme fire absorberende kilde-likningene, og gir eksakt den samme `p(z)` som før. Derfor står rate-seleksjons-moteksemplet: 1758/2605 mot 1608/2533. Men nå er *hva som blir målt*, og *hvor registreringen fysisk finnes*, uttrykkelig representert. Resultatene er fremdeles **REP/DER**, ikke generert naturlig måling: klokken, registreringens energi, kapasitetsforberedelsen, senere avlesning og de fysiske sperrene mot overskriving er ennå antatt.
+
+Kontroll på Greg: [fysisk lås og fremoverprotokoll](2026_10_28_physical_latch_race.py), [eksakte data](2026_10_28_physical_latch_race_results.json), 60 fullt spesifiserte prep/representerte tilstander i fem `z`-vilkår, med de eksakte brøkene reproduisert.
+
+**Metodekonsekvens:** En utvendig beregning av første-passasje er ikke en kroppslig tilgang til første-passasje. Et utfallsregister, dets preparasjon og dets mulige nåværende viderevirkning må finnes i samme modell. Dette er en begrenset reparasjon av vår REP, ikke et brudd med Truls/Inger Lises tidligere forskning, som allerede krevde fysisk registrering.
