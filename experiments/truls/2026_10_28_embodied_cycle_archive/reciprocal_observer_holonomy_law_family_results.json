@@ -1,0 +1,146 @@
+[
+  {
+    "eta": 0,
+    "rate_scale": "4/5",
+    "clock_backreaction_zeta": 1,
+    "mean_source_activity": "3",
+    "mean_clock_activity": "3/4",
+    "mean_total_activity": "15/4",
+    "stationary_distribution": "uniform on all 64 physical reachable microstates",
+    "normalized_spectral_gap": 0.1703502958375919,
+    "conditional_internal_probe": [
+      {
+        "archive": "blank",
+        "physical_clock_bit": 0,
+        "local_exit_rate": "12/5",
+        "physical_clock_rate": "3",
+        "exact_exit_before_internal_clock": "4/9",
+        "empirical": 0.44761,
+        "trials": 100000
+      },
+      {
+        "archive": "blank",
+        "physical_clock_bit": 1,
+        "local_exit_rate": "24/5",
+        "physical_clock_rate": "3",
+        "exact_exit_before_internal_clock": "8/13",
+        "empirical": 0.61474,
+        "trials": 100000
+      },
+      {
+        "archive": "hidden_triangle",
+        "physical_clock_bit": 0,
+        "local_exit_rate": "12/5",
+        "physical_clock_rate": "3",
+        "exact_exit_before_internal_clock": "4/9",
+        "empirical": 0.44521,
+        "trials": 100000
+      },
+      {
+        "archive": "hidden_triangle",
+        "physical_clock_bit": 1,
+        "local_exit_rate": "24/5",
+        "physical_clock_rate": "3",
+        "exact_exit_before_internal_clock": "8/13",
+        "empirical": 0.61578,
+        "trials": 100000
+      }
+    ]
+  },
+  {
+    "eta": 1,
+    "rate_scale": "4/15",
+    "clock_backreaction_zeta": 1,
+    "mean_source_activity": "3",
+    "mean_clock_activity": "3/4",
+    "mean_total_activity": "15/4",
+    "stationary_distribution": "uniform on all 64 physical reachable microstates",
+    "normalized_spectral_gap": 0.12562866886829624,
+    "conditional_internal_probe": [
+      {
+        "archive": "blank",
+        "physical_clock_bit": 0,
+        "local_exit_rate": "4/5",
+        "physical_clock_rate": "3",
+        "exact_exit_before_internal_clock": "4/19",
+        "empirical": 0.20902,
+        "trials": 100000
+      },
+      {
+        "archive": "blank",
+        "physical_clock_bit": 1,
+        "local_exit_rate": "8/5",
+        "physical_clock_rate": "3",
+        "exact_exit_before_internal_clock": "8/23",
+        "empirical": 0.34908,
+        "trials": 100000
+      },
+      {
+        "archive": "hidden_triangle",
+        "physical_clock_bit": 0,
+        "local_exit_rate": "12/5",
+        "physical_clock_rate": "3",
+        "exact_exit_before_internal_clock": "4/9",
+        "empirical": 0.4459,
+        "trials": 100000
+      },
+      {
+        "archive": "hidden_triangle",
+        "physical_clock_bit": 1,
+        "local_exit_rate": "24/5",
+        "physical_clock_rate": "3",
+        "exact_exit_before_internal_clock": "8/13",
+        "empirical": 0.61812,
+        "trials": 100000
+      }
+    ]
+  },
+  {
+    "eta": 2,
+    "rate_scale": "4/25",
+    "clock_backreaction_zeta": 1,
+    "mean_source_activity": "3",
+    "mean_clock_activity": "3/4",
+    "mean_total_activity": "15/4",
+    "stationary_distribution": "uniform on all 64 physical reachable microstates",
+    "normalized_spectral_gap": 0.10713414474487522,
+    "conditional_internal_probe": [
+      {
+        "archive": "blank",
+        "physical_clock_bit": 0,
+        "local_exit_rate": "12/25",
+        "physical_clock_rate": "3",
+        "exact_exit_before_internal_clock": "4/29",
+        "empirical": 0.13772,
+        "trials": 100000
+      },
+      {
+        "archive": "blank",
+        "physical_clock_bit": 1,
+        "local_exit_rate": "24/25",
+        "physical_clock_rate": "3",
+        "exact_exit_before_internal_clock": "8/33",
+        "empirical": 0.24091,
+        "trials": 100000
+      },
+      {
+        "archive": "hidden_triangle",
+        "physical_clock_bit": 0,
+        "local_exit_rate": "12/5",
+        "physical_clock_rate": "3",
+        "exact_exit_before_internal_clock": "4/9",
+        "empirical": 0.44754,
+        "trials": 100000
+      },
+      {
+        "archive": "hidden_triangle",
+        "physical_clock_bit": 1,
+        "local_exit_rate": "24/5",
+        "physical_clock_rate": "3",
+        "exact_exit_before_internal_clock": "8/13",
+        "empirical": 0.61592,
+        "trials": 100000
+      }
+    ]
+  }
+]
