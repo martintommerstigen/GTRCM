@@ -1,0 +1,70 @@
+{
+  "blank": [
+    {
+      "initial": "blank",
+      "attempts": 1,
+      "exact_same_record_distribution": true,
+      "necessary_independently_prepared_tapes_for_possible_bayes_error_5pct": null
+    },
+    {
+      "initial": "blank",
+      "attempts": 2,
+      "exact_same_record_distribution": true,
+      "necessary_independently_prepared_tapes_for_possible_bayes_error_5pct": null
+    },
+    {
+      "initial": "blank",
+      "attempts": 4,
+      "exact_same_record_distribution": false,
+      "total_variation_single_actual_record": 0.00019228444444445436,
+      "Hellinger_BC_single_record": 0.9999999208714134,
+      "KL_p_to_q": 3.166207906323142e-07,
+      "necessary_independently_prepared_tapes_for_possible_bayes_error_5pct": 10493876,
+      "note": "Necessary, not sufficient, for error<=5%; includes physical preparation/recorder resources"
+    },
+    {
+      "initial": "blank",
+      "attempts": 8,
+      "exact_same_record_distribution": false,
+      "total_variation_single_actual_record": 0.0013921471130194582,
+      "Hellinger_BC_single_record": 0.9999965916494787,
+      "KL_p_to_q": 1.3648914236398285e-05,
+      "necessary_independently_prepared_tapes_for_possible_bayes_error_5pct": 243627,
+      "note": "Necessary, not sufficient, for error<=5%; includes physical preparation/recorder resources"
+    }
+  ],
+  "hidden_triangle": [
+    {
+      "initial": "hidden_triangle",
+      "attempts": 1,
+      "exact_same_record_distribution": true,
+      "necessary_independently_prepared_tapes_for_possible_bayes_error_5pct": null
+    },
+    {
+      "initial": "hidden_triangle",
+      "attempts": 2,
+      "exact_same_record_distribution": true,
+      "necessary_independently_prepared_tapes_for_possible_bayes_error_5pct": null
+    },
+    {
+      "initial": "hidden_triangle",
+      "attempts": 4,
+      "exact_same_record_distribution": false,
+      "total_variation_single_actual_record": 0.0010080711111111473,
+      "Hellinger_BC_single_record": 0.9999989696971513,
+      "KL_p_to_q": 4.122363043390366e-06,
+      "necessary_independently_prepared_tapes_for_possible_bayes_error_5pct": 805943,
+      "note": "Necessary, not sufficient, for error<=5%; includes physical preparation/recorder resources"
+    },
+    {
+      "initial": "hidden_triangle",
+      "attempts": 8,
+      "exact_same_record_distribution": false,
+      "total_variation_single_actual_record": 0.004823654087536405,
+      "Hellinger_BC_single_record": 0.9999791752087426,
+      "KL_p_to_q": 8.326856760039122e-05,
+      "necessary_independently_prepared_tapes_for_possible_bayes_error_5pct": 39874,
+      "note": "Necessary, not sufficient, for error<=5%; includes physical preparation/recorder resources"
+    }
+  ]
+}
