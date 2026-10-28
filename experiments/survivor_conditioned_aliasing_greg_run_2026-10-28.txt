@@ -3,7 +3,7 @@ Device: Greg, Linux
 Python: 3.13.7
 SymPy: 1.13.3
 Script: experiments/survivor_conditioned_aliasing.py
-SHA256: aee532c6fab8fb53bbf02bf6ec3a8735aac6b09e6000fb8d779d3594703363f3
+SHA256: 721215c306c4287ff5a15227f5e4acf5d84fcdcb0ffc444ce2f222b9a3bb2b40
 Local path: /home/martin/Dokumenter/GTRCM_Svale_2026_10_28_survivor_conditioned_aliasing.py
 Command: python3 /home/martin/Dokumenter/GTRCM_Svale_2026_10_28_survivor_conditioned_aliasing.py
 Exit: 0
@@ -13,7 +13,8 @@ K_A = [[-2, 1], [2, -3]] death_A = (1, 1)
 K_B = [[-3, 2], [1, -4]] death_B = (1, 3)
 PASS: both asymptotically survivor-conditioned generators = [[-1, 1], [2, -2]]
 STRONGER MATCH: K_A2 = [[-3, 1], [2, -4]] deaths = (2, 2) ; K_B = [[-3, 2], [1, -4]] deaths = (1, 3) ; both have full spectrum {-2,-5}, exit hazards (3,4), and conditioned Q
-P_A(survive from state0 until T) = exp(-T)
+P_A(original auxiliary example, survive from state0 until T) = exp(-T)
+P_A2(matched-spectrum example, survive from state0 until T) = exp(-2T)
 P_B(survive from state0 until T) = (4 exp(-2T)-exp(-5T))/3
 Finite remaining-horizon B rates: 0->1 = 2*(2*exp(3*t) + 1)/(4*exp(3*t) - 1) 1->0 = (4*exp(3*t) - 1)/(2*exp(3*t) + 1)
 Absolute deviations from Q rates: 3z/(4-z), 3z/(2+z), z=exp(-3s)
