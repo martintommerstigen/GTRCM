@@ -3,7 +3,7 @@
 physically present GF2 cycle archive on qth power of path P_n^q.
 
 Starting theorem from Truls: for detector vertices W, direct incident
-bond readout has ambiguity 2^beta(G[V\W]). So complete information
+bond readout has ambiguity 2^beta(G[unobserved vertices]). So complete information
 requires induced complement U=V\W to be acyclic.
 q-power path is chordal, with triangles exactly triples within
 q of their minimum, so forest iff for any 3 retained indices
@@ -38,7 +38,7 @@ def formula(n,q):
 def greedy(n,q):
     return [i for i in range(n) if i%(q+1)<2]
 def main():
-    tests=0;fails=[]
+    tests=0;subsets_checked=0;fails=[]
     for n in range(2,14):
       for q in range(1,min(n-1,7)+1):
         maxkept=-1
@@ -46,6 +46,8 @@ def main():
           U=[i for i in range(n) if mask>>i&1]
           # fast triple criterion; prove by chordality of q power path
           trip=any(U[j+2]-U[j]<=q for j in range(len(U)-2))
+          assert trip==(beta(n,q,U)>0),(n,q,U,trip)
+          subsets_checked+=1
           if not trip:maxkept=max(maxkept,len(U))
         k=formula(n,q)
         g=greedy(n,q)
@@ -73,7 +75,7 @@ def main():
        "source":"Truls 2026-10-28 physical GF2 cycle archive and h(W)=beta(G[V\\W])",
        "theorem":"For q-power path P_n^q and vertex-local incident-edge readout, all current cycle bits are distinguishable from simultaneous static detectors iff complement is forest; minimum number of detector sites is n-2*floor(n/(q+1))-min(2,n%(q+1)).",
        "proof":"P_n^q is chordal. A retained triplet forms a triangle iff its first and third original indices differ by <=q. Thus kept indices must satisfy u_(i+2)-u_i >=q+1. Earliest packing (0,1),(q+1,q+2),... is maximal; its complement W is a minimum feedback vertex set.",
-       "exhaustive_n2_to13_q1_to7":tests,
+       "exhaustive_n2_to13_q1_to7":tests,"all_vertex_subsets_checked":subsets_checked,
        "large_200_results":summary,
        "limits":["Physical q-power-path bonds and binary record construction assumed, not derived.",
         "Vertex instrument sets W are static, can read all incident current edge bits, and have perfect local outputs as an ideal REP; transmission and energy between many sensors not modeled.",
@@ -81,5 +83,5 @@ def main():
         "This is neither universal vision/consciousness bound nor unique physical law-selection."]}
     path=Path(__file__).with_name("2026_10_28_qpath_sensor_minimum_results.json")
     path.write_text(json.dumps(result,indent=2,ensure_ascii=False))
-    print("PASS",tests,"exhaustive finite sensor-placement checks and 10 n200 cases; SAVED",path)
+    print("PASS",tests,"parameter pairs and",subsets_checked,"all induced subgraph subsets; 10 n200 cases; SAVED",path)
 if __name__=="__main__":main()
