@@ -1,0 +1,75 @@
+{
+  "status": [
+    "SRC",
+    "REP",
+    "DER",
+    "DEM",
+    "NEG",
+    "OPEN"
+  ],
+  "conditional_theorem": "If a finite full-state reversible microevent maps 2^beta physically distinct hidden GF2 cycle configurations to one identical chosen visible reset state, injectivity forces at least 2^beta other distinguishable full physical residual states, i.e. beta current binary record bits. A reversible SWAP of hidden cycle coordinates with a prepared beta-bit register attains the INFORMATION bound.",
+  "proof": "Pigeonhole/injectivity: fine inputs differing in any of beta independent unobserved cycle parities cannot have identical full outputs. If visible/post-source output is made identical, their differences must survive elsewhere.",
+  "source": "Truls physical GF2 cycle h(W) theorem, Svale current physical erasure/witness, Inger Lise embodied instrument and actual calibration, Vilde cycle boundary deficit.",
+  "cases": [
+    {
+      "total_vertices": 4,
+      "observer_W": [
+        0
+      ],
+      "hidden_induced_vertices": 3,
+      "hidden_edge_count": 3,
+      "independent_hidden_cycle_bits": 1,
+      "different_current_hidden_records": 2,
+      "minimum_distinguishable_residual_states_for_reversible_erasure": 2,
+      "minimum_binary_record_bits": 1,
+      "tested_full_swap_states": 4
+    },
+    {
+      "total_vertices": 5,
+      "observer_W": [
+        0
+      ],
+      "hidden_induced_vertices": 4,
+      "hidden_edge_count": 6,
+      "independent_hidden_cycle_bits": 3,
+      "different_current_hidden_records": 8,
+      "minimum_distinguishable_residual_states_for_reversible_erasure": 8,
+      "minimum_binary_record_bits": 3,
+      "tested_full_swap_states": 64
+    },
+    {
+      "total_vertices": 6,
+      "observer_W": [
+        0
+      ],
+      "hidden_induced_vertices": 5,
+      "hidden_edge_count": 10,
+      "independent_hidden_cycle_bits": 6,
+      "different_current_hidden_records": 64,
+      "minimum_distinguishable_residual_states_for_reversible_erasure": 64,
+      "minimum_binary_record_bits": 6,
+      "tested_full_swap_states": 4096
+    },
+    {
+      "total_vertices": 7,
+      "observer_W": [
+        0
+      ],
+      "hidden_induced_vertices": 6,
+      "hidden_edge_count": 15,
+      "independent_hidden_cycle_bits": 10,
+      "different_current_hidden_records": 1024,
+      "minimum_distinguishable_residual_states_for_reversible_erasure": 1024,
+      "minimum_binary_record_bits": 10,
+      "tested_full_swap_states": 0
+    }
+  ],
+  "distinction": "A whole-world reversible transformation does not mean a participant can read the residual register; that depends on real physical connections and resources.",
+  "limits": [
+    "Graph vertices, edge GF2 registers, actual end of event, the reset goal, and the hidden-record SWAP are chosen REP, not fundamental generation.",
+    "GF2 cycle equivalence does not define a universal quantum bit or thermodynamic entropy per bit.",
+    "The abstract beta-bit SWAP is a mathematically reversible injective construction, not a local contact-by-contact energy-conserving circuit.",
+    "Measurement erasure can be open-system noninvertible; this bound is conditional on a reversible finite full system.",
+    "No GR/Born/Standard Model, Boltzmann k_B, actual experience or spacetime is derived."
+  ]
+}
