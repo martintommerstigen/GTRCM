@@ -67,7 +67,7 @@ Velg som UTTRYKKELIG tilfeldig *REP* tre biter (8 abstrakte mikrostater) og la h
 | **8 (hele valgte åtte-tilstandsregimet)** | **23 040** |
 | **Totalt** | **40 320** |
 
-3, 5 og 7 er ikke «fysisk elementært antall bits»; en operativ kvotient kan ha 5 eller 7 klasser selv om representasjonen X brukte tre boolske koordinater. I **4/7** av de *uniformt opptalte MATEMATISKE lovetikettene* kreves alle åtte klasser for å få en lukket modell av den ene valgte biten. Dette er **IKKE en 4/7-sannsynlighet i naturen**, siden ingen fysisk målfordeling på lover er generert.
+5 og 7 er ikke «fysisk elementært antall bits»; en operativ kvotient kan ha 5 eller 7 klasser selv om representasjonen X brukte tre boolske koordinater. I **4/7** av de *uniformt opptalte MATEMATISKE lovetikettene* kreves alle åtte klasser for å få en lukket modell av den ene valgte biten. Dette er **IKKE en 4/7-sannsynlighet i naturen**, siden ingen fysisk målfordeling på lover er generert.
 
 En bit er allerede autonom under nøyaktig **2×(4!)²=1152** åtte-tilstands permutationslover. Bare 64 permutationslover gjør samtidig to utvalgte bits hver for seg autonomt oppdaterbare. Det ble også testet at hvis begge er autonome under én deterministisk F, er paret (h_1,h_2) også autonomt under F. Det er et elementært kongruensresultat (dynamisk sammensetning av to *deterministiske* lukkede deler), ikke en generell sannhet om alle stokastiske delmodeller.
 
@@ -195,7 +195,7 @@ Slik ser den lengste ærlige utledningskjeden ut:
 
 **Femte runde (nå):** Undersøkte fysisk tilgangsrepertoar: To F/G med hver fireklassers individuell lukning krever åtteklassers felles modell. Derfor er modellutvalget avhengig av *hvilke kontakter som virkelig kan utføres*.
 
-**Sjette runde (nå):** Forsøkte å smugle inn et ferdig fremtidsarkiv; erstattet abstrakt historiesignatur med valgte fysisk nåværende bitregistre og testet full reversibilitet for 512 globale mikropreparasjoner. Femtidsspor kan være entydig, fire kan feile; deres faktiske lagring og forberedelse er ekstra fysisk kostnad.
+**Sjette runde (nå):** Forsøkte å smugle inn et ferdig fremtidsarkiv; erstattet abstrakt historiesignatur med valgte fysisk nåværende bitregistre og testet full reversibilitet for 512 globale mikropreparasjoner. Seks fysisk nåværende registrerte symboler kan være tilstrekkelige; fem av dem kan være utilstrekkelige. Deres faktiske lagring og forberedelse er en ekstra fysisk kostnad.
 
 **Syvende runde (nå):** Kryssprøvde mot Svales tidligere fysiske stochastic målerverden, **rekjørt på Greg** (240 000 prøver) og mot Seljes uavhengige 16-lov-NEG. Fant at deterministisk join-lukning ≠ stochastic join-lukning; kontinuitet/kausalitet/symmetri velger ingen mikrorater. Kildeprioritet beholdes.
 
