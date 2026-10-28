@@ -1,0 +1,95 @@
+{
+  "verified": 680,
+  "by_q": {
+    "3": 1,
+    "4": 3,
+    "5": 6,
+    "6": 10,
+    "7": 15,
+    "8": 21,
+    "9": 28,
+    "10": 36,
+    "11": 45,
+    "12": 55,
+    "13": 66,
+    "14": 78,
+    "15": 91,
+    "16": 105,
+    "17": 120
+  },
+  "sample": [
+    {
+      "q": 3,
+      "k": 0,
+      "j": 1,
+      "active_after_invasive_contact": 0,
+      "active_after_release": 2,
+      "archived_record": 1,
+      "source_unchanged": true
+    },
+    {
+      "q": 4,
+      "k": 0,
+      "j": 1,
+      "active_after_invasive_contact": 0,
+      "active_after_release": 2,
+      "archived_record": 1,
+      "source_unchanged": true
+    },
+    {
+      "q": 4,
+      "k": 0,
+      "j": 2,
+      "active_after_invasive_contact": 1,
+      "active_after_release": 2,
+      "archived_record": 1,
+      "source_unchanged": true
+    },
+    {
+      "q": 4,
+      "k": 1,
+      "j": 1,
+      "active_after_invasive_contact": 0,
+      "active_after_release": 2,
+      "archived_record": 1,
+      "source_unchanged": true
+    },
+    {
+      "q": 5,
+      "k": 0,
+      "j": 1,
+      "active_after_invasive_contact": 0,
+      "active_after_release": 2,
+      "archived_record": 1,
+      "source_unchanged": true
+    },
+    {
+      "q": 5,
+      "k": 0,
+      "j": 2,
+      "active_after_invasive_contact": 1,
+      "active_after_release": 2,
+      "archived_record": 1,
+      "source_unchanged": true
+    },
+    {
+      "q": 5,
+      "k": 0,
+      "j": 3,
+      "active_after_invasive_contact": 1,
+      "active_after_release": 2,
+      "archived_record": 1,
+      "source_unchanged": true
+    },
+    {
+      "q": 5,
+      "k": 1,
+      "j": 1,
+      "active_after_invasive_contact": 0,
+      "active_after_release": 2,
+      "archived_record": 1,
+      "source_unchanged": true
+    }
+  ],
+  "claim": "retained physical archive + restored structural renewal via contact-archive-uncompute; requires preexisting blank extra memory and local CNOT"
+}
