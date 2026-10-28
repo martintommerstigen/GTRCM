@@ -1,0 +1,110 @@
+[
+  {
+    "eps": "-1/10",
+    "initial": "blank",
+    "N_physical_prepared_tapes": 30000,
+    "exact_physically_archived_winner_probs": [
+      0.11532212790072383,
+      0.10358827447862534,
+      0.7810895976206509
+    ],
+    "actual_archived_winner_counts": {
+      "0": 3451,
+      "1": 3064,
+      "2": 23485
+    },
+    "whole_process_bijective_and_invertible": true,
+    "post_readout_source_bath_clock_all_restored": true,
+    "physical_two_bit_witness_register_retains_result": true
+  },
+  {
+    "eps": "-1/10",
+    "initial": "triangle",
+    "N_physical_prepared_tapes": 30000,
+    "exact_physically_archived_winner_probs": [
+      0.1296270052644618,
+      0.27589723852785425,
+      0.594475756207684
+    ],
+    "actual_archived_winner_counts": {
+      "0": 3825,
+      "1": 8398,
+      "2": 17777
+    },
+    "whole_process_bijective_and_invertible": true,
+    "post_readout_source_bath_clock_all_restored": true,
+    "physical_two_bit_witness_register_retains_result": true
+  },
+  {
+    "eps": "0",
+    "initial": "blank",
+    "N_physical_prepared_tapes": 30000,
+    "exact_physically_archived_winner_probs": [
+      0.11579495099405901,
+      0.10290745919165513,
+      0.7812975898142859
+    ],
+    "actual_archived_winner_counts": {
+      "0": 3422,
+      "1": 3088,
+      "2": 23490
+    },
+    "whole_process_bijective_and_invertible": true,
+    "post_readout_source_bath_clock_all_restored": true,
+    "physical_two_bit_witness_register_retains_result": true
+  },
+  {
+    "eps": "0",
+    "initial": "triangle",
+    "N_physical_prepared_tapes": 30000,
+    "exact_physically_archived_winner_probs": [
+      0.13115914077207022,
+      0.2735451812908615,
+      0.5952956779370683
+    ],
+    "actual_archived_winner_counts": {
+      "0": 3926,
+      "1": 8298,
+      "2": 17776
+    },
+    "whole_process_bijective_and_invertible": true,
+    "post_readout_source_bath_clock_all_restored": true,
+    "physical_two_bit_witness_register_retains_result": true
+  },
+  {
+    "eps": "1/10",
+    "initial": "blank",
+    "N_physical_prepared_tapes": 30000,
+    "exact_physically_archived_winner_probs": [
+      0.116297086884891,
+      0.10219612736560588,
+      0.7815067857495032
+    ],
+    "actual_archived_winner_counts": {
+      "0": 3526,
+      "1": 3029,
+      "2": 23445
+    },
+    "whole_process_bijective_and_invertible": true,
+    "post_readout_source_bath_clock_all_restored": true,
+    "physical_two_bit_witness_register_retains_result": true
+  },
+  {
+    "eps": "1/10",
+    "initial": "triangle",
+    "N_physical_prepared_tapes": 30000,
+    "exact_physically_archived_winner_probs": [
+      0.13280492303810432,
+      0.2710735844403178,
+      0.5961214925215779
+    ],
+    "actual_archived_winner_counts": {
+      "0": 4010,
+      "1": 8096,
+      "2": 17894
+    },
+    "whole_process_bijective_and_invertible": true,
+    "post_readout_source_bath_clock_all_restored": true,
+    "physical_two_bit_witness_register_retains_result": true
+  }
+]
