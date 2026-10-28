@@ -1,0 +1,649 @@
+{
+  "checks": 127,
+  "all_exact_matches": true,
+  "selection": "strictly monotone accessible response, but the value of z remains physically unfixed",
+  "status": [
+    "REP",
+    "DER",
+    "DEM",
+    "NEG",
+    "OPEN"
+  ],
+  "grid": [
+    {
+      "z": "1/32",
+      "prob": "486449/713579",
+      "derivative_negative": true
+    },
+    {
+      "z": "1/16",
+      "prob": "368643/540865",
+      "derivative_negative": true
+    },
+    {
+      "z": "3/32",
+      "prob": "1489515/2185801",
+      "derivative_negative": true
+    },
+    {
+      "z": "1/8",
+      "prob": "31337/45995",
+      "derivative_negative": true
+    },
+    {
+      "z": "5/32",
+      "prob": "1518555/2229337",
+      "derivative_negative": true
+    },
+    {
+      "z": "3/16",
+      "prob": "383163/562633",
+      "derivative_negative": true
+    },
+    {
+      "z": "7/32",
+      "prob": "515489/757115",
+      "derivative_negative": true
+    },
+    {
+      "z": "1/4",
+      "prob": "24375/35809",
+      "derivative_negative": true
+    },
+    {
+      "z": "9/32",
+      "prob": "1573251/2311825",
+      "derivative_negative": true
+    },
+    {
+      "z": "5/16",
+      "prob": "132185/194291",
+      "derivative_negative": true
+    },
+    {
+      "z": "11/32",
+      "prob": "1598907/2350777",
+      "derivative_negative": true
+    },
+    {
+      "z": "3/8",
+      "prob": "100707/148105",
+      "derivative_negative": true
+    },
+    {
+      "z": "13/32",
+      "prob": "541145/796067",
+      "derivative_negative": true
+    },
+    {
+      "z": "7/16",
+      "prob": "408819/601585",
+      "derivative_negative": true
+    },
+    {
+      "z": "15/32",
+      "prob": "1646835/2424097",
+      "derivative_negative": true
+    },
+    {
+      "z": "1/2",
+      "prob": "127/187",
+      "derivative_negative": true
+    },
+    {
+      "z": "17/32",
+      "prob": "45111/66445",
+      "derivative_negative": true
+    },
+    {
+      "z": "9/16",
+      "prob": "419955/618769",
+      "derivative_negative": true
+    },
+    {
+      "z": "19/32",
+      "prob": "563417/830435",
+      "derivative_negative": true
+    },
+    {
+      "z": "5/8",
+      "prob": "106275/156697",
+      "derivative_negative": true
+    },
+    {
+      "z": "21/32",
+      "prob": "1710267/2522617",
+      "derivative_negative": true
+    },
+    {
+      "z": "11/16",
+      "prob": "143321/211475",
+      "derivative_negative": true
+    },
+    {
+      "z": "23/32",
+      "prob": "1729155/2552401",
+      "derivative_negative": true
+    },
+    {
+      "z": "3/4",
+      "prob": "27159/40105",
+      "derivative_negative": true
+    },
+    {
+      "z": "25/32",
+      "prob": "582305/860219",
+      "derivative_negative": true
+    },
+    {
+      "z": "13/16",
+      "prob": "438843/648553",
+      "derivative_negative": true
+    },
+    {
+      "z": "27/32",
+      "prob": "1763547/2607385",
+      "derivative_negative": true
+    },
+    {
+      "z": "7/8",
+      "prob": "36905/54587",
+      "derivative_negative": true
+    },
+    {
+      "z": "29/32",
+      "prob": "1779051/2632585",
+      "derivative_negative": true
+    },
+    {
+      "z": "15/16",
+      "prob": "446595/661153",
+      "derivative_negative": true
+    },
+    {
+      "z": "31/32",
+      "prob": "597809/885419",
+      "derivative_negative": true
+    },
+    {
+      "z": "1",
+      "prob": "1758/2605",
+      "derivative_negative": true
+    },
+    {
+      "z": "33/32",
+      "prob": "106275/157553",
+      "derivative_negative": true
+    },
+    {
+      "z": "17/16",
+      "prob": "151073/224075",
+      "derivative_negative": true
+    },
+    {
+      "z": "35/32",
+      "prob": "1818795/2699017",
+      "derivative_negative": true
+    },
+    {
+      "z": "9/8",
+      "prob": "114027/169297",
+      "derivative_negative": true
+    },
+    {
+      "z": "37/32",
+      "prob": "609929/906035",
+      "derivative_negative": true
+    },
+    {
+      "z": "19/16",
+      "prob": "458715/681769",
+      "derivative_negative": true
+    },
+    {
+      "z": "39/32",
+      "prob": "1839651/2735665",
+      "derivative_negative": true
+    },
+    {
+      "z": "5/4",
+      "prob": "9605/14291",
+      "derivative_negative": true
+    },
+    {
+      "z": "41/32",
+      "prob": "1848387/2751697",
+      "derivative_negative": true
+    },
+    {
+      "z": "21/16",
+      "prob": "463083/689785",
+      "derivative_negative": true
+    },
+    {
+      "z": "43/32",
+      "prob": "618665/922067",
+      "derivative_negative": true
+    },
+    {
+      "z": "11/8",
+      "prob": "116211/173305",
+      "derivative_negative": true
+    },
+    {
+      "z": "45/32",
+      "prob": "1862475/2779177",
+      "derivative_negative": true
+    },
+    {
+      "z": "23/16",
+      "prob": "155441/232091",
+      "derivative_negative": true
+    },
+    {
+      "z": "47/32",
+      "prob": "39741/59375",
+      "derivative_negative": true
+    },
+    {
+      "z": "3/2",
+      "prob": "7305/10921",
+      "derivative_negative": true
+    },
+    {
+      "z": "49/32",
+      "prob": "624017/933515",
+      "derivative_negative": true
+    },
+    {
+      "z": "25/16",
+      "prob": "165/247",
+      "derivative_negative": true
+    },
+    {
+      "z": "51/32",
+      "prob": "1875147/2808937",
+      "derivative_negative": true
+    },
+    {
+      "z": "13/8",
+      "prob": "39089/58595",
+      "derivative_negative": true
+    },
+    {
+      "z": "53/32",
+      "prob": "1877115/2815801",
+      "derivative_negative": true
+    },
+    {
+      "z": "27/16",
+      "prob": "12687/19045",
+      "derivative_negative": true
+    },
+    {
+      "z": "55/32",
+      "prob": "625985/940379",
+      "derivative_negative": true
+    },
+    {
+      "z": "7/4",
+      "prob": "29343/44113",
+      "derivative_negative": true
+    },
+    {
+      "z": "57/32",
+      "prob": "1877667/2824945",
+      "derivative_negative": true
+    },
+    {
+      "z": "29/16",
+      "prob": "156425/235523",
+      "derivative_negative": true
+    },
+    {
+      "z": "59/32",
+      "prob": "1876251/2827225",
+      "derivative_negative": true
+    },
+    {
+      "z": "15/8",
+      "prob": "117195/176737",
+      "derivative_negative": true
+    },
+    {
+      "z": "61/32",
+      "prob": "624569/942659",
+      "derivative_negative": true
+    },
+    {
+      "z": "31/16",
+      "prob": "468003/706945",
+      "derivative_negative": true
+    },
+    {
+      "z": "63/32",
+      "prob": "1870035/2827201",
+      "derivative_negative": true
+    },
+    {
+      "z": "2",
+      "prob": "76/115",
+      "derivative_negative": true
+    },
+    {
+      "z": "65/32",
+      "prob": "1865235/2824897",
+      "derivative_negative": true
+    },
+    {
+      "z": "33/16",
+      "prob": "465603/705793",
+      "derivative_negative": true
+    },
+    {
+      "z": "67/32",
+      "prob": "36457/55315",
+      "derivative_negative": true
+    },
+    {
+      "z": "17/8",
+      "prob": "115995/176161",
+      "derivative_negative": true
+    },
+    {
+      "z": "69/32",
+      "prob": "1852251/2815705",
+      "derivative_negative": true
+    },
+    {
+      "z": "35/16",
+      "prob": "154025/234371",
+      "derivative_negative": true
+    },
+    {
+      "z": "71/32",
+      "prob": "1844067/2808817",
+      "derivative_negative": true
+    },
+    {
+      "z": "9/4",
+      "prob": "28743/43825",
+      "derivative_negative": true
+    },
+    {
+      "z": "73/32",
+      "prob": "611585/933467",
+      "derivative_negative": true
+    },
+    {
+      "z": "37/16",
+      "prob": "457419/698905",
+      "derivative_negative": true
+    },
+    {
+      "z": "75/32",
+      "prob": "1824315/2790457",
+      "derivative_negative": true
+    },
+    {
+      "z": "19/8",
+      "prob": "37889/58019",
+      "derivative_negative": true
+    },
+    {
+      "z": "77/32",
+      "prob": "1812747/2778985",
+      "derivative_negative": true
+    },
+    {
+      "z": "39/16",
+      "prob": "451635/693169",
+      "derivative_negative": true
+    },
+    {
+      "z": "79/32",
+      "prob": "600017/921995",
+      "derivative_negative": true
+    },
+    {
+      "z": "5/2",
+      "prob": "7005/10777",
+      "derivative_negative": true
+    },
+    {
+      "z": "81/32",
+      "prob": "1786227/2751457",
+      "derivative_negative": true
+    },
+    {
+      "z": "41/16",
+      "prob": "148241/228635",
+      "derivative_negative": true
+    },
+    {
+      "z": "83/32",
+      "prob": "1771275/2735401",
+      "derivative_negative": true
+    },
+    {
+      "z": "21/8",
+      "prob": "6483/10025",
+      "derivative_negative": true
+    },
+    {
+      "z": "85/32",
+      "prob": "585065/905939",
+      "derivative_negative": true
+    },
+    {
+      "z": "43/16",
+      "prob": "436683/677113",
+      "derivative_negative": true
+    },
+    {
+      "z": "87/32",
+      "prob": "1737987/2698705",
+      "derivative_negative": true
+    },
+    {
+      "z": "11/4",
+      "prob": "9005/14003",
+      "derivative_negative": true
+    },
+    {
+      "z": "89/32",
+      "prob": "1719651/2678065",
+      "derivative_negative": true
+    },
+    {
+      "z": "45/16",
+      "prob": "427515/666793",
+      "derivative_negative": true
+    },
+    {
+      "z": "91/32",
+      "prob": "15317/23927",
+      "derivative_negative": true
+    },
+    {
+      "z": "23/8",
+      "prob": "105627/165265",
+      "derivative_negative": true
+    },
+    {
+      "z": "93/32",
+      "prob": "1679595/2632201",
+      "derivative_negative": true
+    },
+    {
+      "z": "47/16",
+      "prob": "2959/4645",
+      "derivative_negative": true
+    },
+    {
+      "z": "95/32",
+      "prob": "1657875/2606977",
+      "derivative_negative": true
+    },
+    {
+      "z": "3",
+      "prob": "1608/2533",
+      "derivative_negative": true
+    },
+    {
+      "z": "97/32",
+      "prob": "545009/860075",
+      "derivative_negative": true
+    },
+    {
+      "z": "49/16",
+      "prob": "405795/641569",
+      "derivative_negative": true
+    },
+    {
+      "z": "99/32",
+      "prob": "1611051/2551945",
+      "derivative_negative": true
+    },
+    {
+      "z": "25/8",
+      "prob": "33305/52859",
+      "derivative_negative": true
+    },
+    {
+      "z": "101/32",
+      "prob": "93291/148361",
+      "derivative_negative": true
+    },
+    {
+      "z": "51/16",
+      "prob": "393243/626665",
+      "derivative_negative": true
+    },
+    {
+      "z": "103/32",
+      "prob": "519905/830267",
+      "derivative_negative": true
+    },
+    {
+      "z": "13/4",
+      "prob": "24159/38665",
+      "derivative_negative": true
+    },
+    {
+      "z": "105/32",
+      "prob": "1532355/2457937",
+      "derivative_negative": true
+    },
+    {
+      "z": "53/16",
+      "prob": "126521/203411",
+      "derivative_negative": true
+    },
+    {
+      "z": "107/32",
+      "prob": "1503867/2423545",
+      "derivative_negative": true
+    },
+    {
+      "z": "27/8",
+      "prob": "93075/150361",
+      "derivative_negative": true
+    },
+    {
+      "z": "109/32",
+      "prob": "491417/795875",
+      "derivative_negative": true
+    },
+    {
+      "z": "55/16",
+      "prob": "364755/592273",
+      "derivative_negative": true
+    },
+    {
+      "z": "111/32",
+      "prob": "1443507/2350177",
+      "derivative_negative": true
+    },
+    {
+      "z": "7/2",
+      "prob": "1859/3035",
+      "derivative_negative": true
+    },
+    {
+      "z": "113/32",
+      "prob": "1411635/2311201",
+      "derivative_negative": true
+    },
+    {
+      "z": "57/16",
+      "prob": "348819/572785",
+      "derivative_negative": true
+    },
+    {
+      "z": "115/32",
+      "prob": "459545/756899",
+      "derivative_negative": true
+    },
+    {
+      "z": "29/8",
+      "prob": "85107/140617",
+      "derivative_negative": true
+    },
+    {
+      "z": "117/32",
+      "prob": "1344507/2228665",
+      "derivative_negative": true
+    },
+    {
+      "z": "59/16",
+      "prob": "6505/10819",
+      "derivative_negative": true
+    },
+    {
+      "z": "119/32",
+      "prob": "1309251/2185105",
+      "derivative_negative": true
+    },
+    {
+      "z": "15/4",
+      "prob": "20175/33793",
+      "derivative_negative": true
+    },
+    {
+      "z": "121/32",
+      "prob": "424289/713339",
+      "derivative_negative": true
+    },
+    {
+      "z": "61/16",
+      "prob": "313563/529225",
+      "derivative_negative": true
+    },
+    {
+      "z": "123/32",
+      "prob": "1235355/2093401",
+      "derivative_negative": true
+    },
+    {
+      "z": "31/8",
+      "prob": "25337/43115",
+      "derivative_negative": true
+    },
+    {
+      "z": "125/32",
+      "prob": "1196715/2045257",
+      "derivative_negative": true
+    },
+    {
+      "z": "63/16",
+      "prob": "294243/505153",
+      "derivative_negative": true
+    },
+    {
+      "z": "127/32",
+      "prob": "385649/665195",
+      "derivative_negative": true
+    }
+  ]
+}
