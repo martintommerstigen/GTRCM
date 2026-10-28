@@ -134,7 +134,39 @@ Derfor kan ingen erklære de to tilstandene «samme fysikk fordi begge har A=2»
 
 [Kjørbar rank-8-kontroll og det fysiske lokale moteksemplet](../../experiments/truls/2026_10_28_embodied_cycle_archive/minimal_neighborhood_count_law_audit.py), [eksakt JSON](../../experiments/truls/2026_10_28_embodied_cycle_archive/minimal_neighborhood_count_law_audit.json). Dette er en presist isolert NESTE GEN-premisskandidat, ikke et ontisk lovvalg som ble funnet i denne runden.
 
-## 7. Hva vi faktisk lærte, og hva som STÅR ÅPENT
+## 7. En annen POSITIV, betinget kandidat: fysisk definert MaxCal kan velge én lov — men hvorfor maksimere?
+
+Den forrige [egen etikett-/MaxCal-falsifikasjonen](2026-10-28_physical_holonomy_observer_feedback_exact_law_selection_no_go.md) viste at å telle M **rene eventnavn** som M selvstendige mikrorater endrer «entropi» uten noen fysisk endring. Men problemet skyldtes nettopp at vi regnet på det analytiske hendelsesalfabetet, ikke på den FYSISKE finmikrostatsgeneratoren Q.
+
+Prøv i stedet et bevisst NYTT utledningsFORSØK: definer fysisk overgangs-kaliber direkte fra alle faktisk forskjellige positive X→X' i den valgte 64-state-grammatikken, slik at rene navnealiaser **først** pushforwardes til SAMME fysiske konduktans r_{XX'}. Velg en fysisk preparert clock-referansehazard ρ_ref>0 og mål per matematisk CTMC-hjelpeparameter:
+
+**h_phys(Q)=Σ_X π(X) Σ_(X'≠X) Q_(XX') [1−log(Q_(XX')/ρ_ref)].**
+
+Dette er standard continuous-time Markov path-entropy/rate-caliber **ETTER** at det fysiske mikrostats- og rate-repertoaret er valgt; det er ikke generert GTRCM-fysikk. Ref.: [MaxCal og overgangsrater i nettverk, Dixit mfl., JCTC 2015](https://doi.org/10.1021/acs.jctc.5b00537) og [MaxCal/Markov-path constraints, Ge mfl., 2012](https://pmc.ncbi.nlm.nih.gov/articles/PMC3292588/). Deres inferens-prinsipp gir IKKE bevis for at universet fysisk realiserer h_max.
+
+I vår EKSAKTE positive énparameter-familie r_e(ε)=r_e(0)+εδ_e, med 104 faktiske urettede mikrobonds, er uniform π=1/64, og alle noders totalrater holdes fast. Derfor blir differensialregnskapet
+
+**h'_phys(ε)=−(2/64) Σ_(e fysisk) δ_e log(r_e(ε)/ρ_ref)**,
+
+**h''_phys(ε)=−(2/64) Σ_e δ_e²/r_e(ε) < 0** på HELE det åpne tillatte intervallet (−4/5,2/5), fordi den siste δ ikke er null. Dermed er h STRICT KONKAV og kan ha høyst ett maksimum. Ved de to positivitetgrensene divergerer den ensidige deriverte i motsatt retning, så det finnes også et UNIKT indre maksimum. Tilstedeværelsen av ρ_ref påvirker IKKE h'_phys fordi Σ_e δ_e=(1/2)Σ_xΣ_(e∋x)δ_e=0; det påstår ikke at alle fysiske tidsskalaer er generert.
+
+Numerisk rotløsing på Greg med fysisk referansehazard3, basert på ALLE faktisk skjelnbare state-to-state-hendelser uten aliaser, gir
+
+**ε*_phys_MaxCal = −0.02392818744220828**, 
+
+**h_phys(ε*)=6.707183227415112** i de VALGTE hjelpeparameterenhetene, og
+
+**h''_phys(ε*)=−2.8332107347951654 <0**.
+
+Ved ε*=−0.023928... blir den forhåndsfikserte fysiske latch-detektorens uavhengige modellprediksjon **P_blank≈0.1667238761, P_hidden_triangle≈0.3580807864**. Ingen detector-utfall ble brukt for å finne ε*: det ble valgt fra den helt avgrensede, ekstra Maksimal-Kaliber-funksjonen etter at Q-rammen og alle 64 fysisk aktuelle exit-rater VAR GITT.
+
+Dette er en BETINGET POSITIV lovvalgs-sats. Man kan altså finne et ekstra MATEMATISK kriterium som løfter kontinuerlig underbestemmelse til eksakt ett beste lovalternativ innen ÉN valgt, fysisk avgrenset, ratekonserverende modellfamilie. Og man kan gjøre dette kriteriet invariant mot rent beskrivelsesmessig eventnavn-splitting ved å regne på actual state-to-state-hendelser.
+
+**Men den manglende ontologiske GEN-pilen er fortsatt alvorlig:** Hvem eller hva i den reelle fysiske mikrodynamikken Tvinger h_phys til å være maksimert? Hvorfor er de 64 fine mikrostater, lokal bond-/archiveregistrering, likevektsvektπ, antatte totalrater og den fysiske skjelnegrensen de KORREKTE fundamentale frihetsgradene? Det finnes ingen utledning av dette fra Martins P0–P11. Selv om MaxCal er nyttig som uavhengig inferensmetode, kan det ikke erstatte faktisk fysisk seleksjonsprinsipp eller holdout mot naturlig eksperiment. Dessuten er ei målers tilgang til full Q og det fulle 64-state-alfabetet fortsatt ikke gratis.
+
+Kode [physical_transition_maxcal_conditional.py](../../experiments/truls/2026_10_28_embodied_cycle_archive/physical_transition_maxcal_conditional.py) og [alle faktiske tall](../../experiments/truls/2026_10_28_embodied_cycle_archive/physical_transition_maxcal_conditional_results.json). Bevar dette som en tydelig merket "hvis vi ANTAR maksimum"-kandidat, IKKE som lovutledning eller observatørens subjektive maksimisering.
+
+## 8. Hva vi faktisk lærte, og hva som STÅR ÅPENT
 
 **Eksakt DER i en valgt REP:** 
 - Intet behov for å gi den modellerte observatøren hele kildetilstanden: bare fysisk lokale gateforbindelser og et faktisk forberedt winner-register kan gjøre den aktuelle, vilkårlig kinetiske lovparameteren operativt SKJELNBAR.
