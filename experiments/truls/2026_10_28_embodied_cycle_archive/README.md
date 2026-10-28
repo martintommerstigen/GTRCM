@@ -17,7 +17,12 @@ Run from this directory, Python 3 + sympy + numpy, in the following order:
 5. python3 reciprocal_observer_holonomy_law_family.py
    **STRONGEST**: Clock is physically enabled by token at root AND feeds back into its local bond hazards; adjacent edge archive affects later transport; all actual microtransitions reversible with exact uniform detailed balance. Full rooted S3 symmetry audit, identical mean activity across eta=0,1,2, and 1.2 million sampled internal source-vs-clock races.
 
-Five accompanying JSON results were generated on Greg. Earlier source/clock fuel budget programs in the neighboring 2026_10_28_moving_front_observer folder are DIFFERENT conditional REP models and must not be confused with this 64-state generator.
+Seven accompanying JSON result sets were generated on Greg. Earlier source/clock fuel budget programs in the neighboring 2026_10_28_moving_front_observer folder are DIFFERENT conditional REP models and must not be confused with this 64-state generator.
+
+6. python3 mutual_observer_exact_cross_response.py
+   Exact stationary source↔internal-clock Onsager reciprocity on the same 64-state physically coupled microgenerator; all 0–2 derivatives match despite distinct kinetics, third derivatives diverge, and the real peripheral edge-memory↔clock third derivative is nonzero only with physical feedback. All rational numbers preserved.
+7. python3 physical_vs_label_maxcal.py
+   An attempted maximum-path-entropy selector is NOT invariant to purely nominal event-alphabet refinements. Splitting a physically unchanged subset into 1024 unobservable named aliases reverses the η selection without changing the physical generator or any instrument. Physical event measure remains a GEN prerequisite.
 
 **Critical result:** for any finite eta>=0, using physically prepared blank root-local archive and physical clock bit0, P(source leaves root before clock flips)=4/(9+10 eta). At a locally invisible but physically present triangle memory, P=4/9; identical full microstate equilibrium, mean source activity 3, mean clock activity 3/4, rooted symmetry S3, reversible support and conserved one token for every eta. Thus this precise set of constraints does NOT select an actual kinetic law.
 
