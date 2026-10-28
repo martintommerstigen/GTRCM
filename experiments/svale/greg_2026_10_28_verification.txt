@@ -1,0 +1,19 @@
+Greg verification UTC 2026-10-28T10:31:24Z
+Python 3.13.7
+Greg
+# hashes
+8468c6d4beca18b43ad857f6ee7d4e45c530d63c10b80da2eed24972bed6233e  physical_witness_and_two_clock_ticks.py
+c340fdec9e8c6ea82e9a3e81415b710c5a73b062a64b9743d52ad508aa608725  physical_witness_memory_decay.py
+# first control
+PASS: symbolic physical witness, memory, internal clock
+PASS: entire 9-state absorbing generators independently match resolvents
+PASS: exact reconstruction from two-tick joint observations
+PASS: 32 higher-tick isolated marginals remain aliased
+PASS: feedback changes first physical-tick response
+PASS: four independent 120,000-path stochastic holdouts
+# second control
+PASS: exact nine-state joint CTMC and symbolically derived formulas
+PASS: calibrated-erasure inverse from physical two-tick joint registers
+PASS: 8 independent 75,000-path Monte Carlo checks
+PASS: finite-memory distinguishability 1/[6*(mu+2)*(mu+3)]
+# no Github Actions asserted
