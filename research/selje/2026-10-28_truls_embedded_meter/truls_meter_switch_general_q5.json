@@ -1,0 +1,40 @@
+{
+  "experiment": "physical one-shot meter modifies local kinetic law q-clique",
+  "q": 5,
+  "K": 10,
+  "states": 32,
+  "Truls_original_uniform": "20/3003",
+  "Truls_original_ports": "1600000/22347169",
+  "chosen_meter_rate": [
+    {
+      "mu": "0",
+      "exact_fraction": "20/3003",
+      "decimal": 0.00666000666000666
+    },
+    {
+      "mu": "1",
+      "exact_fraction": "978130880/36135372273",
+      "decimal": 0.027068515376299302
+    },
+    {
+      "mu": "5",
+      "exact_fraction": "441911888560/7628005013629",
+      "decimal": 0.05793282618068991
+    },
+    {
+      "mu": "20",
+      "exact_fraction": "7781618197520/110403439742713",
+      "decimal": 0.07048347601899435
+    }
+  ],
+  "equation": "H_M(S)=[sum_e U_e H_M(S_e)+mu H_P(S)]/[sum_e U_e + mu]",
+  "status": [
+    "REP",
+    "DER",
+    "DEM",
+    "NEG",
+    "OPEN"
+  ],
+  "caveat": "The meter's one-shot law-switch and Poisson rate mu are extra physical assumptions; not ontic GTRCM law selection.",
+  "source": "Truls q_hypergraph_exact_uniform_and_port.py, q-grammatical priority Vilde"
+}
