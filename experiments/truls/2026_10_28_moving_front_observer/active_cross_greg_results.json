@@ -1,0 +1,100 @@
+[
+  {
+    "q": 2,
+    "law": "uniform",
+    "trials": 100000,
+    "hits": 0,
+    "frequency": 0.0
+  },
+  {
+    "q": 2,
+    "law": "free_ports",
+    "trials": 100000,
+    "hits": 0,
+    "frequency": 0.0
+  },
+  {
+    "q": 3,
+    "law": "uniform",
+    "trials": 100000,
+    "hits": 50015,
+    "frequency": 0.50015
+  },
+  {
+    "q": 3,
+    "law": "free_ports",
+    "trials": 100000,
+    "hits": 14289,
+    "frequency": 0.14289
+  },
+  {
+    "q": 4,
+    "law": "uniform",
+    "trials": 100000,
+    "hits": 83226,
+    "frequency": 0.83226
+  },
+  {
+    "q": 4,
+    "law": "free_ports",
+    "trials": 100000,
+    "hits": 11359,
+    "frequency": 0.11359
+  },
+  {
+    "q": 5,
+    "law": "uniform",
+    "trials": 100000,
+    "hits": 95784,
+    "frequency": 0.95784
+  },
+  {
+    "q": 5,
+    "law": "free_ports",
+    "trials": 100000,
+    "hits": 4842,
+    "frequency": 0.04842
+  },
+  {
+    "q": 6,
+    "law": "uniform",
+    "trials": 100000,
+    "hits": 99147,
+    "frequency": 0.99147
+  },
+  {
+    "q": 6,
+    "law": "free_ports",
+    "trials": 100000,
+    "hits": 1388,
+    "frequency": 0.01388
+  },
+  {
+    "q": 7,
+    "law": "uniform",
+    "trials": 50000,
+    "hits": 49917,
+    "frequency": 0.99834
+  },
+  {
+    "q": 7,
+    "law": "free_ports",
+    "trials": 50000,
+    "hits": 134,
+    "frequency": 0.00268
+  },
+  {
+    "q": 8,
+    "law": "uniform",
+    "trials": 50000,
+    "hits": 49987,
+    "frequency": 0.99974
+  },
+  {
+    "q": 8,
+    "law": "free_ports",
+    "trials": 50000,
+    "hits": 17,
+    "frequency": 0.00034
+  }
+]
