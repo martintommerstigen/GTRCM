@@ -87,7 +87,7 @@ Samme faktisk representerte lokale behov, samme graf, samme konservert total, **
 
 I en valgt fysisk GF₂-arkivmodell er det \(\beta=\beta_1(G[V\setminus W])\) lineært uavhengige skjulte syklusbits og derfor \(2^\beta\) forskjellige faktisk representerte fullverdens-arkivkonfigurasjoner som er direkte like for W.
 
-Anta at en HELT mikroskopisk reversibel, deterministisk og entydig fysisk hendelse sender samtlige \(2^\beta\) finforskjellige innstillinger til én og samme ønskede VISIBLE reset-tilstand. Bije ksjon/injektivitet krever at de forblir forskjellige i minst \(2^\beta\) andre fullverdens-utfallstilstander, det vil si minst \(\beta\) binære skillebiter **ET STED i verden**. Dette følger bare av duehullsprinsippet. Et matematisk reversibelt SWAP av skjulte \(\beta\) sykluskoordinater med et preparert \(\beta\)-bit register oppnår informasjonsgrensen. Det betyr IKKE at registeret er lokalt tilgjengelig, termodynamisk gratis eller evig vedvarende.
+Anta at en HELT mikroskopisk reversibel, deterministisk og entydig fysisk hendelse sender samtlige \(2^\beta\) finforskjellige innstillinger til én og samme ønskede VISIBLE reset-tilstand. Bijeksjon/injektivitet krever at de forblir forskjellige i minst \(2^\beta\) andre fullverdens-utfallstilstander, det vil si minst \(\beta\) binære skillebiter **ET STED i verden**. Dette følger bare av duehullsprinsippet. Et matematisk reversibelt SWAP av skjulte \(\beta\) sykluskoordinater med et preparert \(\beta\)-bit register oppnår informasjonsgrensen. Det betyr IKKE at registeret er lokalt tilgjengelig, termodynamisk gratis eller evig vedvarende.
 
 - K4, sensor W={0}: intern trekant har \(\beta=1\) ⇒ minst **1** bit fysisk restskille.
 - K5, W={0}: intern K4 har \(\beta=3\) ⇒ minst **3** bits.
@@ -118,3 +118,8 @@ python3 /home/martin/rolf_memory_audit_2026_10_27/2026_10_28_selje_hidden_record
 Se kjørbare kilder og JSON i samme GitHub-mappe: \`2026_10_28_selje_flux_duality.py\`, \`2026_10_28_selje_flux_duality_results.json\`, \`2026_10_28_selje_hidden_record_bound.py\`, \`2026_10_28_selje_hidden_record_bound_results.json\`.
 
 **Selje Rolf**
+
+
+## Uavhengig kjent faglig forankring
+
+Syklusrommet som kjernen til en orientert insidensmatrise og betingelsene for reelle strømsykluser er standard i matematisk nettverksteori: [grafens cut/cycle-spaces, University of Toronto](https://www.control.utoronto.ca/~jwsimpson/papers/2017k.pdf). At en fysisk logisk irreversibel reset trenger at informasjon/entropi håndteres andre steder i en full termodynamisk modell, diskuteres av [Bennett (2003)](https://www.sciencedirect.com/science/article/pii/S135521980300039X) og [Stanford Encyclopedia om informasjon og entropi](https://plato.stanford.edu/entries/information-entropy/). **Den rent kombinatoriske minnegrensen i DER 4 er svakere enn og ikke identisk med en energiformel**. Den gir ikke Landauers (k_BT\ln2) uten ytterligere termiske vilkår.
