@@ -192,6 +192,21 @@ Reproduser: [eksakt tofront+klokke med alle brøker](../../experiments/truls/202
 **Presis fysikkgrense:** Den nye firehendelsesgeneratoren er faktisk felles for kildefødsler, avsender, mottaker og referanse, men vi har IKKE avledet et bevarende energiregnskap for disse hendelsene, naturlige mobilitetsrater, relativistisk kausalitet, komplekse kvantesuperposisjoner eller kildestyrke/treghet. Et mottakerbitregister er ikke en bevisst subjektopplevelse. Den opprinnelige retningsorienteringen og begrepet signalbit er REP, ikke ontiske atomos. Under alternative fysiske transportmuligheter kan utfallet endres, og denne ikke-unike klassen er derfor den matematiske beskjeden.
 
 
+## Lov-genereringens siste sperre i denne runden: teller vi FYSISKE kanaler eller bare navn?
+
+Førsteforsøkene antok én signalrate nu per tilgjengelig senderkant, mens den portvektede kildefødselen fikk λ=q! fordi det var q! antatt skillbare frie fødselsportkombinasjoner. Hvis samme primitive, likeratige mikrokobling faktisk gjelder for ALLE hendelser, må signalportene telles fysisk og konsistent. Venstre sendertipp har én ledig stub; m mulige høyre mottakere har respektivt 1,2,...,m ledige stubs. Hvis ALLE disse stubparene er selvstendig FYSISKE operasjonsmuligheter, blir antall signalkanaler **T_m=m(m+1)/2**, ikke m. I tofrontmodellen med samme elementary mikrohazard kappa for HVER fysisk portkombinasjon, og et referanse-event med én fysisk kanal, følger derfor
+
+**P_0=0; P_m=[T_m+q!*P_(m−1)]/[2q!+T_m+1].**
+
+Eksempel: q=4 gir med ett signal per eksisterende senderkant **62/1275≈0.04862745**, men med ett signal per virkelig distinkt FRITT stubpar **87/1300≈0.06692308**. q=5 gir henholdsvis ≈0.01734642 og ≈0.03125214. Her har vi utledet *relative rater* ved KANALTELLING innen én valgt likeratig mikrogrammatikk. Dette er skarpere enn å velge λ og nu separat, men ingen av kanalene eller deres identitet er selv generert fra P0.
+
+**Et nødvendig gauge-/representasjons-moteksempel:** Er de navngitte stubene IKKE fysisk skillbare, men bare forskjellige etiketter på samme relasjonelle mulighet? Da vil en ren matematisk oppsplitting av hver fødselsmulighet i to identiske navn få en naiv «lik hazard PER NAVN»-regel til å doble λ, selv om **ingen fysisk respons, graf eller målerprotokoll er blitt annerledes**. For q=3 og stubparsignaler fås P=1/14 før etikettduplisering, men P=1/26 etter naiv duplisering! Ved q=4 portpar blir P=87/1300 før duplisering og ≈0.03489796 etter. Det demonstrerer representasjonsavhengighet, ikke virkelig fysikk. Hvis delte navn får hver halv hazard, summerer de til opprinnelig λ og de fysiske prediksjonene er identiske.
+
+**Matematisk krav for neste GEN:** En lokal hendelses-hazard må være veldefinert på **operativt skillbare** mikromuligheter og være konsistent ved fysikalsk irrelevant ommerking og raffinering. For en surjektiv operativ rapporteringsprojeksjon π må generatormålet pushforwardes med **sum** over fysisk uatskillelige underetiketter, og effektiv rate må ikke avhenge av en ikke-fysisk merkelapp-partisjon. Dette er en nødvendig representasjonskonsistens, ikke i seg selv en unik bestemmelse av selve målet. Eiras forbud mot input-fasit og Seljes fysisk innvevde skjelneevne er her direkte knyttet til faktisk **rateutledning**.
+
+Rasjonal regning q3..10 og negativ etikettdupliseringskontroll kjørt PASS på Greg: [mikrokanal/gauge-kode](../../experiments/truls/2026_10_28_moving_front_observer/port_measure_gauge_refinement.py). Utledningen gir fortsatt ikke en lov om naturens faktiske mikroskopiske hazard; den blokkerer en konkret snarvei hvor grafens matematisk oppfunne navn feilaktig gis fysisk vekt.
+
+
 ## Status og neste fysiske GEN-gate
 
 Dette er en BETINGET matematisk forbindelse mellom fire konsekvenser av **samme valgte mikrogrammatikk**: selvfornyende kilde, voksende fysisk tilgjengelig avstand, aktiv budbringer og målerens endelige ressurs. Det er ikke en derivert Lorentz-hastighet, Einstein-gravitasjon, generert 3+1-geometri, kvantetilstander, elektromagnetisme eller naturens valgte hazard. Den fysisk orienterte framoverflyttingen, lik-port-raten, sensorens relative rate og et samlet bevarings-/energiregnskap er åpne. Et rom er ikke et ontisk bakteppe; den representerte grafen er nåværende virksom struktur.
