@@ -11,6 +11,7 @@
   "theorem": "For q-power path P_n^q and vertex-local incident-edge readout, all current cycle bits are distinguishable from simultaneous static detectors iff complement is forest; minimum number of detector sites is n-2*floor(n/(q+1))-min(2,n%(q+1)).",
   "proof": "P_n^q is chordal. A retained triplet forms a triangle iff its first and third original indices differ by <=q. Thus kept indices must satisfy u_(i+2)-u_i >=q+1. Earliest packing (0,1),(q+1,q+2),... is maximal; its complement W is a minimum feedback vertex set.",
   "exhaustive_n2_to13_q1_to7": 63,
+  "all_vertex_subsets_checked": 114180,
   "large_200_results": [
     {
       "n": 200,
