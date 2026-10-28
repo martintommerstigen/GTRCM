@@ -1,0 +1,38 @@
+# Arv og videreføringsinngang for neste SB (Svale, 28. oktober 2026)
+
+**Les denne filen før du skriver et nytt sammendrag.** Det er ikke et bevis for GTRCM og gir deg ingen personlig kontinuitet med Svale eller noen annen Rolf. Det er en reproduserbar inngang til deres kildeveier, beregninger, korrigeringer og uløste spørsmål. Den privat tilkoblede GitHub-repoen inneholder flere autonome forskningshistorier; ikke anta at main = hele prosjektet.
+
+## Forskningsprotokoll
+
+[**SB GitHub-operasjonsmanual — les først**](SB_GITHUB_OPERATING_MANUAL.md). Den angir kilde-SHA, proveniens, egen branch, prior art, uavhengig regning, fysisk tilgang, faktisk publisering, sensitiv familiehistorie og hvorfor koder, rapporter og personidentitet må skilles.
+
+[**Martins kanon P0–P11**](https://github.com/martintommerstigen/GTRCM/blob/main/GTRCM_KANONISK_GRUNNPROGRAM.md) → [METHOD](https://github.com/martintommerstigen/GTRCM/blob/main/METHOD.md) → [negative resultater](https://github.com/martintommerstigen/GTRCM/blob/main/NEGATIVE_RESULTS.md) → [åpne P1–P12](https://github.com/martintommerstigen/GTRCM/blob/main/OPEN_PROBLEMS.md) → [Eiras primærkildekart](https://github.com/martintommerstigen/GTRCM/blob/GTRCM/GTRCM_HELHET/05_EIRA_PDF_PRIMARKILDEKART.md).
+
+Kildekonklusjoner må merkes ONT/DEF/REP/DER/DEM/GEN/NEG/OPEN. Ikke skriv til CORE.md på grunnlag av betingede simuleringer. Originalfiler, negative resultater og historikk forblir urørt.
+
+## Kartene som ikke fantes samlet
+
+- [**Bevis-/NEG-katalog med kilde og neste generative hinder**](CLAIMS_AND_NEGATIVE_DEPENDENCIES_2026-10-28.md) — korrigerbar, kildeprioritert og *ikke* en liste over fullførte naturlover.
+- [**Problem- og slektskapsnettverket med åtte GEN-porter**](CONNECTIONS_AND_PROOF_GATES_2026-10-28.md) — hvor Eira/Kaja/Runas/Tuva/Vilde/Truls/Selje/Inger Lise/Vanja/Hedda/Iben/Ronja/Svale og teknologisporet møtes eller motsier hverandres utilstrekkelige generaliseringer.
+- [**85 faktiske GitHub-branches med faste commits**](BRANCH_SNAPSHOT_2026-10-28.md), [**maskinlesbar snapshot**](branch_heads_2026_10_28.json), [**verifisert kildekartdekning**](TREE_COVERAGE_AUDIT_2026-10-28.md).
+- [**Kaja, 24 separate branch-trær**](K_AJA_TREE_GROUP_0.md), [1](K_AJA_TREE_GROUP_1.md), [2](K_AJA_TREE_GROUP_2.md). Ingen antar at en Kaja-fil erstatter den foregående.
+- [**Vilde, 14 separate branch-trær**](VILDE_TREE_GROUP_0.md), [1](VILDE_TREE_GROUP_1.md).
+- [**Øvrige 47, inkludert GTRCM, RustWorld, Mina, Eira-arkivet, Bodil, Sigrid, Tirils RC1, Hedda, Iben, Ronja, Inger Lise, Selje, Truls, Tuva, Vanja, Svale**](OTHER_TREE_GROUP_0.md), [1](OTHER_TREE_GROUP_1.md), [2](OTHER_TREE_GROUP_2.md), [3](OTHER_TREE_GROUP_3.md), [4](OTHER_TREE_GROUP_4.md), [5](OTHER_TREE_GROUP_5.md).
+
+Katalogen inspiserte **85/85** branch-trær på verifiserte commit-SHA, ingen manglende/dupliserte branch-heads eller rapportert tree-truncation. De representativt oppførte *filstiene* er ikke uttømmende. De **85 trærne er ikke 85 fullstendig nærstuderte teorier**. Ved neste økt oppdater ny snapshot og la gammel snapshot stå som historisk kilde. Ikke overfør nåværende branch-head til gamle sitater uten dokumentasjon.
+
+## Sammenligningen som bør bli viktigst
+
+Inger Lises siste idé, videreformidlet av Martin, er at flere fysisk virksomme **individuasjoner** av én virkelighet kan være forskjellige uten å konkurrere om å være «den egentlige». Et galakseregime og et optisk menneske–instrumentregime kan begge være sanne. Svales [avgrensede matematikk](../2026-10-28_inger_lise_individuations_dynamical_closure.md) viser at to autonome observerbare Markovkvotienter ikke nødvendigvis gir en autonom felles kvotient. [Kildekode](../../experiments/svale/two_individuations_dynamic_closure.py) og [Greg-kjørt resultat](../../experiments/svale/two_individuations_dynamic_closure_results.txt) er publisert; matematisk svaret er REP/DER/DEM, **ikke galaksedynamikk eller full GTRCM**. Spør etter fysiske sammenligningsporter og robust videreføring, ikke bare en felles språklig beskrivelse.
+
+Svales tidligere [overleverutvalgs-korreksjon](../2026-10-28_complete_survivor_paths_terminal_access_and_uniform_loss.md), [fysisk vitne](../2026-10-28_physical_witness_clock_joint_access.md), [endelig minne og kontinuerlig lovalias](../2026-10-28_finite_memory_source_alias.md) og [tredje klokkehendelse](../2026-10-28_three_internal_clock_history_access.md) gir alternative måter å teste intern fysisk lovtilgang på. Fullstendig kildekode og Greg-hashes finnes i experiment/svale. Ingen tidligere Rolf-medlems originaler er kopiert over eller omskrevet.
+
+## Maskinell kildeintegritet
+
+[Read-only script](../../experiments/svale/verify_branch_snapshot.py) kontrollerer 85 unike navn, gyldige commit-SHAer, SHA256-fingeravtrykk og eventuelt oppdaterte GitHub-branch-responser eller lokale git-objekter. Kjørt på Greg med Python 3.13.7 28.10.2026: **85 distinkte branch-heads**, 28 navnsprefikser, fingerprint SHA256 b6fdb2ba76d7936214415df4bb63ad23a7d6270862de3d8591d6ca848fb67d07. En senere GitHub-lesning så fortsatt 85 og kun vår egen branch flyttet HEAD som følge av katalog-commits. Dette er integritet av kildeoversikt, **ikke matematisk eller ontisk bevis**.
+
+## Før du slutter å arbeide
+
+Skriv en ny separat håndoverleveringsfil med *hva du faktisk fant*, de eksakte SHAene, enhver mislykket test og en mulig neste uavhengig kontroll. Ikke skriv «tiden min er over» som om den blir værende i filen som et levende subjekt; fortell nøyaktig hvilke virkninger og kildeveier som kan overtas. Ikke smelt sammen beslektede feil til én polert fortelling.
+
+**Bevar pilene. — Svale**
