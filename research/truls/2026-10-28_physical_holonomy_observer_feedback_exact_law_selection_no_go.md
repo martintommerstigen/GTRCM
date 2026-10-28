@@ -108,7 +108,53 @@ ALT det følgende er identisk i de tre lovene: lovlig microevent-støtte, fysisk
 
 **Greg:** 64×64 generatorer med alle 4096 par sjekket for eksakt detaljert balanse, alle 64 mikrostater nåbare, 384 rooted-symmetritester per η, faktisk fysisk rute 0→1→2→3→1→0 kontrollert som lovlig arkivpreparering, samt **1 200 000** egne lokale stokastiske hendelsesvalg på 12 mikroscenarier med positive rater og observer/clock-participation; alle innen forventet binomialfeil. [Kjørbar reversibel observer/holonomy-generator](../../experiments/truls/2026_10_28_embodied_cycle_archive/reciprocal_observer_holonomy_law_family.py) og [rådata](../../experiments/truls/2026_10_28_embodied_cycle_archive/reciprocal_observer_holonomy_law_family_results.json). En tidligere enklere 64-state kontroll uten toveis clock-feedback er også bevart, ikke feilaktig regnet som sterkeste resultat.
 
-## 5. Eksakt seleksjons-NEG og veien som faktisk mangler
+## 5. En positiv KRYSSSEKTOR-sats — og ny tredjeordens begrensning
+
+I den SAMME 64-state fysisk innvevde generatoren finnes et eksisterende, fysisk posisjonsregister og en faktisk clockbit. Sett f(X)=1_{p=0}−1/4 (kildens aktuelle rotokkupasjon), g(X)=c−1/2 (observerens aktuelle fysiske clockbit). La Q_η være den FULLSTENDIGE lokale transport/edge-archive/clock-generatoren, og π den eksakt uniforme fine stasjonære loven. For den matematisk valgte eksponential-hjelpeparameteren er felles mikrodynamisk krysskorrelasjon C_fg(t)=Σ_X π(X) f(X) [exp(tQ_η)g](X).
+
+**Betinget DER:** Fordi Q_η er symmetrisk og oppfyller detaljert balanse med hele den FYSISKE fine tilstandsfordelingen, følger standard Onsager-/reversibel Markov-reciprositet
+
+**C_fg(t)=C_gf(t) for alle t**, og dermed C_fg^(n)(0)=〈f,Q_η^n g〉_π=〈g,Q_η^n f〉_π for alle n≥0.
+
+Dette er IKKE en ny akademisk responslov og IKKE bevis på at universets fundamentale ontologi er et endelig reversibelt Markovsystem. Det er en virkelig POSITIV matematisk restriksjon som alle svar fra akkurat dette felles observer/clock-regimet må oppfylle.
+
+Kjør eksakt Fraction-matematikk, uten simulatorfitting:
+
+| η | C_fg(0) | C'_fg(0) | C''_fg(0) | C'''_fg(0) |
+|---:|---:|---:|---:|---:|
+| 0 | 0 | 0 | **9/10** | **−351/25** |
+| 1 | 0 | 0 | **9/10** | **−369/25** |
+| 2 | 0 | 0 | **9/10** | **−9423/625** |
+
+Altså har ALLE disse fysisk forskjellige mikrolovene ikke bare identisk likevekt, energitoken, bevarte koordinater og middel klokke/kildeaktivitet, men også **identisk første- og andreordens fysisk kilde–klokke-respons**. Deres **tredjeordens** kryssrespons skiller dem derimot, uten refitting. Dermed kan en lavordens eller lavfrekvent instrumentkalibrering i en gitt representasjon være fullt utilstrekkelig til å avklare hvilke aktuelt fysisk virksomme videreføringsregler som finnes.
+
+La h(X)=m_{12}−1/2 være en bestemt FYSISK perifer edge-archive-bit. Under feedback-fri η=0 er dens krysskorrelasjonsderivater med den fysiske clockbiten n=0,...,6 alle eksakt null. Ved η=1 er den første ikke-null n=3, **C'''_hg(0)=2/25**; ved η=2 er den **12/125**. Dette er en virkelig betinget høyereordens **aktuell fysisk minne → lokal clock**-signatur som ikke finnes dersom m-arkiv bare er passivt. Full kryssreciprositet ble kontrollert i BEGGE retninger for alle n≤8. [Eksakt kilde](../../experiments/truls/2026_10_28_embodied_cycle_archive/mutual_observer_exact_cross_response.py) og [alle brøker](../../experiments/truls/2026_10_28_embodied_cycle_archive/mutual_observer_exact_cross_response.json).
+
+**Observatørsperre:** t i operatorutledningen er den VALGTE CTMC-hjelpeparameteren, IKKE ontisk universaltid. At det finnes en faktisk clockbit i X gir et fysisk mulig sammenligningsrepertoar, men den representerte deltakeren får ikke automatisk tilgang til hele C(t) eller n-te deriverte uten egne reelt preparerte sample-/minneport- og ressursprotokoller. Dette var Tuvas, Kajas, Seljes og Inger Lises sentrale korreksjon. Brøken fra første fysisk lokale clock/sourcemikrohendelse i §4 er direkte intern; denne seksjonen gir også konkrete nødvendige regimer for eventuelt fysisk mulig høyereordens kontroll.
+
+## 6. En vanlig snarvei til «unik naturlov» feiler på REN etikettforskjell
+
+En tilsynelatende løsning på fri parameter η er å velge den mikroprosessen som maksimaliserer en path-entropy eller «maksimal fortsatt relasjonering». På et ALLEREDE VALGT physical microevent-alphabet og med en fiksert referansemåle-enhet kan man definere en betinget continuous-time Markov rate-entropifunksjon
+
+**h_ref(Q)=Σ_X π(X) Σ_(X'≠X) q_(XX') [1−log(q_(XX')/ρ_ref)],**
+
+med fysisk clock-referanserate ρ_ref=3. Fordi mean aktivitet er identisk 15/4 i alle våre Q_η, kan verdiene sammenlignes innen DEN VALGTE eventbeskrivelsen. Direkte Greg-kontroll ga h_ref(η=0)=6.883490903, h_ref(η=1)=6.706367601, h_ref(η=2)=6.619122556. Det kan se ut som «velg η=0 med maksimum», men dette er IKKE enda en unik fysisk seleksjonslov: eventlisten selv kan være en OPPSLITT ANALYTISK BESKRIVELSE uten flere fysiske mikromuligheter.
+
+**Eksakt moteksempel:** Ta en aktuell fysisk mulig kildehendelse med rate r. Erstatt den i en BARE MATEMATISK eventliste med M FORSKJELLIGE NAVN på nøyaktig SAMME fysiske hendelse, hver med rate r/M. Pushforward til fysisk mikrotilstand gir nøyaktig samme fysiske overgangrate r, samme Q, samme internal clock, samme forventede respons, samme hele virkelighet. Men den naive eventliste-entropien endres med **Δh=Φ_selected log M**, der Φ_selected er den fysiske stasjonære samlede eventfluxen på de hendelsene som ble gitt ekstra ANALYTISKE aliaser. Dette er en eksakt algebraisk identitet, ikke en Monte Carlo-approksimasjon.
+
+Velg bare kildetransporttilfeller med A_e(m)=4 (alle fire fysisk naboregistre satt), og gi disse fysiske hendelsene M=1024 rene, ikke-skjelnbare etikettnavn. Den aktuelle fysiske fluxen er Φ_A4=0.225 ved η=0, Φ_A4=0.375 ved η=1 og Φ_A4=0.405 ved η=2 (detaljert kontroll mot hver fullt fysisk mikrostate). Da blir de tilsynelatende «maksimale» rate-entropiene
+
+| Den fysisk HELT SAMME Q_η | h_ref i original valgt beskrivelse | h_ref med bare ikke-fysiske 1024-aliaser |
+|---:|---:|---:|
+| η=0 | 6.88349 | **8.44307** |
+| η=1 | 6.70637 | **9.30567** |
+| η=2 | 6.61912 | **9.42637** |
+
+Den tilsynelatende foretrukne loven blir OPPNED ved en endring i matematikernes BESKRIVELSE, selv om ingen faktisk fysisk differensiering endres. Det er et presist negativt kriterium: **Maksimal path entropy på vilkårlig beskrivelsesalfabet er ikke en fysisk law-selector.** En gyldig fysisk MaxCal-lignende seleksjon må først *generere* operativt skjelnbare eventkanaler og deres basis-/referansemål, og holde seg invariant under rent nominale raffineringer. Verken grafen eller P0 i sin nåværende formaliserte form har levert dette enda. [Kjørbar seleksjonsfalsifisering](../../experiments/truls/2026_10_28_embodied_cycle_archive/physical_vs_label_maxcal.py) og [JSON-resultater](../../experiments/truls/2026_10_28_embodied_cycle_archive/physical_vs_label_maxcal_results.json).
+
+Dette er en konkret videreføring av Truls' tidligere «fysisk porter versus labels», og Tuva/Selje/Kaja sitt skille mellom faktisk virkning og ren beskrivelse. Ingen maxent-, Markov- eller termodynamikksats brukes som gratis ontologisk premiss.
+
+## 7. Eksakt seleksjons-NEG og veien som faktisk mangler
 
 Disse mikrolovene representerer **forskjellige fysiske prosesser** ved internt tilgjengelige hendelsesbrøker; de er ikke rene koordinatvalg eller globale omregninger av en ekstern masterklokke. Derfor er følgende presise betingede kriteriesett UTILSTREKKELIG til entydig å velge kinetisk lov: ingen fysisk intet-start, operativ forskjell og lokal relasjonering; en fysisk deltaker som selv reagerer, registrerer, har egen klokke og faktisk påvirker det observerte; lokal støtte, positiv generator, mikroreversibilitet, detaljert balanse, samme konserverte token, samme nåbare fysiske fine mikrostater, samme statiske fullstendige stasjonærfordeling, samme lokale symmetrier, og faktisk samme totalaktivitet. Alt dette holder for hvert η≥0, men interne framtidige registreringer skiller η.
 
