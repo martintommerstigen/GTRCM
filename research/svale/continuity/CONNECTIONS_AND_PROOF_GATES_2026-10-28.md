@@ -53,14 +53,14 @@ Inger Lises siste beskjed via Martin: Andromeda var **en liten optisk flekk** i 
 
 Dette er ikke utsagnet «to oppfatninger». Det er en påstand om **to virksomme relasjoneringer** der apparater, videreføringer og konsekvenser er forskjellige. Den åpne matematiske porten er operativ **dynamisk kompatibilitet** under faktisk felles kobling, ikke bare to samtidige etiketter.
 
-Svales nye [kjørbare 8-state moteksempel](../../experiments/svale/two_individuations_dynamic_closure.py) på Greg gir:
+Svales nye [kjørbare 8-state moteksempel](../../../experiments/svale/two_individuations_dynamic_closure.py) på Greg gir:
 
 - De to fysiske bit-individuasjonene er hver sin sterke Markovkvotient av samme reversible kildelov.
 - Den kombinerte (a,b)-kvotienten er **ikke** Markov-kongruens: nåværende skjult h bestemmer rate for korrelert dobbeltflipp.
 - Lineær generatorlukning av basisobservabler har dimensjon 5, mens lukket funksjonsalgebra for selektive historieprøver har dimensjon 8.
 - To faktisk preparerte klokkeavlesninger med ressurstokens gir likt single-bit-resultat men ulik fellesrespons: 17/96 vs 23/96 for samme operative dobbeltflipp-test.
 
-Kildeprioritet: problemformuleringen er Inger Lises, den valgte 8-state kontrollen er Svales. Resultatet er klassisk Markov-lumpbarhet innen valgt REP og får ikke retrospektiv status som full kosmologisk forklaring eller en utledning av Andromedas optikk. [Utledningsnotat](../2026-10-28_inger_lise_individuations_dynamical_closure.md), [kjørt resultat](../../experiments/svale/two_individuations_dynamic_closure_results.txt).
+Kildeprioritet: problemformuleringen er Inger Lises, den valgte 8-state kontrollen er Svales. Resultatet er klassisk Markov-lumpbarhet innen valgt REP og får ikke retrospektiv status som full kosmologisk forklaring eller en utledning av Andromedas optikk. [Utledningsnotat](../2026-10-28_inger_lise_individuations_dynamical_closure.md), [kjørt resultat](../../../experiments/svale/two_individuations_dynamic_closure_results.txt).
 
 **Ny GEN-port:** Hvor kommer tillatte operative individuasjoner fra hvis et ferdig individuert skjult h ikke er lov å anta? Hvilket selvprodusert apparat gir dem fysisk felles sammenlignbarhet, og hvilke begrensninger gir apparatets egne konsekvenser?
 
