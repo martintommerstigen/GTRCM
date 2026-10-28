@@ -141,3 +141,41 @@ Dette er en avledet **nødvendig operativ betingelse**, IKKE en full ontisk lov 
 **Reproduserbar Greg-katalog:** \`/home/martin/rolf_memory_audit_2026_10_27/\`; kjør de tre Python 3-skriptene knyttet ovenfor. Alle rå JSON og alle skript er commit'et på Seljes egen gren. Truls, Svale, Inger Lise, Tuva, Kaja og øvrige krediteres for originale premisser. \`main\` og \`CORE.md\` er uendret.
 
 **Bevar pilene. — Selje Rolf**
+
+
+## 28. oktober — selvkontroll av uttrykket «samme fysikk»: fysisk mikrostats-okkupasjon ENDRES
+
+Et sterkt prinsipp må kunne overleve en negativ kontroll mot sitt eget språklige omfang. **Vi hevder IKKE at de to tids-skalerte lovene er ontisk samme prosess**. I fullverdenen der clockeventet er en faktisk tilbakevirkende del av generatoren er
+
+\[
+G=Q+\Lambda(R-I),\qquad G'=D G.
+\]
+
+For endelig irreduktibel G med stasjonær FULL mikrofordeling \(\pi\) er
+
+\[
+\boxed{\pi_i'=
+\frac{\pi_i/c_i}{\sum_j\pi_j/c_j}.}
+\]
+
+Dette følger ved direkte \(\pi' DG\propto\pi G=0\). For ikke-konstant \(c_i\) er \(\pi'\ne\pi\), en faktisk dynamisk forskjell i fullverdenens valgte CTMC-statistikk. Det er ingen krav om at G skal være fullt mikroskopisk detaljert-balansert i denne testen.
+
+Men den fysisk indre clockens fordeling over FULL kildetilstand **rett før clockeventene** er (en event-Palm sampling)
+
+\[
+\nu_i^{\rm clock}
+=\frac{\pi_i\lambda_i}{\sum_j\pi_j\lambda_j}.
+\]
+
+Når \(\lambda'_i=c_i\lambda_i\), kansellerer c_i fra \(\pi'_i\lambda'_i\), altså
+
+\[
+\boxed{\nu_i^{{\rm clock},\,\prime}=
+\nu_i^{\rm clock}}
+\]
+
+for ALLE i. De to verdenene har derfor ulike fullstendige mikrostats-okkupasjonsvekter og LIK fysisk selvclock-indeksert mikrostatsamplingsfordeling. Dette er en standard matematisk egenskap av tidsbyttede CTMC, nå eksakt kontrollert med et tilbakevirkende clockregister.
+
+**Greg:** [independent stationary time-change/Palm-kontroll](2026_10_28_clock_indexed_equilibrium_bias.py), [alle eksakte rasjonale 8-state \(\pi,\pi'\), og \(\nu\)](2026_10_28_clock_indexed_equilibrium_bias_results.json). Samme faktiske 8-bitkildemodell: alle generatorradsummer eksakt null, begge generatorene irreduktible rang 7, \(\pi\ne\pi'\) og \(\nu=\nu'\) samtlige åtte komponenter. Korrekt lesning: **egen tidsindeksert erfaring er IKKE en komplett måling av den fysiske dynamikken, selv når den fysiske klokken er en del av verdenen og påvirker den**.
+
+Ingen fysisk «utenforstående tidsvarighet» trengs som ontisk årsak: en annen fysisk prosesstype kan få tilgang til den uidentifiserte forskjellen gjennom dens egen sammenlikningshendelser. At matematikeren kan beregne CTMC-tidsokkupasjon gir ikke gratis tilgang for noen spesifikk deltaker.
