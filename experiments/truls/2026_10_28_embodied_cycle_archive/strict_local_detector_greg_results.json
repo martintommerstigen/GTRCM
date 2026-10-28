@@ -1,0 +1,56 @@
+[
+  {
+    "eps": "-1/10",
+    "hidden_triangle": false,
+    "runs": 200000,
+    "physically_latched_detector_wins": 33705,
+    "observed": 0.168525,
+    "expected_exact": 0.1689853036426167,
+    "binomial_z": 0.5493265492073488
+  },
+  {
+    "eps": "-1/10",
+    "hidden_triangle": true,
+    "runs": 200000,
+    "physically_latched_detector_wins": 72130,
+    "observed": 0.36065,
+    "expected_exact": 0.3613511961114176,
+    "binomial_z": 0.6527677605111537
+  },
+  {
+    "eps": "0",
+    "hidden_triangle": false,
+    "runs": 200000,
+    "physically_latched_detector_wins": 33330,
+    "observed": 0.16665,
+    "expected_exact": 0.16597132670863993,
+    "binomial_z": 0.8157718828629835
+  },
+  {
+    "eps": "0",
+    "hidden_triangle": true,
+    "runs": 200000,
+    "physically_latched_detector_wins": 71647,
+    "observed": 0.358235,
+    "expected_exact": 0.3570053995478579,
+    "binomial_z": 1.1477253040880546
+  },
+  {
+    "eps": "1/10",
+    "hidden_triangle": false,
+    "runs": 200000,
+    "physically_latched_detector_wins": 32404,
+    "observed": 0.16202,
+    "expected_exact": 0.16257257704332292,
+    "binomial_z": 0.6697467299771181
+  },
+  {
+    "eps": "1/10",
+    "hidden_triangle": true,
+    "runs": 200000,
+    "physically_latched_detector_wins": 70619,
+    "observed": 0.353095,
+    "expected_exact": 0.3522320469462489,
+    "binomial_z": 0.8079379448053898
+  }
+]
