@@ -1,0 +1,110 @@
+{
+  "blank": {
+    "first_nonzero_attempt": 3,
+    "steps": [
+      {
+        "step": 1,
+        "target_polynomial": "2/75",
+        "clock_polynomial": "3/10",
+        "degree_target": 0,
+        "sensitivity_target_at_zero": "0"
+      },
+      {
+        "step": 2,
+        "target_polynomial": "259/5625",
+        "clock_polynomial": "243/500",
+        "degree_target": 0,
+        "sensitivity_target_at_zero": "0"
+      },
+      {
+        "step": 3,
+        "target_polynomial": "51227/843750 - 8*u/28125",
+        "clock_polynomial": "45131/75000",
+        "degree_target": 1,
+        "sensitivity_target_at_zero": "-8/28125"
+      },
+      {
+        "step": 4,
+        "target_polynomial": "-8*u**2/140625 - 676*u/703125 + 1016527/14062500",
+        "clock_polynomial": "4*u/46875 + 7584887/11250000",
+        "degree_target": 2,
+        "sensitivity_target_at_zero": "-676/703125"
+      },
+      {
+        "step": 5,
+        "target_polynomial": "-4*u**3/703125 - 464*u**2/2109375 - 321494*u/158203125 + 1552346491/18984375000",
+        "clock_polynomial": "376*u/1171875 + 1215004139/1687500000",
+        "degree_target": 3,
+        "sensitivity_target_at_zero": "-321494/158203125"
+      },
+      {
+        "step": 6,
+        "target_polynomial": "-4*u**4/3515625 - 1492*u**3/52734375 - 81734*u**2/158203125 - 40835507*u/11865234375 + 10228036231/113906250000",
+        "clock_polynomial": "2*u**3/1171875 + 8*u**2/1953125 + 38771*u/52734375 + 63224825077/84375000000",
+        "degree_target": 4,
+        "sensitivity_target_at_zero": "-40835507/11865234375"
+      },
+      {
+        "step": 7,
+        "target_polynomial": "-2*u**5/17578125 - 106*u**4/17578125 - 107669*u**3/1318359375 - 18870046*u**2/19775390625 - 9097058443*u/1779785156250 + 41328672864499/427148437500000",
+        "clock_polynomial": "151*u**3/17578125 + 27212*u**2/1318359375 + 26281117*u/19775390625 + 9726036014753/12656250000000",
+        "degree_target": 5,
+        "sensitivity_target_at_zero": "-9097058443/1779785156250"
+      }
+    ]
+  },
+  "triangle": {
+    "first_nonzero_attempt": 3,
+    "steps": [
+      {
+        "step": 1,
+        "target_polynomial": "2/25",
+        "clock_polynomial": "3/10",
+        "degree_target": 0,
+        "sensitivity_target_at_zero": "0"
+      },
+      {
+        "step": 2,
+        "target_polynomial": "251/1875",
+        "clock_polynomial": "219/500",
+        "degree_target": 0,
+        "sensitivity_target_at_zero": "0"
+      },
+      {
+        "step": 3,
+        "target_polynomial": "1079/6250 - 16*u/9375",
+        "clock_polynomial": "12633/25000",
+        "degree_target": 1,
+        "sensitivity_target_at_zero": "-16/9375"
+      },
+      {
+        "step": 4,
+        "target_polynomial": "-16*u**2/46875 - 3544*u/703125 + 1705411/8437500",
+        "clock_polynomial": "8*u/15625 + 676471/1250000",
+        "degree_target": 2,
+        "sensitivity_target_at_zero": "-3544/703125"
+      },
+      {
+        "step": 5,
+        "target_polynomial": "-8*u**3/234375 - 1376*u**2/1171875 - 99644*u/10546875 + 1426791803/6328125000",
+        "clock_polynomial": "16*u/9375 + 105470531/187500000",
+        "degree_target": 3,
+        "sensitivity_target_at_zero": "-99644/10546875"
+      },
+      {
+        "step": 6,
+        "target_polynomial": "-8*u**4/1171875 - 296*u**3/1953125 - 651452*u**2/263671875 - 56810726*u/3955078125 + 232067234983/949218750000",
+        "clock_polynomial": "4*u**3/390625 + 48*u**2/1953125 + 61606*u/17578125 + 16220412047/28125000000",
+        "degree_target": 4,
+        "sensitivity_target_at_zero": "-56810726/3955078125"
+      },
+      {
+        "step": 7,
+        "target_polynomial": "-4*u**5/5859375 - 572*u**4/17578125 - 518926*u**3/1318359375 - 27134396*u**2/6591796875 - 1913299577*u/98876953125 + 1372505857241/5273437500000",
+        "clock_polynomial": "18*u**3/390625 + 16328*u**2/146484375 + 37808986*u/6591796875 + 825666070649/1406250000000",
+        "degree_target": 5,
+        "sensitivity_target_at_zero": "-1913299577/98876953125"
+      }
+    ]
+  }
+}
