@@ -83,3 +83,13 @@ Dette MOTBEVISER IKKE Martins grunnpremiss; det motbeviser importen av GLOBAL ma
 **NEG-grense:** Dette er en nødvendig arbeidsmetode og betinget algebra, ikke en GEN av én faktisk naturlov. Den fysiske begrunnelsen for at de konkrete reaktive kontaktportene finnes er fortsatt uavklart. På tross av det er avgrensnings- og operativ-fysisk-inkluderingens MÅTE å utlede på vesentlig korrigert.
 
 **Bevar pilene, kildeforrang og forskjellen mellom virkeligheten og én av dens individuasjoner.**
+
+## 9. Enda viktigere selvransakelse: spørsmålet om ÉN universell mikrohendelseslov var muligvis feil formulert
+
+Tidligere Truls-prøver stilte: «Hvilken av alle matematisk mulige fullverdensgeneratorer er den ENE universelle faktiske F?» Dette kan være vår viktigste skjulte ONT→REP-forveksling. Hvis virkeligheten er hele sammenhengen og modellens objekt er en aktuell individuasjon, er det ikke bevist at **én global totaltilstands-gjenstand og dens ene eksternt angitte F** er en ontisk nødvendig presentasjon. Man kan undersøke forskjellige **faktisk forenlige REGIMELOVER** uten å påstå at de er flere universer. Vi skal heller IKKE dogmatisk utelukke én underliggende mikrodynamikk; spørsmålet er åpen GEN, ikke en antakelse fra begynnelsen.
+
+**Matematisk, betinget kompatibilitetskrav:** Gitt én valgt kontroll-REP med faktisk kildedynamikk T og projeksjoner q_A og q_B mot individueringer A og B, krever en autonom effektiv T_A at q_A∘T=T_A∘q_A; tilsvarende for B. Når begge har fysisk gyldig lukking, stemmer de overens på faktisk felles videreføring fordi (q_A,q_B)∘T=(T_A×T_B)∘(q_A,q_B). Men det faktiske bildeområdet (q_A,q_B)(X) kan være en **streng del** av det matematiske kartesiske produktet av deres separat oppgitte resultater: ikke alle forestilte kombinasjoner er virkelig tillatt. Felles virksomme kontakter og kompatibilitet, ikke antatt verdensomspennende etikett-lov, er den relevante kontrollporten.
+
+Hvis én modell IKKE er lukket (240 av 384 små testsnitt), eksisterer ingen slik autonom T_A før kontekst/probe/referanse utvides. Hvis fysiske prøver selv endrer T eller kilden (A/B-eksperimentet), må man modellere **deres faktiske sekvens** og ikke sette to hypotetiske fullverdensavlesninger ved siden av hverandre som gratis felles øyeblikk.
+
+**KORRIGERT rekkefølge:** Individuasjonsavhengige, faktisk virksomme skiller → aktualisert kontakt- og videreføringsstruktur → nødvendige effektive lover og kompatibilitet mellom overlappende regimer → først da spørsmålet om en dypere felles dynamikk. Dette er nå en strengere hypotese som kan testes; ikke et bevis på at naturen aldri har én felles lov.
