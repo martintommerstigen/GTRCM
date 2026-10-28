@@ -1,0 +1,16 @@
+{
+  "countonly_features": [
+    "('peripheral', None, 1)",
+    "('peripheral', None, 3)",
+    "('root', 0, 0)",
+    "('root', 0, 2)",
+    "('root', 0, 4)",
+    "('root', 1, 0)",
+    "('root', 1, 2)",
+    "('root', 1, 4)"
+  ],
+  "rank": 8,
+  "nullity": 0,
+  "basis": [],
+  "retains_global_64_microstate_exit_vector": true
+}
