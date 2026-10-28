@@ -1,0 +1,47 @@
+[
+  {
+    "eta": 0,
+    "mean_source": 3.0000000000000053,
+    "mean_clock": 0.75,
+    "physical_channel_path_rate_entropy": 6.883490903275049,
+    "selected_high_A4_event_flux": 0.22500000000000003,
+    "path_rate_entropy_with_1024_purely_nominal_aliases_on_A4": 8.443072059534925,
+    "entropy_gain_uniform_alias_every_source_event": 2.0794415416798357
+  },
+  {
+    "eta": 1,
+    "mean_source": 2.999999999999995,
+    "mean_clock": 0.75,
+    "physical_channel_path_rate_entropy": 6.706367601294732,
+    "selected_high_A4_event_flux": 0.375,
+    "path_rate_entropy_with_1024_purely_nominal_aliases_on_A4": 9.305669528394528,
+    "entropy_gain_uniform_alias_every_source_event": 2.0794415416798357
+  },
+  {
+    "eta": 2,
+    "mean_source": 3.0000000000000004,
+    "mean_clock": 0.75,
+    "physical_channel_path_rate_entropy": 6.619122555843145,
+    "selected_high_A4_event_flux": 0.405,
+    "path_rate_entropy_with_1024_purely_nominal_aliases_on_A4": 9.426368637110924,
+    "entropy_gain_uniform_alias_every_source_event": 2.0794415416798357
+  },
+  {
+    "eta": 4,
+    "mean_source": 3.000000000000005,
+    "mean_clock": 0.75,
+    "physical_channel_path_rate_entropy": 6.545360370711216,
+    "selected_high_A4_event_flux": 0.425,
+    "path_rate_entropy_with_1024_purely_nominal_aliases_on_A4": 9.491235888090984,
+    "entropy_gain_uniform_alias_every_source_event": 2.0794415416798357
+  },
+  {
+    "eta": 10,
+    "mean_source": 3.000000000000005,
+    "mean_clock": 0.75,
+    "physical_channel_path_rate_entropy": 6.480478015078653,
+    "selected_high_A4_event_flux": 0.43928571428571433,
+    "path_rate_entropy_with_1024_purely_nominal_aliases_on_A4": 9.525374558252699,
+    "entropy_gain_uniform_alias_every_source_event": 2.0794415416798357
+  }
+]
