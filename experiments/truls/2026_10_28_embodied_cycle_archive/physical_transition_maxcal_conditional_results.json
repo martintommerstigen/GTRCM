@@ -1,0 +1,10 @@
+{
+  "eps_selector": -0.02392818744220828,
+  "rate_entropy_at_selector": 6.707183227415112,
+  "physical_transition_entropy_second_derivative": -2.8332107347951654,
+  "physical_blank_detector_prediction": 0.16672387610400188,
+  "physical_hidden_triangle_detector_prediction": 0.35808078644606905,
+  "source_exit_rate_fixed_each_microstate": true,
+  "source_event_channels_physically_distinct_not_analytical_aliases": true,
+  "note": "This selector is unique only under a POSTULATED maximum physical Markov transition entropy on a PRECHOSEN 64-state event graph with ALL current microstate exit rates fixed. Not a physical law generated from P0."
+}
