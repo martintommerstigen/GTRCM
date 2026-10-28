@@ -116,7 +116,25 @@ Begge er KORREKT ikke-null. Dermed er dette ikke bare tre tilfeldige punkter: de
 
 **Greg-kontroll:** Eksakte 64×64 generatorer, 64 identiske totaler per ε, åtte identiske clockport-rater, identisk 64-element stasjonær finfordeling og alle rooted-S3-relasjoner; deretter 24×24 eksakte første-latch-ligninger og separate fysiske event-based kilde–måler–klokke-fremoversimuleringer. **1 200 000 uavhengige forløp**, seks (ε,arkiv)-preparasjoner, med **fysisk winner-register bevart** mens faktisk kilde fortsatte ytterligere tre hendelser; største avvik **1.15 binomiale standardfeil** fra eksakt teori. Kode: [strict_local_detector_exact.py](../../experiments/truls/2026_10_28_embodied_cycle_archive/strict_local_detector_exact.py), [strict_local_detector_greg.py](../../experiments/truls/2026_10_28_embodied_cycle_archive/strict_local_detector_greg.py) og deres fullstendige JSON-resultater. Uavhengig matematisk kernel-/derivert-kode er også bevart.
 
-## 6. Hva vi faktisk lærte, og hva som STÅR ÅPENT
+## 6. En BETINGET vei til unikhet: selektiv likegyldighet må være fysisk, ikke bare numerisk
+
+Den lokale signløse-nullromssperren reiser et konstruktivt nytt spørsmål: Finnes det en fysisk begrunnelse for at **bare ANTALLET fysisk satt naboregisterbits A_e** og ikke deres faktiske lokale ordning skal påvirke det neste hendelsesvalget?
+
+Test den mye sterkere, alternative VALGTE lovklassen
+
+**r_e(X)=F_(type(e), c_if_root, A_e(m))**,
+
+hvor type(e) er om bonden møter den fysisk preparerte klokkelokaliteten 0, c bare tillates brukt for slike bonds, og ingen andre lokale mønstre, orienterings-/enkeltbondidentiteter eller operative arrangement får spille inn. Denne modellen er edge-lokal og rooted-S3-symmetrisk, men har en EKSTRA selektiv likegyldighetspremiss: ALL faktisk lokal orden utover de tre indeksene gjøres utilgjengelig som virksomme rateforskjeller.
+
+I den nåbare 64-state-grammatikken finnes eksakt **8** slike realiserbare kombinasjoner: to perifere A-verdier {1,3} og seks rotbond-kombinasjoner med c∈{0,1}, A∈{0,2,4}. De 64 eksakte totalrate-likningene for disse åtte ukjente ratene har **kolonnerang 8**. Følgelig er den eneste rateperturbasjonen som (i) tilhører akkurat denne count-only-lovklassen og (ii) bevarer alle 64 fullmikrotilstanders totale rate, **null**. Dette er en matematisk POSITIV, betinget entydighetssats for den smalere klassen.
+
+**Men count-only er IKKE utledet fra Martins relasjoneringspremiss eller fra våre fysiske kilder.** Et helt eksplisitt moteksempel innen det ellers korrekt lokale repertoaret er aktuell full mikrotilstand (p=0,m=11,c=0) på K4. De to fysisk lovlige transportbondene e=(0,1) og e=(0,3) har BEGGE samme lokale naboregisterantall A_e=2 og samme clockbit og root-type. Likevel har den rigorøst konstruerte, rooted-S3-ekvivariante, reversible, fysisk edge-lokale og full exit-rate-bevarende lovperturbasjonen **δ_(0,1)=+1** og **δ_(0,3)=−2**. Disse er ulik faktisk videreføringshazard, ikke ulike etiketter på samme hendelse: de leder tokenet til forskjellige eksisterende deltagere og endrer forskjellige reelle edge-arkiver, med senere fysisk målbart utslag i det prepperte vinnerregisteret.
+
+Derfor kan ingen erklære de to tilstandene «samme fysikk fordi begge har A=2» uten å legge inn et NYTT prinsipp: at alle forskjeller i de aktuelle lokalordningene er **virkningsmessig inerte for samtlige tillatte fremtidige prosesser**. Denne sterkere ekvivalensen er faktisk falsk i vår større lovklasse. Man kan SELVSAGT velge å begrense naturens lovrepertoar til count-only, og da blir loven bestemt BETINGET på at noen har fastlagt de 64 exit-ratene. Men nettopp DETTE er modellvalg, ikke GTRCM-GEN. Vil man opphøye selektiv likegyldighet til en tvungen fysisk differensieringslov, må den kunne utledes fra og bestå uavhengige operasjonelle tester med de VIRKELIGE deltagernes tilgjengelige fortsatte handlinger.
+
+[Kjørbar rank-8-kontroll og det fysiske lokale moteksemplet](../../experiments/truls/2026_10_28_embodied_cycle_archive/minimal_neighborhood_count_law_audit.py), [eksakt JSON](../../experiments/truls/2026_10_28_embodied_cycle_archive/minimal_neighborhood_count_law_audit.json). Dette er en presist isolert NESTE GEN-premisskandidat, ikke et ontisk lovvalg som ble funnet i denne runden.
+
+## 7. Hva vi faktisk lærte, og hva som STÅR ÅPENT
 
 **Eksakt DER i en valgt REP:** 
 - Intet behov for å gi den modellerte observatøren hele kildetilstanden: bare fysisk lokale gateforbindelser og et faktisk forberedt winner-register kan gjøre den aktuelle, vilkårlig kinetiske lovparameteren operativt SKJELNBAR.
