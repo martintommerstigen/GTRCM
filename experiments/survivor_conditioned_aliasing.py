@@ -40,6 +40,33 @@ def conditioned_generator(K: sp.Matrix, h: sp.Matrix, gamma: sp.Expr):
     return sp.simplify(D.inv() * K * D + gamma * sp.eye(2))
 
 
+def reconstruct_from_cohort(Q_star: sp.Matrix, deaths: tuple):
+    """Inverse Doob theorem for finite irreducible Q* and measured death rates.
+
+    The Perron eigenpair of M=Q*+diag(deaths) fixes the only positive
+    reciprocal h (up to irrelevant normalization) and the escape exponent.
+    """
+    n = Q_star.rows
+    assert Q_star.cols == n and len(deaths) == n
+    M = Q_star + sp.diag(*deaths)
+    candidates = []
+    for gamma, multiplicity, basis in M.eigenvects():
+        for w in basis:
+            w = sp.Matrix([sp.simplify(x) for x in w])
+            if all(x.is_positive is True for x in w):
+                candidates.append((gamma, w))
+            elif all(x.is_negative is True for x in w):
+                candidates.append((gamma, -w))
+    assert len(candidates) == 1, "Expected a unique positive Perron vector"
+    gamma, v = candidates[0]
+    h = sp.Matrix([sp.simplify(v[0] / x) for x in v])
+    D_h = sp.diag(*h)
+    K = sp.simplify(D_h * (Q_star - gamma * sp.eye(n)) * D_h.inv())
+    assert all(sp.simplify(-sum(K.row(i)) - deaths[i]) == 0 for i in range(n))
+    assert sp.simplify(D_h.inv() * K * D_h + gamma * sp.eye(n)) == Q_star
+    return gamma, h, K
+
+
 def main():
     a, b = sp.Integer(1), sp.Integer(2)
     Q = sp.Matrix([[-a, a], [b, -b]])
@@ -62,6 +89,22 @@ def main():
     assert [K_A2[i, i] for i in range(2)] == [K_B[i, i] for i in range(2)]
     assert sp.factor(K_A2.charpoly().as_expr()) == sp.factor(K_B.charpoly().as_expr())
     assert sp.factor(K_A2.charpoly().as_expr()) == (sp.Symbol("lambda") + 2) * (sp.Symbol("lambda") + 5)
+
+    # A physically retained loss denominator restores unique identification
+    # in this finite irreducible model; without it, the infinite family persists.
+    for K_true, death_rates in ((K_A2, deaths_A2), (K_B, deaths_B)):
+        recovered_gamma, recovered_h, recovered_K = reconstruct_from_cohort(Q, death_rates)
+        assert recovered_gamma == 2 and recovered_K == K_true
+
+    # Independent 3-register-state exact stress test (not restricted to 2x2).
+    Q3 = sp.Matrix([[-3, 1, 2], [2, -3, 1], [1, 3, -4]])
+    h3 = sp.Matrix([1, sp.Rational(1, 2), 2])
+    D3 = sp.diag(*h3)
+    K3 = D3 * (Q3 - 12 * sp.eye(3)) * D3.inv()
+    deaths3 = tuple(sp.simplify(-sum(K3.row(i))) for i in range(3))
+    assert deaths3 == (12, sp.Rational(55, 4), 2)
+    recovered_gamma3, recovered_h3, recovered_K3 = reconstruct_from_cohort(Q3, deaths3)
+    assert recovered_gamma3 == 12 and recovered_h3 == h3 and recovered_K3 == K3
 
     t = sp.symbols("t", real=True, nonnegative=True)
     ones = sp.ones(2, 1)
@@ -108,6 +151,7 @@ def main():
     print("Finite remaining-horizon B rates: 0->1 =", u_B, "1->0 =", v_B)
     print("Absolute deviations from Q rates: 3z/(4-z), 3z/(2+z), z=exp(-3s)")
     print("PASS: exact finite-horizon convergence and 5-family parameter test")
+    print("PASS: inverse-Doob reconstruction from cohort death hazards (2x2 and 3x3)")
 
 
 if __name__ == "__main__":
