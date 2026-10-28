@@ -109,7 +109,9 @@ def main():
     t = sp.symbols("t", real=True, nonnegative=True)
     ones = sp.ones(2, 1)
     surv_A = sp.simplify((K_A * t).exp() * ones)
+    surv_A2 = sp.simplify((K_A2 * t).exp() * ones)
     surv_B = sp.simplify((K_B * t).exp() * ones)
+    assert all(sp.simplify(s - sp.exp(-2*t)) == 0 for s in surv_A2)
     assert all(sp.simplify(s - sp.exp(-t)) == 0 for s in surv_A)
     expected_B = sp.Matrix([
         (4 * sp.exp(-2*t) - sp.exp(-5*t))/3,
@@ -146,7 +148,8 @@ def main():
     print("STRONGER MATCH: K_A2 =", K_A2.tolist(), "deaths =", deaths_A2,
           "; K_B =", K_B.tolist(), "deaths =", deaths_B,
           "; both have full spectrum {-2,-5}, exit hazards (3,4), and conditioned Q")
-    print("P_A(survive from state0 until T) = exp(-T)")
+    print("P_A(original auxiliary example, survive from state0 until T) = exp(-T)")
+    print("P_A2(matched-spectrum example, survive from state0 until T) = exp(-2T)")
     print("P_B(survive from state0 until T) = (4 exp(-2T)-exp(-5T))/3")
     print("Finite remaining-horizon B rates: 0->1 =", u_B, "1->0 =", v_B)
     print("Absolute deviations from Q rates: 3z/(4-z), 3z/(2+z), z=exp(-3s)")
