@@ -126,6 +126,20 @@ def main():
     assert alias_1[(1,0)]==sp.Rational(1,48)
     assert alias_1[(1,1)]==sp.Rational(1,48)
 
+    # A continuous, physically valid one-parameter family of COMPLETE
+    # joint-record aliases, not just an isolated matching pair.
+    u=sp.symbols("u",positive=True)
+    d_u=(3*u*u+7*u-1)/(2*u+7)
+    e_u=1+u
+    p_u=(u+1)**2*(u+2)**2/(8*(3*u*u+7*u-1))
+    joint_u=formulas(d_u,e_u,p_u,sp.Integer(1),u)
+    for event in LABELS:
+        assert sp.simplify(joint_u[event]-alias_1[event])==0
+    for sample_u in (sp.Rational(1,2),sp.Integer(1),
+                     sp.Rational(3,2),sp.Integer(2),sp.Rational(5,2)):
+        assert d_u.subs(u,sample_u)>0 and 0<p_u.subs(u,sample_u)<=1
+        assert e_u.subs(u,sample_u)>0
+
     data={}
     laws={"A":(1,2,sp.Rational(1,2)),
           "B":(2,1,sp.Rational(1,4))}
