@@ -1,0 +1,352 @@
+{
+  "status": [
+    "REP",
+    "DER",
+    "DEM",
+    "NEG",
+    "OPEN"
+  ],
+  "source": "Svale 28 Oct full regime program + Astronomy & Astrophysics 704 A202 (Zannese et al, 2025) + physical chemistry/radiation/transport closures",
+  "model": "Two-zone dimensionless reactive shielding, thermal memory, internal mixing and external bath",
+  "closure_obstructions": {
+    "same_f1_T1_different_f2": {
+      "mu_internal": 0.6,
+      "f2_values": [
+        0.1,
+        0.7
+      ],
+      "EXACT_f1_prime_difference": 0.36,
+      "identity": "for fixed f1,T1, change f2 by Δ changes f1' by mu_internal*Δ"
+    },
+    "downstream_nonlocal_photon_shielding": {
+      "f1_values": [
+        0.2,
+        0.8
+      ],
+      "f2": 0.5,
+      "f2_prime_difference_due_to_f1": 0.0733486246694906,
+      "mathematical_proof": "I2=exp(-kappa*(f1+f2)), hence d(f2')/d(f1)=mu_internal + kappa*b*I2*f2, at fixed T2 and other variables; positive even if mu_internal=0"
+    },
+    "same_f1_different_T1": {
+      "T1_values": [
+        0.7,
+        1.4
+      ],
+      "f1": 0.2,
+      "f1_prime_difference": 0.04498543643776709,
+      "mathematical_proof": "d(f1')/d T1=gamma*a*exp(gamma*(T1-1))*(1-f1)>0"
+    }
+  },
+  "fast_thermal_effective_law": {
+    "T_star": "[(1+tau*nu)*H1+tau*nu*H2, tau*nu*H1+(1+tau*nu)*H2]/(1+2*tau*nu)",
+    "f_star": "f' = chem(f,T_star(f))",
+    "thermal_relaxation_rates": "1/tau and 1/tau+2nu (if f frozen)",
+    "requirements": "thermal variables relax much faster than actual f changes, physical preparation transient allowed, and stable fast fiber; not exact for finite tau or external observers reacting during transient"
+  },
+  "trajectories": [
+    {
+      "initial_f": [
+        0.12,
+        0.6
+      ],
+      "convergence": [
+        {
+          "tau_T": 0.005,
+          "max_chemical_traj_error": 0.00024739453208413864,
+          "max_T_steady_slaving_error": 0.0060282412216108305,
+          "full_final_f": [
+            0.031201440198115278,
+            0.04177205335996377
+          ],
+          "reduced_final_f": [
+            0.031201440198115007,
+            0.041772053359959746
+          ]
+        },
+        {
+          "tau_T": 0.01,
+          "max_chemical_traj_error": 0.0004884964228026034,
+          "max_T_steady_slaving_error": 0.01195623430575865,
+          "full_final_f": [
+            0.031199817578739228,
+            0.041773712938436104
+          ],
+          "reduced_final_f": [
+            0.03119981757873931,
+            0.04177371293843731
+          ]
+        },
+        {
+          "tau_T": 0.02,
+          "max_chemical_traj_error": 0.0009508346663468226,
+          "max_T_steady_slaving_error": 0.0226967731629506,
+          "full_final_f": [
+            0.03119662156759361,
+            0.04177698256159743
+          ],
+          "reduced_final_f": [
+            0.031196621567593365,
+            0.04177698256159378
+          ]
+        },
+        {
+          "tau_T": 0.05,
+          "max_chemical_traj_error": 0.0021760961667936923,
+          "max_T_steady_slaving_error": 0.04716902825137237,
+          "full_final_f": [
+            0.031187409960937603,
+            0.041786412387497994
+          ],
+          "reduced_final_f": [
+            0.031187409960933023,
+            0.04178641238744238
+          ]
+        },
+        {
+          "tau_T": 0.1,
+          "max_chemical_traj_error": 0.0037813410602901554,
+          "max_T_steady_slaving_error": 0.0701175976021684,
+          "full_final_f": [
+            0.03117320638520637,
+            0.041800970075349136
+          ],
+          "reduced_final_f": [
+            0.031173206385201463,
+            0.04180097007532272
+          ]
+        },
+        {
+          "tau_T": 0.4,
+          "max_chemical_traj_error": 0.005938298859418462,
+          "max_T_steady_slaving_error": 0.1335893130729373,
+          "full_final_f": [
+            0.031109870667128663,
+            0.041866447653361845
+          ],
+          "reduced_final_f": [
+            0.031109775183083357,
+            0.041866244855645184
+          ]
+        },
+        {
+          "tau_T": 2.0,
+          "max_chemical_traj_error": 0.013162929817202351,
+          "max_T_steady_slaving_error": 0.16026032859215977,
+          "full_final_f": [
+            0.030977381389863633,
+            0.04197087744974823
+          ],
+          "reduced_final_f": [
+            0.030987980337383755,
+            0.04199279161185089
+          ]
+        }
+      ]
+    },
+    {
+      "initial_f": [
+        0.4,
+        0.52
+      ],
+      "convergence": [
+        {
+          "tau_T": 0.005,
+          "max_chemical_traj_error": 4.517382696744843e-05,
+          "max_T_steady_slaving_error": 0.0007868444180274548,
+          "full_final_f": [
+            0.8864576584562978,
+            0.8990413114020008
+          ],
+          "reduced_final_f": [
+            0.8864566590892189,
+            0.8990404815092916
+          ]
+        },
+        {
+          "tau_T": 0.01,
+          "max_chemical_traj_error": 8.919667264284392e-05,
+          "max_T_steady_slaving_error": 0.0015661662264470078,
+          "full_final_f": [
+            0.8864531823332524,
+            0.8990412599924187
+          ],
+          "reduced_final_f": [
+            0.8864512017396079,
+            0.8990396155485025
+          ]
+        },
+        {
+          "tau_T": 0.02,
+          "max_chemical_traj_error": 0.00017395009031462294,
+          "max_T_steady_slaving_error": 0.003102262061823846,
+          "full_final_f": [
+            0.8864443205879814,
+            0.8990411248116762
+          ],
+          "reduced_final_f": [
+            0.8864404290411572,
+            0.8990378947291796
+          ]
+        },
+        {
+          "tau_T": 0.05,
+          "max_chemical_traj_error": 0.00040482252168483335,
+          "max_T_steady_slaving_error": 0.007519375990435284,
+          "full_final_f": [
+            0.8864184635481132,
+            0.8990405014688192
+          ],
+          "reduced_final_f": [
+            0.8864092029608421,
+            0.899032820912565
+          ]
+        },
+        {
+          "tau_T": 0.1,
+          "max_chemical_traj_error": 0.0007253744593098688,
+          "max_T_steady_slaving_error": 0.014239481205489013,
+          "full_final_f": [
+            0.8863777869020996,
+            0.8990389547124432
+          ],
+          "reduced_final_f": [
+            0.8863605296050961,
+            0.8990246574183377
+          ]
+        },
+        {
+          "tau_T": 0.4,
+          "max_chemical_traj_error": 0.0017553672956849287,
+          "max_T_steady_slaving_error": 0.04085094645583298,
+          "full_final_f": [
+            0.8861895948447108,
+            0.8990279878296901
+          ],
+          "reduced_final_f": [
+            0.8861348207088708,
+            0.8989827316890163
+          ]
+        },
+        {
+          "tau_T": 2.0,
+          "max_chemical_traj_error": 0.002631980668099998,
+          "max_T_steady_slaving_error": 0.0750415470161282,
+          "full_final_f": [
+            0.8859719303649454,
+            0.8991371293225984
+          ],
+          "reduced_final_f": [
+            0.8856559208656871,
+            0.8988715432397283
+          ]
+        }
+      ]
+    },
+    {
+      "initial_f": [
+        0.9,
+        0.9
+      ],
+      "convergence": [
+        {
+          "tau_T": 0.005,
+          "max_chemical_traj_error": 8.92221307946528e-09,
+          "max_T_steady_slaving_error": 4.577209351541711e-06,
+          "full_final_f": [
+            0.8911149014679548,
+            0.903009244561537
+          ],
+          "reduced_final_f": [
+            0.8911149016145119,
+            0.9030092446723473
+          ]
+        },
+        {
+          "tau_T": 0.01,
+          "max_chemical_traj_error": 1.7868521662300907e-08,
+          "max_T_steady_slaving_error": 8.863778356293928e-06,
+          "full_final_f": [
+            0.8911125324222534,
+            0.9030106997602428
+          ],
+          "reduced_final_f": [
+            0.8911125327444044,
+            0.9030106999975523
+          ]
+        },
+        {
+          "tau_T": 0.02,
+          "max_chemical_traj_error": 3.5581267820994356e-08,
+          "max_T_steady_slaving_error": 1.682042650763549e-05,
+          "full_final_f": [
+            0.891107864002344,
+            0.9030135674418475
+          ],
+          "reduced_final_f": [
+            0.8911078646660099,
+            0.9030135679284257
+          ]
+        },
+        {
+          "tau_T": 0.05,
+          "max_chemical_traj_error": 8.7234472312403e-08,
+          "max_T_steady_slaving_error": 3.665998210944377e-05,
+          "full_final_f": [
+            0.8910943921240999,
+            0.9030218433176043
+          ],
+          "reduced_final_f": [
+            0.8910943938450835,
+            0.9030218445833453
+          ]
+        },
+        {
+          "tau_T": 0.1,
+          "max_chemical_traj_error": 1.679652524844144e-07,
+          "max_T_steady_slaving_error": 6.172337806276129e-05,
+          "full_final_f": [
+            0.8910735714968422,
+            0.9030346349470136
+          ],
+          "reduced_final_f": [
+            0.891073575068561,
+            0.9030346376049243
+          ]
+        },
+        {
+          "tau_T": 0.4,
+          "max_chemical_traj_error": 5.221576443448228e-07,
+          "max_T_steady_slaving_error": 0.0001344997646279822,
+          "full_final_f": [
+            0.8909798684414785,
+            0.9030922189452165
+          ],
+          "reduced_final_f": [
+            0.8909798870963943,
+            0.9030922336491441
+          ]
+        },
+        {
+          "tau_T": 2.0,
+          "max_chemical_traj_error": 1.2456097465696203e-06,
+          "max_T_steady_slaving_error": 0.00020831446319369284,
+          "full_final_f": [
+            0.8907962679191386,
+            0.9032046615092739
+          ],
+          "reduced_final_f": [
+            0.8907966590343012,
+            0.9032049954774537
+          ]
+        }
+      ]
+    }
+  ],
+  "limits": [
+    "The whole 4-variable dynamics, radiative shielding function and chemistry rates are selected REP; no complete H2 kinetics, gas momentum, photon conservation, magnetic field or gravity.",
+    "The ratios shown are dimensionless thought experiments, not fitted Horsehead physical temperatures, rates or pressures.",
+    "Fast slaving error may not be uniform near reaction bifurcations or metastable basin boundaries; domain and timescale matter.",
+    "A physical astronomical observer must be modeled with its actual instrument, emission line transfer and costs; analyst f and T access is not the observer's free measurement.",
+    "A correct experimental GTRCM effective regime requires predictive closure, consistency on overlaps, transport boundary terms and explicit instrument access."
+  ]
+}
