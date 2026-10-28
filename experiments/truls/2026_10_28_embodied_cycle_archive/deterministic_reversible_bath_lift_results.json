@@ -1,0 +1,257 @@
+{
+  "-1/10": {
+    "epsilon": "-1/10",
+    "physical_macrostates": 64,
+    "physical_bath_ports_per_macrostate": 300,
+    "total_fine_states_single_bath": 19200,
+    "macro_exit_at_root": "19/5",
+    "exact_all_15360_involutions": true,
+    "actual_physical_edges": 104,
+    "internal_tape_tests": [
+      {
+        "initial": "blank",
+        "length": 1,
+        "exact_target_first": "2/75",
+        "exact_clock_first": "3/10",
+        "exact_not_recorded": "101/150"
+      },
+      {
+        "initial": "blank",
+        "length": 2,
+        "exact_target_first": "259/5625",
+        "exact_clock_first": "243/500",
+        "exact_not_recorded": "10529/22500",
+        "physically_enumerated_90000_tapes": {
+          "2": 43740,
+          "1": 4144,
+          "0": 42116
+        }
+      },
+      {
+        "initial": "blank",
+        "length": 4,
+        "exact_target_first": "1017871/14062500",
+        "exact_clock_first": "7584791/11250000",
+        "exact_not_recorded": "14254561/56250000"
+      },
+      {
+        "initial": "blank",
+        "length": 8,
+        "exact_target_first": "2212378479343297/21357421875000000",
+        "exact_clock_first": "4448549348948863/5695312500000000",
+        "exact_not_recorded": "9851933348393867/85429687500000000",
+        "independently_prepared_eight_port_tapes": 20000,
+        "actual_target_memory_records": 2086,
+        "actual_clock_memory_records": 15659,
+        "actual_no_record": 2255
+      },
+      {
+        "initial": "hidden_triangle",
+        "length": 1,
+        "exact_target_first": "2/25",
+        "exact_clock_first": "3/10",
+        "exact_not_recorded": "31/50"
+      },
+      {
+        "initial": "hidden_triangle",
+        "length": 2,
+        "exact_target_first": "251/1875",
+        "exact_clock_first": "219/500",
+        "exact_not_recorded": "3211/7500",
+        "physically_enumerated_90000_tapes": {
+          "2": 39420,
+          "1": 12048,
+          "0": 38532
+        }
+      },
+      {
+        "initial": "hidden_triangle",
+        "length": 4,
+        "exact_target_first": "341927/1687500",
+        "exact_clock_first": "676407/1250000",
+        "exact_not_recorded": "8648471/33750000"
+      },
+      {
+        "initial": "hidden_triangle",
+        "length": 8,
+        "exact_target_first": "5892453717386887/21357421875000000",
+        "exact_clock_first": "15047667579007/25312500000000",
+        "exact_not_recorded": "11073994551303827/85429687500000000",
+        "independently_prepared_eight_port_tapes": 20000,
+        "actual_target_memory_records": 5490,
+        "actual_clock_memory_records": 11936,
+        "actual_no_record": 2574
+      }
+    ]
+  },
+  "0": {
+    "epsilon": "0",
+    "physical_macrostates": 64,
+    "physical_bath_ports_per_macrostate": 300,
+    "total_fine_states_single_bath": 19200,
+    "macro_exit_at_root": "19/5",
+    "exact_all_15360_involutions": true,
+    "actual_physical_edges": 104,
+    "internal_tape_tests": [
+      {
+        "initial": "blank",
+        "length": 1,
+        "exact_target_first": "2/75",
+        "exact_clock_first": "3/10",
+        "exact_not_recorded": "101/150"
+      },
+      {
+        "initial": "blank",
+        "length": 2,
+        "exact_target_first": "259/5625",
+        "exact_clock_first": "243/500",
+        "exact_not_recorded": "10529/22500",
+        "physically_enumerated_90000_tapes": {
+          "2": 43740,
+          "1": 4144,
+          "0": 42116
+        }
+      },
+      {
+        "initial": "blank",
+        "length": 4,
+        "exact_target_first": "1016527/14062500",
+        "exact_clock_first": "7584887/11250000",
+        "exact_not_recorded": "14259457/56250000"
+      },
+      {
+        "initial": "blank",
+        "length": 8,
+        "exact_target_first": "87913520801621/854296875000000",
+        "exact_clock_first": "177989357179567/227812500000000",
+        "exact_not_recorded": "395693059100011/3417187500000000",
+        "independently_prepared_eight_port_tapes": 20000,
+        "actual_target_memory_records": 2186,
+        "actual_clock_memory_records": 15517,
+        "actual_no_record": 2297
+      },
+      {
+        "initial": "hidden_triangle",
+        "length": 1,
+        "exact_target_first": "2/25",
+        "exact_clock_first": "3/10",
+        "exact_not_recorded": "31/50"
+      },
+      {
+        "initial": "hidden_triangle",
+        "length": 2,
+        "exact_target_first": "251/1875",
+        "exact_clock_first": "219/500",
+        "exact_not_recorded": "3211/7500",
+        "physically_enumerated_90000_tapes": {
+          "2": 39420,
+          "1": 12048,
+          "0": 38532
+        }
+      },
+      {
+        "initial": "hidden_triangle",
+        "length": 4,
+        "exact_target_first": "1705411/8437500",
+        "exact_clock_first": "676471/1250000",
+        "exact_not_recorded": "8663639/33750000"
+      },
+      {
+        "initial": "hidden_triangle",
+        "length": 8,
+        "exact_target_first": "5842219838702287/21357421875000000",
+        "exact_clock_first": "376710546194551/632812500000000",
+        "exact_not_recorded": "11204884408926467/85429687500000000",
+        "independently_prepared_eight_port_tapes": 20000,
+        "actual_target_memory_records": 5359,
+        "actual_clock_memory_records": 11992,
+        "actual_no_record": 2649
+      }
+    ]
+  },
+  "1/10": {
+    "epsilon": "1/10",
+    "physical_macrostates": 64,
+    "physical_bath_ports_per_macrostate": 300,
+    "total_fine_states_single_bath": 19200,
+    "macro_exit_at_root": "19/5",
+    "exact_all_15360_involutions": true,
+    "actual_physical_edges": 104,
+    "internal_tape_tests": [
+      {
+        "initial": "blank",
+        "length": 1,
+        "exact_target_first": "2/75",
+        "exact_clock_first": "3/10",
+        "exact_not_recorded": "101/150"
+      },
+      {
+        "initial": "blank",
+        "length": 2,
+        "exact_target_first": "259/5625",
+        "exact_clock_first": "243/500",
+        "exact_not_recorded": "10529/22500",
+        "physically_enumerated_90000_tapes": {
+          "2": 43740,
+          "1": 4144,
+          "0": 42116
+        }
+      },
+      {
+        "initial": "blank",
+        "length": 4,
+        "exact_target_first": "338389/4687500",
+        "exact_clock_first": "7584983/11250000",
+        "exact_not_recorded": "14264417/56250000"
+      },
+      {
+        "initial": "blank",
+        "length": 8,
+        "exact_target_first": "242516200682053/2373046875000000",
+        "exact_clock_first": "4450925365713967/5695312500000000",
+        "exact_not_recorded": "3311741263245529/28476562500000000",
+        "independently_prepared_eight_port_tapes": 20000,
+        "actual_target_memory_records": 2031,
+        "actual_clock_memory_records": 15746,
+        "actual_no_record": 2223
+      },
+      {
+        "initial": "hidden_triangle",
+        "length": 1,
+        "exact_target_first": "2/25",
+        "exact_clock_first": "3/10",
+        "exact_not_recorded": "31/50"
+      },
+      {
+        "initial": "hidden_triangle",
+        "length": 2,
+        "exact_target_first": "251/1875",
+        "exact_clock_first": "219/500",
+        "exact_not_recorded": "3211/7500",
+        "physically_enumerated_90000_tapes": {
+          "2": 39420,
+          "1": 12048,
+          "0": 38532
+        }
+      },
+      {
+        "initial": "hidden_triangle",
+        "length": 4,
+        "exact_target_first": "8505647/42187500",
+        "exact_clock_first": "135307/250000",
+        "exact_not_recorded": "43395187/168750000"
+      },
+      {
+        "initial": "hidden_triangle",
+        "length": 8,
+        "exact_target_first": "5789432902060303/21357421875000000",
+        "exact_clock_first": "377233131986311/632812500000000",
+        "exact_not_recorded": "11345483073606803/85429687500000000",
+        "independently_prepared_eight_port_tapes": 20000,
+        "actual_target_memory_records": 5366,
+        "actual_clock_memory_records": 11970,
+        "actual_no_record": 2664
+      }
+    ]
+  }
+}
