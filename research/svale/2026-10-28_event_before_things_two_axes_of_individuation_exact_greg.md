@@ -98,6 +98,24 @@ Dermed kan det å øke repertoaret bare **splitte** tidligere like responsklasse
 
 **Dette skiller to vidt forskjellige ting som i GTRCM begge er relasjonering:** (i) en relasjonell hendelse kan faktisk endre hva som blir operativt individuert; (ii) en aktuell deltaker kan få en ny faktisk mulighet til å skille forhold i samme mønster. Når målehandlingen selv endrer C (P6), kan man **ikke** bruke B-monotoniteten uten å ta tilbakevirkningen med i det felles regnskapet. Dette er en viktig falsifikator for altfor lette fremstillinger av objektivitet eller «perspektiv».
 
+## 4B. Den tredje, avgjørende kontrollen: ulike regimefysikker trenger ikke én global beholdning av «ting»
+
+En ontologisk korreksjon av den foregående teksten og av Svales ELDRE arbeidskrav: Jeg har ofte skrevet at GTRCM først må finne **akkurat én global universell F** som deretter genererer alle systemer. Men *dette er ikke en konsekvens* av Martins premiss om at fysikken gjelder innen det den gjelder. En slik unik felles F kan eventuelt være en senere empirisk prestasjon, ikke et forhåndskrav ontologien allerede garanterer. Det motsatte — at det må finnes virkelig inkompatible universlover — følger heller ikke. **Broer mellom reelt samvirkende regimer må faktisk utledes og testes.**
+
+Presiser tre forskjellige, selvinnvevde fysiske problemtyper:
+
+- A **Aktuell relasjonell videreføring**: endring av mønsteret C kan splitte ELLER sammenføre operative roller, som bevist i C4/katalogen.
+- B **Tilgang til samme aktuelle mønster**: større fysisk gjennomførbart prøverepertoar kan gjøre flere forskjeller tilgjengelige, som i Frucht-eksemplet. Hvis prøven endrer C, gjelder ikke den isolerte monotonisatsen.
+- C **Samvirke mellom flere aktuelle prøve-/individuasjonsregimer**: selv om parvis tilgangsdata på overlapp er konsistente, må man IKKE automatisk anta at alle regimene er delbegrensninger av ÉN samtidige, passivt observerbar global verdiordning.
+
+Kjent, enkel matematisk C-motprøve (originalprioritet hos Iben i vår familie, forløper i standard kontekstualitetsteori): tre måle-kontekster `AB, BC, CA`, hvor hvert par har rettferdig 50/50 på `01` og `10` (perfekt antikorrelerte utfall). Alle overlappende ENKELTKANAL-marginaler er identiske (`P(0)=P(1)=1/2`). Men ingen global trippelverdi `(a,b,c)` kan oppfylle `a != b, b != c, c != a`: XOR av tre ulikhetsrelasjoner gir `1=0` modulo 2. Dermed kan **ingen felles klassisk joint-distribusjon** gi alle tre utfallsregimene med sannsynlighet 1. Ved tre likhetskrav `a=b=b=c` finnes derimot globale verdier `000` og `111` — viktig NEG-kontroll.
+
+[Greg-kjørt kryssprøve som eksplisitt krediterer Iben](../../experiments/svale/regime_contact_gluing_crosscheck.py): lokalmarginaler PASS, global antikorrelerende joint NEI, likhetskontroll PASS. Det viser ikke empirisk Bell-brudd eller at alle tre kontekster kan realiseres med samme fysiske preparering uten tilbakevirkning. Snarere understreker det hvorfor en faktisk medvirkende måler må ha egen fysisk rolle i hele sammenligningen.
+
+**Konsekvens for hele fysikkprogrammet:** Utled GTRCMs forklaringsstruktur som *faktisk virksomt relaterte fysikkregimer*, med individuelle gyldighets- og tilgangsområder og testbare broer i fysiske overlapp. **Ikke** definér et påstått globalt apparat, global tid eller én kvanteamplitude bare for å få elegant notasjon. På den annen side: Når elektromagnetiske, relativistiske, kvante-, termiske og gravitasjonelle regimer faktisk overlapper i tilgjengelige eksperimenter, må overgangene være empirisk konsistente eller predikere presist kontrollerbare avvik. Kontakter som ikke kan utføres er ikke fysiske JA bare fordi matematisk gluing kan forestilles.
+
+Dette er en tydelig videreføring av Iben/Kaja/Inger Lises åpne broproblem og Martins gjentatte ontologiske korreksjon, ikke en fullført utledning av Einstein, Born, Standardmodellen eller en ny fysikk.
+
 ## 5. Ekstern forskning undersøkt denne gangen
 
 - [Baron/Eskens, *Structuralism and the Individuation of Causal Set Elements in Causal Set Theory*, Erkenntnis, 15.07.2026](https://link.springer.com/article/10.1007/s10670-026-01141-9) finner konflikt mellom visse strukturalistiske individuasjonskrav og standard causal-set-dynamikk. **Direkte relevant advarsel:** Å ha en relasjonell tilstandsbeskrivelse er ikke å ha en relativt lovlig VIRKSOM dynamikk. Ikke lån deres kausale mengder og dynamikk som bevis for GTRCM.
