@@ -1,0 +1,63 @@
+{
+  "law_A": "r_new=r XOR (b1 AND b2)",
+  "law_B": "r_new=r XOR (b1 AND NOT b2)",
+  "meter_witness": "w_new=w XOR r_new",
+  "all_fine_events_reversible": true,
+  "same_every_observable_trace_for_uniform_fresh_independent_baths": [
+    {
+      "contacts": 1,
+      "preps_per_law": 8,
+      "distinct_report_traces": 4,
+      "total_variation": 0
+    },
+    {
+      "contacts": 2,
+      "preps_per_law": 32,
+      "distinct_report_traces": 8,
+      "total_variation": 0
+    },
+    {
+      "contacts": 3,
+      "preps_per_law": 128,
+      "distinct_report_traces": 16,
+      "total_variation": 0
+    },
+    {
+      "contacts": 4,
+      "preps_per_law": 512,
+      "distinct_report_traces": 32,
+      "total_variation": 0
+    },
+    {
+      "contacts": 5,
+      "preps_per_law": 2048,
+      "distinct_report_traces": 64,
+      "total_variation": 0
+    },
+    {
+      "contacts": 6,
+      "preps_per_law": 8192,
+      "distinct_report_traces": 128,
+      "total_variation": 0
+    },
+    {
+      "contacts": 7,
+      "preps_per_law": 32768,
+      "distinct_report_traces": 256,
+      "total_variation": 0
+    },
+    {
+      "contacts": 8,
+      "preps_per_law": 131072,
+      "distinct_report_traces": 512,
+      "total_variation": 0
+    }
+  ],
+  "active_prepared_bath_probe": {
+    "b1": 1,
+    "b2": 1,
+    "physical_one_event_distinguishability": 1
+  },
+  "status": "strict selected-repertoire non-identifiability; no universally identical laws",
+  "regime_limit": "all trace identity is conditional on hidden uniform independent bath controls and fixed available source/meter readouts"
+}
