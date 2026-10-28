@@ -52,6 +52,17 @@ def main():
     assert conditioned_generator(K_A, h_A, 1) == Q
     assert conditioned_generator(K_B, h_B, 2) == Q
 
+    # Stronger stress test: same principal survival exponent, same COMPLETE
+    # killed-generator spectrum, and same total exit hazard at each live state.
+    # Observer-inclusive microscopic transitions and death channels STILL differ.
+    K_A2, h_A2, deaths_A2 = killed_generator(a, b, sp.Integer(1), sp.Integer(2))
+    assert K_A2 == sp.Matrix([[-3, 1], [2, -4]])
+    assert deaths_A2 == (2, 2)
+    assert conditioned_generator(K_A2, h_A2, 2) == Q
+    assert [K_A2[i, i] for i in range(2)] == [K_B[i, i] for i in range(2)]
+    assert sp.factor(K_A2.charpoly().as_expr()) == sp.factor(K_B.charpoly().as_expr())
+    assert sp.factor(K_A2.charpoly().as_expr()) == (sp.Symbol("lambda") + 2) * (sp.Symbol("lambda") + 5)
+
     t = sp.symbols("t", real=True, nonnegative=True)
     ones = sp.ones(2, 1)
     surv_A = sp.simplify((K_A * t).exp() * ones)
@@ -89,6 +100,9 @@ def main():
     print("K_A =", K_A.tolist(), "death_A =", deaths_A)
     print("K_B =", K_B.tolist(), "death_B =", deaths_B)
     print("PASS: both asymptotically survivor-conditioned generators =", Q.tolist())
+    print("STRONGER MATCH: K_A2 =", K_A2.tolist(), "deaths =", deaths_A2,
+          "; K_B =", K_B.tolist(), "deaths =", deaths_B,
+          "; both have full spectrum {-2,-5}, exit hazards (3,4), and conditioned Q")
     print("P_A(survive from state0 until T) = exp(-T)")
     print("P_B(survive from state0 until T) = (4 exp(-2T)-exp(-5T))/3")
     print("Finite remaining-horizon B rates: 0->1 =", u_B, "1->0 =", v_B)
