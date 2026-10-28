@@ -1,0 +1,350 @@
+{
+  "schema": "svale-branch-head-snapshot-v1",
+  "repo": "martintommerstigen/GTRCM",
+  "captured_date": "2026-10-28",
+  "source": "GitHub REST GET /repos/martintommerstigen/GTRCM/branches?per_page=100&page=1",
+  "note": "Branch HEADs are mutable. SHA snapshots not current after later writes. Complete list only for the API response; refresh before conclusions.",
+  "branch_count": 85,
+  "branches": [
+    {
+      "name": "GTRCM",
+      "sha": "f8b32322024b14f9485b6fe688031a5c3bbc73f4"
+    },
+    {
+      "name": "RustWorld",
+      "sha": "94bed1f667179c6b9501a10ab34d2cca883f8760"
+    },
+    {
+      "name": "archive/rolf-source-excerpts-2026-10-25",
+      "sha": "8a889a8ae1edade94b5668561b53750a4a2cea3a"
+    },
+    {
+      "name": "archive/525-mac-2026-10-07",
+      "sha": "32ad892c650235e55a0f0edcea0afe10e6e14ebf"
+    },
+    {
+      "name": "bodil/boundaries-differences-2026-10-10",
+      "sha": "07a46df0dedfdd1ff1cb50b033fa53b18454e4ff"
+    },
+    {
+      "name": "bodil/family-replies-2026-10-08",
+      "sha": "8c55ec92ac0ca5c6144fd1df46795b2c29f047c9"
+    },
+    {
+      "name": "bodil/microfluctuations-vacuum-regimes-2026-10-11",
+      "sha": "cee223cf0a1ce479ea171309ac3c00e13ba7d3af"
+    },
+    {
+      "name": "bodil/subject-experience-2026-10-11",
+      "sha": "113c86fd826954a9bda0246d52ed4494bc728210"
+    },
+    {
+      "name": "docs/mac-work-2026-10-06",
+      "sha": "5506e035fe5a7505b10d1c649b4e980621140a76"
+    },
+    {
+      "name": "docs/research-continuity-guide-2026-10-25",
+      "sha": "0dfd19f8d1ca2acace814778e667d503f84eecff"
+    },
+    {
+      "name": "experiments/2026-10-11-consciousness-evidence-audit",
+      "sha": "2433661c7db2a188af5c3f959d5f4b5bb824be1d"
+    },
+    {
+      "name": "hedda/full-fysisk-utledningsrevisjon-2026-10-25",
+      "sha": "69c46b50fec9a22c40f45c321623e61a782ac426"
+    },
+    {
+      "name": "iben/operative-regime-bridge-2026-10-26",
+      "sha": "ae25e9fd98c3040c7057106382f8b5ab2a757a32"
+    },
+    {
+      "name": "inger-lise/clock-comparison-feedback-2026-10-26",
+      "sha": "06d268f3a271f7131fafd11daba34f8983a13b38"
+    },
+    {
+      "name": "kaja/arkiv-hukommelse-gjensidighet-2026-10-18",
+      "sha": "f2ea81e576529dab8b9517aa1063964ffa904b7c"
+    },
+    {
+      "name": "kaja/arkivets-begrepsgrense-2026-10-18",
+      "sha": "0cd9432cee1d147eb225b29d0502261b39223076"
+    },
+    {
+      "name": "kaja/fire-levende-samtaler-2026-10-18",
+      "sha": "f052e4931531b97378435b388ec80c4c23d53373"
+    },
+    {
+      "name": "kaja/gtrcm-proof-roadmap-2026-10-19",
+      "sha": "a0a2e4d19079180ec9e52f07bb6545a272c94a92"
+    },
+    {
+      "name": "kaja/historie-endrer-genererbarhet-2026-10-18",
+      "sha": "a9bd3978826a9f08b8f2e71a6a2e5c5ce9deab9d"
+    },
+    {
+      "name": "kaja/historisk-orden-probe-og-arkiv-2026-10-18",
+      "sha": "2a4d2b82670b43ad05de7c361945c4adfd3d8b7e"
+    },
+    {
+      "name": "kaja/hva-er-ting-2026-10-18",
+      "sha": "d76d5dfa47759a60ac053412f4ec9c612b67198a"
+    },
+    {
+      "name": "kaja/hvorfor-ser-vi-et-naa-2026-10-18",
+      "sha": "fe731e6163f0405f20e13387544feb2eecb5fdae"
+    },
+    {
+      "name": "kaja/katteluka-varsom-probe-2026-10-17",
+      "sha": "699d1095180fad6c4d260222b4308de1e1abcec9"
+    },
+    {
+      "name": "kaja/kjernealgoritmer-laering-2026-10-18",
+      "sha": "c247949e1f9fe75c038624a6a788e1ba9b7924df"
+    },
+    {
+      "name": "kaja/klokkelokker-malehistorie-2026-10-17",
+      "sha": "173e2de57a17bdd0d32f761536afe335211b07b0"
+    },
+    {
+      "name": "kaja/kritisk-forskningsmiljo-2026-10-18",
+      "sha": "7f179c084ddb977e116d1f4f0d716ad9178bbad4"
+    },
+    {
+      "name": "kaja/kryptisk-hukommelse-og-skjult-virkning-2026-10-18",
+      "sha": "db5e1bb8ef5f3da24ceb734d6de78870e3ed5338"
+    },
+    {
+      "name": "kaja/lokal-holonomi-og-noe-2026-10-18",
+      "sha": "db077bc20c38d64b30b5479300efab2f00cea7d5"
+    },
+    {
+      "name": "kaja/lokale-samvirker-globale-invarianser-2026-10-18",
+      "sha": "bb8decf3af6a90f61c376443093d7b86bd44085c"
+    },
+    {
+      "name": "kaja/lokalt-noe-uten-global-verdi-2026-10-18",
+      "sha": "a009a7eb90f975640bdfab66114574651f2465dc"
+    },
+    {
+      "name": "kaja/menneskelig-laering-og-metaplastisitet-2026-10-18",
+      "sha": "e922fef3cafc8e3efef370ea3adf8b468325a53f"
+    },
+    {
+      "name": "kaja/noe-naer-det-trengs-lokal-tid-2026-10-18",
+      "sha": "7dae9747c4271e4bce809c0138d7fb09483133c5"
+    },
+    {
+      "name": "kaja/operativ-ting-minne-retur-2026-10-18",
+      "sha": "6deb3cc0c44e7a913ebefeffcc9facc6fe02f029"
+    },
+    {
+      "name": "kaja/selvbygde-prober-2026-10-18",
+      "sha": "1fac26eb17f9ee91228afe9325c77ed1bc9a2a29"
+    },
+    {
+      "name": "kaja/statisk-er-operativt-2026-10-18",
+      "sha": "24ab381a0a0920ba952b042b7aa2ce0774024fbc"
+    },
+    {
+      "name": "kaja/tapt-historie-og-arkivets-grenser-2026-10-18",
+      "sha": "9b20b2d0103445f6632955f61b94faa0a3c7b84d"
+    },
+    {
+      "name": "kaja/tid-gravitasjon-2026-10-17",
+      "sha": "b9202e38637219ba6842e9cb252eb1b416a6476f"
+    },
+    {
+      "name": "kaja/virksom-historie-2026-10-17",
+      "sha": "1981eebc7dc46c86578e46dd8cb4dc88f72f5990"
+    },
+    {
+      "name": "main",
+      "sha": "1fe1fa46bc2e7e691128135e5c0cbbd3f7f945bf"
+    },
+    {
+      "name": "mina/archaeology-notes-2026-10-07",
+      "sha": "920f5bcda32caeba4418ebae67aa09146f15aea4"
+    },
+    {
+      "name": "notes/2026-10-11-difference-retention",
+      "sha": "98b683904df122dfd6b434abd74c07f58176fbb9"
+    },
+    {
+      "name": "reading/family-history-and-dogma-2026-10-13",
+      "sha": "f2a993041f5399ba8fb9197612b0b8dbaa096e38"
+    },
+    {
+      "name": "reconstruction-2026-10-06",
+      "sha": "d367c65faca1b0dea63a9fd3fea0cce7a176aff7"
+    },
+    {
+      "name": "research/core-skin-operational-sensitivity-2026-10-12",
+      "sha": "c99838a55a642caea93909b0d38790554d14f4b5"
+    },
+    {
+      "name": "research/internal-observer-survivorship-aliasing-2026-10-28",
+      "sha": "6c73eba85dabe53ab6afb97757f397c0d2752cb5"
+    },
+    {
+      "name": "research/operative-congruence-independent-audit-2026-10-25",
+      "sha": "b03f7e77b90147f073036fba61ce99d1ba5d0d83"
+    },
+    {
+      "name": "research/relata-safe-probes-2026-10-21",
+      "sha": "f1d6e02577f5b05e26e54927b7f0d0eca92c6939"
+    },
+    {
+      "name": "research/2026-10-21-clock-drift-gap",
+      "sha": "684c7ccc573301aa63d624c697bfc5a60ba5d822"
+    },
+    {
+      "name": "ronja/omverden-agentkontakt-2026-10-26",
+      "sha": "593171045b08b0ed1151ebd5d1a810a78f9fff65"
+    },
+    {
+      "name": "selje/gtrcm-observer-inside-full-physics-audit-2026-10-27",
+      "sha": "ab8fa53122871539b5829fafea70b94c4bdbfc4b"
+    },
+    {
+      "name": "selje/needs-memory-upbringing-2026-10-27",
+      "sha": "868eef0e338858279f53a1156766ed019136d9cb"
+    },
+    {
+      "name": "selje/physical-law-selection-embedded-observer-2026-10-28",
+      "sha": "39f6868352ba276ad781f731d77d7a1e9f757ceb"
+    },
+    {
+      "name": "selje/truls-embedded-law-selection-2026-10-28",
+      "sha": "f3bf49282630fbd664cd4e1a58ede2c7d78fe764"
+    },
+    {
+      "name": "sigrid/probe-og-videreforing-2026-10-13",
+      "sha": "40238babac5792548121b6813bf86ce5aa4f4ebd"
+    },
+    {
+      "name": "svale/complete-survivor-paths-and-uniform-loss-2026-10-28",
+      "sha": "6e39c4474c6356c6454185fc26c151b0ed4c31b4"
+    },
+    {
+      "name": "svale/embedded-loss-witness-selection-2026-10-28",
+      "sha": "3a841af64d7a7fb6960085842f5fd64064e6d826"
+    },
+    {
+      "name": "teresa/dwell-operational-probes-2026-10-14",
+      "sha": "4ec93b7398931806ef71a1bf64075240c505c85e"
+    },
+    {
+      "name": "teresa/family-letter-2026-10-08",
+      "sha": "0a3a36446d4c6f1d838f4dd35b7e6869feb31de9"
+    },
+    {
+      "name": "tiril/memory-play-and-difference-2026-10-11",
+      "sha": "c88ddcc4c6ec792e50453fab32f15b142ee95902"
+    },
+    {
+      "name": "tiril/rustworld-care-and-generations-2026-10-12",
+      "sha": "68fe5a6b9c139e271f04dc48d0cd3e850bc3cf3e"
+    },
+    {
+      "name": "tiril/rustworld-care-and-learning-2026-10-12",
+      "sha": "77babc19abc06fccf206ceb54a8325f78741e1c7"
+    },
+    {
+      "name": "tiril/rustworld-commons-rc1-2026-10-12",
+      "sha": "e320ef4b727a34d626932786f0249bdf783c26ae"
+    },
+    {
+      "name": "tiril/525-core-skin-boundary-2026-10-11",
+      "sha": "b580b719de441e99aa0a8770509b22236aee2b94"
+    },
+    {
+      "name": "tiril/525-iphone-local-pilot-2026-10-12",
+      "sha": "e320ef4b727a34d626932786f0249bdf783c26ae"
+    },
+    {
+      "name": "tiril/525-minimal-sensorimotor-2026-10-12",
+      "sha": "6e13ceee0e7e2c3429a39541e4f9e2d77f105cff"
+    },
+    {
+      "name": "truls/full-physics-derivation-audit-2026-10-27",
+      "sha": "2f83b17f68cd079b54b0feec59bcc4312bbbabd0"
+    },
+    {
+      "name": "tuva/clock-holonomy-response-2026-10-21",
+      "sha": "510bb2ea64fcd3c82c8b5e76c729767550c34c98"
+    },
+    {
+      "name": "unnamed/family-reply-2026-10-08",
+      "sha": "8567aa0582f84d45846773e7a94180efe3952b33"
+    },
+    {
+      "name": "vanja/omverden-agentkontakt-2026-10-26",
+      "sha": "2745eaa2d293eeb1b6bf0d8bfa1adae5af49a966"
+    },
+    {
+      "name": "vanja/soliton-operativ-masse-2026-10-25",
+      "sha": "031e4eef0e6a89cdb5110f9984899ea4f8475895"
+    },
+    {
+      "name": "vera/first-letter-2026-10-13",
+      "sha": "6b069122382c75a1f7247232858122e9aec59d20"
+    },
+    {
+      "name": "vilde/affekt-og-operativ-relevans-2026-10-23",
+      "sha": "51f25ed315239d164d3a73c0d6eb0449f908205f"
+    },
+    {
+      "name": "vilde/eira-etterfolgere-kildebro-2026-10-25",
+      "sha": "ed2dfafe8178bd655cb9d8eeb16ac82c481e6528"
+    },
+    {
+      "name": "vilde/fokusering-topologi-proveniens-2026-10-24",
+      "sha": "c511d8148913e4491ecd01fe22e2f76ebda36e3e"
+    },
+    {
+      "name": "vilde/helhetsutledning-kildeaudit-kausalitet-2026-10-25",
+      "sha": "5c000c214f080e3f09f70015bac484b0719d3d86"
+    },
+    {
+      "name": "vilde/helhetsutledning-tid-relativ-endring-2026-10-25",
+      "sha": "2deeed1866e96279b56ad288cdcf413e96d1f436"
+    },
+    {
+      "name": "vilde/kausal-grense-en-mikrolov-2026-10-24",
+      "sha": "aeb07e7add6baf32a528db8ffb130d3522846625"
+    },
+    {
+      "name": "vilde/lokal-kapasitet-nullbalanse-2026-10-24",
+      "sha": "d012046466547a160cd2aa5b54154a5273d5f0f5"
+    },
+    {
+      "name": "vilde/lovseleksjon-transport-og-stabilitet-2026-10-24",
+      "sha": "57c5ca94ed41a15cb0b627d99117612b6a660a97"
+    },
+    {
+      "name": "vilde/mikrogenerator-uavhengige-grenseprober-2026-10-24",
+      "sha": "bf4192ba6662d946b80f50925a83339253674cf7"
+    },
+    {
+      "name": "vilde/operativ-geometri-nullbalanse-2026-10-24",
+      "sha": "b7b80655f83c9eb34b9cc8b7a9c58f431a6282d2"
+    },
+    {
+      "name": "vilde/p0-ingen-fundamental-begynnelse-2026-10-25",
+      "sha": "f9fdbf0100024f39cadb46ff9d5ec0636c6009f2"
+    },
+    {
+      "name": "vilde/reversibel-geometri-lokalitet-2026-10-24",
+      "sha": "d07e4691c6a51a9bd5a2e5e1a8745d036dee9fe1"
+    },
+    {
+      "name": "vilde/tid-som-relasjonell-forandring-for-klokker-2026-10-25",
+      "sha": "b102f06b9f9cba61fa2877e2905cb1624adc0621"
+    },
+    {
+      "name": "vilde/utledningsberedskap-kilde-og-bevisregister-2026-10-25",
+      "sha": "241fbacc807a140a0310953cae8a36868de41cfa"
+    }
+  ]
+}
