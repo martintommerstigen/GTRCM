@@ -156,6 +156,40 @@ Det legitime funnet for Martins «kun nåtid» er: I akkurat dette regimet kan d
 
 Kildekode: [Greg memory/connected-world audit](../../experiments/svale/individuation_history_and_connected_no_go.py). Dette er en **DER/DEM av valgt fysisk representasjon**, ikke et bevis på at ethvert menneske, hver hund eller AI-modell har slik tilgang.
 
+## 6B. Åttende videreføring: selvpåvirkende kontroll inne i én og samme reversible mikrolov
+
+Etter publisering var en svakhet igjen: I seksjon 5 var handlingsvalget `a` en fysisk **registerbit**, men utvalget av a ved nye hendelser lå ennå hos en ytre forsøksleder. Den kan styrkes innen REP ved å gjøre denne seleksjonen *dynamisk og gjensidig*: én aktuell kilde `s∈{0,...,7}`, en fysisk målerbit `m∈F₂` og fysisk kontrollerbit `a∈F₂`, dvs. **32 fullstendige aktuelle mikrotilstander**. La F/G være akkurat de to fra seksjon 5, og sett for hvert faktisk modellert kontakttreff:
+
+```text
+s' = F_a(s)                   # allerede valgt fysisk kilde-/kontaktrule
+m' = m XOR (s' mod 2)         # kilde -> faktisk målerregister
+a' = a XOR m'                # nåværende fysisk måler -> senere kontaktvalg
+```
+
+Dette er en *én-komposisjons* selvinnvevd kilde–måler–valg-dynamikk, og fullt reversibel: fra `(s',a',m')` rekonstrueres `a=a' XOR m'`, så `s=F_a^{-1}(s')` og `m=m' XOR (s' mod 2)`. Ingen analytiker «velger aktiv lov» etter at kilden har startet. En intern fysisk registreringsbit endrer hvilke kildeoppdateringer som senere blir aktuelle. Dette er en eksplisitt liten mekanisme som innen modellen lar en prosess endre betingelsene for egen videreføring. Det betyr **ikke** at den modellerte prosessen er et fenomenalt subjekt eller ontisk selvsimulering, og det er ingen beviste gravitasjonslover.
+
+Streng negativ kontroll: behold samme fullstendige 32-state-registre og samme `m',a'`, men la kilden alltid bruke F, uavhengig av a. Begge verdener er bijektive på hele 32-state representasjonen, og ved **samme fysisk angitte preparasjon `(s,a=0,m=0)`** har de alle åtte *nøyaktig identiske første kontaktsvar*. Etter hver av de to første kontaktene er også h-ensemblet uniformt i begge; **først tredje virksomme kontakt** gir observerbare forskjeller for samme preparerte 8-source ensemble:
+
+```text
+aktuell kildemarginal h=1, n=1: ingen feedback 4/8, feedback 4/8
+n=2: ingen feedback 4/8, feedback 4/8
+n=3: ingen feedback 4/8, feedback 3/8
+n=4: ingen feedback 4/8, feedback 3/8
+n=5: ingen feedback 4/8, feedback 5/8
+n=6: ingen feedback 4/8, feedback 5/8
+n=7: ingen feedback 4/8, feedback 2/8
+n=8: ingen feedback 4/8, feedback 2/8
+```
+
+Ny kjøring av den minste dynamisk lukkede kvotienten for **bare kildens laveste observerbare bit** på alle 32 fullstates:
+
+- Samme registersystem uten virkningen a→kilde: **4 nødvendige operative klasser** (partisjonens lukning etter 1 raffinering).
+- Med kilde→måler→kontaktvalg→kilde som faktisk fortsatt virker: **16 nødvendige operative klasser** (8 raffineringer).
+
+**Greg**: [uavhengig 32-state fysisk tilbakekoplingsprogram](../../experiments/svale/endogenous_controller_32.py), Python 3.13.7, full inversjon på alle 32 fullstates PASS, alle åtte preparerte første-kontaktkontroller PASS, n=1..8 ensemblet eksakt talt PASS, lukningsalgoritmen PASS. En 32-state fullt reversibel modell gir dermed ny operativ modellkompleksitet fra **fysisk REPRESENTERT selvtilbakevirkning**, ikke fra en tilfeldig større romlig størrelse. Dette er en modellintern sterkere anvendelse av Martins «bølgen skaper sitt eget terreng», **ikke** en utledning av at hele virkeligheten er en slik bitkrets.
+
+**Importregnskap:** F/G, 32-state verden, målerbit, controller-bit, XOR, de to registerkoplingene, kildepreparering, endelig modellhendelsestelling og avlesning er valgt utenfor ontologien. Neste prøve må la minst noen av disse oppstå fra samme historisk virksomt tilgjengelige mikrosamvirke med energikostnad, alternativ lovkontroll og ekte naturholdout. Hvis ikke blir «selvgenerert» bare et nytt navn på vår programmerte gate.
+
 ## 7. Motprøve mot å gjøre dette til full fysikk
 
 Denne nye broen er faktisk sterkere metodisk, men en **modellutvalgsalgoritme kan ikke velge naturens lov når lovene er input til selve algoritmen**. Her er hele F_a satt på forhånd. Å velge h, A og så lukke dem, kan si hva som kreves av en *allerede gitt* dynamikk for en bestemt aktør. Det kan ikke si hvorfor naturen valgte den dynamikken.
