@@ -1,0 +1,119 @@
+{
+  "status": "PASS",
+  "tests": 680,
+  "q_by_tests": {
+    "3": 1,
+    "4": 3,
+    "5": 6,
+    "6": 10,
+    "7": 15,
+    "8": 21,
+    "9": 28,
+    "10": 36,
+    "11": 45,
+    "12": 55,
+    "13": 66,
+    "14": 78,
+    "15": 91,
+    "16": 105,
+    "17": 120
+  },
+  "max_post_contact_births": 14,
+  "sample": [
+    {
+      "q": 3,
+      "k": 0,
+      "j": 1,
+      "post_measure_births": 0,
+      "sequence": [
+        0
+      ]
+    },
+    {
+      "q": 4,
+      "k": 0,
+      "j": 1,
+      "post_measure_births": 0,
+      "sequence": [
+        0
+      ]
+    },
+    {
+      "q": 4,
+      "k": 0,
+      "j": 2,
+      "post_measure_births": 1,
+      "sequence": [
+        1,
+        0
+      ]
+    },
+    {
+      "q": 4,
+      "k": 1,
+      "j": 1,
+      "post_measure_births": 0,
+      "sequence": [
+        0
+      ]
+    },
+    {
+      "q": 5,
+      "k": 0,
+      "j": 1,
+      "post_measure_births": 0,
+      "sequence": [
+        0
+      ]
+    },
+    {
+      "q": 5,
+      "k": 0,
+      "j": 2,
+      "post_measure_births": 1,
+      "sequence": [
+        1,
+        0
+      ]
+    },
+    {
+      "q": 5,
+      "k": 0,
+      "j": 3,
+      "post_measure_births": 2,
+      "sequence": [
+        1,
+        1,
+        0
+      ]
+    },
+    {
+      "q": 5,
+      "k": 1,
+      "j": 1,
+      "post_measure_births": 0,
+      "sequence": [
+        0
+      ]
+    },
+    {
+      "q": 5,
+      "k": 1,
+      "j": 2,
+      "post_measure_births": 1,
+      "sequence": [
+        1,
+        0
+      ]
+    },
+    {
+      "q": 5,
+      "k": 2,
+      "j": 1,
+      "post_measure_births": 0,
+      "sequence": [
+        0
+      ]
+    }
+  ]
+}
