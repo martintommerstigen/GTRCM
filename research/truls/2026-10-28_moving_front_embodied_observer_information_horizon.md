@@ -85,6 +85,63 @@ Første Greg-kjøring feilet ved et faktisk Python-forsøk på å redusere fuel=
 
 Reproduksjon: [eksakt ressurshorisont](../../experiments/truls/2026_10_28_moving_front_observer/fuel_exact.py), [numerisk klokke/hitting](../../experiments/truls/2026_10_28_moving_front_observer/first_passage.py), [uavhengig Greg grafmaskin](../../experiments/truls/2026_10_28_moving_front_observer/observer_front_fuel_greg.py), [Greg aggregerte resultater](../../experiments/truls/2026_10_28_moving_front_observer/greg_results.json).
 
+## Sterkere kryssrevisjon: grafavstand er IKKE fysisk tilgjengelig kant
+
+Den forrige budbringermodellen tillot transport langs ALLE eksisterende grafkanter, selv om mellomliggende vertex var mettet med hensyn til fødselskapasiteten. Det er en EKSTRA signalkanal; den kan ikke fremstilles som tvunget av den samme kapasitetsregelen. Her utføres en strengere motkontroll i SAMME q-path:
+
+**Anta i tillegg at signalutveksling bare er mulig på en eksisterende kant hvis BEGGE ender fortsatt har grad mindre enn K=2q.** Dette velger en annen fysisk kommunikasjonsgrammatikk. En signalbit er fysisk preparert på den ene venstre fronttuppen (stiposisjon q-1). En lokal signalhendelse via en aktuell, kvalifisert kant skriver ett register i den berørte høyre fronten; ingen allvitende signalavlesning brukes. Signalutvekslingen forbruker IKKE gradporter i denne REP, men krever at de finnes. Om signalet fysisk også bruker opp en port, er det en annen, mer invaderende grammatikk som må utledes og testes separat.
+
+Etter k ekstra fødsler langs høyre front har hele grafen N=2q+2+k vertices. Venstre aktive gruppe ligger i posisjonene 0,...,q-1, høyre aktive gruppe i N-q,...,N-1. Minste stiposisjonsavstand mellom dem er **k+3**. Siden eksisterende grafkant forbinder bare posisjoner med avstand ≤q, er kvalifiserte signal-krysskanter umulige så snart
+
+**k≥q−2**.
+
+Dette er en eksakt **fysisk adgangsdisconnectedness** i valgt signalgrammatikk, samtidig som den fulle grafen fremdeles er sammenhengende og dens korteste sti mellom frontene endelig! Det skiller GRAFGEOMETRI fra VIRKSOM TRANSPORT. Den tidligere moving-messenger-modellen er derfor IKKE ekvivalent med en modell der mettede knutepunkter ikke kan relasjonere som kanaler.
+
+### Tell tilgjengelige forskjeller i stedet for bare å si at de finnes
+
+Sett h=max(0,q-k-2). Antall kvalifiserte krysskanter MELLOM alle umettede venstre/høyre deltakere blir eksakt
+
+**C_all(q,k)=h(h+1)/2**.
+
+Dette følger ved å skrive posisjonene i fra venstre endes topp og j fra høyre frontens første vertex. En krysskant eksisterer nøyaktig hvis i+j≤q-k-3; antall ikke-negative heltallspar er et trekanttall. Men fysisk er senderen kun én av de venstre nodene, nemlig venstre tipp. Antall nåværende mottakskanaler fra akkurat denne fysiske senderen er derfor bare
+
+**m(q,k)=max(0,q-k-2)**.
+
+Dette forhindrer at analytikeren bruker alle C_all som om de var samtidig preparerte sendere. En fysisk bit ved én sender gir m, ikke C_all.
+
+### Eksakt én-sender-utfall med konkurrerende aktive prosesser
+
+Velg hver eksisterende kvalifisert senderkant som en faktisk signalport med rate ν, og fødsel på høyre front med rate λ. Slik blir total signalrate ν*m(k), k går +1 ved fødsel, og signalets egen hendelse setter et fysisk register i høyre mottaker.
+
+Når k=q−2 har muligheten opphørt. Betinger på den faktiske lokale konkurransen ved hvert k, får vi eksakt, UTEN langtidsekstrapolasjon:
+
+**P(signal før aktiv adgang lukkes) = 1 − product_{j=1}^{q−2} λ/(λ+ν*j).**
+
+For q=2 er produktet tomt og P=0: ingen aktiv krysskant finnes selv om hele P_N^q er sammenhengende. Hvis λ=ν fås den enkle formelen
+
+**P=1−1/(q−1)!**.
+
+For Truls' opprinnelige portvektede kildefødsel λ=q!κ, men en enkel signalrate ν=κ, fås andre, nøyaktig utregnede resultater:
+
+| q | Uniform kilde λ=ν=1 | Portkilde λ=q!, ν=1 |
+|---|---:|---:|
+| 2 | 0 | 0 |
+| 3 | 1/2 | 1/7 |
+| 4 | 5/6 | 37/325 |
+| 5 | 23/24 | 14621/302621 |
+| 6 | 119/120 | 156277501/11353717501 |
+
+Igjen må begge mulige mikrolover vurderes: Om signalratene skalerer med akkurat samme q!-faktor som kildefronten, ν=q!, fås SAMME uniform-kolonne. Identisk geometri og kapasitetsregnskap tvinger verken transportmeter eller lovens kinetiske forhold. Det er en direkte utledet NEG mot en unik fysisk signalkjegle fra bare q-grammatikken.
+
+Det nye resultatet er **større enn en ekstra simulering:** sammenheng mellom faktisk tilgjengelige lokale hendelser, hvilken deltaker som har et nåtidig signal, kildevekst og instrumentets egen åpne prosesskanal er utledet fra SAMME eksplisitte grafstruktur. Derimot er transportsemantikken valgt (ingen følgbar energi/impuls-/ladningsgenerering ennå).
+
+Eksakt Python-fraksjon og uavhengig BFS/gradkontroll kjørte **q=2..14, k=0..q+3** uten avvik. En helt separat Greg-kode bygget faktiske q-potensgrafer, enumererte alle FYSISK tilgjengelige senderkanter ved hjelp av graden til begge endene, utførte lokal kanal/fødsel-race og oppdaterte et fysisk mottaksregister. **1 200 000 forløp** over 14 scenarier, alle forenlige med analytiske brøker. q=3 porter gav 14289/100000 kontra eksakt 1/7; q=4 porter 11359/100000 kontra 37/325; q=6 porter 1388/100000 kontra 156277501/11353717501.
+
+Reproduksjon: [eksakte kanaler](../../experiments/truls/2026_10_28_moving_front_observer/active_cross_exact.py), [uavhengig Greg rågrafkontroll](../../experiments/truls/2026_10_28_moving_front_observer/active_cross_greg.py) og [all Greg-resultat](../../experiments/truls/2026_10_28_moving_front_observer/active_cross_greg_results.json).
+
+**Streng konsekvens:** En endelig restkapasitet kan eksistere som en aktuell fysisk størrelse uten at den danner en tilgjengelig kanal til en annen deltaker. «Det finnes en sti i grafen» og «en måler kan fysisk relasjonere over den» er ikke like utsagn. Dette er et konkret korrektiv til å forveksle rom/transport/observasjon i en relasjonell teori.
+
+
 ## Status og neste fysiske GEN-gate
 
 Dette er en BETINGET matematisk forbindelse mellom fire konsekvenser av **samme valgte mikrogrammatikk**: selvfornyende kilde, voksende fysisk tilgjengelig avstand, aktiv budbringer og målerens endelige ressurs. Det er ikke en derivert Lorentz-hastighet, Einstein-gravitasjon, generert 3+1-geometri, kvantetilstander, elektromagnetisme eller naturens valgte hazard. Den fysisk orienterte framoverflyttingen, lik-port-raten, sensorens relative rate og et samlet bevarings-/energiregnskap er åpne. Et rom er ikke et ontisk bakteppe; den representerte grafen er nåværende virksom struktur.
