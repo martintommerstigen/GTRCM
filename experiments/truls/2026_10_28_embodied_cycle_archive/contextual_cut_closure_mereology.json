@@ -1,0 +1,74 @@
+{
+  "all_binary_reports_and_permutations": 384,
+  "lumpability": {
+    "closed": 144,
+    "not_closed": 240
+  },
+  "first_good": [
+    1,
+    [
+      0,
+      1,
+      2,
+      3
+    ]
+  ],
+  "first_bad": [
+    1,
+    [
+      1,
+      0,
+      2,
+      3
+    ]
+  ],
+  "mereology": [
+    {
+      "n": 1,
+      "maximal_totality_has_proper_superpart": false,
+      "proper_subsets_with_U_as_superpart": 1
+    },
+    {
+      "n": 2,
+      "maximal_totality_has_proper_superpart": false,
+      "proper_subsets_with_U_as_superpart": 3
+    },
+    {
+      "n": 3,
+      "maximal_totality_has_proper_superpart": false,
+      "proper_subsets_with_U_as_superpart": 7
+    },
+    {
+      "n": 4,
+      "maximal_totality_has_proper_superpart": false,
+      "proper_subsets_with_U_as_superpart": 15
+    },
+    {
+      "n": 5,
+      "maximal_totality_has_proper_superpart": false,
+      "proper_subsets_with_U_as_superpart": 31
+    },
+    {
+      "n": 6,
+      "maximal_totality_has_proper_superpart": false,
+      "proper_subsets_with_U_as_superpart": 63
+    },
+    {
+      "n": 7,
+      "maximal_totality_has_proper_superpart": false,
+      "proper_subsets_with_U_as_superpart": 127
+    },
+    {
+      "n": 8,
+      "maximal_totality_has_proper_superpart": false,
+      "proper_subsets_with_U_as_superpart": 255
+    },
+    {
+      "n": 9,
+      "maximal_totality_has_proper_superpart": false,
+      "proper_subsets_with_U_as_superpart": 511
+    }
+  ],
+  "proper_part_infinite_family": "For finite subsets S of N, S union {min(N minus S)} strictly contains S; all N is the union but NOT a finite indiv member",
+  "status": "classical REP/DER/NEG; no global ontic state assumed"
+}
