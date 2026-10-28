@@ -1,0 +1,219 @@
+{
+  "witnesses": 680,
+  "per_q": {
+    "3": 1,
+    "4": 3,
+    "5": 6,
+    "6": 10,
+    "7": 15,
+    "8": 21,
+    "9": 28,
+    "10": 36,
+    "11": 45,
+    "12": 55,
+    "13": 66,
+    "14": 78,
+    "15": 91,
+    "16": 105,
+    "17": 120
+  },
+  "samples": [
+    {
+      "q": 3,
+      "k": 0,
+      "receiver_port_rank": 1,
+      "births_after_contact": 0,
+      "active_qcliques_sequence": [
+        0
+      ]
+    },
+    {
+      "q": 4,
+      "k": 0,
+      "receiver_port_rank": 1,
+      "births_after_contact": 0,
+      "active_qcliques_sequence": [
+        0
+      ]
+    },
+    {
+      "q": 4,
+      "k": 0,
+      "receiver_port_rank": 2,
+      "births_after_contact": 1,
+      "active_qcliques_sequence": [
+        1,
+        0
+      ]
+    },
+    {
+      "q": 4,
+      "k": 1,
+      "receiver_port_rank": 1,
+      "births_after_contact": 0,
+      "active_qcliques_sequence": [
+        0
+      ]
+    },
+    {
+      "q": 5,
+      "k": 0,
+      "receiver_port_rank": 1,
+      "births_after_contact": 0,
+      "active_qcliques_sequence": [
+        0
+      ]
+    },
+    {
+      "q": 5,
+      "k": 0,
+      "receiver_port_rank": 2,
+      "births_after_contact": 1,
+      "active_qcliques_sequence": [
+        1,
+        0
+      ]
+    },
+    {
+      "q": 5,
+      "k": 0,
+      "receiver_port_rank": 3,
+      "births_after_contact": 2,
+      "active_qcliques_sequence": [
+        1,
+        1,
+        0
+      ]
+    },
+    {
+      "q": 5,
+      "k": 1,
+      "receiver_port_rank": 1,
+      "births_after_contact": 0,
+      "active_qcliques_sequence": [
+        0
+      ]
+    },
+    {
+      "q": 5,
+      "k": 1,
+      "receiver_port_rank": 2,
+      "births_after_contact": 1,
+      "active_qcliques_sequence": [
+        1,
+        0
+      ]
+    },
+    {
+      "q": 5,
+      "k": 2,
+      "receiver_port_rank": 1,
+      "births_after_contact": 0,
+      "active_qcliques_sequence": [
+        0
+      ]
+    },
+    {
+      "q": 6,
+      "k": 0,
+      "receiver_port_rank": 1,
+      "births_after_contact": 0,
+      "active_qcliques_sequence": [
+        0
+      ]
+    },
+    {
+      "q": 6,
+      "k": 0,
+      "receiver_port_rank": 2,
+      "births_after_contact": 1,
+      "active_qcliques_sequence": [
+        1,
+        0
+      ]
+    },
+    {
+      "q": 6,
+      "k": 0,
+      "receiver_port_rank": 3,
+      "births_after_contact": 2,
+      "active_qcliques_sequence": [
+        1,
+        1,
+        0
+      ]
+    },
+    {
+      "q": 6,
+      "k": 0,
+      "receiver_port_rank": 4,
+      "births_after_contact": 3,
+      "active_qcliques_sequence": [
+        1,
+        1,
+        1,
+        0
+      ]
+    },
+    {
+      "q": 6,
+      "k": 1,
+      "receiver_port_rank": 1,
+      "births_after_contact": 0,
+      "active_qcliques_sequence": [
+        0
+      ]
+    }
+  ],
+  "last": [
+    {
+      "q": 17,
+      "k": 12,
+      "receiver_port_rank": 2,
+      "births_after_contact": 1,
+      "active_qcliques_sequence": [
+        1,
+        0
+      ]
+    },
+    {
+      "q": 17,
+      "k": 12,
+      "receiver_port_rank": 3,
+      "births_after_contact": 2,
+      "active_qcliques_sequence": [
+        1,
+        1,
+        0
+      ]
+    },
+    {
+      "q": 17,
+      "k": 13,
+      "receiver_port_rank": 1,
+      "births_after_contact": 0,
+      "active_qcliques_sequence": [
+        0
+      ]
+    },
+    {
+      "q": 17,
+      "k": 13,
+      "receiver_port_rank": 2,
+      "births_after_contact": 1,
+      "active_qcliques_sequence": [
+        1,
+        0
+      ]
+    },
+    {
+      "q": 17,
+      "k": 14,
+      "receiver_port_rank": 1,
+      "births_after_contact": 0,
+      "active_qcliques_sequence": [
+        0
+      ]
+    }
+  ]
+}
