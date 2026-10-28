@@ -1,0 +1,106 @@
+{
+  "local_T": [
+    2,
+    4,
+    8,
+    8,
+    8
+  ],
+  "local_TC": [
+    2,
+    4,
+    8,
+    8,
+    8
+  ],
+  "macro_T": [
+    2,
+    2,
+    2,
+    2,
+    2
+  ],
+  "macro_TC": [
+    2,
+    4,
+    8,
+    8,
+    8
+  ],
+  "gate_inverses": 32,
+  "physically_distinct_protocols": [
+    {
+      "source": [
+        0,
+        0
+      ],
+      "A_then_B": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "B_then_A": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "source": [
+        0,
+        1
+      ],
+      "A_then_B": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "B_then_A": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "source": [
+        1,
+        0
+      ],
+      "A_then_B": [
+        0,
+        0,
+        1,
+        0
+      ],
+      "B_then_A": [
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "source": [
+        1,
+        1
+      ],
+      "A_then_B": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "B_then_A": [
+        0,
+        0,
+        1,
+        0
+      ]
+    }
+  ],
+  "status": "REP/DER/DEM/NEG: not emergence of real physics"
+}
