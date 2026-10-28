@@ -1,0 +1,25 @@
+{
+  "positivity_open_interval": [
+    "-4/5",
+    "2/5"
+  ],
+  "Nphysical": 64,
+  "Mphysical": 104,
+  "orient_cycle_dimension": 41,
+  "signless_rate_kernel_dimension": 41,
+  "equal_all_microstate_exit_under_1dim_local_symmetric_clock_fixed_family": true,
+  "prepared_record_sensitivity": [
+    {
+      "initial_physical_archive": "blank",
+      "P0": "2188/13183",
+      "Pprime0": "-5543700/173791489",
+      "Pprime0_float": -0.03189857013078471
+    },
+    {
+      "initial_physical_archive": "triangle",
+      "P0": "19108/53523",
+      "Pprime0": "-14464600/318301281",
+      "Pprime0_float": -0.04544310960533018
+    }
+  ]
+}
