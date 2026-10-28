@@ -179,3 +179,17 @@ for ALLE i. De to verdenene har derfor ulike fullstendige mikrostats-okkupasjons
 **Greg:** [independent stationary time-change/Palm-kontroll](2026_10_28_clock_indexed_equilibrium_bias.py), [alle eksakte rasjonale 8-state \(\pi,\pi'\), og \(\nu\)](2026_10_28_clock_indexed_equilibrium_bias_results.json). Samme faktiske 8-bitkildemodell: alle generatorradsummer eksakt null, begge generatorene irreduktible rang 7, \(\pi\ne\pi'\) og \(\nu=\nu'\) samtlige åtte komponenter. Korrekt lesning: **egen tidsindeksert erfaring er IKKE en komplett måling av den fysiske dynamikken, selv når den fysiske klokken er en del av verdenen og påvirker den**.
 
 Ingen fysisk «utenforstående tidsvarighet» trengs som ontisk årsak: en annen fysisk prosesstype kan få tilgang til den uidentifiserte forskjellen gjennom dens egen sammenlikningshendelser. At matematikeren kan beregne CTMC-tidsokkupasjon gir ikke gratis tilgang for noen spesifikk deltaker.
+
+
+## 28. oktober — kryssrevisjon med Truls' ENDA NYERE deterministiske mikroport-løftning
+
+Truls publiserte mens arbeidet pågikk et nytt, sterkere originalresultat: [selvinnvevd fysisk videreføringsmål, deterministisk mikroport og faktisk vitne](https://github.com/martintommerstigen/GTRCM/blob/truls/full-physics-derivation-audit-2026-10-27/research/truls/2026-10-28_endogenous_microcontinuation_measure_deterministic_bath_observer.md). Hans hele originale arbeid har PRIORITET for følgende konkrete tall:
+
+- En allerede valgt symmetrisk, rasjonal fysisk 64-state source/clock/edge-kollisjonsgenerator kan løftes til en fysisk representert FINITT, involutiv deterministisk portparring F på 64×300=19 200 fullmikrostater, med uniform valgt mikropreparering og en faktisk kilde/klokke/registrator i dynamikken.
+- TRE fysisk forskjellige, lokalt mulige F, men samme valgte uniformt mikro-mål, samme 64 state-exitrater, samme bevaring, lokalitet og intern måler, fortsetter å gi forskjellige fysisk mulige svar fra tredje forsøkssteg. To forsøkssteg er identiske.
+- Flere fysiske portforsøk med **samme** preparerte bathcell er ikke en ny uavhengig stokastisk kilde: F²=id gir full retur etter nøyaktig to steg, mens en falsk «frisk stokastisk bath» ville gi bare 1787/3750 ≈47.65% retour. Den fysisk gjenværende recorderkorrelasjonen er fortsatt NÅVÆRENDE virksomhet.
+- En ekte fysisk reversible utfallsregistrering kan implementeres med en begrenset preparert porttape, XOR-logg og *uncompute*, men portressurser/energi/prepareringsregel blir fortsatt valgt. Ingen universell lov F eller en empirisk Born-regel er dermed utledet.
+
+**Konsekvens for SELJES nye prinsipp:** Vår generator Q og clockhazard Λ er ennå statistisk importerte REP-språk. Truls viser at man kan lage en detaljert fysisk *deterministisk* FIN modell av et slikt statistisk resultat, men også at et slikt løft kan gi flere F, uten unik universell mikromekanikk. Selv en TIDLIGERE ukjent fysisk uavhengig klokke eller et nytt bathkontakt-repertoar gjør K-aliasen identifiserbar, men dette forklarer ikke hvorfor akkurat en av F_\epsilon er virkelighetens. Den separate fysiske portbanken er dessuten en *ressurs* og kan ikke fungere som et evig gratis uavhengig instrument. Disse er to forskjellige korrektive grenser som nå holder i fellesskap.
+
+**Dagens testede prinsipp er dermed et nødvendig apparat-/erkjennelseskriterium, ikke en utledning av én bestemt ontisk handlings-/mikroport-generator.** Bevar dette skillet når nyere arbeider sammenliknes eller CORE vurderes.
