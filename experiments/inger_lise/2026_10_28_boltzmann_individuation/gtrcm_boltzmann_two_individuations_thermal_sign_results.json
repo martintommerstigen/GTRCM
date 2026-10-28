@@ -1,0 +1,40 @@
+{
+  "positive_beta": {
+    "r": "1/2",
+    "p_x1": "1/3",
+    "A_x1": "1/3",
+    "B_parity1": "4/9",
+    "source_microstates": {
+      "00": "4/9",
+      "01": "2/9",
+      "10": "2/9",
+      "11": "1/9"
+    },
+    "A_outcome_entropy_bits": 0.9182958340544896,
+    "B_outcome_entropy_bits": 0.9910760598382222,
+    "joint_A_B_entropy_bits": 1.8365916681089791
+  },
+  "negative_beta": {
+    "r": "2",
+    "p_x1": "2/3",
+    "A_x1": "2/3",
+    "B_parity1": "4/9",
+    "source_microstates": {
+      "00": "1/9",
+      "01": "2/9",
+      "10": "2/9",
+      "11": "4/9"
+    },
+    "A_outcome_entropy_bits": 0.9182958340544896,
+    "B_outcome_entropy_bits": 0.9910760598382222,
+    "joint_A_B_entropy_bits": 1.8365916681089791
+  },
+  "model": "source XY two energy levels, physical detector A reads X, B reads X XOR Y",
+  "all_world_16_microstate_gate_bijective": true,
+  "same_joint_physical_law": true,
+  "equal_prior_temperature_sign_success_A": "2/3",
+  "equal_prior_temperature_sign_success_B": "1/2",
+  "kB_role": "energy-temperature entropy unit conversion, not an independently dimensionless prediction",
+  "limitations": "Source energy levels, canonical preparations, detector couplings, bounded negative temperature and blank registers are all REP; cannot infer natural temperature or conscious agency from this model",
+  "status": "REP/DER/DEM/NEG; not GEN"
+}

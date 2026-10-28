@@ -1,0 +1,26 @@
+{
+  "status": "REP/DER/DEM/NEG, not GEN or empirically proven physics",
+  "canonical_assumptions": "two independent physical binary source differences, E=eps(x+y), defined canonical distributions exp(-beta E), prepared physical comparator bits",
+  "I_A_beta": "-eps**2*p*(p - 1)",
+  "I_B_beta": "-2*eps**2*p*(p - 1)*(2*p - 1)**2/(2*p**2 - 2*p + 1)",
+  "I_A_and_B_beta": "-2*eps**2*p*(p - 1)",
+  "exact_p_1_3": {
+    "I_A_over_eps2": "2/9",
+    "I_B_over_eps2": "4/45",
+    "I_AB_over_eps2": "4/9"
+  },
+  "at_beta0": {
+    "I_parity": "0",
+    "I_one_occupation": "eps^2/4"
+  },
+  "general_data_processing": "Var(E)=Var(E[E|Z])+E[Var(E|Z)]",
+  "microstates_and_all_physical_meter_states": 16,
+  "bruteforce_finite_tests": 405,
+  "observer_fisher_efficiency_crossover_p": [
+    "1/2 - sqrt(3)/6",
+    "sqrt(3)/6 + 1/2"
+  ],
+  "observer_fisher_efficiency_crossover_abs_beta_epsilon": "log(sqrt(3) + 2)",
+  "temperature_fisher": "I_f(T)=I_f(beta)/(k_B^2 T^4) under beta=1/(k_B T)",
+  "interpretation": "distinct physically implemented individuation maps of SAME canonical process; k_B common calibration not privileged observer nor autonomous physical actor"
+}
