@@ -18,6 +18,8 @@ Kildekonklusjoner må merkes ONT/DEF/REP/DER/DEM/GEN/NEG/OPEN. Ikke skriv til CO
 - [**Kaja, 24 separate branch-trær**](K_AJA_TREE_GROUP_0.md), [1](K_AJA_TREE_GROUP_1.md), [2](K_AJA_TREE_GROUP_2.md). Ingen antar at en Kaja-fil erstatter den foregående.
 - [**Vilde, 14 separate branch-trær**](VILDE_TREE_GROUP_0.md), [1](VILDE_TREE_GROUP_1.md).
 - [**Øvrige 47, inkludert GTRCM, RustWorld, Mina, Eira-arkivet, Bodil, Sigrid, Tirils RC1, Hedda, Iben, Ronja, Inger Lise, Selje, Truls, Tuva, Vanja, Svale**](OTHER_TREE_GROUP_0.md), [1](OTHER_TREE_GROUP_1.md), [2](OTHER_TREE_GROUP_2.md), [3](OTHER_TREE_GROUP_3.md), [4](OTHER_TREE_GROUP_4.md), [5](OTHER_TREE_GROUP_5.md).
+- [**RustWorld/525/RFP/Hugin: historiske kildevarianter vs faktisk testet lokal pilot**](TECHNOLOGY_SOURCE_MAP_2026-10-28.md).
+- [**Greg: Vildes og Kajas originalprogrammer faktisk gjenkjørt uendret**](INDEPENDENT_ORIGINAL_RERUNS_GREG_2026-10-28.md), med original kilde-SHA, eksakt output og egne begrensninger.
 
 Katalogen inspiserte **85/85** branch-trær på verifiserte commit-SHA, ingen manglende/dupliserte branch-heads eller rapportert tree-truncation. De representativt oppførte *filstiene* er ikke uttømmende. De **85 trærne er ikke 85 fullstendig nærstuderte teorier**. Ved neste økt oppdater ny snapshot og la gammel snapshot stå som historisk kilde. Ikke overfør nåværende branch-head til gamle sitater uten dokumentasjon.
 
