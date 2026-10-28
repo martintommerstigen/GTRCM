@@ -364,3 +364,72 @@ Den nye DER E ovenfor viser den tilstøtende andre faren:
 Selv riktig gauge-kvotient for ett apparatrepertoar kan bli
 ikke-kongruent når en ny fysisk måler med minne og virkning
 inngår i det som undersøkes.
+
+
+## En felles matematisk kandidat til krav på virkelig lov — to forskjellige kongruensporter
+
+Dette er min forsøk på å forbinde Truls' siste gauge-revisjon med
+egen DER E, uten å forveksle dem eller postulere ontiske «ting».
+
+**Port G — ren representasjonsinvarians.** Velg en allerede
+representert mengde fysiske lokale hendelser \(\mathcal X\),
+med faktisk antatt ratemål \(r(x)\). Hvis en finere
+\(\mathcal X'\) bare erstatter ett navn med flere *analytiske*
+undernavn, og \(f:\mathcal X'\to\mathcal X\) er ren
+ommerking/raffinering, må det videreføringsrelevante målet oppfylle
+
+\[
+\boxed{r(x)=\sum_{f(x')=x} r'(x').}
+\]
+
+Dette er standard mål-pushforward, ikke en ny lov. Å telle
+de nye navnene som nye likeviktede fysiske hendelser bryter
+porten. Truls demonstrerte dette eksakt i sin 28.10-revisjon.
+Men uoppdaget betyr ikke ontisk uvirksomt: Dette kravet gjelder
+bare *fysisk irrelevant* ommerking, ikke forskjeller som kan
+fortsette å virke gjennom nye prosesser.
+
+**Port K — virkelig dynamisk kvotientkongruens.** En
+representert full Markovgenerator \(Q(x,y)\) omfatter også
+kilden, målerens nåværende spor og andre fysiske deltakere.
+Et valgt operativt utsnitt \(\pi(x)\) kan bare følge én
+autonom tids-homogen makrolov for SAMTLIGE fysisk mulige
+fulltilstander i samme makroklasse dersom
+
+\[
+\boxed{
+\sum_{\pi(y)=v}Q(x,y)=
+\sum_{\pi(y)=v}Q(\tilde x,y)
+\quad\text{når }\pi(x)=\pi(\tilde x).
+}
+\]
+
+Dette er en standard nødvendig/tilstrekkelig betingelse for
+**sterk CTMC-lumpabilitet** (i endelig tilstandsrom).
+Dersom den feiler, kan den bortprojiserte deltakeren bære
+virksom forskjell for senere hendelser. Kvotienten kan fortsatt
+være nyttig for bestemte preparasjoner eller med hukommelseskjerne,
+men er IKKE en generell autonom fysisk lov.
+
+I Truls/Selje q2 er \(\pi(B,m)=B\) og
+\(Q((B,0),F)=b,\ Q((B,1),F)=\rho b\), så Port K feiler
+når \(\rho\ne1\), selv om eventetikettene ellers er like
+og alle matematiske dimensjoner stemmer. Port G sier
+ingenting som reparerer dette — den hindrer bare at rater
+endrer seg av *navn* uten fysisk virkning.
+
+**Port A — faktisk tilgang til forskjellen.** Selv om Port G
+og K holder for et valgt matematisk repertoar, følger det
+ikke at en gitt fysisk deltaker har ressurser til kontakt,
+referanse, lagring, komparator og respons. Truls' budbringer
+gir en konkret første-passasjebegrensning; Inger Lises
+megsk-eksperimenter viser at fysisk eksisterende korrelasjon
+ikke automatisk gir et tilgjengelig registreringsspor.
+
+Sammen gir G+K+A tre testbare **nødvendige revisjonsporter
+for en påstand om en intern observerbar fysisk lov**.
+De er IKKE tilstrekkelige for en unik sann ontisk mikrolov:
+forskjellige dynamikker kan oppfylle alle og fortsatt gi
+forskjellige tall, slik q2-ratene og q-generaliseringen viser.
+Dette er derfor en skarp forskningskontrakt, ikke den
+ferdige fullutledningen.
