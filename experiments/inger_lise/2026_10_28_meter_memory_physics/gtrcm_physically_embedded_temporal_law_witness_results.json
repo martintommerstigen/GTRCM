@@ -1,0 +1,48 @@
+{
+  "p": "17/50",
+  "uniform_homogeneous_full_joint_measure_invariant_both_laws": true,
+  "P_meter_flip_passive": 0,
+  "P_meter_flip_active": "17/50",
+  "meter_temporal_mi_passive": 1,
+  "meter_temporal_mi_active": 0.07518129502696991,
+  "same_single_time_marginals": true,
+  "full_four_register_512_worlds_bijective_both_laws": true,
+  "conditional_independent_probe_success": [
+    {
+      "probes": 1,
+      "optimal_equal_prior_success": 0.6699999999999999,
+      "number_of_prepared_temporal_bit_registers": 2
+    },
+    {
+      "probes": 2,
+      "optimal_equal_prior_success": 0.7822,
+      "number_of_prepared_temporal_bit_registers": 4
+    },
+    {
+      "probes": 3,
+      "optimal_equal_prior_success": 0.856252,
+      "number_of_prepared_temporal_bit_registers": 6
+    },
+    {
+      "probes": 4,
+      "optimal_equal_prior_success": 0.9051263199999999,
+      "number_of_prepared_temporal_bit_registers": 8
+    },
+    {
+      "probes": 5,
+      "optimal_equal_prior_success": 0.9373833711999999,
+      "number_of_prepared_temporal_bit_registers": 10
+    },
+    {
+      "probes": 10,
+      "optimal_equal_prior_success": 0.992158315595446,
+      "number_of_prepared_temporal_bit_registers": 20
+    },
+    {
+      "probes": 15,
+      "optimal_equal_prior_success": 0.9990179603169466,
+      "number_of_prepared_temporal_bit_registers": 30
+    }
+  ],
+  "status": "REP/DER/DEM; not GEN nor universal measurement law"
+}

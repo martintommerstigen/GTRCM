@@ -1,0 +1,225 @@
+{
+  "status": "independent REP/DER/DEM/NEG using Truls source original",
+  "source": "Truls Rolf 2026-10-28 moving_front_embodied_observer_information_horizon.md",
+  "physical_total_event_rate_pushforward_invariant": true,
+  "naive_gauge_refinement_inconsistent": true,
+  "physical_accessibility_depends_on_register_preparation": true,
+  "data": [
+    {
+      "q": 3,
+      "original_source_micro_rate": 6,
+      "label_factor": 2,
+      "correct_physical_probability_exact": "1/14",
+      "naive_equal_per_label_probability_exact": "1/26",
+      "correct_float": 0.07142857142857142,
+      "wrong_float": 0.038461538461538464
+    },
+    {
+      "q": 3,
+      "original_source_micro_rate": 6,
+      "label_factor": 3,
+      "correct_physical_probability_exact": "1/14",
+      "naive_equal_per_label_probability_exact": "1/38",
+      "correct_float": 0.07142857142857142,
+      "wrong_float": 0.02631578947368421
+    },
+    {
+      "q": 3,
+      "original_source_micro_rate": 6,
+      "label_factor": 5,
+      "correct_physical_probability_exact": "1/14",
+      "naive_equal_per_label_probability_exact": "1/62",
+      "correct_float": 0.07142857142857142,
+      "wrong_float": 0.016129032258064516
+    },
+    {
+      "q": 4,
+      "original_source_micro_rate": 24,
+      "label_factor": 2,
+      "correct_physical_probability_exact": "87/1300",
+      "naive_equal_per_label_probability_exact": "171/4900",
+      "correct_float": 0.06692307692307692,
+      "wrong_float": 0.03489795918367347
+    },
+    {
+      "q": 4,
+      "original_source_micro_rate": 24,
+      "label_factor": 3,
+      "correct_physical_probability_exact": "87/1300",
+      "naive_equal_per_label_probability_exact": "255/10804",
+      "correct_float": 0.06692307692307692,
+      "wrong_float": 0.023602369492780453
+    },
+    {
+      "q": 4,
+      "original_source_micro_rate": 24,
+      "label_factor": 5,
+      "correct_physical_probability_exact": "87/1300",
+      "naive_equal_per_label_probability_exact": "423/29524",
+      "correct_float": 0.06692307692307692,
+      "wrong_float": 0.014327326920471482
+    },
+    {
+      "q": 5,
+      "original_source_micro_rate": 120,
+      "label_factor": 2,
+      "correct_physical_probability_exact": "56976/1823107",
+      "naive_equal_per_label_probability_exact": "225546/14201407",
+      "correct_float": 0.03125214263342744,
+      "wrong_float": 0.015881947471824448
+    },
+    {
+      "q": 5,
+      "original_source_micro_rate": 120,
+      "label_factor": 3,
+      "correct_physical_probability_exact": "56976/1823107",
+      "naive_equal_per_label_probability_exact": "505716/47502907",
+      "correct_float": 0.03125214263342744,
+      "wrong_float": 0.010646001096311853
+    },
+    {
+      "q": 5,
+      "original_source_micro_rate": 120,
+      "label_factor": 5,
+      "correct_physical_probability_exact": "56976/1823107",
+      "naive_equal_per_label_probability_exact": "1400856/218347507",
+      "correct_float": 0.03125214263342744,
+      "wrong_float": 0.006415717858413652
+    },
+    {
+      "q": 6,
+      "original_source_micro_rate": 720,
+      "label_factor": 2,
+      "correct_physical_probability_exact": "5217660790/546485206757",
+      "naive_equal_per_label_probability_exact": "41585718310/8671497856637",
+      "correct_float": 0.009547670688037644,
+      "wrong_float": 0.004795678785548114
+    },
+    {
+      "q": 6,
+      "original_source_micro_rate": 720,
+      "label_factor": 3,
+      "correct_physical_probability_exact": "5217660790/546485206757",
+      "naive_equal_per_label_probability_exact": "140177068630/43777961981717",
+      "correct_float": 0.009547670688037644,
+      "wrong_float": 0.0032020007849735484
+    },
+    {
+      "q": 6,
+      "original_source_micro_rate": 720,
+      "label_factor": 5,
+      "correct_physical_probability_exact": "5217660790/546485206757",
+      "naive_equal_per_label_probability_exact": "648321231670/337044195185477",
+      "correct_float": 0.009547670688037644,
+      "wrong_float": 0.0019235496143561405
+    },
+    {
+      "q": 7,
+      "original_source_micro_rate": 5040,
+      "label_factor": 2,
+      "correct_physical_probability_exact": "4052237120339565/1865679639404153936",
+      "naive_equal_per_label_probability_exact": "64772115494432565/59583508027650918896",
+      "correct_float": 0.0021719897857885914,
+      "wrong_float": 0.0010870812686016031
+    },
+    {
+      "q": 7,
+      "original_source_micro_rate": 5040,
+      "label_factor": 3,
+      "correct_physical_probability_exact": "4052237120339565/1865679639404153936",
+      "naive_equal_per_label_probability_exact": "327801428918631165/452163253246814919056",
+      "correct_float": 0.0021719897857885914,
+      "wrong_float": 0.0007249625584671287
+    },
+    {
+      "q": 7,
+      "original_source_micro_rate": 5040,
+      "label_factor": 5,
+      "correct_physical_probability_exact": "4052237120339565/1865679639404153936",
+      "naive_equal_per_label_probability_exact": "2528669157913953165/5811781728616657120976",
+      "correct_float": 0.0021719897857885914,
+      "wrong_float": 0.0004350936211976145
+    },
+    {
+      "q": 8,
+      "original_source_micro_rate": 40320,
+      "label_factor": 2,
+      "correct_physical_probability_exact": "3926328835261428045681/9907573138830172210937582",
+      "naive_equal_per_label_probability_exact": "3894119570721343391260791/19649071123009204517845617842",
+      "correct_float": 0.00039629572048004337,
+      "wrong_float": 0.00019818339230098775
+    },
+    {
+      "q": 8,
+      "original_source_micro_rate": 40320,
+      "label_factor": 3,
+      "correct_physical_probability_exact": "3926328835261428045681/9907573138830172210937582",
+      "naive_equal_per_label_probability_exact": "29568949164655635097886271/223786524797106659268748970642",
+      "correct_float": 0.00039629572048004337,
+      "wrong_float": 0.0001321301592732805
+    },
+    {
+      "q": 8,
+      "original_source_micro_rate": 40320,
+      "label_factor": 5,
+      "correct_physical_probability_exact": "3926328835261428045681/9907573138830172210937582",
+      "naive_equal_per_label_probability_exact": "380238325387898558836487631/4796030221874639409687485724242",
+      "correct_float": 0.00039629572048004337,
+      "wrong_float": 7.928188685167909e-05
+    },
+    {
+      "q": 9,
+      "original_source_micro_rate": 362880,
+      "label_factor": 2,
+      "correct_physical_probability_exact": "3587148877590058413716819025981628/59192631562328189715655810811241984869",
+      "naive_equal_per_label_probability_exact": "32795626399088715132411231133021924/1082311694545797995483893824454665983747",
+      "correct_float": 6.0601273890195115e-05,
+      "wrong_float": 3.03014617363547e-05
+    },
+    {
+      "q": 9,
+      "original_source_micro_rate": 362880,
+      "label_factor": 3,
+      "correct_physical_probability_exact": "3587148877590058413716819025981628/59192631562328189715655810811241984869",
+      "naive_equal_per_label_probability_exact": "2614907854896233000750517159651326908/129443464719542998800774710137024397563589",
+      "correct_float": 6.0601273890195115e-05,
+      "wrong_float": 2.020115778391585e-05
+    },
+    {
+      "q": 9,
+      "original_source_micro_rate": 362880,
+      "label_factor": 5,
+      "correct_physical_probability_exact": "3587148877590058413716819025981628/59192631562328189715655810811241984869",
+      "naive_equal_per_label_probability_exact": "56046020235263306691857193837519910588/4623960501808036015081774777001001185270309",
+      "correct_float": 6.0601273890195115e-05,
+      "wrong_float": 1.2120782652306068e-05
+    },
+    {
+      "q": 10,
+      "original_source_micro_rate": 3628800,
+      "label_factor": 2,
+      "correct_physical_probability_exact": "34323157576992937902937411671881877378714030324/4295501573918746476153071291592548874982361083351433",
+      "naive_equal_per_label_probability_exact": "4393341161876584298395897615564738994370519774324/1099638705914673875279924797507035966884664768098093033",
+      "correct_float": 7.990488883858152e-06,
+      "wrong_float": 3.995258750211257e-06
+    },
+    {
+      "q": 10,
+      "original_source_micro_rate": 3628800,
+      "label_factor": 3,
+      "correct_physical_probability_exact": "34323157576992937902937411671881877378714030324/4295501573918746476153071291592548874982361083351433",
+      "naive_equal_per_label_probability_exact": "10723460210108297684326771593148072099462133908332/4026064923130196371793344824091482194187154782325193519",
+      "correct_float": 7.990488883858152e-06,
+      "wrong_float": 2.6635090131062742e-06
+    },
+    {
+      "q": 10,
+      "original_source_micro_rate": 3628800,
+      "label_factor": 5,
+      "correct_physical_probability_exact": "34323157576992937902937411671881877378714030324/4295501573918746476153071291592548874982361083351433",
+      "naive_equal_per_label_probability_exact": "2681474217003264630077023962735151327574563688046324/1677906628025417697622640864160641082682402442881051437833",
+      "correct_float": 7.990488883858152e-06,
+      "wrong_float": 1.5981069340901634e-06
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "status": "REP/DER/DEM no empirical physical observation",
+  "setup": "40 independent seed-paired GPU simulations; fixed omega from previously exact J eigenvectors, no omega fit",
+  "amp": ".04",
+  "p0": ".34",
+  "W": 1024,
+  "H": 1024,
+  "snap": 4,
+  "steps": 1200,
+  "summary": {
+    "8": {
+      "n": 20,
+      "observed_gamma_passive_mean": 0.0002271022323421952,
+      "observed_gamma_active_mean": 0.00025208606433171183,
+      "paired_diff_mean": 2.4983831989516646e-05,
+      "paired_diff_95CI": [
+        2.084676669306565e-05,
+        2.9120897285967643e-05
+      ],
+      "paired_percent_mean": 11.055673429255844,
+      "paired_percent_95CI": [
+        9.144814030404405,
+        12.966532828107283
+      ],
+      "no_fit_projected_percent_increase": 9.813169251271493,
+      "positive_paired_cases": 20,
+      "passive_gamma_ratio_to_projected": 1.1822145474062604,
+      "active_gamma_ratio_to_projected": 1.1950038603067639,
+      "mean_fit_rmse": 0.0022946504946026484
+    },
+    "16": {
+      "n": 20,
+      "observed_gamma_passive_mean": 0.0008655172160652721,
+      "observed_gamma_active_mean": 0.0009615672707515887,
+      "paired_diff_mean": 9.605005468631665e-05,
+      "paired_diff_95CI": [
+        8.734473310191604e-05,
+        0.00010475537627071726
+      ],
+      "paired_percent_mean": 11.114167418073382,
+      "paired_percent_95CI": [
+        10.07431746115741,
+        12.154017374989355
+      ],
+      "no_fit_projected_percent_increase": 9.65299536954609,
+      "positive_paired_cases": 20,
+      "passive_gamma_ratio_to_projected": 1.1248210992555563,
+      "active_gamma_ratio_to_projected": 1.139637985217848,
+      "mean_fit_rmse": 0.009231761492388855
+    }
+  },
+  "sources": "same 7bit active C0/C1 and passive C0, separately verified exact micro reversal every run"
+}

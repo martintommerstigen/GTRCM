@@ -1,0 +1,99 @@
+{
+  "shell_tests": [
+    {
+      "local_battery_plus_meter_energy_shell": 0,
+      "worlds": 64,
+      "exact_energy_and_number_conserved": true,
+      "bijective_and_invertible": true,
+      "physical_sensor_active": false
+    },
+    {
+      "local_battery_plus_meter_energy_shell": 1,
+      "worlds": 128,
+      "exact_energy_and_number_conserved": true,
+      "bijective_and_invertible": true,
+      "physical_sensor_active": true
+    },
+    {
+      "local_battery_plus_meter_energy_shell": 2,
+      "worlds": 128,
+      "exact_energy_and_number_conserved": true,
+      "bijective_and_invertible": true,
+      "physical_sensor_active": true
+    },
+    {
+      "local_battery_plus_meter_energy_shell": 3,
+      "worlds": 128,
+      "exact_energy_and_number_conserved": true,
+      "bijective_and_invertible": true,
+      "physical_sensor_active": true
+    },
+    {
+      "local_battery_plus_meter_energy_shell": 4,
+      "worlds": 128,
+      "exact_energy_and_number_conserved": true,
+      "bijective_and_invertible": true,
+      "physical_sensor_active": true
+    },
+    {
+      "local_battery_plus_meter_energy_shell": 5,
+      "worlds": 128,
+      "exact_energy_and_number_conserved": true,
+      "bijective_and_invertible": true,
+      "physical_sensor_active": true
+    },
+    {
+      "local_battery_plus_meter_energy_shell": 6,
+      "worlds": 128,
+      "exact_energy_and_number_conserved": true,
+      "bijective_and_invertible": true,
+      "physical_sensor_active": true
+    },
+    {
+      "local_battery_plus_meter_energy_shell": 7,
+      "worlds": 128,
+      "exact_energy_and_number_conserved": true,
+      "bijective_and_invertible": true,
+      "physical_sensor_active": true
+    },
+    {
+      "local_battery_plus_meter_energy_shell": 8,
+      "worlds": 128,
+      "exact_energy_and_number_conserved": true,
+      "bijective_and_invertible": true,
+      "physical_sensor_active": true
+    },
+    {
+      "local_battery_plus_meter_energy_shell": 9,
+      "worlds": 128,
+      "exact_energy_and_number_conserved": true,
+      "bijective_and_invertible": true,
+      "physical_sensor_active": true
+    },
+    {
+      "local_battery_plus_meter_energy_shell": 10,
+      "worlds": 128,
+      "exact_energy_and_number_conserved": true,
+      "bijective_and_invertible": true,
+      "physical_sensor_active": true
+    },
+    {
+      "local_battery_plus_meter_energy_shell": 11,
+      "worlds": 128,
+      "exact_energy_and_number_conserved": true,
+      "bijective_and_invertible": true,
+      "physical_sensor_active": true
+    },
+    {
+      "local_battery_plus_meter_energy_shell": 12,
+      "worlds": 128,
+      "exact_energy_and_number_conserved": true,
+      "bijective_and_invertible": true,
+      "physical_sensor_active": true
+    }
+  ],
+  "local_claim": "total H=N+m+r conserved under local chosen gate",
+  "field_transport_physics": "global H conserved if directed streaming preserves total N and battery/meter stay at site",
+  "limitations": "a battery and its energy units are selected REP; no meter reset heat theorem, no generated matter or spacetime",
+  "status": "REP/DER/DEM/NEG"
+}
