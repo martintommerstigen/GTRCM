@@ -1,0 +1,128 @@
+{
+  "models": [
+    {
+      "n": 3,
+      "tested_context_pairs": 3,
+      "marginal_TV": "0",
+      "prepared_reference_joint_TV": "1"
+    },
+    {
+      "n": 4,
+      "tested_context_pairs": 4,
+      "marginal_TV": "0",
+      "prepared_reference_joint_TV": "1"
+    },
+    {
+      "n": 5,
+      "tested_context_pairs": 5,
+      "marginal_TV": "0",
+      "prepared_reference_joint_TV": "1"
+    },
+    {
+      "n": 6,
+      "tested_context_pairs": 6,
+      "marginal_TV": "0",
+      "prepared_reference_joint_TV": "1"
+    },
+    {
+      "n": 7,
+      "tested_context_pairs": 7,
+      "marginal_TV": "0",
+      "prepared_reference_joint_TV": "1"
+    },
+    {
+      "n": 8,
+      "tested_context_pairs": 8,
+      "marginal_TV": "0",
+      "prepared_reference_joint_TV": "1"
+    },
+    {
+      "n": 9,
+      "tested_context_pairs": 9,
+      "marginal_TV": "0",
+      "prepared_reference_joint_TV": "1"
+    },
+    {
+      "n": 10,
+      "tested_context_pairs": 10,
+      "marginal_TV": "0",
+      "prepared_reference_joint_TV": "1"
+    },
+    {
+      "n": 11,
+      "tested_context_pairs": 11,
+      "marginal_TV": "0",
+      "prepared_reference_joint_TV": "1"
+    },
+    {
+      "n": 12,
+      "tested_context_pairs": 12,
+      "marginal_TV": "0",
+      "prepared_reference_joint_TV": "1"
+    },
+    {
+      "n": 13,
+      "tested_context_pairs": 13,
+      "marginal_TV": "0",
+      "prepared_reference_joint_TV": "1"
+    },
+    {
+      "n": 14,
+      "tested_context_pairs": 14,
+      "marginal_TV": "0",
+      "prepared_reference_joint_TV": "1"
+    },
+    {
+      "n": 15,
+      "tested_context_pairs": 15,
+      "marginal_TV": "0",
+      "prepared_reference_joint_TV": "1"
+    },
+    {
+      "n": 16,
+      "tested_context_pairs": 16,
+      "marginal_TV": "0",
+      "prepared_reference_joint_TV": "1"
+    },
+    {
+      "n": 17,
+      "tested_context_pairs": 17,
+      "marginal_TV": "0",
+      "prepared_reference_joint_TV": "1"
+    },
+    {
+      "n": 18,
+      "tested_context_pairs": 18,
+      "marginal_TV": "0",
+      "prepared_reference_joint_TV": "1"
+    },
+    {
+      "n": 19,
+      "tested_context_pairs": 19,
+      "marginal_TV": "0",
+      "prepared_reference_joint_TV": "1"
+    },
+    {
+      "n": 20,
+      "tested_context_pairs": 20,
+      "marginal_TV": "0",
+      "prepared_reference_joint_TV": "1"
+    },
+    {
+      "n": 21,
+      "tested_context_pairs": 21,
+      "marginal_TV": "0",
+      "prepared_reference_joint_TV": "1"
+    },
+    {
+      "n": 22,
+      "tested_context_pairs": 22,
+      "marginal_TV": "0",
+      "prepared_reference_joint_TV": "1"
+    }
+  ],
+  "pairs_checked": 250,
+  "physical_reference": "meter-preparation record of source r, requiring a real preparation/gate",
+  "conclusion": "equal coarse local marginals do not imply equality after a physically realizable additional reference probe",
+  "warning": "not a proof of quantum contextuality or Born; tests assume actual accessible calibration reference"
+}
