@@ -1,0 +1,141 @@
+{
+  "connected_graphs_checked": 770,
+  "additional_random_six_graphs": 300,
+  "by_n": {
+    "3": 4,
+    "4": 38,
+    "5": 728,
+    "6": 300
+  },
+  "min_fvs_distribution": {
+    "3": {
+      "0": 3,
+      "1": 1
+    },
+    "4": {
+      "0": 16,
+      "1": 21,
+      "2": 1
+    },
+    "5": {
+      "0": 125,
+      "1": 497,
+      "2": 105,
+      "3": 1
+    }
+  },
+  "path_cases": [
+    {
+      "q": 2,
+      "n": 6,
+      "cycle_rank": 4,
+      "frontline_observed_vertices": 4,
+      "hidden_current_cycle_bits": 0
+    },
+    {
+      "q": 2,
+      "n": 40,
+      "cycle_rank": 38,
+      "frontline_observed_vertices": 4,
+      "hidden_current_cycle_bits": 34
+    },
+    {
+      "q": 2,
+      "n": 100,
+      "cycle_rank": 98,
+      "frontline_observed_vertices": 4,
+      "hidden_current_cycle_bits": 94
+    },
+    {
+      "q": 2,
+      "n": 200,
+      "cycle_rank": 198,
+      "frontline_observed_vertices": 4,
+      "hidden_current_cycle_bits": 194
+    },
+    {
+      "q": 3,
+      "n": 8,
+      "cycle_rank": 11,
+      "frontline_observed_vertices": 6,
+      "hidden_current_cycle_bits": 0
+    },
+    {
+      "q": 3,
+      "n": 40,
+      "cycle_rank": 75,
+      "frontline_observed_vertices": 6,
+      "hidden_current_cycle_bits": 63
+    },
+    {
+      "q": 3,
+      "n": 100,
+      "cycle_rank": 195,
+      "frontline_observed_vertices": 6,
+      "hidden_current_cycle_bits": 183
+    },
+    {
+      "q": 3,
+      "n": 200,
+      "cycle_rank": 395,
+      "frontline_observed_vertices": 6,
+      "hidden_current_cycle_bits": 383
+    },
+    {
+      "q": 4,
+      "n": 10,
+      "cycle_rank": 21,
+      "frontline_observed_vertices": 8,
+      "hidden_current_cycle_bits": 0
+    },
+    {
+      "q": 4,
+      "n": 40,
+      "cycle_rank": 111,
+      "frontline_observed_vertices": 8,
+      "hidden_current_cycle_bits": 87
+    },
+    {
+      "q": 4,
+      "n": 100,
+      "cycle_rank": 291,
+      "frontline_observed_vertices": 8,
+      "hidden_current_cycle_bits": 267
+    },
+    {
+      "q": 4,
+      "n": 200,
+      "cycle_rank": 591,
+      "frontline_observed_vertices": 8,
+      "hidden_current_cycle_bits": 567
+    },
+    {
+      "q": 5,
+      "n": 12,
+      "cycle_rank": 34,
+      "frontline_observed_vertices": 10,
+      "hidden_current_cycle_bits": 0
+    },
+    {
+      "q": 5,
+      "n": 40,
+      "cycle_rank": 146,
+      "frontline_observed_vertices": 10,
+      "hidden_current_cycle_bits": 106
+    },
+    {
+      "q": 5,
+      "n": 100,
+      "cycle_rank": 386,
+      "frontline_observed_vertices": 10,
+      "hidden_current_cycle_bits": 346
+    },
+    {
+      "q": 5,
+      "n": 200,
+      "cycle_rank": 786,
+      "frontline_observed_vertices": 10,
+      "hidden_current_cycle_bits": 746
+    }
+  ]
+}
