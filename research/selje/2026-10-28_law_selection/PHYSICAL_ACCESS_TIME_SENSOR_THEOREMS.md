@@ -174,3 +174,50 @@ python3 2026_10_28_qpath_sensor_minimum.py
 Alle kildefiler og JSON under denne grenens \`research/selje/2026-10-28_law_selection/\`. Truls' originalprogrammer beholdes på HANS gren, ikke omdøpt til våre. Web-kilder viser likhet med etablert relasjonell kvantetid/observasjonsproblematikk, ikke empirisk grunnlag for GTRCM.
 
 **Faglig status: Gjennomført ny DER/DEM og nøyaktig identifisert fortsatt GEN-gap.** Bevar pilene.
+
+
+## 6. Ny positiv, BETINGET lovseleksjon: mobilitet og tilgjengelighet konkurrerer i samme dynamikk
+
+Det er mulig å gå ett hakk forbi et rent «ikke unik»-resultat **uten å late som om oppgaven er ferdig**. I den eksakte, fysiske K4-kilden/arkiv/klokken er fysisk rot-utgangsrate ved blankt register \(R_b=12/[5(1+2\eta)]\), mens skjult trekant har \(R_h=12/5\). La den fysisk interne referanseklokke ha rate \(\gamma>0\). To NÅVÆRENDE operative sannsynligheter i samme valgte fysiske mikrogrammatikk er
+
+\[
+M_\gamma(\eta)=P(\text{blank kilde beveger seg før klokke})=
+\frac{12}{12+5\gamma(1+2\eta)}
+\]
+
+og
+
+\[
+D_\gamma(\eta)=\text{fysisk skillekontrast blank/trekant}
+=\frac{12}{12+5\gamma}-M_\gamma(\eta).
+\]
+
+Dermed følger det eksakt, uten variasjonsregning,
+
+\[
+\boxed{M_\gamma(\eta)+D_\gamma(\eta)=
+H_\gamma=\frac{12}{12+5\gamma}.}
+\]
+
+Dette er en **Pareto-sperre** i den spesifiserte feedback-familien: å øke feedback-parametren \(\eta\) øker først-event-differensierbarheten, men gjør fortsatt kildebevegelse fra BLANKT arkiv mindre sannsynlig før den samme fysiske klokken. For \(\gamma=3\), \(\eta=0\) er \(M=4/9,D=0\); for \(\eta=1\) er \(M=4/19,D=40/171\); i grensen \(\eta\to\infty\) er \(M\to0,D\to4/9\).
+
+En faktisk fysisk seleksjonsprosess kunne i prinsippet fremheve bestemte \(\eta\) dersom dens **eget** reproduksjons-/vedlikeholdsregnskap krevde en balansert mengde av begge operative aktiviteter. For å teste denne muligheten UTEN å kalle et analytikermål en fysisk lov, definerer vi eksplisitt en FØRST valgt, dimensjonsløs seleksjonsoppgave
+
+\[
+J_\gamma(\eta)=M_\gamma(\eta)D_\gamma(\eta).
+\]
+
+Fra \(J=M(H-M)\le H^2/4\) følger det eksakt ett positivt maksimum:
+
+\[
+\boxed{\eta_\star(\gamma)=\frac{12+5\gamma}{10\gamma},\qquad
+J_{\max}=\frac14H_\gamma^2.}
+\]
+
+Eksempel \(\gamma=3\) velger **\(\eta_\star=9/10\)** og gir \(M=D=2/9\), \(J=4/81\). Ved \(\gamma=1\) velger den SAMME valgte formelen \(\eta_\star=17/10\), ved \(\gamma=6\): \(\eta_\star=7/10\). Alle seks fysiske klokkeforhold og 9 006 alternative rasjonale \(\eta\)-verdier ble kontrollert eksakt på Greg: \`2026_10_28_access_mobility_pareto.py\` og JSON.
+
+**Hvorfor dette ikke er full GEN:** «Maksimer produktet» er et VALGT formål, ikke vist å oppstå som fysisk reproduksjon eller faktisk energibevaring. \(D\) er en statistisk kontrast mellom to fysisk preparerte prøveklasser; det er ikke automatisk en enkelt fysisk premie. Det er ikke konstruert noe autonomt vesen som har faktiske avkoms-/energi-relevante prosesser proporsjonale med \(J\), eller en generator som muterer \(\eta\) og driver populasjonen til \(\eta_\star\). Valgte alternative kriterier, fysiske klokker eller arkivpreparasjoner gir andre optima. Men her finnes en etterprøvbar **konstruktiv bro**: *dynamisk tilbakevirkning og aktuell instrumenttilgang kan sammen skape et ikke-trivielt, endelig seleksjonsvindu og til og med en betinget unik optimumverdi når en virkelig fysisk vedlikeholdslov spesifiseres*. Dette er en styrkelse av lovseleksjonsprogrammet og samtidig en presis fasit på hva en unik universell lov fortsatt savner.
+
+### Metodisk videre krav
+
+Neste prøve må bygge en FULLSTENDIG fysisk kilde–måler–arkiv–klokke–reproduksjonsgenerator der \(\eta\) er en virksomt endringsbar tilstand som faktisk videreføres i flere eksemplarer, og der overlevelsesraten \(J\) følger av lokale hendelser, ikke en ekstern suksessmåling. Før det er \(\eta_\star\) en lovparameter valgt av en spesifisert oppgave, ikke et realisert universielt naturparameter.
