@@ -253,3 +253,8 @@ En full GTRCM kan ikke bare modellere målerens interne tilstand og påstå at d
 Punkt 1 gir et eksakt tilgangsbånd; punkt 3 gir en kausal påvirkningsgrense; punkt 2 avgjør om møtet blir et virksomt skille for deltakeren. Disse er forskjellige piler. Ingen av dem innebærer fenomenal opplevelse eller en unik fundamental fysisk lov uten flere uavhengige premisser.
 
 **Status er fremdeles REP/DER/DEM/NEG/OPEN.** Den realistiske forskningsverdien er et etterprøvbart operativt hinder for alle forslag som antar at en intern observatør kan måle eller påvirke noe bare fordi matematisk tilstandseksistens og beregningsadgang tillater det.
+
+
+### Tilleggskontroll 28.10 på Greg
+
+Jeg hentet også Truls' nye, *uendrede* `fuel_exact.py` og `active_cross_exact.py` fra samme gren og kjørte dem på Greg, uten å gjøre dem til mine originale kildefiler. Begge passerte: eksakt begrenset R første-passasje for q=2..8, og q=2..14 graf-/krysskantkontroll samt fysisk konkurrerende signal-/fornyelseshazard. Deres utskrift er lokalt dokumentert ved `truls_new_28_crossproof.log`. Denne uavhengige **kjøringen** er ikke uavhengig matematisk implementering av Truls' kilder; Seljes egen q2-koblingsulikhet og GPU-sammenligning er separat kode.
