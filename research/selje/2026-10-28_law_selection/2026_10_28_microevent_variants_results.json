@@ -1,0 +1,49 @@
+{
+  "status": [
+    "REP",
+    "DER",
+    "DEM",
+    "NEG",
+    "OPEN"
+  ],
+  "theorem": "16 distinct Boolean local witness updates generate 16 reversible equivariant excitation-conserving source+observer microevent laws on same state space; 14 source-sensitive.",
+  "specified_inputs": [
+    "cycle graph",
+    "oriented active incidence",
+    "source binary registers",
+    "physical observer registers",
+    "chosen SWAP and witness XOR"
+  ],
+  "physical_rule": "Witness-controlled source SWAP on next actual contact; then current witness XOR f(post-swap source endpoint bits) where f ranges over 16 Boolean maps; contact advances.",
+  "all_fullstate_inverses": 202752,
+  "full_dihedral_equivariance_checks": 299008,
+  "records": [
+    {
+      "cycle_vertices": 3,
+      "full_states": 384,
+      "admissible_laws": 16,
+      "two_way_coupled_nonconstant_witness_laws": 14
+    },
+    {
+      "cycle_vertices": 4,
+      "full_states": 2048,
+      "admissible_laws": 16,
+      "two_way_coupled_nonconstant_witness_laws": 14
+    },
+    {
+      "cycle_vertices": 5,
+      "full_states": 10240,
+      "admissible_laws": 16,
+      "two_way_coupled_nonconstant_witness_laws": 14
+    }
+  ],
+  "negative": "Locality, conserved source sum, invertibility, symmetry and two-way observer participation do not pick one source-witness function f.",
+  "open": [
+    "graph, bits and physically active edge origin",
+    "F-selection",
+    "quantum nonlocal Bell correlations",
+    "Lorentz/GR",
+    "actual local clock",
+    "Standard Model"
+  ]
+}
