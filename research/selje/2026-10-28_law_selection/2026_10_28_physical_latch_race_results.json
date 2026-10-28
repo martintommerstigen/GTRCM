@@ -1,0 +1,41 @@
+{
+  "status": [
+    "REP",
+    "DER",
+    "DEM",
+    "NEG",
+    "OPEN"
+  ],
+  "physical_state": "(x,m,k,w): four source positions, internal meter and clock bits, prepared 3-state physical winner register",
+  "physical_gate": "Only first clock or meter event latches winner; after latch source continues but recording cannot be overwritten",
+  "difference_from_original": "Original equilibrium source-meter generator was detailed balanced; physically latched intervention changes full dynamics, so detailed balance not claimed DURING probe.",
+  "direct_reproduction_of_previous_first_passage_formula": true,
+  "factors_not_derived": "physical latch capacity, prep, energy, accessibility, dynamical hazards, actual agency",
+  "checks": [
+    {
+      "z": "1/4",
+      "exact_physical_latch_probability": "24375/35809",
+      "decimal": 0.6806947973973023
+    },
+    {
+      "z": "1",
+      "exact_physical_latch_probability": "1758/2605",
+      "decimal": 0.6748560460652591
+    },
+    {
+      "z": "2",
+      "exact_physical_latch_probability": "76/115",
+      "decimal": 0.6608695652173913
+    },
+    {
+      "z": "3",
+      "exact_physical_latch_probability": "1608/2533",
+      "decimal": 0.6348203711014607
+    },
+    {
+      "z": "15/4",
+      "exact_physical_latch_probability": "20175/33793",
+      "decimal": 0.5970171337259196
+    }
+  ]
+}
