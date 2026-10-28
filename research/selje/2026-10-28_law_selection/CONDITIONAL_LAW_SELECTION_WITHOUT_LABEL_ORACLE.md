@@ -113,7 +113,7 @@ Dette er standard populasjonsseleksjon etter at en spesifisert lokal hendelsesre
 
 **Greg DEM:**
 - \`2026_10_28_physical_self_selection_toy.py\`, JSON, eksakt rational/mikrostate-telling over 61×65 536 lokale sammenkoblede 2-badmuligheter; seks klokkeforhold og 9 006 alternative \(\eta\)-prøver i foreldrenotatet.
-- \`2026_10_28_physical_self_selection_gpu.py\`, JSON, **11 010 048** uavhengige JAX/CUDA kildetreff med fysisk valgt felles U for B+H og uavhengig V for B2, syv \(\eta\)-forhold og seks seeds. Åtte(?) hendelseskanaler ble IKKE generert ontisk; de valgte gates bevarer kildeprioritetens utfallsregnskap. Alle statistiske kontrollasserts PASS. Beskrivelsen av GPU-testen bruker 7×6=42 ensembler, ikke «uavhengige teorier».
+- \`2026_10_28_physical_self_selection_gpu.py\`, JSON, **11 010 048** uavhengige JAX/CUDA kildetreff med fysisk valgt felles U for B+H og uavhengig V for B2, syv \(\eta\)-forhold og seks seeds. Kilde-/klokkehendelsene og sammenstillingsportene er fortsatt valgte mikromekanismer, ikke ontisk genererte kanaler. Alle statistiske kontrollasserts PASS. Beskrivelsen av GPU-testen bruker 7×6=42 ensembler, ikke «uavhengige teorier».
 
 ## 4. Den avgjørende NEG-kontrollen: annen fysisk gate selekterer annen lov
 
