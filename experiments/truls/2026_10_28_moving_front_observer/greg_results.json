@@ -1,0 +1,110 @@
+[
+  {
+    "name": "uniform_fuel",
+    "q": 2,
+    "lambda": 1,
+    "mu": 1,
+    "rho": 1,
+    "d": 8,
+    "fuel": 4,
+    "trials": 100000,
+    "hits": 1272,
+    "p": 0.01272
+  },
+  {
+    "name": "port_fuel",
+    "q": 2,
+    "lambda": 2,
+    "mu": 1,
+    "rho": 1,
+    "d": 8,
+    "fuel": 4,
+    "trials": 100000,
+    "hits": 408,
+    "p": 0.00408
+  },
+  {
+    "name": "uniform_fuel",
+    "q": 3,
+    "lambda": 1,
+    "mu": 1,
+    "rho": 1,
+    "d": 12,
+    "fuel": 4,
+    "trials": 100000,
+    "hits": 1269,
+    "p": 0.01269
+  },
+  {
+    "name": "port_fuel",
+    "q": 3,
+    "lambda": 6,
+    "mu": 1,
+    "rho": 1,
+    "d": 12,
+    "fuel": 4,
+    "trials": 100000,
+    "hits": 24,
+    "p": 0.00024
+  },
+  {
+    "name": "port_fuel",
+    "q": 4,
+    "lambda": 24,
+    "mu": 1,
+    "rho": 1,
+    "d": 16,
+    "fuel": 4,
+    "trials": 120000,
+    "hits": 0,
+    "p": 0.0
+  },
+  {
+    "name": "port_no_fuel",
+    "q": 3,
+    "lambda": 6,
+    "mu": 1,
+    "rho": 1,
+    "d": 12,
+    "fuel": null,
+    "trials": 100000,
+    "hits": 193,
+    "p": 0.00193
+  },
+  {
+    "name": "port_no_fuel",
+    "q": 4,
+    "lambda": 24,
+    "mu": 1,
+    "rho": 1,
+    "d": 16,
+    "fuel": null,
+    "trials": 150000,
+    "hits": 2,
+    "p": 1.3333333333333333e-05
+  },
+  {
+    "name": "port_shared_rate",
+    "q": 3,
+    "lambda": 6,
+    "mu": 6,
+    "rho": 1,
+    "d": 12,
+    "fuel": null,
+    "trials": 100000,
+    "hits": 40730,
+    "p": 0.4073
+  },
+  {
+    "name": "port_shared_rate",
+    "q": 4,
+    "lambda": 24,
+    "mu": 24,
+    "rho": 1,
+    "d": 16,
+    "fuel": null,
+    "trials": 100000,
+    "hits": 79516,
+    "p": 0.79516
+  }
+]
