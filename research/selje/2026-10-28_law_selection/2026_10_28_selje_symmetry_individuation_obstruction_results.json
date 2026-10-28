@@ -1,0 +1,164 @@
+{
+  "status": [
+    "REP",
+    "DER",
+    "DEM",
+    "NEG",
+    "OPEN"
+  ],
+  "theorem": "If F is G-equivariant on full actual physical states, Stab_G(s) ⊆ Stab_G(F(s)); if F is bijective and G-equivariant, Stab_G(s)=Stab_G(F(s)). Therefore no exactly symmetric full configuration can deterministically evolve into a configuration breaking that same exact symmetry under an equivariant reversible microevent law.",
+  "proof": "If gs=s, then gF(s)=F(gs)=F(s); for bijective F use equivariance of inverse to obtain reverse inclusion.",
+  "individuation_implication": "Every spontaneous localized physical distinguishing mark under an equivariant deterministic global evolution must already be grounded in a physical difference outside a TOO COARSE initial description (including initial directional contact/bath/environment), or one must posit a different physical microevent principle (genuine stochasticity, external symmetry-breaking boundary, etc.).",
+  "connected_to": "Martins no-ontic-nothing, physically real difference distinct from participant accessible distinction, and Truls' deterministic microport bath. Does NOT assert any ontological first event.",
+  "registered_actual_models": "Two involutive reversible local CNOT directions on source+physical witness at each graph site; one irreversible erasure map",
+  "finite_checks": {
+    "3": {
+      "states_checked": 64,
+      "erasure_increases_stabilizer_count": 36,
+      "fully_dihedral_symmetric_worlds": 4
+    },
+    "4": {
+      "states_checked": 256,
+      "erasure_increases_stabilizer_count": 164,
+      "fully_dihedral_symmetric_worlds": 4
+    },
+    "5": {
+      "states_checked": 1024,
+      "erasure_increases_stabilizer_count": 780,
+      "fully_dihedral_symmetric_worlds": 4
+    },
+    "6": {
+      "states_checked": 4096,
+      "erasure_increases_stabilizer_count": 2716,
+      "fully_dihedral_symmetric_worlds": 4
+    }
+  },
+  "total_full_world_states_checked": 5440,
+  "total_erasure_symmetry_increases": 3696,
+  "example_symmetry_increase": [
+    {
+      "n": 3,
+      "before": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "after": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "symmetry_before": 2,
+      "symmetry_after": 6
+    },
+    {
+      "n": 3,
+      "before": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ]
+      ],
+      "after": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "symmetry_before": 2,
+      "symmetry_after": 6
+    },
+    {
+      "n": 3,
+      "before": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          1
+        ]
+      ],
+      "after": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "symmetry_before": 2,
+      "symmetry_after": 6
+    },
+    {
+      "n": 3,
+      "before": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ]
+      ],
+      "after": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "symmetry_before": 2,
+      "symmetry_after": 6
+    }
+  ],
+  "negative_result": "Equivariance and reversibility prohibit spontaneous asymmetry from exact full-state symmetry, yet both reversible CNOT directions meet them; these constraints do NOT uniquely select physical interaction law.",
+  "limits": [
+    "Fixed finite C_n physical graph and D_n symmetry; for varying graphs choose a common permutation group acting on a specified full state-space with equivalent equivariance/invertibility hypotheses.",
+    "A probability distribution or individual microstate may break symmetry even when a coarse observed average is symmetric; do not call a coarse average full initial world.",
+    "A stochastic law can yield symmetry-breaking trajectories from an invariant distribution, but that law and its physical random resource require independent generation.",
+    "Genuine quantum indeterminacy, infinite thermodynamic spontaneous symmetry breaking, and causal relativistic symmetry are not resolved.",
+    "A chosen binary CNOT local rule is an existence witness, not derived nature physics; no law selection or fundamental time generated."
+  ]
+}
