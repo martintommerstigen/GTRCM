@@ -1,0 +1,51 @@
+{
+  "sector_result": [
+    {
+      "name": "equal",
+      "a": "1",
+      "b": "1",
+      "mean_activity": "3",
+      "physical_full_32_eigen_gap": 0.7639320225002093,
+      "holonomy_sector_multiplicities": {
+        "(lambda + 2)**3*(lambda + 6)": 1,
+        "(lambda + 2)*(lambda + 4)*(lambda**2 + 6*lambda + 4)": 6,
+        "lambda*(lambda + 4)**3": 1
+      },
+      "eigen_reconstruction_max_error": 2.991964315190998e-15
+    },
+    {
+      "name": "suppress",
+      "a": "5/4",
+      "b": "1/2",
+      "mean_activity": "3",
+      "physical_full_32_eigen_gap": 0.4504902432036087,
+      "holonomy_sector_multiplicities": {
+        "(lambda + 1)*(lambda + 6)*(2*lambda + 5)**2/4": 1,
+        "(8*lambda**2 + 48*lambda + 35)*(8*lambda**2 + 48*lambda + 55)/64": 4,
+        "(2*lambda + 5)*(2*lambda + 7)*(2*lambda**2 + 12*lambda + 5)/8": 2,
+        "lambda*(lambda + 5)*(2*lambda + 7)**2/4": 1
+      },
+      "eigen_reconstruction_max_error": 5.329070518200751e-15
+    },
+    {
+      "name": "enhance",
+      "a": "1/2",
+      "b": "2",
+      "mean_activity": "3",
+      "physical_full_32_eigen_gap": 0.45049024320360703,
+      "holonomy_sector_multiplicities": {
+        "(lambda + 1)**2*(lambda + 4)*(lambda + 6)": 1,
+        "(2*lambda**2 + 12*lambda + 5)*(2*lambda**2 + 12*lambda + 13)/4": 4,
+        "(lambda + 1)*(lambda + 5)*(lambda**2 + 6*lambda + 4)": 2,
+        "lambda*(lambda + 2)*(lambda + 5)**2": 1
+      },
+      "eigen_reconstruction_max_error": 6.217248937900877e-15
+    }
+  ],
+  "feedback_commutator_witness": {
+    "mask": 11,
+    "nonzero_entries": 80,
+    "max_abs": "6"
+  },
+  "conceptual_status": "Physical cycle registers, Fourier Z2 signs are structural harmonics not quantum amplitudes and not pure gauge"
+}
