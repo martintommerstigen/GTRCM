@@ -142,6 +142,56 @@ Reproduksjon: [eksakte kanaler](../../experiments/truls/2026_10_28_moving_front_
 **Streng konsekvens:** En endelig restkapasitet kan eksistere som en aktuell fysisk størrelse uten at den danner en tilgjengelig kanal til en annen deltaker. «Det finnes en sti i grafen» og «en måler kan fysisk relasjonere over den» er ikke like utsagn. Dette er et konkret korrektiv til å forveksle rom/transport/observasjon i en relasjonell teori.
 
 
+## Enda strengere korrigering: Begge fronter og referanse må få virke!
+
+Den forrige aktive krysskant-rekonstruksjonen **holdt den venstre kildefronten i ro** mens den høyre fortsatte. Det er en ren betinget protokoll, ikke en fullstendig aktiv tofrontmodell. Når avsenderen faktisk står på den venstre topp-vertex med grad K−1, vil en lokal fødsel på VENSTRE side koble den nye venstre endevertex til denne toppen, gjøre graden lik K og dermed stenge ALLE aktive signalforbindelser fra den forberedte avsenderen. Den forberedte nåværende signalbiten blir igjen på gammel vertex; en flytting av signalet til en regenerert venstre tipp ville kreve en EKSTRA fysisk operasjon, ikke gratis analytikeroppfølging.
+
+La rate for høyrefrontens fødsel være a>0, rate for venstrefrontens fødsel b>0, hver av den fysiske avsenderens m eksisterende aktive signal-kanter ha rate nu>0, og intern referansetikk rate rho>=0. Det finnes bare fire typer faktiske mikrohendelser i denne utvidede, valgte kontinuerlige Markov-grammatikken:
+
+- Høyre fødsel (rate a): m→m−1.
+- Venstre fødsel (rate b): avsender blir mettet, og målingen feiler.
+- Én faktisk sender–mottaker signalhendelse (total rate nu*m): mottakerens fysiske bitregister endres, målingen lykkes.
+- Referansetikk (rate rho): målingen avsluttes uten kontakt.
+
+Dynamikken er derfor **en enkelt, kilde–sensor–referanse-inkluderende lokal generator**, om enn en fortsatt fritt VALGT REP. Med P_0=0 blir den presise første-passasjelikningen
+
+**P_m = [nu*m + a*P_(m−1)] / [a+b+nu*m+rho], for m=1,...,q−2.**
+
+Den eksakte lukkede endelige brøkformen er
+
+**P_m = Σ_(j=1)^m [nu*j/(a+b+nu*j+rho)] * Π_(h=j+1)^m [a/(a+b+nu*h+rho)].**
+
+Dette er en betinget DER i en faktisk tilbakevirkende observatørmodell. Det tidligere én-aktiv-front-resultatet fås nøyaktig ved b=rho=0, og er derfor bevart som et korrekt særtilfelle, **ikke** feilaktig brukt som full tofront.
+
+Ved begge fronter like aktive, a=b=lambda, og en enkelt fysisk signalhazard nu=1 samt intern referansetikk rho=1, gir den FULLSTENDIGE nye beregningen:
+
+| q | uniform kilde lambda=1, med referanse | fysisk-portkilde lambda=q!, med referanse |
+|---|---:|---:|
+| 2 | 0 | 0 |
+| 3 | **1/4 = 25 %** | **1/14 ≈ 7.1429 %** |
+| 4 | **9/20 = 45 %** | **62/1275 ≈ 4.8627 %** |
+| 5 | **23/40 = 57.5 %** | **41483/2391444 ≈ 1.7346 %** |
+| 6 | **183/280 ≈ 65.357 %** | **765899584/180907007645 ≈ 0.42337 %** |
+| 7 | ≈70.6696 % | ≈0.079917 % |
+| 8 | ≈74.5188 % | ≈0.0124379 % |
+
+Alle fraksjoner q2..16 regnet EKSAKT med Python-brøker. Et helt separat **1 400 000-Greg-forløpsforsøk**, over 16 q/lov-scenarier, bygget både høyre og venstre fødsler på faktiske q-potensgrafer, kontrollerte senderens grad K−1 og stans når den ble mettet, og satte et faktisk mottakerbitregister ved signal. Resultatene er forenlige med fraksjonene innen forventet binomialusikkerhet: q3 uniform 25082/100000 vs 1/4; q3 porter 7202/100000 vs 1/14; q4 uniform 45149/100000 vs 9/20; q4 porter 4882/100000 vs 62/1275. Den ekte tofront-grammatikken krever altså ikke at vi fryser én del av virkeligheten mens vi studerer en annen.
+
+### En streng asymptotisk lovseleksjons-NEG
+
+La q vokse *innen den valgte modellfamilien*, uten å tolke q som romdimensjon eller naturkonstant. Med begge fronter aktive, referansetikk rho=1 og senderkanal nu=1:
+
+- Uniform hazard lambda=1 gir P_(q−2)≥(q−2)/(q+1)→1 bare ved å regne med den første tilgjengelige signalraten før noen annen hendelse.
+- Portkildehazard lambda=q! gir ved union bound over alle q−2 mulige trinn
+  **P_(q−2) ≤ (q−2)(q−1)/(4q!) → 0**.
+  
+Derfor kommer den matematiske **samme kritiske kapasiteten K=2q, samme tofronter, samme nåværende graf, samme signalmuligheter og samme interne referanseprotokoll** til å gi **motsatte asymptotiske operative utfall** bare fordi den ekstra lokale hazardgrammatikken er forskjellig. DET er et konkret moteksempel mot unik fysisk transport- eller observasjonslov fra kapasitet og relasjonell kinematikk alene.
+
+Reproduser: [eksakt tofront+klokke med alle brøker](../../experiments/truls/2026_10_28_moving_front_observer/two_front_clock_exact.py), [uavhengig Greg mikro-G, både fronter](../../experiments/truls/2026_10_28_moving_front_observer/two_front_observer_greg.py), [alle 1.4 million Greg-forløp](../../experiments/truls/2026_10_28_moving_front_observer/two_front_observer_greg_results.json).
+
+**Presis fysikkgrense:** Den nye firehendelsesgeneratoren er faktisk felles for kildefødsler, avsender, mottaker og referanse, men vi har IKKE avledet et bevarende energiregnskap for disse hendelsene, naturlige mobilitetsrater, relativistisk kausalitet, komplekse kvantesuperposisjoner eller kildestyrke/treghet. Et mottakerbitregister er ikke en bevisst subjektopplevelse. Den opprinnelige retningsorienteringen og begrepet signalbit er REP, ikke ontiske atomos. Under alternative fysiske transportmuligheter kan utfallet endres, og denne ikke-unike klassen er derfor den matematiske beskjeden.
+
+
 ## Status og neste fysiske GEN-gate
 
 Dette er en BETINGET matematisk forbindelse mellom fire konsekvenser av **samme valgte mikrogrammatikk**: selvfornyende kilde, voksende fysisk tilgjengelig avstand, aktiv budbringer og målerens endelige ressurs. Det er ikke en derivert Lorentz-hastighet, Einstein-gravitasjon, generert 3+1-geometri, kvantetilstander, elektromagnetisme eller naturens valgte hazard. Den fysisk orienterte framoverflyttingen, lik-port-raten, sensorens relative rate og et samlet bevarings-/energiregnskap er åpne. Et rom er ikke et ontisk bakteppe; den representerte grafen er nåværende virksom struktur.
