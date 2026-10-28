@@ -1,0 +1,136 @@
+{
+  "n_vertices": 4,
+  "n_edges": 6,
+  "n_reachable_microstates": 32,
+  "cycle_rank": 3,
+  "cycle_records_at_return": 8,
+  "immediate_root_visible_record_count": 4,
+  "with_second_root_prober": 8,
+  "models": [
+    {
+      "name": "uniform_rate",
+      "a": "1",
+      "b": "1",
+      "eta": "0",
+      "mean_activity": "3",
+      "normalized_spectral_gap": 0.25464400750006977,
+      "return_with_nonzero_archive_probability": "11/20",
+      "physical_full_cycle_archive_distribution": {
+        "000000": "9/20",
+        "001011": "7/60",
+        "010101": "7/60",
+        "011110": "1/20",
+        "100110": "7/60",
+        "101101": "1/20",
+        "110011": "1/20",
+        "111000": "1/20"
+      },
+      "root_local_signature_distribution": {
+        "000": "1/2",
+        "011": "1/6",
+        "101": "1/6",
+        "110": "1/6"
+      }
+    },
+    {
+      "name": "diag_suppressed",
+      "a": "5/4",
+      "b": "1/2",
+      "eta": "0",
+      "mean_activity": "3",
+      "normalized_spectral_gap": 0.1501634144012029,
+      "return_with_nonzero_archive_probability": "815/1652",
+      "physical_full_cycle_archive_distribution": {
+        "000000": "837/1652",
+        "001011": "235/2478",
+        "010101": "145/1416",
+        "011110": "10/413",
+        "100110": "235/2478",
+        "101101": "25/236",
+        "110011": "10/413",
+        "111000": "155/3304"
+      },
+      "root_local_signature_distribution": {
+        "000": "31/56",
+        "011": "5/42",
+        "101": "5/24",
+        "110": "5/42"
+      }
+    },
+    {
+      "name": "diag_enhanced",
+      "a": "1/2",
+      "b": "2",
+      "eta": "0",
+      "mean_activity": "3",
+      "normalized_spectral_gap": 0.15016341440120234,
+      "return_with_nonzero_archive_probability": "229/580",
+      "physical_full_cycle_archive_distribution": {
+        "000000": "351/580",
+        "001011": "34/435",
+        "010101": "13/174",
+        "011110": "8/145",
+        "100110": "34/435",
+        "101101": "1/116",
+        "110011": "8/145",
+        "111000": "13/290"
+      },
+      "root_local_signature_distribution": {
+        "000": "13/20",
+        "011": "2/15",
+        "101": "1/12",
+        "110": "2/15"
+      }
+    },
+    {
+      "name": "fully_local_feedback_1",
+      "a": "1",
+      "b": "1",
+      "eta": "1",
+      "mean_activity": "9",
+      "normalized_spectral_gap": 0.17688353190145034,
+      "return_with_nonzero_archive_probability": "1164/1589",
+      "physical_full_cycle_archive_distribution": {
+        "000000": "425/1589",
+        "001011": "268/1589",
+        "010101": "268/1589",
+        "011110": "88/1589",
+        "100110": "268/1589",
+        "101101": "88/1589",
+        "110011": "88/1589",
+        "111000": "96/1589"
+      },
+      "root_local_signature_distribution": {
+        "000": "521/1589",
+        "011": "356/1589",
+        "101": "356/1589",
+        "110": "356/1589"
+      }
+    },
+    {
+      "name": "fully_local_feedback_half",
+      "a": "1",
+      "b": "1",
+      "eta": "1/2",
+      "mean_activity": "6",
+      "normalized_spectral_gap": 0.20296130440518792,
+      "return_with_nonzero_archive_probability": "1050/1577",
+      "physical_full_cycle_archive_distribution": {
+        "000000": "527/1577",
+        "001011": "236/1577",
+        "010101": "236/1577",
+        "011110": "84/1577",
+        "100110": "236/1577",
+        "101101": "84/1577",
+        "110011": "84/1577",
+        "111000": "90/1577"
+      },
+      "root_local_signature_distribution": {
+        "000": "617/1577",
+        "011": "320/1577",
+        "101": "320/1577",
+        "110": "320/1577"
+      }
+    }
+  ]
+}
