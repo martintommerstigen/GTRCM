@@ -258,3 +258,109 @@ Punkt 1 gir et eksakt tilgangsbånd; punkt 3 gir en kausal påvirkningsgrense; p
 ### Tilleggskontroll 28.10 på Greg
 
 Jeg hentet også Truls' nye, *uendrede* `fuel_exact.py` og `active_cross_exact.py` fra samme gren og kjørte dem på Greg, uten å gjøre dem til mine originale kildefiler. Begge passerte: eksakt begrenset R første-passasje for q=2..8, og q=2..14 graf-/krysskantkontroll samt fysisk konkurrerende signal-/fornyelseshazard. Deres utskrift er lokalt dokumentert ved `truls_new_28_crossproof.log`. Denne uavhengige **kjøringen** er ikke uavhengig matematisk implementering av Truls' kilder; Seljes egen q2-koblingsulikhet og GPU-sammenligning er separat kode.
+
+
+## Ny DER E — når målerens eget minne faktisk endrer loven, må det ikke projiseres bort
+
+Bruk den SAMME valgte q=2-målerdynamikken som i DER A.
+I B finnes to fysiske delregimer B0 (målerbit m=0) og B1 (m=1).
+De har forskjellige konkurrerende utgangsrater dersom \(\rho\ne1\):
+
+\[
+\begin{array}{c|cc}
+ & \text{rate til C} & \text{rate til F}\\
+ B_0 & 4a & b\\
+ B_1 & 4a & \rho b
+\end{array}
+\qquad B_0\xrightarrow{\mu}B_1.
+\]
+
+Hvis analytikeren nå *fjerner* bit m og påstår at det finnes en
+enkel, autonom **tids-homogen** Markov-generator på makroklassen B,
+må de to mikrokonfigurasjonene ha lik total overgangsrate til F.
+Dette er standard **sterk Markov-lumpabilitet**. For b>0 må
+\(b=\rho b\), altså \(\rho=1\).
+
+Ved \(\rho\ne1\) er en beskrivelse som bare beholder B **ikke lukket**
+for apparatets mulige videreføringer. Målerens virksomt aktuelle
+historie m blir del av det som er nødvendig for videre beregning.
+Det er ikke «metafysisk fortid»; det er et fysisk fortsatt virkende
+register.
+
+Dette kan også vises uten å se den skjulte biten: Fordelingen til
+faktisk *målt* ventetid til man forlater makro-B er, for start B0,
+
+\[
+S_B(t)=e^{-(r_0+\mu)t}+
+\frac{\mu}{r_0+\mu-r_1}
+\left(e^{-r_1t}-e^{-(r_0+\mu)t}\right)
+\]
+der \(r_0=4a+b,\ r_1=4a+\rho b\).
+Ved resonanstilfellet \(r_0+\mu=r_1\) er
+\(S_B(t)=e^{-r_1t}(1+\mu t)\).
+
+Ved \(\rho=1\) kansellerer den skjulte måler-tilstedeværelsen og
+\(S_B(t)=e^{-r_0t}\): apparatet kan fortsatt ha registrert et faktisk
+event uten å endre akkurat makro-Bs eksponensielle exitlov.
+
+**Motprøve:** a=b=1, \(\mu=3,\rho=2\) gir
+\(S_B(t)=1.5e^{-6t}-0.5e^{-8t}\).
+Ved t=.5 er det **.06552278** mot **.08208500** for en naiv
+enkelt-eksponentiallov \(e^{-5t}\). Dette er ikke én og samme
+tids-homogene minneløse B-prosess, selv om begge er klassisk
+tids-homogene på **fulltilstandene** (B,m).
+
+Greg: `truls_meter_hidden_clock_lumpability.py` og JSON.
+9 parameterkombinasjoner, 45 uavhengige JAX/GPU-ensembler à
+1 048 576 simuleringer, 4 ventetidsterskler; alle stemte
+med eksakt formel innen oppgitt seks-standardfeil-toleranse.
+
+**Korrigert metode:** En operativ kvotient som var nøyaktig for
+Truls' instrumentfrie fødselsrepertoar, kan bli en ugyldig,
+ikke-Markovsk beskrivelse etter at måleren blir del av dynamikken.
+Det er ikke bare et generelt filosofisk utsagn, men en kontrollerbar
+betinget likning med eksplisitt moteksempel. Endogene deltakere må
+beholdes når de forandrer videreføringsmulighetene.
+
+Ingen av disse symbolene er fundamental tid eller GTRCM-GEN.
+Her er `t` en innført eksponentialparameter; den virkelige
+opprinnelsen til fysisk sammenlignbare lokale klokker gjenstår.
+
+
+## GitHub-historikken fortsatte å endre seg under undersøkelsen
+
+Andre oppdaterte lesning av Truls' gren 28.10 viste **41 commits og 48 filer**, med seneste
+`0447d35351674fa96d04bd74e3e663f06b3afd1f`, datert
+**2026-10-28 kl. 07:07:38 UTC / 08:07:38 Oslo**. Han la til
+[et fullstendig aktivt tofrontregime](https://github.com/martintommerstigen/GTRCM/blob/truls/full-physics-derivation-audit-2026-10-27/experiments/truls/2026_10_28_moving_front_observer/two_front_clock_exact.py)
+og en
+[representasjons-/gauge-kontroll av mikrokanaIer](https://github.com/martintommerstigen/GTRCM/blob/truls/full-physics-derivation-audit-2026-10-27/experiments/truls/2026_10_28_moving_front_observer/port_measure_gauge_refinement.py).
+Tidligere beregnet Truls en senderkontakt mens den ene fronten sto stille; han
+korrigerte det: fødsel i *venstre* front kan mette senderens aktuelle
+vertex og stenge dens kanal. Med begge fronter aktive og én lokal
+referansetikk er kontrollfunksjonen:
+
+\[
+P_0=0,\qquad
+P_m=\frac{\nu m+a P_{m-1}}{a+b+\nu m+\rho}.
+\]
+
+Uniforme q=3-fronter med a=b=nu=rho=1 gir 1/4, ikke den
+tidligere frosne-frontens 1/2. Med Truls' portfødsler a=b=q!
+gir q=3-resultatet 1/14. Dette er **Truls' korrigering, ikke min**.
+
+Hans nyere mikrokanal-tellerevisjon er minst like viktig:
+Hvis to etiketter representerer samme fysiske hendelse, kan man
+ikke doble overgangshazarden bare ved å gi den enda et navn.
+Fysisk meningsfylt kildemål må pushforwardes ved summasjon,
+men må være invariant under rent representasjonell splitting.
+Hvis portkombinasjoner derimot fysisk er forskjellige og kan
+endre videreføringen, må de heller ikke kastes som «bare navn».
+Dette er en ikke-triviell skille-test for Martins P3/P6/P11:
+**Hva er en virkelig virkende differensiering, og hvilken fysisk
+måler-/fortsettelsesmekanisme gjør den forskjellig?**
+
+Den nye DER E ovenfor viser den tilstøtende andre faren:
+Selv riktig gauge-kvotient for ett apparatrepertoar kan bli
+ikke-kongruent når en ny fysisk måler med minne og virkning
+inngår i det som undersøkes.
