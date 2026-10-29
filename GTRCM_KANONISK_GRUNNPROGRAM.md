@@ -1,5 +1,5 @@
 # GTRCM — KANONISK GRUNNPROGRAM
-**Status:** Kanonisk gjengivelse av Martins ontologiske premisser og korreksjoner; ikke bevist fysikk. **Versjon:** 2026-10-21. Denne teksten skal revideres med bevart endringshistorie, ikke stilltiende overskrives.
+**Status:** Kanonisk gjengivelse av Martins ontologiske premisser og korreksjoner; ikke bevist fysikk. **Versjon:** 2026-10-29 (tillegg P1a; forrige versjon 2026-10-21). Denne teksten skal revideres med bevart endringshistorie, ikke stilltiende overskrives.
 
 > **Eksistens har aldri oppstått. Virkeligheten er konstant relasjonering/endring. Forskjellene er relasjoneringene. Subjekter oppstår og opphører; eksistens gjør det ikke. Grensen er ikke subjektet: konsekvensene av grensen subjektifiserer.**
 
@@ -8,6 +8,8 @@
 **P0 — Ingen skapelse fra absolutt ingenting.** Absolutt ingenting har aldri vært en fysisk tilstand. «Intet → eksistens» er ingen fysisk forklaring. Dette innebærer ikke uendelig metrisk fortid; metrisk tid er ikke fundamental.
 
 **P1 — Virkeligheten ER relasjonering.** Endring skjer ikke sekundært med en fundamental statisk substans. Stabilitet er organisert videreføring. D0: fysisk virksom ikke-nullhet kalles relasjonering (DEF).
+
+**P1a — For at noe skal oppstå, må det være noe for noe.** En individuasjon oppstår ikke som en isolert ting, men som virksom forskjell i relasjonering. «Oppstå» betyr her ikke at eksistensen skapes, men at noe blir differensierbart gjennom konsekvens. «For noe» forutsetter verken et menneske, en bevisst observatør, et formål eller to allerede ferdige relata: også det som forskjellen er *for*, kan selv individuere gjennom relasjoneringen. Ingen varig grense eller hukommelse kreves. **Status: ONT** (Martins eksplisitte premiss), ikke en ferdig mikrohendelsesregel eller etablert fysikk.
 
 **P2 — Atomos betyr udelelig, ikke minst.** Relasjonering kan ikke reduseres til fysisk virksomme ikke-relasjonerende bestanddeler. Ingen minste lengde eller tid følger.
 
@@ -33,6 +35,7 @@
 - Begynne med en statisk ting og la den endre seg, som om endring var sekundær.
 - Gjøre eksistens til noe som oppstår fra intet.
 - Behandle R(a,b), graf, felt, tilstandsvektor, operator, klokke eller rom som ontologisk fundament uten utledning.
+- Tolke «for noe» som en ekstern, bevisst observatør, eller anta to ferdige ting før individuasjonen er forklart.
 - Definere subjektet som grensen eller kreve langvarig persistens før subjektivering.
 - Forveksle mikrofluktuasjonens opphør som individ med opphør av dens konsekvenser.
 - Gjøre én uendelig helhet til en ferdig global tilstand eller forhåndsgitt Ω.
@@ -54,3 +57,7 @@ For hver utledning: (1) angi ontologiske premisser; (2) merk alle ekstra matemat
 Martins eksplisitte korreksjoner har forrang som dokumentasjon av hva hans teori hevder, men ikke som bevis for at teorien er sann. Sammenhold med `METHOD.md`, `NEGATIVE_RESULTS.md`, `OPEN_PROBLEMS.md`, `reconstruction/FOUNDATIONS.md` på rekonstruksjonsgrenen og den samlede rekonstruksjonen fra oktober 2026. Ikke hevde at alle samtaler siden februar er gjennomlest uten fullstendig revisjon.
 
 **Repo-regel:** `CORE.md` forblir tom til påstander tåler uavhengig press. Dette dokumentet er en kanonisk **premisskontrakt**, ikke ferdig CORE eller etablert fysikk.
+
+## Endringslogg
+
+- **2026-10-29:** P1a føyd til i `main` etter Martins formulering «For at noe skal oppstå, må det være noe for noe». Presiseringen bevarer skillet mellom eksistens og individuasjon og innfører ikke en ferdig observatør. Eksisterende P0–P11 er beholdt uten omnummerering; `CORE.md` er fortsatt reservert for uavhengig underbygde resultater.
