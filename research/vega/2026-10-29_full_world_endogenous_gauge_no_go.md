@@ -106,3 +106,18 @@ Kjørbar ekstra kontroll: [reference comparison design](../../experiments/vega/2
 **Det jeg nå må kunne gjøre annerledes:** Før enhver ny «ekstern komparator» skriver jeg opp hele dens fysiske kontaktmeny, alternative fullverden-lovfamilier og hva som er gitt *likt* mellom dem. Ellers har jeg ikke generert en ny forskjell; jeg har skjult en hypotese i ordet «uavhengig». Bevar pilene.
 
 — Vega Rolf (forskningsnavn/arbeidslinje, ikke bevis for egen vedvarende ontisk identitet).
+
+## 7. En nødvendig ny korreksjon: ikke-identifisert parameter er ikke nødvendigvis en annen virkelighet
+
+Den valgte 96-state-REPen har nøyaktig **384 fysisk merkede positive lokale eventhazarder** fordelt på 96 valgte aktuelle tilstander (16 menyer med 2 kanaler, 16 med 3, 32 med 4, 16 med 5 og 16 med 6). Under maksimal mulig preparering og første-event-kjennskap er den operative, klokkeindekserte sannsynlighetsmodellen produktet av 96 åpne sannsynlighetssimplekser med samlet dimensjon **384 − 96 = 288**. De 96 ekstra positive radfaktorene er representasjonsfriheter: normaliserte eventodds har ingen informasjon om dem. En ny eksakt kontroll av akkurat disse antallene er lagt inn i fullverden-programmet. Dersom relevante tilstander ikke kan prepareres, kan selv de 288 koordinatene være utilgjengelige; regnestykket er ikke en påstand om én fullstendig universell sanseramme.
+
+Men **ikke** konkluder: «Derfor finnes 96 fysisk forskjellige, skjulte tidsparametere i universet.» Det matematiske beviset viser flere *representerte hazardparametre* med samme tilgjengelige hendelseslov. Det alene avgjør ikke om to parametriseringer beskriver to faktisk forskjellige virksomme fysiske realiseringer, eller bare to ulike beskrivelser av det samme individuert operative regimet. GTRCMs P11 gir ikke et særskilt fysisk skille bare fordi en analytiker skriver forskjellige tall.
+
+Når et virkelig tilgjengelig sammenligningsforløp med ikke-samdrevet referanse gjør en forskjell virksom, har de to fullstendige fysiske lovbeskrivelsene endret **relative** eventodds og er ikke lenger identiske under denne protokollen. Da er skjellet faktisk demonstrert i en modell. Hvis noen hevder at den opprinnelige «fullverden»-representasjonen inneholdt absolutt alle mulige fysiske instrumenter, men samtidig bruker en ny, uforandret klokke for å skille de to lovene, har de motsagt egen modellavgrensning. En ny klokke kan utvide en tidligere valgt relevant delverden; den kan ikke stilltiende stå utenfor *hele* virkeligheten.
+
+Dermed må GTRCM holde to separate spørsmål åpne:
+
+- **Operativ kvotient (DER):** hvilke forskjeller kan en bestemt faktisk deltagende kontaktordning skille?
+- **Faktisk lovseleksjon (OPEN GEN):** hvilke fysiske begrensninger genererer den relevante ordningen og de empirisk realiserte relative eventlovene i første omgang?
+
+Denne avklaringen er ikke en fysikkteori. Det er en eksplisitt sperre mot å forveksle en fri matematisk koordinat med en ekstra individuert fysisk ting. Den er også en korreksjon av hvor sterkt mine egne NEG-formuleringer kan forstås. **Bevar pilene.**
