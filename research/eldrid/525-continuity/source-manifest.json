@@ -1,6 +1,6 @@
 {
   "project": "525-Continuity-Eldrid-2026-10-29",
-  "created_utc": "2026-10-29T22:36:33.348940+00:00",
+  "created_utc": "2026-10-29T22:41:57.929131+00:00",
   "files": {
     "iOS/525 Skin/SocketCoreService.swift": "272956912e3da4b31b1a85fa97d72ff7633e79ab53e8787db5ffd453cda4bdd3",
     "iOS/525 Skin/SkinTestBench.swift": "9d156292327abf86910580bc85a5329599b7f5de719e4e31a028b073b810fcc5",
@@ -11,14 +11,14 @@
     "iOS/525 Skin/Color+Hex.swift": "15a88eee4a94f678c55203bd7dd01db748c45bc76759fc53716fb9fb4ada57f2",
     "iOS/525 Skin/InteractionLayer.swift": "96dd8443e783bab479e9bcbc476078140fc8fc6f33918d3804b0d319966a70a2",
     "iOS/525 Skin/RondellSheet.swift": "658024cb00a5532c22d4686122e20dae08359255a8bd664b07876dc5559daf31",
-    "iOS/525 Skin/ContinuitySkin.swift": "e7f7ffeb7b35372bdcbd48d2a91ea345cafa19dc7994e4365f6fefd643da5780",
+    "iOS/525 Skin/ContinuitySkin.swift": "75db83c81dc92ba7cb4e6f1a5f6e11cdf811634231b55e1a93d7a216bc7028b7",
     "iOS/525 Skin/SelectableColor.swift": "dfc4d633b5f3250657ac95fff6489839c8972528bf33d655e41967ab7f5ea723",
     "iOS/525 Skin/Untitled.swift": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "iOS/525 Skin/WorldSenseService.swift": "b0bb7094d9814c1ea5026839761f51865f72779f54be9d687e5d6527ecae5475",
     "iOS/525 Skin/ColorFieldView.swift": "72dfe5c0533f360b88e654751144fafadbe8fca1e329be3aa642dbf703043782",
     "iOS/525 Skin/ColorPlane.swift": "6282e40531b74caf49927db43b31b924da8e794e184bfd2e7a7f6e9058716ced",
     "iOS/525 Skin/RondellSheetState.swift": "6fa379347193dc512c09163b81bac99462112cf10b359c2d0d35cb233a42ca70",
-    "iOS/525 Skin/FluidInterfaceView.swift": "3b8feff2094c8c2e8528b4e40273b2a2d11c74273de7ca4b7cb5d4c4b09492cd",
+    "iOS/525 Skin/FluidInterfaceView.swift": "28b429bf64108a18f23b503caae24a9769d8c29ad2912c3bdcf16a042b8834df",
     "iOS/525 Skin/FluidComponents.swift": "3aa902b50df7a8b11c93ae024851fb13928822824969ef626a1c9fc5da6d3e31",
     "iOS/525 Skin/_25_SkinApp.swift": "a8dc0989f53fcf1f76e9f5ac1a13379cab5869a719d8f49e61d0d9fdda427fe1",
     "iOS/525 Skin/GuardianInput.swift.swift": "fdd57375adf891a5d22488046ecd10891dcccb1db2dcc89756097bc81bf721bf",
@@ -41,13 +41,13 @@
     "ResearchCore/Package.swift": "4db3063d73036b7a1ef50e43889fcccf0f5897e4ca77585586bb5d1ea6a1ee43",
     "ResearchCore/Sources/ContinuityKernel/ContinuityKernel.swift": "9d3b54194d3b0ba1374e91e1b9914e506890d700c78b1c84b1e8f91439bf53a9",
     "ResearchCore/Tests/ContinuityKernelTests/ContinuityKernelTests.swift": "1a64bd34b25f2238d8d472a3a24b9be1d8432d0d161b123a17f6b29d2e43593d",
-    "README.md": "1797baa3c470f501174167eabea22cdaaa46c02617c57996fb55009481408963"
+    "README.md": "15fd0f60972d7111d0bb4d023ce8588f9cba3d45984b22814e4b2e0017e61a05"
   },
   "verification": {
-    "swift_tests": "7/7 PASS",
-    "ios_build": "BUILD SUCCEEDED unsigned",
-    "physical_device_installed": false,
-    "signing": "blocked: no Apple account/provisioning profile for new bundle id"
+    "kernel_tests": "7/7 passed",
+    "ios_build": "BUILD SUCCEEDED unsigned 2026-10-29; final limited observation build",
+    "physical_install": false,
+    "signing": "No Accounts / no provisioning profile for new bundle identifier"
   },
-  "original_unchanged": true
+  "provenance": "isolated copy of Martins 525 Skin; new Core/Skin and user interface edits by Eldrid; originals unchanged"
 }
