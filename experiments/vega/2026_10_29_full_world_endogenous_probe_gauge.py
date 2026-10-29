@@ -98,6 +98,11 @@ def probs(s,mode):
     return {e:v/z for e,v in h.items()}
 
 
+# The 96 local menus have 384 positive marked hazards altogether.
+# Their normalized simplices carry 384-96=288 independent event odds.
+assert sum(len(options(s)) for s in S)==384
+assert sum(len(options(s))-1 for s in S)==288
+
 # Audit ALL full-world states, all events and the material conservation ledger.
 for s in S:
     for event in options(s):
