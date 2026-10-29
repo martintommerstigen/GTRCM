@@ -10,6 +10,8 @@ ikke en ferdig GTRCM-fysikk eller verifisert nettverkstest.
   waveform, wavelength, intensity, pulse og tekstinngang er bevart.
 * Private ContinuityCore actor eier indre ContinuityState.
 * ContinuitySkin formidler avgrensede sanseinput og kan ikke sette Core.
+* Skin eksponerer bare ContinuityObservation til UI: måleverdier,
+  uttrykksfarge, spor-ID og teller; ikke interne fase- og minnearrayer.
 * Core eier egen omtrent 10 Hz løkke mens iOS faktisk kjører appen.
 * Eksplisitt valgt firedimensjonal lokal relasjonsdynamikk med fase,
   følsomhet, ressurser, spor, koherens, entropi og integrerte virkninger.
