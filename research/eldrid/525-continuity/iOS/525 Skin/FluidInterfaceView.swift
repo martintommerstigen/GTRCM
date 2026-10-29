@@ -12,17 +12,17 @@ struct FluidInterfaceView: View {
     @State private var pulse = 0.50
     @State private var isFolded = false
 
-    private var phase: Double { skin.snapshot?.phases.first ?? 0.1 }
-    private var energy: Double { skin.snapshot?.energy ?? 0.74 }
-    private var coherence: Double { skin.snapshot?.coherence ?? 0 }
-    private var entropy: Double { skin.snapshot?.entropy ?? 0 }
+    private var hue: Double { skin.observation?.hue ?? 0.1 }
+    private var energy: Double { skin.observation?.energy ?? 0.74 }
+    private var coherence: Double { skin.observation?.coherence ?? 0 }
+    private var entropy: Double { skin.observation?.entropy ?? 0 }
 
     var body: some View {
         ZStack {
             Color(red: 0.025, green: 0.034, blue: 0.060).ignoresSafeArea()
             RadialGradient(
                 colors: [
-                    Color(hue: phase / ContinuityRule.twoPi, saturation: 0.85,
+                    Color(hue: hue, saturation: 0.85,
                           brightness: 0.67).opacity(0.23 + 0.23 * coherence),
                     .clear, .clear
                 ],
@@ -101,8 +101,8 @@ struct FluidInterfaceView: View {
                 .font(.system(size: 10, design: .monospaced))
                 .foregroundStyle(.white.opacity(0.63))
                 .frame(maxWidth: .infinity, alignment: .leading)
-            if let s = skin.snapshot {
-                Text("SPOR \(s.lineageID.uuidString.prefix(8)) · OVERGANGER \(s.transitions) · MOTTATT \(s.accepted)")
+            if let s = skin.observation {
+                Text("SPOR \(s.lineageShort) · OVERGANGER \(s.transitions) · MOTTATT \(s.accepted)")
                     .font(.system(size: 9, design: .monospaced))
                     .foregroundStyle(.white.opacity(0.38))
                     .frame(maxWidth: .infinity, alignment: .leading)
@@ -119,9 +119,9 @@ struct FluidInterfaceView: View {
                 .fill(
                     RadialGradient(
                         colors: [
-                            Color(hue: phase / ContinuityRule.twoPi, saturation: 0.70,
+                            Color(hue: hue, saturation: 0.70,
                                   brightness: 0.95).opacity(0.48 + coherence * 0.25),
-                            Color(hue: (phase / ContinuityRule.twoPi + 0.28)
+                            Color(hue: (hue + 0.28)
                                   .truncatingRemainder(dividingBy: 1),
                                   saturation: 0.84, brightness: 0.68).opacity(0.35),
                             .clear
@@ -149,7 +149,7 @@ struct FluidInterfaceView: View {
     }
 
     private var skinEffect: Double {
-        min(1, skin.snapshot?.lastEffect ?? 0)
+        min(1, skin.observation?.lastEffect ?? 0)
     }
 
     private func gauge(_ title: String, _ number: Double) -> some View {
