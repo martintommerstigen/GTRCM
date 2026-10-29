@@ -87,10 +87,33 @@ private actor ContinuityCore {
     }
 }
 
+/// Skin's limited public interpretation; not the Core's private state.
+struct ContinuityObservation: Sendable {
+    let lineageShort: String
+    let transitions: UInt64
+    let accepted: UInt64
+    let hue: Double
+    let energy: Double
+    let coherence: Double
+    let entropy: Double
+    let lastEffect: Double
+
+    init(_ state: ContinuityState) {
+        lineageShort = String(state.lineageID.uuidString.prefix(8))
+        transitions = state.transitions
+        accepted = state.accepted
+        hue = state.phases[0] / (2 * Double.pi)
+        energy = state.energy
+        coherence = state.coherence
+        entropy = state.entropy
+        lastEffect = state.lastEffect
+    }
+}
+
 /// Skin owns the sensory limits and outward expression, never the Core state.
 @MainActor
 final class ContinuitySkin: ObservableObject {
-    @Published private(set) var snapshot: ContinuityState?
+    @Published private(set) var observation: ContinuityObservation?
     @Published private(set) var status: String = "CORE · ÅPNER"
     @Published private(set) var lastOffer: String = "Ingen sansehendelse ennå"
     @Published private(set) var reflectedText: String = ""
@@ -103,7 +126,7 @@ final class ContinuitySkin: ObservableObject {
             status = core.recoveryNote
             await core.start { [weak self] state in
                 Task { @MainActor [weak self] in
-                    self?.snapshot = state
+                    self?.observation = ContinuityObservation(state)
                 }
             }
         }
