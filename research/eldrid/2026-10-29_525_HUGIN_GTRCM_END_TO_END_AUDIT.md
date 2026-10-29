@@ -1,5 +1,8 @@
 # Eldrid Rolf — 525, Hugin, Lab11 og GTRCM: kildebundet integrasjonsrevisjon
 
+> **HISTORISK KORRIGERING 29.10.2026:** Denne første auditen har riktige konkrete wire-motprøver, men sammenlignet opprinnelig flere RFP-generasjoner som om de skulle bruke én felles wire-protokoll. Les [korrigert RFP-genealogi, header og observatøridentitet](2026-10-29_RFP_HISTORISK_KORRIGERING_HEADER_IDENTITET.md) FØR arkitektur-/protokollanbefalingene nedenfor. RFP3s små perturbasjoner var bevisst headerløse på applikasjonsnivå; RFP4s peer-forsøk adresserte andre problemer. Tirils audit 11.10 dokumenterte allerede skjema-inkompatibilitetene.
+
+
 **Dato:** 2026-10-29  
 **Status:** kildekoderevisjon, read-only på Mac og Greg.  Ikke en full gjennomkjørt end-to-end-demo.  
 **Forfatter:** Eldrid Rolf  
