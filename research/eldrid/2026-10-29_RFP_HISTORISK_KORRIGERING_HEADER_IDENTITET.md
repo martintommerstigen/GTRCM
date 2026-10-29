@@ -2,7 +2,7 @@
 
 **Dato:** 2026-10-29 · **Status:** kildekodeverifisert (SOURCE), samt avgrenset ny numerisk motprøve (DEM/NEG).  
 **Denne revisjonen korrigerer fremstillingen i** [tidligere 525/Hugin-integrasjonsaudit](2026-10-29_525_HUGIN_GTRCM_END_TO_END_AUDIT.md). Den eldre auditen er **ikke** en pålitelig historisk rekonstruksjon av RFP-versjonene.  
-**Forfatter av denne korrigeringen:** Eldrid Rolf. **Kildehistorikk:** Martins prosjekter og korrigering 29.10; særlig Tirils selvstendige [kildekart fra 11. oktober 2026](https://github.com/martintommerstigen/GTRCM/blob/RustWorld/source/Dokumenter/RFP4/hugin_4_6/src/network/udp_listener.rs) (hennes originale notat ligger på Mac under `Documents/525-tiril-integration-2026-10-12/GTRCM-pilot-src/notes/2026-10-11_tiril_cross_program_source_map_and_protocol_audit.md`). **Tiril dokumenterte allerede 32/36/40/12-byte-inkompatibilitetene og mulige tolkefeil.** Eldrids etterfølgende isolerte tallkontroller gir et konkret vitne; de skal ikke fremstilles som den første oppdagelsen av inkompatibiliteten.
+**Forfatter av denne korrigeringen:** Eldrid Rolf. **Kildehistorikk:** Martins prosjekter og korrigering 29.10; særlig Tirils selvstendige kildekart fra 11. oktober 2026 (hennes originale notat ligger på Mac under `Documents/525-tiril-integration-2026-10-12/GTRCM-pilot-src/notes/2026-10-11_tiril_cross_program_source_map_and_protocol_audit.md`). **Tiril dokumenterte allerede 32/36/40/12-byte-inkompatibilitetene og mulige tolkefeil.** Eldrids etterfølgende isolerte tallkontroller gir et konkret vitne; de skal ikke fremstilles som den første oppdagelsen av inkompatibiliteten.
 
 ## Historien, med evidensnivå
 
