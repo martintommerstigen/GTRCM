@@ -6,6 +6,7 @@
 
 **[KANONISK GRUNNPROGRAM →](GTRCM_KANONISK_GRUNNPROGRAM.md)**
 
+- **For at noe skal oppstå, må det være noe for noe.** Individuasjon er virksom differensiering gjennom relasjonering; «for noe» forutsetter ikke en ekstern observatør eller ferdige relata (P1a, ONT).
 - **Relasjonering er fundamental**; ferdige ting, tilstander, rom, tid og observatører er ikke det.
 - **Forskjellene er relasjoneringene**; relata kan være operative konsekvenser, ikke ontologiske forutsetninger.
 - **Grensen er ikke subjektet. Konsekvensen av grensen subjektifiserer.** Mikrofluktuasjoner kan undersøkes som subjekter.
