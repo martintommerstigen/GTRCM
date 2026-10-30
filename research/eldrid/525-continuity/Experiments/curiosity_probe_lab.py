@@ -124,7 +124,10 @@ def main():
              'distinguishable':probes,'not_distinguishable':controls,
              'details':results,
              'timestamp_utc':datetime.now(timezone.utc).isoformat()}
-    output=Path(__file__).with_suffix('.json')
+    # Never overwrite the tracked reference result when this test is rerun.
+    # Keep new experimental runs outside the canonical source inventory.
+    output=Path(__file__).resolve().parent / 'Reports' / 'latest-probe-result.json'
+    output.parent.mkdir(exist_ok=True)
     output.write_text(json.dumps(summary,indent=2)+'\n')
     print('PASS',len(results),'controlled comparisons;',
           probes,'revealed,',controls,'not revealed')
