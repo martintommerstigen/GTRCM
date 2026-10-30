@@ -5,51 +5,38 @@ import Combine
 /// It receives transduced offers, never UI setters or network commands.
 private actor ContinuityCore {
     private var state: ContinuityState
-    private let storageURL: URL
+    private let archive: ContinuityArchive
     private let canSave: Bool
     let recoveryNote: String
+    private var persistenceWarning: String?
     private var loop: Task<Void, Never>?
-    private var expression: (@Sendable (ContinuityState) -> Void)?
+    private var expression: (@Sendable (ContinuityObservation) -> Void)?
 
     init() {
         let folder = FileManager.default.urls(
             for: .applicationSupportDirectory, in: .userDomainMask
         )[0].appendingPathComponent("525-Continuity", isDirectory: true)
-        let url = folder.appendingPathComponent("current-state-v1.json")
-        storageURL = url
-        let loaded: ContinuityState?
-        if let data = try? Data(contentsOf: url) {
-            loaded = try? JSONDecoder().decode(ContinuityState.self, from: data)
-        } else {
-            loaded = nil
-        }
-
-        if let restored = loaded,
-           restored.schema == 1, restored.phases.count == 4,
-           restored.sensitivities.count == 4, restored.traces.count == 4,
-           restored.phases.allSatisfy(\.isFinite),
-           restored.energy.isFinite, restored.coherence.isFinite {
-            state = restored
-            canSave = true
-            recoveryNote = "CORE · VIDEREFØRT"
-        } else if FileManager.default.fileExists(atPath: url.path) {
-            state = ContinuityState.initial()
-            canSave = false // Never overwrite unknown/failed lineage files.
-            recoveryNote = "CORE · LAGRING KAN IKKE LESES. ORIGINALEN ER BEVART."
-        } else {
-            state = ContinuityState.initial()
-            canSave = true
-            recoveryNote = "CORE · NY LOKAL VIDEREFØRING"
-        }
-        try? FileManager.default.createDirectory(
-            at: folder, withIntermediateDirectories: true
+        archive = ContinuityArchive(
+            url: folder.appendingPathComponent("current-state-v1.json")
         )
+        let loaded = archive.load()
+        state = loaded.state
+        canSave = loaded.mayWrite
+        switch loaded.disposition {
+        case .new:
+            recoveryNote = "CORE · NY LOKAL VIDEREFØRING"
+        case .restored:
+            recoveryNote = "CORE · VIDEREFØRT"
+        case .unreadable:
+            recoveryNote = "CORE · UKJENT SPOR BEVART · LAGRING LÅST"
+            persistenceWarning = "Original tilstand kan ikke leses"
+        }
     }
 
-    func start(_ sink: @escaping @Sendable (ContinuityState) -> Void) {
+    func start(_ sink: @escaping @Sendable (ContinuityObservation) -> Void) {
         expression = sink
         persist() // Preserve the new lineage even before the first timed step.
-        sink(state)
+        emit()
         guard loop == nil else { return }
         loop = Task { [weak self] in
             while !Task.isCancelled {
@@ -62,14 +49,16 @@ private actor ContinuityCore {
 
     private func internalStep() {
         ContinuityRule.advance(&state)
-        expression?(state)
         if state.transitions.isMultiple(of: 10) { persist() }
+        // Core advances at 10 Hz; Skin reads a bounded expression at 0.5 Hz.
+        // A new real sensory effect is still expressed immediately in offer().
+        if state.transitions.isMultiple(of: 20) { emit() }
     }
 
     func offer(_ impulse: ContinuityImpulse) -> Bool {
         let accepted = ContinuityRule.receive(impulse, into: &state)
-        expression?(state)
         persist()
+        emit()
         return accepted
     }
 
@@ -80,10 +69,17 @@ private actor ContinuityCore {
         expression = nil
     }
 
+    private func emit() {
+        expression?(ContinuityObservation(state, warning: persistenceWarning))
+    }
+
     private func persist() {
-        guard canSave else { return }
-        guard let data = try? JSONEncoder().encode(state) else { return }
-        try? data.write(to: storageURL, options: [.atomic])
+        do {
+            try archive.save(state, allowed: canSave)
+            persistenceWarning = nil
+        } catch {
+            persistenceWarning = "Lagring mislyktes: \(error.localizedDescription)"
+        }
     }
 }
 
@@ -97,8 +93,10 @@ struct ContinuityObservation: Sendable {
     let coherence: Double
     let entropy: Double
     let lastEffect: Double
+    let storageWarning: String?
 
-    init(_ state: ContinuityState) {
+    init(_ state: ContinuityState, warning: String?) {
+        storageWarning = warning
         lineageShort = String(state.lineageID.uuidString.prefix(8))
         transitions = state.transitions
         accepted = state.accepted
@@ -124,9 +122,12 @@ final class ContinuitySkin: ObservableObject {
     func resume() {
         Task {
             status = core.recoveryNote
-            await core.start { [weak self] state in
+            await core.start { [weak self] observation in
                 Task { @MainActor [weak self] in
-                    self?.observation = ContinuityObservation(state)
+                    self?.observation = observation
+                    if observation.storageWarning != nil {
+                        self?.status = "CORE · LAGRING TRENGER TILSYN"
+                    }
                 }
             }
         }
