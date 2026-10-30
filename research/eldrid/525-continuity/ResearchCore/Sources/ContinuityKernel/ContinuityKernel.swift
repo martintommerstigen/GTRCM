@@ -40,6 +40,13 @@ enum ContinuityRule {
         min(b, max(a, x))
     }
 
+    /// A physical circle must not emit negative phase coordinates when
+    /// Swift's truncatingRemainder sees a negative perturbation.
+    static func wrapped(_ angle: Double) -> Double {
+        let candidate = angle.truncatingRemainder(dividingBy: twoPi)
+        return candidate < 0 ? candidate + twoPi : candidate
+    }
+
     static func measure(_ state: inout ContinuityState) {
         let n = Double(state.phases.count)
         let x = state.phases.reduce(0.0) { $0 + cos($1) } / n
@@ -61,8 +68,7 @@ enum ContinuityRule {
             let inertia = 0.031 + Double(i) * 0.006
             let influence = 0.13 * state.energy * state.sensitivities[i] * coupling
                           + 0.065 * state.traces[i]
-            state.phases[i] = (before[i] + inertia + influence)
-                .truncatingRemainder(dividingBy: twoPi)
+            state.phases[i] = wrapped(before[i] + inertia + influence)
             state.traces[i] = bounded(0.973 * state.traces[i] + 0.027 * coupling, -1, 1)
             state.sensitivities[i] = bounded(
                 state.sensitivities[i] + 0.0006 * (abs(coupling) - 0.22),
@@ -107,8 +113,7 @@ enum ContinuityRule {
             // A sense can modify the Core only through this internal rule.
             let effect = acceptedForce * input.channels[i] * state.sensitivities[i]
             state.traces[i] = bounded(state.traces[i] + 0.28 * effect, -1, 1)
-            state.phases[i] = (state.phases[i] + 0.25 * effect)
-                .truncatingRemainder(dividingBy: twoPi)
+            state.phases[i] = wrapped(state.phases[i] + 0.25 * effect)
         }
         state.energy = bounded(state.energy - cost, 0, 1)
         state.debt = bounded(state.debt + cost * 0.45, 0, 2)
