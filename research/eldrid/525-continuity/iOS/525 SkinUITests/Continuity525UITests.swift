@@ -1,0 +1,60 @@
+import XCTest
+
+/// End-to-end checks for the actual SwiftUI membrane on the simulator.
+/// These are NOT substitutes for a physical iPhone acceptance test.
+final class Continuity525UITests: XCTestCase {
+    override func setUpWithError() throws {
+        continueAfterFailure = false
+    }
+
+    @MainActor
+    func testLocalCoreAndRondellMakeARealLoop() throws {
+        let app = XCUIApplication()
+        app.launch()
+
+        let counter = app.staticTexts["continuity-transition-count"]
+        XCTAssertTrue(counter.waitForExistence(timeout: 15))
+        let earlier = counter.label
+        let changes = XCTNSPredicateExpectation(
+            predicate: NSPredicate(format: "label != %@", earlier),
+            object: counter
+        )
+        XCTAssertEqual(XCTWaiter.wait(for: [changes], timeout: 5), .completed,
+                       "Core must continue without new Skin input")
+
+        let impulse = app.buttons["continuity-give-impulse"]
+        if !impulse.isHittable { app.swipeUp() }
+        XCTAssertTrue(impulse.waitForExistence(timeout: 10))
+        impulse.tap()
+
+        let result = app.staticTexts["continuity-offer-status"]
+        XCTAssertTrue(result.waitForExistence(timeout: 10))
+        let accepted = XCTNSPredicateExpectation(
+            predicate: NSPredicate(format: "label CONTAINS[c] %@", "INTEGRERT"),
+            object: result
+        )
+        XCTAssertEqual(XCTWaiter.wait(for: [accepted], timeout: 8), .completed,
+                       "A physical-like touch must pass through Skin into Core")
+    }
+
+    @MainActor
+    func testNoFakeNetworkAndLineageSurvivesRelaunch() throws {
+        let app = XCUIApplication()
+        app.launch()
+        XCTAssertTrue(app.staticTexts["LOKAL · FRAKOBLET"].waitForExistence(timeout: 10))
+
+        let counter = app.staticTexts["continuity-transition-count"]
+        XCTAssertTrue(counter.waitForExistence(timeout: 12))
+        let before = counter.label
+        let firstToken = before.components(separatedBy: " ")
+        XCTAssertTrue(firstToken.count >= 2)
+        let lineage = firstToken[1]
+
+        app.terminate()
+        app.launch()
+        let after = app.staticTexts["continuity-transition-count"]
+        XCTAssertTrue(after.waitForExistence(timeout: 12))
+        XCTAssertTrue(after.label.contains("SPOR " + lineage),
+                      "Relaunch should restore CURRENT Core state, not create an unrelated Core")
+    }
+}
