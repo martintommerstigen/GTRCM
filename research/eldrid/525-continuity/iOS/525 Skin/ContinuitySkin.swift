@@ -98,31 +98,6 @@ private actor ContinuityCore {
     }
 }
 
-/// Skin's limited public interpretation; not the Core's private state.
-struct ContinuityObservation: Sendable {
-    let lineageShort: String
-    let transitions: UInt64
-    let accepted: UInt64
-    let hue: Double
-    let energy: Double
-    let coherence: Double
-    let entropy: Double
-    let lastEffect: Double
-    let storageWarning: String?
-
-    init(_ state: ContinuityState, warning: String?) {
-        storageWarning = warning
-        lineageShort = String(state.lineageID.uuidString.prefix(8))
-        transitions = state.transitions
-        accepted = state.accepted
-        hue = state.phases[0] / (2 * Double.pi)
-        energy = state.energy
-        coherence = state.coherence
-        entropy = state.entropy
-        lastEffect = state.lastEffect
-    }
-}
-
 /// Skin owns the sensory limits and outward expression, never the Core state.
 @MainActor
 final class ContinuitySkin: ObservableObject {
@@ -131,10 +106,24 @@ final class ContinuitySkin: ObservableObject {
     @Published private(set) var lastOffer: String = "Ingen sansehendelse ennå"
     @Published private(set) var reflectedText: String = ""
     @Published private(set) var offline: Bool = true
+    @Published private(set) var networkStatus: String =
+        "UDP TEST · INGEN PAKKE SENDT"
+    @Published private(set) var huginLive: Bool = false
+    @Published private(set) var huginLiveStatus: String = "LIVE · AV"
 
     private let core = ContinuityCore()
     private var lifecycleRevision: UInt64 = 0
     private var wantsActive: Bool = false
+    private var liveSession: ContinuityHuginSession?
+    private var liveTask: Task<Void, Never>?
+
+    // Only in a simulator Debug build. Never part of the iPhone
+    // production interface and never triggered without an explicit
+    // test-process launch argument.
+    #if DEBUG && targetEnvironment(simulator)
+    private var simulatorProbeSent = false
+    private static var simulatorLiveStarted = false
+    #endif
 
     func resume() {
         guard !wantsActive else { return }
@@ -150,6 +139,18 @@ final class ContinuitySkin: ObservableObject {
                           self.wantsActive,
                           self.lifecycleRevision == revision else { return }
                     self.observation = observation
+                    #if DEBUG && targetEnvironment(simulator)
+                    if !self.simulatorProbeSent &&
+                       ProcessInfo.processInfo.arguments.contains("--525-simulator-hugin-smoke") {
+                        self.simulatorProbeSent = true
+                        self.sendHuginProbe(ipv4: "192.168.68.58")
+                    }
+                    if !ContinuitySkin.simulatorLiveStarted &&
+                        ProcessInfo.processInfo.arguments.contains("--525-simulator-hugin-live") {
+                        ContinuitySkin.simulatorLiveStarted = true
+                        self.startHuginLive(ipv4: "192.168.68.58")
+                    }
+                    #endif
                     if observation.storageWarning != nil {
                         self.status = "CORE · LAGRING TRENGER TILSYN"
                     }
@@ -159,6 +160,7 @@ final class ContinuitySkin: ObservableObject {
     }
 
     func pause() {
+        stopHuginLive()
         guard wantsActive else { return }
         wantsActive = false
         lifecycleRevision &+= 1
@@ -205,6 +207,76 @@ final class ContinuitySkin: ObservableObject {
         Task {
             let accepted = await core.offer(event)
             lastOffer = accepted ? "\(kind) · INTEGRERT" : "\(kind) · AVVIST AV CORE"
+        }
+    }
+
+    /// Explicitly bounded: <=40 frames, <=20s, one sender socket.
+    /// This is outward observation of Core, never a Core mutation.
+    func startHuginLive(ipv4: String) {
+        guard wantsActive, !huginLive, observation != nil else {
+            huginLiveStatus = "LIVE · KREVER AKTIV CORE"
+            return
+        }
+        guard let session = ContinuityHuginSession(
+            ipv4: ipv4,
+            report: { [weak self] message in
+                Task { @MainActor [weak self] in
+                    guard let self, self.huginLive else { return }
+                    self.huginLiveStatus = message
+                }
+            }
+        ) else {
+            huginLiveStatus = "LIVE · UGYLDIG IPv4-ADRESSE"
+            return
+        }
+        liveSession = session
+        huginLive = true
+        huginLiveStatus = "LIVE · STARTER (MAKS 20 S)"
+        session.start()
+        liveTask = Task { @MainActor [weak self] in
+            guard let self else { return }
+            for _ in 0..<40 {
+                guard !Task.isCancelled, self.wantsActive,
+                      self.liveSession === session,
+                      let current = self.observation else { break }
+                session.send(current)
+                do {
+                    try await Task.sleep(nanoseconds: 500_000_000)
+                } catch { break }
+            }
+            if self.liveSession === session {
+                self.stopHuginLive()
+            }
+        }
+    }
+
+    func stopHuginLive() {
+        liveTask?.cancel()
+        liveTask = nil
+        liveSession?.stop()
+        liveSession = nil
+        huginLive = false
+        huginLiveStatus = "LIVE · AV"
+    }
+
+    /// An opt-in, one-way *Skin* projection. A UDP send has no
+    /// authority to modify Core and no delivery acknowledgement.
+    func sendHuginProbe(ipv4: String) {
+        guard wantsActive, let observation else {
+            networkStatus = "UDP TEST · INGEN AKTIV CORE-OBSERVASJON"
+            return
+        }
+        networkStatus = "UDP TEST · FORSØKER Å SENDE"
+        ContinuityHuginOutput.transmit(observation, ipv4: ipv4) { [weak self] result in
+            Task { @MainActor [weak self] in
+                guard let self else { return }
+                switch result {
+                case .success:
+                    self.networkStatus = "UDP 32 BYTE SENDT · MOTTAK IKKE KVITTERT"
+                case .failure(let error):
+                    self.networkStatus = "UDP FEIL · " + error.localizedDescription
+                }
+            }
         }
     }
 

@@ -11,6 +11,7 @@ struct FluidInterfaceView: View {
     @State private var intensity = 0.60
     @State private var pulse = 0.50
     @State private var isFolded = false
+    @AppStorage("525.gregObserverHost") private var observerHost = "192.168.68.58"
 
     private var hue: Double { skin.observation?.hue ?? 0.1 }
     private var energy: Double { skin.observation?.energy ?? 0.74 }
@@ -75,6 +76,52 @@ struct FluidInterfaceView: View {
                     onText: { skin.offerText($0) }
                 )
                     .padding(.horizontal, 12)
+                    .padding(.bottom, 10)
+
+                    VStack(spacing: 9) {
+                        Text("FORSØKSUTGANG · HUGIN 4.5 (32 BYTE)")
+                            .font(.system(size: 10, design: .monospaced))
+                            .foregroundStyle(.white.opacity(0.55))
+                        HStack(spacing: 8) {
+                            TextField("Greg sin lokale IPv4-adresse", text: $observerHost)
+                                .textInputAutocapitalization(.never)
+                                .autocorrectionDisabled()
+                                .keyboardType(.numbersAndPunctuation)
+                                .font(.system(size: 12, design: .monospaced))
+                                .padding(10)
+                                .background(Color.white.opacity(0.08))
+                                .clipShape(RoundedRectangle(cornerRadius: 10))
+                                .accessibilityIdentifier("continuity-greg-host")
+                            Button("SEND TEST") {
+                                skin.sendHuginProbe(ipv4: observerHost)
+                            }
+                            .font(.system(size: 12, weight: .medium))
+                            .accessibilityIdentifier("continuity-send-hugin-probe")
+                        }
+                        HStack {
+                            Button(skin.huginLive ? "STOPP LIVE" : "VIS I HUGIN · 20 S") {
+                                if skin.huginLive {
+                                    skin.stopHuginLive()
+                                } else {
+                                    skin.startHuginLive(ipv4: observerHost)
+                                }
+                            }
+                            .font(.system(size: 11, weight: .medium))
+                            .accessibilityIdentifier("continuity-hugin-live")
+                            Spacer()
+                            Text(skin.huginLiveStatus)
+                                .font(.system(size: 9, design: .monospaced))
+                                .foregroundStyle(.white.opacity(0.55))
+                        }
+                        Text(skin.networkStatus)
+                            .font(.system(size: 9, design: .monospaced))
+                            .foregroundStyle(.white.opacity(0.55))
+                            .accessibilityIdentifier("continuity-udp-status")
+                        Text("Bare begrenset uttrykk sendes. Ingen kvittering eller Core-styring.")
+                            .font(.system(size: 9))
+                            .foregroundStyle(.white.opacity(0.35))
+                    }
+                    .padding(.horizontal, 20)
                     .padding(.bottom, 10)
                 }
                 .frame(maxHeight: 370)

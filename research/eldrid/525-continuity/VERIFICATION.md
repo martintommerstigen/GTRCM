@@ -65,3 +65,71 @@ fortsetter. Første forsøk 30.10 endte med Xcode-feilen
 initialisering av UI-testløperen. **TEST FAILED (miljø)**
 uten utført Core-assertion. Kilde- og byggkontrollen er bestått,
 men selve bakgrunn/forgrunn-atferden er IKKE bekreftet.
+
+
+## LAN-bevis: programmet selv, ikke en ekstern Python-avsender
+
+30.10.2026 sendte 525-Continuity sin Skin-kode en
+Hugin4.5-perturbasjonsprojeksjon fra en kjørende iOS 18.3
+simulator på Martins Mac til Greg (lokalt IPv4-nett).
+Greg sin uavhengige, tidsbegrensede mottaker bekreftet
+32 byte og dekodet alle åtte little-endian float32.
+Bevis (rå byte + JSON på Greg):
+
+  /home/olliver/Dokumenter/Eldrid_Rolf/525_wire_probe/
+  20261030T083113Z.bin og 20261030T083113Z.json
+
+SHA256: e757b037a0590fd3d8090b93995b4c6c445521bf9a1eeea9c226c9c72f3b7d76
+
+Kildeprogrammets Skin-instans ble startet med eksplisitt
+testargument --525-simulator-hugin-smoke. Denne veien er
+kompilert bare med DEBUG og targetEnvironment(simulator).
+Appens vanlige nettverksutgang er fortsatt av som standard.
+Appens faktiske Hugin-knapp ble IKKE vellykket aktivert av
+XCUITest, siden testløperens AX-tjeneste returnerte
+kAXErrorServerNotFound. Vellykket nettverksbevis er dermed
+**appens Skin-sender til Greg**, IKKE en verifisert brukerberøring,
+Hugin-GUI eller toveis RFP-forbindelse.
+
+To nye Core/WireTester tester rammeformat og at interne minnespor
+ikke sniker seg inn når observerte verdier holdes like.
+**15/15 Swift-tester** bestått 30.10.2026.
+Produksjonsbygg inneholder ikke automatisk testutsending.
+
+
+## Hugin 525: levende økt og reproduserbar kilde
+
+Mac-simulatorens egne 525-Skin sendte via Network.framework
+til Greg, hvor Eldrids Hugin-gaffel mottok gjentatte 32-byte
+uttrykk med endrede fasekomponenter. Feltet «amp» i den
+oppdaterte observasjonsprojeksjonen er Core-energi, «pos.z»
+er siste virkning, «coh» er koherens; projeksjonen beskriver
+ikke fysiske romkoordinater.
+
+Hugin 525 er laget i isolert kilde under Hugin/ og testet på
+Greg med cargo test: 4 av 4 PASS. Blant testene er kontroll
+av avvisning av feilformat, stabil øktnøkkel og dynamisk
+oppdatering av *samme* oppfattede node.
+
+Det gamle 32-byte-formatet mangler persistent kildesignatur,
+så Hugin kan ikke bevise identitet på tvers av UDP-økter.
+I et forsøk oppstod flere transportøkter etter
+simulatorautostart; nå finnes en prosessomfattende
+engangssperre for kun testmodus. Nytt bygg er bestått,
+men endelig negativkontroll for denne rettelsen gjenstår.
+Det opprinnelige Hugin og original-525 er urørt.
+
+15 Swift-tester og 4 Hugin-tester bestått, iPhoneOS
+BUILD SUCCEEDED. Tidligere simulator-UI-testene var
+bestått før disse nettverksendringene. Nye UI-tester
+strandet i Xcodes AX-tjeneste og telles ikke som bestått.
+
+
+### Etterfølgende engangs- og identitetskontroll
+
+Loggen fra Greg, 2026-10-30-final-singleton.log, viser
+29 mottatte pakker fra 192.168.68.50:50776 og
+active_source_sessions=1 for alle mottaksavlesningene.
+Hugin ble avsluttet kontrollert av timeout etter 40 s.
+Det viser stabil kildeidentitet i denne konkrete
+observasjonsøkten, ikke en permanent Core-identitet.

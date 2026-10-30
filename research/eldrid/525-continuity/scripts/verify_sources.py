@@ -23,7 +23,7 @@ def verify(root: Path) -> int:
                 failures.append(f"Changed: {relative}: {current[:12]} != {digest[:12]}")
     actual = {
         str(p.relative_to(root))
-        for stem in ("ResearchCore", "iOS", "LegacySources", "scripts")
+        for stem in ("ResearchCore", "iOS", "LegacySources", "scripts", "Receiver", "Hugin")
         for p in (root / stem).rglob("*")
         if p.is_file() and not p.is_symlink()
         and not any(a in p.parts for a in

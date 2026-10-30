@@ -1,8 +1,9 @@
 # 525-Continuity — Eldrids første virksomme videreføring
 
 Bygget i et EGET arbeidsområde 29. oktober 2026. Gamle 525-versjoner på
-Mac/Greg er ikke overskrevet. Dette er en kjørbar OFFLINE iPhone-utgave,
-ikke en ferdig GTRCM-fysikk eller verifisert nettverkstest.
+Mac/Greg er ikke overskrevet. Dette er en kjørbar LOKAL iPhone-utgave med en frivillig
+utgående UDP-forsøkskanal, ikke ferdig GTRCM-fysikk eller
+bekreftet toveis Hugin-/RustWorld-kontakt.
 
 ## Virksomme deler
 
@@ -34,7 +35,7 @@ ResearchCore er et selvstendig Swift Package:
     cd ~/Documents/525-Continuity-Eldrid-2026-10-29/ResearchCore
     DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer swift test
 
-13/13 Core-tester bestått 2026-10-30, inkludert 10 000 kontrollerte
+15/15 Core- og HuginWire32-tester bestått 2026-10-30, inkludert 10 000 kontrollerte
 steg, sirkulært faseomslag, atomisk lagring, korrupt-arkiv-beskyttelse
 og kontrafaktisk virkning av sansning. 2/2 automatiske UI-tester
 bestått på iOS 18.3 simulator 2026-10-30.
@@ -77,8 +78,10 @@ For fysisk installasjon: velg riktig Apple-konto og team i
 Xcode Settings -> Accounts og Signing & Capabilities, og bruk en
 Xcode-versjon som støtter iOS 27. Bevar separat bundle-ID.
 
-IKKE VERIFISERT: installasjon på fysisk telefon, faktiske UI-trykk,
-RustWorld/RFP/Hugin-integrasjon eller fullstendig GTRCM-mikrofysikk.
+IKKE VERIFISERT: installasjon på fysisk telefon, fysisk UI-trykk,
+RustWorld/RFP4/Hugin-GUI-integrasjon eller fullstendig GTRCM-mikrofysikk.
+En testpakke fra faktisk simulator-kjørende 525 Skin BLE mottatt og
+validert av en separat Python-mottaker på Greg 30.10.2026.
 Headeren viser korrekt LOKAL / FRAKOBLET.
 
 ## Neste eksakte aksepttest
@@ -133,3 +136,66 @@ kjøringen ble AVBRUTT av Xcode-testløperens
 AX initialization timeout før forventningskontrollen startet.
 Testen er dermed ikke bestått og rapporteres separat fra de
 to faktisk beståtte UI-testene. Se VERIFICATION.md.
+
+
+## Frivillig observatørutgang: 525 → Greg
+
+525 har nå en frivillig testseksjon i Skin. En lesbar IPv4-adresse
+kan velges, og SEND TEST overfører en 32-byte projeksjon av bare
+ContinuityObservation over UDP/52529. Ingen intern fase- eller
+minne-array, eller tekst, sendes. INGEN automatisk nettverkssending
+ved vanlig appstart. Uten kvittering viser den UDP SENDT ·
+MOTTAK IKKE KVITTERT og ikke en falsk «connected»-status.
+
+Dette er formatet fra Hugin 4.5 sin UDP-perturbasjonsleser: nøyaktig
+8 little-endian float32 (pos[3],dir[3],amp,coh). Det er **ikke**
+en RFP4-header eller en kildeautentisert transport. Valgt posisjon
+og retning er matematiske projeksjoner av observasjonen, ikke
+fysiske partiklers posisjon. RFP-genetisk identitet er fortsatt åpen.
+
+Greg mottok en faktisk appgenerert datagram ved hjelp av
+Receiver/receive_once.py (kopi i Eldrid_Rolf/525_wire_probe på Greg).
+Mottatt 2026-10-30 08:31:13 UTC, 32 byte, SHA256
+e757b037a0590fd3d8090b93995b4c6c445521bf9a1eeea9c226c9c72f3b7d76.
+Kvittering og råpakke finnes på Greg i 525_wire_probe.
+Den automatiske GUI-knappetesten strandet i Xcode AX og teller
+ikke som bestått; en eksplisitt **simulator-/DEBUG-only** launch-
+parameter --525-simulator-hugin-smoke utløste Skin-senderen i
+den kjørende 525-app-prosessen. Den finnes ikke i faktisk iPhone-
+bygg. Dette viser App→Greg-wire, ikke GUI-trykk eller Hugin-render.
+
+Les VERIFICATION.md for presis status. Neste test er en
+fysisk iPhone-installasjon med kompatibel Xcode og signering,
+deretter Hugin som faktisk renderende mottaker og en separat,
+avgrenset returkanal (hvis forskningen begrunner den).
+
+
+## Hugin 525: tidsavgrenset uttrykksstrøm (30.10.2026)
+
+525 sin Skin har nå en frivillig "VIS I HUGIN · 20 S"-knapp.
+Maksimalt 40 pakker sendes på 20 sekunder, cirka 2 Hz,
+fra én UDP-økt. Skift til bakgrunn avbryter forsøket.
+Kun begrenset ContinuityObservation går ut; ingen Core-tilstand
+kan settes gjennom mottakeren. Nettverkstilgang krever iOS-samtykke.
+
+Eldrids isolerte Hugin 4.5-gafling ligger under
+Hugin/hugin_525_observatory med en lokal Rust-avhengighet.
+Den bruker 32-byte framing, ikke RFP4, og stabil nøkkel
+for transportØKT (kilde-IP + port), ikke et metafysisk
+identitetsnummer. Hugin følger oppdatert energi og koherens
+i én kilde uten å opprette en ny node ved hver ny fase.
+
+På Greg har den grafiske wgpu-Hugin-prosessen mottatt
+en lang serie påfølgende datagrammer fra 525-simulatoren.
+To tester viste også flere midlertidige kildeøkter.
+Simulatorens *automatiske testoppstart* er derfor nå gjort
+prosessomfattende engangsaktivert. I en senere ren testkjøring på Greg ble 29 pakker
+mottatt fra nøyaktig ett endepunkt; Hugin logget
+active_source_sessions=1 gjennom hele mottaksperioden.
+Dette er et positivt testresultat for økt-kontinuitet,
+ikke for ontologisk identitet.
+
+Resultater: 15/15 Swift-tester og 4/4 Hugin Rust-tester PASS.
+Usignert iPhoneOS-build PASS. Tidligere 2/2 UI-tester PASS,
+men ny UI-knappetest feilet i Xcode sin tilgjengelighetstjeneste.
+Fysisk iPhone er fortsatt ikke installert.

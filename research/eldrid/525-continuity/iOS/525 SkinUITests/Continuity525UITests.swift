@@ -77,4 +77,36 @@ final class Continuity525UITests: XCTestCase {
         XCTAssertEqual(XCTWaiter.wait(for: [changed], timeout: 10), .completed,
                        "The Core must be resumed after returning to foreground")
     }
+
+    @MainActor
+    func testExplicitHuginWire32ProbeCanBeSent() throws {
+        let app = XCUIApplication()
+        app.launch()
+        let coreCounter = app.staticTexts["continuity-transition-count"]
+        XCTAssertTrue(coreCounter.waitForExistence(timeout: 15))
+        let action = app.buttons["continuity-send-hugin-probe"]
+        for _ in 0..<6 {
+            if action.isHittable { break }
+            app.swipeUp()
+        }
+        XCTAssertTrue(action.waitForExistence(timeout: 12))
+        XCTAssertTrue(action.isHittable)
+        action.tap()
+
+        // On first local-network usage, the user must explicitly permit it.
+        let alert = app.alerts.firstMatch
+        if alert.waitForExistence(timeout: 6) {
+            let allow = alert.buttons["Allow"]
+            if allow.exists { allow.tap() }
+        }
+        let status = app.staticTexts["continuity-udp-status"]
+        XCTAssertTrue(status.waitForExistence(timeout: 15))
+        let sent = XCTNSPredicateExpectation(
+            predicate: NSPredicate(format: "label CONTAINS[c] %@", "SENDT"),
+            object: status
+        )
+        XCTAssertEqual(XCTWaiter.wait(for: [sent], timeout: 20), .completed,
+                       "A test UDP send should complete; receiver is verified separately")
+    }
+
 }
