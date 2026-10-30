@@ -6,7 +6,6 @@ use std::net::SocketAddr;
 use std::time::Instant;
 
 use crate::network::udp_listener::Perturbation;
-use crate::simulation::field_layout::FieldLayout;
 
 use super::spatial_grid::SpatialGrid;
 
@@ -114,7 +113,11 @@ impl PerceptionEngine {
                     0.0,
                 ];
 
-                let pos = FieldLayout::embed(id, &vector);
+                // Observational projection, not physical coordinates:
+                // the historical Hugin embedding ignored all three
+                // transmitted pos fields. Restore them as a bounded
+                // instrument-specific 3D presentation.
+                let pos = Self::project_observation(p.pos);
 
                 PerceivedNode {
                     id,
@@ -141,13 +144,15 @@ impl PerceptionEngine {
             node.tension = p.coh;
             node.energy = p.amp;
 
-            let target = FieldLayout::embed(node.id, &node.vector);
+            let target = Self::project_observation(p.pos);
 
-            // 🔥 samme dynamikk som før
+            // Explicit observation instrument response, not a
+            // physical force law. Stable across GPU frame-rate changes.
+            let alpha = (safe_dt * 7.0).clamp(0.0, 1.0);
             for i in 0..3 {
-                let err = target[i] - node.estimated_pos[i];
-                node.velocity[i] += err * 0.2 / safe_dt;
-                node.estimated_pos[i] += node.velocity[i] * safe_dt;
+                let old = node.estimated_pos[i];
+                node.estimated_pos[i] = old + alpha * (target[i] - old);
+                node.velocity[i] = (node.estimated_pos[i] - old) / safe_dt;
             }
 
             node.saliency =
@@ -157,6 +162,15 @@ impl PerceptionEngine {
         }
 
         self.nodes.values().cloned().collect()
+    }
+
+    /// Bounded observatory coordinates for a channel, not real space.
+    fn project_observation(raw: [f32; 3]) -> [f32; 3] {
+        [
+            raw[0].clamp(-1.0, 1.0) * 320.0,
+            raw[1].clamp(-1.0, 1.0) * 320.0,
+            raw[2].clamp(0.0, 1.0) * 280.0 - 140.0,
+        ]
     }
 
     /// Ephemeral observation-session key, not a claim about ontological identity.
@@ -171,6 +185,30 @@ impl PerceptionEngine {
 mod tests {
     use super::*;
     use std::net::{IpAddr, Ipv4Addr, SocketAddr};
+    #[test]
+    fn changing_only_packet_position_changes_rendered_observation() {
+        let mut engine = PerceptionEngine::new();
+        let source = SocketAddr::new(IpAddr::V4(Ipv4Addr::LOCALHOST), 50215);
+        let base = Perturbation {
+            pos: [1.0, 0.0, 0.0],
+            dir: [0.2, 0.4, 0.0],
+            amp: 0.75,
+            coh: 0.65,
+            source,
+        };
+        let first = engine.process(vec![base], 0.1);
+        assert_eq!(first.len(), 1);
+        assert!((first[0].estimated_pos[0] - 320.0).abs() < 1e-3);
+        let altered = Perturbation { pos: [0.0, 1.0, 1.0], ..base };
+        let later = engine.process(vec![altered], 0.1);
+        assert_eq!(later.len(), 1);
+        assert_eq!(later[0].id, first[0].id);
+        assert!(later[0].estimated_pos[0] < first[0].estimated_pos[0]);
+        assert!(later[0].estimated_pos[1] > first[0].estimated_pos[1]);
+        assert!(later[0].estimated_pos[2] > first[0].estimated_pos[2]);
+        assert!((later[0].coherence - first[0].coherence).abs() < 1e-6);
+    }
+
     #[test]
     fn a_source_updates_the_same_observed_node() {
         let mut engine = PerceptionEngine::new();
