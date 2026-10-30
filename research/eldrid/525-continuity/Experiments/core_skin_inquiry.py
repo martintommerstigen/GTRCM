@@ -49,6 +49,7 @@ class Reply:
     granted: bool
     applied: int | None
     values: tuple[float, ...]
+    capability_epoch: int = 0
 
 
 class InquiryCore:
@@ -67,6 +68,7 @@ class InquiryCore:
         self.pending: Request | None = None
         self.awaiting_reply: bool = False
         self.closed_channels: set[int] = set()
+        self.capability_epoch = -1
         self.granted = 0
         self.refused = 0
         self.self_declined = 0
@@ -112,6 +114,8 @@ class InquiryCore:
             raise ValueError("Malformed/nonfinite bounded observation")
         if reply.sequence != self.step_number:
             raise ValueError("Stale or future observation")
+        if reply.capability_epoch < self.capability_epoch:
+            raise ValueError("Stale capability state")
         requested = self.pending.channel if self.pending else None
         if reply.requested != requested:
             raise ValueError("Reply does not match pending proposal")
@@ -121,6 +125,11 @@ class InquiryCore:
             raise ValueError("Skin cannot silently substitute a different probe")
         if self.pending is None and (reply.granted or reply.applied is not None):
             raise ValueError("Skin cannot invent an unrequested probe")
+        if reply.capability_epoch > self.capability_epoch:
+            # A new sensor might have appeared. Do not treat an earlier
+            # refusal as a permanent truth about the world.
+            self.closed_channels.clear()
+            self.capability_epoch = reply.capability_epoch
         if self.pending is not None and not reply.granted:
             self.refused += 1
             self.closed_channels.add(self.pending.channel)
@@ -151,6 +160,7 @@ class SkinWorld:
                  seed: int):
         self._state = make_state(hidden_channel, hidden_amp)
         self._available = available
+        self.capability_epoch = 0
         self.blind = blind
         rng = random.Random(seed)
         self._noise = [
@@ -159,6 +169,13 @@ class SkinWorld:
         ]
         self.step_number = 0
         self.applied_history: list[int | None] = []
+
+    def update_available(self, available: frozenset[int]) -> None:
+        if not available.issubset(set(range(SENSOR_CHANNELS))):
+            raise ValueError("Invalid sensor capability")
+        if available != self._available:
+            self._available = available
+            self.capability_epoch += 1
 
     def exchange(self, requested: Request | None) -> Reply:
         if requested is not None:
@@ -178,6 +195,7 @@ class SkinWorld:
             requested=requested.channel if requested else None,
             granted=applied is not None, applied=applied,
             values=tuple(value+noise[i] for i, value in enumerate(y)),
+            capability_epoch=self.capability_epoch,
         )
         self.applied_history.append(applied)
         self.step_number += 1
@@ -297,12 +315,41 @@ class InquiryBoundaryTests(unittest.TestCase):
             core.assimilate(Reply(0,None,False,None,(0.,1.)))
         self.assertTrue(core.awaiting_reply)
 
+    def test_new_sensor_epoch_reopens_a_previously_refused_channel(self):
+        core=InquiryCore("random",seed=11)
+        skin=SkinWorld(0,.24,available=frozenset(),blind=False,seed=11)
+        first=core.propose()
+        self.assertIsNotNone(first)
+        core.assimilate(skin.exchange(first))
+        self.assertIn(first.channel,core.closed_channels)
+        skin.update_available(frozenset(range(4)))
+        # The epoch change itself is a bounded Skin reply; it must
+        # not reveal the world's hidden sensitivity.
+        request=core.propose()
+        reply=skin.exchange(request)
+        self.assertEqual(reply.capability_epoch,1)
+        core.assimilate(reply)
+        self.assertEqual(core.closed_channels,set())
+        self.assertEqual(core.capability_epoch,1)
+        self.assertEqual(core.refused,1)
+        self.assertEqual(core.granted,1)
+
+    def test_stale_sensor_epoch_cannot_undo_reopened_capability(self):
+        core=InquiryCore("silent",seed=11)
+        core.propose()
+        core.assimilate(Reply(0,None,False,None,(1.,0.,1.),2))
+        core.propose()
+        with self.assertRaises(ValueError):
+            core.assimilate(Reply(1,None,False,None,(1.,0.,1.),1))
+        self.assertTrue(core.awaiting_reply)
+        core.assimilate(Reply(1,None,False,None,(1.,0.,1.),2))
+
     def test_no_world_state_returned_to_core(self):
         reply=SkinWorld(0,.24,available=frozenset(),blind=False,
                         seed=7).exchange(None)
         self.assertEqual(
             tuple(reply.__dataclass_fields__),
-            ("sequence","requested","granted","applied","values")
+            ("sequence","requested","granted","applied","values","capability_epoch")
         )
         self.assertFalse(any(hasattr(reply, name) for name in
                              ("state","phases","sensitivity","truth")))
@@ -344,7 +391,7 @@ def benchmark(seeds: int) -> dict:
     return {
         "status":"PASS",
         "scope":"programmed endogenous runtime choice, Skin gate and rejection; not autonomous creation of questions",
-        "unit_tests":"eight boundary controls must pass",
+        "unit_tests":"ten boundary controls must pass",
         "seed_count":seeds,"results":results
     }
 
