@@ -11,6 +11,8 @@ private actor ContinuityCore {
     private var persistenceWarning: String?
     private var loop: Task<Void, Never>?
     private var expression: (@Sendable (ContinuityObservation) -> Void)?
+    private var newestLifecycleRevision: UInt64 = 0
+    private var isActive: Bool = false
 
     init() {
         let folder = FileManager.default.urls(
@@ -33,40 +35,53 @@ private actor ContinuityCore {
         }
     }
 
-    func start(_ sink: @escaping @Sendable (ContinuityObservation) -> Void) {
-        expression = sink
-        persist() // Preserve the new lineage even before the first timed step.
-        emit()
-        guard loop == nil else { return }
-        loop = Task { [weak self] in
-            while !Task.isCancelled {
-                try? await Task.sleep(nanoseconds: 100_000_000)
-                if Task.isCancelled { break }
-                await self?.internalStep()
+    /// iOS can schedule overlapping lifecycle events; an older call
+    /// must never undo a newer foreground/background decision.
+    func setRunning(_ running: Bool,
+                    revision: UInt64,
+                    sink: (@Sendable (ContinuityObservation) -> Void)? = nil) {
+        guard revision >= newestLifecycleRevision else { return }
+        newestLifecycleRevision = revision
+        isActive = running
+        if running {
+            guard let sink else { return }
+            expression = sink
+            persist()
+            emit()
+            guard loop == nil else { return }
+            loop = Task { [weak self] in
+                while !Task.isCancelled {
+                    do {
+                        try await Task.sleep(nanoseconds: 100_000_000)
+                    } catch {
+                        break
+                    }
+                    if Task.isCancelled { break }
+                    await self?.internalStep()
+                }
             }
+        } else {
+            loop?.cancel()
+            loop = nil
+            persist()
+            expression = nil
         }
     }
 
     private func internalStep() {
+        guard isActive else { return }
         ContinuityRule.advance(&state)
         if state.transitions.isMultiple(of: 10) { persist() }
-        // Core advances at 10 Hz; Skin reads a bounded expression at 0.5 Hz.
-        // A new real sensory effect is still expressed immediately in offer().
+        // Core works at 10 Hz, while Skin samples at 0.5 Hz.
         if state.transitions.isMultiple(of: 20) { emit() }
     }
 
     func offer(_ impulse: ContinuityImpulse) -> Bool {
+        guard isActive else { return false }
         let accepted = ContinuityRule.receive(impulse, into: &state)
         persist()
         emit()
         return accepted
-    }
-
-    func pause() {
-        loop?.cancel()
-        loop = nil
-        persist()
-        expression = nil
     }
 
     private func emit() {
@@ -118,15 +133,25 @@ final class ContinuitySkin: ObservableObject {
     @Published private(set) var offline: Bool = true
 
     private let core = ContinuityCore()
+    private var lifecycleRevision: UInt64 = 0
+    private var wantsActive: Bool = false
 
     func resume() {
+        guard !wantsActive else { return }
+        wantsActive = true
+        lifecycleRevision &+= 1
+        let revision = lifecycleRevision
         Task {
+            guard wantsActive, lifecycleRevision == revision else { return }
             status = core.recoveryNote
-            await core.start { [weak self] observation in
+            await core.setRunning(true, revision: revision) { [weak self] observation in
                 Task { @MainActor [weak self] in
-                    self?.observation = observation
+                    guard let self,
+                          self.wantsActive,
+                          self.lifecycleRevision == revision else { return }
+                    self.observation = observation
                     if observation.storageWarning != nil {
-                        self?.status = "CORE · LAGRING TRENGER TILSYN"
+                        self.status = "CORE · LAGRING TRENGER TILSYN"
                     }
                 }
             }
@@ -134,7 +159,11 @@ final class ContinuitySkin: ObservableObject {
     }
 
     func pause() {
-        Task { await core.pause() }
+        guard wantsActive else { return }
+        wantsActive = false
+        lifecycleRevision &+= 1
+        let revision = lifecycleRevision
+        Task { await core.setRunning(false, revision: revision) }
     }
 
     func offerTouch(waveform: Double, wavelength: Double,

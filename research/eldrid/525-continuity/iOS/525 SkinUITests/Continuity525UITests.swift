@@ -57,4 +57,24 @@ final class Continuity525UITests: XCTestCase {
         XCTAssertTrue(after.label.contains("SPOR " + lineage),
                       "Relaunch should restore CURRENT Core state, not create an unrelated Core")
     }
+    @MainActor
+    func testBackgroundThenForegroundDoesNotLeaveCoreStopped() throws {
+        let app = XCUIApplication()
+        app.launch()
+        let counter = app.staticTexts["continuity-transition-count"]
+        XCTAssertTrue(counter.waitForExistence(timeout: 15))
+
+        // Real OS lifecycle notifications, not a direct actor test setter.
+        XCUIDevice.shared.press(.home)
+        app.activate()
+        XCTAssertTrue(counter.waitForExistence(timeout: 15))
+
+        let before = counter.label
+        let changed = XCTNSPredicateExpectation(
+            predicate: NSPredicate(format: "label != %@", before),
+            object: counter
+        )
+        XCTAssertEqual(XCTWaiter.wait(for: [changed], timeout: 10), .completed,
+                       "The Core must be resumed after returning to foreground")
+    }
 }
