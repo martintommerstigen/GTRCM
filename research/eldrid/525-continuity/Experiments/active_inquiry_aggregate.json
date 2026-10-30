@@ -597,8 +597,7 @@
         },
         "blind_random": {
           "episodes": 288,
-          "accuracy": 0.25,
-          "mean_true_probability": 0.25,
+          "accuracy": 0.25,          "mean_true_probability": 0.25,
           "mean_brier": 0.75,
           "mean_heldout_future_rmse": 0.0,
           "mean_energy": 0.5848059207195976,
@@ -898,3 +897,75 @@
             0.004881372418009636
           ],
           "interpretation": "positive = variance higher; for future_rmse LOWER is better"
+        },
+        "info_minus_random_correct": {
+          "mean": -0.024305555555555552,
+          "bootstrap_95_interval": [
+            -0.048611111111111105,
+            0.0
+          ],
+          "interpretation": "positive = variance higher; for future_rmse LOWER is better"
+        },
+        "info_minus_random_future_rmse": {
+          "mean": 0.005224233109852597,
+          "bootstrap_95_interval": [
+            0.0034909007117264763,
+            0.006852411684126508
+          ],
+          "interpretation": "positive = variance higher; for future_rmse LOWER is better"
+        },
+        "info_minus_silent_correct": {
+          "mean": -0.027777777777777776,
+          "bootstrap_95_interval": [
+            -0.05555555555555555,
+            -0.006944444444444444
+          ],
+          "interpretation": "positive = variance higher; for future_rmse LOWER is better"
+        },
+        "info_minus_silent_future_rmse": {
+          "mean": 0.006683020249629701,
+          "bootstrap_95_interval": [
+            0.0054440635584407605,
+            0.008003667972054847
+          ],
+          "interpretation": "positive = variance higher; for future_rmse LOWER is better"
+        },
+        "info_minus_variance_correct": {
+          "mean": -0.006944444444444444,
+          "bootstrap_95_interval": [
+            -0.027777777777777776,
+            0.010416666666666666
+          ],
+          "interpretation": "positive = variance higher; for future_rmse LOWER is better"
+        },
+        "info_minus_variance_future_rmse": {
+          "mean": 0.0030965374378822035,
+          "bootstrap_95_interval": [
+            0.002136193938550717,
+            0.0042008433929947445
+          ],
+          "interpretation": "positive = variance higher; for future_rmse LOWER is better"
+        },
+        "defer_minus_silent_correct": {
+          "mean": -0.03125,
+          "bootstrap_95_interval": [
+            -0.059027777777777776,
+            -0.006944444444444444
+          ],
+          "interpretation": "positive = variance higher; for future_rmse LOWER is better"
+        },
+        "defer_minus_silent_future_rmse": {
+          "mean": 0.0066783216013525945,
+          "bootstrap_95_interval": [
+            0.005188959911972416,
+            0.008030396405845333
+          ],
+          "interpretation": "positive = variance higher; for future_rmse LOWER is better"
+        }
+      },
+      "seeds": 24,
+      "resample_repetitions": 2000
+    }
+  },
+  "bootstrap_raw_sha256": "4cce88fe05773d165c16332b65cce5b677cfc36dcac03b8c80945e4905514238"
+}
