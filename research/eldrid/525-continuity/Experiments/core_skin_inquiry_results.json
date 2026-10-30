@@ -1,7 +1,7 @@
 {
   "status": "PASS",
   "scope": "programmed endogenous runtime choice, Skin gate and rejection; not autonomous creation of questions",
-  "unit_tests": "eight boundary controls must pass",
+  "unit_tests": "ten boundary controls must pass",
   "seed_count": 12,
   "results": {
     "symmetric": {
