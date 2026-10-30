@@ -75,6 +75,18 @@ final class ContinuityKernelTests: XCTestCase {
         XCTAssertEqual(restored.lineageID, fixedID)
     }
 
+    func testNegativePerturbationWrapsPhaseWithoutInvalidArchive() {
+        var state = ContinuityState.initial(id: fixedID)
+        state.phases[0] = 0.0001
+        XCTAssertTrue(ContinuityRule.receive(
+            ContinuityImpulse(channels: [-1, 0, 0, 0], intensity: 1),
+            into: &state
+        ))
+        XCTAssertGreaterThanOrEqual(state.phases[0], 0)
+        XCTAssertLessThan(state.phases[0], ContinuityRule.twoPi)
+        XCTAssertTrue(ContinuityArchive.isValid(state))
+    }
+
     func testManyStepsStayFinite() {
         var state = ContinuityState.initial(id: fixedID)
         for n in 0..<10000 {
