@@ -347,4 +347,3 @@ if __name__ == '__main__':
     result = unittest.TextTestRunner(verbosity=2).run(suite)
     print('\n' + json.dumps(report(), indent=2, ensure_ascii=False))
     raise SystemExit(0 if result.wasSuccessful() else 1)
-
