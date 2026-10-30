@@ -1,0 +1,213 @@
+{
+  "status": "PASS",
+  "assumptions": "analytic mirror of Swift model",
+  "core_originated_curiosity": false,
+  "message": "Only an analyst-selected active probe of hidden channel 0 reveals the difference immediately",
+  "pair_count": 4,
+  "comparison_count": 20,
+  "distinguishable": 4,
+  "not_distinguishable": 16,
+  "details": [
+    {
+      "hidden_pair": [
+        0.55,
+        0.91
+      ],
+      "probe": null,
+      "distinguishable": false,
+      "phase_gap": 0.0,
+      "coherence_gap": 0.0
+    },
+    {
+      "hidden_pair": [
+        0.55,
+        0.91
+      ],
+      "probe": 0,
+      "distinguishable": true,
+      "phase_gap": 0.03781012600069644,
+      "coherence_gap": 0.0004582238397141669
+    },
+    {
+      "hidden_pair": [
+        0.55,
+        0.91
+      ],
+      "probe": 1,
+      "distinguishable": false,
+      "phase_gap": 0.0,
+      "coherence_gap": 0.0
+    },
+    {
+      "hidden_pair": [
+        0.55,
+        0.91
+      ],
+      "probe": 2,
+      "distinguishable": false,
+      "phase_gap": 0.0,
+      "coherence_gap": 0.0
+    },
+    {
+      "hidden_pair": [
+        0.55,
+        0.91
+      ],
+      "probe": 3,
+      "distinguishable": false,
+      "phase_gap": 0.0,
+      "coherence_gap": 0.0
+    },
+    {
+      "hidden_pair": [
+        0.7,
+        1.1
+      ],
+      "probe": null,
+      "distinguishable": false,
+      "phase_gap": 0.0,
+      "coherence_gap": 0.0
+    },
+    {
+      "hidden_pair": [
+        0.7,
+        1.1
+      ],
+      "probe": 0,
+      "distinguishable": true,
+      "phase_gap": 0.04201125111188486,
+      "coherence_gap": 0.0006496061621469318
+    },
+    {
+      "hidden_pair": [
+        0.7,
+        1.1
+      ],
+      "probe": 1,
+      "distinguishable": false,
+      "phase_gap": 0.0,
+      "coherence_gap": 0.0
+    },
+    {
+      "hidden_pair": [
+        0.7,
+        1.1
+      ],
+      "probe": 2,
+      "distinguishable": false,
+      "phase_gap": 0.0,
+      "coherence_gap": 0.0
+    },
+    {
+      "hidden_pair": [
+        0.7,
+        1.1
+      ],
+      "probe": 3,
+      "distinguishable": false,
+      "phase_gap": 0.0,
+      "coherence_gap": 0.0
+    },
+    {
+      "hidden_pair": [
+        0.91,
+        1.45
+      ],
+      "probe": null,
+      "distinguishable": false,
+      "phase_gap": 0.0,
+      "coherence_gap": 0.0
+    },
+    {
+      "hidden_pair": [
+        0.91,
+        1.45
+      ],
+      "probe": 0,
+      "distinguishable": true,
+      "phase_gap": 0.056715189001044664,
+      "coherence_gap": 0.0011890002700316593
+    },
+    {
+      "hidden_pair": [
+        0.91,
+        1.45
+      ],
+      "probe": 1,
+      "distinguishable": false,
+      "phase_gap": 0.0,
+      "coherence_gap": 0.0
+    },
+    {
+      "hidden_pair": [
+        0.91,
+        1.45
+      ],
+      "probe": 2,
+      "distinguishable": false,
+      "phase_gap": 0.0,
+      "coherence_gap": 0.0
+    },
+    {
+      "hidden_pair": [
+        0.91,
+        1.45
+      ],
+      "probe": 3,
+      "distinguishable": false,
+      "phase_gap": 0.0,
+      "coherence_gap": 0.0
+    },
+    {
+      "hidden_pair": [
+        1.0,
+        1.5
+      ],
+      "probe": null,
+      "distinguishable": false,
+      "phase_gap": 0.0,
+      "coherence_gap": 0.0
+    },
+    {
+      "hidden_pair": [
+        1.0,
+        1.5
+      ],
+      "probe": 0,
+      "distinguishable": true,
+      "phase_gap": 0.05251406388985602,
+      "coherence_gap": 0.0011731100763728852
+    },
+    {
+      "hidden_pair": [
+        1.0,
+        1.5
+      ],
+      "probe": 1,
+      "distinguishable": false,
+      "phase_gap": 0.0,
+      "coherence_gap": 0.0
+    },
+    {
+      "hidden_pair": [
+        1.0,
+        1.5
+      ],
+      "probe": 2,
+      "distinguishable": false,
+      "phase_gap": 0.0,
+      "coherence_gap": 0.0
+    },
+    {
+      "hidden_pair": [
+        1.0,
+        1.5
+      ],
+      "probe": 3,
+      "distinguishable": false,
+      "phase_gap": 0.0,
+      "coherence_gap": 0.0
+    }
+  ],
+  "timestamp_utc": "2026-10-30T14:14:16.347585+00:00"
+}
