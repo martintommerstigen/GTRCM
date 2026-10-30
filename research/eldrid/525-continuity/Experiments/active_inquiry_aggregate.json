@@ -1,0 +1,900 @@
+{
+  "method": "Analyst-coded control; NOT autonomous curiosity",
+  "fixed_noise_seeds_per_profile": 24,
+  "worlds_per_policy": 288,
+  "policy_count": 7,
+  "observers": [
+    "limited-phase-coherence",
+    "blind-energy-only"
+  ],
+  "total_episodes": 12096,
+  "code": "Experiments/active_inquiry_lab.py",
+  "analysis": "Experiments/analyze_inquiry.py",
+  "profiles": {
+    "symmetric": {
+      "summary": {
+        "visible_variance": {
+          "episodes": 288,
+          "accuracy": 0.5902777777777778,
+          "mean_true_probability": 0.5402513078272144,
+          "mean_brier": 0.4595804001263623,
+          "mean_heldout_future_rmse": 0.0056566184215667515,
+          "mean_energy": 0.5848059207195976,
+          "mean_debt": 0.07089175385816042,
+          "mean_probe_counts": [
+            4.239583333333333,
+            1.7604166666666667,
+            0,
+            0
+          ]
+        },
+        "visible_defer": {
+          "episodes": 288,
+          "accuracy": 0.4583333333333333,
+          "mean_true_probability": 0.3227254420685816,
+          "mean_brier": 0.671217443823363,
+          "mean_heldout_future_rmse": 0.005277623315070729,
+          "mean_energy": 0.743200977261028,
+          "mean_debt": 0,
+          "mean_probe_counts": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "visible_info": {
+          "episodes": 288,
+          "accuracy": 0.5138888888888888,
+          "mean_true_probability": 0.49793778782621695,
+          "mean_brier": 0.5043261052778394,
+          "mean_heldout_future_rmse": 0.0037654773125867357,
+          "mean_energy": 0.6357799043510765,
+          "mean_debt": 0.048027088195388194,
+          "mean_probe_counts": [
+            4.086805555555555,
+            0,
+            0,
+            0
+          ]
+        },
+        "visible_random": {
+          "episodes": 288,
+          "accuracy": 0.5590277777777778,
+          "mean_true_probability": 0.4634603537630793,
+          "mean_brier": 0.5256532317046639,
+          "mean_heldout_future_rmse": 0.005145152459179265,
+          "mean_energy": 0.5848059207195976,
+          "mean_debt": 0.07089175385816042,
+          "mean_probe_counts": [
+            1.5104166666666667,
+            1.3854166666666667,
+            1.5208333333333333,
+            1.5833333333333333
+          ]
+        },
+        "visible_cyclic": {
+          "episodes": 288,
+          "accuracy": 0.5416666666666666,
+          "mean_true_probability": 0.4701045083509331,
+          "mean_brier": 0.5239096938581068,
+          "mean_heldout_future_rmse": 0.00544242357274447,
+          "mean_energy": 0.5848059207195976,
+          "mean_debt": 0.07089175385816042,
+          "mean_probe_counts": [
+            2,
+            2,
+            1,
+            1
+          ]
+        },
+        "visible_fixed0": {
+          "episodes": 288,
+          "accuracy": 0.5208333333333334,
+          "mean_true_probability": 0.5000681351459916,
+          "mean_brier": 0.5022771707044632,
+          "mean_heldout_future_rmse": 0.003915455996912675,
+          "mean_energy": 0.5848059207195976,
+          "mean_debt": 0.07089175385816042,
+          "mean_probe_counts": [
+            6,
+            0,
+            0,
+            0
+          ]
+        },
+        "visible_silent": {
+          "episodes": 288,
+          "accuracy": 0.4583333333333333,
+          "mean_true_probability": 0.3227254420685816,
+          "mean_brier": 0.671217443823363,
+          "mean_heldout_future_rmse": 0.005277623315070729,
+          "mean_energy": 0.743200977261028,
+          "mean_debt": 0,
+          "mean_probe_counts": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "blind_variance": {
+          "episodes": 288,
+          "accuracy": 0.25,
+          "mean_true_probability": 0.25,
+          "mean_brier": 0.75,
+          "mean_heldout_future_rmse": 0.0,
+          "mean_energy": 0.5848059207195976,
+          "mean_debt": 0.07089175385816042,
+          "mean_probe_counts": [
+            6,
+            0,
+            0,
+            0
+          ]
+        },
+        "blind_defer": {
+          "episodes": 288,
+          "accuracy": 0.25,
+          "mean_true_probability": 0.25,
+          "mean_brier": 0.75,
+          "mean_heldout_future_rmse": 0.0,
+          "mean_energy": 0.743200977261028,
+          "mean_debt": 0,
+          "mean_probe_counts": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "blind_info": {
+          "episodes": 288,
+          "accuracy": 0.25,
+          "mean_true_probability": 0.25,
+          "mean_brier": 0.75,
+          "mean_heldout_future_rmse": 0.0,
+          "mean_energy": 0.743200977261028,
+          "mean_debt": 0,
+          "mean_probe_counts": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "blind_random": {
+          "episodes": 288,
+          "accuracy": 0.25,
+          "mean_true_probability": 0.25,
+          "mean_brier": 0.75,
+          "mean_heldout_future_rmse": 0.0,
+          "mean_energy": 0.5848059207195976,
+          "mean_debt": 0.07089175385816042,
+          "mean_probe_counts": [
+            1.5104166666666667,
+            1.3854166666666667,
+            1.5208333333333333,
+            1.5833333333333333
+          ]
+        },
+        "blind_cyclic": {
+          "episodes": 288,
+          "accuracy": 0.25,
+          "mean_true_probability": 0.25,
+          "mean_brier": 0.75,
+          "mean_heldout_future_rmse": 0.0,
+          "mean_energy": 0.5848059207195976,
+          "mean_debt": 0.07089175385816042,
+          "mean_probe_counts": [
+            2,
+            2,
+            1,
+            1
+          ]
+        },
+        "blind_fixed0": {
+          "episodes": 288,
+          "accuracy": 0.25,
+          "mean_true_probability": 0.25,
+          "mean_brier": 0.75,
+          "mean_heldout_future_rmse": 0.0,
+          "mean_energy": 0.5848059207195976,
+          "mean_debt": 0.07089175385816042,
+          "mean_probe_counts": [
+            6,
+            0,
+            0,
+            0
+          ]
+        },
+        "blind_silent": {
+          "episodes": 288,
+          "accuracy": 0.25,
+          "mean_true_probability": 0.25,
+          "mean_brier": 0.75,
+          "mean_heldout_future_rmse": 0.0,
+          "mean_energy": 0.743200977261028,
+          "mean_debt": 0,
+          "mean_probe_counts": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "raw_sha256": "58125fbe4d2bb900b8f06d6220ec3f162539f9ecd418e4c739f7073610980569",
+      "raw_bytes": 2339674
+    },
+    "original525": {
+      "summary": {
+        "visible_variance": {
+          "episodes": 288,
+          "accuracy": 0.9930555555555556,
+          "mean_true_probability": 0.9833214834222529,
+          "mean_brier": 0.011374753131757563,
+          "mean_heldout_future_rmse": 0.013466989028237545,
+          "mean_energy": 0.5848059207195976,
+          "mean_debt": 0.07089175385816042,
+          "mean_probe_counts": [
+            3.1319444444444446,
+            0.16319444444444445,
+            1.5069444444444444,
+            1.1979166666666667
+          ]
+        },
+        "visible_defer": {
+          "episodes": 288,
+          "accuracy": 0.9826388888888888,
+          "mean_true_probability": 0.9597282055285631,
+          "mean_brier": 0.02786131824818936,
+          "mean_heldout_future_rmse": 0.010881294258375897,
+          "mean_energy": 0.7277261463753196,
+          "mean_debt": 0.006914198680444065,
+          "mean_probe_counts": [
+            0.5902777777777778,
+            0,
+            0,
+            0
+          ]
+        },
+        "visible_info": {
+          "episodes": 288,
+          "accuracy": 0.9895833333333334,
+          "mean_true_probability": 0.9808556345962722,
+          "mean_brier": 0.01404916586160658,
+          "mean_heldout_future_rmse": 0.011175996858234118,
+          "mean_energy": 0.6240501166549922,
+          "mean_debt": 0.05327644440636954,
+          "mean_probe_counts": [
+            2.232638888888889,
+            0.05555555555555555,
+            1.0868055555555556,
+            1.15625
+          ]
+        },
+        "visible_random": {
+          "episodes": 288,
+          "accuracy": 0.9895833333333334,
+          "mean_true_probability": 0.9567750563346417,
+          "mean_brier": 0.028254724158968895,
+          "mean_heldout_future_rmse": 0.01132484560282927,
+          "mean_energy": 0.5848059207195976,
+          "mean_debt": 0.07089175385816042,
+          "mean_probe_counts": [
+            1.5104166666666667,
+            1.3854166666666667,
+            1.5208333333333333,
+            1.5833333333333333
+          ]
+        },
+        "visible_cyclic": {
+          "episodes": 288,
+          "accuracy": 0.9930555555555556,
+          "mean_true_probability": 0.9790688296430041,
+          "mean_brier": 0.01257724885559163,
+          "mean_heldout_future_rmse": 0.012514798509488154,
+          "mean_energy": 0.5848059207195976,
+          "mean_debt": 0.07089175385816042,
+          "mean_probe_counts": [
+            2,
+            2,
+            1,
+            1
+          ]
+        },
+        "visible_fixed0": {
+          "episodes": 288,
+          "accuracy": 0.9861111111111112,
+          "mean_true_probability": 0.979419234526534,
+          "mean_brier": 0.01574240350256903,
+          "mean_heldout_future_rmse": 0.014232299799488693,
+          "mean_energy": 0.5848059207195976,
+          "mean_debt": 0.07089175385816042,
+          "mean_probe_counts": [
+            6,
+            0,
+            0,
+            0
+          ]
+        },
+        "visible_silent": {
+          "episodes": 288,
+          "accuracy": 0.9791666666666666,
+          "mean_true_probability": 0.9531955582640321,
+          "mean_brier": 0.03413186534753849,
+          "mean_heldout_future_rmse": 0.010799463838666036,
+          "mean_energy": 0.743200977261028,
+          "mean_debt": 0,
+          "mean_probe_counts": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "blind_variance": {
+          "episodes": 288,
+          "accuracy": 0.25,
+          "mean_true_probability": 0.25,
+          "mean_brier": 0.75,
+          "mean_heldout_future_rmse": 0.0,
+          "mean_energy": 0.5848059207195976,
+          "mean_debt": 0.07089175385816042,
+          "mean_probe_counts": [
+            6,
+            0,
+            0,
+            0
+          ]
+        },
+        "blind_defer": {
+          "episodes": 288,
+          "accuracy": 0.25,
+          "mean_true_probability": 0.25,
+          "mean_brier": 0.75,
+          "mean_heldout_future_rmse": 0.0,
+          "mean_energy": 0.743200977261028,
+          "mean_debt": 0,
+          "mean_probe_counts": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "blind_info": {
+          "episodes": 288,
+          "accuracy": 0.25,
+          "mean_true_probability": 0.25,
+          "mean_brier": 0.75,
+          "mean_heldout_future_rmse": 0.0,
+          "mean_energy": 0.743200977261028,
+          "mean_debt": 0,
+          "mean_probe_counts": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "blind_random": {
+          "episodes": 288,
+          "accuracy": 0.25,
+          "mean_true_probability": 0.25,
+          "mean_brier": 0.75,
+          "mean_heldout_future_rmse": 0.0,
+          "mean_energy": 0.5848059207195976,
+          "mean_debt": 0.07089175385816042,
+          "mean_probe_counts": [
+            1.5104166666666667,
+            1.3854166666666667,
+            1.5208333333333333,
+            1.5833333333333333
+          ]
+        },
+        "blind_cyclic": {
+          "episodes": 288,
+          "accuracy": 0.25,
+          "mean_true_probability": 0.25,
+          "mean_brier": 0.75,
+          "mean_heldout_future_rmse": 0.0,
+          "mean_energy": 0.5848059207195976,
+          "mean_debt": 0.07089175385816042,
+          "mean_probe_counts": [
+            2,
+            2,
+            1,
+            1
+          ]
+        },
+        "blind_fixed0": {
+          "episodes": 288,
+          "accuracy": 0.25,
+          "mean_true_probability": 0.25,
+          "mean_brier": 0.75,
+          "mean_heldout_future_rmse": 0.0,
+          "mean_energy": 0.5848059207195976,
+          "mean_debt": 0.07089175385816042,
+          "mean_probe_counts": [
+            6,
+            0,
+            0,
+            0
+          ]
+        },
+        "blind_silent": {
+          "episodes": 288,
+          "accuracy": 0.25,
+          "mean_true_probability": 0.25,
+          "mean_brier": 0.75,
+          "mean_heldout_future_rmse": 0.0,
+          "mean_energy": 0.743200977261028,
+          "mean_debt": 0,
+          "mean_probe_counts": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "raw_sha256": "119dc5f22adfcad1924d1ec0b891959a3f89e9b0432df3e4032182efec0febd3",
+      "raw_bytes": 2346175
+    },
+    "asymmetric": {
+      "summary": {
+        "visible_variance": {
+          "episodes": 288,
+          "accuracy": 0.9618055555555556,
+          "mean_true_probability": 0.9422418912279702,
+          "mean_brier": 0.05414655327998437,
+          "mean_heldout_future_rmse": 0.019188888041678964,
+          "mean_energy": 0.5848059207195976,
+          "mean_debt": 0.07089175385816042,
+          "mean_probe_counts": [
+            3.0347222222222223,
+            0.4618055555555556,
+            1.6701388888888888,
+            0.8333333333333334
+          ]
+        },
+        "visible_defer": {
+          "episodes": 288,
+          "accuracy": 0.9513888888888888,
+          "mean_true_probability": 0.9156355056486472,
+          "mean_brier": 0.07197120296129159,
+          "mean_heldout_future_rmse": 0.022280726831284063,
+          "mean_energy": 0.7015958816685627,
+          "mean_debt": 0.01858035470652753,
+          "mean_probe_counts": [
+            1.34375,
+            0,
+            0,
+            0.2465277777777778
+          ]
+        },
+        "visible_info": {
+          "episodes": 288,
+          "accuracy": 0.9548611111111112,
+          "mean_true_probability": 0.9397068694899497,
+          "mean_brier": 0.05925711147016904,
+          "mean_heldout_future_rmse": 0.02228542547956117,
+          "mean_energy": 0.6342521423292135,
+          "mean_debt": 0.048727408864898486,
+          "mean_probe_counts": [
+            1.7638888888888888,
+            0.03819444444444445,
+            1.4548611111111112,
+            0.8819444444444444
+          ]
+        },
+        "visible_random": {
+          "episodes": 288,
+          "accuracy": 0.9791666666666666,
+          "mean_true_probability": 0.9636014966612918,
+          "mean_brier": 0.028931038660784468,
+          "mean_heldout_future_rmse": 0.017061192369708572,
+          "mean_energy": 0.5848059207195976,
+          "mean_debt": 0.07089175385816042,
+          "mean_probe_counts": [
+            1.5104166666666667,
+            1.3854166666666667,
+            1.5208333333333333,
+            1.5833333333333333
+          ]
+        },
+        "visible_cyclic": {
+          "episodes": 288,
+          "accuracy": 0.9409722222222222,
+          "mean_true_probability": 0.9226389587375201,
+          "mean_brier": 0.07121841435647672,
+          "mean_heldout_future_rmse": 0.01929825275161382,
+          "mean_energy": 0.5848059207195976,
+          "mean_debt": 0.07089175385816042,
+          "mean_probe_counts": [
+            2,
+            2,
+            1,
+            1
+          ]
+        },
+        "visible_fixed0": {
+          "episodes": 288,
+          "accuracy": 0.9409722222222222,
+          "mean_true_probability": 0.8955428122995669,
+          "mean_brier": 0.09419778498865906,
+          "mean_heldout_future_rmse": 0.017895041676238392,
+          "mean_energy": 0.5848059207195976,
+          "mean_debt": 0.07089175385816042,
+          "mean_probe_counts": [
+            6,
+            0,
+            0,
+            0
+          ]
+        },
+        "visible_silent": {
+          "episodes": 288,
+          "accuracy": 0.9826388888888888,
+          "mean_true_probability": 0.9547233179303755,
+          "mean_brier": 0.03287657923893083,
+          "mean_heldout_future_rmse": 0.015602405229931468,
+          "mean_energy": 0.743200977261028,
+          "mean_debt": 0,
+          "mean_probe_counts": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "blind_variance": {
+          "episodes": 288,
+          "accuracy": 0.25,
+          "mean_true_probability": 0.25,
+          "mean_brier": 0.75,
+          "mean_heldout_future_rmse": 0.0,
+          "mean_energy": 0.5848059207195976,
+          "mean_debt": 0.07089175385816042,
+          "mean_probe_counts": [
+            6,
+            0,
+            0,
+            0
+          ]
+        },
+        "blind_defer": {
+          "episodes": 288,
+          "accuracy": 0.25,
+          "mean_true_probability": 0.25,
+          "mean_brier": 0.75,
+          "mean_heldout_future_rmse": 0.0,
+          "mean_energy": 0.743200977261028,
+          "mean_debt": 0,
+          "mean_probe_counts": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "blind_info": {
+          "episodes": 288,
+          "accuracy": 0.25,
+          "mean_true_probability": 0.25,
+          "mean_brier": 0.75,
+          "mean_heldout_future_rmse": 0.0,
+          "mean_energy": 0.743200977261028,
+          "mean_debt": 0,
+          "mean_probe_counts": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "blind_random": {
+          "episodes": 288,
+          "accuracy": 0.25,
+          "mean_true_probability": 0.25,
+          "mean_brier": 0.75,
+          "mean_heldout_future_rmse": 0.0,
+          "mean_energy": 0.5848059207195976,
+          "mean_debt": 0.07089175385816042,
+          "mean_probe_counts": [
+            1.5104166666666667,
+            1.3854166666666667,
+            1.5208333333333333,
+            1.5833333333333333
+          ]
+        },
+        "blind_cyclic": {
+          "episodes": 288,
+          "accuracy": 0.25,
+          "mean_true_probability": 0.25,
+          "mean_brier": 0.75,
+          "mean_heldout_future_rmse": 0.0,
+          "mean_energy": 0.5848059207195976,
+          "mean_debt": 0.07089175385816042,
+          "mean_probe_counts": [
+            2,
+            2,
+            1,
+            1
+          ]
+        },
+        "blind_fixed0": {
+          "episodes": 288,
+          "accuracy": 0.25,
+          "mean_true_probability": 0.25,
+          "mean_brier": 0.75,
+          "mean_heldout_future_rmse": 0.0,
+          "mean_energy": 0.5848059207195976,
+          "mean_debt": 0.07089175385816042,
+          "mean_probe_counts": [
+            6,
+            0,
+            0,
+            0
+          ]
+        },
+        "blind_silent": {
+          "episodes": 288,
+          "accuracy": 0.25,
+          "mean_true_probability": 0.25,
+          "mean_brier": 0.75,
+          "mean_heldout_future_rmse": 0.0,
+          "mean_energy": 0.743200977261028,
+          "mean_debt": 0,
+          "mean_probe_counts": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "raw_sha256": "0942b47068fd3696e5cc70401547f9d7d08cd2247dbeaae0d560cddb100659f9",
+      "raw_bytes": 2346207
+    }
+  },
+  "bootstrap": {
+    "symmetric": {
+      "paired_differences": {
+        "variance_minus_random_correct": {
+          "mean": 0.03125,
+          "bootstrap_95_interval": [
+            -0.07291666666666666,
+            0.1388888888888889
+          ],
+          "interpretation": "positive = variance higher; for future_rmse LOWER is better"
+        },
+        "variance_minus_random_future_rmse": {
+          "mean": 0.0005114659623874863,
+          "bootstrap_95_interval": [
+            -0.00011567789555730436,
+            0.0011168692878368097
+          ],
+          "interpretation": "positive = variance higher; for future_rmse LOWER is better"
+        },
+        "variance_minus_silent_correct": {
+          "mean": 0.13194444444444445,
+          "bootstrap_95_interval": [
+            0.03125,
+            0.23958333333333334
+          ],
+          "interpretation": "positive = variance higher; for future_rmse LOWER is better"
+        },
+        "variance_minus_silent_future_rmse": {
+          "mean": 0.00037899510649602264,
+          "bootstrap_95_interval": [
+            -0.0002813272645295422,
+            0.0010787218806835109
+          ],
+          "interpretation": "positive = variance higher; for future_rmse LOWER is better"
+        },
+        "info_minus_random_correct": {
+          "mean": -0.04513888888888889,
+          "bootstrap_95_interval": [
+            -0.1527777777777778,
+            0.05555555555555556
+          ],
+          "interpretation": "positive = variance higher; for future_rmse LOWER is better"
+        },
+        "info_minus_random_future_rmse": {
+          "mean": -0.0013796751465925295,
+          "bootstrap_95_interval": [
+            -0.001907229740222026,
+            -0.0008218818963200609
+          ],
+          "interpretation": "positive = variance higher; for future_rmse LOWER is better"
+        },
+        "info_minus_silent_correct": {
+          "mean": 0.05555555555555555,
+          "bootstrap_95_interval": [
+            -0.06597222222222222,
+            0.18055555555555555
+          ],
+          "interpretation": "positive = variance higher; for future_rmse LOWER is better"
+        },
+        "info_minus_silent_future_rmse": {
+          "mean": -0.001512146002483993,
+          "bootstrap_95_interval": [
+            -0.002037573744825353,
+            -0.0009697524831322947
+          ],
+          "interpretation": "positive = variance higher; for future_rmse LOWER is better"
+        },
+        "info_minus_variance_correct": {
+          "mean": -0.0763888888888889,
+          "bootstrap_95_interval": [
+            -0.13541666666666666,
+            -0.024305555555555556
+          ],
+          "interpretation": "positive = variance higher; for future_rmse LOWER is better"
+        },
+        "info_minus_variance_future_rmse": {
+          "mean": -0.0018911411089800158,
+          "bootstrap_95_interval": [
+            -0.002343495306860973,
+            -0.001462073238849783
+          ],
+          "interpretation": "positive = variance higher; for future_rmse LOWER is better"
+        },
+        "defer_minus_silent_correct": {
+          "mean": 0.0,
+          "bootstrap_95_interval": [
+            0.0,
+            0.0
+          ],
+          "interpretation": "positive = variance higher; for future_rmse LOWER is better"
+        },
+        "defer_minus_silent_future_rmse": {
+          "mean": 0.0,
+          "bootstrap_95_interval": [
+            0.0,
+            0.0
+          ],
+          "interpretation": "positive = variance higher; for future_rmse LOWER is better"
+        }
+      },
+      "seeds": 24,
+      "resample_repetitions": 2000
+    },
+    "original525": {
+      "paired_differences": {
+        "variance_minus_random_correct": {
+          "mean": 0.003472222222222222,
+          "bootstrap_95_interval": [
+            0.0,
+            0.010416666666666666
+          ],
+          "interpretation": "positive = variance higher; for future_rmse LOWER is better"
+        },
+        "variance_minus_random_future_rmse": {
+          "mean": 0.002142143425408276,
+          "bootstrap_95_interval": [
+            0.0012436393182158486,
+            0.003082940279945787
+          ],
+          "interpretation": "positive = variance higher; for future_rmse LOWER is better"
+        },
+        "variance_minus_silent_correct": {
+          "mean": 0.013888888888888888,
+          "bootstrap_95_interval": [
+            0.003472222222222222,
+            0.027777777777777776
+          ],
+          "interpretation": "positive = variance higher; for future_rmse LOWER is better"
+        },
+        "variance_minus_silent_future_rmse": {
+          "mean": 0.0026675251895715095,
+          "bootstrap_95_interval": [
+            0.002088295137427549,
+            0.0031855301248103723
+          ],
+          "interpretation": "positive = variance higher; for future_rmse LOWER is better"
+        },
+        "info_minus_random_correct": {
+          "mean": 0.0,
+          "bootstrap_95_interval": [
+            -0.010416666666666666,
+            0.010416666666666666
+          ],
+          "interpretation": "positive = variance higher; for future_rmse LOWER is better"
+        },
+        "info_minus_random_future_rmse": {
+          "mean": -0.00014884874459515084,
+          "bootstrap_95_interval": [
+            -0.001012619494426317,
+            0.0006820193698168615
+          ],
+          "interpretation": "positive = variance higher; for future_rmse LOWER is better"
+        },
+        "info_minus_silent_correct": {
+          "mean": 0.010416666666666666,
+          "bootstrap_95_interval": [
+            0.0,
+            0.020833333333333332
+          ],
+          "interpretation": "positive = variance higher; for future_rmse LOWER is better"
+        },
+        "info_minus_silent_future_rmse": {
+          "mean": 0.00037653301956808264,
+          "bootstrap_95_interval": [
+            -0.00025154941462757907,
+            0.0009461804032994924
+          ],
+          "interpretation": "positive = variance higher; for future_rmse LOWER is better"
+        },
+        "info_minus_variance_correct": {
+          "mean": -0.003472222222222222,
+          "bootstrap_95_interval": [
+            -0.010416666666666666,
+            0.0
+          ],
+          "interpretation": "positive = variance higher; for future_rmse LOWER is better"
+        },
+        "info_minus_variance_future_rmse": {
+          "mean": -0.002290992170003427,
+          "bootstrap_95_interval": [
+            -0.0026638332731882507,
+            -0.001883839973148249
+          ],
+          "interpretation": "positive = variance higher; for future_rmse LOWER is better"
+        },
+        "defer_minus_silent_correct": {
+          "mean": 0.003472222222222222,
+          "bootstrap_95_interval": [
+            0.0,
+            0.010416666666666666
+          ],
+          "interpretation": "positive = variance higher; for future_rmse LOWER is better"
+        },
+        "defer_minus_silent_future_rmse": {
+          "mean": 8.183041970986029e-05,
+          "bootstrap_95_interval": [
+            -0.000243773046265878,
+            0.00036105203192328395
+          ],
+          "interpretation": "positive = variance higher; for future_rmse LOWER is better"
+        }
+      },
+      "seeds": 24,
+      "resample_repetitions": 2000
+    },
+    "asymmetric": {
+      "paired_differences": {
+        "variance_minus_random_correct": {
+          "mean": -0.017361111111111112,
+          "bootstrap_95_interval": [
+            -0.041666666666666664,
+            0.006944444444444444
+          ],
+          "interpretation": "positive = variance higher; for future_rmse LOWER is better"
+        },
+        "variance_minus_random_future_rmse": {
+          "mean": 0.0021276956719703927,
+          "bootstrap_95_interval": [
+            0.00025869257473780404,
+            0.0041471706950148126
+          ],
+          "interpretation": "positive = variance higher; for future_rmse LOWER is better"
+        },
+        "variance_minus_silent_correct": {
+          "mean": -0.020833333333333332,
+          "bootstrap_95_interval": [
+            -0.041666666666666664,
+            -0.003472222222222222
+          ],
+          "interpretation": "positive = variance higher; for future_rmse LOWER is better"
+        },
+        "variance_minus_silent_future_rmse": {
+          "mean": 0.0035864828117474976,
+          "bootstrap_95_interval": [
+            0.0022720517985624074,
+            0.004881372418009636
+          ],
+          "interpretation": "positive = variance higher; for future_rmse LOWER is better"
