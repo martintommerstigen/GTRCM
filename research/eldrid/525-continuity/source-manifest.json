@@ -10,9 +10,15 @@
     "network_simulator_to_greg": "PASS 32-byte and bounded stream; 29 datagrams one endpoint in final test",
     "physical_iphone": "not installed",
     "new_xcuitest": "AX automation failure; no success claim",
-    "python_inquiry_experiment": "20 comparisons, 4 immediate discriminations, 16 controls; independent model mirror, not Swift-verified"
+    "python_inquiry_experiment": "20 comparisons, 4 immediate discriminations, 16 controls; independent model mirror, not Swift-verified",
+    "active_inquiry_trial": "12,096 simulated episodes (24 seeds x 3 profiles x 4 channels x 3 held-out amplitudes x 7 policies x 2 observation limits), Greg 2026-10-30",
+    "blind_negative": "all 7 policies stayed at 25% posterior on hidden channel in energy-only sensor controls",
+    "autonomous_curiosity": "not demonstrated; investigator-authored probe policies only"
   },
   "files": {
+    "Experiments/active_inquiry_aggregate.json": "da4eead2cbaaccb46f5fc01780345557a4bb18d8f1d184488eeb3c44f247675d",
+    "Experiments/active_inquiry_lab.py": "cae881322c3d9c26fd5a9cd1ae168b1a90ea5962886e2d36b998926f4c61718f",
+    "Experiments/analyze_inquiry.py": "46d376b04bc006a20d8dda2347647824f87a86ab1ef7674a6c1c93e93f9675e0",
     "Experiments/curiosity_probe_lab.json": "82147ac0118a4bbb68506a87d75d21ce2b00d7728e5a322f5c1018e952661a44",
     "Experiments/curiosity_probe_lab.py": "18a180bfe80a793231bdab611310d6adb9e402be132131a0e6ea7bca25d42875",
     "Hugin/hugin_525_observatory/Cargo.lock": "a4e2a6c3e271a0d71342ed96374deb55fd14c35e830aa3d514fe8184f5ecd5fe",
