@@ -1,0 +1,347 @@
+{
+  "status": "PASS",
+  "scope": "programmed endogenous runtime choice, Skin gate and rejection; not autonomous creation of questions",
+  "unit_tests": "eight boundary controls must pass",
+  "seed_count": 12,
+  "results": {
+    "symmetric": {
+      "summary": {
+        "info|denied=none|blind=False": {
+          "n": 144,
+          "accuracy": 0.5972222222222222,
+          "future_rmse": 0.003743401975707167,
+          "avg_granted": 3.9375,
+          "avg_refused": 0,
+          "avg_energy": 0.6397596048486516,
+          "avg_true_channel_probability": 0.5071761213088684
+        },
+        "info|denied=none|blind=True": {
+          "n": 144,
+          "accuracy": 0.25,
+          "future_rmse": 0.0,
+          "avg_granted": 0,
+          "avg_refused": 0,
+          "avg_energy": 0.743200977261028,
+          "avg_true_channel_probability": 0.25
+        },
+        "info|denied=0|blind=False": {
+          "n": 144,
+          "accuracy": 0.5416666666666666,
+          "future_rmse": 0.005352764982045797,
+          "avg_granted": 0.6944444444444444,
+          "avg_refused": 1,
+          "avg_energy": 0.7246145497664764,
+          "avg_true_channel_probability": 0.3556803125538338
+        },
+        "info|denied=0|blind=True": {
+          "n": 144,
+          "accuracy": 0.25,
+          "future_rmse": 0.0,
+          "avg_granted": 0,
+          "avg_refused": 0,
+          "avg_energy": 0.743200977261028,
+          "avg_true_channel_probability": 0.25
+        },
+        "random|denied=none|blind=False": {
+          "n": 144,
+          "accuracy": 0.6458333333333334,
+          "future_rmse": 0.0046573550821019565,
+          "avg_granted": 6,
+          "avg_refused": 0,
+          "avg_energy": 0.5848059207195976,
+          "avg_true_channel_probability": 0.48122833556818484
+        },
+        "random|denied=none|blind=True": {
+          "n": 144,
+          "accuracy": 0.25,
+          "future_rmse": 0.0,
+          "avg_granted": 6,
+          "avg_refused": 0,
+          "avg_energy": 0.5848059207195976,
+          "avg_true_channel_probability": 0.25
+        },
+        "random|denied=0|blind=False": {
+          "n": 144,
+          "accuracy": 0.5555555555555556,
+          "future_rmse": 0.005099521969306112,
+          "avg_granted": 5.104166666666667,
+          "avg_refused": 0.8958333333333334,
+          "avg_energy": 0.6083327002093192,
+          "avg_true_channel_probability": 0.4069579358936024
+        },
+        "random|denied=0|blind=True": {
+          "n": 144,
+          "accuracy": 0.25,
+          "future_rmse": 0.0,
+          "avg_granted": 5.104166666666667,
+          "avg_refused": 0.8958333333333334,
+          "avg_energy": 0.6083327002093192,
+          "avg_true_channel_probability": 0.25
+        },
+        "silent|denied=none|blind=False": {
+          "n": 144,
+          "accuracy": 0.5347222222222222,
+          "future_rmse": 0.004747495129262113,
+          "avg_granted": 0,
+          "avg_refused": 0,
+          "avg_energy": 0.743200977261028,
+          "avg_true_channel_probability": 0.34122389889205285
+        },
+        "silent|denied=none|blind=True": {
+          "n": 144,
+          "accuracy": 0.25,
+          "future_rmse": 0.0,
+          "avg_granted": 0,
+          "avg_refused": 0,
+          "avg_energy": 0.743200977261028,
+          "avg_true_channel_probability": 0.25
+        },
+        "silent|denied=0|blind=False": {
+          "n": 144,
+          "accuracy": 0.5347222222222222,
+          "future_rmse": 0.004747495129262113,
+          "avg_granted": 0,
+          "avg_refused": 0,
+          "avg_energy": 0.743200977261028,
+          "avg_true_channel_probability": 0.34122389889205285
+        },
+        "silent|denied=0|blind=True": {
+          "n": 144,
+          "accuracy": 0.25,
+          "future_rmse": 0.0,
+          "avg_granted": 0,
+          "avg_refused": 0,
+          "avg_energy": 0.743200977261028,
+          "avg_true_channel_probability": 0.25
+        }
+      },
+      "total_episodes": 1728
+    },
+    "original525": {
+      "summary": {
+        "info|denied=none|blind=False": {
+          "n": 144,
+          "accuracy": 1,
+          "future_rmse": 0.011043680914659383,
+          "avg_granted": 4.486111111111111,
+          "avg_refused": 0,
+          "avg_energy": 0.6252556865800718,
+          "avg_true_channel_probability": 0.9905109438387109
+        },
+        "info|denied=none|blind=True": {
+          "n": 144,
+          "accuracy": 0.25,
+          "future_rmse": 0.0,
+          "avg_granted": 0,
+          "avg_refused": 0,
+          "avg_energy": 0.743200977261028,
+          "avg_true_channel_probability": 0.25
+        },
+        "info|denied=0|blind=False": {
+          "n": 144,
+          "accuracy": 1,
+          "future_rmse": 0.010683872292314319,
+          "avg_granted": 3.513888888888889,
+          "avg_refused": 1,
+          "avg_energy": 0.6504740871511754,
+          "avg_true_channel_probability": 0.9827584885766331
+        },
+        "info|denied=0|blind=True": {
+          "n": 144,
+          "accuracy": 0.25,
+          "future_rmse": 0.0,
+          "avg_granted": 0,
+          "avg_refused": 0,
+          "avg_energy": 0.743200977261028,
+          "avg_true_channel_probability": 0.25
+        },
+        "random|denied=none|blind=False": {
+          "n": 144,
+          "accuracy": 1,
+          "future_rmse": 0.011887409448656976,
+          "avg_granted": 6,
+          "avg_refused": 0,
+          "avg_energy": 0.5848059207195976,
+          "avg_true_channel_probability": 0.9657849582466592
+        },
+        "random|denied=none|blind=True": {
+          "n": 144,
+          "accuracy": 0.25,
+          "future_rmse": 0.0,
+          "avg_granted": 6,
+          "avg_refused": 0,
+          "avg_energy": 0.5848059207195976,
+          "avg_true_channel_probability": 0.25
+        },
+        "random|denied=0|blind=False": {
+          "n": 144,
+          "accuracy": 1,
+          "future_rmse": 0.011305069417384813,
+          "avg_granted": 5.104166666666667,
+          "avg_refused": 0.8958333333333334,
+          "avg_energy": 0.6083327002093192,
+          "avg_true_channel_probability": 0.9647226060545128
+        },
+        "random|denied=0|blind=True": {
+          "n": 144,
+          "accuracy": 0.25,
+          "future_rmse": 0.0,
+          "avg_granted": 5.104166666666667,
+          "avg_refused": 0.8958333333333334,
+          "avg_energy": 0.6083327002093192,
+          "avg_true_channel_probability": 0.25
+        },
+        "silent|denied=none|blind=False": {
+          "n": 144,
+          "accuracy": 0.9930555555555556,
+          "future_rmse": 0.011199620507408291,
+          "avg_granted": 0,
+          "avg_refused": 0,
+          "avg_energy": 0.743200977261028,
+          "avg_true_channel_probability": 0.9721113340689701
+        },
+        "silent|denied=none|blind=True": {
+          "n": 144,
+          "accuracy": 0.25,
+          "future_rmse": 0.0,
+          "avg_granted": 0,
+          "avg_refused": 0,
+          "avg_energy": 0.743200977261028,
+          "avg_true_channel_probability": 0.25
+        },
+        "silent|denied=0|blind=False": {
+          "n": 144,
+          "accuracy": 0.9930555555555556,
+          "future_rmse": 0.011199620507408291,
+          "avg_granted": 0,
+          "avg_refused": 0,
+          "avg_energy": 0.743200977261028,
+          "avg_true_channel_probability": 0.9721113340689701
+        },
+        "silent|denied=0|blind=True": {
+          "n": 144,
+          "accuracy": 0.25,
+          "future_rmse": 0.0,
+          "avg_granted": 0,
+          "avg_refused": 0,
+          "avg_energy": 0.743200977261028,
+          "avg_true_channel_probability": 0.25
+        }
+      },
+      "total_episodes": 1728
+    },
+    "asymmetric": {
+      "summary": {
+        "info|denied=none|blind=False": {
+          "n": 144,
+          "accuracy": 0.9930555555555556,
+          "future_rmse": 0.02191898439488039,
+          "avg_granted": 4.0625,
+          "avg_refused": 0,
+          "avg_energy": 0.6362787694450494,
+          "avg_true_channel_probability": 0.9735404117319214
+        },
+        "info|denied=none|blind=True": {
+          "n": 144,
+          "accuracy": 0.25,
+          "future_rmse": 0.0,
+          "avg_granted": 0,
+          "avg_refused": 0,
+          "avg_energy": 0.743200977261028,
+          "avg_true_channel_probability": 0.25
+        },
+        "info|denied=0|blind=False": {
+          "n": 144,
+          "accuracy": 1,
+          "future_rmse": 0.016378570046270434,
+          "avg_granted": 3.2291666666666665,
+          "avg_refused": 1,
+          "avg_energy": 0.6579568435376286,
+          "avg_true_channel_probability": 0.9939350744500265
+        },
+        "info|denied=0|blind=True": {
+          "n": 144,
+          "accuracy": 0.25,
+          "future_rmse": 0.0,
+          "avg_granted": 0,
+          "avg_refused": 0,
+          "avg_energy": 0.743200977261028,
+          "avg_true_channel_probability": 0.25
+        },
+        "random|denied=none|blind=False": {
+          "n": 144,
+          "accuracy": 0.9930555555555556,
+          "future_rmse": 0.015990456518008594,
+          "avg_granted": 6,
+          "avg_refused": 0,
+          "avg_energy": 0.5848059207195976,
+          "avg_true_channel_probability": 0.9773324223846682
+        },
+        "random|denied=none|blind=True": {
+          "n": 144,
+          "accuracy": 0.25,
+          "future_rmse": 0.0,
+          "avg_granted": 6,
+          "avg_refused": 0,
+          "avg_energy": 0.5848059207195976,
+          "avg_true_channel_probability": 0.25
+        },
+        "random|denied=0|blind=False": {
+          "n": 144,
+          "accuracy": 1,
+          "future_rmse": 0.014148696510276521,
+          "avg_granted": 5.104166666666667,
+          "avg_refused": 0.8958333333333334,
+          "avg_energy": 0.6083327002093192,
+          "avg_true_channel_probability": 0.9905244701073358
+        },
+        "random|denied=0|blind=True": {
+          "n": 144,
+          "accuracy": 0.25,
+          "future_rmse": 0.0,
+          "avg_granted": 5.104166666666667,
+          "avg_refused": 0.8958333333333334,
+          "avg_energy": 0.6083327002093192,
+          "avg_true_channel_probability": 0.25
+        },
+        "silent|denied=none|blind=False": {
+          "n": 144,
+          "accuracy": 1,
+          "future_rmse": 0.014919588918566179,
+          "avg_granted": 0,
+          "avg_refused": 0,
+          "avg_energy": 0.743200977261028,
+          "avg_true_channel_probability": 0.9771451075174626
+        },
+        "silent|denied=none|blind=True": {
+          "n": 144,
+          "accuracy": 0.25,
+          "future_rmse": 0.0,
+          "avg_granted": 0,
+          "avg_refused": 0,
+          "avg_energy": 0.743200977261028,
+          "avg_true_channel_probability": 0.25
+        },
+        "silent|denied=0|blind=False": {
+          "n": 144,
+          "accuracy": 1,
+          "future_rmse": 0.014919588918566179,
+          "avg_granted": 0,
+          "avg_refused": 0,
+          "avg_energy": 0.743200977261028,
+          "avg_true_channel_probability": 0.9771451075174626
+        },
+        "silent|denied=0|blind=True": {
+          "n": 144,
+          "accuracy": 0.25,
+          "future_rmse": 0.0,
+          "avg_granted": 0,
+          "avg_refused": 0,
+          "avg_energy": 0.743200977261028,
+          "avg_true_channel_probability": 0.25
+        }
+      },
+      "total_episodes": 1728
+    }
+  }
+}
