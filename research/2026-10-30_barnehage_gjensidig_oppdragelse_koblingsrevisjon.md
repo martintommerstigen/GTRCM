@@ -95,3 +95,40 @@ Dette er **REP**, ikke implementert protokoll. Det er ikke gitt at «lek» kan r
 ## Lærdom om metoden
 
 Dette arbeidet begynte med et spørsmål fra kode, ikke med et mål om å bekrefte siste formulering i samtalen. «Oppdragelse» er en forskningshypotese for videre utforsking, ikke en ny universell sannhet eller full definisjon av RustWorld. Alle resultater ovenfor er for den historiske modellen og skal kunne korrigeres uten at historikken overskrives. **Bevar pilene.**
+
+
+## DER-2: Gjensidig påvirkning er ikke tilstrekkelig for et åpent repertoar
+
+Følgende tillegg kom etter første rapport og er bevart som ny revisjon, ikke stilltiende erstatning.
+
+**Spørsmål:** Vil det alene løse problemet å la tidligere ankere oppdateres av yngre noder?
+
+Anta at alle deltakeres representerte vektorer endres utelukkende ved konvekse kombinasjoner av tilgjengelige vektorer:
+
+```text
+x_i(t+1) = sum_j w_ij(t) x_j(t),
+w_ij(t) >= 0, sum_j w_ij(t)=1.
+```
+
+Vektene kan velges lokalt, asymmetrisk, endre seg med historien og inngå i gjensidig påvirkning. Induksjon gir likevel:
+
+```text
+conv({x_i(t+1)}) subseteq conv({x_i(t)})
+                   subseteq conv({x_i(0)}).
+```
+
+Hver ny vektor ligger i forrige stegs konvekse hylster. Derfor kan ren blanding ikke skape en ny tilstand *utenfor dette hylsteret*. Det kan fortsatt skape tidligere ikke-opplevde kombinasjoner **inne** i hylsteret; denne betingede setningen beviser **ikke** fravær av læring i enhver dynamisk modell.
+
+For det gamle barnehagesystemet med fire faste, like sterke ankere er egenvekten til hver vanlig node:
+
+```text
+w_self = 1 - 0.02*(n-1) - 0.012 = 1.008 - 0.02*n.
+```
+
+De andre vanlige nodene har hver vekt 0.02, og hvert anker vekt 0.003. Alle vekter er ikke-negative akkurat når n<=50, så for 1..50 vanlige noder er hvert steg en konveks blanding av vanlige nodeverdier og ankerverdier. Fra n=51 blir egenvekten negativ. Dette bryter forutsetningen for konveks-hylster-teoremet; den påviste oppførselen ved store nodeantall er en diskret overskytning, ikke dokumentert nysgjerrighet.
+
+**DEM-2:** En separat kontroll med 7 to-dimensjonale noder og 1 000 steg av tilfeldig skiftende, asymmetriske, ikke-negative rad-normaliserte vekter holdt alle tilstander innenfor startområdet. Komponentvise min/maks gikk fra [(-1.36639,-1.41274), (2.77339,2.60126)] til én felles vektor omtrent (0.23889,0.68097). Denne kontrollen demonstrerer påstanden, mens konveksitetsbeviset gir den generelle begrunnelsen.
+
+**NEG-4:** Å bytte «lærer påvirker elev» til «lærer og elev påvirker hverandre» er ikke alene nok til å utlede åpen utforskning. Det løser asymmetrien, men kan bevare akkurat samme homogeniserende dynamikk.
+
+**Nytt OPEN-spørsmål:** Hvilke faktisk virksomt tilgjengelige endringer i sanserepertoar, undersøkelser og forhold til miljøet kan en deltaker utvikle gjennom lek, uten å forutsette en global forhåndskatalog over framtidige spørsmål? En begrenset prøveverden kan teste mekanismer og avsløre juks, men ikke bevise ubegrenset åpenhet.
