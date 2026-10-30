@@ -126,7 +126,7 @@ def main():
              'timestamp_utc':datetime.now(timezone.utc).isoformat()}
     # Never overwrite the tracked reference result when this test is rerun.
     # Keep new experimental runs outside the canonical source inventory.
-    output=Path(__file__).resolve().parent / 'Reports' / 'latest-probe-result.json'
+    output=Path(__file__).resolve().parents[1] / 'Reports' / 'latest-probe-result.json'
     output.parent.mkdir(exist_ok=True)
     output.write_text(json.dumps(summary,indent=2)+'\n')
     print('PASS',len(results),'controlled comparisons;',
