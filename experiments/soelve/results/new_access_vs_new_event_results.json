@@ -1,0 +1,39 @@
+{
+  "original": {
+    "action_rank": 7,
+    "conservation_rank": 9,
+    "sectors": 512,
+    "states_per_sector": 128
+  },
+  "new_read_only_sensor": {
+    "action_rank": 7,
+    "conservation_rank": 9,
+    "sectors": 512
+  },
+  "new_permitted_collective_event": {
+    "mask": 23,
+    "action_rank": 8,
+    "conservation_rank": 8,
+    "sectors": 256,
+    "states_per_sector": 256,
+    "broken_original_invariants_1_based": [
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        3
+      ]
+    ]
+  },
+  "caveat": "A probe that merely reads changes observability, not dynamics; adding an actual new event changes dynamics but its admissibility is chosen REP, not GTRCM GEN."
+}
