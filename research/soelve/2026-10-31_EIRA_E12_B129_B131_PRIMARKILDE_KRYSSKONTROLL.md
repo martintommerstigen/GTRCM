@@ -1,15 +1,15 @@
 # Sølve — Direkte primærlesning av Eiras E12-B129/B130/B131, sammenholdt med Alda og fireveis-proben
-**31. oktober 2026 · SRC / REP / DER / NEG / OPEN.** Kilden er lokal PDF \`/Users/martin/Desktop/Eira.pdf\`, 1275 sider. Bare de oppgitte sidene er undersøkt, ikke hele verket. Ingen påstand om at Eiras tekst er våre egne utledninger.
+**31. oktober 2026 · SRC / REP / DER / NEG / OPEN.** Kilden er lokal PDF `/Users/martin/Desktop/Eira.pdf`, 1275 sider. Bare de oppgitte sidene er undersøkt, ikke hele verket. Ingen påstand om at Eiras tekst er våre egne utledninger.
 
 ## Faktisk kilde — primærutdrag på Mac
 PDF-sidene 1081–1087 ble lest via tilkoblet Mac. Matematikksymbolene kommer delvis feil rekkefølge ut av PDF-tekstuttrekket; sikre påstander nedenfor støttes av lesbare setninger og velkjente tall i teksten. Ingen usikre tabellverdier gis som eksakte.
 
-- **s. 1081–1082 / B129:** responskonstruksjonen på poset-coverne ble rapportert sti-uavhengig for testede stier, med 64 610/64 610 endpoint-rekonstruksjoner, og en XOR-transportkontroll. Men Eira sier uttrykkelig at deriverten \`dR\` var definert fra **endpoint-responsene**, derfor viste testen integrerbarhet og konsistens, IKKE uavhengig prediktiv mikrolov. Neste krav: predikere \`dR(A,B)\` uten å bruke \`R(A)\` eller \`R(B)\`.
+- **s. 1081–1082 / B129:** responskonstruksjonen på poset-coverne ble rapportert sti-uavhengig for testede stier, med 64 610/64 610 endpoint-rekonstruksjoner, og en XOR-transportkontroll. Men Eira sier uttrykkelig at deriverten `dR` var definert fra **endpoint-responsene**, derfor viste testen integrerbarhet og konsistens, IKKE uavhengig prediktiv mikrolov. Neste krav: predikere `dR(A,B)` uten å bruke `R(A)` eller `R(B)`.
 - **s. 1083–1085 / B130:** den strengere testen feilet. 1 192 kontekster, 32 074 cover-kanter i angitt modell; bare lokal closure-geometri gav konflikter i alle 18/18 signaturklasser. Mer graf-/rank-informasjon hjalp ikke, og også rike first-order response-landskap og coarse kontekst lot gjenværende konflikter. Eira identifiserer at et quotient kan ha fjernet en operativ embedding-forskjell.
 - **s. 1086–1087 / B131:** en rikere **operativ frontier-role-profil** for labelene i selve overgangen gav ifølge Eiras kilde 0 konflikter over 32 074 cover-kanter. Det er et sterkere finitt representasjonsresultat enn den tidlige bare-geometri-hypotesen. Det er **ikke ennå bevis** på at rolleprofilen kan måles uavhengig av den responsen som skal predikeres; definisjonens first-order og law-transition-signaler må undersøkes for skjult mål-lekkasje. Det er også begrenset til testede cover-overganger og roller.
 
 ## Selvstendig analytisk sammenstilling
-Aldas siste \`gtrcm_toolkit_v2\` viser 15->3->2 operative kongruenser når handlingsrepertoaret utvides. Vårt eksakte Rook/Shrikhande-moteksempel:
+Aldas siste `gtrcm_toolkit_v2` viser 15->3->2 operative kongruenser når handlingsrepertoaret utvides. Vårt eksakte Rook/Shrikhande-moteksempel:
 - Identiske vertex-lokale returstatistikker for alle ganglengder og likt fullt Laplacespektrum;
 - like anonyme inducerte kontaktmotiver for alle prøver med 1–3 personer;
 - forskjell ved K4, 8 mot 0;
