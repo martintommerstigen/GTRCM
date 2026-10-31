@@ -1,0 +1,11 @@
+{
+  "status": "finite REP/DER, NOT natural physical charge",
+  "bits": 16,
+  "allowed_joint_events": 8,
+  "action_rank_GF2": 7,
+  "independent_plaquette_invariants": 9,
+  "sectors": 512,
+  "states_per_sector": 128,
+  "all_65536_states_accounted_for": true,
+  "meaning": "Conservation follows exactly from chosen event incidence; not assumed energy/mass/Maxwell. Whether any actual participant can measure q_ij is separate from algebra."
+}
