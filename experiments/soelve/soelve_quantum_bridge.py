@@ -116,7 +116,7 @@ def audit(n=257,steps=96,theta=.08):
     return {'status':'REP/DER/DEM, imported Hilbert/Born/coin/clock/space',
        'lattice':{'n':n,'steps':steps,'theta':theta,
                   'max_unitarity_norm_error':maxnorm,
-                  'signals_outside_internal_event_cone':violations},
+                  'signals_outside_internal_event_cone':int(violations)},
        'dispersion':{'relation':'cos(omega)=cos(k)cos(theta)',
                      'low_energy':'omega ~ sqrt(k^2 + theta^2)',
                      'continuum_checks':continuum},
