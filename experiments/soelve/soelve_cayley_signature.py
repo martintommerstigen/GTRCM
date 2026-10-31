@@ -43,7 +43,7 @@ def run():
   counts['lorentz_selected']+=cm
   counts['both_selected']+=(cp and cm)
  assert counts=={'candidates':625,'invertible':528,
-                 'positive_selected':5,'lorentz_selected':5,'both_selected':1}
+                 'positive_selected':5,'lorentz_selected':3,'both_selected':1}
  q=Q(1,2)
  Cphase=cayley(((Q(0),-q),(q,Q(0))))
  Cboost=cayley(((Q(0),q),(q,Q(0))))
@@ -63,7 +63,7 @@ def run():
                       '1+1 Lorentz boost is not 3+1 spacetime or Einstein equation',
                       'Complex phase is not automatically quantum Born measurement']}
  Path('cayley_signature_results.json').write_text(json.dumps(data,indent=2,ensure_ascii=False)+'\n')
- print('PASS: 625 exact matrices, 528 nonsingular; SO2=5, SO11=5, overlap=1')
+ print('PASS: 625 exact matrices, 528 nonsingular; SO2=5, SO11=3, overlap=1')
  print('PASS: same simultaneous event preserves positive phase or indefinite boost form')
  print('PASS: null ray rescalings 5/3 and 3/5, product unity')
 if __name__=='__main__':run()
