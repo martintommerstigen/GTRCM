@@ -1,0 +1,92 @@
+{
+  "model": "GTRCM reciprocal event Cayley transform, exact rational matrices",
+  "status": "conditional DER/DEM, not ontological GEN",
+  "law_selection": {
+    "tested_matrices": 625,
+    "singular_implicit_update": 97,
+    "invertible": 528,
+    "orthogonal_exactly": 5,
+    "all_norm_preserving_generators_antisymmetric": true,
+    "some_nonconserving_law": {
+      "generator": [
+        -2,
+        -2,
+        -2,
+        -2
+      ],
+      "transformation": [
+        [
+          "1/3",
+          "-2/3"
+        ],
+        [
+          "-2/3",
+          "1/3"
+        ]
+      ]
+    }
+  },
+  "microscopic_event": {
+    "simultaneous_reciprocal_generator": [
+      [
+        "0",
+        "-1/2"
+      ],
+      [
+        "1/2",
+        "0"
+      ]
+    ],
+    "event_response_matrix": [
+      [
+        "15/17",
+        "-8/17"
+      ],
+      [
+        "8/17",
+        "15/17"
+      ]
+    ],
+    "norm_preserved_for_probe": true,
+    "phase_angle_rad": 0.4899573262537283,
+    "real_complex_identification": "(u,v) <=> z=u+i v, C acts z -> ((15+8i)/17)*z"
+  },
+  "probability_bridge": {
+    "theorem": "SO(2)-invariant continuous positive orthogonally additive response weight f(r) obeys f(r)=k*r^2. For normalized exclusive event channels this has Born-form.",
+    "derivation": "g(t)=f(sqrt(t)); orthogonal decomposition yields g(t+s)=g(t)+g(s); positive additive g is linear.",
+    "tests": [
+      {
+        "exponent": 1,
+        "orthogonal_additivity_residual": -0.5857864376269049
+      },
+      {
+        "exponent": 1.5,
+        "orthogonal_additivity_residual": -0.3182071694925708
+      },
+      {
+        "exponent": 2,
+        "orthogonal_additivity_residual": 4.440892098500626e-16
+      },
+      {
+        "exponent": 2.5,
+        "orthogonal_additivity_residual": 0.3784142300054425
+      },
+      {
+        "exponent": 3,
+        "orthogonal_additivity_residual": 0.8284271247461907
+      },
+      {
+        "exponent": 4,
+        "orthogonal_additivity_residual": 2.000000000000001
+      }
+    ],
+    "independent_real_response_channels_needed": 2,
+    "physical_status": "mathematical uniqueness given rotation-invariance and orthogonal additivity; does not derive observed apparatus frequencies"
+  },
+  "missing": [
+    "why 2D real response & positive quadratic form physically arises",
+    "why physical exclusive alternatives satisfy exact orthogonal additivity",
+    "why measured frequencies realize the response measure",
+    "causal construction of 3+1 + dynamic gravity + actual constants"
+  ]
+}
