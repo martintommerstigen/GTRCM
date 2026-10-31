@@ -1,0 +1,31 @@
+{
+  "status": "exact conditional REP/DER/NEG; graph and local gate chosen",
+  "global_implicit_cayley": {
+    "vertex_count": 8,
+    "one_step_support_from_vertex0": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "remote_vertex7_amplitude": "8/98209",
+    "norm_preserved": true,
+    "strict_one_edge_locality": false
+  },
+  "layered_contact_composition": {
+    "one_sweep_support_from_vertex0": [
+      0,
+      1,
+      2
+    ],
+    "norm_preserved": true,
+    "at_most_two_graph_edges_per_two_layers": true,
+    "disjoint_gates_commute": true,
+    "overlapping_gates_do_not_commute": true
+  },
+  "lesson": "Unitarity plus skew reciprocity does NOT imply spatial causality. A global implicit Cayley update is nonlocal; local-event composition restores a finite dependence cone but needs physically instantiated order for overlapping events."
+}
