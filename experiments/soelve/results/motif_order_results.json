@@ -1,0 +1,57 @@
+{
+  "1": {
+    "rook": {
+      "0": 16
+    },
+    "shrikhande": {
+      "0": 16
+    },
+    "equal": true
+  },
+  "2": {
+    "rook": {
+      "0": 72,
+      "1": 48
+    },
+    "shrikhande": {
+      "0": 72,
+      "1": 48
+    },
+    "equal": true
+  },
+  "3": {
+    "rook": {
+      "0": 96,
+      "1": 288,
+      "2": 144,
+      "3": 32
+    },
+    "shrikhande": {
+      "0": 96,
+      "1": 288,
+      "2": 144,
+      "3": 32
+    },
+    "equal": true
+  },
+  "4": {
+    "rook": {
+      "0": 24,
+      "1": 288,
+      "2": 792,
+      "3": 384,
+      "4": 324,
+      "6": 8
+    },
+    "shrikhande": {
+      "0": 16,
+      "1": 336,
+      "2": 672,
+      "3": 544,
+      "4": 204,
+      "5": 48
+    },
+    "equal": false
+  },
+  "meaning": "Anonymous k-node induced edge counts agree through k=3, diverge at k=4. Correlated or labelled three-node probes may distinguish; no physical probe access was derived."
+}
