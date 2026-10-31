@@ -1,0 +1,90 @@
+{
+  "source": "exact model DER/DEM, two observed joint consequences, unfit 47 outcomes",
+  "cases": {
+    "phase": {
+      "two_training_pairs": [
+        {
+          "old": [
+            "1",
+            "0"
+          ],
+          "new": [
+            "15/17",
+            "8/17"
+          ]
+        },
+        {
+          "old": [
+            "1",
+            "1"
+          ],
+          "new": [
+            "7/17",
+            "23/17"
+          ]
+        }
+      ],
+      "inferred_event_matrix": [
+        [
+          "15/17",
+          "-8/17"
+        ],
+        [
+          "8/17",
+          "15/17"
+        ]
+      ],
+      "inferred_quadratic_form_coefficients": [
+        "1",
+        "0",
+        "1"
+      ],
+      "signature": "++",
+      "independent_holdouts_passed": 47,
+      "nonlinear_twin_matches_training_but_fails_holdout": true
+    },
+    "boost": {
+      "two_training_pairs": [
+        {
+          "old": [
+            "1",
+            "0"
+          ],
+          "new": [
+            "17/15",
+            "8/15"
+          ]
+        },
+        {
+          "old": [
+            "1",
+            "1"
+          ],
+          "new": [
+            "5/3",
+            "5/3"
+          ]
+        }
+      ],
+      "inferred_event_matrix": [
+        [
+          "17/15",
+          "8/15"
+        ],
+        [
+          "8/15",
+          "17/15"
+        ]
+      ],
+      "inferred_quadratic_form_coefficients": [
+        "1",
+        "0",
+        "-1"
+      ],
+      "signature": "+-",
+      "independent_holdouts_passed": 47,
+      "nonlinear_twin_matches_training_but_fails_holdout": true
+    }
+  },
+  "disclaimer": "Observed response vectors, linearity, repeatable common law and quadratic form class chosen; no GR/Born/full law selected by ontology."
+}
