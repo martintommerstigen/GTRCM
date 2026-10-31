@@ -1,0 +1,67 @@
+{
+  "status": "conditional algebraic DER; B signature and dimensions imported",
+  "enumeration": {
+    "candidates": 625,
+    "invertible": 528,
+    "positive_selected": 5,
+    "lorentz_selected": 3,
+    "both_selected": 1
+  },
+  "shared_microevent": "(I-J/2) v_new=(I+J/2) v_old",
+  "necessary_sufficient": "C^T B C=B iff J^T B + B J=0",
+  "positive_metric": {
+    "B": [
+      [
+        "1",
+        "0"
+      ],
+      [
+        "0",
+        "1"
+      ]
+    ],
+    "C": [
+      [
+        "15/17",
+        "-8/17"
+      ],
+      [
+        "8/17",
+        "15/17"
+      ]
+    ],
+    "group": "SO(2) rotation; equivalently U(1) phase"
+  },
+  "indefinite_metric": {
+    "B": [
+      [
+        "1",
+        "0"
+      ],
+      [
+        "0",
+        "-1"
+      ]
+    ],
+    "C": [
+      [
+        "17/15",
+        "8/15"
+      ],
+      [
+        "8/15",
+        "17/15"
+      ]
+    ],
+    "group": "SO(1,1) boost; preserves null lines",
+    "null_ray_multipliers": [
+      "5/3",
+      "3/5"
+    ]
+  },
+  "limitations": [
+    "A common quadratic law does not select a particular B or its signature",
+    "1+1 Lorentz boost is not 3+1 spacetime or Einstein equation",
+    "Complex phase is not automatically quantum Born measurement"
+  ]
+}
