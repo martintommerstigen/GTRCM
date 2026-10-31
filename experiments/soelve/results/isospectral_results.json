@@ -1,0 +1,107 @@
+{
+  "kind": "REP/DER/NEG, not GEN",
+  "common": {
+    "n": 16,
+    "degree": 6,
+    "strongly_regular": [
+      16,
+      6,
+      2,
+      2
+    ],
+    "adjacency_spectrum": {
+      "2": 6,
+      "6": 1,
+      "-2": 9
+    },
+    "laplacian_spectrum": {
+      "0": 1,
+      "4": 6,
+      "8": 9
+    },
+    "heat_return_at_each_vertex": "(1 + 6*exp(-4*t) + 9*exp(-8*t))/16",
+    "finite_walk_return_counts": [
+      {
+        "steps": 0,
+        "closed_walks": 1,
+        "return_probability": "1"
+      },
+      {
+        "steps": 1,
+        "closed_walks": 0,
+        "return_probability": "0"
+      },
+      {
+        "steps": 2,
+        "closed_walks": 6,
+        "return_probability": "1/6"
+      },
+      {
+        "steps": 3,
+        "closed_walks": 12,
+        "return_probability": "1/18"
+      },
+      {
+        "steps": 4,
+        "closed_walks": 96,
+        "return_probability": "2/27"
+      },
+      {
+        "steps": 5,
+        "closed_walks": 480,
+        "return_probability": "5/81"
+      },
+      {
+        "steps": 6,
+        "closed_walks": 2976,
+        "return_probability": "31/486"
+      },
+      {
+        "steps": 7,
+        "closed_walks": 17472,
+        "return_probability": "91/1458"
+      },
+      {
+        "steps": 8,
+        "closed_walks": 105216,
+        "return_probability": "137/2187"
+      },
+      {
+        "steps": 9,
+        "closed_walks": 629760,
+        "return_probability": "410/6561"
+      },
+      {
+        "steps": 10,
+        "closed_walks": 3780096,
+        "return_probability": "2461/39366"
+      },
+      {
+        "steps": 11,
+        "closed_walks": 22674432,
+        "return_probability": "7381/118098"
+      },
+      {
+        "steps": 12,
+        "closed_walks": 136052736,
+        "return_probability": "11072/177147"
+      }
+    ]
+  },
+  "rook": {
+    "neighborhood_components": [
+      3,
+      3
+    ],
+    "neighborhood_triangles": 2,
+    "four_cliques": 8
+  },
+  "shrikhande": {
+    "neighborhood_components": [
+      6
+    ],
+    "neighborhood_triangles": 0,
+    "four_cliques": 0
+  },
+  "access_warning": "Identical heat/return experiments do not imply identical contact structure. Four-way contact must be physically accessible to distinguish; no ontic law selected."
+}
