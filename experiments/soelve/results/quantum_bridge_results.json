@@ -1,0 +1,74 @@
+{
+  "status": "REP/DER/DEM, imported Hilbert/Born/coin/clock/space",
+  "lattice": {
+    "n": 257,
+    "steps": 96,
+    "theta": 0.08,
+    "max_unitarity_norm_error": 1.1102230246251565e-14,
+    "signals_outside_internal_event_cone": 0
+  },
+  "dispersion": {
+    "relation": "cos(omega)=cos(k)cos(theta)",
+    "low_energy": "omega ~ sqrt(k^2 + theta^2)",
+    "continuum_checks": [
+      {
+        "scaling": 0.3,
+        "omega": 0.24142802918741718,
+        "dirac_low_energy": 0.24186773244895646,
+        "absolute_error": 0.00043970326153927597
+      },
+      {
+        "scaling": 0.15,
+        "omega": 0.12087910115538325,
+        "dirac_low_energy": 0.12093386622447823,
+        "absolute_error": 0.000054765069094978025
+      },
+      {
+        "scaling": 0.075,
+        "omega": 0.06046009364391662,
+        "dirac_low_energy": 0.060466933112239114,
+        "absolute_error": 0.000006839468322493436
+      },
+      {
+        "scaling": 0.0375,
+        "omega": 0.03023261181511115,
+        "dirac_low_energy": 0.030233466556119557,
+        "absolute_error": 8.54741008405463e-7
+      }
+    ]
+  },
+  "nontrivial_relabeling_covariance": true,
+  "witness": [
+    {
+      "phase": 0,
+      "no_witness_p0": 0.9999999999999996,
+      "interacting_witness_p0": 0.4999999999999998
+    },
+    {
+      "phase": 1.0471975511965976,
+      "no_witness_p0": 0.7499999999999997,
+      "interacting_witness_p0": 0.4999999999999999
+    },
+    {
+      "phase": 3.141592653589793,
+      "no_witness_p0": 3.7493994566546427e-33,
+      "interacting_witness_p0": 0.4999999999999998
+    },
+    {
+      "phase": 1.7,
+      "no_witness_p0": 0.43557775285223754,
+      "interacting_witness_p0": 0.4999999999999998
+    }
+  ],
+  "classical_path_mixture": {
+    "p0": 0.5,
+    "p1": 0.5,
+    "relative_phase_sensitive": false
+  },
+  "limitations": [
+    "Hilbert amplitudes, unitarity, and Born readout are assumptions.",
+    "The fixed chain and step index are representation choices.",
+    "Dirac here is 1+1 effective FREE field; no dynamical gravitation.",
+    "The witness is in the world and changes observable interferometry."
+  ]
+}
