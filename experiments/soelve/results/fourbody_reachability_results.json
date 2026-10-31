@@ -1,0 +1,13 @@
+{
+  "rook": {
+    "permitted_four_way_event_types": 8,
+    "independent_event_directions_GF2": 7,
+    "reachable_register_configurations": 128
+  },
+  "shrikhande": {
+    "permitted_four_way_event_types": 0,
+    "independent_event_directions_GF2": 0,
+    "reachable_register_configurations": 1
+  },
+  "meaning": "Higher-order physically permitted interactions change actual accessible dynamics in this chosen finite model; geometry, F2 toggles, event availability and one-event grammar were imported, not generated."
+}
