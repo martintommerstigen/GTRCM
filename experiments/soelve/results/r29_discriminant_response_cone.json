@@ -1,0 +1,83 @@
+{
+  "status": "R29 exact REP/DER/DEM; no physical spacetime or CFS dynamics GEN",
+  "chosen_fixed_local_response": "X=diag(2,-1), spin n=1 indefinite correlation operator",
+  "generic_other_response": "Y=a*I + bx*sigma_x + by*sigma_y + bz*sigma_z, detY<0",
+  "spectral_discriminant": "9*a**2 + 6*a*bz - 8*bx**2 - 8*by**2 + bz**2",
+  "response_quadratic_signature": {
+    "positive": 1,
+    "negative": 2,
+    "zero": 1
+  },
+  "effective_cone_coordinates": "u=3a+bz, v=sqrt(8)bx, w=sqrt(8)by => Delta=u^2-v^2-w^2",
+  "CFS_L_on_indefinite_sector": "Max(Delta,0)/2",
+  "exact_examples": {
+    "timelike": {
+      "Y": [
+        [
+          "2",
+          "0"
+        ],
+        [
+          "0",
+          "-1"
+        ]
+      ],
+      "det_Y": "-2",
+      "spectrum_xy": [
+        "4",
+        "1"
+      ],
+      "discriminant": "9",
+      "causal_spectral_class": "timelike",
+      "CFS_Lagrangian": "9/2"
+    },
+    "spacelike": {
+      "Y": [
+        [
+          "0",
+          "1"
+        ],
+        [
+          "1",
+          "0"
+        ]
+      ],
+      "det_Y": "-1",
+      "spectrum_xy": [
+        "-sqrt(2)*I",
+        "sqrt(2)*I"
+      ],
+      "discriminant": "-8",
+      "causal_spectral_class": "spacelike",
+      "CFS_Lagrangian": "0"
+    },
+    "spectral_boundary": {
+      "Y": [
+        [
+          "2*sqrt(2)",
+          "1"
+        ],
+        [
+          "1",
+          "-2*sqrt(2)"
+        ]
+      ],
+      "det_Y": "-9",
+      "spectrum_xy": [
+        "3*sqrt(2)",
+        "3*sqrt(2)"
+      ],
+      "discriminant": "0",
+      "causal_spectral_class": "spacelike",
+      "CFS_Lagrangian": "0"
+    }
+  },
+  "simultaneous_unitary_relabeling_invariant": true,
+  "boundary_caution": "Delta=0 is spectral CFS spacelike; at n=1 there is no distinct CFS lightlike class, despite an effective algebraic Lorentz-null boundary.",
+  "physical_limits": [
+    "Response-coordinate Lorentzian signature 1+2 is a quotient parameter-space quadratic, NOT physical 2+1 or 3+1 spacetime.",
+    "The local operators with indefinite (+,-) signature and the complex coefficient algebra were CHOSEN.",
+    "The label comes from spectral comparison; a physically coupled responder/witness is not automatically created (GTRCM P6).",
+    "No metric distance, causal time orientation, action minimizer, Dirac, Einstein, Born or empirical dimension followed."
+  ]
+}
