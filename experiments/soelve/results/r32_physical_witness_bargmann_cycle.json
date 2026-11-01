@@ -1,0 +1,43 @@
+{
+  "status": "R32 exact DER/DEM: fully coupled 4-qubit quantum instrument under imported Born and prepared phase reference; NOT GTRCM physical law GEN",
+  "published_operational_antecedent": "Wagner et al. 2024 cycle test, DOI 10.1088/2058-9565/ad124c",
+  "full_unitary": "16x16 controlled cycle = adjacent controlledSWAP_12 * controlledSWAP_01",
+  "initial_four_qubit_state": "ancilla |+><+| tensor rho_0 tensor rho_plus tensor rho_(+/-i)",
+  "measurement": "M_Y+=(I+sigma_y)/2 on changed ancilla; rest unmeasured",
+  "case_chirality_plus": {
+    "chiral_sign_of_third_preparation": 1,
+    "all_three_pairwise_comparisons": [
+      "1/2",
+      "1/2",
+      "1/2"
+    ],
+    "ordered_triple_bargmann": "1/4 + I/4",
+    "ancilla_probability_Y_plus": "5/8",
+    "ancilla_probability_X_plus": "5/8",
+    "measurement_conditioned_on_phase_reference": "Y=+sigma_y"
+  },
+  "case_chirality_minus": {
+    "chiral_sign_of_third_preparation": -1,
+    "all_three_pairwise_comparisons": [
+      "1/2",
+      "1/2",
+      "1/2"
+    ],
+    "ordered_triple_bargmann": "1/4 - I/4",
+    "ancilla_probability_Y_plus": "3/8",
+    "ancilla_probability_X_plus": "5/8",
+    "measurement_conditioned_on_phase_reference": "Y=+sigma_y"
+  },
+  "identical_pairwise_responses": true,
+  "different_witness_reactions": true,
+  "global_source_and_witness_conjugation_probability": "5/8",
+  "incoherent_ancilla_Y_probability": "1/2",
+  "all_real_input_Y_probability": "1/2",
+  "limits": [
+    "The controller, ancilla, complex Hilbert and Born projection are selected quantum apparatus ingredients.",
+    "This is an exact software simulation of a physically implementable published circuit, NOT an actual experimental lab measurement.",
+    "It witnesses triple Bargmann phase and shares CFS C's orientation/conjugation properties, but does NOT directly implement CFS C(x,y) or prove time orientation.",
+    "Global conjugation of system AND apparatus leaves operational statistics invariant; the witness detects RELATIVE handedness.",
+    "Nothing here picks real fundamental spin, 3+1, Einstein or the actual GTRCM microevent law."
+  ]
+}
