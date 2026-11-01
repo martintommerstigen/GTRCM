@@ -103,7 +103,7 @@ def run(out="r38_physical_source_provenance_no_go.json"):
   reduced=s.zeros(8)
   for j in range(6):
    reduced+=Omega[8*j:8*(j+1),8*j:8*(j+1)]
-  assert reduced==copies(prepared,3)
+  assert s.simplify(reduced-copies(prepared,3))==s.zeros(8)
   return Omega
  wa=classical_quantum(A);wb=classical_quantum(B)
  assert wa!=wb
