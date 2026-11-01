@@ -1,0 +1,27 @@
+{
+  "status": "R38 exact conditional source provenance quantum theorem + 6-record implementations, not fundamental GTRCM law GEN",
+  "same_two_embedded_apparatus_projectors_and_weights": true,
+  "CFS_action_in_both": "1/6",
+  "first_copy_density_matrices_equal": true,
+  "correlated_same_source_second_copy_moment_equal": true,
+  "correlated_same_source_third_copy_moment_different": true,
+  "three_copy_east_witness_probability": {
+    "A": "13/72",
+    "B": "7/36",
+    "A_minus_B": "-1/72"
+  },
+  "fresh_independent_repreparations_any_k_indistinguishable": true,
+  "physical_provenance_register": {
+    "classical_orthogonal_source_recipes": 6,
+    "register_qubit_capacity_sufficient": 3,
+    "joint_classical_quantum_dimension": 48,
+    "partial_trace_register_yields_correlated_Q3": true
+  },
+  "key_conclusion": "Without a physically retained SAME-SOURCE preparation relation, all independent-draw multi-copy quantum experiments have identical statistics. With physical provenance across three preparations, an actual east-referenced third-order witness can distinguish the otherwise identical CFS minimizers.",
+  "open": [
+    "The record and conditional repeated quantum preparations are chosen physical capabilities; not derived from CFS minimizing rho.",
+    "Unknown arbitrary quantum-state cloning is not assumed: the source is an embodied classical control recipe that can prepare three samples.",
+    "Only two known source distributions in restricted rank-one CFS are considered, not an empirical GTRCM law-selection experiment.",
+    "No full real CFS observer gravitational backreaction or dynamics of universal measure is generated."
+  ]
+}
