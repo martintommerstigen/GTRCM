@@ -1,0 +1,25 @@
+{
+  "status": "R46 exact DER from known Welch bound/projective 2-design: normalized CFS positive rank1 full H=C3 sector global minimum S=1/12 and no temporal C",
+  "domain": "ALL normalized positive rank-one projectors on H=C3, CFS spin n=1, arbitrary support measures, local trace1, volume1; NOT unrestricted F rank2 +/- operators",
+  "general_dim_d_positive_rank1_bound": "S>=1/(d*(d+1)) by purity of Q2 on symmetric subspace of dimension d(d+1)/2",
+  "d3_symmetric_dimension": 6,
+  "d3_lower_bound": "1/12",
+  "attaining_explicit_design": "four MUB bases: 3 computational vectors plus 9 vectors omega^(a*x*x+b*x)/sqrt3 over F3",
+  "exact_count_ordered_pairs": {
+    "same": 12,
+    "orthogonal": 24,
+    "across": 108
+  },
+  "all_second_moment_Q2_equal_symmetric_projector_over_6": true,
+  "global_action": "1/12",
+  "boundedness_T": "1/6",
+  "all_temporal_C_zero": true,
+  "contrast_two_atom_minimum_from_R45": "1/4",
+  "important_insight": "More support points can lower restricted CFS action without creating CFS chronological timelike pair when all minimizing correlations stay rank one.",
+  "priority": "Welch bound and complete mutually unbiased bases as complex projective 2-designs are established prior art.",
+  "limitations": [
+    "This is not a minimizer of unrestricted all-signature CFS operator F.",
+    "No actual instrument response/provenance or physical time evolution generated.",
+    "No gravitation, Born, observed 3+1 or fundamental GTRCM microevent law follows."
+  ]
+}
