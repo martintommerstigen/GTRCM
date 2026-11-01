@@ -14,7 +14,7 @@ Choose physical source prep probabilities proportional to |bj ai| over
 Then one real phase-sensitive witness, measured in Y basis, has:
     p(Y+)=1/2 - C(x,y)/(4 Z),  Z=4*(sum|ai|)*(sum|bj|).
 For R30 exact timelike pair alpha=100,beta=1,
-    C=101 sqrt(3)/3, Z=1212, p=1/2-sqrt(3)/48.
+    C=101 sqrt(3)/3, Z=1212, p=1/2-sqrt(3)/144.
 Conjugating sources with witness reference held FIXED reverses p.
 Conjugating the full apparatus (also Y -> -Y) restores p: the
 orientation is a RELATIONAL response, not absolute handedness.
@@ -163,9 +163,9 @@ def run(out="r33_direct_cfs_time_orientation_witness.json"):
     assert pos["official_CFS_time_orientation"]=="101*sqrt(3)/3"
     assert neg["official_CFS_time_orientation"]=="-101*sqrt(3)/3"
     assert pos["one_physical_witness_probability_Y_plus"]==str(
-        s.Rational(1,2)-s.sqrt(3)/48)
+        s.Rational(1,2)-s.sqrt(3)/144)
     assert neg["one_physical_witness_probability_Y_plus"]==str(
-        s.Rational(1,2)+s.sqrt(3)/48)
+        s.Rational(1,2)+s.sqrt(3)/144)
     assert s.simplify(s.sympify(pos["one_physical_witness_probability_Y_plus"])+
                       s.sympify(neg["one_physical_witness_probability_Y_plus"])-1)==0
     # No true absolute orientation: conjugate physical source AND the
