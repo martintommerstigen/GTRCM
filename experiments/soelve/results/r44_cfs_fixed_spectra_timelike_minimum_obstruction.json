@@ -1,0 +1,24 @@
+{
+  "status": "R44 exact global minimum in all fixed-spectra positive two-support CFS measures; no timelike pair at such minimum",
+  "scope": "H=C3, spin n=1, exactly two positive atoms with fixed individual operator spectra X:(2,-1,0), Y:(101/100,-1/100,0), volume1, mean trace1, T<=2; all unitary support rotations and weights allowed",
+  "global_lower_bound": "S>=A lambda²+B(1-lambda)²>=AB/(A+B)=2601/5578",
+  "proof": "L(X,Y)>=0 always; equality at positive weights requires L=0; minimizer lambda=B/(A+B)",
+  "minimizing_weight": "289/2789",
+  "attaining_rational_support_rotation_q": "-1/10",
+  "cross_product_discriminant": "-27218811703/1170679511250",
+  "cross_product_nonzero_eigenvalue_product": "101/15000",
+  "cross_classification": "spacelike",
+  "cross_Lagrangian": "0",
+  "global_minimum_action": "2601/5578",
+  "boundedness_T": "103583927/93342252",
+  "temporal_scalar_C_even_though_spacelike": "159817*sqrt(3)/510050",
+  "R40_previous_weight_only_action": "592091908/1249430625",
+  "temporal_direction_not_defined_for_spacelike": true,
+  "necessary_result": "Every global minimizer within this fixed-spectrum 2-atom family has Lxy=0 and spacelike CFS separation; no timelike temporal orientation between the two support points at a global minimum.",
+  "not_claimed": [
+    "General CFS all-spectra global minimizers have no timelike links.",
+    "The CFS time-orientation functional is identically zero (it is NOT).",
+    "A physical dynamical trajectory necessarily relaxes to this toy minimum.",
+    "Any fundamental quantum, gravity or GTRCM microevent law has been generated."
+  ]
+}
