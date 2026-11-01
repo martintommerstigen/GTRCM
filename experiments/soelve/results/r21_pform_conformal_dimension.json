@@ -1,0 +1,266 @@
+{
+  "status": "R21 DER/NEG conditional on chosen smooth Lorentz field, p-form, quadratic local action, no independent compensator",
+  "identity": "sqrt(|det(Ω² g)|) |F_p|²_(Ω²g) = Ω^(n-2p) sqrt(|det g|) |F_p|²_g",
+  "all_tested": 39,
+  "scale_independent_dimension_form_pairs": [
+    [
+      2,
+      1
+    ],
+    [
+      4,
+      2
+    ],
+    [
+      6,
+      3
+    ],
+    [
+      8,
+      4
+    ],
+    [
+      10,
+      5
+    ]
+  ],
+  "selected_Maxwell_2form_yields_n4": true,
+  "same_rule_selects_n2_for_1form_and_n6_for_3form": true,
+  "full_table": [
+    {
+      "n": 2,
+      "form_degree_p": 1,
+      "Weyl_scale_factor": "1",
+      "exactly_conformal_when_scaled": true
+    },
+    {
+      "n": 2,
+      "form_degree_p": 2,
+      "Weyl_scale_factor": "1/4",
+      "exactly_conformal_when_scaled": false
+    },
+    {
+      "n": 3,
+      "form_degree_p": 1,
+      "Weyl_scale_factor": "2",
+      "exactly_conformal_when_scaled": false
+    },
+    {
+      "n": 3,
+      "form_degree_p": 2,
+      "Weyl_scale_factor": "1/2",
+      "exactly_conformal_when_scaled": false
+    },
+    {
+      "n": 3,
+      "form_degree_p": 3,
+      "Weyl_scale_factor": "1/8",
+      "exactly_conformal_when_scaled": false
+    },
+    {
+      "n": 4,
+      "form_degree_p": 1,
+      "Weyl_scale_factor": "4",
+      "exactly_conformal_when_scaled": false
+    },
+    {
+      "n": 4,
+      "form_degree_p": 2,
+      "Weyl_scale_factor": "1",
+      "exactly_conformal_when_scaled": true
+    },
+    {
+      "n": 4,
+      "form_degree_p": 3,
+      "Weyl_scale_factor": "1/4",
+      "exactly_conformal_when_scaled": false
+    },
+    {
+      "n": 4,
+      "form_degree_p": 4,
+      "Weyl_scale_factor": "1/16",
+      "exactly_conformal_when_scaled": false
+    },
+    {
+      "n": 5,
+      "form_degree_p": 1,
+      "Weyl_scale_factor": "8",
+      "exactly_conformal_when_scaled": false
+    },
+    {
+      "n": 5,
+      "form_degree_p": 2,
+      "Weyl_scale_factor": "2",
+      "exactly_conformal_when_scaled": false
+    },
+    {
+      "n": 5,
+      "form_degree_p": 3,
+      "Weyl_scale_factor": "1/2",
+      "exactly_conformal_when_scaled": false
+    },
+    {
+      "n": 5,
+      "form_degree_p": 4,
+      "Weyl_scale_factor": "1/8",
+      "exactly_conformal_when_scaled": false
+    },
+    {
+      "n": 5,
+      "form_degree_p": 5,
+      "Weyl_scale_factor": "1/32",
+      "exactly_conformal_when_scaled": false
+    },
+    {
+      "n": 6,
+      "form_degree_p": 1,
+      "Weyl_scale_factor": "16",
+      "exactly_conformal_when_scaled": false
+    },
+    {
+      "n": 6,
+      "form_degree_p": 2,
+      "Weyl_scale_factor": "4",
+      "exactly_conformal_when_scaled": false
+    },
+    {
+      "n": 6,
+      "form_degree_p": 3,
+      "Weyl_scale_factor": "1",
+      "exactly_conformal_when_scaled": true
+    },
+    {
+      "n": 6,
+      "form_degree_p": 4,
+      "Weyl_scale_factor": "1/4",
+      "exactly_conformal_when_scaled": false
+    },
+    {
+      "n": 6,
+      "form_degree_p": 5,
+      "Weyl_scale_factor": "1/16",
+      "exactly_conformal_when_scaled": false
+    },
+    {
+      "n": 7,
+      "form_degree_p": 1,
+      "Weyl_scale_factor": "32",
+      "exactly_conformal_when_scaled": false
+    },
+    {
+      "n": 7,
+      "form_degree_p": 2,
+      "Weyl_scale_factor": "8",
+      "exactly_conformal_when_scaled": false
+    },
+    {
+      "n": 7,
+      "form_degree_p": 3,
+      "Weyl_scale_factor": "2",
+      "exactly_conformal_when_scaled": false
+    },
+    {
+      "n": 7,
+      "form_degree_p": 4,
+      "Weyl_scale_factor": "1/2",
+      "exactly_conformal_when_scaled": false
+    },
+    {
+      "n": 7,
+      "form_degree_p": 5,
+      "Weyl_scale_factor": "1/8",
+      "exactly_conformal_when_scaled": false
+    },
+    {
+      "n": 8,
+      "form_degree_p": 1,
+      "Weyl_scale_factor": "64",
+      "exactly_conformal_when_scaled": false
+    },
+    {
+      "n": 8,
+      "form_degree_p": 2,
+      "Weyl_scale_factor": "16",
+      "exactly_conformal_when_scaled": false
+    },
+    {
+      "n": 8,
+      "form_degree_p": 3,
+      "Weyl_scale_factor": "4",
+      "exactly_conformal_when_scaled": false
+    },
+    {
+      "n": 8,
+      "form_degree_p": 4,
+      "Weyl_scale_factor": "1",
+      "exactly_conformal_when_scaled": true
+    },
+    {
+      "n": 8,
+      "form_degree_p": 5,
+      "Weyl_scale_factor": "1/4",
+      "exactly_conformal_when_scaled": false
+    },
+    {
+      "n": 9,
+      "form_degree_p": 1,
+      "Weyl_scale_factor": "128",
+      "exactly_conformal_when_scaled": false
+    },
+    {
+      "n": 9,
+      "form_degree_p": 2,
+      "Weyl_scale_factor": "32",
+      "exactly_conformal_when_scaled": false
+    },
+    {
+      "n": 9,
+      "form_degree_p": 3,
+      "Weyl_scale_factor": "8",
+      "exactly_conformal_when_scaled": false
+    },
+    {
+      "n": 9,
+      "form_degree_p": 4,
+      "Weyl_scale_factor": "2",
+      "exactly_conformal_when_scaled": false
+    },
+    {
+      "n": 9,
+      "form_degree_p": 5,
+      "Weyl_scale_factor": "1/2",
+      "exactly_conformal_when_scaled": false
+    },
+    {
+      "n": 10,
+      "form_degree_p": 1,
+      "Weyl_scale_factor": "256",
+      "exactly_conformal_when_scaled": false
+    },
+    {
+      "n": 10,
+      "form_degree_p": 2,
+      "Weyl_scale_factor": "64",
+      "exactly_conformal_when_scaled": false
+    },
+    {
+      "n": 10,
+      "form_degree_p": 3,
+      "Weyl_scale_factor": "16",
+      "exactly_conformal_when_scaled": false
+    },
+    {
+      "n": 10,
+      "form_degree_p": 4,
+      "Weyl_scale_factor": "4",
+      "exactly_conformal_when_scaled": false
+    },
+    {
+      "n": 10,
+      "form_degree_p": 5,
+      "Weyl_scale_factor": "1",
+      "exactly_conformal_when_scaled": true
+    }
+  ],
+  "warning": "Conformal invariance plus 2-form selection forces n=4 only within assumed continuum quadratic p-form field model. No necessity for 2-form, Maxwell action, U1, Born, 3+1 causal signature, gravity or actual matter laws is generated."
+}
