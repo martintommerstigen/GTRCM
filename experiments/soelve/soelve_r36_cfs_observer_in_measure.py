@@ -63,7 +63,7 @@ def verify():
  assert action(s.zeros(3,1),s.diag(s.Rational(1,2),s.Rational(1,2),0))==s.Rational(3,16)
  frozen_m=e*N
  frozen_M=(1-e)*I/3+e*N*N.T
- assert action(frozen_m,frozen_M)==s.Rational(1,6)+e*e/3
+ assert s.simplify(action(frozen_m,frozen_M)-(s.Rational(1,6)+e*e/3))==0
  # A 2-design has E[(1+3u.z)^2]=1+6m_z+9M_zz=4.
  # Any weight eps at u=north contributes 16eps => eps<=1/4.
  # If eps>1/4, D=16eps-4 and action surplus
