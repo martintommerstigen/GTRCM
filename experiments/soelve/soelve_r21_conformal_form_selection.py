@@ -36,6 +36,7 @@ def main():
                            "exactly_conformal_when_scaled":bool(f1==f2)})
     winners=[(r["n"],r["form_degree_p"]) for r in result
               if r["exactly_conformal_when_scaled"]]
+    assert len(result)==39
     assert winners==[(2,1),(4,2),(6,3),(8,4),(10,5)],winners
     assert pform_response(4,2,2)==pform_response(4,2,1)
     assert pform_response(5,2,2)==2*pform_response(5,2,1)
@@ -50,7 +51,7 @@ def main():
           "warning":"Conformal invariance plus 2-form selection forces n=4 only within assumed continuum quadratic p-form field model. No necessity for 2-form, Maxwell action, U1, Born, 3+1 causal signature, gravity or actual matter laws is generated."}
     Path(__file__).with_name("r21_pform_conformal_dimension.json").write_text(
       json.dumps(data,indent=2,ensure_ascii=False)+"\n")
-    print("PASS 40 exact p-form scale/metric contractions; only n=2p independent of Weyl scale.")
+    print("PASS 39 exact p-form scale/metric contractions; only n=2p independent of Weyl scale.")
     print("PASS n=4 follows from p=2; n=2 and n=6 equally follow if p=1 or 3.")
     return data
 if __name__=="__main__": main()
