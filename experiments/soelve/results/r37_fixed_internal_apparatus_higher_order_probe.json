@@ -1,0 +1,42 @@
+{
+  "status": "R37 exact conditional CFS/quantum higher moment operational counterexample, observer+reference BOTH included with fixed mass in universal measure",
+  "math_prior_art": "spherical quantum 2-designs and higher-copy state-moment distinguishability; neither result claimed new general theorem",
+  "fixed_apparatus_operator_masses": {
+    "north": "1/6",
+    "east_phase_reference": "1/12"
+  },
+  "all_interpolated_universal_measures": {
+    "causal_action": "1/6",
+    "boundedness_T": "1/3",
+    "volume": "1",
+    "trace": "1",
+    "first_moment": "0",
+    "second_moment": "I3/3"
+  },
+  "same_source_first_and_second_x_moments": [
+    "-1/9",
+    "1/3"
+  ],
+  "source_third_x_moment": {
+    "A": "-2/9",
+    "B": "-1/9"
+  },
+  "three_copy_source_same_preparation_Born_plus_east_probability": {
+    "A": "13/72",
+    "B": "7/36"
+  },
+  "entire_continuum": {
+    "action": "1/6",
+    "first_derivative": "0",
+    "second_derivative": "0",
+    "operational_response": "13/72+lambda/72"
+  },
+  "interpretation": "Even with two identical fixed physical instrument/reference atoms included in total rho, the CFS action and all low response moments remain identical along a continuous family while a selected higher-order actual quantum probe can distinguish states.",
+  "limits": [
+    "Static variational CFS rank-one-projector subset, NOT unrestricted CFS global minimizer or physical time evolution.",
+    "Same-source triple re-preparation and a 3-copy Born measurement are assumed physical gates/capabilities; arbitrary unknown-state quantum cloning is NOT assumed.",
+    "The internal designation of instrument roles is externally prepared, though their operator masses are part of the same rho.",
+    "A multi-copy distinguishable state family is NOT multiple different fundamental laws.",
+    "No full self-consistent CFS quantum-measurement or gravity-dynamics generated from GTRCM P0–P11."
+  ]
+}
