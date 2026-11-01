@@ -92,7 +92,7 @@ def verify():
     # Exchange ∂T1=J and ∂T2=-J forces kappa1=kappa2 if J != 0.
     kap1,kap2,J=s.symbols("kappa1 kappa2 J")
     exchanged=s.expand(kap1*J+kap2*(-J))
-    assert exchanged==(kap1-kap2)*J
+    assert s.simplify(exchanged-(kap1-kap2)*J)==0
     assert s.solve(exchanged,kap1)==[kap2]
 
     res={
