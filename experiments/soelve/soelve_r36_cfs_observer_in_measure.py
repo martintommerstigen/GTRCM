@@ -111,7 +111,7 @@ def samples():
       "south_mass":str(w[1]),
       "ring_each_mass":str(w[2]),
       "ring_latitude":str(pars[0]),
-      "source_apparatus_operators_distinct":True})
+      "source_apparatus_operators_distinct":bool(q>0)})
  assert rows[0]["mean_source_only_overlap_with_apparatus"]=="1/2"
  assert rows[2]["mean_source_only_overlap_with_apparatus"]=="2/5"
  assert rows[-1]["mean_source_only_overlap_with_apparatus"]=="1/3"
