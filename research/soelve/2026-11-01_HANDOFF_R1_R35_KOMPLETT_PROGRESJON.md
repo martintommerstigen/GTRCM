@@ -1,3 +1,23 @@
+# OPPDATERT: R36–R38 er nå den nyeste overleveringen
+
+**2026-11-01 · 62/62 R25–R38 tester BESTÅTT på både Greg og Mac.**  
+**Les først:** [Full R36–R38-proveniensrapport](./2026-11-01_R36_R38_VITNE_I_UNIVERSALMAAL_OG_VIRKSOM_PROVENIENS.md) og kjør [RUN_R25_R38.py](../../experiments/soelve/RUN_R25_R38.py). Dette gamle R1–R35-dokumentet beholdes for kilde- og feilproveniens, men er IKKE lenger siste forskningsstatus.
+
+R36: Hele komplekse normaliserte C² rank-one CFS-projektorsektoren har eksakt globalt minimum S=1/6, mens R25s reelle undersektor hadde 3/16. Et fysisk utpekt instrumentatom i SAMME universalmål kan ha masse eps<=1/4 og fortsatt medføre global minimering ved tilpassede kilder. For eps>1/4 må kausal action bli større. Dette er STATIC VARIATION, IKKE dynamisk måleteori.
+
+R37: To forskjellige minimerende universalmål med eksakt de SAMME to fysiske apparatoperatorene med eksakt samme vekter (north 1/6, east 1/12), samt identiske første og andre kildemomenter, kan likevel ha ulike tredjeordens quantum-vitnesvar 13/72 versus 7/36. Dette krever at kildeforberedelsen holdes FYSISK SAMMEN gjennom tre re-prepareringer.
+
+R38: Den fysiske proveniensen er NØDVENDIG i modellen. Hvis hver av de tre kildene trekkes uavhengig, er to modellene UADSKILLELIGE for samtlige k-kopimålinger; sammensatt tetthetsoperator er samme q1^tensor k. Når den samme kilden fysisk videreføres gjennom et valgt seksnivåregister, er Q1 og Q2 identiske, men Q3 forskjellig. Det er testet via en eksplisitt 48×48 klassisk-kvantetilstand med fysisk kildeoppskriftsregister og korrekt partial trace. En kilde-etikett på papiret er IKKE dette registeret.
+
+**Testproveniens og korreksjoner:** R36 krevde symbolsk polynomforenkling; null-masse-kontrollen skal ikke beskrives som faktisk tilstedeværende apparat. R38 krevde forenklede hermitisk- og partielsporsammenlikninger i SymPy. Begge korrigert og committet. De tre nye JSON-resultatene er bitidentiske på Greg og Mac:
+- R36: 301f9c65ac09f4eab49a85f7dd6f454923f33f73489add216abf66d76e082fe5
+- R37: 5a9a27d0b160ed64c664e344015af268ec1fc7357086c3048338adeaf7effa5c
+- R38: d71e297bdc093e9b16e885e460250159820b2f6700309e794ad608a31f35391c
+
+**NØDVENDIG skjult forutsetning:** At vi kan gjenta en gitt kildeforberedelse tre ganger fra samme fysisk opprettholdte kildeoppskrift, og at kompleks kvanteamplitude og Born-avlesning finnes, er IKKE generert av GTRCM. Det er dette, ikke et matematisk tredje moment, som må videreføres til faktisk mikrolov.
+
+---
+
 # HANDOFF · GTRCM / Sølve R1–R35 · 1. november 2026
 
 **Les denne filen før du gjør samme jobb om igjen.** Arbeidet ligger på soelve/individuasjon-subjekt-opplevelse-2026-10-31, ikke i main eller CORE. Fullstendige kjørbare kildefiler, separate automatiske testfiler og maskinproduserte eksaktresultat-JSON ligger i experiments/soelve og experiments/soelve/results. Kildene under research/soelve omfatter tidligere R1–R31 og den nye R32–R35-rapporten.
