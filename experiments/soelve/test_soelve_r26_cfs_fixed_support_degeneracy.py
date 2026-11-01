@@ -6,7 +6,7 @@ class CFSDegeneracyR26(unittest.TestCase):
  def test_exact_zero_action_derivative(self):
   t=s.symbols('t',real=True)
   self.assertEqual(pair_action(t),s.Rational(3,16))
-  self.assertEqual(same_probability(t),(1+t*t)/6)
+  self.assertEqual(s.simplify(same_probability(t)-(1+t*t)/6),0)
  def test_witness_reversible(self):
   for i in range(6):
    for j in range(6):
