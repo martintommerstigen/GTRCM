@@ -55,7 +55,7 @@ def run(out="r40_cfs_timelike_joint_measure_variational.json"):
  assert s.trace(x)==s.trace(y)==1
  spec=spect_pair(x,y)
  assert spec["causal_class"]=="timelike"
- assert spec["CFS_L"]==str(cross)
+ assert s.simplify(spec["CFS_L"]-cross)==0
  c=orientation(x,y,px,py)
  assert c==17*s.sqrt(3)/50
  assert orientation(y,x,py,px)==-c
