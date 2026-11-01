@@ -18,6 +18,6 @@ class R2Tests(unittest.TestCase):
     def test_commutator_closes_hidden_leaf(self):
         a=skew(0,1);b=skew(0,2)
         # The commutator is a new leaf-to-leaf response direction.
-        self.assertEqual(bracket(a,b),skew(1,2) if False else tuple(
-            tuple(-skew(1,2)[i][j] for j in range(4)) for i in range(4)))
+        self.assertEqual(bracket(a,b),skew(1,2))
+
 if __name__=="__main__":unittest.main()
