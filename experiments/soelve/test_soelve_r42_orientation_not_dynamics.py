@@ -17,5 +17,5 @@ class R42(unittest.TestCase):
  def test_actual_same_C(self):
   self.assertEqual(state(-s.Rational(1,1000))['C'],state(s.Rational(1,1000))['C'])
  def test_full(self):
-  self.assertIn('insufficient',run()['status'])
+  self.assertIn('not sufficient',run()['status'])
 if __name__=='__main__':unittest.main()
