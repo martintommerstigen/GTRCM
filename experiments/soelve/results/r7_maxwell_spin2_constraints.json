@@ -1,0 +1,110 @@
+{
+  "status": "DER/DEM under imported continuum Lorentz metric and gauge fields",
+  "language_frames": {
+    "norsk": "bevaring er en betingelse på gjennomførbare endringer",
+    "english": "a gauge orbit is a null direction of the quadratic response operator",
+    "deutsch": "Wechselwirkung er gjensidig kildeutveksling, ikke separat ekstern måling",
+    "francais": "individuation krever faktisk virkende differensiering, ikke ren koordinat"
+  },
+  "preparation_momenta": [
+    [
+      1,
+      2,
+      0,
+      1
+    ],
+    [
+      2,
+      1,
+      -1,
+      2
+    ],
+    [
+      1,
+      1,
+      0,
+      0
+    ]
+  ],
+  "independent_holdout_momenta": [
+    [
+      3,
+      -1,
+      2,
+      1
+    ],
+    [
+      2,
+      1,
+      1,
+      3
+    ],
+    [
+      0,
+      1,
+      2,
+      -1
+    ],
+    [
+      1,
+      0,
+      0,
+      0
+    ],
+    [
+      1,
+      1,
+      1,
+      1
+    ],
+    [
+      3,
+      2,
+      1,
+      -1
+    ]
+  ],
+  "vector": {
+    "local_two_derivative_basis": "k^2 A_eta_A ; (k^mu A_mu)^2",
+    "gauge_transform": "A_mu -> A_mu + k_mu lambda",
+    "constraint_rank": 1,
+    "unique_coefficients_up_to_scale": [
+      "1",
+      "-1"
+    ],
+    "equivalent_realspace": "F_mu_nu F^mu_nu, Maxwell kinetic form"
+  },
+  "spin2": {
+    "kinetic_basis": [
+      "k^2 h_munu h^munu",
+      "(k.h)_nu (k.h)^nu",
+      "(k.h)_nu k^nu trace(h)",
+      "k^2 trace(h)^2"
+    ],
+    "linearized_gauge": "h_mu_nu -> h_mu_nu + k_mu xi_nu + k_nu xi_mu",
+    "constraint_rank": 3,
+    "unique_coefficients_up_to_scale": [
+      "1",
+      "-2",
+      "2",
+      "-1"
+    ],
+    "known_name": "massless Fierz-Pauli / linearized Einstein-Hilbert"
+  },
+  "source": {
+    "exchange_obstruction": "kappa1*J + kappa2*(-J)=(kappa1-kappa2)*J",
+    "nonzero_shared_exchange_forces_equal_gravitational_coupling": true,
+    "conditions": "A chosen massless rank-2 gauge field couples to interacting conserved total stress; sector exchange nonzero."
+  },
+  "hard_limits": [
+    "Input already assumes one effective flat 3+1 Lorentz continuum.",
+    "Input assumes a physical vector connection and symmetric rank-2 field, both with two-derivative local quadratic action.",
+    "Gauge-null condition alone does not prove these are nature's field content or their nonlinear completion.",
+    "Maxwell and linearized Einstein equations are known conditional results, not derivations from bare GTRCM ontology.",
+    "No measured coupling strengths, masses, Born actual outcomes, cosmic expansion, or unique standard-model parameters."
+  ],
+  "checks": {
+    "heldout_momenta": 6,
+    "counterexample_wrong_coefficients_fail": true
+  }
+}
