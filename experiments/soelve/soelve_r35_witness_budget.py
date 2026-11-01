@@ -59,8 +59,8 @@ def main():
         n=minimum_odd(threshold)
         rows.append({"equal_prior_error_target":threshold,
           "minimum_independent_odd_trials":n,
-          "achieved_optimal_Bayes_error":bayes_error(n),
-          "prior_odd_trial_error":bayes_error(n-2) if n>1 else None,
+          "achieved_optimal_Bayes_error":round(bayes_error(n),10),
+          "prior_odd_trial_error":round(bayes_error(n-2),10) if n>1 else None,
           "four_qutrit_preparations_required":4*n,
           "phase_sensitive_ancilla_preparations_required":n,
           "controlled_adjacent_swap_operations_required":3*n,
