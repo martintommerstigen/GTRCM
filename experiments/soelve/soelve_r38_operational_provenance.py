@@ -97,7 +97,7 @@ def run(out="r38_physical_source_provenance_no_go.json"):
    blocks.append(w*s.kronecker_product(record,source))
   Omega=s.simplify(sum(blocks,s.zeros(48)))
   assert Omega.shape==(48,48)
-  assert Omega.H==Omega
+  assert s.simplify(Omega.H-Omega)==s.zeros(48)
   assert s.simplify(s.trace(Omega)-1)==0
   # Partial trace over the physical record is exactly the correlated source.
   reduced=s.zeros(8)
