@@ -5,7 +5,7 @@ from soelve_r45_all_two_atom_trace_one_global import run
 class R45(unittest.TestCase):
  def test_global_lower_bound(self):
   lam=s.symbols('lam',real=True)
-  self.assertEqual(s.expand((lam*lam+(1-lam)**2)/2-s.Rational(1,4)),(lam-s.Rational(1,2))**2)
+  self.assertEqual(s.simplify((lam*lam+(1-lam)**2)/2-s.Rational(1,4)-(lam-s.Rational(1,2))**2),0)
  def test_attainment_and_boundedness(self):
   r=run()
   self.assertEqual(r['global_minimum_two_atom_action'],'1/4')
