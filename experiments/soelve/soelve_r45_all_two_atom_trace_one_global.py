@@ -39,7 +39,7 @@ def run(out='r45_all_trace_one_two_atom_cfs_global_min.json'):
  S=lam**2*(1+2*bx)**2/2+(1-lam)**2*(1+2*by)**2/2+2*lam*(1-lam)*Lxy
  baseline=(lam**2+(1-lam)**2)/2
  # For all 0<=lam<=1, b>=0, Lxy>=0, S>=baseline>=1/4.
- assert s.factor(baseline-s.Rational(1,4))==(lam-s.Rational(1,2))**2
+ assert s.simplify(baseline-s.Rational(1,4)-(lam-s.Rational(1,2))**2)==0
  assert s.simplify(S.subs({bx:0,by:0,Lxy:0})-baseline)==0
  P=s.diag(1,0,0);Q=s.diag(0,1,0)
  assert P*Q==s.zeros(3)
