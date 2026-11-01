@@ -24,7 +24,7 @@
       "south_mass": "1/4",
       "ring_each_mass": "1/4",
       "ring_latitude": "1/3",
-      "source_apparatus_operators_distinct": true
+      "source_apparatus_operators_distinct": false
     },
     {
       "apparatus_mass": "1/16",
