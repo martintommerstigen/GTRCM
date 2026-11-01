@@ -1,0 +1,79 @@
+{
+  "status": "REP/DER/NEG: 3-event reconstruction from consequences, not physical law GEN",
+  "triangle": {
+    "name": "triangle + isolated channel",
+    "event_contacts_count": 3,
+    "pairwise_noncommutation": [
+      true,
+      true,
+      true
+    ],
+    "single_response_traces": [
+      "64/17",
+      "64/17",
+      "64/17"
+    ],
+    "two_event_response_traces": [
+      "1024/289",
+      "1024/289",
+      "1024/289"
+    ],
+    "third_order_forward_reverse_trace": "4096/4913",
+    "third_order_trace_nonzero": true,
+    "generated_local_response_algebra_dim": 3,
+    "linear_response_fixed_directions": 1,
+    "assumed_edges_for_model_only": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        0,
+        2
+      ]
+    ]
+  },
+  "star": {
+    "name": "three-spoke star",
+    "event_contacts_count": 3,
+    "pairwise_noncommutation": [
+      true,
+      true,
+      true
+    ],
+    "single_response_traces": [
+      "64/17",
+      "64/17",
+      "64/17"
+    ],
+    "two_event_response_traces": [
+      "1024/289",
+      "1024/289",
+      "1024/289"
+    ],
+    "third_order_forward_reverse_trace": "0",
+    "third_order_trace_nonzero": false,
+    "generated_local_response_algebra_dim": 6,
+    "linear_response_fixed_directions": 0,
+    "assumed_edges_for_model_only": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        3
+      ]
+    ]
+  },
+  "theorem": "Pairwise event commutation and one/two-event trace data cannot reconstruct all physical contact participation. An accessible triple ordered forward/reverse response distinguishes triangle from star.",
+  "warning": "The trace of full response transformations requires physically available preparation/readout. Graph and 4-vector response were assumed; operation labels are physical events, not primitive site identities. Lie closure forgets detailed event cost."
+}
