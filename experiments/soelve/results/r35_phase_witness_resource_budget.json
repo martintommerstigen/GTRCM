@@ -1,0 +1,63 @@
+{
+  "status": "R35 finite ideal IID Bayesian trial-budget DEM/DER; conditional, not a fundamental physics law",
+  "source": "R33 full four-qutrit CFS time-orientation readout protocol",
+  "probability_orientation_A": "1/2 - sqrt(3)/144",
+  "probability_orientation_B": "1/2 + sqrt(3)/144",
+  "probabilities_decimal": [
+    0.48797186939188275,
+    0.5120281306081172
+  ],
+  "per_trial_probability_difference": 0.024056261216234498,
+  "assumptions": [
+    "Equal prior for two fixed conjugate physical preparations.",
+    "Independent identical preparation of 4 pure qutrit systems plus 1 coherent ancilla per attempt.",
+    "All 16 R33 physical preparation cases available at assumed weights; conditional phase reference prepared correctly.",
+    "Ideal 3 controlled adjacent qutrit swaps and coherent phase measurement with Born probabilities, no decoherence.",
+    "The same externally un-conjugated reference is kept across independent repetitions.",
+    "A physical count-and-decode apparatus would require actual writeable register/energy; the optimal decoder here is computed analytically."
+  ],
+  "exact_binomial_model_counts": [
+    {
+      "equal_prior_error_target": 0.1,
+      "minimum_independent_odd_trials": 2837,
+      "achieved_optimal_Bayes_error": 0.0999881756359718,
+      "prior_odd_trial_error": 0.10006747337087128,
+      "four_qutrit_preparations_required": 11348,
+      "phase_sensitive_ancilla_preparations_required": 2837,
+      "controlled_adjacent_swap_operations_required": 8511,
+      "exact_binary_count_register_capacity_bits": 12
+    },
+    {
+      "equal_prior_error_target": 0.05,
+      "minimum_independent_odd_trials": 4675,
+      "achieved_optimal_Bayes_error": 0.04996963245564241,
+      "prior_odd_trial_error": 0.05000591915511273,
+      "four_qutrit_preparations_required": 18700,
+      "phase_sensitive_ancilla_preparations_required": 4675,
+      "controlled_adjacent_swap_operations_required": 14025,
+      "exact_binary_count_register_capacity_bits": 13
+    },
+    {
+      "equal_prior_error_target": 0.01,
+      "minimum_independent_odd_trials": 9349,
+      "achieved_optimal_Bayes_error": 0.009998499084193336,
+      "prior_odd_trial_error": 0.010005132251031336,
+      "four_qutrit_preparations_required": 37396,
+      "phase_sensitive_ancilla_preparations_required": 9349,
+      "controlled_adjacent_swap_operations_required": 28047,
+      "exact_binary_count_register_capacity_bits": 14
+    },
+    {
+      "equal_prior_error_target": 0.001,
+      "minimum_independent_odd_trials": 16497,
+      "achieved_optimal_Bayes_error": 0.0009997863433754705,
+      "prior_odd_trial_error": 0.0010004171414240033,
+      "four_qutrit_preparations_required": 65988,
+      "phase_sensitive_ancilla_preparations_required": 16497,
+      "controlled_adjacent_swap_operations_required": 49491,
+      "exact_binary_count_register_capacity_bits": 15
+    }
+  ],
+  "caveat": "Minimal N is only for this specified IID quantum witness and equal-prior Bayes test, not a universal necessary cost for any other physical comparison. Hilbert and Born imported; no unique GTRCM law selected.",
+  "prior_family_art": "Selje physical law-discrimination budget, Truls finite reversible witness/uncompute and clock, GTRCM user's operational-responding and non-persistence principles."
+}
