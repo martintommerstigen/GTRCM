@@ -1,0 +1,33 @@
+{
+  "status": "R41 exact negative: R40's weight-only CFS minimum is not a local stationary support variation",
+  "weight_lambda": "21515/222121",
+  "operator_path": "Y(q)=R(q)Y R(q)^T, cos=(1-q^2)/(1+q^2), sin=2q/(1+q^2)",
+  "infinitesimal_tr_xy_derivative": "203/100",
+  "infinitesimal_cross_L_derivative": "203/300",
+  "infinitesimal_full_S_derivative": "87615573227/740066079615",
+  "descent_rational_q": "-1/1000",
+  "initial": {
+    "action": "592091908/1249430625",
+    "boundedness": "3060927893904352481/2775247798556250000",
+    "C": "17*sqrt(3)/50",
+    "discriminant": "947/11250",
+    "trace_xy": "1/3",
+    "cross_L": "947/22500"
+  },
+  "after": {
+    "action": "131451261199542366530996643947761446868/277525889956409572289233146947279855625",
+    "boundedness": "3059633906388263323072087104316158828352481/2775258899564095722892331469472798556250000",
+    "C": "16999898000017*sqrt(3)/50000100000050",
+    "discriminant": "916739197684831639258950947/11250045000067500045000011250",
+    "trace_xy": "987822012181/3000006000003",
+    "cross_L": "916739197684831639258950947/22500090000135000090000022500"
+  },
+  "physical_constraints": "volume1, trace1, rank2 signature(+,-), T<2, timelike pair and C!=0 preserved",
+  "interpretation": "The two-point R40 solution satisfies only weight stationarity; changing the internal correlation operator provides a strictly feasible action descent.",
+  "not_claimed": [
+    "CFS itself invalid",
+    "All timelike 2-point CFS measures nonstationary",
+    "CFS field evolution or GTRCM universal microevent law generated"
+  ],
+  "theory": "https://causal-fermion-system.com/theory/math/el-equations/"
+}
