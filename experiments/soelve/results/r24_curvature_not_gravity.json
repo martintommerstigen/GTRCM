@@ -1,0 +1,20 @@
+{
+  "status": "R24 exact classical DER/NEG; not GTRCM gravitation law GEN",
+  "metric": "g=V(x)*diag(-1,+1), V=1+2x+3x²",
+  "scalar_curvature": "2*(9*x**2 + 6*x - 1)/(3*x**2 + 2*x + 1)**3",
+  "scalar_at_x0": "-2",
+  "scalar_at_x1": "7/54",
+  "Ricci_tensor": [
+    [
+      "-(9*x**2 + 6*x - 1)/(3*x**2 + 2*x + 1)**2",
+      "0"
+    ],
+    [
+      "0",
+      "(9*x**2 + 6*x - 1)/(3*x**2 + 2*x + 1)**2"
+    ]
+  ],
+  "Einstein_tensor": "identically zero in 1+1 despite nonzero scalar curvature",
+  "no_go": "Reconstructing causal cones, physical volume, and curvature is insufficient to infer GR dynamics or a nontrivial Einstein tensor in 1+1. Actual 3+1 field content/action and physical source must still be justified.",
+  "assumptions": "2D smooth conformal metric and standard Levi-Civita curvature; nothing about microevent law selection."
+}
