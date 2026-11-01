@@ -1,0 +1,1535 @@
+{
+  "status": "exact model-level operational identifiability, not dimension or law GEN",
+  "candidate_event_families": [
+    "phase",
+    "boost_x",
+    "boost_y",
+    "boost_z",
+    "rot_xy",
+    "rot_yz",
+    "rot_xz"
+  ],
+  "subset_count": 127,
+  "minimal_independent_event_families": 4,
+  "minimum_repertoires": [
+    {
+      "event_families": [
+        "phase",
+        "boost_x",
+        "boost_y",
+        "boost_z"
+      ],
+      "count": 4,
+      "rank": 35,
+      "invariant_form_dimensions": 1
+    },
+    {
+      "event_families": [
+        "phase",
+        "boost_x",
+        "boost_y",
+        "rot_yz"
+      ],
+      "count": 4,
+      "rank": 35,
+      "invariant_form_dimensions": 1
+    },
+    {
+      "event_families": [
+        "phase",
+        "boost_x",
+        "boost_y",
+        "rot_xz"
+      ],
+      "count": 4,
+      "rank": 35,
+      "invariant_form_dimensions": 1
+    },
+    {
+      "event_families": [
+        "phase",
+        "boost_x",
+        "boost_z",
+        "rot_xy"
+      ],
+      "count": 4,
+      "rank": 35,
+      "invariant_form_dimensions": 1
+    },
+    {
+      "event_families": [
+        "phase",
+        "boost_x",
+        "boost_z",
+        "rot_yz"
+      ],
+      "count": 4,
+      "rank": 35,
+      "invariant_form_dimensions": 1
+    },
+    {
+      "event_families": [
+        "phase",
+        "boost_x",
+        "rot_xy",
+        "rot_yz"
+      ],
+      "count": 4,
+      "rank": 35,
+      "invariant_form_dimensions": 1
+    },
+    {
+      "event_families": [
+        "phase",
+        "boost_x",
+        "rot_xy",
+        "rot_xz"
+      ],
+      "count": 4,
+      "rank": 35,
+      "invariant_form_dimensions": 1
+    },
+    {
+      "event_families": [
+        "phase",
+        "boost_x",
+        "rot_yz",
+        "rot_xz"
+      ],
+      "count": 4,
+      "rank": 35,
+      "invariant_form_dimensions": 1
+    },
+    {
+      "event_families": [
+        "phase",
+        "boost_y",
+        "boost_z",
+        "rot_xy"
+      ],
+      "count": 4,
+      "rank": 35,
+      "invariant_form_dimensions": 1
+    },
+    {
+      "event_families": [
+        "phase",
+        "boost_y",
+        "boost_z",
+        "rot_xz"
+      ],
+      "count": 4,
+      "rank": 35,
+      "invariant_form_dimensions": 1
+    },
+    {
+      "event_families": [
+        "phase",
+        "boost_y",
+        "rot_xy",
+        "rot_yz"
+      ],
+      "count": 4,
+      "rank": 35,
+      "invariant_form_dimensions": 1
+    },
+    {
+      "event_families": [
+        "phase",
+        "boost_y",
+        "rot_xy",
+        "rot_xz"
+      ],
+      "count": 4,
+      "rank": 35,
+      "invariant_form_dimensions": 1
+    },
+    {
+      "event_families": [
+        "phase",
+        "boost_y",
+        "rot_yz",
+        "rot_xz"
+      ],
+      "count": 4,
+      "rank": 35,
+      "invariant_form_dimensions": 1
+    },
+    {
+      "event_families": [
+        "phase",
+        "boost_z",
+        "rot_xy",
+        "rot_yz"
+      ],
+      "count": 4,
+      "rank": 35,
+      "invariant_form_dimensions": 1
+    },
+    {
+      "event_families": [
+        "phase",
+        "boost_z",
+        "rot_xy",
+        "rot_xz"
+      ],
+      "count": 4,
+      "rank": 35,
+      "invariant_form_dimensions": 1
+    },
+    {
+      "event_families": [
+        "phase",
+        "boost_z",
+        "rot_yz",
+        "rot_xz"
+      ],
+      "count": 4,
+      "rank": 35,
+      "invariant_form_dimensions": 1
+    }
+  ],
+  "number_of_minimal_repertoires": 16,
+  "unique_metric_subsets": 38,
+  "three_or_fewer_cannot_identify_common_metric": true,
+  "all_representative_subsets": [
+    {
+      "event_families": [
+        "phase"
+      ],
+      "count": 1,
+      "rank": 20,
+      "invariant_form_dimensions": 16
+    },
+    {
+      "event_families": [
+        "boost_x"
+      ],
+      "count": 1,
+      "rank": 22,
+      "invariant_form_dimensions": 14
+    },
+    {
+      "event_families": [
+        "boost_y"
+      ],
+      "count": 1,
+      "rank": 22,
+      "invariant_form_dimensions": 14
+    },
+    {
+      "event_families": [
+        "boost_z"
+      ],
+      "count": 1,
+      "rank": 22,
+      "invariant_form_dimensions": 14
+    },
+    {
+      "event_families": [
+        "rot_xy"
+      ],
+      "count": 1,
+      "rank": 22,
+      "invariant_form_dimensions": 14
+    },
+    {
+      "event_families": [
+        "rot_yz"
+      ],
+      "count": 1,
+      "rank": 22,
+      "invariant_form_dimensions": 14
+    },
+    {
+      "event_families": [
+        "rot_xz"
+      ],
+      "count": 1,
+      "rank": 22,
+      "invariant_form_dimensions": 14
+    },
+    {
+      "event_families": [
+        "phase",
+        "boost_x"
+      ],
+      "count": 2,
+      "rank": 30,
+      "invariant_form_dimensions": 6
+    },
+    {
+      "event_families": [
+        "phase",
+        "boost_y"
+      ],
+      "count": 2,
+      "rank": 30,
+      "invariant_form_dimensions": 6
+    },
+    {
+      "event_families": [
+        "phase",
+        "boost_z"
+      ],
+      "count": 2,
+      "rank": 30,
+      "invariant_form_dimensions": 6
+    },
+    {
+      "event_families": [
+        "phase",
+        "rot_xy"
+      ],
+      "count": 2,
+      "rank": 30,
+      "invariant_form_dimensions": 6
+    },
+    {
+      "event_families": [
+        "phase",
+        "rot_yz"
+      ],
+      "count": 2,
+      "rank": 30,
+      "invariant_form_dimensions": 6
+    },
+    {
+      "event_families": [
+        "phase",
+        "rot_xz"
+      ],
+      "count": 2,
+      "rank": 30,
+      "invariant_form_dimensions": 6
+    },
+    {
+      "event_families": [
+        "boost_x",
+        "boost_y"
+      ],
+      "count": 2,
+      "rank": 30,
+      "invariant_form_dimensions": 6
+    },
+    {
+      "event_families": [
+        "boost_x",
+        "boost_z"
+      ],
+      "count": 2,
+      "rank": 30,
+      "invariant_form_dimensions": 6
+    },
+    {
+      "event_families": [
+        "boost_x",
+        "rot_xy"
+      ],
+      "count": 2,
+      "rank": 30,
+      "invariant_form_dimensions": 6
+    },
+    {
+      "event_families": [
+        "boost_x",
+        "rot_yz"
+      ],
+      "count": 2,
+      "rank": 28,
+      "invariant_form_dimensions": 8
+    },
+    {
+      "event_families": [
+        "boost_x",
+        "rot_xz"
+      ],
+      "count": 2,
+      "rank": 30,
+      "invariant_form_dimensions": 6
+    },
+    {
+      "event_families": [
+        "boost_y",
+        "boost_z"
+      ],
+      "count": 2,
+      "rank": 30,
+      "invariant_form_dimensions": 6
+    },
+    {
+      "event_families": [
+        "boost_y",
+        "rot_xy"
+      ],
+      "count": 2,
+      "rank": 30,
+      "invariant_form_dimensions": 6
+    },
+    {
+      "event_families": [
+        "boost_y",
+        "rot_yz"
+      ],
+      "count": 2,
+      "rank": 30,
+      "invariant_form_dimensions": 6
+    },
+    {
+      "event_families": [
+        "boost_y",
+        "rot_xz"
+      ],
+      "count": 2,
+      "rank": 28,
+      "invariant_form_dimensions": 8
+    },
+    {
+      "event_families": [
+        "boost_z",
+        "rot_xy"
+      ],
+      "count": 2,
+      "rank": 28,
+      "invariant_form_dimensions": 8
+    },
+    {
+      "event_families": [
+        "boost_z",
+        "rot_yz"
+      ],
+      "count": 2,
+      "rank": 30,
+      "invariant_form_dimensions": 6
+    },
+    {
+      "event_families": [
+        "boost_z",
+        "rot_xz"
+      ],
+      "count": 2,
+      "rank": 30,
+      "invariant_form_dimensions": 6
+    },
+    {
+      "event_families": [
+        "rot_xy",
+        "rot_yz"
+      ],
+      "count": 2,
+      "rank": 30,
+      "invariant_form_dimensions": 6
+    },
+    {
+      "event_families": [
+        "rot_xy",
+        "rot_xz"
+      ],
+      "count": 2,
+      "rank": 30,
+      "invariant_form_dimensions": 6
+    },
+    {
+      "event_families": [
+        "rot_yz",
+        "rot_xz"
+      ],
+      "count": 2,
+      "rank": 30,
+      "invariant_form_dimensions": 6
+    },
+    {
+      "event_families": [
+        "phase",
+        "boost_x",
+        "boost_y"
+      ],
+      "count": 3,
+      "rank": 34,
+      "invariant_form_dimensions": 2
+    },
+    {
+      "event_families": [
+        "phase",
+        "boost_x",
+        "boost_z"
+      ],
+      "count": 3,
+      "rank": 34,
+      "invariant_form_dimensions": 2
+    },
+    {
+      "event_families": [
+        "phase",
+        "boost_x",
+        "rot_xy"
+      ],
+      "count": 3,
+      "rank": 34,
+      "invariant_form_dimensions": 2
+    },
+    {
+      "event_families": [
+        "phase",
+        "boost_x",
+        "rot_yz"
+      ],
+      "count": 3,
+      "rank": 32,
+      "invariant_form_dimensions": 4
+    },
+    {
+      "event_families": [
+        "phase",
+        "boost_x",
+        "rot_xz"
+      ],
+      "count": 3,
+      "rank": 34,
+      "invariant_form_dimensions": 2
+    },
+    {
+      "event_families": [
+        "phase",
+        "boost_y",
+        "boost_z"
+      ],
+      "count": 3,
+      "rank": 34,
+      "invariant_form_dimensions": 2
+    },
+    {
+      "event_families": [
+        "phase",
+        "boost_y",
+        "rot_xy"
+      ],
+      "count": 3,
+      "rank": 34,
+      "invariant_form_dimensions": 2
+    },
+    {
+      "event_families": [
+        "phase",
+        "boost_y",
+        "rot_yz"
+      ],
+      "count": 3,
+      "rank": 34,
+      "invariant_form_dimensions": 2
+    },
+    {
+      "event_families": [
+        "phase",
+        "boost_y",
+        "rot_xz"
+      ],
+      "count": 3,
+      "rank": 32,
+      "invariant_form_dimensions": 4
+    },
+    {
+      "event_families": [
+        "phase",
+        "boost_z",
+        "rot_xy"
+      ],
+      "count": 3,
+      "rank": 32,
+      "invariant_form_dimensions": 4
+    },
+    {
+      "event_families": [
+        "phase",
+        "boost_z",
+        "rot_yz"
+      ],
+      "count": 3,
+      "rank": 34,
+      "invariant_form_dimensions": 2
+    },
+    {
+      "event_families": [
+        "phase",
+        "boost_z",
+        "rot_xz"
+      ],
+      "count": 3,
+      "rank": 34,
+      "invariant_form_dimensions": 2
+    },
+    {
+      "event_families": [
+        "phase",
+        "rot_xy",
+        "rot_yz"
+      ],
+      "count": 3,
+      "rank": 34,
+      "invariant_form_dimensions": 2
+    },
+    {
+      "event_families": [
+        "phase",
+        "rot_xy",
+        "rot_xz"
+      ],
+      "count": 3,
+      "rank": 34,
+      "invariant_form_dimensions": 2
+    },
+    {
+      "event_families": [
+        "phase",
+        "rot_yz",
+        "rot_xz"
+      ],
+      "count": 3,
+      "rank": 34,
+      "invariant_form_dimensions": 2
+    },
+    {
+      "event_families": [
+        "boost_x",
+        "boost_y",
+        "boost_z"
+      ],
+      "count": 3,
+      "rank": 33,
+      "invariant_form_dimensions": 3
+    },
+    {
+      "event_families": [
+        "boost_x",
+        "boost_y",
+        "rot_xy"
+      ],
+      "count": 3,
+      "rank": 30,
+      "invariant_form_dimensions": 6
+    },
+    {
+      "event_families": [
+        "boost_x",
+        "boost_y",
+        "rot_yz"
+      ],
+      "count": 3,
+      "rank": 33,
+      "invariant_form_dimensions": 3
+    },
+    {
+      "event_families": [
+        "boost_x",
+        "boost_y",
+        "rot_xz"
+      ],
+      "count": 3,
+      "rank": 33,
+      "invariant_form_dimensions": 3
+    },
+    {
+      "event_families": [
+        "boost_x",
+        "boost_z",
+        "rot_xy"
+      ],
+      "count": 3,
+      "rank": 33,
+      "invariant_form_dimensions": 3
+    },
+    {
+      "event_families": [
+        "boost_x",
+        "boost_z",
+        "rot_yz"
+      ],
+      "count": 3,
+      "rank": 33,
+      "invariant_form_dimensions": 3
+    },
+    {
+      "event_families": [
+        "boost_x",
+        "boost_z",
+        "rot_xz"
+      ],
+      "count": 3,
+      "rank": 30,
+      "invariant_form_dimensions": 6
+    },
+    {
+      "event_families": [
+        "boost_x",
+        "rot_xy",
+        "rot_yz"
+      ],
+      "count": 3,
+      "rank": 33,
+      "invariant_form_dimensions": 3
+    },
+    {
+      "event_families": [
+        "boost_x",
+        "rot_xy",
+        "rot_xz"
+      ],
+      "count": 3,
+      "rank": 33,
+      "invariant_form_dimensions": 3
+    },
+    {
+      "event_families": [
+        "boost_x",
+        "rot_yz",
+        "rot_xz"
+      ],
+      "count": 3,
+      "rank": 33,
+      "invariant_form_dimensions": 3
+    },
+    {
+      "event_families": [
+        "boost_y",
+        "boost_z",
+        "rot_xy"
+      ],
+      "count": 3,
+      "rank": 33,
+      "invariant_form_dimensions": 3
+    },
+    {
+      "event_families": [
+        "boost_y",
+        "boost_z",
+        "rot_yz"
+      ],
+      "count": 3,
+      "rank": 30,
+      "invariant_form_dimensions": 6
+    },
+    {
+      "event_families": [
+        "boost_y",
+        "boost_z",
+        "rot_xz"
+      ],
+      "count": 3,
+      "rank": 33,
+      "invariant_form_dimensions": 3
+    },
+    {
+      "event_families": [
+        "boost_y",
+        "rot_xy",
+        "rot_yz"
+      ],
+      "count": 3,
+      "rank": 33,
+      "invariant_form_dimensions": 3
+    },
+    {
+      "event_families": [
+        "boost_y",
+        "rot_xy",
+        "rot_xz"
+      ],
+      "count": 3,
+      "rank": 33,
+      "invariant_form_dimensions": 3
+    },
+    {
+      "event_families": [
+        "boost_y",
+        "rot_yz",
+        "rot_xz"
+      ],
+      "count": 3,
+      "rank": 33,
+      "invariant_form_dimensions": 3
+    },
+    {
+      "event_families": [
+        "boost_z",
+        "rot_xy",
+        "rot_yz"
+      ],
+      "count": 3,
+      "rank": 33,
+      "invariant_form_dimensions": 3
+    },
+    {
+      "event_families": [
+        "boost_z",
+        "rot_xy",
+        "rot_xz"
+      ],
+      "count": 3,
+      "rank": 33,
+      "invariant_form_dimensions": 3
+    },
+    {
+      "event_families": [
+        "boost_z",
+        "rot_yz",
+        "rot_xz"
+      ],
+      "count": 3,
+      "rank": 33,
+      "invariant_form_dimensions": 3
+    },
+    {
+      "event_families": [
+        "rot_xy",
+        "rot_yz",
+        "rot_xz"
+      ],
+      "count": 3,
+      "rank": 30,
+      "invariant_form_dimensions": 6
+    },
+    {
+      "event_families": [
+        "phase",
+        "boost_x",
+        "boost_y",
+        "boost_z"
+      ],
+      "count": 4,
+      "rank": 35,
+      "invariant_form_dimensions": 1
+    },
+    {
+      "event_families": [
+        "phase",
+        "boost_x",
+        "boost_y",
+        "rot_xy"
+      ],
+      "count": 4,
+      "rank": 34,
+      "invariant_form_dimensions": 2
+    },
+    {
+      "event_families": [
+        "phase",
+        "boost_x",
+        "boost_y",
+        "rot_yz"
+      ],
+      "count": 4,
+      "rank": 35,
+      "invariant_form_dimensions": 1
+    },
+    {
+      "event_families": [
+        "phase",
+        "boost_x",
+        "boost_y",
+        "rot_xz"
+      ],
+      "count": 4,
+      "rank": 35,
+      "invariant_form_dimensions": 1
+    },
+    {
+      "event_families": [
+        "phase",
+        "boost_x",
+        "boost_z",
+        "rot_xy"
+      ],
+      "count": 4,
+      "rank": 35,
+      "invariant_form_dimensions": 1
+    },
+    {
+      "event_families": [
+        "phase",
+        "boost_x",
+        "boost_z",
+        "rot_yz"
+      ],
+      "count": 4,
+      "rank": 35,
+      "invariant_form_dimensions": 1
+    },
+    {
+      "event_families": [
+        "phase",
+        "boost_x",
+        "boost_z",
+        "rot_xz"
+      ],
+      "count": 4,
+      "rank": 34,
+      "invariant_form_dimensions": 2
+    },
+    {
+      "event_families": [
+        "phase",
+        "boost_x",
+        "rot_xy",
+        "rot_yz"
+      ],
+      "count": 4,
+      "rank": 35,
+      "invariant_form_dimensions": 1
+    },
+    {
+      "event_families": [
+        "phase",
+        "boost_x",
+        "rot_xy",
+        "rot_xz"
+      ],
+      "count": 4,
+      "rank": 35,
+      "invariant_form_dimensions": 1
+    },
+    {
+      "event_families": [
+        "phase",
+        "boost_x",
+        "rot_yz",
+        "rot_xz"
+      ],
+      "count": 4,
+      "rank": 35,
+      "invariant_form_dimensions": 1
+    },
+    {
+      "event_families": [
+        "phase",
+        "boost_y",
+        "boost_z",
+        "rot_xy"
+      ],
+      "count": 4,
+      "rank": 35,
+      "invariant_form_dimensions": 1
+    },
+    {
+      "event_families": [
+        "phase",
+        "boost_y",
+        "boost_z",
+        "rot_yz"
+      ],
+      "count": 4,
+      "rank": 34,
+      "invariant_form_dimensions": 2
+    },
+    {
+      "event_families": [
+        "phase",
+        "boost_y",
+        "boost_z",
+        "rot_xz"
+      ],
+      "count": 4,
+      "rank": 35,
+      "invariant_form_dimensions": 1
+    },
+    {
+      "event_families": [
+        "phase",
+        "boost_y",
+        "rot_xy",
+        "rot_yz"
+      ],
+      "count": 4,
+      "rank": 35,
+      "invariant_form_dimensions": 1
+    },
+    {
+      "event_families": [
+        "phase",
+        "boost_y",
+        "rot_xy",
+        "rot_xz"
+      ],
+      "count": 4,
+      "rank": 35,
+      "invariant_form_dimensions": 1
+    },
+    {
+      "event_families": [
+        "phase",
+        "boost_y",
+        "rot_yz",
+        "rot_xz"
+      ],
+      "count": 4,
+      "rank": 35,
+      "invariant_form_dimensions": 1
+    },
+    {
+      "event_families": [
+        "phase",
+        "boost_z",
+        "rot_xy",
+        "rot_yz"
+      ],
+      "count": 4,
+      "rank": 35,
+      "invariant_form_dimensions": 1
+    },
+    {
+      "event_families": [
+        "phase",
+        "boost_z",
+        "rot_xy",
+        "rot_xz"
+      ],
+      "count": 4,
+      "rank": 35,
+      "invariant_form_dimensions": 1
+    },
+    {
+      "event_families": [
+        "phase",
+        "boost_z",
+        "rot_yz",
+        "rot_xz"
+      ],
+      "count": 4,
+      "rank": 35,
+      "invariant_form_dimensions": 1
+    },
+    {
+      "event_families": [
+        "phase",
+        "rot_xy",
+        "rot_yz",
+        "rot_xz"
+      ],
+      "count": 4,
+      "rank": 34,
+      "invariant_form_dimensions": 2
+    },
+    {
+      "event_families": [
+        "boost_x",
+        "boost_y",
+        "boost_z",
+        "rot_xy"
+      ],
+      "count": 4,
+      "rank": 33,
+      "invariant_form_dimensions": 3
+    },
+    {
+      "event_families": [
+        "boost_x",
+        "boost_y",
+        "boost_z",
+        "rot_yz"
+      ],
+      "count": 4,
+      "rank": 33,
+      "invariant_form_dimensions": 3
+    },
+    {
+      "event_families": [
+        "boost_x",
+        "boost_y",
+        "boost_z",
+        "rot_xz"
+      ],
+      "count": 4,
+      "rank": 33,
+      "invariant_form_dimensions": 3
+    },
+    {
+      "event_families": [
+        "boost_x",
+        "boost_y",
+        "rot_xy",
+        "rot_yz"
+      ],
+      "count": 4,
+      "rank": 33,
+      "invariant_form_dimensions": 3
+    },
+    {
+      "event_families": [
+        "boost_x",
+        "boost_y",
+        "rot_xy",
+        "rot_xz"
+      ],
+      "count": 4,
+      "rank": 33,
+      "invariant_form_dimensions": 3
+    },
+    {
+      "event_families": [
+        "boost_x",
+        "boost_y",
+        "rot_yz",
+        "rot_xz"
+      ],
+      "count": 4,
+      "rank": 33,
+      "invariant_form_dimensions": 3
+    },
+    {
+      "event_families": [
+        "boost_x",
+        "boost_z",
+        "rot_xy",
+        "rot_yz"
+      ],
+      "count": 4,
+      "rank": 33,
+      "invariant_form_dimensions": 3
+    },
+    {
+      "event_families": [
+        "boost_x",
+        "boost_z",
+        "rot_xy",
+        "rot_xz"
+      ],
+      "count": 4,
+      "rank": 33,
+      "invariant_form_dimensions": 3
+    },
+    {
+      "event_families": [
+        "boost_x",
+        "boost_z",
+        "rot_yz",
+        "rot_xz"
+      ],
+      "count": 4,
+      "rank": 33,
+      "invariant_form_dimensions": 3
+    },
+    {
+      "event_families": [
+        "boost_x",
+        "rot_xy",
+        "rot_yz",
+        "rot_xz"
+      ],
+      "count": 4,
+      "rank": 33,
+      "invariant_form_dimensions": 3
+    },
+    {
+      "event_families": [
+        "boost_y",
+        "boost_z",
+        "rot_xy",
+        "rot_yz"
+      ],
+      "count": 4,
+      "rank": 33,
+      "invariant_form_dimensions": 3
+    },
+    {
+      "event_families": [
+        "boost_y",
+        "boost_z",
+        "rot_xy",
+        "rot_xz"
+      ],
+      "count": 4,
+      "rank": 33,
+      "invariant_form_dimensions": 3
+    },
+    {
+      "event_families": [
+        "boost_y",
+        "boost_z",
+        "rot_yz",
+        "rot_xz"
+      ],
+      "count": 4,
+      "rank": 33,
+      "invariant_form_dimensions": 3
+    },
+    {
+      "event_families": [
+        "boost_y",
+        "rot_xy",
+        "rot_yz",
+        "rot_xz"
+      ],
+      "count": 4,
+      "rank": 33,
+      "invariant_form_dimensions": 3
+    },
+    {
+      "event_families": [
+        "boost_z",
+        "rot_xy",
+        "rot_yz",
+        "rot_xz"
+      ],
+      "count": 4,
+      "rank": 33,
+      "invariant_form_dimensions": 3
+    },
+    {
+      "event_families": [
+        "phase",
+        "boost_x",
+        "boost_y",
+        "boost_z",
+        "rot_xy"
+      ],
+      "count": 5,
+      "rank": 35,
+      "invariant_form_dimensions": 1
+    },
+    {
+      "event_families": [
+        "phase",
+        "boost_x",
+        "boost_y",
+        "boost_z",
+        "rot_yz"
+      ],
+      "count": 5,
+      "rank": 35,
+      "invariant_form_dimensions": 1
+    },
+    {
+      "event_families": [
+        "phase",
+        "boost_x",
+        "boost_y",
+        "boost_z",
+        "rot_xz"
+      ],
+      "count": 5,
+      "rank": 35,
+      "invariant_form_dimensions": 1
+    },
+    {
+      "event_families": [
+        "phase",
+        "boost_x",
+        "boost_y",
+        "rot_xy",
+        "rot_yz"
+      ],
+      "count": 5,
+      "rank": 35,
+      "invariant_form_dimensions": 1
+    },
+    {
+      "event_families": [
+        "phase",
+        "boost_x",
+        "boost_y",
+        "rot_xy",
+        "rot_xz"
+      ],
+      "count": 5,
+      "rank": 35,
+      "invariant_form_dimensions": 1
+    },
+    {
+      "event_families": [
+        "phase",
+        "boost_x",
+        "boost_y",
+        "rot_yz",
+        "rot_xz"
+      ],
+      "count": 5,
+      "rank": 35,
+      "invariant_form_dimensions": 1
+    },
+    {
+      "event_families": [
+        "phase",
+        "boost_x",
+        "boost_z",
+        "rot_xy",
+        "rot_yz"
+      ],
+      "count": 5,
+      "rank": 35,
+      "invariant_form_dimensions": 1
+    },
+    {
+      "event_families": [
+        "phase",
+        "boost_x",
+        "boost_z",
+        "rot_xy",
+        "rot_xz"
+      ],
+      "count": 5,
+      "rank": 35,
+      "invariant_form_dimensions": 1
+    },
+    {
+      "event_families": [
+        "phase",
+        "boost_x",
+        "boost_z",
+        "rot_yz",
+        "rot_xz"
+      ],
+      "count": 5,
+      "rank": 35,
+      "invariant_form_dimensions": 1
+    },
+    {
+      "event_families": [
+        "phase",
+        "boost_x",
+        "rot_xy",
+        "rot_yz",
+        "rot_xz"
+      ],
+      "count": 5,
+      "rank": 35,
+      "invariant_form_dimensions": 1
+    },
+    {
+      "event_families": [
+        "phase",
+        "boost_y",
+        "boost_z",
+        "rot_xy",
+        "rot_yz"
+      ],
+      "count": 5,
+      "rank": 35,
+      "invariant_form_dimensions": 1
+    },
+    {
+      "event_families": [
+        "phase",
+        "boost_y",
+        "boost_z",
+        "rot_xy",
+        "rot_xz"
+      ],
+      "count": 5,
+      "rank": 35,
+      "invariant_form_dimensions": 1
+    },
+    {
+      "event_families": [
+        "phase",
+        "boost_y",
+        "boost_z",
+        "rot_yz",
+        "rot_xz"
+      ],
+      "count": 5,
+      "rank": 35,
+      "invariant_form_dimensions": 1
+    },
+    {
+      "event_families": [
+        "phase",
+        "boost_y",
+        "rot_xy",
+        "rot_yz",
+        "rot_xz"
+      ],
+      "count": 5,
+      "rank": 35,
+      "invariant_form_dimensions": 1
+    },
+    {
+      "event_families": [
+        "phase",
+        "boost_z",
+        "rot_xy",
+        "rot_yz",
+        "rot_xz"
+      ],
+      "count": 5,
+      "rank": 35,
+      "invariant_form_dimensions": 1
+    },
+    {
+      "event_families": [
+        "boost_x",
+        "boost_y",
+        "boost_z",
+        "rot_xy",
+        "rot_yz"
+      ],
+      "count": 5,
+      "rank": 33,
+      "invariant_form_dimensions": 3
+    },
+    {
+      "event_families": [
+        "boost_x",
+        "boost_y",
+        "boost_z",
+        "rot_xy",
+        "rot_xz"
+      ],
+      "count": 5,
+      "rank": 33,
+      "invariant_form_dimensions": 3
+    },
+    {
+      "event_families": [
+        "boost_x",
+        "boost_y",
+        "boost_z",
+        "rot_yz",
+        "rot_xz"
+      ],
+      "count": 5,
+      "rank": 33,
+      "invariant_form_dimensions": 3
+    },
+    {
+      "event_families": [
+        "boost_x",
+        "boost_y",
+        "rot_xy",
+        "rot_yz",
+        "rot_xz"
+      ],
+      "count": 5,
+      "rank": 33,
+      "invariant_form_dimensions": 3
+    },
+    {
+      "event_families": [
+        "boost_x",
+        "boost_z",
+        "rot_xy",
+        "rot_yz",
+        "rot_xz"
+      ],
+      "count": 5,
+      "rank": 33,
+      "invariant_form_dimensions": 3
+    },
+    {
+      "event_families": [
+        "boost_y",
+        "boost_z",
+        "rot_xy",
+        "rot_yz",
+        "rot_xz"
+      ],
+      "count": 5,
+      "rank": 33,
+      "invariant_form_dimensions": 3
+    },
+    {
+      "event_families": [
+        "phase",
+        "boost_x",
+        "boost_y",
+        "boost_z",
+        "rot_xy",
+        "rot_yz"
+      ],
+      "count": 6,
+      "rank": 35,
+      "invariant_form_dimensions": 1
+    },
+    {
+      "event_families": [
+        "phase",
+        "boost_x",
+        "boost_y",
+        "boost_z",
+        "rot_xy",
+        "rot_xz"
+      ],
+      "count": 6,
+      "rank": 35,
+      "invariant_form_dimensions": 1
+    },
+    {
+      "event_families": [
+        "phase",
+        "boost_x",
+        "boost_y",
+        "boost_z",
+        "rot_yz",
+        "rot_xz"
+      ],
+      "count": 6,
+      "rank": 35,
+      "invariant_form_dimensions": 1
+    },
+    {
+      "event_families": [
+        "phase",
+        "boost_x",
+        "boost_y",
+        "rot_xy",
+        "rot_yz",
+        "rot_xz"
+      ],
+      "count": 6,
+      "rank": 35,
+      "invariant_form_dimensions": 1
+    },
+    {
+      "event_families": [
+        "phase",
+        "boost_x",
+        "boost_z",
+        "rot_xy",
+        "rot_yz",
+        "rot_xz"
+      ],
+      "count": 6,
+      "rank": 35,
+      "invariant_form_dimensions": 1
+    },
+    {
+      "event_families": [
+        "phase",
+        "boost_y",
+        "boost_z",
+        "rot_xy",
+        "rot_yz",
+        "rot_xz"
+      ],
+      "count": 6,
+      "rank": 35,
+      "invariant_form_dimensions": 1
+    },
+    {
+      "event_families": [
+        "boost_x",
+        "boost_y",
+        "boost_z",
+        "rot_xy",
+        "rot_yz",
+        "rot_xz"
+      ],
+      "count": 6,
+      "rank": 33,
+      "invariant_form_dimensions": 3
+    },
+    {
+      "event_families": [
+        "phase",
+        "boost_x",
+        "boost_y",
+        "boost_z",
+        "rot_xy",
+        "rot_yz",
+        "rot_xz"
+      ],
+      "count": 7,
+      "rank": 35,
+      "invariant_form_dimensions": 1
+    }
+  ],
+  "caveat": "The seven event generators, 8 real coordinates and shared quadratic response class are imported. Unique tensor within this class does not determine material couplings or a universe dimension."
+}
