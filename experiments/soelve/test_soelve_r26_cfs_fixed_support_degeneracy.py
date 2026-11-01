@@ -17,4 +17,13 @@ class CFSDegeneracyR26(unittest.TestCase):
    self.assertTrue(all(x>0 for x in weights(t)))
  def test_result(self):
   self.assertTrue(run()['constant_action_different_probe_consequences'])
+ def test_full_projector_operator_kernel(self):
+  from soelve_r25_cfs_action_nonunique import projector
+  from soelve_r26_cfs_fixed_support_degeneracy import OVERLAP_SQUARED,kernel
+  P=[projector(s.pi*j/6) for j in range(6)]
+  for i in range(6):
+   for j in range(6):
+    C=s.simplify(s.trace(P[i]*P[j]))
+    self.assertEqual(C,OVERLAP_SQUARED[(i-j)%6])
+    self.assertEqual(s.simplify(C*C/2),kernel(i,j))
 if __name__=="__main__":unittest.main()
