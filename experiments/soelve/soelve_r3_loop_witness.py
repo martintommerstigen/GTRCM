@@ -53,7 +53,7 @@ def run(out="r3_causal_contact_loops.json"):
         for q in (F(1,3),F(1,2),F(1)):
             loop,expected=response_trace(m,cycle,q)
             open_path,_=response_trace(m+1,path,q)
-            assert loop==expected and loop!=0
+            assert loop==((-1)**(m+1))*expected and loop!=0
             assert open_path==0
             cases.append({"events":m,"strength":str(q),"cycle_trace":str(loop),
                           "path_trace":str(open_path),
@@ -63,7 +63,7 @@ def run(out="r3_causal_contact_loops.json"):
             "tested":len(cases),
             "cycle_lengths":list(range(3,10)),
             "couplings":["1/3","1/2","1"],
-            "law":"tr[prod_j(U_j-U_j^-1)] = prod_j(2 sin(theta_j)) for a single ordered simple cycle with consistent edge orientations; zero for a same-length simple open path, with the listed orientations",
+            "law":"For edges (0,1),(1,2),...,(m-2,m-1),(0,m-1), tr prod_j(U_j-U_j^-1)=(-1)^(m+1) prod_j(2 sin theta_j); an open simple path has zero trace. Sign depends on contact orientations.",
             "cases":cases,
             "caveats":["A trace is not an externally privileged physical observer; it is a global comparative response requiring real operational access",
                        "Only these chosen closed/open event sequence geometries are classified, not arbitrary event networks",
