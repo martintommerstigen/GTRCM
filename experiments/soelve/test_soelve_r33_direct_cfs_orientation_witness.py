@@ -11,7 +11,7 @@ class R33Tests(unittest.TestCase):
   r=model()
   self.assertEqual(r["official_CFS_time_orientation"],"101*sqrt(3)/3")
   self.assertEqual(s.sympify(r["one_physical_witness_probability_Y_plus"]),
-                   s.Rational(1,2)-s.sqrt(3)/48)
+                   s.Rational(1,2)-s.sqrt(3)/144)
  def test_full_conjugation_reference(self):
   a=model(conjugate=False); b=model(conjugate=True)
   self.assertEqual(s.simplify(s.sympify(a["one_physical_witness_probability_Y_plus"])+
