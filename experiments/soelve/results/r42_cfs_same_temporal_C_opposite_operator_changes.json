@@ -1,0 +1,38 @@
+{
+  "status": "R42 exact NEG/DER: equal relational CFS temporal orientation is not sufficient to choose direction of microscopic support change",
+  "C_exact_even_in_q": "17*sqrt(3)*(q**2 - 2*q - 1)*(q**2 + 2*q - 1)/(50*(q**2 + 1)**2)",
+  "discriminant_odd_difference": "-406*q*(q - 1)*(q + 1)/(75*(q**2 + 1)**2)",
+  "q_abs": "1/1000",
+  "negative_q_lower_action": {
+    "action": "131451261199542366530996643947761446868/277525889956409572289233146947279855625",
+    "boundedness": "3059633906388263323072087104316158828352481/2775258899564095722892331469472798556250000",
+    "C": "16999898000017*sqrt(3)/50000100000050",
+    "discriminant": "916739197684831639258950947/11250045000067500045000011250",
+    "trace_xy": "987822012181/3000006000003",
+    "cross_L": "916739197684831639258950947/22500090000135000090000022500"
+  },
+  "zero_q_baseline": {
+    "action": "592091908/1249430625",
+    "boundedness": "3060927893904352481/2775247798556250000",
+    "C": "17*sqrt(3)/50",
+    "discriminant": "947/11250",
+    "trace_xy": "1/3",
+    "cross_L": "947/22500"
+  },
+  "positive_q_higher_action": {
+    "action": "131582684690806094948005380087920946868/277525889956409572289233146947279855625",
+    "boundedness": "3062262376213537891412261827119348828352481/2775258899564095722892331469472798556250000",
+    "C": "16999898000017*sqrt(3)/50000100000050",
+    "discriminant": "977639258584770739198050947/11250045000067500045000011250",
+    "trace_xy": "1012181987821/3000006000003",
+    "cross_L": "977639258584770739198050947/22500090000135000090000022500"
+  },
+  "constraints": "same two-support positive measure weights, volume1, integrated trace1, operator signature/rank, both timelike and nonzero equal C, both T<2",
+  "proven_insufficiency": "CFS temporal C and local operator spectra are identical under the two opposite selected support rotations, yet the common causal action is different. A rule that depends only on these invariant data cannot select the action-decreasing sign.",
+  "not_claimed": [
+    "The full CFS action cannot distinguish the two possibilities; it DOES.",
+    "The universe follows a chosen gradient-descent algorithm.",
+    "Either mathematical support rotation is a spontaneous actual microevent.",
+    "We have derived a unique GTRCM quantum/gravitational micro law."
+  ]
+}
