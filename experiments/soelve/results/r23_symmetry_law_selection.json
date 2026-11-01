@@ -1,0 +1,32 @@
+{
+  "status": "R23 exact NEG/DEM; symmetry-selection obstruction and internal witness",
+  "symmetry": "simultaneous role swap x↔y,w_x↔w_y",
+  "law_orbit": [
+    "CNOT_x_to_y",
+    "CNOT_y_to_x"
+  ],
+  "conjugacy_verified_on_all_two_bit_inputs": true,
+  "symmetry_fixed_single_law_choices": 0,
+  "no_go": "For a symmetry-fixed input with a free transitive law orbit, no deterministic equivariant map can output exactly one law. A symmetry-breaking physical fact or additional constraint must be supplied.",
+  "constructed_full_event": {
+    "full_states": 16,
+    "unique_images": 16,
+    "globally_reversible": true,
+    "commutes_with_source_witness_exchange": true,
+    "cycle_sizes": {
+      "1": 12,
+      "2": 2
+    },
+    "prepared_reactions": {
+      "1000": "1110",
+      "0100": "1101"
+    }
+  },
+  "internal_effect": "The actual asymmetric prepared source triggers a joint reversible event and the physical witness stores which role was active; no exterior oracle assigns its label.",
+  "limitations": [
+    "The physical four-channel XOR permutation is chosen, not derived from P0–P11.",
+    "An invariant law selector may output a set or distribution, but not a single member without extra asymmetry.",
+    "This no-go forbids symmetry-invariant deterministic CHOICE from symmetric data; it does not forbid actual spontaneous outcomes with extra physical dynamics.",
+    "Finite gates are not quantum measurement, mass, GR, Born or field-theoretic law GEN."
+  ]
+}
