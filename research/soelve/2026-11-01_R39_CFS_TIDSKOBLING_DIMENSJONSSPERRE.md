@@ -1,3 +1,15 @@
+# SISTE STATUS: R40 reparerer R39-sperren på et begrenset variasjonsnivå
+
+**2026-11-01 · [R40 full forskningsrapport](./2026-11-01_R40_TIMELIKE_FELLES_UNIVERSALMAAL_VEKTMINIMUM.md) · [RUN_R25_R40.py](../../experiments/soelve/RUN_R25_R40.py)**
+
+**70 av 70 automatiserte R25–R40-tester BESTÅTT på både Greg og Mac.** R40 bruker H=C³, to rank2 CFS-operatorer med samme spor og timelike ikke-null temporal C. EN positiv to-støtte universalmål-rho har et EKSAKT unikt INDRE minimum når BARE vekten lambda får variere, med lambda*=21515/222121, S*=592091908/1249430625, og T<2. Under global konjugasjon snus C, men S og T er uendret. Denne MODELLEN reparerer R39s rent algebraiske representasjonssperre uten å overstyre R39-teoremet.
+
+**KRITISK NEG/OPEN:** Dette er IKKE globalt CFS-minimum over hele operator-F, ikke CFS dynamisk måleinstrument med fysisk endret kilde og felt, og ikke GTRCMs genererte universelle mikrohendelsesregel. Ikke kopier resultatet inn i CORE. R40 er en valgt to-støtte VEKT-begrenset variasjon, og det må stå i hver gjenbruk.
+
+**Resultat-JSON-kontroll R40** SHA256 identisk Greg/Mac: 44e9af0c62475d29f3dd1854a7f810a77508fb8559c6526f6d4fe16ecd3cc0f5. Alle fem R36–R40 JSON-filene har også identiske SHA256 i siste testkjøring. Første R40-test feilet pga SymPy Rational vs str for L; rettet i separat commit, etterpå PASS.
+
+---
+
 # Sølve R39 — sperre for CFS-tidsorientering i den to-dimensjonale instrumentmodellen
 
 **2026-11-01 · SRC/REP/DER/DEM/NEG.** Alle beregningene gjelder CFS' EGEN definerte tidsorientering, ikke enhver mulig forestilling om lokal tid. Dette dokumentet retter en konkret mulig sammenblanding av R30/R33 og R36–R38. De tidligere resultatene beholdes korrekt avgrenset; main/CORE uendret.
