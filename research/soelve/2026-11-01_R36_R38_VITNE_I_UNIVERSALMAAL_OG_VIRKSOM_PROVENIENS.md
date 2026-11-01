@@ -1,3 +1,11 @@
+# R39-KORREKSJON — LES FØR DISSE MODELLENE KOBLES SAMMEN
+
+**Nyeste resultat:** [R39s rang-/dimensjonssperre](./2026-11-01_R39_CFS_TIDSKOBLING_DIMENSJONSSPERRE.md) viser at CFS' offisielle antisymmetriske tidsorientering C(x,y) er **identisk null for alle selvadjungerte operatorpar på H=C²**, ikke bare ved noen utvalgte løsninger. R36–R38s fullkomplekse rank-one qubit-projektorer kan derfor IKKE bære R30s ikke-null CFS temporal C. Det er en matematisk nødvendighet, ikke en ubetydelig grensebetingelse.
+
+**En samlet, faktisk tidsorientert source+instrument-i-rho CFS-videreføring krever større operatorrepresentasjon:** ambient H-dimensjon minst 3 og begge deltagende operatorranger minst 2, samt ny kontroll av kausal action-minimering i den felles sektoren. De eksisterende R36–R38-statisk-variationalmodellene er fortsatt gyldige for det de faktisk undersøker, men er IKKE tidsorientert CFS-dynamikk. Se [portable 66-tester R25–R39](../../experiments/soelve/RUN_R25_R39.py).
+
+---
+
 # Sølve · GTRCM R36–R38 — universalmål MED instrument, eksakt kapasitetsgrense og virksom proveniens
 
 **Dato:** 2026-11-01. **Status:** SRC / ONT / REP / DER / DEM / NEG / OPEN.  
