@@ -1,0 +1,29 @@
+{
+  "status": "R40 exact two-support WEIGHT-CONSTRAINED CFS variational minimizer with nonzero timelike C, not unrestricted CFS/global GTRCM physical law GEN",
+  "Hilbert_ambient_dimension": 3,
+  "CFS_spin_dimension": 1,
+  "both_local_operators_rank": 2,
+  "common_positive_universal_measure": "rho_lam=lam*delta_X+(1-lam)*delta_Y",
+  "fixed_volume": "1",
+  "fixed_integrated_trace": "1",
+  "source_correlation_X": "diag(2,-1,0)",
+  "apparatus_correlation_Y": "DFT3 diag(101/100,-1/100,0) DFT3†",
+  "timelike_pair": true,
+  "temporal_C_XY": "17*sqrt(3)/50",
+  "self_L_XX": "9/2",
+  "self_L_YY": "2601/5000",
+  "cross_L_XY": "947/22500",
+  "interior_minimizer_lambda": "21515/222121",
+  "causal_action_at_minimum": "592091908/1249430625",
+  "boundedness_T_at_minimum": "3060927893904352481/2775247798556250000",
+  "boundedness_constraint_T_under_2": true,
+  "strict_positive_second_derivative": "222121/22500",
+  "complex_conjugate_measure_same_action_and_T_opposite_C": true,
+  "correct_interpretation": "Mathematically possible to include two rank2 timelike CFS correlations in the SAME positive universal measure and have stationary minimum under the ONLY FREE WEIGHT parameter. This removes R39's H2/rank1 representation obstruction, but does not solve physical measurement dynamical backreaction or unrestricted minimization.",
+  "remaining": [
+    "No variation of X/Y supports or additional CFS F operators; not global CFS minimizer.",
+    "No dynamic source-to-apparatus influence or physical Born readout implemented in this stationary rho.",
+    "Causal temporal sign not uniquely chosen by the conjugation-invariant action.",
+    "No empirical 3+1, Einstein, Dirac, Born nor actual GTRCM microevent law is derived."
+  ]
+}
