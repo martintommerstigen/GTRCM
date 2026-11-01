@@ -1,0 +1,55 @@
+{
+  "status": "R30 exact DER/NEG, conditional CFS time orientation; not a GTRCM natural law",
+  "official_orientation": "C(x,y)=i Tr(yx Py Px - xy Px Py)",
+  "chosen_GNS_source": "D3 process algebra with positive omega0; complex H6 reconstructed, not ontologically primitive",
+  "selected_local_operator_family": "X=diag(2,-1,0), Y=F3 diag(alpha,-beta,0) F3^*, both spin n=1 local CFS correlations",
+  "symbolic_trace": "(alpha-beta)/3",
+  "symbolic_discriminant": "(alpha²-26 alpha beta+beta²)/9",
+  "symbolic_time_orientation": "sqrt(3)(alpha+beta)/3",
+  "exact_examples": [
+    {
+      "alpha": 2,
+      "beta": 1,
+      "C_xy": "sqrt(3)",
+      "C_yx": "-sqrt(3)",
+      "C_after_complex_conjugation": "-sqrt(3)",
+      "spectral_pair": {
+        "trace": "1/3",
+        "discriminant": "-47/9",
+        "product": "4/3",
+        "causal_class": "spacelike",
+        "CFS_L": "0",
+        "spectral_weight": "4*sqrt(3)/3"
+      },
+      "GNS_6D_embedding_checked": true
+    },
+    {
+      "alpha": 100,
+      "beta": 1,
+      "C_xy": "101*sqrt(3)/3",
+      "C_yx": "-101*sqrt(3)/3",
+      "C_after_complex_conjugation": "-101*sqrt(3)/3",
+      "spectral_pair": {
+        "trace": "33",
+        "discriminant": "2467/3",
+        "product": "200/3",
+        "causal_class": "timelike",
+        "CFS_L": "2467/6",
+        "spectral_weight": "33"
+      },
+      "GNS_6D_embedding_checked": true
+    }
+  ],
+  "full_rank_support_orientation_zero": true,
+  "time_orientation_changes_sign_under_conjugation": true,
+  "spectral_causal_action_unchanged_under_conjugation": true,
+  "mathematical_no_go": "The standard CFS causal action and its volume, trace, boundedness constraints are invariant under global complex conjugation, while the anti-symmetric time-orientation functional changes sign. Thus action/constraints alone do not select an absolute arrow between conjugate configurations.",
+  "critical_caveats": [
+    "CFS defines future/past using the sign of C only for TIMELIKE pair separation; C may be nonzero for spacelike pairs without an oriented causal relation.",
+    "Conjugate minima/configurations need not be two FUNDAMENTAL laws; they may be distinct histories/conditions within one law.",
+    "Actual CFS chronological relation need not be transitive; no universal master time follows.",
+    "The DFT3 local response directions, CFS spin signature, and the complex response phase were selected model ingredients.",
+    "No real physical time arrow, irreversibility, thermodynamics, measurement, Dirac matter, or Einstein dynamics were generated."
+  ],
+  "external_source": "https://causal-fermion-system.com/theory/math/cones/"
+}
