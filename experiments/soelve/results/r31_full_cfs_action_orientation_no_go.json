@@ -1,0 +1,39 @@
+{
+  "status": "R31 exact DER/NEG under selected two-support CFS measure; law and state not conflated",
+  "physical_model": "positive universal measure rho=1/2 delta_X + 1/2 delta_Y with rank2 CFS spin1 correlations X,Y from R30",
+  "global_transformation": "complex-conjugate every local operator and its support projection",
+  "same_causal_action_boundedness_volume_trace_and_causal_labels": true,
+  "opposite_official_CFS_time_orientation": true,
+  "exact_cases": [
+    {
+      "alpha": 2,
+      "beta": 1,
+      "causal_action": "9/4",
+      "boundedness_T": "91/6",
+      "volume": "1",
+      "trace": "1",
+      "pair_causal_class": "spacelike",
+      "C_original": "sqrt(3)",
+      "C_conjugated": "-sqrt(3)"
+    },
+    {
+      "alpha": 100,
+      "beta": 1,
+      "causal_action": "74986241/6",
+      "boundedness_T": "25005551",
+      "volume": "1",
+      "trace": "50",
+      "pair_causal_class": "timelike",
+      "C_original": "101*sqrt(3)/3",
+      "C_conjugated": "-101*sqrt(3)/3"
+    }
+  ],
+  "impossibility": "A deterministic selector only of these even CFS constraints cannot distinguish the time orientation for any conjugate pair with nonzero C; an orientation-sensitive actual relation/preparation is needed to fix its sign.",
+  "crucial_limit": [
+    "A complete CFS theory contains more data than these scalar constraints: full operator measure and the C(x,y) orientation functional.",
+    "Opposite oriented configurations can be different initial/boundary solutions of ONE common law, not two laws.",
+    "If complex conjugation is regarded as a physical equivalence, absolute sign is convention, not a novel observable.",
+    "Relative orientation becomes physically meaningful only through actual coupling to participating responses; no GTRCM microevent law has been derived.",
+    "No specific real physical arrow/thermodynamic irreversibility/3+1/Dirac/Einstein generated."
+  ]
+}
