@@ -1,0 +1,26 @@
+{
+  "status": "R45 exact global two-atom constant-local-trace-one CFS theorem; all minima rank1 orthogonal and temporal C=0",
+  "domain": "H=C3, spin n=1, two positive atoms, both operators selfadjoint with at most one positive/negative eigenvalue, each local trace=1, volume1, T<=2, unrestricted operator spectra and support directions",
+  "universal_self_action_lower_bound": "L(x,x)=(1+2b_x)^2/2>=1/2 where x eigen=(1+b_x,-b_x,0), b_x>=0",
+  "nonnegative_cross": "L(x,y)=1/2(|lambda1_xy|-|lambda2_xy|)^2>=0",
+  "universal_full_measure_bound": "S>=1/2*(lambda^2+(1-lambda)^2)>=1/4",
+  "equality_unique_weight": "1/2",
+  "attaining_local_operators": "P0=diag(1,0,0), P1=diag(0,1,0), orthogonal rank-one positive projectors",
+  "global_minimum_two_atom_action": "1/4",
+  "attaining_boundedness_T": "1/2",
+  "all_minimizers_have_spacelike_cross_L_zero": true,
+  "all_minimizers_official_CFS_temporal_C_zero": true,
+  "comparison": {
+    "R40_weight_only": "592091908/1249430625",
+    "R44_fixed_spectra_all_orientations": "2601/5578",
+    "R45_all_two_atom_local_trace_one": "1/4",
+    "R36_all_support_pure_rank1_C2": "1/6"
+  },
+  "critical_scope": "This is a strict theorem only for two-atom measures WITH both local traces=1. Does not extend automatically to three-plus atom CFS measures, more general trace-constrained variations or actual dynamics.",
+  "not_claimed": [
+    "The universe selects orthogonal rank-one projector pairs.",
+    "Full CFS minimizers are achronal or have no timelike links.",
+    "The model contains a self-consistent physical observing agent.",
+    "Born, relativistic gravity, or GTRCM universal microevent law has been derived."
+  ]
+}
