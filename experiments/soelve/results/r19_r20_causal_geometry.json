@@ -1,0 +1,65 @@
+{
+  "status": "R19/R20 REP/DER/NEG, no fundamental law GEN",
+  "blind_3plus1_cone_and_volume": {
+    "quadratic_dimension": 4,
+    "train_null_probes": 10,
+    "heldout_null_probes": 4,
+    "constraint_rank": 9,
+    "metric_conformal_reconstruction": [
+      [
+        "-1",
+        "-1",
+        "0",
+        "0"
+      ],
+      [
+        "-1",
+        "0",
+        "1",
+        "0"
+      ],
+      [
+        "0",
+        "1",
+        "2",
+        "1"
+      ],
+      [
+        "0",
+        "0",
+        "1",
+        "2"
+      ]
+    ],
+    "blind_observed_volume_density": "25/16",
+    "recovered_positive_conformal_factor": "5/4",
+    "physical_metric_recovered_exactly": true,
+    "same_cones_different_volume_countermodel": true
+  },
+  "blind_1plus1_density_and_curvature": {
+    "representation": "1+1 Lorentz metric, smooth static conformal V(x)>0; physical response-density samples are assumed",
+    "metric_family": "g=V(x) diag(-1,+1)",
+    "observable_cone": "dt=±dx, unchanged under every positive V(x)",
+    "assumed_volume_response_function": "V(x)=1+2*x+3*x²",
+    "three_training_density_pairs": [
+      [
+        "-1",
+        "2"
+      ],
+      [
+        "0",
+        "1"
+      ],
+      [
+        "1",
+        "6"
+      ]
+    ],
+    "heldout_density_probes": 4,
+    "inferred_scalar_curvature": "((V')^2-V V'')/V^3",
+    "curvature_at_x0": "-2",
+    "curvature_at_x1": "7/54",
+    "null_only_flat_curvature_countermodel": "V(x)=1 gives R=0 with same null rays",
+    "not_selected": "Einstein equation, stress tensor, physical 3+1, matter couplings, density calibration."
+  }
+}
