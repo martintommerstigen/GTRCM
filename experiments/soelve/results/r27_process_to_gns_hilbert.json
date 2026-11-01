@@ -1,0 +1,68 @@
+{
+  "status": "R27 exact DER/DEM known GNS representation, not ontic physics GEN",
+  "initial_mathematics": "abstract noncommutative D3 reversible process algebra, involution and complex coefficient addition, positive normalized response omega",
+  "Hilbert_as_output_not_input": true,
+  "GNS_construction": "Gram_ij=omega(g_i^-1*g_j), quotient by null vectors, complete; pi(h) left-multiplies equivalence classes",
+  "symbolic_eigenvalues": "Gram=(1-p)I6+p J6 => eigenvalues 1-p (x5), 1+5p (x1)",
+  "sampled_response_and_derived_dimensions": [
+    {
+      "actual_response_parameter": "0",
+      "GNS_dimension": 6,
+      "response_to_nontrivial_r": "0",
+      "Gram_positive_eigenvalues": [
+        "1"
+      ],
+      "noncommuting_changes": "r and s"
+    },
+    {
+      "actual_response_parameter": "1/4",
+      "GNS_dimension": 6,
+      "response_to_nontrivial_r": "1/4",
+      "Gram_positive_eigenvalues": [
+        "9/4",
+        "3/4"
+      ],
+      "noncommuting_changes": "r and s"
+    },
+    {
+      "actual_response_parameter": "1/2",
+      "GNS_dimension": 6,
+      "response_to_nontrivial_r": "1/2",
+      "Gram_positive_eigenvalues": [
+        "7/2",
+        "1/2"
+      ],
+      "noncommuting_changes": "r and s"
+    },
+    {
+      "actual_response_parameter": "3/4",
+      "GNS_dimension": 6,
+      "response_to_nontrivial_r": "3/4",
+      "Gram_positive_eigenvalues": [
+        "19/4",
+        "1/4"
+      ],
+      "noncommuting_changes": "r and s"
+    },
+    {
+      "actual_response_parameter": "1",
+      "GNS_dimension": 1,
+      "response_to_nontrivial_r": "1",
+      "Gram_positive_eigenvalues": [
+        "6",
+        "0"
+      ],
+      "noncommuting_changes": "r and s"
+    }
+  ],
+  "all_represented_changes_preserve_response_inner_product": true,
+  "reconstructs_positive_functional_as_cyclic_expectation": true,
+  "importance": "Process algebra + positive actual response suffices to construct quantum-compatible Hilbert representation, no primitive particles or postulated underlying Hilbert geometry. Different physically active response notions yield different operative dimensions.",
+  "crucial_underdetermination": [
+    "Positive response omega and complex star-algebra structure are additional assumptions; P0-P11 do not generate them.",
+    "GNS provides a mathematical Hilbert representation, not actual quantum Born outcomes or entanglement.",
+    "Fermionic CAR, spin signature, local correlation maps, CFS causal action, 3+1 spacetime and observed couplings are NOT derived.",
+    "CFS begins with Hilbert space; replacing it by this GNS output is a research bridge, NOT claimed as a theorem of original CFS."
+  ],
+  "prior_art": "Gelfand-Naimark-Segal 1940s; Isabelle/HOL formal verification in Archive of Formal Proofs 2026-03-09."
+}
