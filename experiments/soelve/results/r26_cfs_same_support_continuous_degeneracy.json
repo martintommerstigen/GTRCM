@@ -1,0 +1,73 @@
+{
+  "status": "R26 exact DER/NEG for restricted normalized rank-one projector CFS sector; all real arithmetic",
+  "fixed_physical_response_repertoire": "the same 6 distinct rank-one projectors theta_j=j*pi/6; no new possibilities as t varies in (-1,1)",
+  "family": "w_j(t)=[1+(-1)^j t]/6, -1<t<1",
+  "causal_action_identically": "3/16",
+  "first_and_second_action_derivative_wrt_t": [
+    "0",
+    "0"
+  ],
+  "constant_measure_constraints": {
+    "total_volume": "1",
+    "mean_trace": "1",
+    "boundedness_T": "3/8"
+  },
+  "physically_reversible_joint_event": "(source_i,source_j,witness_w)->(i,j,w XOR [i=j]), permutation of 72 full states",
+  "physical_witness_expected_reaction_probability": "(1+t²)/6, assuming independently physically prepared pair draws",
+  "constant_action_different_probe_consequences": true,
+  "exact_examples": [
+    {
+      "preparation_asymmetry": "0",
+      "positive_six_supports": true,
+      "causal_action": "3/16",
+      "volume": "1",
+      "mean_trace": "1",
+      "CFS_boundedness_T": "3/8",
+      "reversible_witness_flip_probability": "1/6"
+    },
+    {
+      "preparation_asymmetry": "1/4",
+      "positive_six_supports": true,
+      "causal_action": "3/16",
+      "volume": "1",
+      "mean_trace": "1",
+      "CFS_boundedness_T": "3/8",
+      "reversible_witness_flip_probability": "17/96"
+    },
+    {
+      "preparation_asymmetry": "1/2",
+      "positive_six_supports": true,
+      "causal_action": "3/16",
+      "volume": "1",
+      "mean_trace": "1",
+      "CFS_boundedness_T": "3/8",
+      "reversible_witness_flip_probability": "5/24"
+    },
+    {
+      "preparation_asymmetry": "3/4",
+      "positive_six_supports": true,
+      "causal_action": "3/16",
+      "volume": "1",
+      "mean_trace": "1",
+      "CFS_boundedness_T": "3/8",
+      "reversible_witness_flip_probability": "25/96"
+    },
+    {
+      "preparation_asymmetry": "1",
+      "positive_six_supports": false,
+      "causal_action": "3/16",
+      "volume": "1",
+      "mean_trace": "1",
+      "CFS_boundedness_T": "3/8",
+      "reversible_witness_flip_probability": "1/3"
+    }
+  ],
+  "stronger_no_go": "Even fixed operator candidate set, same action minimum, same CFS constraints and all six positive supports do not fix the actual participation measure. Some present consequences differ under explicitly modelled reversible witness event.",
+  "limitations": [
+    "The equality-controlled witness and independent pair preparation are selected physical interactions.",
+    "The proof is for a constrained rank-one operator subset, not an unrestricted global CFS uniqueness theorem.",
+    "The general nonuniqueness of causal action minimizers was already known and discussed by CFS authors.",
+    "The CFS action formula is published prior work. No unique quantum/GR/Standard Model constants derived.",
+    "Sampling probabilities are part of the chosen measure/preparation; not derived measurement Born statistics."
+  ]
+}
