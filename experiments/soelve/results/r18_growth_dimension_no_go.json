@@ -1,0 +1,23 @@
+{
+  "status": "REP/NEG; no inference of 3+1 Lorentz geometry from growth exponent 4",
+  "groups": [
+    {
+      "process_algebra": "Z^4 commuting",
+      "growth_exponent_known": 4,
+      "volume_R10": 8361,
+      "volume_R20": 118721,
+      "local_growth_slope": 3.827755835712891,
+      "commutative": true
+    },
+    {
+      "process_algebra": "integer Heisenberg H3 noncommuting",
+      "growth_exponent_known": 4,
+      "volume_R10": 4309,
+      "volume_R20": 68079,
+      "local_growth_slope": 3.9817848421345556,
+      "commutative": false
+    }
+  ],
+  "deduction": "Same degree 4 but nonisomorphic operative composition algebras. Degree 4 neither singles out physical 4D manifold nor 3+1 signature, local causal ordering, or selected physics.",
+  "warning": "Word balls are algebraic equivalence classes of process descriptions, not physical spacetime volume or observed quantum events."
+}
