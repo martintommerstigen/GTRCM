@@ -1,0 +1,30 @@
+{
+  "status": "REP/DER/NEG: physical coupling not selected by chosen local reversible phase+Lorentz symmetries",
+  "A": {
+    "ratio": "2/3",
+    "boost_q": "1/3",
+    "phase_q": "1/2",
+    "boost_one_event_response": "12/35",
+    "phase_one_event_response": "8/17",
+    "inferred_metric_rank": 35,
+    "same_effective_metric": true
+  },
+  "B": {
+    "ratio": "4/3",
+    "boost_q": "2/3",
+    "phase_q": "1/2",
+    "boost_one_event_response": "3/4",
+    "phase_one_event_response": "8/17",
+    "inferred_metric_rank": 35,
+    "same_effective_metric": true
+  },
+  "shared": [
+    "same 8-real-dimensional local response representation",
+    "same four physically available event types",
+    "same phase/boost/spatial-rotation structure",
+    "same unique quadratic invariant up to scale",
+    "same exact local finite reversibility and covariance"
+  ],
+  "discriminant": "dimensionless ratio of measured per-event boost to phase Cayley parameters, 2/3 vs 4/3",
+  "unproved_physics": "What actual event repertory and physical amplitudes are generated, empirical matter/GR/Born/SM constants; assumed here are event access, 4 complex response channels, and one-event comparisons."
+}
