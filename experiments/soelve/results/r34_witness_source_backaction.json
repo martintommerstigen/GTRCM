@@ -1,0 +1,36 @@
+{
+  "status": "R34 exact conditional quantum-instrument DER/DEM; not fundamental physics GEN",
+  "source": "R32 known 4-qubit controlled cycle and physically involved ancillary phase-sensitive witness",
+  "backaction_identity": "rho'_S=(rho_S+U rho_S U†)/2; fidelity=(1+|<phi|U|phi>|²)/2",
+  "coherent_full_inverse_without_readout": true,
+  "two_chirality_cases": [
+    {
+      "chirality": 1,
+      "cyclic_overlap": "1/4 + I/4",
+      "unconditioned_source_fidelity": "9/16",
+      "unconditioned_source_HS_change_squared": "7/16",
+      "ancilla_reduced_purity": "9/16",
+      "witness_Y_plus_probability": "5/8",
+      "conditional_source_fidelity_after_Y_plus": "13/20",
+      "full_unitary_inverse_restores_initial_joint_amplitude": true
+    },
+    {
+      "chirality": -1,
+      "cyclic_overlap": "1/4 - I/4",
+      "unconditioned_source_fidelity": "9/16",
+      "unconditioned_source_HS_change_squared": "7/16",
+      "ancilla_reduced_purity": "9/16",
+      "witness_Y_plus_probability": "3/8",
+      "conditional_source_fidelity_after_Y_plus": "5/12",
+      "full_unitary_inverse_restores_initial_joint_amplitude": true
+    }
+  ],
+  "conclusion": "The phase-sensitive witness acts on and entangles with the actual source; source backaction is calculable and finite, satisfying GTRCM's demand against a disembodied mathematical spectator WITHIN this quantum model.",
+  "limitations": [
+    "Quantum source, ancilla preparation, complex phase reference and Born readout are assumed.",
+    "No physical quantum hardware run; results are exact software matrix calculations.",
+    "The final Y readout remains a selected quantum instrument; no Born-rule emergence, no energy/thermodynamic irreversible measurement theorem.",
+    "No CFS full-universal-measure self-consistent backreaction was derived; this uses a published cycle test protocol, not yet coupled CFS field equations.",
+    "One model demonstrating mutual response is not a unique GTRCM universal microevent law."
+  ]
+}
