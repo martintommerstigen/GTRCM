@@ -42,7 +42,7 @@ def run(out="r26_cfs_same_support_continuous_degeneracy.json"):
     S=pair_action(z)
     P=same_probability(z)
     assert S==s.Rational(3,16)
-    assert P==(1+z*z)/6
+    assert s.simplify(P-(1+z*z)/6)==0
     assert s.diff(S,z)==0 and s.diff(S,z,2)==0
     assert s.diff(P,z)!=0
     assert all(witness_event(*witness_event(i,j,w))==(i,j,w)
