@@ -1,0 +1,19 @@
+{
+  "status": "R22 exact DER/NEG, not a microscopic Maxwell-law generator",
+  "geometric_identity": "F_ij=partial_i A_j-partial_j A_i and partial_[i F_jk]=0 for every smooth A",
+  "selected_connection": "A_y=x², other components zero",
+  "induced_curvature": "F_xy=2x, other independent components zero",
+  "Jacobi_Bianchi_all_zero": true,
+  "source_free_Maxwell_divergence": [
+    "0",
+    "0",
+    "2",
+    "0"
+  ],
+  "source_free_Maxwell_fails": true,
+  "gauge_relabeling": "A_i->A_i+partial_i(t*x²)",
+  "curvature_and_divergence_unchanged": true,
+  "conditional_source_to_restore_Maxwell": "J_y=2",
+  "no_go": "Operational loop curvature and local phase gauge redundancy force Bianchi, NOT dynamical source-free Maxwell; field equation/source requires another physical constitutive condition.",
+  "assumptions": "chosen differentiable 3+1 Lorentz representation, local U(1) connection and a scale; no physical charge or actual matter mechanism generated"
+}
