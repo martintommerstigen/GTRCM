@@ -20,8 +20,8 @@
     {
       "equal_prior_error_target": 0.1,
       "minimum_independent_odd_trials": 2837,
-      "achieved_optimal_Bayes_error": 0.0999881756359718,
-      "prior_odd_trial_error": 0.10006747337087128,
+      "achieved_optimal_Bayes_error": 0.0999881756,
+      "prior_odd_trial_error": 0.1000674734,
       "four_qutrit_preparations_required": 11348,
       "phase_sensitive_ancilla_preparations_required": 2837,
       "controlled_adjacent_swap_operations_required": 8511,
@@ -30,8 +30,8 @@
     {
       "equal_prior_error_target": 0.05,
       "minimum_independent_odd_trials": 4675,
-      "achieved_optimal_Bayes_error": 0.04996963245564241,
-      "prior_odd_trial_error": 0.05000591915511273,
+      "achieved_optimal_Bayes_error": 0.0499696325,
+      "prior_odd_trial_error": 0.0500059192,
       "four_qutrit_preparations_required": 18700,
       "phase_sensitive_ancilla_preparations_required": 4675,
       "controlled_adjacent_swap_operations_required": 14025,
@@ -40,8 +40,8 @@
     {
       "equal_prior_error_target": 0.01,
       "minimum_independent_odd_trials": 9349,
-      "achieved_optimal_Bayes_error": 0.009998499084193336,
-      "prior_odd_trial_error": 0.010005132251031336,
+      "achieved_optimal_Bayes_error": 0.0099984991,
+      "prior_odd_trial_error": 0.0100051323,
       "four_qutrit_preparations_required": 37396,
       "phase_sensitive_ancilla_preparations_required": 9349,
       "controlled_adjacent_swap_operations_required": 28047,
@@ -50,8 +50,8 @@
     {
       "equal_prior_error_target": 0.001,
       "minimum_independent_odd_trials": 16497,
-      "achieved_optimal_Bayes_error": 0.0009997863433754705,
-      "prior_odd_trial_error": 0.0010004171414240033,
+      "achieved_optimal_Bayes_error": 0.0009997863,
+      "prior_odd_trial_error": 0.0010004171,
       "four_qutrit_preparations_required": 65988,
       "phase_sensitive_ancilla_preparations_required": 16497,
       "controlled_adjacent_swap_operations_required": 49491,
