@@ -66,7 +66,7 @@ def check_spectral():
     return str(L)
 
 def fourier_formula(m2_abs_sq,m4_abs_sq):
-    return s.Rational(3,16)+m2_abs_sq/4+m4_abs_sq/16
+    return s.Rational(3,16)+s.S(m2_abs_sq)/4+s.S(m4_abs_sq)/16
 
 def run(out="r25_cfs_exact_minimizer_nonuniqueness.json"):
     spectral=check_spectral()
