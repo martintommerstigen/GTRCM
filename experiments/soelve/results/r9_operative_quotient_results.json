@@ -1,0 +1,79 @@
+{
+  "status": "REP/DER/DEM: physical readout + transition congruence, not consciousness or full law GEN",
+  "microworld_states": 64,
+  "physical_readout": "for each chosen source bit x, a prepared witness w updates as w'=w XOR x (bijective, apparatus belongs to world)",
+  "L_only_without_control": {
+    "classes": 5,
+    "refinement": [
+      2,
+      4,
+      5,
+      5
+    ]
+  },
+  "available_controls": "existing R8 F, plus local reversible flips on each actually accessible physical register",
+  "with_local_event_repertoire": [
+    {
+      "physical_preparable_witnesses": "L",
+      "operative_classes": 8,
+      "refinement_classes": [
+        2,
+        4,
+        8,
+        8
+      ]
+    },
+    {
+      "physical_preparable_witnesses": "L_R",
+      "operative_classes": 16,
+      "refinement_classes": [
+        4,
+        8,
+        16,
+        16
+      ]
+    },
+    {
+      "physical_preparable_witnesses": "L_A",
+      "operative_classes": 16,
+      "refinement_classes": [
+        4,
+        8,
+        16,
+        16
+      ]
+    },
+    {
+      "physical_preparable_witnesses": "L_A_R",
+      "operative_classes": 32,
+      "refinement_classes": [
+        8,
+        16,
+        32,
+        32
+      ]
+    },
+    {
+      "physical_preparable_witnesses": "L_A_B_R",
+      "operative_classes": 64,
+      "refinement_classes": [
+        16,
+        32,
+        64,
+        64
+      ]
+    }
+  ],
+  "minimal_operational_response_state": "(L, R XOR M, A XOR B XOR C)",
+  "explicit_reduced_law": "if T=A xor B xor C=1: (L,V,T)->(V,V xor L,T); else unchanged",
+  "exact_partition_equivalence": true,
+  "exact_dynamics_intertwining": true,
+  "gauge_like_unobservable_joint_A_B_flip": true,
+  "limits": [
+    "Analytic partition is not a magical readout: corresponding readout has its own reversible physical witness and prepared basis.",
+    "No observer-independent enumeration of absolute sites needed inside quotient, but the mathematical model assumes six distinguishable register roles.",
+    "Flip event repertoire selected; physical ability to prepare and enact those contacts not generated from ontology.",
+    "L is a current operative response variable, not a persistent entity; its transient change suffices as individuation.",
+    "No claim of physical observer consciousness, gravity, Born, spin2 generation or unique natural parameters."
+  ]
+}
