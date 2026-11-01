@@ -59,3 +59,12 @@ Forvent 18/18 R32–R35-tester. Eldre R25–R31 hadde 31/31. Ved regresjon under
 Vi har nå en gjennomført operativ kobling mellom CFS' offisielle relative tidsorientering og en fysisk modellerbar kvantemåling med medvirkende vitne OG kvantetilbakevirkning, samt endelig ressursforbruk. Vi har IKKE utledet hva som genererer den VALGTE komplekse kvanteoperasjonen, Born-sannsynligheten, eller hvilken faktisk naturkonstant som er realisert fra bare GTRCM P0–P11. En virkelig full fysikk må gi en **self-consistent joint dynamics** hvor både måler, kilder og eventuell CFS universalmeasure er del av samme fysisk virksomme struktur, og gi kvantitative, uavhengig etterprøvbare forutsigelser. Dette er status — hverken påstå komplett teori eller begynn på nytt med R1s antatte objekter.
 
 **Kildelenker:** CFS official https://causal-fermion-system.com/theory/math/cones/ ; Wagner et al. DOI https://doi.org/10.1088/2058-9565/ad124c ; Li/Tan 2025 https://doi.org/10.1103/PhysRevA.111.022409 .
+
+
+## Tillegg: R35-reproduksjonskorreksjon etter samlet regresjon
+
+Ved samlet 49/49 R25–R35-regresjon på Greg og Mac ble R32–R34-resultat-JSON-ene bitidentiske, mens første R35-JSON hadde maskinspesifikke avvik kun i de aller siste desimalene av flyttalls-binomiske feilestimater (ulike math.lgamma-avrundinger); alle optimale HELTALLS-forsøkstall var allerede identiske. Dette er IKKE fysisk ulikhet eller feil ved den binomiske fordelingen.
+
+Korrigert som egen GitHub fix-commit: R35 bruker full intern beregningspresisjon ved søk etter minste N, men serialiserer de approksimative feilestimatene avrundet til 10 desimaler. Etter korreksjonen: alle fire R32–R35 JSON-filene har identiske kontrollsummer på Greg og Mac, og R35-testene er fortsatt 4/4 på begge. Kontrollsum for den korrigerte R35-filen SHA-256: 117ea97d9cb2611532082c6f03ba942d6c4964124a773220aced47f982284224.
+
+Det er feil å kalle disse FLOAT-approksimasjonene «eksakt rasjonal sannsynlighet»; den eksakte DISKRETE MODELLEN er binomisk med algebraisk parameter p=1/2±sqrt3/144, mens selve evalueringen og feilrisikoen i JSON er numerisk beregnet. Alle rapporterte minste N er verifisert ved kontroll av grensen både ved N og N−2.
