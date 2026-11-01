@@ -1,0 +1,76 @@
+{
+  "status": "R28 exact DER/NEG within official CFS spectral causal classification",
+  "GNS_source": "six D3 process-word classes, omega_0=delta_identity, rank6 positive Gram; no ontic Hilbert postulate",
+  "selected_local_correlations": "rank2 or rank4 selfadjoint operators with positive/negative signs; this choice is EXTRA assumption",
+  "same_local_operator_eigenvalues": "all local selected 2x2 matrices have eigenvalues (+2,-1), regardless of orientation",
+  "timelike_n1": {
+    "class": "timelike",
+    "eigenvalues": [
+      "4",
+      "1"
+    ],
+    "squared_spectral_moduli": [
+      "16",
+      "1"
+    ],
+    "causal_lagrangian": "9/2",
+    "trace_product": "5",
+    "discriminant_2x2": "9"
+  },
+  "spacelike_n1": {
+    "class": "spacelike",
+    "eigenvalues": [
+      "-19/50 - 9*sqrt(119)*I/50",
+      "-19/50 + 9*sqrt(119)*I/50"
+    ],
+    "squared_spectral_moduli": [
+      "4",
+      "4"
+    ],
+    "causal_lagrangian": "0",
+    "trace_product": "-19/25",
+    "discriminant_2x2": "-9639/625"
+  },
+  "double_eigenvalue_transition_n1": {
+    "class": "spacelike",
+    "eigenvalues": [
+      "2",
+      "2"
+    ],
+    "squared_spectral_moduli": [
+      "4",
+      "4"
+    ],
+    "causal_lagrangian": "0",
+    "trace_product": "4",
+    "discriminant_2x2": "0"
+  },
+  "lightlike_n2": {
+    "class": "lightlike",
+    "eigenvalues": [
+      "4",
+      "1",
+      "-19/50 - 9*sqrt(119)*I/50",
+      "-19/50 + 9*sqrt(119)*I/50"
+    ],
+    "squared_spectral_moduli": [
+      "16",
+      "1",
+      "4",
+      "4"
+    ],
+    "causal_lagrangian": "19/4",
+    "trace_product": "106/25",
+    "discriminant_2x2": null
+  },
+  "mathematical_no_go": "For spin n=1, xy has at most 2 nonzero eigenvalues and their characteristic polynomial has real coefficients. Thus nonreal pairs are conjugate and equal modulus, while real unequal-modulus pairs are timelike. Hence no CFS lightlike classification occurs for spin n=1.",
+  "first_spin_dimension_in_examples_with_three_causal_classes": 2,
+  "all_local_operator_examples_embeddable_in_derived_GNS_H6": true,
+  "limits": [
+    "No physical local correlation map was generated from D3 operations; embeddings and indefinite signatures are selected.",
+    "An algebraic CFS label is not a physically realized reversible witness event; operational P6 access must be separately demonstrated.",
+    "Spin dimension n=2 does not imply physical spacetime 3+1, and spectral 'lightlike' is not automatically Minkowski nullness.",
+    "This proves a spin-representation capacity constraint, not the actual spin or causal law of nature.",
+    "The causal action can classify and weight pairs, but no unique real CFS measure or all quantum/GR interactions follows."
+  ]
+}
