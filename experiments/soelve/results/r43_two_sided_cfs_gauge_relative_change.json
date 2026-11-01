@@ -1,0 +1,23 @@
+{
+  "status": "R43 exact DER/NEG: two moving source/instrument correlations only define physically distinguishable relational response via their relative rotation",
+  "fixed_measure_weights": "21515/222121",
+  "relative_coordinate": "r=(q-p)/(1+p*q)",
+  "joint_invariant": "The complete pair CFS L/action, boundedness, timelike discriminant and C temporal orientation are functions only of r, not p and q separately.",
+  "joint_common_rotation_q_equals_p": {
+    "source_angle_parameter": "1/2000",
+    "all_pair_invariants_equal_to_initial": true
+  },
+  "two_sided_descent": {
+    "source_p": "1/2000",
+    "apparatus_q": "-1/2000",
+    "relative_r": "-4000/3999999",
+    "action": "8614772623362306206493512558035765798383796509003250295964663696868/18187900348378014014346467869286009661735333670256113232904779855625",
+    "boundedness_T": "200515766636207785634042148455201726702182623332961545700331993296352481/181879003483780140143464678692860096617353336702561132329047798556250000",
+    "temporal_C": "4351969536019039998096000017*sqrt(3)/12800012800004800000800000050"
+  },
+  "same_outcome_if_source_is_held_fixed": true,
+  "strict_descent_from_base": true,
+  "source_and_apparatus_do_change_as_matrices_but_common_change_is_relabeling": true,
+  "critical": "R43 does not invent source-apparatus mutual causal backreaction; joint conjugation is global gauge, and relative rotation is an imported selected physical update.",
+  "need": "A real GTRCM/CFS microscopic rule must determine physical relational changes and an internal provenance-bearing response without privileging a fixed source or coordinate representation."
+}
