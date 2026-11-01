@@ -1,0 +1,25 @@
+{
+  "status": "R39 exact algebraic CFS temporal orientation obstruction; necessary representational capacity, not a physical law GEN",
+  "fundamental_formula": "C(x,y)=i Tr(yx Py Px-xy Px Py)",
+  "rank_one_any_H_theorem": "If either operator rank<=1, C=0 by trace cyclicity.",
+  "all_ambient_complex_H_dim2_no_go": "Every selfadjoint 2x2 pair has C=0: rank1 case or both rank2 with Px=Py=identity.",
+  "R36_R38_projector_pair_tests": {
+    "rank_one_pair_count": 25,
+    "all_C_zero": true,
+    "apparatus_inside_measure_but_no_CFS_temporal_orientation": true
+  },
+  "first_possible_ambient_H_dimension_for_nonzero_C": 3,
+  "explicit_H3_rank_two_timelike_pair": {
+    "C": "101*sqrt(3)/3",
+    "causal_type": "timelike",
+    "both_operator_ranks": 2
+  },
+  "GNS_H6_embedded_same_C": true,
+  "critical_correction": "R36-R38's observer-in-universal-measure projector models cannot ALONE implement the R30-R33 nonzero CFS temporal time-orientation. A future unified CFS instrument-in-measure model must use ambient H>=3 with at least rank-2 partially supported correlations AND do variational analysis there.",
+  "scope": [
+    "The operator-rank statement is a known algebraic consequence, not original CFS physical discovery.",
+    "H>=3 and local ranks>=2 are necessary, not sufficient for nonzero C.",
+    "Other notions of experimental chronological order can exist in qubit quantum circuits, but not this specific CFS C.",
+    "No Higgs, Born, GR, all natural constants or fundamental GTRCM microevent law generated."
+  ]
+}
