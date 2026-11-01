@@ -1,0 +1,55 @@
+{
+  "status": "REP / exact DER + finite DEM; not physical spacetime GEN",
+  "local_events": "CNOT_{i->i+1} local to two adjacent chosen response channels",
+  "full_three_channel_states_checked": 8,
+  "ordered_composition_responses_differ": 4,
+  "commutator": "ABAB: (x,w,y) -> (x,w,y XOR x), returning intermediary w",
+  "physical_local_witness_readout": {
+    "AB": 1,
+    "BA": 0
+  },
+  "derived_causal_contact_depth": [
+    {
+      "representational_channels": 2,
+      "minimal_contact_events": 1,
+      "BFS_visited_states": 2
+    },
+    {
+      "representational_channels": 3,
+      "minimal_contact_events": 2,
+      "BFS_visited_states": 3
+    },
+    {
+      "representational_channels": 4,
+      "minimal_contact_events": 3,
+      "BFS_visited_states": 6
+    },
+    {
+      "representational_channels": 5,
+      "minimal_contact_events": 4,
+      "BFS_visited_states": 11
+    },
+    {
+      "representational_channels": 6,
+      "minimal_contact_events": 5,
+      "BFS_visited_states": 19
+    },
+    {
+      "representational_channels": 7,
+      "minimal_contact_events": 6,
+      "BFS_visited_states": 32
+    },
+    {
+      "representational_channels": 8,
+      "minimal_contact_events": 7,
+      "BFS_visited_states": 53
+    }
+  ],
+  "mechanism": "Longer response can arise by composing strictly local events; a causal orientation in observable response follows ACTUAL contact order and prep, not from graph distance as primitive.",
+  "restrictions": [
+    "Identities of chosen channels and local CNOT contact law are model assumptions.",
+    "Sequence is physical input/history, not derived from P0; inverse orders exist.",
+    "Minimal event depth is not measured metric duration or relativistic lightcone.",
+    "The algebra also works classically, so does not yield Born or quantum phases."
+  ]
+}
