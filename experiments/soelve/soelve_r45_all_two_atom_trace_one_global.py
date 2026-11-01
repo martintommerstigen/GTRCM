@@ -52,7 +52,7 @@ def run(out='r45_all_trace_one_two_atom_cfs_global_min.json'):
   for root,m in prod.eigenvals().items():values.extend([root]*m)
   weights=[s.Abs(root) for root in values if root!=0][:2]
   weights=weights+[0]*(2-len(weights))
-  return s.simplify(sum(v*v for v in weights)-(sum(weights))**2/2)
+  return s.simplify(sum((v*v for v in weights),s.S.Zero)-s.Rational(1,2)*sum(weights,s.S.Zero)**2)
  assert L(P,P)==s.Rational(1,2)
  assert L(Q,Q)==s.Rational(1,2)
  assert L(P,Q)==0
