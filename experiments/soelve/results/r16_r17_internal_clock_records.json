@@ -1,0 +1,109 @@
+{
+  "status": "REP, exact finite DER/DEM, not global time or entropy GEN",
+  "full_microevent": "(X,W)->(X,W XOR X)",
+  "all_microstates_permuted": 4,
+  "prepared_blank_witness_entropy_before": {
+    "Hx": 1,
+    "Hw": 0,
+    "H_joint": 1,
+    "I_x_w": 0
+  },
+  "prepared_blank_witness_entropy_after": {
+    "Hx": 1,
+    "Hw": 1,
+    "H_joint": 1,
+    "I_x_w": 1
+  },
+  "closed_world_entropy_unchanged": true,
+  "inverse_undoes_record_with_correlated_prep": true,
+  "uniform_full_world_has_no_record_creation": true,
+  "relative_clocks": {
+    "2,3": {
+      "internal_cycles": [
+        2,
+        3
+      ],
+      "joint_meetings": 6,
+      "revolutions": [
+        3,
+        2
+      ],
+      "relative_turns_per_joint_contact": [
+        "1/2",
+        "1/3"
+      ],
+      "relative_turns_ratio": "3/2"
+    },
+    "3,5": {
+      "internal_cycles": [
+        3,
+        5
+      ],
+      "joint_meetings": 15,
+      "revolutions": [
+        5,
+        3
+      ],
+      "relative_turns_per_joint_contact": [
+        "1/3",
+        "1/5"
+      ],
+      "relative_turns_ratio": "5/3"
+    },
+    "4,6": {
+      "internal_cycles": [
+        4,
+        6
+      ],
+      "joint_meetings": 12,
+      "revolutions": [
+        3,
+        2
+      ],
+      "relative_turns_per_joint_contact": [
+        "1/4",
+        "1/6"
+      ],
+      "relative_turns_ratio": "3/2"
+    },
+    "5,7": {
+      "internal_cycles": [
+        5,
+        7
+      ],
+      "joint_meetings": 35,
+      "revolutions": [
+        7,
+        5
+      ],
+      "relative_turns_per_joint_contact": [
+        "1/5",
+        "1/7"
+      ],
+      "relative_turns_ratio": "7/5"
+    },
+    "7,11": {
+      "internal_cycles": [
+        7,
+        11
+      ],
+      "joint_meetings": 77,
+      "revolutions": [
+        11,
+        7
+      ],
+      "relative_turns_per_joint_contact": [
+        "1/7",
+        "1/11"
+      ],
+      "relative_turns_ratio": "11/7"
+    }
+  },
+  "claim": "Conditional physical records supply a local arrow only after selecting an asymmetric preparation; reversible event algebra alone does not orient time. Two clocks compare cycles only through a physically realized shared contact.",
+  "limits": [
+    "Clock periods and common shared contact imposed, not derived from difference alone.",
+    "Two-bit source/witness are a representational physical contact, not preexisting ontic objects.",
+    "Shannon H and uniform preparations are chosen statistical descriptions.",
+    "No physical duration, Lorentz metric, quantum Born rule or thermodynamic second law generated."
+  ]
+}
