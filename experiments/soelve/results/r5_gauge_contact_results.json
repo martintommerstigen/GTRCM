@@ -1,0 +1,17 @@
+{
+  "status": "REP / DER / DEM, NOT Maxwell or full GTRCM GEN",
+  "closed_loop_trace": "30/17",
+  "after_independent_local_rephasing": "30/17",
+  "nonflat_loop": true,
+  "all_flat_pure_gauge_transport_has_identity_loop": true,
+  "individual_link_responses_are_local_frame_dependent": true,
+  "open_chain_trace_not_locally_gauge_invariant": true,
+  "phase_link_preserves_r4_metric": true,
+  "phase_link_commutes_with_chosen_boost": true,
+  "physical_limits": [
+    "SO(2) phases, link transport and graph were chosen",
+    "Local-gauge covariance constrains comparisons, not actual gauge dynamics",
+    "A nontrivial Wilson loop needs physically available closed-path response",
+    "No empirical electromagnetic charge, Maxwell equation, spontaneous particle, Einstein equation or measurement probabilities derived"
+  ]
+}
