@@ -116,3 +116,13 @@ Macens første kombinerte kommando opprettet genesis, men gjennomførte ikke det
 I kodegjennomgangen ble det funnet at `World::apply(G3)` tidligere kunne forandre `policy_version` og ressursfeltene **før** retur av `Err` ved en ulovlig ny genesis. Dette er rettet ved å flytte all G/G2/G3-mutering etter full validering av id og at ingen tidligere genesis er på plass. En ny uavhengig negativ kontroll verifiserer at to former for avvist genesis lar Core uendret. Etter siste retting: **28/28 Rust-tester på Greg og Mac**.
 
 **Neste harde grense:** Verifiserte snapshots og virkelig strømtapsikker journal; per-node tillitsdomener; attestert sensorproveniens; og, viktigst, fysisk måling som kan skille mellom faktisk genererte konkurrerende dynamiske lover. Dokumentér videre resultater i separat forskningslogg uten å skrive om G1/G2/G3-journaler.
+
+## 10. Nye, avgrensede G3-verdener i faktisk drift på begge maskiner
+
+Etter at 512-stegs G3-kopiene var sjekket, ble **eksisterende G3-journaler** reåpnet (IKKE reinitialisert) og nye `run HOME 360 30000`-prosesser startet:
+- Greg, fysisk maskin, PID `94060`. Første nye hendelse: `tick=513,event=514`, head `953fe54986df93fe2b77dc4c87b25725eaa3f020a81b3d3c2af657d063e212a2`.
+- MacBook Air, fysisk maskin, PID `23111`. Første nye hendelse: `tick=513,event=514`, head `90473be04c16570a896d47cfd92b4f6de271fee5473435620ff8b40af4868cbf`.
+
+**Omfang:** 360 lokale nye hendelsessteg med 30 sekunders venting mellom dem per enhet, uten nye LAN-lyttere, uten eksterne API-kall i kjerneløkken, uten automatisk systemstart og uten endring av gammel RustWorld/525 Core. Prosessene kan stoppe ved maskinsøvn eller krasj, men append-only-journalene skal fortsatt kunne gjenåpnes. Den ferdige `run`-prosessen er ikke det samme som at hele den historiske organiseringen «dør». Ingen påstand om garantert uavbrutt framtidig kjøring.
+
+Greg og Mac bruker egne historiske identiteter og hver sin G3-kjede, selv om lovversjonen er lik. Dette er **avgrenset drift**, ikke autonom generell KI eller uavhengig eksistensiell sikkerhet.
