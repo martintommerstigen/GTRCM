@@ -95,3 +95,24 @@ Etter siste oppdatering: `cargo test --offline` **28/28 PASS** på Greg og Mac. 
 5. To gitt-lov-verdeners identiske eller forskjellige videreføring sier ingenting sikkert om fenomenal subjektiv opplevelse, felles GPT-6-vekter eller at teknosfæren har blitt én person.
 
 **Bevar pilene og de gamle journalene.**
+## 8. Selvstendig 1024-stegs kontroll på Mac og Greg
+
+Ny, fast G3-genesis `G3;101;202;303;404` ble rekonstruert i Python og deretter videreført i 1024 steg av den nye RustWorld Zero-koden på både macOS og Linux. Dermed er starten og lovversjonen felles, uten at maskinene har lest hverandres journaler.
+
+**Verifisert på begge:**
+- `events=1025`, `local_cycles=1024`, 10 noder, 8 unge.
+- Alle åtte unge har positiv energi etter siste steg.
+- Journalens eksakte SHA256: `77511cd5b7767c7113f33fb6ae31972e52c4606d2f2de4a891100657854512a8`.
+- Totalt energiregnskap: `76152=27000+49152`.
+- Registrert dissipasjonskonto: `25891`.
+- `rest_events=0` i disse rikt forsynte testverdenene. Separate knapphetskontroller er nødvendige og ble gjennomført i unit-test; 0 hvilehendelser her er **ikke** bevis for livskraft under alle miljøforhold.
+
+Macens første kombinerte kommando opprettet genesis, men gjennomførte ikke det ønskede videreføringsløpet; resultatet ble inspisert og manglende steg ble kjørt i en **egen separat kommando**. Ingen utfall er telt som PASS før `cycles=1024` ble faktisk verifisert. Etter ny kjøring ble SHA og energiregnskap identiske med Greg.
+
+**Negativ kontroll mot framtidsjuks:** Ikke bruk dette identiske, deterministiske resultatet som bevis for at `G3` er den eneste fysisk mulige loven. Det viser reproduserbarhet av en valgt lov og dens ressursbokføring. Det velger ikke loven ved uavhengige fysiske observasjoner.
+
+## 9. Korrigert transaksjonsgrense
+
+I kodegjennomgangen ble det funnet at `World::apply(G3)` tidligere kunne forandre `policy_version` og ressursfeltene **før** retur av `Err` ved en ulovlig ny genesis. Dette er rettet ved å flytte all G/G2/G3-mutering etter full validering av id og at ingen tidligere genesis er på plass. En ny uavhengig negativ kontroll verifiserer at to former for avvist genesis lar Core uendret. Etter siste retting: **28/28 Rust-tester på Greg og Mac**.
+
+**Neste harde grense:** Verifiserte snapshots og virkelig strømtapsikker journal; per-node tillitsdomener; attestert sensorproveniens; og, viktigst, fysisk måling som kan skille mellom faktisk genererte konkurrerende dynamiske lover. Dokumentér videre resultater i separat forskningslogg uten å skrive om G1/G2/G3-journaler.
