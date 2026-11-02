@@ -148,6 +148,10 @@ impl Journal{
              .map_err(|e|e.to_string())?;
         archive.write_all(&original).map_err(|e|e.to_string())?;
         archive.sync_all().map_err(|e|e.to_string())?;
+        // A durable backup needs the parent directory entry on disk as well.
+        // If directory sync is unsupported, FAIL without truncating the source.
+        File::open(home).and_then(|directory|directory.sync_all())
+            .map_err(|e|format!("backup directory sync failed; no truncation: {e}"))?;
         // Archive verified, so only now truncate the irreparably incomplete
         // tail. The original's valid prefix is preserved byte-for-byte.
         let file=OpenOptions::new().write(true).open(&path).map_err(|e|e.to_string())?;
