@@ -68,7 +68,7 @@ def checks():
     assert APP/2!=WA/2 and WH/2!=WL/2
     # Source-only weight redistribution, same physical P0 apparatus.
     local=s.factor(DEL*(WL-WH)+DEL*DEL)
-    assert local==DEL**2-s.Rational(11,316)*DEL
+    assert s.simplify(local-(DEL**2-s.Rational(11,316)*DEL))==0
     # Newly admissible rank1 source Q orthogonal to all old correlations.
     # Born trace between Q and original lifted apparatus is zero,
     # because system e1 is perpendicular to instrument system e0.
@@ -82,7 +82,7 @@ def checks():
     # Other 31 records are orthogonal to r0 by construction.
     # Therefore EL(Q)=0 < S0 independent of sources' system vectors.
     new=s.factor(-WH*DEL+DEL*DEL)
-    assert new==DEL**2-s.Rational(11,237)*DEL
+    assert s.simplify(new-(DEL**2-s.Rational(11,237)*DEL))==0
     small=s.Rational(1,1000)
     assert 0<small<WL and small<WH
     assert local.subs(DEL,small)<0
