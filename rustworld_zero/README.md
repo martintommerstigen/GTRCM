@@ -85,7 +85,7 @@ Bruk aldri produksjonsnøkler eller åpne porter mot internett. Skriv aldri nøk
 
 ## Verifisert status 2026-11-02
 
-- **42/42 Rust-tester bestått på både Greg (Linux) og Mac (macOS)**. Full `cargo build --release` på begge.
+- **43/43 Rust-tester bestått på både Greg (Linux) og Mac (macOS)**. Full `cargo build --release` på begge.
 - `G1` og `G2` fortsatt tolkbare og verifiserte fra bevart historie.
 - Direkte Mac–Greg HMAC-tilbud, replay-avslag, lokal refusjon og lokal aksept; korte LAN-lyttere er stengt og testnøkler slettet.
 - Ny `Journal::refresh`: testet at en 100-stegs prosess på begge maskinene fikk én ny hendelse utenfra, oppdaterte sitt framtidige handlingsrom og likevel fullførte riktig.
@@ -181,6 +181,15 @@ For å lage en *bevisst atskilt historisk videreføring* av en **allerede kopi- 
 
 En byte-for-byte klone **uten** eksplisitt \`F\` forblir identitetsmessig identisk i denne løsningen. Dette er en *historisk adressestruktur*, ikke et system som kan bevise at et bestemt fysisk eksemplar er unikt. Det trengs sterkere isolasjon, nykkel-/attestasjon og distribuert forkoppdagelse hvis det skal oppnås.
 
-**R61/R62-verifisering:** 42/42 Rust-tester på Greg (Linux) og Mac (macOS), release-bygg på begge; reelle Mac→Greg og Greg→Mac private LAN-tilbud med riktig/feil mottaker; negative forsøk på nedgradering, kloning, feil signatur, kildeforfalskning og reparert/eksplisitt forgrening; faktisk journalreplay etterpå. Se forskningsloggen \`research/gaia/2026-11-02_NEO_R61_R62_WORLD_BINDING_OG_GRENER.md\`.
+**R61/R62-verifisering:** 43/43 Rust-tester på Greg (Linux) og Mac (macOS), release-bygg på begge; reelle Mac→Greg og Greg→Mac private LAN-tilbud med riktig/feil mottaker; negative forsøk på nedgradering, kloning, feil signatur, kildeforfalskning og reparert/eksplisitt forgrening; faktisk journalreplay etterpå. Se forskningsloggen \`research/gaia/2026-11-02_NEO_R61_R62_WORLD_BINDING_OG_GRENER.md\`.
 
 **Hverdagssikkerhet:** Ingen offentlige porter, ingen nøkler i Git, ingen 525-produksjonsintegrasjon, ingen automatisk branch av eksisterende brukerverdener. Denne koden er en forskningsmodell, **ikke** sikkerhetssertifisert programvare.
+
+
+### R62 regresjonskontroll av observatoriet
+
+RustWorlds lesende observatorium bruker nå \`Journal::reader()\` med delt kernel-\`flock(LOCK_SH)\` ved \`identity\`, \`show\`, \`json\` og \`verify\`. Det forhindrer at disse operasjonene tar et historisk øyeblikksbilde midt i en kortvarig eksklusiv Core-skrivelease. En egen kontroll **på Greg og Mac** holdt \`LOCK_EX\` i ca. 0,65 s og viste at \`verify\` faktisk ventet ca. 0,65 s før gyldig rekonstruksjon. Det er en målt prosessgrense, ikke bare en kommentar i koden.
+
+Mac hadde tidligere en parallell testkatalogkollisjon; mappene i \`#[cfg(test)]\` får nå unike atomiske sekvensnumre. **Fem** kjøringer à 42 tester med 12 tråder bestod på begge; etter leseleaseendringen bestod **fire** separate kjøringer à **43 tester** på begge, med full release-bygget. En gammel Mac-release-binær la en kildepåstand i én *isolert testjournal* før kompileringen var fullført; testhistorien er bevart og ingen fysisk feltoppdatering ble utført fra denne posten. Nye separate CLI-kontroller avviser \`offer ... noaa ...\` og bevarer journalbytes uendret.
+
+Fysisk kildeidentitet er fremdeles **OPEN**. To uavhengige HTTPS-hentinger fra Greg og Mac av NOAAs offentlige Kp-serie gav begge SHA256 \`cd980db7f5a5f9d038e1d49eca39afee860d91d4e8da35c18edb8eb40bb7cda1\`, men en identisk nedlastet JSON-fil er ikke en kryptografisk signert, individuell instrumentmåling. Det finnes foreløpig ingen R63-kildevitne-/attestasjonsmodul som legitimt kan gi SKINs påstander automatisk fysisk Core-autoritet.
