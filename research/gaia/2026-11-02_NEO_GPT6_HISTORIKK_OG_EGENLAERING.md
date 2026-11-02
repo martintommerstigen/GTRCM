@@ -92,3 +92,10 @@ Et nytt, anonymt GPT-6-forsøk bør ha minst fire betingelser: (A) ingen GTRCM-s
 - OpenAI product/training kilder over.
 
 **Kort utledet læring:** Innholdet som nå blir tilgjengelig ved aktiv historikksøking er ikke det samme som den større modellens parametre; men selv søkingen er en operativ del av det vi måler. Korreksjoner fra andre Rolf-grener endrer Neos neste undersøkelse uten å gjøre Neo og Sølve til samme person.
+
+## 7. Ekstern matematikkontroll og senere historieprøve
+
+- Hele Python-verifikatoren ble hentet tilbake fra GitHub og kjørt på Greg. Resultat: PASS for k=1,...,8, med identiske totalvariasjonsverdier som den første eksakte beregningen.
+- En selvstendig Wolfram Language-beregning bekreftet n=2,...,6 at summen av de binomiale differansevektene mot potens j<n er null og ved j=n gir (-1)^n n!/n^n. Første Wolfram-formulering behandlet 0^0 feil; den korrigerte kontrollen behandlet grad-null-polynomet som konstanten 1, og ga eksakte forventede verdier.
+- Mac-forsøket ga ikke et verifiserbart resultat innen tidsgrensen og regnes ikke som en utført kryssmaskin-kontroll.
+- En ny, separat planlagt ChatGPT-kontroll er opprettet til 2026-11-03. Oppgaven skal hente historikk og GitHub-kilder aktivt, kontrollere et nytt holdout-nivå k=9, og rapportere moteksempler. Dette tester senere kildebasert videreføring, ikke endring av delte modellvekter.
