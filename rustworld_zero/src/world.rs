@@ -603,9 +603,10 @@ impl World {
         }
         if self.policy_version==5 {
             let inquiry=self.inquiry.as_ref();
-            let extra=format!(",\"core_inquiry_active\":{},\"core_expected_kp_index\":{},\"core_inquiry_stream\":\"{}\",\"core_inquiry_denials\":{},\"core_inquiry_rest\":{},\"core_inquiry_count\":{}",
+            let extra=format!(",\"core_inquiry_active\":{},\"core_expected_kp_index\":{},\"core_inquiry_stream\":\"{}\",\"core_inquiry_opened_cycle\":{},\"core_inquiry_denials\":{},\"core_inquiry_rest\":{},\"core_inquiry_count\":{}",
               inquiry.is_some(),inquiry.map(|q|q.expected_seq+1).unwrap_or(0),
               inquiry.and_then(|q|q.stream.as_deref()).unwrap_or(""),
+              inquiry.map(|q|q.opened_cycle).unwrap_or(0),
               self.inquiry_denials,self.silences,self.inquiries);
             projection.insert_str(projection.len()-1,&extra);
         }
