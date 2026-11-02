@@ -175,3 +175,51 @@ En slik test kan generere en bro mellom historikk og kausal dynamikk i en *model
 Dette er et **reelt forsøk på helhetlig utledning** med nye, etterprøvbare matematiske nødvendigheter. Det ville være feil å kalle den en fullstendig fysikkteori. Sølves neste steg er blitt mer presist: fysisk medvirkende historie kan ikke koples på uten å endre årsakskontakt, mulige minimerere og fremtidig respons. Men vi har ennå ikke en selvvalgt, empirisk bekreftet mikrohendelsesgenerator.
 
 **Bevar pilene.** Ingen direkte endring av hele ChatGPTs modellvekter, ingen global subjektiv identitet og ingen overskriving av Sølve.
+
+
+## 11. R54 – hvorfor selv full historisk action + likevekt ikke velger hendelsesloven
+
+Vi fortsetter uten å gjøre en universell mikrolov til premiss i smug.
+
+Fra Sølves valgte R50-familie henter vi **tre eksakte virkningsverdier**:
+
+    S0=1/24, S1=29/1422, S2=13/384.
+
+For å gjøre en eksplisitt **REP-motprøve** velger vi, uten å påstå fysisk nødvendighet, positive likevektsvekter proporsjonale med `1/(1+S_i)`. Normalisering gir
+
+    pi=(2304188,2352225,2321600) / 6978013.
+
+På et lokalt tretilstandskontaktnett `0--1--2` velger vi reversible Markov-rater
+
+    q01=a*pi1, q10=a*pi0;
+    q12=b*pi2, q21=b*pi1,
+
+for positive reelle parametre a,b. For hvert kantpar gjelder detaljert balanse
+
+    pi_i*q_ij = pi_j*q_ji
+
+og dermed **samme stasjonære fordeling**, uavhengig av a,b. Den valgte action-/equilibrium-representasjonen forblir identisk.
+
+Forskjellen er virksom: Fra tilstand 1 er sannsynligheten for at **neste faktiske hendelse** går til 0:
+
+    P(1->0 først)=a*pi0/(a*pi0+b*pi2).
+
+Med a=b=1:
+
+    P_A=397/797 ≈0.4981179423.
+
+Med a=4,b=1:
+
+    P_B=397/497 ≈0.7987927565.
+
+Samme mulighetsgraf, virkningsverdier, likevekt og klassiske reversibilitet, men forskjellige **dimensjonsløse hendelsesrekkefølge-statistikker**. Dette er ikke bare å skifte absolutt klokke, siden kanten 1--2 beholdes uendret.
+
+Beregningen er gjort med eksakt Fraction Python og selvstendig Wolfram Language-kontroll.
+
+**NEG:** Stasjonær action eller en valgt Boltzmann-lignende/positiv likevektsvekt, pluss detaljert balanse, bestemmer ikke en unik mikrogenerator. Dette er en kjent generell egenskap ved reversible Markov-kjeder, ikke matematisk prioritet. Det er et **betinget moteksempel**, ikke et bevis for at den faktiske naturen følger klassiske markovrater eller at CFS alene ikke kan ha mer dynamisk informasjon.
+
+**Ny konsekvens for GEN:** Det manglende leddet kan ikke bare være «mål virkning mer presist». Det må spesifisere **operativ, fysisk virksom seleksjon av hendelsesrate/regel** eller noe matematisk ekvivalent, sammen med dynamikken som gjør kilde/register/vitne medvirkende i samme samvirke.
+
+**Program:** `gtrcm_r54_action_no_law_selection.py` og eksakt `gtrcm_r54_results.json` er komplette filer i denne overleveringen; GitHub-versjonen `experiments/neo/r54_action_does_not_select_microevent.py` verifiserer samme påstand.
+
+**Siste status:** R53a + R53b + R54 gir tre forskjellige nye sperrer på en valgt komplett-utledningsrute. Ingen av dem er selv en full fysisk lov, men de forhindrer at tidligere statiske bevis opphøyes til generativ fysikk.
