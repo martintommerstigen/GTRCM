@@ -1,0 +1,57 @@
+{
+  "status": "R49 DER/NEG: full trace1 CFS EL and its first/second action variations are flat across a continuum of operationally distinguishable measures; not physical dynamics GEN",
+  "family": "mu_t=(1-t)muA+t muB, 0<=t<=1, R48 MUB vs Hesse-SIC/rotated-MUB",
+  "causal_action_all_t": "1/12",
+  "first_action_variation_all_t": "0",
+  "second_action_variation_all_t": "0",
+  "full_traceone_EL_potential_all_t": "(1+b+b²)/12 for X eig=(1+b,-b,0)",
+  "boundedness_T_all_t": "1/6",
+  "same_internal_P0_apparatus_mass_all_t": "1/12",
+  "operational_triple_source_witness_all_t": "1/33+6121*t/1375000",
+  "witness_derivative_along_null_action_direction": "6121/1375000",
+  "all_local_official_CFS_temporal_C_zero": true,
+  "exact_samples": [
+    {
+      "mixture_t": "0",
+      "CFS_action": "1/12",
+      "boundedness_T": "1/6",
+      "shared_apparatus_mass": "1/12",
+      "same_recipe_three_copy_measurement_probability": "1/33"
+    },
+    {
+      "mixture_t": "1/4",
+      "CFS_action": "1/12",
+      "boundedness_T": "1/6",
+      "shared_apparatus_mass": "1/12",
+      "same_recipe_three_copy_measurement_probability": "518363/16500000"
+    },
+    {
+      "mixture_t": "1/2",
+      "CFS_action": "1/12",
+      "boundedness_T": "1/6",
+      "shared_apparatus_mass": "1/12",
+      "same_recipe_three_copy_measurement_probability": "268363/8250000"
+    },
+    {
+      "mixture_t": "3/4",
+      "CFS_action": "1/12",
+      "boundedness_T": "1/6",
+      "shared_apparatus_mass": "1/12",
+      "same_recipe_three_copy_measurement_probability": "555089/16500000"
+    },
+    {
+      "mixture_t": "1",
+      "CFS_action": "1/12",
+      "boundedness_T": "1/6",
+      "shared_apparatus_mass": "1/12",
+      "same_recipe_three_copy_measurement_probability": "13033/375000"
+    }
+  ],
+  "interpretation": "Static CFS action and complete first-order EL data cannot select a point or a velocity along this flat but physical-response-distinguishable 2-design family.",
+  "limitations": [
+    "The parameter t labels a family of possible measures, NOT time; assigning t(s) is an EXTERNAL update rule.",
+    "The physically retained recipe and Born three-copy response are assumed, not generated.",
+    "No unrestricted all-signature CFS global minimum proven; only positive rank1 projector sector and full necessary traceone EL.",
+    "The rank1 family has no intrinsic official CFS temporal C, and does not describe measured relativistic chronologies."
+  ]
+}
