@@ -1,0 +1,32 @@
+{
+  "status": "PASS",
+  "date": "2026-11-02",
+  "cutoff": "2026-11-02T15:07:00",
+  "machines": [
+    "Greg/Linux",
+    "Mac/Darwin"
+  ],
+  "NOAA_Earth_Kp": {
+    "time_tag": "2026-11-02T12:00:00",
+    "Kp": 1.67
+  },
+  "NOAA_solar_wind": {
+    "source": "SOLAR1",
+    "time_tag": "2026-11-02T15:07:00",
+    "bz_gsm": -1.67,
+    "proton_speed": 395.8,
+    "quality": 0,
+    "active": true
+  },
+  "original_upstream_shas": {
+    "kp": "3599a1cd457fd3e493e1a55437bda538e79ef7c6feb864e425f65f10eada3429",
+    "mag": "24660c90b8e4b6283f8a356f80a89eaf4321d17afde28352879385b7567daf06",
+    "wind": "6a2ab591ff4fd869a0a16ee2d3f9944c5abe03f0d5bac954a7b12e706aab226a"
+  },
+  "test_only_rfp3": {
+    "packet_size": 48,
+    "sha256": "1d28e3b3df07a0da7c7c638821f3beaa52b43107afd9d106ad2e05485473f41f",
+    "authorizes_actions": false
+  },
+  "important_limit": "NOAA is upstream for all 3 datasets; solar and Kp are not same-time measurement types, and no predictive learning proven"
+}
