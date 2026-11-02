@@ -246,6 +246,23 @@ impl World {
             }
         }
     }
+    /// The observatory is a projection of Core, not the authority to change it.
+    /// These are sanitized ASCII labels from controlled events, not user HTML.
+    pub fn observatory_json(&self)->String{
+        let mut entries=Vec::new();
+        for n in &self.nodes{
+            let memory=n.memory.iter().map(|x|x.to_string()).collect::<Vec<_>>().join(",");
+            let visited=n.visits.iter().map(|x|x.to_string()).collect::<Vec<_>>().join(",");
+            entries.push(format!(
+                "{{\"node_id\":\"{}\",\"label\":\"{}\",\"mature\":{},\"region\":\"{}\",\"energy\":{},\"coherence\":{},\"trust\":{},\"curiosity\":{},\"senses\":{},\"accepts\":{},\"declines\":{},\"memory\":[{}],\"visits\":[{}]}}",
+                n.id,n.label,n.mature,REGIONS[n.region],n.energy,n.coherence,n.trust,
+                n.curiosity,n.senses,n.accepts,n.declines,memory,visited));
+        }
+        let regions=REGIONS.iter().map(|s|format!("\"{}\" ",s).trim().to_string()).collect::<Vec<_>>().join(",");
+        format!("{{\"protocol\":\"rustworld-zero-observer-v1\",\"policy_version\":{},\"event_count\":{},\"local_cycles\":{},\"births\":{},\"probes\":{},\"external_field\":{},\"regions\":[{}],\"nodes\":[{}]}}",
+          self.policy_version,self.event_index,self.cycles,self.births,self.probes,
+          self.external_field,regions,entries.join(","))
+    }
     pub fn summary(&self)->String{
         let mut s=format!("RustWorld ZERO :: policy={} events={} local_cycles={} nodes={} births={} probes={} geomagnetic_offset={}\n",
             self.policy_version,self.event_index,self.cycles,self.nodes.len(),self.births,self.probes,self.external_field);
@@ -307,6 +324,13 @@ fn world()->World{
  assert_eq!(w.nodes[2].accepts,0);
  assert_eq!(w.nodes[2].declines,6);
  assert_eq!(w.nodes.len(),6);
+}
+#[test]fn observatory_projection_does_not_mutate_core(){
+ let mut w=world();w.apply("T").unwrap();let old=w.summary();
+ let snapshot=w.observatory_json();
+ assert!(snapshot.contains("rustworld-zero-observer-v1"));
+ assert!(snapshot.contains("\"nodes\":["));
+ assert_eq!(old,w.summary());
 }
 #[test]fn record_format_refuses_payload(){
  assert!(World::offer_record("x;w","spire_1","geomagnetic",1,"n").is_err());
