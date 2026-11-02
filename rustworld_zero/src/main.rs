@@ -18,7 +18,7 @@ fn usize_param(s:&str,max:usize)->Result<usize,String>{
 }
 fn real_main()->Result<(),String>{
     let argv:Vec<String>=env::args().skip(1).collect();
-    if argv.len()<2{return Err("Usage: rustworld_zero init|step|offer|probe|show|verify|run HOME [args]".into())}
+    if argv.len()<2{return Err("Usage: rustworld_zero init|step|offer|probe|show|verify|repair-tail|run HOME [args]".into())}
     let home=PathBuf::from(&argv[1]);
     match argv[0].as_str(){
         "init"=>{
@@ -75,23 +75,37 @@ fn real_main()->Result<(),String>{
             println!("{}",skin::client(&argv[2],port,&PathBuf::from(&argv[4]),
                 &argv[5],&argv[6],&argv[7],value,&argv[9])?);
         }
+        "repair-tail"=>{
+            // Deliberately explicit, never automatic. Retain the ORIGINAL
+            // incomplete journal as a durable archived file before truncation.
+            let _writer=writer(&home)?;
+            let result=Journal::recover_torn_tail(&home)?;
+            println!("{result}");
+        }
         "run"=>{
             if argv.len()!=4{return Err("run HOME ITERATIONS INTERVAL_MS".into())}
             let cycles=usize_param(&argv[2],100_000)?;
             let ms=usize_param(&argv[3],100_000)?;
-            // Each cycle has a separate brief Core writing lease. The local
-            // SKIN can enqueue an offer between cycles without violating the
-            // only-Core-changes-Core rule. Reopen/replay is O(history); this
-            // bounded research daemon needs snapshots before huge deployments.
+            // Full verification once at startup. Each subsequent cycle only
+            // verifies new events, including asynchronous Skin offers.
+            // A fresh kernel lease is acquired per cycle; no network listener
+            // is opened. Full historical replay is repeated every 64 cycles.
+            let mut j=Journal::open(&home)?;
             for i in 0..cycles{
                 {
-                    let _writer=writer(&home)?;let mut j=Journal::open(&home)?;
+                    let _writer=writer(&home)?;
+                    j.refresh()?;
                     j.append("T")?;
+                    if i%64==0{j.checked_replay()?;}
                     if i%10==0{println!("tick={} event={} head={}",j.world.cycles,j.count,j.head);}
                 }
                 thread::sleep(Duration::from_millis(ms as u64));
             }
-            let j=Journal::open(&home)?;j.checked_replay()?;
+            {
+                let _writer=writer(&home)?;
+                j.refresh()?;
+                j.checked_replay()?;
+            }
             println!("PASS completed finite run cycles={}",j.world.cycles);
         }
         _=>return Err("Unknown command; refusing potential remote code execution".into()),
