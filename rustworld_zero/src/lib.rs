@@ -1,0 +1,5 @@
+//! RustWorld Zero: a new GTRCM-inspired research architecture.
+//! Not based on the legacy RustWorld source; no claim of finished physics.
+pub mod hash;
+pub mod journal;
+pub mod world;
