@@ -18,13 +18,20 @@ fn usize_param(s:&str,max:usize)->Result<usize,String>{
 }
 fn real_main()->Result<(),String>{
     let argv:Vec<String>=env::args().skip(1).collect();
-    if argv.len()<2{return Err("Usage: rustworld_zero init|step|offer|probe|show|verify|repair-tail|run HOME [args]".into())}
+    if argv.len()<2{return Err("Usage: rustworld_zero init|init-v3|step|offer|probe|show|verify|repair-tail|run HOME [args]".into())}
     let home=PathBuf::from(&argv[1]);
     match argv[0].as_str(){
         "init"=>{
             let _writer=writer(&home)?;
             let new=Journal::new(&home,&World::initial_record_v2(&ids()?))?;
             println!("Initialized NEW version-2 world; old v1 journals remain readable.\n{}",new.world.summary());
+        }
+        "init-v3"=>{
+            // New worlds must explicitly opt in to G3. Existing histories
+            // are never retroactively migrated from G1 or G2.
+            let _writer=writer(&home)?;
+            let new=Journal::new(&home,&World::initial_record_v3(&ids()?))?;
+            println!("Initialized NEW version-3 energy-accounted world.\n{}",new.world.summary());
         }
         "json"=>{
             let j=Journal::open(&home)?;
