@@ -67,10 +67,17 @@ pub fn client(address:&str,port:u16,keyfile:&Path,source:&str,target:&str,
                        .map_err(|e|e.to_string())?;
     stream.set_write_timeout(Some(Duration::from_secs(3))).map_err(|e|e.to_string())?;
     put(&mut stream,&packet)?;
-    recv_frame(&mut stream)
+    let answer=recv_frame(&mut stream)?;
+    let (body,sig)=answer.rsplit_once(';').ok_or("invalid response envelope")?;
+    let expected=hmac(&secret(keyfile)?,body.as_bytes());
+    if sig!=expected{return Err("response authentication failed".into())}
+    let mut fields=body.splitn(3,';');
+    if fields.next()!=Some("RW0S1R")||fields.next()!=Some(nonce){
+        return Err("response not bound to this request".into())
+    }
+    Ok(fields.next().unwrap_or("invalid").to_string())
 }
-fn handle(stream:&mut TcpStream,home:&Path,key:&[u8])->Result<String,String>{
-    let raw=recv_frame(stream)?;
+fn handle(raw:&str,home:&Path,key:&[u8])->Result<String,String>{
     let items:Vec<&str>=raw.split(';').collect();
     if items.len()!=7||items[0]!=VERSION{return Err("wire protocol denied".into())}
     let signed=items[..6].join(";");
@@ -98,11 +105,19 @@ pub fn serve(home:&Path,ip:&str,port:u16,keyfile:&Path,
         match socket.accept(){
             Ok((mut stream,_peer))=>{
                 handled+=1;
-                let response=match handle(&mut stream,home,&key){
-                    Ok(s)=>s,
-                    Err(e)=>format!("REFUSED;{}",e.replace(';',"_").replace('\n',"_")),
+                let raw=recv_frame(&mut stream);
+                let nonce=raw.as_ref().ok().and_then(|s|s.split(';').nth(5))
+                    .filter(|s|token(s)).unwrap_or("invalid");
+                let response=match raw{
+                    Ok(request)=>match handle(&request,home,&key){
+                        Ok(s)=>s,
+                        Err(e)=>format!("REFUSED;{}",e.replace(';',"_").replace('\n',"_")),
+                    },
+                    Err(e)=>format!("REFUSED;{}",e.replace(';',"_")),
                 };
-                let _=put(&mut stream,&response);
+                let body=format!("RW0S1R;{nonce};{response}");
+                let signed=hmac(&key,body.as_bytes());
+                let _=put(&mut stream,&format!("{body};{signed}"));
                 println!("SKIN_REQUEST {}",response.split(';').next().unwrap_or("REFUSED"));
             }
             Err(e) if e.kind()==std::io::ErrorKind::WouldBlock=>{
