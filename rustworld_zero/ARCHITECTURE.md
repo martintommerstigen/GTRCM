@@ -77,3 +77,17 @@ Kryssplattformtest: Ekstern Python-prosess holdt Core-journalens kernel-\`LOCK_E
 Mac-filtilgang under \`Documents\` kan fortsatt få OS error 60. Nye Mac-releasekontroller gjennomføres fra ren kildekopi under \`/tmp\`; originaljournaler opprettes ikke på nytt og tolkes ikke som forsvunnet bare fordi én tilgang feiler.
 
 **NEG:** Dette etablerer ikke et sikkert privilegieskille mot andre prosesser med samme OS-konto. Låser gir koordinering for samarbeidsvillige prosesser, ikke en barriere mot en lokal angriper som ignorerer låsen eller endrer programkode.
+
+## 12. R63–R66: sansing som kildebevart påstand, og læring må måles
+
+En samlet rekke bør forstås som separate prøvbare ledd:
+
+`fysisk magnetisk virksomhet → instrumentnettverk → NOAA/GFZ-estimat → HTTPS-dokument → lokalt kildevitne → prognose fra kun tidligere målinger → ny, ennå ukjent måling`.
+
+R63s `noaa_kp_witness.py` binder en *publisert* kildekopi til en bestemt RustWorlds effektive videreførings-ID. Det betyr ikke at den har belegg for alle pilene tilbake til de individuelle magnetometrene. Core får derfor ingen automatisk myndighet fra vitnet.
+
+R64s adaptivt historisk kalibrerte AR(1) bruker bare tidligere observerte responspar i en prequential vurdering og testes mot persistens, glidende snitt og ødelagt sammenheng mellom tidligere input og svar. R65 bruker uendret kode på GFZ Potsdams 680 historiske Kp-verdier. Resultatene er svakt gunstige for læreren på begge kildene, men statistisk **ikke avklart**: MAE-forskjellene er henholdsvis `0.022077` (omtrentlig 95%-intervall `[-0.164799,+0.161379]`) og `0.008141` (intervall `[-0.009789,+0.031232]`). Det er ikke forsvarlig å erklære en generativ læringsmekanisme etablert.
+
+R66 forsegler derfor neste forventning **før observasjonsvinduet er avsluttet** på to separate historiske verdensgrener. Prediksjonen, datakildehash, tidsmerke og grenidentitet er arkivert på GitHub; seinere observasjoner kan evalueres uten å endre det gamle utfallet. Dette er en konkret prøve på om tidligere relasjoner gjør forskjell for en framtid som ennå ikke er kjent.
+
+**OPEN:** Det er foreløpig en observatør-/prediksjonsmodul utenfor RustWorld Core, ikke et læresystem integrert i autonome Yggdrasil/Sefirot-noder. En slik integrasjon må ikke få sensor til å bli en skjult Core-autoritet, og må ha uavhengige negative kontroller. Ingen programmeringslogg eller prediksjon i seg selv utleder hele fysikken eller opplevelse.
