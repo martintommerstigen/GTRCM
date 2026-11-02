@@ -1,4 +1,4 @@
-use rustworld_zero::journal::{writer,Journal};
+use rustworld_zero::journal::{writer,reader,Journal};
 use rustworld_zero::world::World;
 use rustworld_zero::{skin,inbox};
 use std::{env,fs::File,io::Read,path::PathBuf,thread,time::Duration};
@@ -34,6 +34,7 @@ fn real_main()->Result<(),String>{
             println!("Initialized NEW version-3 energy-accounted world.\n{}",new.world.summary());
         }
         "identity"=>{
+            let _reader=reader(&home)?;
             let j=Journal::open(&home)?;
             println!("RW0_PUBLIC_GENESIS_ID={}",j.genesis_head()?);
             println!("RW0_EFFECTIVE_RECIPIENT_ID={}",j.recipient_id());
@@ -58,15 +59,18 @@ fn real_main()->Result<(),String>{
             println!("BRANCHED_NEW_RECIPIENT={}",j.recipient_id());
         }
         "json"=>{
+            let _reader=reader(&home)?;
             let j=Journal::open(&home)?;
             // One immutable projection; Core changes only through events.
             println!("{}",j.world.observatory_json());
         }
         "show"=>{
+            let _reader=reader(&home)?;
             let j=Journal::open(&home)?;println!("{}",j.world.summary());
             println!("journal_events={} journal_head={}",j.count,j.head);
         }
         "verify"=>{
+            let _reader=reader(&home)?;
             let j=Journal::open(&home)?;j.checked_replay()?;
             println!("PASS event_replay={} head={} learners={}",
                 j.count,j.head,j.world.nodes.iter().filter(|x|!x.mature).count());
@@ -150,7 +154,7 @@ fn real_main()->Result<(),String>{
             // verifies new events, including asynchronous Skin offers.
             // A fresh kernel lease is acquired per cycle; no network listener
             // is opened. Full historical replay is repeated every 64 cycles.
-            let mut j=Journal::open(&home)?;
+            let mut j={let _reader=reader(&home)?;Journal::open(&home)?};
             for i in 0..cycles{
                 {
                     let _writer=writer(&home)?;
