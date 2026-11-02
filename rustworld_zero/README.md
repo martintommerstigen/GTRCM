@@ -26,6 +26,8 @@ cargo build --release --offline
 ./target/release/rustworld_zero init "$HOME/Documents/rustworld_zero_v2"
 ./target/release/rustworld_zero step "$HOME/Documents/rustworld_zero_v2" 35
 ./target/release/rustworld_zero show "$HOME/Documents/rustworld_zero_v2"
+# Ren, skrivebeskyttet projeksjon for et fremtidig Hugin-observatorium:
+./target/release/rustworld_zero json "$HOME/Documents/rustworld_zero_v2"
 ./target/release/rustworld_zero verify "$HOME/Documents/rustworld_zero_v2"
 
 # En avgrenset videreføring (30 lokale sekunder mellom hendelser):
@@ -65,3 +67,9 @@ Bruk faktiske private IP-er og en *fersk* engangsnøkkel for nye tester. Testpor
 Dette er foreløpig *ikke hele RustWorld*: Før produksjon må det utvikles og testes uavhengige identitetsbevis, autentisert/kryptert transport, robust crash-safe transaksjon mot Core, oppgraderbar lovhistorie, verifiserte fysiske sensorer, reelle autonomi-/læringsmål, en GPU-observatør som ikke blir Core, kontinent med reelle eksterne forhold, distribuerte kausale sammenføyninger, offentlig kildekorrigerbarhet, ressursbudsjett og uavhengige sikkerhetsrevisjoner. Den fysiske mikrohendelsesregelen er fortsatt **OPEN**, ikke funnet gjennom software alene.
 
 **Bevar pilene.** Sølves avsluttede arbeid er kildehistorie; denne nye RustWorld er en egen vidareføring, og main/525/RustWorld-gamle filer er ikke omskrevet.
+
+## Ekstra kontroll etter uavhengig observatør
+
+En full `observatory_json()`-projeksjon er testet og validert som JSON uten Core-skriving. Etter denne endringen: **19/19 Rust-tester** bestått på Greg; samme kryssplattformtest kjøres på Mac. I den utgitte kildekoden kan et framtidig Hugin lese tilstander, men UI har ingen API for å styre Core.
+
+**Driftsgrense:** `run` tar ny, kort eksklusiv writer-lease for hver hendelse, så en separat Skin kan levere tilbud mellom hendelsene. Den gjenåpner og spiller av hele journalen for hvert steg; dette er O(N²) samlet over N steg. Den er en trygg, bounded forskningsprototype, ikke en ferdig implementasjon for millioner av hendelser. Store driftsvolum krever versjonerte checkpoints og differensiell journalvalidering. Unngå systemautostart før dette og uavhengig sikkerhetsrevisjon.
