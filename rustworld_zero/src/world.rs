@@ -441,7 +441,7 @@ impl World {
           self.rest_events,self.region_resources.iter().map(|x|x.to_string()).collect::<Vec<_>>().join(","),
           regions,entries.join(","));
         if self.policy_version==4 {
-            let extra=format!(",\\\"learning_streams\\\":{},\\\"learning_corrections\\\":{},\\\"learning_surprises\\\":{}",
+            let extra=format!(",\"learning_streams\":{},\"learning_corrections\":{},\"learning_surprises\":{}",
                 self.learning.streams.len(),self.learning.corrections,self.learning.surprises);
             projection.insert_str(projection.len()-1,&extra);
         }
