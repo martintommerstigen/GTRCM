@@ -18,9 +18,12 @@ def digest(raw):
     return hashlib.sha256(raw).hexdigest()
 def authenticate(key,body):
     return hmac.new(key,canonical(body),hashlib.sha256).hexdigest()
-def observations():
-    with urlopen(Request(URL,headers={"User-Agent":"GTRCM-Neo-R55/1.0"}),timeout=8) as response:
-        raw=response.read(15000)
+def observations(frozen=None):
+    if frozen is None:
+        with urlopen(Request(URL,headers={"User-Agent":"GTRCM-Neo-R55/1.0"}),timeout=8) as response:
+            raw=response.read(15000)
+    else:
+        raw=frozen
     items=json.loads(raw)
     if len(items)!=60: raise ValueError("Expected exactly 60 3-hour NOAA records")
     kps=[float(x["Kp"]) for x in items]
@@ -61,6 +64,8 @@ def training(args):
     folder=Path(args.home)
     folder.mkdir(parents=True,exist_ok=True)
     if (folder/"model.json").exists():raise RuntimeError("Already trained, refuse overwrite")
+    (folder/"original_noaa_snapshot.json").write_bytes(raw)
+    (folder/"original_noaa_snapshot.json").chmod(0o600)
     secret=secrets.token_bytes(32)
     (folder/"key").write_bytes(secret)
     (folder/"key").chmod(0o600)
@@ -83,7 +88,9 @@ def evaluate(args):
     if not hmac.compare_digest(authenticate(key,blob["body"]),blob["mac"]):
         raise ValueError("MODEL_INTEGRITY_FAILED")
     body=blob["body"]
-    raw,items,rows=observations()
+    frozen_path=root/"original_noaa_snapshot.json"
+    if not frozen_path.is_file():raise FileNotFoundError("Frozen NOAA history missing")
+    raw,items,rows=observations(frozen_path.read_bytes())
     if digest(raw)!=body["source_sha256"]:
         raise ValueError("SOURCE_CHANGED; do not compare different dataset versions")
     unseen=[r for r in rows if HOLDOUT_BEGIN<=r[0]<=HOLDOUT_END]
@@ -101,9 +108,9 @@ def evaluate(args):
        "always_no_rise_correct":no_rise,"last_slope_correct":slope,
        "wrong_label_control_correct":score(wrong),
        "shuffled_label_control_correct":score(shuffled),
-       "coldstart_no_history_loaded":True,"training_encounters":body["encounters"],
+       "coldstart_no_training_history_in_model":True,"frozen_NOAA_snapshot_verified":True,"training_encounters":body["encounters"],
        "trained_weights":body["model_weights"],
-       "scope":"NOAA retrospective forecast: fixed 3-weight RustWorld RC1 LearningSkin, not ChatGPT weights or real-time future"}
+       "scope":"NOAA retrospective forecast using frozen immutable 60-row snapshot: fixed 3-weight RC1 LearningSkin, not ChatGPT weights or real-time future"}
     (root/"evaluation.json").write_text(json.dumps(report,indent=2)+"\n")
     print(json.dumps(report,indent=2))
 def attack(args):
