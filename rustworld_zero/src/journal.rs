@@ -22,6 +22,17 @@ pub struct Journal{
     recipient:String,
 }
 pub struct SingleWriter{_lock:File}
+pub struct SingleReader{_lock:File}
+/// Shared kernel lease: a read-only observatory or audit cannot snapshot
+/// partially appended Core bytes. Writer uses LOCK_EX, reader LOCK_SH.
+pub fn reader(home:&Path)->Result<SingleReader,String>{
+    if !home.join("events.rw0").exists(){return Err("world journal absent".into())}
+    let file=OpenOptions::new().read(true).write(true).create(true)
+        .open(home.join(".writer.lock")).map_err(|e|e.to_string())?;
+    let rc=unsafe{flock(file.as_raw_fd(),1)};
+    if rc!=0{return Err("could not acquire shared journal read lease".into())}
+    Ok(SingleReader{_lock:file})
+}
 pub fn writer(home:&Path)->Result<SingleWriter,String>{
     fs::create_dir_all(home).map_err(|e|e.to_string())?;
     let path=home.join(".writer.lock");
@@ -224,6 +235,18 @@ d.push(format!("rustworld0_{}_{}_{}",std::process::id(),
  let changed=if forged==raw {raw.replacen("000000000000", "111111111111",1)} else {forged};
  fs::write(&path,changed).unwrap();
  assert!(Journal::open(&d).is_err());
+ fs::remove_dir_all(d).unwrap();
+}
+#[test]fn shared_observers_block_concurrent_core_writing(){
+ let d=temp();let _lock=writer(&d).unwrap();
+ let j=Journal::new(&d,&World::initial_record_v3(&[1,2,3,4])).unwrap();
+ drop(j);drop(_lock);
+ let first=reader(&d).unwrap();
+ let second=reader(&d).unwrap();
+ assert!(writer(&d).is_err());
+ let j=Journal::open(&d).unwrap();j.checked_replay().unwrap();
+ drop(second);drop(first);
+ assert!(writer(&d).is_ok());
  fs::remove_dir_all(d).unwrap();
 }
 #[test]fn second_writer_is_denied(){
