@@ -204,10 +204,12 @@ impl Journal{
 #[cfg(test)] mod tests{
 use super::*;use crate::world::World;
 use std::time::{SystemTime,UNIX_EPOCH};
+use std::sync::atomic::{AtomicU64,Ordering};
+static TEST_NONCE:AtomicU64=AtomicU64::new(0);
 fn temp()->PathBuf{
 let mut d=std::env::temp_dir();
-d.push(format!("rustworld0_{}_{}",std::process::id(),
- SystemTime::now().duration_since(UNIX_EPOCH).unwrap().as_nanos()));d}
+d.push(format!("rustworld0_{}_{}_{}",std::process::id(),
+ SystemTime::now().duration_since(UNIX_EPOCH).unwrap().as_nanos(),TEST_NONCE.fetch_add(1,Ordering::Relaxed)));d}
 #[test]fn persistent_recovery_and_tamper(){
  let d=temp();let _lock=writer(&d).unwrap();
  let mut j=Journal::new(&d,&World::initial_record(&[1,2,3,4])).unwrap();
