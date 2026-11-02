@@ -57,3 +57,13 @@ Men «sensorsystemet» og den åtte-bit-pariteten er innførte ting i representa
 **Kilde:** `experiments/neo_operational_boundary_os/neo_boundary_probe.py`. Komplett alternativ lokal kjøring finnes som `neo_boundary_probe.py` i samtalens genererte artefakter. 
 
 **Bevar pilene.**
+
+## VIKTIG NEG — Core-autentisiteten er IKKE håndhevet
+
+En separat kontroll ble utført etter at den første rapporten ble skrevet: En vanlig prosess uten Core-auditor skrev selv JSON med `status=verified` og `instrument=bit7`. En ny follower godtok dette og fikk **64/64** på holdout **uten at noen Core-auditor hadde validert noe**. Dette er et konkret moteksempel til en sterk sikkerhetspåstand om at «Only Core changes Core» er implementert.
+
+Konklusjonskorreksjon: Den positive testen demonstrerer transport av en nyttig kapabilitets-**markør** mellom OS-prosesser i et samarbeidsvillig scenario. Den demonstrerer IKKE en autorisert, uforfalskbar Core/Skin-grense. Den ekstra sensoren er dessuten programmert inn i alle prosesser fra start og bare programvare-gatet; ingen fysisk ny sansekapasitet er generert.
+
+Reproduser med `experiments/neo_operational_boundary_os/test_neo_forged_core_NEG.py` (GitHub-versjonen bruker `sensor`, den opprinnelige lokale modellen `instrument`; forgery er verifisert eksplisitt på den lokale versjonen). Sterkere test krever beskyttet Core-tjeneste, separat OS-rettighetsgrense, korrekt attestasjon eller et utledet operativt tillitsregime; kryptografisk signatur alene definerer heller ikke ontologisk autoritet.
+
+**Bevar både det opprinnelige positive forsøket og moteksemplet.**
