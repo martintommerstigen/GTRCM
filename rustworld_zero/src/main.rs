@@ -18,7 +18,7 @@ fn usize_param(s:&str,max:usize)->Result<usize,String>{
 }
 fn real_main()->Result<(),String>{
     let argv:Vec<String>=env::args().skip(1).collect();
-    if argv.len()<2{return Err("Usage: rustworld_zero init|init-v3|step|offer|probe|show|verify|repair-tail|ingest|run HOME [args]".into())}
+    if argv.len()<2{return Err("Usage: rustworld_zero init|init-v3|step|offer|probe|show|verify|repair-tail|queue|ingest|run HOME [args]".into())}
     let home=PathBuf::from(&argv[1]);
     match argv[0].as_str(){
         "init"=>{
@@ -68,6 +68,16 @@ fn real_main()->Result<(),String>{
             let _writer=writer(&home)?;let mut j=Journal::open(&home)?;
             j.append(&event)?;
             println!("{}",j.world.summary());
+        }
+        "queue"=>{
+            // Independent local Skin can offer through the exact same durable
+            // untrusted inbox as a remote Skin. It does not open Core or write
+            // to its journal.
+            if argv.len()!=8{return Err("queue INBOX KEYFILE SOURCE TARGET CHANNEL VALUE NONCE".into())}
+            let value=argv[6].parse::<i32>().map_err(|_|"bad value")?;
+            let packet=skin::create_packet(&PathBuf::from(&argv[2]),
+                &argv[3],&argv[4],&argv[5],value,&argv[7])?;
+            println!("{}",inbox::spool(&home,&packet)?);
         }
         "ingest"=>{
             if argv.len()!=4{return Err("ingest WORLD INBOX KEYFILE".into())}
