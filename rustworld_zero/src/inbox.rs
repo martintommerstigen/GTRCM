@@ -137,9 +137,11 @@ use super::*;
 use crate::world::World;
 use crate::journal::{writer,Journal};
 use std::time::{SystemTime,UNIX_EPOCH};
+use std::sync::atomic::{AtomicU64,Ordering};
+static TEST_NONCE:AtomicU64=AtomicU64::new(0);
 fn temp()->PathBuf{
-    std::env::temp_dir().join(format!("rw0inbox_{}_{}",
-        std::process::id(),SystemTime::now().duration_since(UNIX_EPOCH).unwrap().as_nanos()))
+    std::env::temp_dir().join(format!("rw0inbox_{}_{}_{}",
+        std::process::id(),SystemTime::now().duration_since(UNIX_EPOCH).unwrap().as_nanos(),TEST_NONCE.fetch_add(1,Ordering::Relaxed)))
 }
 #[test]fn skin_spool_does_not_write_any_core_event(){
     let base=temp();let world=base.join("world");let inbox=base.join("only_inbox");
