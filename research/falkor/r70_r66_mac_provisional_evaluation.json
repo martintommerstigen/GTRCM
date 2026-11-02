@@ -1,0 +1,10 @@
+{
+  "absolute_loss_learned": 0.80625778,
+  "absolute_loss_persistence": 0.67,
+  "commit_sha256": "bde70fbe7063b09da33db040068885cf1f1847f2f7ebf448899e95724bfbbeb6",
+  "new_source_sha256": "51fa94a5ff6315482c31eb633057a7e1055aa1318e298b4fe49d8cf6a8b1f1ad",
+  "observed_kp": 1.0,
+  "single_prediction_not_significant": true,
+  "stage": "PROSPECTIVE_SCORE_FROM_FROZEN_FORECAST",
+  "target_observation_start_utc": "2026-11-02T18:00:00+00:00"
+}
