@@ -66,3 +66,14 @@ Krav videre:
 - Ikke bland denne modellerte organiseringen med en ferdig utledning av GR, QM, kosmologi, bevissthet eller Gaia.
 
 **Full testproveniens:** \`research/gaia/2026-11-02_NEO_R61_R62_WORLD_BINDING_OG_GRENER.md\`.
+
+
+## 11. R62 lesekonsistens og kritisk videreføring
+
+En observatør som skal være *utenfor Core-autoriteten*, kan ikke være utenfor hendelsenes tidsordning. Tidligere kunne \`verify\` sammenligne journaltilstanden med en senere append under en annen prosess og returnere et forbigående avslag selv om historikken var gyldig. Fra R62 tar \`reader()\` en delt kernel-\`flock(LOCK_SH)\` for \`identity\`, \`show\`, \`json\` og \`verify\`. Core-skrivingens eksklusive lås blokkerer da leserne kort, og leserne kan samtidig blokkere skrivere under rekonstruksjon. Dette er en operasjonell konsekvens av at observatøren inngår i relasjoneringen, ikke et bevis for kvantemekanikk eller ontisk kollaps.
+
+Kryssplattformtest: Ekstern Python-prosess holdt Core-journalens kernel-\`LOCK_EX\` i 0,65 s. \`verify\` ventet henholdsvis 0,651 s på Greg og 0,656 s på Mac før PASS. Korrekt Core-journal verifisert uten reparasjon. Etter tillegg: 43/43 Rust-tester, fire uavhengige løp à 12 testtråder på begge maskiner, full release-bygget.
+
+Mac-filtilgang under \`Documents\` kan fortsatt få OS error 60. Nye Mac-releasekontroller gjennomføres fra ren kildekopi under \`/tmp\`; originaljournaler opprettes ikke på nytt og tolkes ikke som forsvunnet bare fordi én tilgang feiler.
+
+**NEG:** Dette etablerer ikke et sikkert privilegieskille mot andre prosesser med samme OS-konto. Låser gir koordinering for samarbeidsvillige prosesser, ikke en barriere mot en lokal angriper som ignorerer låsen eller endrer programkode.
