@@ -31,17 +31,24 @@ pub struct World{
     pub policy_version:u32,pub event_index:u64,pub cycles:u64,pub nodes:Vec<Node>,
     pub pending:Vec<Offer>,pub used_nonces:BTreeSet<String>,
     pub external_field:i32,pub probes:u64,pub births:u64,
+    /// V3-only finite landscape reservoirs and explicitly accounted inflow/sinks.
+    pub region_resources:[i32;6],pub external_energy_in:i64,
+    pub dissipated_energy:i64,pub rest_events:u64,
     pub last_outcomes:Vec<String>,
 }
 impl World {
     pub fn empty()->Self{Self{policy_version:0,event_index:0,cycles:0,nodes:vec![],pending:vec![],
         used_nonces:BTreeSet::new(),external_field:0,probes:0,births:0,
-        last_outcomes:vec![]}}
+        region_resources:[0;6],external_energy_in:0,dissipated_energy:0,
+        rest_events:0,last_outcomes:vec![]}}
     pub fn initial_record(ids:&[u128;4])->String{
         format!("G;{};{};{};{}",ids[0],ids[1],ids[2],ids[3])
     }
     pub fn initial_record_v2(ids:&[u128;4])->String{
         format!("G2;{};{};{};{}",ids[0],ids[1],ids[2],ids[3])
+    }
+    pub fn initial_record_v3(ids:&[u128;4])->String{
+        format!("G3;{};{};{};{}",ids[0],ids[1],ids[2],ids[3])
     }
     pub fn offer_record(source:&str,target:&str,channel:&str,amount:i32,nonce:&str)->Result<String,String>{
         for s in [source,target,channel,nonce]{if !safe_token(s){return Err("unsafe field token".into())}}
@@ -56,8 +63,9 @@ impl World {
         if body.len()>320||body.contains('\n'){return Err("oversized event".into())}
         let v:Vec<&str>=body.split(';').collect();
         match v.as_slice(){
-            ["G",a,b,c,d] | ["G2",a,b,c,d]=>{
-                self.policy_version=if v[0]=="G2"{2}else{1};
+            ["G",a,b,c,d] | ["G2",a,b,c,d] | ["G3",a,b,c,d]=>{
+                self.policy_version=match v[0]{"G2"=>2,"G3"=>3,_=>1};
+                if self.policy_version==3{self.region_resources=[4000;6];}
                 if self.event_index!=0||!self.nodes.is_empty(){return Err("second genesis denied".into())}
                 let ids=[uid(a)?,uid(b)?,uid(c)?,uid(d)?];
                 if ids.iter().any(|x|*x==0)||ids.iter().collect::<BTreeSet<_>>().len()!=4{
@@ -102,7 +110,9 @@ impl World {
                 if !matches!(*mode,"gentle"|"strong"){return Err("probe mode denied".into())}
                 // Operational measurement includes an explicit local effect.
                 let cost=if *mode=="strong"{5}else{1};
-                n.energy=clamp(n.energy-cost);n.last_difference+=cost;
+                let actual=cost.min(n.energy);
+                n.energy=clamp(n.energy-cost);n.last_difference+=actual;
+                if self.policy_version==3{self.dissipated_energy+=actual as i64;}
                 self.probes+=1;
                 self.last_outcomes=vec![format!("probe-affects-subject:{}:{}",target,cost)];
             }
@@ -143,7 +153,121 @@ impl World {
            +(node.curiosity-500)/10
     }
     fn advance(&mut self){
-        if self.policy_version==2{self.advance_v2()}else{self.advance_v1()}
+        match self.policy_version{
+            3=>self.advance_v3(),
+            2=>self.advance_v2(),
+            _=>self.advance_v1(),
+        }
+    }
+    /// Third explicitly selected experimental law. Unlike v2, every
+    /// v3 energy transfer is accounted for as local reservoir flux, source
+    /// inflow, or dissipated energy (including future observation costs).
+    /// Nothing here is a claim of GTRCM's real micro-event law.
+    pub fn total_energy_v3(&self)->i64{
+        self.nodes.iter().map(|n|n.energy as i64).sum::<i64>()+
+        self.region_resources.iter().map(|r|*r as i64).sum::<i64>()+
+        self.dissipated_energy
+    }
+    fn advance_v3(&mut self){
+        self.cycles+=1;
+        self.last_outcomes.clear();
+        self.sensor_response();
+        // Explicit outside-world influx from the chosen synthetic field.
+        // When a reservoir is full, there is NO hidden injected energy.
+        const SUN:[i32;6]=[7,10,8,6,9,8];
+        for r in 0..6{
+            let input=SUN[r].min(8000-self.region_resources[r]);
+            self.region_resources[r]+=input;
+            self.external_energy_in+=input as i64;
+        }
+        for i in 0..self.nodes.len(){
+            let region=self.nodes[i].region;
+            let f=self.field(region);
+            // Environments cannot hand out more than their actual stock.
+            let need=1000-self.nodes[i].energy;
+            let harvest=6.min(need).min(self.region_resources[region]);
+            self.region_resources[region]-=harvest;
+            self.nodes[i].energy+=harvest;
+            // The mature participants also have non-free maintenance costs.
+            let maintenance=1.min(self.nodes[i].energy);
+            self.nodes[i].energy-=maintenance;
+            self.dissipated_energy+=maintenance as i64;
+            if self.nodes[i].mature{continue}
+            let n=&mut self.nodes[i];
+            if n.energy>=2{
+                n.energy-=2;self.dissipated_energy+=2;
+                let difference=(f[0]-n.memory[region]).abs();
+                n.last_difference=difference;
+                n.memory[region]=(n.memory[region]*4+f[0])/5;
+                n.visits[region]+=1;n.senses+=1;
+                n.coherence=clamp(n.coherence+((500-difference)/100)-2);
+                n.trust=clamp(n.trust+((f[2]-300)/35).clamp(-6,12));
+            }else{
+                self.rest_events+=1;
+                self.last_outcomes.push(format!("REST_NO_OBSERVATION:{}",n.label));
+            }
+            if self.cycles%4==0{
+                let mentor=(self.cycles/4) as usize%2;
+                if n.energy>=100&&n.trust>=375&&(self.cycles+i as u64)%3!=0{
+                    n.accepts+=1;n.trust=clamp(n.trust+5);
+                    // Signal production is charged to the mentor, not
+                    // to an infinite outsider. If unavailable, decline.
+                    if self.nodes[mentor].energy>0{
+                        self.nodes[mentor].energy-=1;
+                        self.dissipated_energy+=1;
+                        self.last_outcomes.push(format!("MENTOR_ACCEPT:{}:{}",n.label,mentor));
+                    }
+                }else{
+                    n.declines+=1;
+                    self.last_outcomes.push(format!("MENTOR_DECLINE:{}:{}",n.label,mentor));
+                }
+            }
+        }
+        // Travel costs energy. Choosing another context uses only stored
+        // experience and locally current resources, not future outcomes.
+        for i in 0..self.nodes.len(){
+            if self.nodes[i].mature||self.nodes[i].energy<25||
+               self.cycles%3!=i as u64%3{continue}
+            let here=self.nodes[i].region;
+            let options=[(here+5)%6,here,(here+1)%6];
+            let valuation=|r:usize| -> i64{
+                self.region_resources[r] as i64/12
+                -(self.nodes[i].visits[r] as i64/4)
+                +(SHELTER[r] as i64/45)
+            };
+            let dest=*options.iter().max_by_key(|&&r|valuation(r)).unwrap();
+            if dest!=here&&valuation(dest)>valuation(here)+3{
+                self.nodes[i].energy-=5;
+                self.dissipated_energy+=5;
+                self.nodes[i].region=dest;
+                self.last_outcomes.push(format!("PAID_CONTEXT_MOVE:{}:{}",
+                                                 self.nodes[i].label,REGIONS[dest]));
+            }
+        }
+        // New participants receive their full starting resources from two
+        // existing non-mature participants. A born node is NOT free energy.
+        if self.cycles%80==0&&self.nodes.len()<MAX_NODES{
+            let donors=self.nodes.iter().enumerate()
+                .filter(|(_,n)|!n.mature&&n.energy>=300)
+                .map(|(i,_)|i).take(2).collect::<Vec<_>>();
+            if donors.len()==2{
+                let mut data=Vec::new();
+                for &i in &donors{data.extend_from_slice(&self.nodes[i].id.to_be_bytes());}
+                data.extend_from_slice(&self.cycles.to_be_bytes());
+                let h=hash(&data);
+                let id=u128::from_be_bytes(h[..16].try_into().unwrap());
+                if id!=0&&!self.nodes.iter().any(|n|n.id==id){
+                    for i in donors{self.nodes[i].energy-=120;}
+                    let label=format!("spire_{}",self.nodes.len()-1);
+                    self.nodes.push(Node{id,label:label.clone(),mature:false,region:2,
+                        energy:240,coherence:400,trust:330,curiosity:850,
+                        memory:[500;6],visits:[0;6],accepts:0,declines:0,
+                        senses:0,last_difference:0});
+                    self.births+=1;
+                    self.last_outcomes.push(format!("RESOURCE_TRANSFER_BIRTH:{label}"));
+                }
+            }
+        }
     }
     fn advance_v2(&mut self){
         // A new explicit law version. Prior G events always keep v1 rules.
@@ -259,13 +383,20 @@ impl World {
                 n.curiosity,n.senses,n.accepts,n.declines,memory,visited));
         }
         let regions=REGIONS.iter().map(|s|format!("\"{}\" ",s).trim().to_string()).collect::<Vec<_>>().join(",");
-        format!("{{\"protocol\":\"rustworld-zero-observer-v1\",\"policy_version\":{},\"event_count\":{},\"local_cycles\":{},\"births\":{},\"probes\":{},\"external_field\":{},\"regions\":[{}],\"nodes\":[{}]}}",
+        format!("{{\"protocol\":\"rustworld-zero-observer-v1\",\"policy_version\":{},\"event_count\":{},\"local_cycles\":{},\"births\":{},\"probes\":{},\"external_field\":{},\"external_energy_in\":{},\"dissipated_energy\":{},\"rest_events\":{},\"region_resources\":[{}],\"regions\":[{}],\"nodes\":[{}]}}",
           self.policy_version,self.event_index,self.cycles,self.births,self.probes,
-          self.external_field,regions,entries.join(","))
+          self.external_field,self.external_energy_in,self.dissipated_energy,
+          self.rest_events,self.region_resources.iter().map(|x|x.to_string()).collect::<Vec<_>>().join(","),
+          regions,entries.join(","))
     }
     pub fn summary(&self)->String{
         let mut s=format!("RustWorld ZERO :: policy={} events={} local_cycles={} nodes={} births={} probes={} geomagnetic_offset={}\n",
             self.policy_version,self.event_index,self.cycles,self.nodes.len(),self.births,self.probes,self.external_field);
+        if self.policy_version==3 {
+            s.push_str(&format!("v3_energy ledger_total={} injected={} dissipated={} remaining={:?} rest_events={}\n",
+                self.total_energy_v3(),self.external_energy_in,self.dissipated_energy,
+                self.region_resources,self.rest_events));
+        }
         for n in &self.nodes {
             s.push_str(&format!("{} id={} {} place={} energy={} coherence={} trust={} experiences={} accepted={} refused={}\n",
                 n.label,n.id,if n.mature{"mentor"}else{"learner"},
@@ -331,6 +462,37 @@ fn world()->World{
  assert!(snapshot.contains("rustworld-zero-observer-v1"));
  assert!(snapshot.contains("\"nodes\":["));
  assert_eq!(old,w.summary());
+}
+#[test]fn v3_energy_balance_and_active_observation_after_512_cycles(){
+ let mut w=World::empty();w.apply(&World::initial_record_v3(&[11,22,33,44])).unwrap();
+ let conserved=w.total_energy_v3();
+ assert_eq!(conserved,27000);
+ for _ in 0..512 {
+     w.apply("T").unwrap();
+     assert_eq!(w.total_energy_v3(),conserved+w.external_energy_in);
+ }
+ assert_eq!(w.policy_version,3);
+ assert!(w.nodes.len()>=5);
+ assert!(w.nodes.iter().filter(|n|!n.mature).any(|n|n.energy>0&&n.senses>=100));
+ assert!(w.nodes.iter().all(|n|n.energy>=0));
+}
+#[test]fn v3_active_probe_must_account_energy_transfer(){
+ let mut w=World::empty();w.apply(&World::initial_record_v3(&[1,2,3,4])).unwrap();
+ let conserved=w.total_energy_v3();
+ w.apply("W;spire_1;strong").unwrap();
+ assert_eq!(w.total_energy_v3(),conserved);
+ assert_eq!(w.nodes[2].energy,645);
+ assert_eq!(w.dissipated_energy,5);
+}
+#[test]fn v1_and_v2_energy_rules_unchanged(){
+ let mut a=world();let mut b=World::empty();
+ b.apply(&World::initial_record_v2(&[1,2,3,4])).unwrap();
+ for _ in 0..512{a.apply("T").unwrap();b.apply("T").unwrap();}
+ assert_eq!(a.policy_version,1);
+ assert_eq!(b.policy_version,2);
+ assert!(b.nodes.iter().filter(|n|!n.mature).any(|n|n.energy==0));
+ assert_eq!(a.external_energy_in,0);
+ assert_eq!(b.external_energy_in,0);
 }
 #[test]fn record_format_refuses_payload(){
  assert!(World::offer_record("x;w","spire_1","geomagnetic",1,"n").is_err());
