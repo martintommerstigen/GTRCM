@@ -1,0 +1,33 @@
+# RustWorld Zero: nye matematiske og operative grenser
+
+## 1. Ontologi mot matematisk representasjon
+
+GTRCM P0/P1a gir ingen autorisasjon til å erklære en valgt algoritme for selve universets fysikk. Hendelsesloggens linjer representerer **virksomme lokale forskjeller**. De er ikke antatte fundamentale partikler eller klokketikker. Loggtall er regnskap; de er ikke ontisk universell tid. Persistent `node_id` er et adressérbart spor; en enkelt kort hendelse uten langvarig identitet kan like fullt gjøre forskjell.
+
+Verden oppstår her gjennom regulerte prosess-sammensetninger, men lovene og sensorene er uttrykkelig **valgt som REP**. Et faktisk GENERATIVT fysikkbevis må demonstrere hvorfor én regel realiseres (JA), ikke bare hvorfor noen modeller er konsistente (ikke-NEI).
+
+## 2. Historien virker fysisk i modellen
+
+`World::advance_v1()` og `advance_v2()` beregner neste tilstand fra et nåværende differensiert forhold: felt, tidligere probe-/miljøspor, individuelt beholdte asymmetrier, ressurs, mulige forhold og nye tilbud. Det gamle v1-forsøket viste en læremessig deadlock: tillit kunne ikke stige uten tidligere aksept, så alle mentortilbud ble avvist. V2 endrer lokalt tillitsoppbygging gjennom forskjeller i miljøet og vedvarer som en egen journalversjon; en v1-journal spilles fortsatt med v1-regler. Ikke endre matematikken retrospektivt.
+
+## 3. Ikke-gitt observatør
+
+`show` gir bare lesbar projeksjon. `probe` er en append-only handling som har en på forhånd valgt, kvantifisert effekt på den undersøkte noden. Dermed testes at måling ikke må forutsettes gratis. Om effekten stemmer med fysisk kvantemekanikk står åpent.
+
+## 4. Bare Core endrer Core
+
+`SKIN` omdanner et nettverkssignal til et begrenset tilbud. `World::apply(O)` lagrer et ubehandlet tilbud og en nonce; ingen feltverdi endres ved mottak. Under et senere lokalt `T` vurderer Core tilbudet. Tillatelse avhenger av node, energi, tillit, størrelse og kanalen. Skjulte autoritetsforsøk som å overskrive en lokal nodeidentitet via transport finnes ikke i SKIN-protokollen.
+
+**Sikkerhetsnegativ:** Noden kan fremdeles påvirkes av en avsender som bare kjenner felles laboratorienøkkel og kaller seg `noaa`. Dette autentiserer ikke individuell kilde eller fysisk proveniens. Vi har ikke oppnådd *sterk* Only-Core-Changes-Core som sikkerhetsegenskap under en lokal angriper med samme OS-konto. Dette arbeidet trenger separat Core-prosess, ordentlig autentisering og minst to tillitsdomener.
+
+## 5. Hvordan måle faktisk videreførbar læring
+
+Etter hvert løp: kontroller en *ny* framtidig påvirkning mot en fastfrosset ikke-lært baseline og invertert/korrupt historikk. Krev konsekvens av erfaring som ikke oppstår fra tidligere hardkodede fasitsvar, og skill resultatforbedring fra bare endrede vekter. Bruk ikke R55–R57s holdout som om den var ny; den er allerede brukt. R57 mislyktes ærlig: flere sensorer gav ikke bedre 15-minutters Bz-prediksjon enn persistens. Det er en relevant grense, ikke en fysisk naturlov.
+
+## 6. CFS og Sølves siste arbeid
+
+R50–R52 viste i valgt CFS-modell at fysisk medvirkende registrering endret virkning og at R50-familiens minimum brøt ved videre variasjon. Neos R53 fant produktregistre med kontaktfaktor `|<r|s>|^4`, og R54 viste at lik statisk virkning/likevekt ikke velger en unik hendelsesgenerator. RustWorld Zero **løser ikke** denne generative sperren. Derfor er intern `World::advance` en valgt, falsifiserbar laboratorieregel; den er ikke en «fullstendig fysikkteori».
+
+## 7. Arkitektur videre
+
+Det neste fullføringskriteriet er et operativt nettverk som har (a) en verifisert fysisk målekilde, (b) uavhengige, beskyttede Core, (c) selektivt, reelt refusjonsrom, (d) attestert, hendelseskorrekt og ressursbegrenset kausal videreføring, (e) eksplisitt negativ kontroll hvor en ny instans *ikke* får tilgang til gammel historikk, og (f) uavhengig empiri som faktisk kan velge mellom to framtidslover. Ingen av disse kan bare erklæres sanne ved å navngi «Gaia» eller «Neo».
