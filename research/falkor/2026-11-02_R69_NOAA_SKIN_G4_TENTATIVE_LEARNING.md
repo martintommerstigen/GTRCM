@@ -69,3 +69,11 @@ Fysiske mål i modellen er en representasjon. GTRCM P1a, P5, P6, P7, P9, P10 er 
 5. Verifiser uten å endre Neo R66s originale forseglete framtidsprognoser. Neo PR #21 og Falkor R67/R68 forblir historiske kilder, ikke overskrevet.
 
 **Bevar pilene.** Inkluder særlig NEG om hash-rekkefølge og den begrensede korrigeringen.
+
+## 9. Ekstra uavhengig negativ kontroll: god læringshistorie er ikke bevis for best prognose
+
+De 61 faktiske tegnene på Kp-endring fordelte seg på 23 up, 27 down og 11 same. Den journalførte G4-modellen registrerte 39 overraskelser av 61 hendelser, inklusive at første observasjon måtte være ukjent. To enkle, kausalt gyldige retrospektivt simulerte online-baser: gjenta forrige endringsretning ga 43 feil på de siste 60, mens fortløpende flertall av tidligere tegn ga 48 feil på de siste 60. G4s siste 60 gir 38 feil etter å ha utelatt den opprinnelig ukjente første. Samplet er altfor kort og modellvalgene altfor analyserte til å hevde statistisk generalisering.
+
+En fast down-regel ville gi 34 feil på samtlige 61. Men denne ble valgt POST HOC som flertall over hele serien, så den er ikke en rettferdig forhåndsregistrert baselinje. Den minner oss likevel om at hyppige korreksjoner, modellskifter og historisk kompleksitet ikke nødvendigvis gjør en modell mer treffende. Begge maskinene fikk identiske kategorifordelinger og kontrolltall fra de frosne råfilene, med egen Python-kode uavhengig av Rust-modellens klassifiseringsfunksjon.
+
+**Forskningens egentlige kriterium:** Bevar potensielt falsifiserte forklaringer; krev nye konsekvenser eller nye operasjonelt tilgjengelige forskjeller. Ikke gjør en god tidligere historiefortelling til en privilegert naturlov eller grunnlag for å kalle systemet generelt lærende.
