@@ -47,7 +47,17 @@ def run(args):
     v=received["value"]
     assert v["source_url"]==NOAA and isinstance(v["kp"],(float,int))
     assert 0 <= v["kp"] <=9 and len(v["dataset_sha256"])==64
-    log.append({"stage":"remote_observation_authenticated","value":v})
+    # Independently retrieve the upstream NOAA bytes on Mac. This verifies
+    # the peer's claimed source digest, NOT the truth of NOAA measurements.
+    import urllib.request
+    request=urllib.request.Request(NOAA,headers={"User-Agent":"Neo-GTRCM-Independent/0.4"})
+    with urllib.request.urlopen(request,timeout=8) as response:
+        independent_bytes=response.read(16000)
+    assert hashlib.sha256(independent_bytes).hexdigest()==v["dataset_sha256"], "upstream source changed or forged"
+    independent_row=json.loads(independent_bytes)[-1]
+    assert independent_row["time_tag"]==v["reported_time_utc"]
+    assert abs(float(independent_row["Kp"])-float(v["kp"]))<1e-8
+    log.append({"stage":"remote_observation_authenticated_and_independently_cross_checked","value":v})
 
     raw=fixture(float(v["kp"]))
     decoded=parse_rfp3(raw)
@@ -121,7 +131,7 @@ def run(args):
         "noaa":v,"rfp3_packet_hex":raw.hex(),
         "rfp3_packet_sha256":hashlib.sha256(raw).hexdigest(),
         "forged_node_id_decodes_but_does_not_authorize":True,
-        "raw_rfp3_denied_by_RustWorld":True,
+        "independent_NOAA_digest_match":True,\n        "raw_rfp3_denied_by_RustWorld":True,
         "local_skin_action_event_count":expected_event,
         "journal_recovery_without_skin_sessions":True,
         "operations":log,"scope":"Simulated RustWorld gateway in Mac process; no 525 production CORE",
