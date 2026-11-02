@@ -112,3 +112,12 @@ Et planlagt, isolert og skrivebeskyttet kildevitne er ennå **ikke** implementer
 Etter testene ble private portene \`49791\` på Greg og \`49792\` på Mac kontrollert lukket. Begge flyktige, delte R61-gruppenøkler ble slettet fra respektive \`/tmp/rustworld_zero_r61_*/key\`. De historiske testjournalene er bevart, inkludert klonemoteksemplet og den bevisst avviste foreldremeldingen.
 
 **Konklusjon, snever og etterprøvbar:** Vi har oppnådd en bedre lovmessig *software*-skilleevne mellom (1) hvem en melding er til, (2) hvem den påstår å komme fra, (3) om en hendelse er virksom som historisk registrering, (4) om den får legitimert handlingsvirkning og (5) om senere forgrening endrer adressérbar videreføring. Dette er ikke en demonstrasjon av endelig fysikk eller subjektiv opplevelse.
+
+
+## Siste R62-regresjonskontroll: reell delt kernel-leselås
+
+Etter ny \`Journal::reader()\`-kode ble det utført en separat *prosesskontroll* på både Greg og Mac: en uavhengig Python-prosess tok \`fcntl.flock(LOCK_EX)\` på Core-journalens lås i 0,65 sekunder, og en ny RustWorld \`verify\` forsøkte samtidig å lese journalen. Den faktiske verifikasjonen ventet **0,651 sekunder på Greg og 0,656 sekunder på Mac** før PASS. Testen demonstrerer at observatøren respekterer Core-skriverens operative hendelsesgrense.
+
+En ytterligere kjøring på den eksisterende **Mac G2-journalen** gjentok \`verify\` **15 ganger** med den nye shared-reader-koden. Alle 15/15 kontroller bestod, uten journalreparasjon eller omskriving. Dette avklarer den forbigående lesekonflikten fra en tidligere test, innen de valgte OS-låsemekanismenes grenser. En lokal aktør med rettigheter til å ignorere flock eller modifisere kode/filer er fremdeles ikke holdt ute av et hardt sikkerhetsdomene.
+
+Gjeldende regresjonsstatus per 2026-11-02 er **43/43 Rust-tester på Greg og Mac**, gjentatt fire ganger med 12 parallelle testtråder per maskin, med full release-bygg etterpå. Den konkrete \`offer WORLD noaa ...\`-CLI-kildeheving ble testet og avvist på helt nye testverdener: journalbytes uendret, Core-replay PASS. En tidligere feil i kjørekontroll der en gammel Mac-binær kom til å skrive til en isolert testjournal er bevart som et negativt historisk faktum, ikke slettet.
