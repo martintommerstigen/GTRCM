@@ -74,3 +74,12 @@ Med **forhåndsfrosset ny framtidig datastrøm** og større, virkelig tilgjengel
 - `experiments/neo/data/2026-11-02_NOAA_Kp_frozen_60.json` — nøyaktig offentlig målearkiv, med SHA ovenfor.
 - `experiments/neo/results/2026-11-02_R55_NOAA_coldstart_holdout.json` — rå evalueringssummer og kontroller.
 - Mac-eksemplar `/tmp/neo_r55_20261102/experiment/` er **kun et midlertidig labmiljø**, ikke en RustWorld-distribusjon. Foreløpig ingen vedvarende nettverkslytter eller offentlig node.
+
+
+## Etterkontroll: HVA modellen faktisk gjorde
+
+Ut fra de 19 holdout-hendelsene hadde den lærte modellen **TP=7, TN=3, FP=9, FN=0**. Den varslet «Kp stiger» for **16 av 19** situasjoner selv om bare **7** steg. Den uforandrede WAIT-baselinen tok dermed 12 riktige.
+
+Parret sammenligning mot «alltid ingen stigning»: modell alene riktig i 7 hendelser, baseline alene riktig i 9, totalt 16 diskordante. To-sidig eksakt McNemar/binomial p = **0.803619384765625**. Ingen signifikant forskjell er påvist i dette lille utvalget; observerte 10/19 mot 12/19 er **ikke** et universelt bevis for at modellen er verre, bare negativ evidens for påstått forbedring her.
+
+Dette er relevant for tilgang til handlingsmyndighet. Hvis APPROACH skulle innebære en ressurskrevende eller sikkerhetskritisk handling, ville **9 falske alarmer** være et viktig argument mot å gi modellen automatisk innflytelse over ekte 525 Core. Treningsresultatet blir derfor ikke brukt til en fysisk handling. Bare resultatene lagres.
