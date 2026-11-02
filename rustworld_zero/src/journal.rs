@@ -17,6 +17,9 @@ pub struct Journal{
     home:PathBuf,pub world:World,pub head:String,pub count:u64,
     /// Verified byte position: append/refresh never trusts unverified tails.
     offset:u64,
+    /// Stable recipient for this lineage branch. Root = genesis hash;
+    /// after F, equals that fork event's full previous-history-bound hash.
+    recipient:String,
 }
 pub struct SingleWriter{_lock:File}
 pub fn writer(home:&Path)->Result<SingleWriter,String>{
@@ -37,7 +40,7 @@ impl Journal{
     pub fn new(home:&Path,genesis:&str)->Result<Self,String>{
         if home.join("events.rw0").exists(){return Err("journal already exists".into())}
         fs::create_dir_all(home).map_err(|e|e.to_string())?;
-        let mut j=Self{home:home.to_owned(),world:World::empty(),head:ZERO.to_string(),count:0,offset:0};
+        let mut j=Self{home:home.to_owned(),world:World::empty(),head:ZERO.to_string(),count:0,offset:0,recipient:ZERO.to_string()};
         // Atomically create an empty new file; never truncate existing data.
         OpenOptions::new().write(true).create_new(true).open(home.join("events.rw0"))
           .map_err(|e|e.to_string())?.sync_all().map_err(|e|e.to_string())?;
@@ -53,6 +56,7 @@ impl Journal{
         let mut world=self.world.clone();
         let mut head=self.head.clone();
         let mut count=self.count;
+        let mut recipient=self.recipient.clone();
         for line in data.lines(){
             count+=1;
             if count>MAX_EVENTS{return Err("event count limit".into())}
@@ -67,12 +71,14 @@ impl Journal{
             if calculated!=v[3]{return Err(format!("hash failure at {count}"))}
             let body=String::from_utf8(unhex(v[2])?).map_err(|e|e.to_string())?;
             world.apply(&body).map_err(|e|format!("invalid event {count}: {e}"))?;
+            if seq==1 || body.starts_with("F;"){recipient=calculated.clone();}
             head=v[3].to_string();
         }
         if world.event_index!=count || self.offset+bytes.len() as u64>MAX_BYTES {
             return Err("world counter/size mismatch".into())
         }
         self.world=world;self.head=head;self.count=count;
+        self.recipient=recipient;
         self.offset+=bytes.len() as u64;
         Ok(())
     }
@@ -84,7 +90,7 @@ impl Journal{
         let mut data=Vec::new();file.read_to_end(&mut data).map_err(|e|e.to_string())?;
         if data.is_empty(){return Err("empty world journal".into())}
         let mut j=Self{home:home.to_owned(),world:World::empty(),
-                       head:ZERO.to_string(),count:0,offset:0};
+                       head:ZERO.to_string(),count:0,offset:0,recipient:ZERO.to_string()};
         j.ingest_suffix(&data)?;
         if j.world.nodes.is_empty() || j.count==0{return Err("missing valid genesis".into())}
         Ok(j)
@@ -120,6 +126,7 @@ impl Journal{
         }
         file.write_all(record.as_bytes()).map_err(|e|e.to_string())?;
         file.sync_all().map_err(|e|e.to_string())?;
+        if seq==1 || body.starts_with("F;"){self.recipient=new_head.clone();}
         self.world=candidate;self.head=new_head;self.count=seq;
         self.offset+=record.len() as u64;
         Ok(())
@@ -137,7 +144,7 @@ impl Journal{
         let end=original.iter().rposition(|&b|b==b'\n')
             .ok_or("no complete first event; refuse repair")?+1;
         let mut verification=Self{home:home.to_owned(),world:World::empty(),
-                    head:ZERO.to_string(),count:0,offset:0};
+                    head:ZERO.to_string(),count:0,offset:0,recipient:ZERO.to_string()};
         verification.ingest_suffix(&original[..end])?;
         if verification.world.nodes.is_empty(){return Err("invalid genesis".into())}
         let nanos=SystemTime::now().duration_since(UNIX_EPOCH)
@@ -164,6 +171,9 @@ impl Journal{
     /// Stable recipient identifier derived from the first, validated genesis
     /// journal record. This is a public world discriminator, NOT an identity
     /// secret or guarantee that the world was created by a particular entity.
+    /// Recipient identity changes only at a deliberate, journaled G3 fork.
+    /// It is not a secret and cannot distinguish unannounced file clones.
+    pub fn recipient_id(&self)->String{self.recipient.clone()}
     pub fn genesis_head(&self)->Result<String,String>{
         let raw=fs::read(self.home.join("events.rw0")).map_err(|e|e.to_string())?;
         let line=raw.split(|b|*b==b'\n').next().ok_or("missing genesis line")?;
@@ -184,6 +194,7 @@ impl Journal{
     pub fn checked_replay(&self)->Result<(),String>{
         let recovered=Self::open(&self.home)?;
         if recovered.head!=self.head||recovered.count!=self.count||
+            recovered.recipient!=self.recipient||
             recovered.world.summary()!=self.world.summary(){
                 return Err("replayed world differs from current process".into())
             }
@@ -268,6 +279,20 @@ fs::remove_dir_all(d).unwrap();
  fs::remove_dir_all(d).unwrap();
 }
 
+#[test]fn explicit_fork_changes_recipient_without_changing_ancestry(){
+ let d=temp();let _lock=writer(&d).unwrap();
+ let mut j=Journal::new(&d,&World::initial_record_v3(&[1,2,3,4])).unwrap();
+ let origin=j.genesis_head().unwrap();
+ assert_eq!(j.recipient_id(),origin);
+ j.append("T").unwrap();assert_eq!(j.recipient_id(),origin);
+ j.append("F;0123456789abcdef0123456789abcdef").unwrap();
+ let forked=j.recipient_id();assert_ne!(forked,origin);
+ assert_eq!(j.genesis_head().unwrap(),origin);
+ j.append("T").unwrap();assert_eq!(j.recipient_id(),forked);
+ j.checked_replay().unwrap();
+ assert_eq!(Journal::open(&d).unwrap().recipient_id(),forked);
+ fs::remove_dir_all(d).unwrap();
+}
 #[test]fn world_binding_survives_future_events_and_rejects_genesis_tampering(){
  let d=temp();let _lock=writer(&d).unwrap();
  let mut j=Journal::new(&d,&World::initial_record_v3(&[7,8,9,10])).unwrap();
