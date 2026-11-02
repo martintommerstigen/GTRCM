@@ -3,3 +3,4 @@
 pub mod hash;
 pub mod journal;
 pub mod world;
+pub mod skin;
