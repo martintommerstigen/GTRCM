@@ -118,7 +118,7 @@ pub fn serve(home:&Path,ip:&str,port:u16,keyfile:&Path,
 use super::*;
 #[test]fn official_hmac_vector(){
  let bytes=[0x0bu8;20];
- assert_eq!(hmac(&bytes,b"Hi There"),"b0344c61d8db38535ca8afceaf0bf12b884dc6c916cf9359e3f0f8e32cff7");
+ assert_eq!(hmac(&bytes,b"Hi There"),"b0344c61d8db38535ca8afceaf0bf12b881dc200c9833da726e9376c2e32cff7");
 }
 #[test]fn no_public_bind(){assert!(parse_ipv4("0.0.0.0").is_err());assert!(parse_ipv4("8.8.8.8").is_err());
  assert!(parse_ipv4("192.168.68.58").is_ok());}
