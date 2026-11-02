@@ -1,5 +1,6 @@
 use rustworld_zero::journal::{writer,Journal};
 use rustworld_zero::world::World;
+use rustworld_zero::skin;
 use std::{env,fs::File,io::Read,path::PathBuf,thread,time::Duration};
 
 fn err(x:&str)->!{eprintln!("RustWorld Zero refused: {x}");std::process::exit(2);}
@@ -55,6 +56,19 @@ fn real_main()->Result<(),String>{
             let _writer=writer(&home)?;let mut j=Journal::open(&home)?;
             j.append(&event)?;
             println!("{}",j.world.summary());
+        }
+        "listen"=>{
+            if argv.len()!=6{return Err("listen HOME PRIVATE_IP PORT KEYFILE SECONDS".into())}
+            let port=argv[3].parse::<u16>().map_err(|_|"bad port")?;
+            let secs=usize_param(&argv[5],180)?;
+            skin::serve(&home,&argv[2],port,&PathBuf::from(&argv[4]),secs as u64,32)?;
+        }
+        "send"=>{
+            if argv.len()!=10{return Err("send HOME PRIVATE_IP PORT KEYFILE SOURCE TARGET CHANNEL VALUE NONCE".into())}
+            let port=argv[3].parse::<u16>().map_err(|_|"bad port")?;
+            let value=argv[8].parse::<i32>().map_err(|_|"bad value")?;
+            println!("{}",skin::client(&argv[2],port,&PathBuf::from(&argv[4]),
+                &argv[5],&argv[6],&argv[7],value,&argv[9])?);
         }
         "run"=>{
             if argv.len()!=4{return Err("run HOME ITERATIONS INTERVAL_MS".into())}
