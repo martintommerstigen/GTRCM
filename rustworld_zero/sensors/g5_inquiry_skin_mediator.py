@@ -34,6 +34,27 @@ def mediate(exe,world,witness,inbox,key,decision):
     pending=inbox/"pending"
     if pending.exists() and any(pending.iterdir()):
         raise ValueError("pending Skin packet: no second message before ingestion")
+    if decision=="deny":
+        # An explicit refusal must work even when there is NO sensor.
+        # It cannot learn a Kp value or claim to have observed one.
+        info=command(exe,"identity",world)
+        fields=dict(line.split("=",1) for line in info.splitlines() if "=" in line)
+        recipient=fields.get("RW0_EFFECTIVE_RECIPIENT_ID")
+        if not recipient or len(recipient)!=64:
+            raise ValueError("cannot bind denial to a verified local recipient")
+        nonce=f"deny_{'0'*24}_{idx:03d}_{cycle}"
+        result=command(exe,"queue",inbox,key,recipient,"unverified",
+                       "spire_1","kp_decline",0,nonce)
+        if not result.startswith("SPOOLED_UNTRUSTED"):
+            raise RuntimeError("SKIN denial was not queued as untrusted")
+        return {"stage":"SKIN_RESPONSE_ONLY","decision":"deny",
+                "observed_kp_change":None,"source_sha256":None,
+                "source_access_required":False,
+                "expected_index":idx,"inquiry_cycle":cycle,
+                "recipient":recipient,"nonce":nonce,
+                "core_writes":0,"physical_field_authority":False}
+    if witness is None:
+        raise ValueError("granting an observation requires a source witness")
     # The verifier prints its own human audit line; keep the Skin reply a single JSON object.
     with redirect_stdout(io.StringIO()):
         receipt,changes=verified_changes(exe,world,witness)
@@ -68,7 +89,7 @@ def main():
     parser=argparse.ArgumentParser()
     parser.add_argument("--exe",type=Path,required=True)
     parser.add_argument("--world",type=Path,required=True)
-    parser.add_argument("--witness",type=Path,required=True)
+    parser.add_argument("--witness",type=Path)
     parser.add_argument("--inbox",type=Path,required=True)
     parser.add_argument("--keyfile",type=Path,required=True)
     parser.add_argument("--decision",choices=("allow","deny"),required=True)
