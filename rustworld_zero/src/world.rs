@@ -105,6 +105,19 @@ impl World {
                 if self.nodes.is_empty(){return Err("missing world".into())}
                 self.advance();
             }
+            ["F",marker]=>{
+                // Core-only operation: identity is a continuation lineage,
+                // not a synonym for the byte-for-byte common genesis.
+                // The Journal recipient ID will become the hash of this F
+                // EVENT INCLUDING the previous history commitment.
+                if self.nodes.is_empty() || self.policy_version!=3{
+                    return Err("explicit fork requires an existing G3 world".into())
+                }
+                if marker.len()!=32 || !marker.bytes().all(|b|b.is_ascii_digit()||(b'a'..=b'f').contains(&b)){
+                    return Err("fork marker must be 128 random bits in lowercase hex".into())
+                }
+                self.last_outcomes=vec!["EXPLICIT_LINEAGE_BRANCH_NOT_PHYSICAL_BIRTH".into()];
+            }
             ["W",target,mode]=>{
                 if self.nodes.is_empty(){return Err("missing world".into())}
                 let n=self.nodes.iter_mut().find(|n|n.label==*target)
@@ -541,6 +554,17 @@ fn world()->World{
  assert_eq!(w.policy_version,version);
  assert_eq!(w.region_resources,resources);
  assert_eq!(w.summary(),before);
+}
+#[test]fn g3_branch_is_explicit_event_without_free_resource(){
+ let mut a=World::empty();a.apply(&World::initial_record_v3(&[1,2,3,4])).unwrap();
+ let before=a.total_energy_v3();let prior_nodes=a.nodes.len();
+ a.apply("F;0123456789abcdef0123456789abcdef").unwrap();
+ assert_eq!(a.total_energy_v3(),before);
+ assert_eq!(a.nodes.len(),prior_nodes);
+ assert_eq!(a.event_index,2);
+ assert!(a.apply("F;notvalid").is_err());
+ let mut v2=World::empty();v2.apply(&World::initial_record_v2(&[1,2,3,4])).unwrap();
+ assert!(v2.apply("F;0123456789abcdef0123456789abcdef").is_err());
 }
 #[test]fn record_format_refuses_payload(){
  assert!(World::offer_record("x;w","spire_1","geomagnetic",1,"n").is_err());
