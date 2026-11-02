@@ -1,7 +1,7 @@
 //! RustWorld Zero: an event-constituted world, not a model of pre-existing things.
 //! Rules are explicit experimental choices, NOT derived fundamental laws.
 //! A stable node ID is a handle for provenance, NOT a soul, credential or ontology.
-use crate::hash::{hash,hex};
+use crate::hash::hash;
 use std::collections::BTreeSet;
 
 pub const REGIONS:[&str;6]=["ocean","shore","forest","mountain","river","marsh"];
@@ -28,17 +28,20 @@ pub struct Offer{pub source:String,pub target:String,pub channel:String,
                  pub amount:i32,pub nonce:String}
 #[derive(Clone,Debug)]
 pub struct World{
-    pub event_index:u64,pub cycles:u64,pub nodes:Vec<Node>,
+    pub policy_version:u32,pub event_index:u64,pub cycles:u64,pub nodes:Vec<Node>,
     pub pending:Vec<Offer>,pub used_nonces:BTreeSet<String>,
     pub external_field:i32,pub probes:u64,pub births:u64,
     pub last_outcomes:Vec<String>,
 }
 impl World {
-    pub fn empty()->Self{Self{event_index:0,cycles:0,nodes:vec![],pending:vec![],
+    pub fn empty()->Self{Self{policy_version:0,event_index:0,cycles:0,nodes:vec![],pending:vec![],
         used_nonces:BTreeSet::new(),external_field:0,probes:0,births:0,
         last_outcomes:vec![]}}
     pub fn initial_record(ids:&[u128;4])->String{
         format!("G;{};{};{};{}",ids[0],ids[1],ids[2],ids[3])
+    }
+    pub fn initial_record_v2(ids:&[u128;4])->String{
+        format!("G2;{};{};{};{}",ids[0],ids[1],ids[2],ids[3])
     }
     pub fn offer_record(source:&str,target:&str,channel:&str,amount:i32,nonce:&str)->Result<String,String>{
         for s in [source,target,channel,nonce]{if !safe_token(s){return Err("unsafe field token".into())}}
@@ -53,7 +56,8 @@ impl World {
         if body.len()>320||body.contains('\n'){return Err("oversized event".into())}
         let v:Vec<&str>=body.split(';').collect();
         match v.as_slice(){
-            ["G",a,b,c,d]=>{
+            ["G",a,b,c,d] | ["G2",a,b,c,d]=>{
+                self.policy_version=if v[0]=="G2"{2}else{1};
                 if self.event_index!=0||!self.nodes.is_empty(){return Err("second genesis denied".into())}
                 let ids=[uid(a)?,uid(b)?,uid(c)?,uid(d)?];
                 if ids.iter().any(|x|*x==0)||ids.iter().collect::<BTreeSet<_>>().len()!=4{
@@ -139,6 +143,35 @@ impl World {
            +(node.curiosity-500)/10
     }
     fn advance(&mut self){
+        if self.policy_version==2{self.advance_v2()}else{self.advance_v1()}
+    }
+    fn advance_v2(&mut self){
+        // A new explicit law version. Prior G events always keep v1 rules.
+        // Trust can now respond to suitable relational experiences even before
+        // any mentorship is accepted; without this v1 had a trust deadlock.
+        for n in self.nodes.iter_mut().filter(|n|!n.mature){
+            let shelter=SHELTER[n.region];
+            n.trust=clamp(n.trust+((shelter-300)/25).clamp(-8,15));
+        }
+        self.advance_v1();
+        // Explore from retained asymmetry: fewest encounters first, then
+        // locally valued expected shelter. Never require a persistent label
+        // to count an encounter; node IDs here are only accounting handles.
+        for i in 0..self.nodes.len(){
+            if self.nodes[i].mature||self.nodes[i].senses<2
+               ||self.cycles%3 != i as u64%3||self.nodes[i].energy<250{continue}
+            let choice=(0..REGIONS.len()).min_by_key(|&r|{
+                (self.nodes[i].visits[r],-(SHELTER[r]+self.nodes[i].memory[r]/5))
+            }).unwrap();
+            if choice!=self.nodes[i].region{
+                self.nodes[i].region=choice;
+                self.nodes[i].energy=clamp(self.nodes[i].energy-22);
+                self.last_outcomes.push(format!("CONTEXT_EXPLORATION:{}:{}",
+                    self.nodes[i].label,REGIONS[choice]));
+            }
+        }
+    }
+    fn advance_v1(&mut self){
         self.cycles+=1;
         self.last_outcomes.clear();
         self.sensor_response();
@@ -214,8 +247,8 @@ impl World {
         }
     }
     pub fn summary(&self)->String{
-        let mut s=format!("RustWorld ZERO :: events={} local_cycles={} nodes={} births={} probes={} geomagnetic_offset={}\n",
-            self.event_index,self.cycles,self.nodes.len(),self.births,self.probes,self.external_field);
+        let mut s=format!("RustWorld ZERO :: policy={} events={} local_cycles={} nodes={} births={} probes={} geomagnetic_offset={}\n",
+            self.policy_version,self.event_index,self.cycles,self.nodes.len(),self.births,self.probes,self.external_field);
         for n in &self.nodes {
             s.push_str(&format!("{} id={} {} place={} energy={} coherence={} trust={} experiences={} accepted={} refused={}\n",
                 n.label,n.id,if n.mature{"mentor"}else{"learner"},
@@ -260,6 +293,20 @@ fn world()->World{
  a.apply("T").unwrap();b.apply("T").unwrap();
  assert_ne!(a.external_field,b.external_field);
  assert_ne!(a.nodes[2].accepts,b.nodes[2].accepts);
+}
+#[test]fn v2_allows_mentoring_and_differentiated_continent(){
+ let mut w=World::empty();w.apply(&World::initial_record_v2(&[1,2,3,4])).unwrap();
+ assert_eq!(w.policy_version,2);
+ for _ in 0..26{w.apply("T").unwrap();}
+ assert!(w.nodes.iter().filter(|n|!n.mature).any(|n|n.accepts>0));
+ assert!(w.nodes.iter().filter(|n|!n.mature).any(|n|n.visits.iter().filter(|&&v|v>0).count()>2));
+}
+#[test]fn v1_historical_policy_is_unchanged(){
+ let mut w=world();for _ in 0..25{w.apply("T").unwrap();}
+ assert_eq!(w.policy_version,1);
+ assert_eq!(w.nodes[2].accepts,0);
+ assert_eq!(w.nodes[2].declines,6);
+ assert_eq!(w.nodes.len(),6);
 }
 #[test]fn record_format_refuses_payload(){
  assert!(World::offer_record("x;w","spire_1","geomagnetic",1,"n").is_err());
