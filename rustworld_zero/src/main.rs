@@ -81,7 +81,12 @@ fn real_main()->Result<(),String>{
         "offer"=>{
             if argv.len()!=7{return Err("offer HOME SOURCE TARGET CHANNEL AMOUNT NONCE".into())}
             let amount=argv[5].parse::<i32>().map_err(|_|"bad amount")?;
-            let event=World::offer_record(&argv[2],&argv[3],&argv[4],amount,&argv[6])?;
+            // CLI self-reported physical sources are NOT attestations.
+            // A future verified sensor path must have its own authority.
+            if argv[2]!="unverified" {
+                return Err("direct CLI source claim is unverified: use 'unverified', never 'noaa' as authority".into())
+            }
+            let event=World::offer_record("unverified",&argv[3],&argv[4],amount,&argv[6])?;
             let _writer=writer(&home)?;let mut j=Journal::open(&home)?;
             j.append(&event)?;
             println!("OFFER recorded without direct authority over Core. event={} hash={}",j.count,j.head);
