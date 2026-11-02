@@ -9,6 +9,8 @@ import argparse
 import json
 from pathlib import Path
 import subprocess
+from contextlib import redirect_stdout
+import io
 from noaa_g4_skin_proposals import verified_changes
 
 def command(*args):
@@ -32,7 +34,9 @@ def mediate(exe,world,witness,inbox,key,decision):
     pending=inbox/"pending"
     if pending.exists() and any(pending.iterdir()):
         raise ValueError("pending Skin packet: no second message before ingestion")
-    receipt,changes=verified_changes(exe,world,witness)
+    # The verifier prints its own human audit line; keep the Skin reply a single JSON object.
+    with redirect_stdout(io.StringIO()):
+        receipt,changes=verified_changes(exe,world,witness)
     source="kp_"+receipt["data_sha256"][:24]
     expected=state.get("core_inquiry_stream")
     if expected and expected!=source:
