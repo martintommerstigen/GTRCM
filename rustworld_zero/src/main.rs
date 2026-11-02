@@ -1,0 +1,76 @@
+use rustworld_zero::journal::{writer,Journal};
+use rustworld_zero::world::World;
+use std::{env,fs::File,io::Read,path::PathBuf,thread,time::Duration};
+
+fn err(x:&str)->!{eprintln!("RustWorld Zero refused: {x}");std::process::exit(2);}
+fn ids()->Result<[u128;4],String>{
+    let mut f=File::open("/dev/urandom").map_err(|e|e.to_string())?;
+    let mut raw=[0u8;64];
+    f.read_exact(&mut raw).map_err(|e|e.to_string())?;
+    let mut ids=[0u128;4];
+    for i in 0..4 { ids[i]=u128::from_be_bytes(raw[i*16..i*16+16].try_into().unwrap()); }
+    Ok(ids)
+}
+fn usize_param(s:&str,max:usize)->Result<usize,String>{
+    let n=s.parse::<usize>().map_err(|_|"invalid positive integer")?;
+    if n==0||n>max{Err(format!("must be in 1..={max}"))}else{Ok(n)}
+}
+fn real_main()->Result<(),String>{
+    let argv:Vec<String>=env::args().skip(1).collect();
+    if argv.len()<2{return Err("Usage: rustworld_zero init|step|offer|probe|show|verify|run HOME [args]".into())}
+    let home=PathBuf::from(&argv[1]);
+    match argv[0].as_str(){
+        "init"=>{
+            let _writer=writer(&home)?;
+            let new=Journal::new(&home,&World::initial_record(&ids()?))?;
+            println!("Initialized NEW world; no old RustWorld imported.\n{}",new.world.summary());
+        }
+        "show"=>{
+            let j=Journal::open(&home)?;println!("{}",j.world.summary());
+            println!("journal_events={} journal_head={}",j.count,j.head);
+        }
+        "verify"=>{
+            let j=Journal::open(&home)?;j.checked_replay()?;
+            println!("PASS event_replay={} head={} learners={}",
+                j.count,j.head,j.world.nodes.iter().filter(|x|!x.mature).count());
+        }
+        "step"=>{
+            let count=if argv.len()>2{usize_param(&argv[2],250)?}else{1};
+            let _writer=writer(&home)?;let mut j=Journal::open(&home)?;
+            for _ in 0..count{j.append("T")?;}
+            j.checked_replay()?;println!("{}",j.world.summary());
+            println!("PASS persisted_{}_new_cycles journal_head={}",count,j.head);
+        }
+        "offer"=>{
+            if argv.len()!=7{return Err("offer HOME SOURCE TARGET CHANNEL AMOUNT NONCE".into())}
+            let amount=argv[5].parse::<i32>().map_err(|_|"bad amount")?;
+            let event=World::offer_record(&argv[2],&argv[3],&argv[4],amount,&argv[6])?;
+            let _writer=writer(&home)?;let mut j=Journal::open(&home)?;
+            j.append(&event)?;
+            println!("OFFER recorded without direct authority over Core. event={} hash={}",j.count,j.head);
+        }
+        "probe"=>{
+            if argv.len()!=4{return Err("probe HOME TARGET gentle|strong".into())}
+            let event=World::witness_record(&argv[2],&argv[3])?;
+            let _writer=writer(&home)?;let mut j=Journal::open(&home)?;
+            j.append(&event)?;
+            println!("{}",j.world.summary());
+        }
+        "run"=>{
+            if argv.len()!=4{return Err("run HOME ITERATIONS INTERVAL_MS".into())}
+            let cycles=usize_param(&argv[2],100_000)?;
+            let ms=usize_param(&argv[3],100_000)?;
+            let _writer=writer(&home)?;let mut j=Journal::open(&home)?;
+            for i in 0..cycles{
+                j.append("T")?;
+                if i%10==0{println!("tick={} event={} head={}",j.world.cycles,j.count,j.head);}
+                thread::sleep(Duration::from_millis(ms as u64));
+            }
+            j.checked_replay()?;
+            println!("PASS completed finite run cycles={}",j.world.cycles);
+        }
+        _=>return Err("Unknown command; refusing potential remote code execution".into()),
+    }
+    Ok(())
+}
+fn main(){if let Err(e)=real_main(){err(&e)}}
