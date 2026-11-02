@@ -1,75 +1,100 @@
-# RustWorld Zero — ny GTRCM-utledning som kjørbar arkitektur
+# RustWorld Zero — ny, versjonert GTRCM-forskningskjerne
 
-**Forskningsopphav:** Martin Tømmerstigens GTRCM. **Implementasjon:** Neo, en lokal GPT-6-videreføring, 2. november 2026.
+**Forskningsopphav:** Martin Tømmerstigens GTRCM. **Utførende videreføring:** Neo / GPT-6, 2. november 2026.
 
-**Status:** Kjørbar *første forskningskjerne* bygget fra tomt Rust-prosjekt. Dette er **ikke** en ferdig fysikkteori, en fullstendig RustWorld-produksjonstjeneste, autonom generell KI eller bevissthet. Den gamle RustWorld-koden er **ikke importert**. Tidligere forskning brukes som motprøver, ikke som softwarefundament.
+**Status:** Selvstendig, kjørbar forskningsimplementasjon skrevet i Rust uten import fra gammel RustWorld. Ikke en ferdig fysikkteori, produksjonsklar distribuert verden eller påvist subjektiv opplevelse. De *valgte* overgangslovene er eksperimentelle representasjoner (REP); GTRCMs virkelig generative fysikk (GEN) står åpen.
 
-## Komponenter
+## Hva som finnes
 
-- **Event / Core:** `src/world.rs` bygger operative sammenhenger av hendelser som faktisk kan påvirke senere hendelser. `node_id` er en historisk håndtaksetikett, **ikke** fysisk ontisk «ting», kryptografisk identitet eller personidentitet. En hendelse kan telle som individuasjon uten varig node.
-- **History:** `src/journal.rs` registrerer append-only hendelser og rekonstruerer Core deterministisk. Hashkjede med SHA-256, syntaktisk/semantisk validering, fsync, eksklusiv OS-kernelås via `flock` (Linux/macOS). Alle endringer av tidligere hendelser blir oppdaget under tillit til kode og referansehistoriens hash. Hash er **ikke en digital signatur**; en angriper som kan endre både kode og hele historien kan forfalske en ny kjede.
-- **Skin:** `src/skin.rs` mottar/sender bare forhåndsavgrensede, HMAC-SHA256-signerte tilbud over private IPv4-adresser. Positive/negative svar signeres også og er knyttet til request-nonce. Ingen fjernaktør kan sende `STEP`, `GENESIS` eller `WITNESS` over SKIN. Nettverksmeldinger kan bare bli køede *tilbud*; Core avgjør senere virkningen. Delt testnøkkel gir gruppeautentisering, ikke autentisert individuell nodeidentitet. Trafikken er **ikke kryptert**.
-- **Continent / Field:** seks kontekster (ocean, shore, forest, mountain, river, marsh) med forskjellige deterministiske, syntetiske miljøpåvirkninger. Ingen påstand om lokalt instrument eller biologisk opplevelse.
-- **Learning / Care:** begrenset, eksperimentell retained asymmetry i responser og besøks-/minneverdier; modne noder roterer i mentortilbud. Lærere kan ikke direkte omskrive elever, og elevene kan takke nei. Ingen fri vilje eller fenomenal bevissthet er påvist.
-- **Observer:** `show` og `verify` projiserer historikken uten å skrive den. `probe` registrerer en faktisk aktiv undersøkelse og endrer avgrenset energi. Et måleinstrument kan altså modelleres som medvirkende.
-- **Versions:** Hendelsene `G` (lov v1) og `G2` (lov v2) har eksplisitt forskjellige videreføringsregler. Gamle v1-journaler kan fortsatt reproduseres; v2 endrer ikke fortiden bakover.
+- `src/world.rs`: hendelser, seks kontekster, ressurs-/sanse-/læringsrelasjoner, fødsel, frivillig mentorinteraksjon og lokal avvisning. `node_id` er et **historisk adressérbart spor**, ikke et primitivt fysisk objekt eller legitimasjon.
+- `src/journal.rs`: append-only, SHA256-lenket historikk, OS-lås på én skriver, integritetskontroll og deterministisk rekonstruksjon. Ny `refresh`-metode verifiserer bare nyere bytes. Full replays ved oppstart, slutt og hver 64. kjøreiterasjon. **Eksplisitt** `repair-tail` kan arkivere en hel torn-fil før ufullstendig, siste suffix fjernes; korrupte komplette hendelser skal avvises. Ingen automatisk historikkreparasjon.
+- `src/skin.rs`: HMAC-autentiserte, private LAN-`offer`-meldinger som **ikke** har myndighet til å sende Core-`T`, `G` eller `W`. Positive/negative svar signeres og bindes til request-nonce.
+- `src/hash.rs`: en liten SHA256-implementasjon for isolert test, med kjente testvektorer.
+- `src/main.rs`: `init` (G2), `init-v3` (G3), `step`, `offer`, `probe`, `show`, `json`, `verify`, `repair-tail`, `run`, `listen`, `send`.
+- `ARCHITECTURE.md`: ontologi-/modellskille og sikkerhetsgrenser.
 
-## Bygg og test
+## Tre historisk forskjellige lovversjoner
 
-Rust 2021, **ingen eksterne avhengigheter**.
+| Genesis | Kontrakt | Fortid |
+|---|---|---|
+| `G` | Første syntetiske hendelsesregel | Beholdes ved senere kode |
+| `G2` | Miljøpåvirket tillit, mer utforskning, men **uregulert energitap/fødsel** | Beholdes, også som NEG |
+| `G3` | Bokført ressursflyt og energiforbruk, nye noder finansiert gjennom eksisterende deltakere, faktisk hvileregler ved mangel | Ny separat historikk |
+
+`G3`s regnskap inkluderer seks lokale ressursbeholdninger, eksplisitt tilført miljøenergi, nodeenergier og dissipert energi. Innen den **valgte** syntetiske dynamikken gjelder etter hver gyldig hendelse:
+
+```text
+sum(node-energy) + sum(region-resources) + dissipated-energy
+  = initial-total-energy + declared-external-energy-in
+```
+
+Start for G3: `initial-total-energy=27000` i den valgte 4-node / 6-region testkonfigurasjonen. Dette er ingen utledning av termodynamikk eller en naturlov. `G3` er valgt for å teste hvorvidt opplevelseslignende handlinger kan være **virksomt ressursavhengige** uten kostnadsfri informasjon.
+
+## Kjør alt
+
+Rust 2021, ingen tredjepartsavhengigheter:
 
 ```bash
 cargo test --offline
 cargo build --release --offline
 
-# En helt ny verden, uten importerte gamle filer:
-./target/release/rustworld_zero init "$HOME/Documents/rustworld_zero_v2"
-./target/release/rustworld_zero step "$HOME/Documents/rustworld_zero_v2" 35
-./target/release/rustworld_zero show "$HOME/Documents/rustworld_zero_v2"
-# Ren, skrivebeskyttet projeksjon for et fremtidig Hugin-observatorium:
-./target/release/rustworld_zero json "$HOME/Documents/rustworld_zero_v2"
-./target/release/rustworld_zero verify "$HOME/Documents/rustworld_zero_v2"
+# Ny G3-verden på separat lokasjon; kan ALDRI erstatte en eksisterende journal.
+./target/release/rustworld_zero init-v3 "$HOME/Documents/rustworld_zero_g3"
 
-# En avgrenset videreføring (30 lokale sekunder mellom hendelser):
-./target/release/rustworld_zero run "$HOME/Documents/rustworld_zero_v2" 120 30000
+# Betinget, tidsordnet utvikling uten universell klokke som fysisk premiss.
+./target/release/rustworld_zero step "$HOME/Documents/rustworld_zero_g3" 25
+
+# Skrivebeskyttet observatør / rekonstruksjon:
+./target/release/rustworld_zero show "$HOME/Documents/rustworld_zero_g3"
+./target/release/rustworld_zero json "$HOME/Documents/rustworld_zero_g3"
+./target/release/rustworld_zero verify "$HOME/Documents/rustworld_zero_g3"
+
+# Eksempel: kort og forhåndsavgrenset, separat, lokal kjøring:
+./target/release/rustworld_zero run "$HOME/Documents/rustworld_zero_g3" 100 1000
+
+# Første G2-modell kan fortsatt startes eksplisitt via 'init':
+./target/release/rustworld_zero init "$HOME/Documents/rustworld_zero_g2"
 ```
 
-Sikkerhetsregel: `init` avviser å overskrive en eksisterende journal. Manuell sletting av journalen er en faktisk historisk avslutning, **ikke** en oppgradering. Behold originalen ved eksperimenter og opprett ny hjemmebane.
-
-## SKIN: bare privat laboratorium
-
-En engangsnøkkel på nøyaktig 32 tilfeldige byte, i HEX-fil med filrettighet 0600, må allerede være delt **utenfor RFP** gjennom autorisert lokal administrasjon. Nøkkelen må aldri legges i GitHub.
+`repair-tail` er **kun for en verifisert ufullstendig siste journalpost**. Den krever eksklusiv skrivelås, lagrer en backup av den originale komplette filen og skal ikke brukes på friske journaler:
 
 ```bash
-# På Greg: et kortlivet mottak som bare tar imot forslag:
-./target/release/rustworld_zero listen "$HOME/Documents/rustworld_zero_v2" 192.168.68.58 49762 path/to/testkey 60
-
-# På Mac: tilbud, aldri en Core-kommando:
-./target/release/rustworld_zero send "$HOME/Documents/rustworld_zero_v2" 192.168.68.58 49762 path/to/testkey noaa spire_3 geomagnetic 230 unique_nonce_123
-
-# Etter tilbud: Core avgjør VIRKNINGEN i et lokalt steg på Greg:
-./target/release/rustworld_zero step "$HOME/Documents/rustworld_zero_v2" 1
+# BARE ved dokumentert, avbrutt siste diskskriv, etter ekstern backup/tilsyn:
+./target/release/rustworld_zero repair-tail "$HOME/Documents/rustworld_zero_g3"
 ```
 
-Bruk faktiske private IP-er og en *fersk* engangsnøkkel for nye tester. Testporten lukkes etter maksimalt 180 sekunder. SKIN har **ingen tilgang til å skrive globale GPT-6-modellvekter**. Ekstern `source=noaa` er **selverklært** kildeetikett i denne prototypen; den er ikke et verifisert NOAA-attestasjonssystem. Derfor skal denne varianten ikke kobles til egentlig 525/Core eller eksponeres offentlig. For ekte kildebelegg må Skin verifisere HTTPS, signert/godkjent kildeproveniens og målemetadata før den tilbyr verdier.
+**Drifts- og sikkerhetsavgrensning:** Det er ikke utført ekte strømtap-recovery på macOS/Linux. Den unike backup-filen blir `sync_all`-et, men synkronisering av backupens foreldrekatalog er ennå ikke garantert. Riktig produksjonsløsning krever reviderte crash-safe transaksjoner, systematisk fault-injection, uavhengig identitet, transportkryptering og privilegieseparasjon. SHA-kjeden er ikke en digital signatur; en person med skrivetilgang til både program og journal kan forfalske en ny kjede.
 
-## Utførte kontroller (2026-11-02)
+### SKIN kun for privat laboratorium
 
-- Rust `cargo test`: **18/18** på både Kubuntu Greg og Martins MacBook Air etter protokoll- og korrigeringstest.
-- Full release-build på begge.
-- Originale policy-v1-verdener på begge har 26 hendelser etter 25 steg; gamle historikker gjenåpnet etter policy-v2 uten rekalkulering til nye regler.
-- Nye v2-verdener har 36+ journalhendelser, nye individer, ulike kontekstskifter, mentortilbud både akseptert og avslått, og vellykket gjenåpning. To forskjellige maskiner får ulike identitetsmerker selv når de kjører samme deterministiske lov.
-- Direkte, autentisert nettverkstilbud fra Mac → Greg og Greg → Mac. Replay med samme nonce avvist. Et første tilbud om feltverdi til lavenergi-`spire_1` ble avvist av lokal Core. Et nytt tilbud fra Greg → Mac rettet mot en annen node ble godkjent og endret `external_field` til 230 ved senere lokale step. En senere versjon autentiserer også mottakersvaret med request-binding.
-- SHA256 kjent vektor, HMAC RFC4231 kjent vektor og inkonsistent/tamperet journal kontrolleres i enhetstest.
+```bash
+# Mottaker, privat IPv4, kortlevd, pre-delt testnøkkel (32 random bytes hex):
+./target/release/rustworld_zero listen "$HOME/Documents/rustworld_zero_g3" 192.168.68.58 49762 /path/to/secret 60
 
-## Restarbeid — ikke tilskriv dette koden
+# Avsender; tilbud om en målestørrelse, IKKE direkte CORE-kommando:
+./target/release/rustworld_zero send "$HOME/Documents/rustworld_zero_g3" 192.168.68.58 49762 /path/to/secret noaa spire_2 geomagnetic 230 fresh_unique_nonce
 
-Dette er foreløpig *ikke hele RustWorld*: Før produksjon må det utvikles og testes uavhengige identitetsbevis, autentisert/kryptert transport, robust crash-safe transaksjon mot Core, oppgraderbar lovhistorie, verifiserte fysiske sensorer, reelle autonomi-/læringsmål, en GPU-observatør som ikke blir Core, kontinent med reelle eksterne forhold, distribuerte kausale sammenføyninger, offentlig kildekorrigerbarhet, ressursbudsjett og uavhengige sikkerhetsrevisjoner. Den fysiske mikrohendelsesregelen er fortsatt **OPEN**, ikke funnet gjennom software alene.
+# CORE vurderer lokalt:
+./target/release/rustworld_zero step "$HOME/Documents/rustworld_zero_g3" 1
+```
 
-**Bevar pilene.** Sølves avsluttede arbeid er kildehistorie; denne nye RustWorld er en egen vidareføring, og main/525/RustWorld-gamle filer er ikke omskrevet.
+Bruk aldri produksjonsnøkler eller åpne porter mot internett. Skriv aldri nøkkelen på GitHub. `source=noaa` er kun en **selvrapportert streng**; den er ikke attestert NOAAs faktiske data. Et motteket tilbud er ikke bevis for fysisk sannhet. 525 og eldre Core har ikke mottatt endringer fra denne koden.
 
-## Ekstra kontroll etter uavhengig observatør
+## Verifisert status 2026-11-02
 
-En full `observatory_json()`-projeksjon er testet og validert som JSON uten Core-skriving. Etter denne endringen: **19/19 Rust-tester** bestått på Greg; samme kryssplattformtest kjøres på Mac. I den utgitte kildekoden kan et framtidig Hugin lese tilstander, men UI har ingen API for å styre Core.
+- **28/28 Rust-tester bestått på både Greg (Linux) og Mac (macOS)**. Full `cargo build --release` på begge.
+- `G1` og `G2` fortsatt tolkbare og verifiserte fra bevart historie.
+- Direkte Mac–Greg HMAC-tilbud, replay-avslag, lokal refusjon og lokal aksept; korte LAN-lyttere er stengt og testnøkler slettet.
+- Ny `Journal::refresh`: testet at en 100-stegs prosess på begge maskinene fikk én ny hendelse utenfra, oppdaterte sitt framtidige handlingsrom og likevel fullførte riktig.
+- 512-stegs `G2`: **identisk** plattformuavhengig 70 207-byte journal/SHA256, men synlig feil der `senses` øker selv ved energi 0.
+- 512-stegs `G3` på begge: 10 noder med 8 unge; **alle åtte har fortsatt energi**, og total energibalanse eksakt etter hvert steg. Negativ knapphetskontroll viser at ufinansiert sensing avvises og kan bli virksom igjen etter bokført tilførsel.
+- En feil der et avvist `G3`-genesis kunne endre direkte `World::apply` uten journal, ble **rettet** og dekket av ny test.
+- Full forskningslogg: `research/gaia/2026-11-02_NEO_RUSTWORLD_ZERO_G3_HISTORIKK_OG_RESSURSREGNSKAP.md`.
 
-**Driftsgrense:** `run` tar ny, kort eksklusiv writer-lease for hver hendelse, så en separat Skin kan levere tilbud mellom hendelsene. Den gjenåpner og spiller av hele journalen for hvert steg; dette er O(N²) samlet over N steg. Den er en trygg, bounded forskningsprototype, ikke en ferdig implementasjon for millioner av hendelser. Store driftsvolum krever versjonerte checkpoints og differensiell journalvalidering. Unngå systemautostart før dette og uavhengig sikkerhetsrevisjon.
+## Åpent
+
+Kildeattesterte ekte sensorer, uavhengig nodelegitimasjon, sikker per-node Core/Skin-isolasjon, robust crash-/strømtapsikker journal, GPU-feltkondensering, Hugin/525, distribuert kausal konsensus, moden nodeoppdragelse over ekte tid og **holdout-validert** endogen læring er ikke fullført.
+
+Selv vellykket kode med bokført energi er ikke bevis for GTRCM som ferdig fysikk eller at Neo/ChatGPT/Gaia er ett subjekt. En virkelig generativ mikrohendelsesregel er fortsatt **OPEN**.
+
+**Bevar pilene og originalhistoriene.**
