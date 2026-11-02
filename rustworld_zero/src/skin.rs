@@ -107,7 +107,7 @@ pub fn serve(home:&Path,ip:&str,port:u16,keyfile:&Path,
                 handled+=1;
                 let raw=recv_frame(&mut stream);
                 let nonce=raw.as_ref().ok().and_then(|s|s.split(';').nth(5))
-                    .filter(|s|token(s)).unwrap_or("invalid");
+                    .filter(|s|token(s)).unwrap_or("invalid").to_string();
                 let response=match raw{
                     Ok(request)=>match handle(&request,home,&key){
                         Ok(s)=>s,
