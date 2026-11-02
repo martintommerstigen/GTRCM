@@ -1,0 +1,30 @@
+{
+  "status": "R48 exact DER/NEG, two different full first-order CFS EL solutions in trace1 sector and same internal apparatus atom; higher-order physical-response selection remains open",
+  "mathematical_prior_art": "Hesse SIC, MUB and complex projective 2-designs already established; no originality for their existence.",
+  "different_state_measures": "A 12 MUB support atoms vs B 9 SIC plus 12 rotated MUB atoms; cannot be same measure or unitary re-description due distinct positive support cardinalities.",
+  "invariant_and_operational_values": {
+    "uniform_MUB_states": 12,
+    "Hesse_SIC_states": 9,
+    "rotated_MUB_states": 12,
+    "B_mixture_atoms": 21,
+    "shared_apparatus_projector": "P0=diag(1,0,0)",
+    "shared_apparatus_mass": "1/12",
+    "both_global_sector_actions": "1/12",
+    "both_boundedness_T": "1/6",
+    "both_full_trace1_EL_conditions": "ell(X)-S0=(b+b²)/12",
+    "source_only_Q1_equal": true,
+    "source_only_Q2_equal": true,
+    "source_only_same_recipe_third_P0_probability_A": "1/33",
+    "source_only_same_recipe_third_P0_probability_B": "13033/375000",
+    "B_minus_A": "6121/1375000",
+    "independent_draws_all_k_same": true
+  },
+  "physical_provenance_condition": "Measure +++ along fixed P0 in three fresh quantum systems all prepared from ONE retained source recipe. The source recipe must be physically retained; no cloning of unknown quantum states.",
+  "fundamental_selection_no_go": "One causal action minimum, strict global positive rank1 2-design condition, complete CFS first-order EL constraints against all trace1 indefinite operator insertions and identical internal P0 atom do NOT select third-order realized source response.",
+  "limits": [
+    "The comparison requires a chosen, physically repeatable quantum recipe and Born projection.",
+    "No actual experiment or CFS full dynamical instrument coupling performed.",
+    "Both are distinct states under the SAME rule, not different fundamental laws.",
+    "No proof of unrestricted full-CFS global minimum or universal physical microevent rule."
+  ]
+}
