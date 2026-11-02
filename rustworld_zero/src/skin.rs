@@ -3,7 +3,7 @@
 //! name/node ID is NOT authenticated independently. There is no encryption.
 //! Both endpoints must be on an explicit private IPv4 LAN address.
 use crate::hash::{hash,hex};
-use crate::journal::{writer,Journal};
+use crate::inbox;
 use crate::world::World;
 use std::fs;
 use std::io::{Read,Write};
@@ -13,7 +13,7 @@ use std::thread;
 use std::time::{Duration,Instant};
 const VERSION:&str="RW0S1";
 const MAX_FRAME:usize=512;
-fn hmac(key:&[u8],data:&[u8])->String{
+pub(crate) fn hmac(key:&[u8],data:&[u8])->String{
     let mut padded=[0u8;64];
     if key.len()>64{padded[..32].copy_from_slice(&hash(key));}
     else{padded[..key.len()].copy_from_slice(key);}
@@ -26,7 +26,7 @@ fn hmac(key:&[u8],data:&[u8])->String{
 fn token(s:&str)->bool{
     !s.is_empty()&&s.len()<=48&&s.bytes().all(|b|b.is_ascii_alphanumeric()||b==b'_')
 }
-fn secret(file:&Path)->Result<[u8;32],String>{
+pub fn secret(file:&Path)->Result<[u8;32],String>{
     let raw=fs::read_to_string(file).map_err(|e|e.to_string())?;
     let bytes=crate::hash::unhex(raw.trim())?;
     let key:[u8;32]=bytes.try_into().map_err(|_|"lab key requires exactly 32 bytes")?;
@@ -51,13 +51,17 @@ fn parse_ipv4(ip:&str)->Result<Ipv4Addr,String>{
     if !a.is_private(){return Err("private IPv4 LAN required".into())}
     Ok(a)
 }
-pub fn create_packet(keyfile:&Path,source:&str,target:&str,channel:&str,
+pub fn create_packet_with_key(key:&[u8],source:&str,target:&str,channel:&str,
                      value:i32,nonce:&str)->Result<String,String>{
     let _=World::offer_record(source,target,channel,value,nonce)?;
     if ![source,target,channel,nonce].iter().all(|x|token(x)){return Err("bad tokens".into())}
     let body=format!("{VERSION};{source};{target};{channel};{value};{nonce}");
-    let auth=hmac(&secret(keyfile)?,body.as_bytes());
+    let auth=hmac(key,body.as_bytes());
     Ok(format!("{body};{auth}"))
+}
+pub fn create_packet(keyfile:&Path,source:&str,target:&str,channel:&str,
+                     value:i32,nonce:&str)->Result<String,String>{
+    create_packet_with_key(&secret(keyfile)?,source,target,channel,value,nonce)
 }
 pub fn client(address:&str,port:u16,keyfile:&Path,source:&str,target:&str,
               channel:&str,value:i32,nonce:&str)->Result<String,String>{
@@ -77,20 +81,23 @@ pub fn client(address:&str,port:u16,keyfile:&Path,source:&str,target:&str,
     }
     Ok(fields.next().unwrap_or("invalid").to_string())
 }
-fn handle(raw:&str,home:&Path,key:&[u8])->Result<String,String>{
+/// Only parse and authenticate a proposal. This NEVER imports a Core journal.
+pub fn verify_request(key:&[u8],raw:&str)->Result<String,String>{
     let items:Vec<&str>=raw.split(';').collect();
     if items.len()!=7||items[0]!=VERSION{return Err("wire protocol denied".into())}
     let signed=items[..6].join(";");
     let expected=hmac(key,signed.as_bytes());
-    if items[6].len()!=64||expected!=items[6] {return Err("invalid group authentication".into())}
+    if items[6].len()!=64||!items[6].bytes().all(|b|b.is_ascii_hexdigit())
+       ||expected!=items[6] {return Err("invalid group authentication".into())}
     let amount=items[4].parse::<i32>().map_err(|_|"malformed telemetry")?;
-    let event=World::offer_record(items[1],items[2],items[3],amount,items[5])?;
-    let _guard=writer(home)?;
-    let mut j=Journal::open(home)?;
-    j.append(&event)?;
-    Ok(format!("QUEUED_NO_AUTHORITY;{};{}",j.count,j.head))
+    World::offer_record(items[1],items[2],items[3],amount,items[5])
 }
-pub fn serve(home:&Path,ip:&str,port:u16,keyfile:&Path,
+fn handle(raw:&str,inbox_home:&Path,key:&[u8])->Result<String,String>{
+    // SKIN can write an untrusted spool file but does not even load Core.
+    verify_request(key,raw)?;
+    inbox::spool(inbox_home,raw)
+}
+pub fn serve(inbox_home:&Path,ip:&str,port:u16,keyfile:&Path,
              lifetime_seconds:u64,max_requests:u32)->Result<(),String>{
     if lifetime_seconds==0||lifetime_seconds>180||max_requests==0||max_requests>100{
         return Err("listener bounds exceeded".into())
@@ -109,7 +116,7 @@ pub fn serve(home:&Path,ip:&str,port:u16,keyfile:&Path,
                 let nonce=raw.as_ref().ok().and_then(|s|s.split(';').nth(5))
                     .filter(|s|token(s)).unwrap_or("invalid").to_string();
                 let response=match raw{
-                    Ok(request)=>match handle(&request,home,&key){
+                    Ok(request)=>match handle(&request,inbox_home,&key){
                         Ok(s)=>s,
                         Err(e)=>format!("REFUSED;{}",e.replace(';',"_").replace('\n',"_")),
                     },
