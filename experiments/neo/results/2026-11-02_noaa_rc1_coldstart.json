@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "verified_in_new_OS_process": true,
+  "prior_observation_sha256": "7ac28c08c10c1a2f598db8907ca0f977a976eef9d024f5e86879aa0ed001b2ff",
+  "world_event_count": 1,
+  "journal_revision": 4,
+  "old_skin_sessions_after_restart": 0,
+  "forged_and_original_RFP3_still_untrusted": true,
+  "next_step_from_retained_state": "NO_REPEAT_ENTER",
+  "limit": "No new autonomous learning; host policy reads persistent state"
+}
