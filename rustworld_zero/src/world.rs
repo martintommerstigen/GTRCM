@@ -562,7 +562,7 @@ impl World {
  w.apply("T").unwrap();
  assert_eq!(w.learning.streams.len(),0);
  w.nodes[2].energy=50;
- w.apply("O;unverified;spire_1;kp_change;99;r63_0123456789abcdef01234567_001").unwrap();
+ w.apply("O;unverified;spire_1;kp_change;99;r63_fedcba9876543210fedcba98_001").unwrap();
  w.apply("T").unwrap();
  assert_eq!(w.learning.streams.len(),0);
 }
