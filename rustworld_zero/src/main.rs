@@ -22,8 +22,8 @@ fn real_main()->Result<(),String>{
     match argv[0].as_str(){
         "init"=>{
             let _writer=writer(&home)?;
-            let new=Journal::new(&home,&World::initial_record(&ids()?))?;
-            println!("Initialized NEW world; no old RustWorld imported.\n{}",new.world.summary());
+            let new=Journal::new(&home,&World::initial_record_v2(&ids()?))?;
+            println!("Initialized NEW version-2 world; old v1 journals remain readable.\n{}",new.world.summary());
         }
         "show"=>{
             let j=Journal::open(&home)?;println!("{}",j.world.summary());
