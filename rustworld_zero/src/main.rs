@@ -1,6 +1,6 @@
 use rustworld_zero::journal::{writer,Journal};
 use rustworld_zero::world::World;
-use rustworld_zero::skin;
+use rustworld_zero::{skin,inbox};
 use std::{env,fs::File,io::Read,path::PathBuf,thread,time::Duration};
 
 fn err(x:&str)->!{eprintln!("RustWorld Zero refused: {x}");std::process::exit(2);}
@@ -18,7 +18,7 @@ fn usize_param(s:&str,max:usize)->Result<usize,String>{
 }
 fn real_main()->Result<(),String>{
     let argv:Vec<String>=env::args().skip(1).collect();
-    if argv.len()<2{return Err("Usage: rustworld_zero init|init-v3|step|offer|probe|show|verify|repair-tail|run HOME [args]".into())}
+    if argv.len()<2{return Err("Usage: rustworld_zero init|init-v3|step|offer|probe|show|verify|repair-tail|ingest|run HOME [args]".into())}
     let home=PathBuf::from(&argv[1]);
     match argv[0].as_str(){
         "init"=>{
@@ -69,8 +69,19 @@ fn real_main()->Result<(),String>{
             j.append(&event)?;
             println!("{}",j.world.summary());
         }
+        "ingest"=>{
+            if argv.len()!=4{return Err("ingest WORLD INBOX KEYFILE".into())}
+            let inbox_home=PathBuf::from(&argv[2]);
+            let key=skin::secret(&PathBuf::from(&argv[3]))?;
+            let _writer=writer(&home)?;
+            let mut j=Journal::open(&home)?;
+            let report=inbox::ingest(&mut j,&inbox_home,&key)?;
+            j.checked_replay()?;
+            println!("CORE_INGEST accepted={} refused={} processed={} events={} head={}",
+                report.accepted,report.refused,report.moved,j.count,j.head);
+        }
         "listen"=>{
-            if argv.len()!=6{return Err("listen HOME PRIVATE_IP PORT KEYFILE SECONDS".into())}
+            if argv.len()!=6{return Err("listen INBOX PRIVATE_IP PORT KEYFILE SECONDS".into())}
             let port=argv[3].parse::<u16>().map_err(|_|"bad port")?;
             let secs=usize_param(&argv[5],180)?;
             skin::serve(&home,&argv[2],port,&PathBuf::from(&argv[4]),secs as u64,32)?;
@@ -90,9 +101,12 @@ fn real_main()->Result<(),String>{
             println!("{result}");
         }
         "run"=>{
-            if argv.len()!=4{return Err("run HOME ITERATIONS INTERVAL_MS".into())}
+            if argv.len()!=4&&argv.len()!=6{return Err("run WORLD ITERATIONS INTERVAL_MS [INBOX KEYFILE]".into())}
             let cycles=usize_param(&argv[2],100_000)?;
             let ms=usize_param(&argv[3],100_000)?;
+            let intake=if argv.len()==6 {
+                Some((PathBuf::from(&argv[4]),skin::secret(&PathBuf::from(&argv[5]))?))
+            }else{None};
             // Full verification once at startup. Each subsequent cycle only
             // verifies new events, including asynchronous Skin offers.
             // A fresh kernel lease is acquired per cycle; no network listener
@@ -102,6 +116,13 @@ fn real_main()->Result<(),String>{
                 {
                     let _writer=writer(&home)?;
                     j.refresh()?;
+                    if let Some((ref mailbox,ref key))=intake {
+                        let report=inbox::ingest(&mut j,mailbox,key)?;
+                        if report.moved>0 {
+                            println!("CORE_MAILBOX accepted={} refused={} consumed={}",
+                                report.accepted,report.refused,report.moved);
+                        }
+                    }
                     j.append("T")?;
                     if i%64==0{j.checked_replay()?;}
                     if i%10==0{println!("tick={} event={} head={}",j.world.cycles,j.count,j.head);}
