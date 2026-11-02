@@ -1,0 +1,32 @@
+{
+  "status": "R51 exact NEG/DER: orthogonal memory-register lift of R49 fails necessary full CFS EL; both source-only weight transfer and new operator allow action descent while apparatus remains fixed",
+  "sector": "CFS spin1 on H=C3 tensor C32, 32 pure orthogonal rank1 local correlations, all trace1",
+  "source_of_lift": "R50's particular orthogonal classical recipe encoding with common P0⊗r0 apparatus mass1/12",
+  "weight_types": {
+    "apparatus": "79/948",
+    "A_11": "35/948",
+    "B_SIC_8": "44/948",
+    "B_rotated_MUB_12": "11/948"
+  },
+  "proof": {
+    "mass_sum": "1",
+    "apparatus_mass_unchanged": "1/12",
+    "initial_action": "29/1422",
+    "source_weight_transfer_exact_excess": "delta*(316*delta - 11)/316",
+    "new_rank1_operator_EL_potential": "0",
+    "new_orthogonal_operator_exact_excess": "delta*(237*delta - 11)/237",
+    "finite_delta": "1/1000",
+    "source_transfer_action": "14475961/711000000",
+    "new_operator_action": "14467711/711000000",
+    "both_strict_feasible_descent": true
+  },
+  "source_weight_descent_while_apparatus_fixed": true,
+  "off_support_EL_inequality_fails": "ell(Q)=0 < S0 for Q=e1⊗r0 orthogonal to all existing tagged rank1 projectors",
+  "all_temporal_C_zero": true,
+  "important_limitation": "This invalidates R50 lifted-family optimum as a CFS EL minimizer, not R49's exact old H3 2-design theorem and not the existence of full physically self-consistent CFS states.",
+  "not_claimed": [
+    "All physical memory encodings cause this failure.",
+    "Nature performs either descent.",
+    "Physical timelike structure or a GTRCM microevent rule was generated."
+  ]
+}
