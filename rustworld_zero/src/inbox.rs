@@ -89,11 +89,23 @@ pub fn ingest(j:&mut Journal,inbox:&Path,key:&[u8])->Result<IngestReport,String>
             return Err("inbox content hash/name mismatch; fail closed".into())
         }
         let decision=skin::verify_request(key,raw).and_then(|event|{
-            j.append(&event)
+            // A semantic rejection belongs to Core policy and can be
+            // archived as refused. A storage failure must STOP ingestion
+            // without moving the envelope out of the pending queue.
+            let mut candidate=j.world.clone();
+            match candidate.apply(&event){
+                Ok(())=>{
+                    j.append(&event).map_err(|e|format!("PERSISTENCE_FAILURE:{e}"))
+                }
+                Err(e)=>Err(format!("POLICY_REFUSAL:{e}")),
+            }
         });
         match decision{
             Ok(())=>out.accepted+=1,
-            Err(_reason)=>out.refused+=1,
+            Err(reason)=>{
+                if reason.starts_with("PERSISTENCE_FAILURE:"){return Err(reason)}
+                out.refused+=1;
+            }
         }
         // A prevalidated, fully journaled proposal can be marked completed.
         // Crash after journal append but before rename => duplicated nonce
