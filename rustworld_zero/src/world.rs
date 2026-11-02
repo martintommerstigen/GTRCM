@@ -25,6 +25,17 @@ fn r63_nonce_index(nonce:&str)->Option<(String,u64)>{
     if idx==0 {return None;}
     Some((format!("kp_{}",v[1]),idx-1))
 }
+fn g5_denial_nonce_index(nonce:&str)->Option<(String,u64,u64)> {
+    let v=nonce.split('_').collect::<Vec<_>>();
+    if v.len()!=4 || v[0]!="deny" || v[1].len()!=24 ||
+       v[2].len()!=3 || v[3].is_empty() || v[3].len()>16 ||
+       !v[1].bytes().all(|b|b.is_ascii_digit()||(b'a'..=b'f').contains(&b)) ||
+       !v[2].bytes().all(|b|b.is_ascii_digit()) ||
+       !v[3].bytes().all(|b|b.is_ascii_digit()) {return None;}
+    let idx=v[2].parse::<u64>().ok()?;
+    if idx==0{return None;}
+    Some((format!("kp_{}",v[1]),idx-1,v[3].parse::<u64>().ok()?))
+}
 
 #[derive(Clone,Debug,PartialEq,Eq)]
 pub struct Node {
@@ -214,8 +225,14 @@ impl World {
         self.last_outcomes.push(format!("CORE_REQUESTS_KP_CHANGE:seq={}:cycle={}",next,self.cycles));
     }
     fn g5_response(&mut self,offer:&Offer,idx:usize) {
-        let indexed=r63_nonce_index(&offer.nonce);
         let current=self.inquiry.clone();
+        let indexed=if offer.channel=="kp_decline" {
+            g5_denial_nonce_index(&offer.nonce).and_then(|(stream,seq,cycle)|{
+                if current.as_ref().map(|q|q.opened_cycle)==Some(cycle) {
+                    Some((stream,seq))
+                } else {None}
+            })
+        } else {r63_nonce_index(&offer.nonce)};
         let matching=current.as_ref().zip(indexed.as_ref()).map(|(q,(stream,seq))|
             q.expected_seq==*seq && q.stream.as_ref().map(|s|s==stream).unwrap_or(true)
         ).unwrap_or(false);
@@ -629,7 +646,7 @@ impl World {
  assert!(w.learning.streams.is_empty());
  assert_eq!(w.inquiries,1);
  assert_eq!(w.inquiry.as_ref().unwrap().expected_seq,0);
- w.apply("O;unverified;spire_1;kp_decline;0;r63_0123456789abcdef01234567_001").unwrap();
+ w.apply("O;unverified;spire_1;kp_decline;0;deny_0123456789abcdef01234567_001_1").unwrap();
  w.apply("T").unwrap();
  assert!(w.inquiry.is_none());
  assert_eq!(w.inquiry_denials,1);
@@ -651,7 +668,7 @@ impl World {
  w.apply("T").unwrap();
  let key="kp_0123456789abcdef01234567";
  assert_eq!(w.learning.streams[key].next_seq,1);
- assert!(w.inquiry.is_some()); // next intentional request starts on later tick
+ assert!(w.inquiry.is_none()); // next inquiry is deferred one local cycle
  assert_eq!(w.external_field,0);
  w.apply("O;unverified;spire_1;kp_change;1;r63_fedcba9876543210fedcba98_002").unwrap();
  w.apply("T").unwrap();
