@@ -1,0 +1,18 @@
+{
+  "alpha": 0.629149151,
+  "committed_at_utc": "2026-11-02T18:49:54.166213+00:00",
+  "core_writes": 0,
+  "evaluation_status": "NOT_YET_EVALUATED",
+  "genesis": "24ecb9cb8e3b84c868c65839bd5c2d793fd91e1b29012fcce5259fe09813cd43",
+  "information_constraint": "Only the referenced witness was available to predictor",
+  "last_known_kp": 1.67,
+  "learned_forecast": 1.80625778,
+  "model_protocol": "R64-prequential-Kp-horizon-3h-v1",
+  "persistence_forecast": 1.67,
+  "previous_observation_start_utc": "2026-11-02T15:00:00+00:00",
+  "recipient": "8e8827e283769181e4a81b7877d8b15d5ecb69a4359db0ffb6ba4ca805b583d7",
+  "schema": "RUSTWORLD_R66_SEALED_FORWARD_KP_V1",
+  "target_observation_end_utc": "2026-11-02T21:00:00+00:00",
+  "target_observation_start_utc": "2026-11-02T18:00:00+00:00",
+  "witness_sha256": "cd980db7f5a5f9d038e1d49eca39afee860d91d4e8da35c18edb8eb40bb7cda1"
+}
