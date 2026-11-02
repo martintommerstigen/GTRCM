@@ -18,7 +18,7 @@ fn usize_param(s:&str,max:usize)->Result<usize,String>{
 }
 fn real_main()->Result<(),String>{
     let argv:Vec<String>=env::args().skip(1).collect();
-    if argv.len()<2{return Err("Usage: rustworld_zero init|init-v3|step|offer|probe|show|verify|repair-tail|queue|ingest|run HOME [args]".into())}
+    if argv.len()<2{return Err("Usage: rustworld_zero init|init-v3|identity|step|offer|probe|show|verify|repair-tail|queue|ingest|run HOME [args]".into())}
     let home=PathBuf::from(&argv[1]);
     match argv[0].as_str(){
         "init"=>{
@@ -32,6 +32,10 @@ fn real_main()->Result<(),String>{
             let _writer=writer(&home)?;
             let new=Journal::new(&home,&World::initial_record_v3(&ids()?))?;
             println!("Initialized NEW version-3 energy-accounted world.\n{}",new.world.summary());
+        }
+        "identity"=>{
+            let j=Journal::open(&home)?;
+            println!("RW0_PUBLIC_GENESIS_ID={}",j.genesis_head()?);
         }
         "json"=>{
             let j=Journal::open(&home)?;
@@ -73,10 +77,10 @@ fn real_main()->Result<(),String>{
             // Independent local Skin can offer through the exact same durable
             // untrusted inbox as a remote Skin. It does not open Core or write
             // to its journal.
-            if argv.len()!=8{return Err("queue INBOX KEYFILE SOURCE TARGET CHANNEL VALUE NONCE".into())}
-            let value=argv[6].parse::<i32>().map_err(|_|"bad value")?;
+            if argv.len()!=9{return Err("queue INBOX KEYFILE RECIPIENT_ID SOURCE TARGET CHANNEL VALUE NONCE".into())}
+            let value=argv[7].parse::<i32>().map_err(|_|"bad value")?;
             let packet=skin::create_packet(&PathBuf::from(&argv[2]),
-                &argv[3],&argv[4],&argv[5],value,&argv[7])?;
+                &argv[3],&argv[4],&argv[5],&argv[6],value,&argv[8])?;
             println!("{}",inbox::spool(&home,&packet)?);
         }
         "ingest"=>{
@@ -91,17 +95,17 @@ fn real_main()->Result<(),String>{
                 report.accepted,report.refused,report.moved,j.count,j.head);
         }
         "listen"=>{
-            if argv.len()!=6{return Err("listen INBOX PRIVATE_IP PORT KEYFILE SECONDS".into())}
+            if argv.len()!=7{return Err("listen INBOX PRIVATE_IP PORT KEYFILE SECONDS RECIPIENT_ID".into())}
             let port=argv[3].parse::<u16>().map_err(|_|"bad port")?;
             let secs=usize_param(&argv[5],180)?;
-            skin::serve(&home,&argv[2],port,&PathBuf::from(&argv[4]),secs as u64,32)?;
+            skin::serve(&home,&argv[2],port,&PathBuf::from(&argv[4]),&argv[6],secs as u64,32)?;
         }
         "send"=>{
-            if argv.len()!=10{return Err("send HOME PRIVATE_IP PORT KEYFILE SOURCE TARGET CHANNEL VALUE NONCE".into())}
+            if argv.len()!=11{return Err("send CONTEXT PRIVATE_IP PORT KEYFILE RECIPIENT_ID CLAIM TARGET CHANNEL VALUE NONCE".into())}
             let port=argv[3].parse::<u16>().map_err(|_|"bad port")?;
-            let value=argv[8].parse::<i32>().map_err(|_|"bad value")?;
+            let value=argv[9].parse::<i32>().map_err(|_|"bad value")?;
             println!("{}",skin::client(&argv[2],port,&PathBuf::from(&argv[4]),
-                &argv[5],&argv[6],&argv[7],value,&argv[9])?);
+                &argv[5],&argv[6],&argv[7],&argv[8],value,&argv[10])?);
         }
         "repair-tail"=>{
             // Deliberately explicit, never automatic. Retain the ORIGINAL
