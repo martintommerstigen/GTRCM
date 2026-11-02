@@ -161,6 +161,26 @@ impl Journal{
         Ok(format!("ARCHIVED_TORN_TAIL {} bytes removed={}; backup={}",
                    verification.count,original.len()-end,backup.display()))
     }
+    /// Stable recipient identifier derived from the first, validated genesis
+    /// journal record. This is a public world discriminator, NOT an identity
+    /// secret or guarantee that the world was created by a particular entity.
+    pub fn genesis_head(&self)->Result<String,String>{
+        let raw=fs::read(self.home.join("events.rw0")).map_err(|e|e.to_string())?;
+        let line=raw.split(|b|*b==b'\n').next().ok_or("missing genesis line")?;
+        let text=std::str::from_utf8(line).map_err(|e|e.to_string())?;
+        let parts=text.split('\t').collect::<Vec<_>>();
+        if parts.len()!=4 || parts[0]!="1" || parts[1]!=ZERO
+            || digest(1,ZERO,parts[2])!=parts[3]{
+            return Err("invalid first genesis record".into())
+        }
+        let genesis=String::from_utf8(unhex(parts[2])?).map_err(|e|e.to_string())?;
+        let mut independent=World::empty();
+        independent.apply(&genesis)?;
+        if independent.event_index!=1 || independent.nodes.len()!=4{
+            return Err("not an original four-anchor genesis event".into())
+        }
+        Ok(parts[3].to_string())
+    }
     pub fn checked_replay(&self)->Result<(),String>{
         let recovered=Self::open(&self.home)?;
         if recovered.head!=self.head||recovered.count!=self.count||
@@ -246,6 +266,19 @@ fs::remove_dir_all(d).unwrap();
  assert!(Journal::recover_torn_tail(&d).is_err());
  assert_eq!(fs::read(&path).unwrap().last().copied(),Some(b'n'));
  fs::remove_dir_all(d).unwrap();
+}
+
+#[test]fn world_binding_survives_future_events_and_rejects_genesis_tampering(){
+ let d=temp();let _lock=writer(&d).unwrap();
+ let mut j=Journal::new(&d,&World::initial_record_v3(&[7,8,9,10])).unwrap();
+ let origin=j.genesis_head().unwrap();
+ for _ in 0..7{j.append("T").unwrap();}
+ assert_eq!(j.genesis_head().unwrap(),origin);
+ assert_eq!(Journal::open(&d).unwrap().genesis_head().unwrap(),origin);
+ let other=temp();let _otherlock=writer(&other).unwrap();
+ let stranger=Journal::new(&other,&World::initial_record_v3(&[7,8,9,11])).unwrap();
+ assert_ne!(stranger.genesis_head().unwrap(),origin);
+ fs::remove_dir_all(d).unwrap();fs::remove_dir_all(other).unwrap();
 }
 
 }
