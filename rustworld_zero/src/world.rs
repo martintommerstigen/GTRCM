@@ -193,7 +193,10 @@ impl World {
             self.nodes[i].energy-=maintenance;
             self.dissipated_energy+=maintenance as i64;
             if self.nodes[i].mature{continue}
-            let n=&mut self.nodes[i];
+            // The mature nodes precede learners. Borrow disjoint slices so
+            // a learner's encounter can charge the actual mentor's energy.
+            let (mature_and_earlier,current)=self.nodes.split_at_mut(i);
+            let n=&mut current[0];
             if n.energy>=2{
                 n.energy-=2;self.dissipated_energy+=2;
                 let difference=(f[0]-n.memory[region]).abs();
@@ -212,8 +215,8 @@ impl World {
                     n.accepts+=1;n.trust=clamp(n.trust+5);
                     // Signal production is charged to the mentor, not
                     // to an infinite outsider. If unavailable, decline.
-                    if self.nodes[mentor].energy>0{
-                        self.nodes[mentor].energy-=1;
+                    if mature_and_earlier[mentor].energy>0{
+                        mature_and_earlier[mentor].energy-=1;
                         self.dissipated_energy+=1;
                         self.last_outcomes.push(format!("MENTOR_ACCEPT:{}:{}",n.label,mentor));
                     }
