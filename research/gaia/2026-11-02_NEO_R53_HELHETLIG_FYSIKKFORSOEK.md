@@ -223,3 +223,30 @@ Beregningen er gjort med eksakt Fraction Python og selvstendig Wolfram Language-
 **Program:** `gtrcm_r54_action_no_law_selection.py` og eksakt `gtrcm_r54_results.json` er komplette filer i denne overleveringen; GitHub-versjonen `experiments/neo/r54_action_does_not_select_microevent.py` verifiserer samme påstand.
 
 **Siste status:** R53a + R53b + R54 gir tre forskjellige nye sperrer på en valgt komplett-utledningsrute. Ingen av dem er selv en full fysisk lov, men de forhindrer at tidligere statiske bevis opphøyes til generativ fysikk.
+
+
+## 12. Krysskontroll mot Selje, Inger Lise, Vanja og Svanhild (kildene lest på egne GitHub-grener)
+
+### Selje: asymmetrisk kapasitet gjør noen lokale følger entydige – men ikke nødvendigvis hendelsen virkelig
+
+Kilde: `selje/physical-law-selection-embedded-observer-2026-10-28/research/selje/2026-10-28_law_selection/ASYMMETRIC_CONSTRAINTS_P6_MICROEVENT.md`. I Seljes tobeholdermodell med kapasitet 3 og 2 er en kontakt ved (x,y)=(2,0) kompatibel bare med X→Y; ved (1,1) er begge retninger kompatible. Dermed kan fysisk asymmetri gjøre **et lokalt tillatt utfall entydig, betinget av at et aktuelt kontakttilfelle inntreffer**. Men antallet tillatte hendelser, og realiseringen av en hendelse, er forskjellige spørsmål. R54s to prosesslover treffer den gjenværende friheten i relativ hendelsesvekt *der flere utfall er tillatt*.
+
+Seljes simultane mikrolov `X=x+aY, Y=y+bX (mod5)` gir eksakt unik løsning når `1-ab≠0`, men ikke en ontisk utledning av hvorfor a,b og hendelsestype blir realisert. R53s fysiske registreringsfaktor kan ikke reparere dette bare ved nytt navn.
+
+### Inger Lise: universell gravitasjon kan følge av VIRKELIG koblede sektorer, etter sterke fysiske premisser
+
+Kilde: `inger-lise/clock-comparison-feedback-2026-10-26/research/inger_lise/2026-10-27_universal_gravity_born_conditions.md`. Under en Lorentz-invariant spredningsbeskrivelse med masseløs helicity-2, soft-pole-faktor, gauge-ekvivalens og ikke-null fysisk utvekslingsimpuls, tvinger Ward-vilkåret lik koblingskonstant innen hver fysisk sammenhengende utvekslingskomponent. Både bosonregimet, Lorentz, fellesskapets energimomentum og partiklenes kinematikk må være begrunnet først. Dette er konsistens *innenfor* etablert GR-/kvanteteori, ikke uavhengig gravitasjon fra P0.
+
+For Born tilsvarer Gleason/purifikasjon en betinget bro etter at Hilbert/positive effekter og relevante sannsynlighetspostulater er valgt. Sølves CFS-registre alene gir ikke disse ekstra postulatene.
+
+### Vanja: profil og gjenkjennelighet velger ikke masse eller dynamisk spektrum
+
+Kilde: `vanja/soliton-operativ-masse-2026-10-25/research/vanja/2026-10-25_overganger_partikkelidentitet_masse.md`. Den samme sine–Gordon-kinken og topologiske ladningen har, under valgt positiv kinetisk metrikk `K_a`, hvilemasse `M=8+32a/3`. Dette er et moteksempel mot å utlede masse fra profil alene. I andre valgte familier kan samme profil og samme masse skjule forskjellige indre responsmodi. Dermed må en GTRCM-bro til gravitasjon bruke *uavhengige* målinger av treghets- og kildevirkninger, ikke identifisere dem ved definisjon.
+
+### Svanhild: to mulige reversible mikrolover gir ikke én virkelig videreføring
+
+Kilde: `svanhild/individuation-full-derivation-audit-2026-10-29/research/svanhild/2026-10-29_FULL_GTRCM_INDIVIDUATION_AUDIT.md`. Svanhilds tidligere eksakte moteksempler og analoge klokke-gauge-ekvivalenser viser at selv observatørinnveving, reversibilitet og intern sammenligning kan være forenlig med forskjellige endelige dynamikker. R53–R54 legger til krav om **fysisk medvirkende proveniens og en faktisk selektor av relative videreføringsvalg**, ikke bare en bedre oppsummering av gamle observasjoner.
+
+**Revidert konklusjon etter kryssing:** Det kan finnes lokale «bare ett kompatibelt» hendelser uten at hele fysikken er entydig. En sann generativ teori må forklare både (a) endogent oppståtte aktive begrensninger, (b) fysisk utløsing når en hendelse er virksom, (c) relative valg når flere hendelser er kompatible, (d) tilbakevirkning på kilden, apparatet og minnet, og (e) stabil emergens av samme kvantitative fysikk gjennom ulike probe- og skalaoverganger.
+
+Disse fire kildegrenene er kontrollert gjennom GitHub i denne arbeidsøkten, men deres komplette alle kildefiler og eksperimenter er ikke reprodusert her. Ingen kryssgren-identitet eller prioritet overføres til Neo.
