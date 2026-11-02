@@ -66,6 +66,7 @@ def main():
     raw=obtain()
     seq,meta=parse(raw)
     result=score(seq)  # EXACT R64 frozen procedure, no GFZ-specific parameter
+    result["test_limit"] = "85 consecutive days of mixed definitive/preliminary GFZ Kp observations; retrospective external challenge, not prospective forecast"
     result.update({
        "stage":"FROZEN_EXTERNAL_SOURCE_CHALLENGE",
        "source":SOURCE,
