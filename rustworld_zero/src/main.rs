@@ -74,13 +74,19 @@ fn real_main()->Result<(),String>{
             if argv.len()!=4{return Err("run HOME ITERATIONS INTERVAL_MS".into())}
             let cycles=usize_param(&argv[2],100_000)?;
             let ms=usize_param(&argv[3],100_000)?;
-            let _writer=writer(&home)?;let mut j=Journal::open(&home)?;
+            // Each cycle has a separate brief Core writing lease. The local
+            // SKIN can enqueue an offer between cycles without violating the
+            // only-Core-changes-Core rule. Reopen/replay is O(history); this
+            // bounded research daemon needs snapshots before huge deployments.
             for i in 0..cycles{
-                j.append("T")?;
-                if i%10==0{println!("tick={} event={} head={}",j.world.cycles,j.count,j.head);}
+                {
+                    let _writer=writer(&home)?;let mut j=Journal::open(&home)?;
+                    j.append("T")?;
+                    if i%10==0{println!("tick={} event={} head={}",j.world.cycles,j.count,j.head);}
+                }
                 thread::sleep(Duration::from_millis(ms as u64));
             }
-            j.checked_replay()?;
+            let j=Journal::open(&home)?;j.checked_replay()?;
             println!("PASS completed finite run cycles={}",j.world.cycles);
         }
         _=>return Err("Unknown command; refusing potential remote code execution".into()),
