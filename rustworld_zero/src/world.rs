@@ -25,6 +25,17 @@ fn r63_nonce_index(nonce:&str)->Option<(String,u64)>{
     if idx==0 {return None;}
     Some((format!("kp_{}",v[1]),idx-1))
 }
+fn g5_denial_nonce_index(nonce:&str)->Option<(String,u64,u64)> {
+    let v=nonce.split('_').collect::<Vec<_>>();
+    if v.len()!=4 || v[0]!="deny" || v[1].len()!=24 ||
+       v[2].len()!=3 || v[3].is_empty() || v[3].len()>16 ||
+       !v[1].bytes().all(|b|b.is_ascii_digit()||(b'a'..=b'f').contains(&b)) ||
+       !v[2].bytes().all(|b|b.is_ascii_digit()) ||
+       !v[3].bytes().all(|b|b.is_ascii_digit()) {return None;}
+    let idx=v[2].parse::<u64>().ok()?;
+    if idx==0{return None;}
+    Some((format!("kp_{}",v[1]),idx-1,v[3].parse::<u64>().ok()?))
+}
 
 #[derive(Clone,Debug,PartialEq,Eq)]
 pub struct Node {
@@ -36,6 +47,9 @@ pub struct Node {
 #[derive(Clone,Debug)]
 pub struct Offer{pub source:String,pub target:String,pub channel:String,
                  pub amount:i32,pub nonce:String}
+/// A Core-originated, revocable request; no SKIN or physical authority.
+#[derive(Clone,Debug,PartialEq,Eq)]
+pub struct Inquiry{pub expected_seq:u64,pub stream:Option<String>,pub opened_cycle:u64}
 #[derive(Clone,Debug)]
 pub struct World{
     pub policy_version:u32,pub event_index:u64,pub cycles:u64,pub nodes:Vec<Node>,
@@ -46,12 +60,17 @@ pub struct World{
     pub dissipated_energy:i64,pub rest_events:u64,
     pub last_outcomes:Vec<String>,
     pub learning:LearningCore,
+    pub inquiry:Option<Inquiry>,pub inquiry_stream:Option<String>,
+    pub inquiries:u64,pub inquiry_denials:u64,pub silences:u64,
+    pub next_inquiry_cycle:u64,
 }
 impl World {
     pub fn empty()->Self{Self{policy_version:0,event_index:0,cycles:0,nodes:vec![],pending:vec![],
         used_nonces:BTreeSet::new(),external_field:0,probes:0,births:0,
         region_resources:[0;6],external_energy_in:0,dissipated_energy:0,
-        rest_events:0,last_outcomes:vec![],learning:LearningCore::default()}}
+        rest_events:0,last_outcomes:vec![],learning:LearningCore::default(),
+        inquiry:None,inquiry_stream:None,inquiries:0,inquiry_denials:0,silences:0,
+        next_inquiry_cycle:0}}
     pub fn initial_record(ids:&[u128;4])->String{
         format!("G;{};{};{};{}",ids[0],ids[1],ids[2],ids[3])
     }
@@ -63,6 +82,9 @@ impl World {
     }
     pub fn initial_record_v4(ids:&[u128;4])->String{
         format!("G4;{};{};{};{}",ids[0],ids[1],ids[2],ids[3])
+    }
+    pub fn initial_record_v5(ids:&[u128;4])->String{
+        format!("G5;{};{};{};{}",ids[0],ids[1],ids[2],ids[3])
     }
     pub fn offer_record(source:&str,target:&str,channel:&str,amount:i32,nonce:&str)->Result<String,String>{
         for s in [source,target,channel,nonce]{if !safe_token(s){return Err("unsafe field token".into())}}
@@ -77,7 +99,7 @@ impl World {
         if body.len()>320||body.contains('\n'){return Err("oversized event".into())}
         let v:Vec<&str>=body.split(';').collect();
         match v.as_slice(){
-            ["G",a,b,c,d] | ["G2",a,b,c,d] | ["G3",a,b,c,d] | ["G4",a,b,c,d]=>{
+            ["G",a,b,c,d] | ["G2",a,b,c,d] | ["G3",a,b,c,d] | ["G4",a,b,c,d] | ["G5",a,b,c,d]=>{
                 // Validate everything BEFORE mutating Core, including
                 // direct World::apply callers outside the Journal wrapper.
                 if self.event_index!=0||!self.nodes.is_empty(){return Err("second genesis denied".into())}
@@ -85,7 +107,7 @@ impl World {
                 if ids.iter().any(|x|*x==0)||ids.iter().collect::<BTreeSet<_>>().len()!=4{
                     return Err("duplicate/zero genesis identity".into())
                 }
-                self.policy_version=match v[0]{"G2"=>2,"G3"=>3,"G4"=>4,_=>1};
+                self.policy_version=match v[0]{"G2"=>2,"G3"=>3,"G4"=>4,"G5"=>5,_=>1};
                 if self.policy_version>=3{self.region_resources=[4000;6];}
                 let names=["mentor_ro","mentor_lek","spire_1","spire_2"];
                 for (i,(label,id)) in names.iter().zip(ids).enumerate(){
@@ -173,10 +195,99 @@ impl World {
         }
         self.event_index+=1;Ok(())
     }
+    /// G5 chooses whether to ask from its own retained experience.
+    /// REST is a real action (no message), with periodic reevaluation
+    /// to avoid an indefinite silence lock. The cadence is chosen REP.
+    fn choose_inquiry(&mut self){
+        if self.policy_version!=5 || self.inquiry.is_some()
+            || self.cycles<self.next_inquiry_cycle {return;}
+        let state=self.inquiry_stream.as_ref().and_then(|key|self.learning.streams.get(key));
+        let rest=state.map(|x|x.curiosity()=="REST").unwrap_or(false);
+        if rest && self.cycles%5!=0 {
+            self.silences+=1;
+            self.last_outcomes.push("CORE_CHOSE_REST_NO_INQUIRY".into());
+            return;
+        }
+        let next=state.map(|s|s.next_seq).unwrap_or(0);
+        if next>=999 {
+            self.last_outcomes.push("INQUIRY_SEQUENCE_LIMIT".into());
+            return;
+        }
+        if self.nodes.iter().find(|n|n.label=="spire_1")
+             .map(|n|n.energy<1).unwrap_or(true) {
+            self.silences+=1;
+            self.last_outcomes.push("NO_ENERGY_FOR_INQUIRY".into());
+            return;
+        }
+        self.inquiry=Some(Inquiry{expected_seq:next,stream:self.inquiry_stream.clone(),
+                                  opened_cycle:self.cycles});
+        self.inquiries+=1;
+        self.last_outcomes.push(format!("CORE_REQUESTS_KP_CHANGE:seq={}:cycle={}",next,self.cycles));
+    }
+    fn g5_response(&mut self,offer:&Offer,idx:usize) {
+        let current=self.inquiry.clone();
+        let indexed=if offer.channel=="kp_decline" {
+            g5_denial_nonce_index(&offer.nonce).and_then(|(stream,seq,cycle)|{
+                if current.as_ref().map(|q|q.opened_cycle)==Some(cycle) {
+                    Some((stream,seq))
+                } else {None}
+            })
+        } else {r63_nonce_index(&offer.nonce)};
+        let matching=current.as_ref().zip(indexed.as_ref()).map(|(q,(stream,seq))|
+            q.expected_seq==*seq && (offer.channel=="kp_decline" || q.stream.as_ref().map(|s|s==stream).unwrap_or(true))
+        ).unwrap_or(false);
+        let source_ok=offer.source=="unverified" && offer.target=="spire_1";
+        if !source_ok || !matching || self.nodes[idx].energy<1 {
+            self.nodes[idx].declines+=1;
+            self.last_outcomes.push(format!("G5_UNSOLICITED_OR_INVALID_REFUSAL:{}",offer.nonce));
+            return;
+        }
+        if offer.channel=="kp_decline" && offer.amount==0 {
+            // An access refusal is evidence about Skin access, NOT a Kp observation.
+            self.inquiry_denials+=1;
+            self.nodes[idx].declines+=1;
+            self.inquiry=None;
+            self.next_inquiry_cycle=self.cycles+3;
+            self.last_outcomes.push(format!("G5_SKIN_DECLINED_NO_KP_LEARNING:{}",offer.nonce));
+            return;
+        }
+        if offer.channel!="kp_change" || !(-1..=1).contains(&offer.amount){
+            self.nodes[idx].declines+=1;
+            self.last_outcomes.push(format!("G5_REJECT_BAD_OBSERVATION:{}",offer.nonce));
+            return;
+        }
+        let (stream,seq)=indexed.expect("checked G5 query matches indexed source");
+        let symbol=if offer.amount<0{"down"}else if offer.amount>0{"up"}else{"same"};
+        // All validations first: no partial state mutation on failed learning.
+        let mut corrected=self.learning.clone();
+        let result=match corrected.observe(&stream,seq,symbol,"unverified"){
+            Ok(r)=>r,
+            Err(_)=>{
+                self.nodes[idx].declines+=1;
+                self.last_outcomes.push("G5_CORRECTION_REFUSED".into());
+                return;
+            }
+        };
+        self.learning=corrected;
+        self.inquiry_stream=Some(stream);
+        self.inquiry=None;
+        self.next_inquiry_cycle=self.cycles+1;
+        let n=&mut self.nodes[idx];
+        n.energy-=1;n.senses+=1;n.accepts+=1;
+        n.last_difference=if result.surprised{1}else{0};
+        self.dissipated_energy+=1;
+        self.last_outcomes.push(format!(
+            "G5_CORE_LEARNED:{}:seq={}:changed={}:without_field_authority",
+            offer.nonce,seq,result.changed_model));
+    }
     fn sensor_response(&mut self){
         let offers=std::mem::take(&mut self.pending);
         for offer in offers {
             let idx=self.nodes.iter().position(|n|n.label==offer.target).unwrap();
+            if self.policy_version==5 {
+                self.g5_response(&offer,idx);
+                continue;
+            }
             // G4 is permitted to learn TENTATIVELY from a Skin-delivered
             // unverified observation. This NEVER authorizes an environmental
             // field change. The channel's 3-value alphabet is a chosen REP.
@@ -247,6 +358,7 @@ impl World {
     }
     fn advance(&mut self){
         match self.policy_version{
+            5=>{self.advance_v3();self.choose_inquiry();},
             4|3=>self.advance_v3(),
             2=>self.advance_v2(),
             _=>self.advance_v1(),
@@ -484,9 +596,18 @@ impl World {
           self.external_field,self.external_energy_in,self.dissipated_energy,
           self.rest_events,self.region_resources.iter().map(|x|x.to_string()).collect::<Vec<_>>().join(","),
           regions,entries.join(","));
-        if self.policy_version==4 {
+        if self.policy_version>=4 {
             let extra=format!(",\"learning_streams\":{},\"learning_corrections\":{},\"learning_surprises\":{}",
                 self.learning.streams.len(),self.learning.corrections,self.learning.surprises);
+            projection.insert_str(projection.len()-1,&extra);
+        }
+        if self.policy_version==5 {
+            let inquiry=self.inquiry.as_ref();
+            let extra=format!(",\"core_inquiry_active\":{},\"core_expected_kp_index\":{},\"core_inquiry_stream\":\"{}\",\"core_inquiry_opened_cycle\":{},\"core_inquiry_denials\":{},\"core_inquiry_rest\":{},\"core_inquiry_count\":{}",
+              inquiry.is_some(),inquiry.map(|q|q.expected_seq+1).unwrap_or(0),
+              inquiry.and_then(|q|q.stream.as_deref()).unwrap_or(""),
+              inquiry.map(|q|q.opened_cycle).unwrap_or(0),
+              self.inquiry_denials,self.silences,self.inquiries);
             projection.insert_str(projection.len()-1,&extra);
         }
         projection
@@ -500,7 +621,11 @@ impl World {
                 self.total_energy_v3(),self.external_energy_in,self.dissipated_energy,
                 self.region_resources,self.rest_events));
         }
-        if self.policy_version==4{s.push_str(&self.learning.summary());}
+        if self.policy_version>=4{s.push_str(&self.learning.summary());}
+        if self.policy_version==5 {
+            s.push_str(&format!("g5_inquiry={:?} requests={} denials={} rest={} next_cycle={}\n",
+                 self.inquiry,self.inquiries,self.inquiry_denials,self.silences,self.next_inquiry_cycle));
+        }
         for n in &self.nodes {
             s.push_str(&format!("{} id={} {} place={} energy={} coherence={} trust={} experiences={} accepted={} refused={}\n",
                 n.label,n.id,if n.mature{"mentor"}else{"learner"},
@@ -511,6 +636,72 @@ impl World {
     }
 }
 #[cfg(test)]mod tests{
+
+#[test]fn g5_request_is_core_owned_and_refusal_is_not_fake_observation(){
+ let mut w=World::empty();
+ w.apply(&World::initial_record_v5(&[1,2,3,4])).unwrap();
+ assert!(w.inquiry.is_none());
+ // unsolicited observation before any Core query is rejected
+ w.apply("O;unverified;spire_1;kp_change;1;r63_0123456789abcdef01234567_001").unwrap();
+ w.apply("T").unwrap();
+ assert!(w.learning.streams.is_empty());
+ assert_eq!(w.inquiries,1);
+ assert_eq!(w.inquiry.as_ref().unwrap().expected_seq,0);
+ w.apply("O;unverified;spire_1;kp_decline;0;deny_0123456789abcdef01234567_001_1").unwrap();
+ w.apply("T").unwrap();
+ assert!(w.inquiry.is_none());
+ assert_eq!(w.inquiry_denials,1);
+ assert!(w.learning.streams.is_empty());
+ assert_eq!(w.external_field,0);
+ w.apply("T").unwrap();assert!(w.inquiry.is_none());
+ w.apply("T").unwrap();assert!(w.inquiry.is_none());
+ w.apply("T").unwrap();assert!(w.inquiry.is_some());
+}
+#[test]fn g5_can_decline_without_ever_receiving_source_data(){
+ let mut w=World::empty();
+ w.apply(&World::initial_record_v5(&[11,22,33,44])).unwrap();
+ w.apply("T").unwrap();
+ assert!(w.inquiry.is_some());
+ w.apply("O;unverified;spire_1;kp_decline;0;deny_000000000000000000000000_001_1").unwrap();
+ w.apply("T").unwrap();
+ assert_eq!(w.inquiry_denials,1);
+ assert!(w.learning.streams.is_empty());
+ assert_eq!(w.external_field,0);
+ assert!(w.inquiry.is_none());
+}
+#[test]fn g5_correction_requires_pending_matching_request(){
+ let mut w=World::empty();
+ w.apply(&World::initial_record_v5(&[1,2,3,4])).unwrap();
+ w.apply("T").unwrap();
+ w.apply("O;unverified;spire_1;kp_change;-1;r63_0123456789abcdef01234567_002").unwrap();
+ w.apply("T").unwrap();
+ assert!(w.learning.streams.is_empty());
+ assert!(w.inquiry.is_some());
+ w.apply("O;unverified;spire_1;kp_change;1;r63_0123456789abcdef01234567_001").unwrap();
+ w.apply("T").unwrap();
+ let key="kp_0123456789abcdef01234567";
+ assert_eq!(w.learning.streams[key].next_seq,1);
+ assert!(w.inquiry.is_none()); // next inquiry is deferred one local cycle
+ assert_eq!(w.external_field,0);
+ w.apply("O;unverified;spire_1;kp_change;1;r63_fedcba9876543210fedcba98_002").unwrap();
+ w.apply("T").unwrap();
+ assert_eq!(w.learning.streams[key].next_seq,1);
+ assert_eq!(w.inquiry.as_ref().unwrap().stream.as_deref(),Some(key));
+}
+#[test]fn g5_rests_without_unrequested_sensing_when_history_confident(){
+ let mut w=World::empty();
+ w.apply(&World::initial_record_v5(&[1,2,3,4])).unwrap();
+ let key="kp_0123456789abcdef01234567";
+ for i in 0..24u64 {w.learning.observe(key,i,"same","synthetic").unwrap();}
+ w.inquiry_stream=Some(key.into());
+ assert_eq!(w.learning.streams[key].curiosity(),"REST");
+ w.cycles=5;
+ w.apply("T").unwrap(); // cycle=6, not periodic check: chooses REST
+ assert!(w.inquiry.is_none());
+ assert!(w.silences>0);
+ assert_eq!(w.external_field,0);
+}
+
 #[test]fn r69_kp_requires_verified_order_in_its_unverified_stream(){
  let mut w=World::empty();
  w.apply(&World::initial_record_v4(&[1,2,3,4])).unwrap();
