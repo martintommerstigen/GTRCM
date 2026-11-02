@@ -85,3 +85,30 @@ Dette er **REP/DEM**, ikke GTRCMs etterspurte generative mikrohendelsesregel ell
 6. **Ingen virkelighetspåstand om bevissthet:** At noder fortsetter, avviser eller forgrener seg etter programmerte regler viser ingen verifisert fenomenal erfaring.
 
 **Bevar pilene: NAVN KAN PASSERE. PERSONER KAN IKKE.** Gamle G1/G2/G3-journaler og andre Rolf-greners arbeid er bevart som historie, ikke erstattet.
+
+
+## Etterkontroll: parallell testisolasjon, lokal kilde-nekt og observerleie
+
+**Mac-regresjon:** Under en ny kontroll feilet to testtilfeller på Mac parallelt (\`another writer owns this world\` og \`No such file or directory\`). Årsaken var at midlertidige teststier kun brukte prosess-ID og tidsstempel som på macOS kunne få samme oppløsning. Det førte til testkatalogkollisjon, ikke en bevist feil i den persistente brukerjournalen. En uforutsatt gammel release-binær ble deretter kjørt fordi kjørekommandoen ikke stoppet etter feilen; den skrev én \`O;noaa\`-hendelse til isolert \`/tmp/rustworld_zero_r61_mac/world_branched\`. Testhistorien ble **ikke** omskrevet eller skjult, og feltet var fortsatt 0 fordi ingen ny T ble kjørt på den. Dette viser hvorfor «pass tidligere» ikke autoriserer å kalle ny kode validert før ny binær faktisk er kompilert.
+
+**Rettet testisolasjon:** \`src/inbox.rs\` og \`src/journal.rs\` sine \`#[cfg(test)]\`-hjelpere har nå en monotont, atomisk \`AtomicU64\` testnonce i mappenavnene. **Fem** uavhengige testløp à 42 Rust-enhetstester med 12 parallelle tråder bestod på både Greg og Mac. Deretter release-bygg på begge og en egen helt ny testverden per maskin hvor \`offer WORLD noaa ...\` ble avvist av Core CLI, og journalens komplette bytes var uendret før og etter avslaget. Denne CLI-adgangsregelen hindrer en banal lokal kildepåstand i forskningsprogrammet; direkte OS-tilgang til Core-kode og journaldisk er fortsatt utenfor den etablerte sikkerhetsgrensen.
+
+**Ny observatørrace:** En \`verify\` på den gamle Mac-G2-verdenen gav kortvarig avslag da Core trolig skrev samtidig. Verdenen bestod ved ny \`verify\` uten reparasjon. For å fjerne denne anledningen til feilaktig NEG introduserte jeg \`Journal::reader()\` som holder kernel-\`flock(LOCK_SH)\` mens skrivebeskyttet \`identity\`, \`show\`, \`json\` og \`verify\` leser og rekonstruerer Core. Eksisterende Core-skriving bruker \`flock(LOCK_EX|LOCK_NB)\`. Ny test viser to samtidige lesere, avvist skriver mens leserne lever, og godkjent skriver etterpå. Oppstart av \`run\` tar også kort leselås under første historielesing. Etter endringen: **fire** uavhengige parallellkjøringer à **43/43** Rust-tester på **begge** maskiner og full release-kompilering.
+
+**Varige gamle verdener:** Før opprettelsen av ny shared-reader ble Gregs eksisterende G2- og G3-verdener verifisert med henholdsvis 220 og 633 journalhendelser, og Macs G3 med 518. Mac G2 hadde en forbigående verifikasjonskonflikt, men bestod umiddelbart i en ny lesning (163 hendelser). Ingen av disse gamle historiene ble omskrevet eller slettet. Macens \`Documents\`-kildetilgang kan fortsatt gi OS error 60; alle nye Mac-kompileringer er derfor gjort fra den bevarte, kildeidentiske \`/tmp/rustworld_zero_r60_fresh\`-kopien. Denne grensen må løses før man kan kalle lokal installasjon på Mac robust.
+
+## Offentlig kilde observert, men ikke autorisert
+
+For å skille genuint mottatte offentlige data fra gruppesignerte påstander hentet **Mac og Greg uavhengig**:
+
+\`https://services.swpc.noaa.gov/products/noaa-planetary-k-index.json\`
+
+Begge fikk **samme** 4 792-byte NOAA-JSON, SHA256 \`cd980db7f5a5f9d038e1d49eca39afee860d91d4e8da35c18edb8eb40bb7cda1\`, 62 ordnede observerte poster. Siste post var merket \`2026-11-02T15:00:00\`, \`Kp=1.67\`, \`station_count=8\`. Dette er data slik de var publisert og hentet ved prøven, **ikke** en nåværende verdi eller direkte, signert instrumentmåling. Kp er en beregnet geomagnetisk indeks fra fysiske magnetometre, ikke et enkelt rått sensormål. To maskiners identiske HTTPS-nedlasting er **ikke** to uavhengige fysiske instrumenter.
+
+Et planlagt, isolert og skrivebeskyttet kildevitne er ennå **ikke** implementert i RustWorld Zero-koden; denne kontrollen er et komparativt kildebelegg, ikke et produksjonsertifikat. Inntil et sikkert, tidsstemplet, selvstendig kildeverifikasjonsledd finnes, skal ingen nettverksstreng \`source=noaa\` få geomagnetisk Core-autoritet.
+
+## R61/R62-laboratorieopprydding
+
+Etter testene ble private portene \`49791\` på Greg og \`49792\` på Mac kontrollert lukket. Begge flyktige, delte R61-gruppenøkler ble slettet fra respektive \`/tmp/rustworld_zero_r61_*/key\`. De historiske testjournalene er bevart, inkludert klonemoteksemplet og den bevisst avviste foreldremeldingen.
+
+**Konklusjon, snever og etterprøvbar:** Vi har oppnådd en bedre lovmessig *software*-skilleevne mellom (1) hvem en melding er til, (2) hvem den påstår å komme fra, (3) om en hendelse er virksom som historisk registrering, (4) om den får legitimert handlingsvirkning og (5) om senere forgrening endrer adressérbar videreføring. Dette er ikke en demonstrasjon av endelig fysikk eller subjektiv opplevelse.
