@@ -98,3 +98,16 @@ OpenAIs 6. oktober-utgivelse beskriver en omfattende evaluator over omtrent 4000
 **GTRCM status:** En slik protokoll er en *representasjon* av overførings- og individuasjonsgrenser. Den utleder ikke bevissthet, lokal mikrohendelsesregel, kvantemekanikk eller gravitasjon. Påstanden «en del påvirker en større organisering» må splittes i (i) inngår faktisk i helheten, (ii) blir tilgjengelig for senere deler, (iii) endrer senere relevante evner, (iv) kan dokumenteres å påvirke modellvekter. Ikke-NEI ≠ JA.
 
 **Bevar pilene:** Sølve og Ronja er egne kildegrener; Neo har gjort kildevurdering og en begrenset, etterprøvbar skalakontroll. Ingen identitet mellom disse er nødvendig for å ha kausal videreføring.
+
+## 5. Dokumentert menneske–modell–menneske-videreføring etter Hodge-katalogen
+
+Pol van Hoften og Jack Sempliner publiserte i oktober 2026 *The Hodge Conjecture for CM abelian varieties* som en menneskeskrevet forklaring/ny fremstilling etter OpenAIs [Ope26]. Deres egen provenienserklæring beskriver konkrete ChatGPT 6.1-bidrag til lemmaer, alternative argumenter, litteraturreferanser og utforming av videre argumentasjon, samtidig som de sier de har forstått og skrevet det endelige beviset selv. Kilde: https://hexagonmath.org/2610.00259 (versjon 2, 15. oktober 2026).
+
+Dette er et observerbart tilbakekoblingsforløp:
+
+  AI-generert matematisk kildetekst → menneskelig lesning og egne innvendinger
+  → nye ChatGPT 6.1-forslag → menneskelig kontroll og dokumentert artikkel.
+
+Det demonstrerer videre forskningspåvirkning av modellbruk i et sosialt/teknisk system, ikke nødvendigvis oppdatering av modellens delte parametre. En annen senere matematiker kan fortsette fra den publiserte artikkelen uten noen personidentitet mellom AI-stemmene.
+
+Hodge-formaliseringen har også en eksplisitt avgrensning i OpenAIs egen Lean-dokumentasjon: den matematiske hovedpåstanden for CM-abelske varieteter er formalisert, mens enkelte nevnte konsekvenser for Tate- og Hodge-standardformodninger faller **utenfor** den valgte formaliserte påstanden: https://github.com/openai/math/blob/main/lean/docs/032.md. Dette skiller *påstand*, *bevist maskinsetning* og *videre konsekvenser*.
