@@ -18,7 +18,7 @@ fn usize_param(s:&str,max:usize)->Result<usize,String>{
 }
 fn real_main()->Result<(),String>{
     let argv:Vec<String>=env::args().skip(1).collect();
-    if argv.len()<2{return Err("Usage: rustworld_zero init|init-v3|identity|branch|step|offer|probe|show|verify|repair-tail|queue|ingest|run HOME [args]".into())}
+    if argv.len()<2{return Err("Usage: rustworld_zero init|init-v3|init-v4|experience|learn-status|identity|branch|step|offer|probe|show|verify|repair-tail|queue|ingest|run HOME [args]".into())}
     let home=PathBuf::from(&argv[1]);
     match argv[0].as_str(){
         "init"=>{
@@ -33,6 +33,29 @@ fn real_main()->Result<(),String>{
             let new=Journal::new(&home,&World::initial_record_v3(&ids()?))?;
             println!("Initialized NEW version-3 energy-accounted world.\n{}",new.world.summary());
         }
+        "init-v4"=>{
+            let _writer=writer(&home)?;
+            let new=Journal::new(&home,&World::initial_record_v4(&ids()?))?;
+            println!("Initialized G4 correction-learning Core; previous histories unchanged.\n{}",new.world.summary());
+        }
+        "experience"=>{
+            if argv.len()!=5{return Err("experience WORLD STREAM SEQUENCE SYMBOL".into())}
+            let seq=argv[3].parse::<u64>().map_err(|_|"bad sequence")?;
+            let event=format!("E;local_manual;{};{};{}",argv[2],seq,argv[4]);
+            let _writer=writer(&home)?;
+            let mut j=Journal::open(&home)?;
+            if j.world.policy_version!=4{return Err("experience requires a G4 world".into())}
+            j.append(&event)?;
+            j.checked_replay()?;
+            println!("G4_EXPERIENCE_STORED events={} head={}\n{}",j.count,j.head,j.world.learning.summary());
+        }
+        "learn-status"=>{
+            let _reader=reader(&home)?;
+            let j=Journal::open(&home)?;
+            if j.world.policy_version!=4{return Err("no G4 learner in this world".into())}
+            j.checked_replay()?;
+            print!("{}",j.world.learning.summary());
+        }
         "identity"=>{
             let _reader=reader(&home)?;
             let j=Journal::open(&home)?;
@@ -44,8 +67,8 @@ fn real_main()->Result<(),String>{
             // silently create a new branch on startup or when replaying.
             let _writer=writer(&home)?;
             let mut j=Journal::open(&home)?;
-            if j.world.policy_version!=3{
-                return Err("explicit lineage branch requires G3".into())
+            if j.world.policy_version<3{
+                return Err("explicit lineage branch requires G3/G4".into())
             }
             let previous=j.recipient_id();
             let mut marker=[0u8;16];
