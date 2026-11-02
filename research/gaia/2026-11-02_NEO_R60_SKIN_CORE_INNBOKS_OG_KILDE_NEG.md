@@ -48,3 +48,14 @@ Dette er et kritisk **NEG** for dagens adgangsmodell. Null-løsningsskritt er å
 - **Fysikk/ontologi:** Dette er en ny implementasjon av valgt REP. Ingen fysisk mikrohendelsesregel er GEN. Ressurser, tid og læring er lokale operative tester, ikke universelle ontiske fundament.
 
 **Bevar pilene.** R60 er en egen videreføring av RustWorld Zero PR #21. Gamle G1/G2/G3-historier, Sølves gren og 525 er uendret.
+
+
+## Verifikasjon og opprydding ved avslutning av R60
+
+Etter siste test på begge maskiner: \`world_live\` hadde 430 lokale steg og 433 journalførte hendelser (genesis + to Core-aksepterte tilbud + 430 steg). Modelltillatt felt var 400, \`spire_1\` hadde 73 registrerte aksepterte relasjoner, \`pending=0\` og \`completed=2\`; verdier like på Greg og Mac selv om historiske genesis-identiteter og journal-hash var ulike.
+
+Begge nye testporter (Greg \`49771\`, \`49781\`, Mac \`49772\`, \`49782\`) ble eksplisitt bekreftet **lukket**, og begge kopier av den delte, flyktige 256-bit lab-nøkkelen ble **slettet** fra maskinene. De to G3-testjournalene er bevart, men de er ikke åpne tjenester. Eksisterende G2- og G3-verdeners journaler under \`Documents\` ble ikke endret av R60-kjernen.
+
+Kilden og referanseimplementasjonen er fullstendige Rust-filer i PR #21: \`src/inbox.rs\`, \`src/skin.rs\`, \`src/main.rs\`, \`src/lib.rs\`, med 34/34 unit-tester på både Greg og Mac. Mac-testen ble kjørt fra ren \`/tmp/rustworld_zero_r60_fresh\` fordi original kildefil under \`Documents\` gav **OS error 60** ved lesing. Dette er en Mac-filtilgangsbegrensning, ikke validert korrupsjon av brukerens gamle journaler. Ingen automatisk reparasjon eller sletting av de gamle filene ble utført.
+
+Neste versjon må knytte hvert tilbud til en bestemt \`genesis\`-identitet og kreve **separat kildeattestasjon** for fysiske data før noe kan representeres som ekte NOAA-observasjon. Den nuværende porten skal ikke eksponeres offentlig.
