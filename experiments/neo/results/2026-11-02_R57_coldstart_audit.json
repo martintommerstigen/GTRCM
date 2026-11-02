@@ -1,0 +1,25 @@
+{
+  "protocol": "GTRCM-NEO-R57",
+  "state": "REFUSE_LAB_CAPABILITY",
+  "may_write_real_525_core": false,
+  "model": "persistence",
+  "validation_gain": 0.0,
+  "holdout_gain": 0.0,
+  "holdout_mae": 0.7520779220779221,
+  "baseline_holdout_mae": 0.7520779220779221,
+  "tested_samples": 77,
+  "test_first": "2026-11-02T11:41",
+  "test_last": "2026-11-02T15:03",
+  "controls": {},
+  "assumptions": [
+    "Observational 24h NOAA archive, same upstream satellite, Bz 15m lead",
+    "Temporal sample dependence: scores are not independent Bernoulli trials",
+    "Heldout outcome available retrospectively, not live forecasting",
+    "Local capability decision is NOT a Core change",
+    "No historical leakage: features at t, target at t+15m"
+  ],
+  "source_hashes": {
+    "mag": "9c12f195a715b69bae863cd05a397a365b6d9f553bbe8f283598593bba8a150e",
+    "wind": "38c2e167769fdcd7addeb34b7663b641a382f365feb9e9f30608d2a505ab3e83"
+  }
+}
