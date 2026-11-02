@@ -6,6 +6,8 @@ use crate::world::World;
 use std::fs::{self,File,OpenOptions};
 use std::io::{Read,Write};
 use std::path::{Path,PathBuf};
+use std::os::fd::AsRawFd;
+unsafe extern "C" {fn flock(fd:i32,operation:i32)->i32;}
 const MAX_EVENTS:u64=100_000;
 const MAX_BYTES:u64=24_000_000;
 const ZERO:&str="0000000000000000000000000000000000000000000000000000000000000000";
@@ -13,16 +15,17 @@ const ZERO:&str="000000000000000000000000000000000000000000000000000000000000000
 pub struct Journal{
     home:PathBuf,pub world:World,pub head:String,pub count:u64,
 }
-pub struct SingleWriter{path:PathBuf,_lock:File}
-impl Drop for SingleWriter{
-    fn drop(&mut self){let _=std::fs::remove_file(&self.path);}
-}
+pub struct SingleWriter{_lock:File}
 pub fn writer(home:&Path)->Result<SingleWriter,String>{
     fs::create_dir_all(home).map_err(|e|e.to_string())?;
     let path=home.join(".writer.lock");
-    let f=OpenOptions::new().write(true).create_new(true).open(&path)
-      .map_err(|e|format!("world already has a writer or stale lock, fail closed: {e}"))?;
-    Ok(SingleWriter{path,_lock:f})
+    let f=OpenOptions::new().write(true).create(true).open(&path)
+      .map_err(|e|e.to_string())?;
+    // Both Linux and macOS: LOCK_EX (2) | LOCK_NB (4). Kernel releases
+    // automatically on process exit, including crashes; no stale lock file.
+    let rc=unsafe{flock(f.as_raw_fd(),2|4)};
+    if rc!=0{return Err("another writer owns this world; fail closed".into())}
+    Ok(SingleWriter{_lock:f})
 }
 fn digest(seq:u64,previous:&str,payload:&str)->String{
     hex(&hash(format!("RustWorldZero:v1:{seq}:{previous}:{payload}").as_bytes()))
