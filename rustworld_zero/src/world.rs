@@ -64,13 +64,15 @@ impl World {
         let v:Vec<&str>=body.split(';').collect();
         match v.as_slice(){
             ["G",a,b,c,d] | ["G2",a,b,c,d] | ["G3",a,b,c,d]=>{
-                self.policy_version=match v[0]{"G2"=>2,"G3"=>3,_=>1};
-                if self.policy_version==3{self.region_resources=[4000;6];}
+                // Validate everything BEFORE mutating Core, including
+                // direct World::apply callers outside the Journal wrapper.
                 if self.event_index!=0||!self.nodes.is_empty(){return Err("second genesis denied".into())}
                 let ids=[uid(a)?,uid(b)?,uid(c)?,uid(d)?];
                 if ids.iter().any(|x|*x==0)||ids.iter().collect::<BTreeSet<_>>().len()!=4{
                     return Err("duplicate/zero genesis identity".into())
                 }
+                self.policy_version=match v[0]{"G2"=>2,"G3"=>3,_=>1};
+                if self.policy_version==3{self.region_resources=[4000;6];}
                 let names=["mentor_ro","mentor_lek","spire_1","spire_2"];
                 for (i,(label,id)) in names.iter().zip(ids).enumerate(){
                     let mature=i<2;
@@ -526,6 +528,19 @@ fn world()->World{
  assert_eq!(w.total_energy_v3(),prior+w.external_energy_in);
  assert_eq!(w.external_field,230);
  assert_eq!(w.nodes[2].accepts,1);
+}
+#[test]fn denied_genesis_is_transactional_even_without_journal(){
+ let mut w=World::empty();
+ assert!(w.apply("G3;1;2;2;4").is_err());
+ assert_eq!(w.policy_version,0);
+ assert_eq!(w.region_resources,[0;6]);
+ assert!(w.nodes.is_empty());
+ w.apply(&World::initial_record(&[1,2,3,4])).unwrap();
+ let version=w.policy_version;let resources=w.region_resources;let before=w.summary();
+ assert!(w.apply("G3;4;5;6;7").is_err());
+ assert_eq!(w.policy_version,version);
+ assert_eq!(w.region_resources,resources);
+ assert_eq!(w.summary(),before);
 }
 #[test]fn record_format_refuses_payload(){
  assert!(World::offer_record("x;w","spire_1","geomagnetic",1,"n").is_err());
