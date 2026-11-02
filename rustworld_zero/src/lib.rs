@@ -3,5 +3,6 @@
 pub mod hash;
 pub mod journal;
 pub mod world;
+pub mod learning;
 pub mod skin;
 pub mod inbox;
