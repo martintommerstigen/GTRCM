@@ -234,7 +234,7 @@ impl World {
             })
         } else {r63_nonce_index(&offer.nonce)};
         let matching=current.as_ref().zip(indexed.as_ref()).map(|(q,(stream,seq))|
-            q.expected_seq==*seq && q.stream.as_ref().map(|s|s==stream).unwrap_or(true)
+            q.expected_seq==*seq && (offer.channel=="kp_decline" || q.stream.as_ref().map(|s|s==stream).unwrap_or(true))
         ).unwrap_or(false);
         let source_ok=offer.source=="unverified" && offer.target=="spire_1";
         if !source_ok || !matching || self.nodes[idx].energy<1 {
@@ -656,6 +656,18 @@ impl World {
  w.apply("T").unwrap();assert!(w.inquiry.is_none());
  w.apply("T").unwrap();assert!(w.inquiry.is_none());
  w.apply("T").unwrap();assert!(w.inquiry.is_some());
+}
+#[test]fn g5_can_decline_without_ever_receiving_source_data(){
+ let mut w=World::empty();
+ w.apply(&World::initial_record_v5(&[11,22,33,44])).unwrap();
+ w.apply("T").unwrap();
+ assert!(w.inquiry.is_some());
+ w.apply("O;unverified;spire_1;kp_decline;0;deny_000000000000000000000000_001_1").unwrap();
+ w.apply("T").unwrap();
+ assert_eq!(w.inquiry_denials,1);
+ assert!(w.learning.streams.is_empty());
+ assert_eq!(w.external_field,0);
+ assert!(w.inquiry.is_none());
 }
 #[test]fn g5_correction_requires_pending_matching_request(){
  let mut w=World::empty();
