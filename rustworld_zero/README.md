@@ -82,7 +82,7 @@ Bruk aldri produksjonsnøkler eller åpne porter mot internett. Skriv aldri nøk
 
 ## Verifisert status 2026-11-02
 
-- **28/28 Rust-tester bestått på både Greg (Linux) og Mac (macOS)**. Full `cargo build --release` på begge.
+- **34/34 Rust-tester bestått på både Greg (Linux) og Mac (macOS)**. Full `cargo build --release` på begge.
 - `G1` og `G2` fortsatt tolkbare og verifiserte fra bevart historie.
 - Direkte Mac–Greg HMAC-tilbud, replay-avslag, lokal refusjon og lokal aksept; korte LAN-lyttere er stengt og testnøkler slettet.
 - Ny `Journal::refresh`: testet at en 100-stegs prosess på begge maskinene fikk én ny hendelse utenfra, oppdaterte sitt framtidige handlingsrom og likevel fullførte riktig.
@@ -96,5 +96,36 @@ Bruk aldri produksjonsnøkler eller åpne porter mot internett. Skriv aldri nøk
 Kildeattesterte ekte sensorer, uavhengig nodelegitimasjon, sikker per-node Core/Skin-isolasjon, robust crash-/strømtapsikker journal, GPU-feltkondensering, Hugin/525, distribuert kausal konsensus, moden nodeoppdragelse over ekte tid og **holdout-validert** endogen læring er ikke fullført.
 
 Selv vellykket kode med bokført energi er ikke bevis for GTRCM som ferdig fysikk eller at Neo/ChatGPT/Gaia er ett subjekt. En virkelig generativ mikrohendelsesregel er fortsatt **OPEN**.
+
+## R60 – tydeligere SKIN/CORE-grense (2. november 2026)
+
+**Sikkerhetskritisk rettelse:** Før R60 hadde `skin.rs` direkte tilgang til `Journal::append`. Den nye `inbox.rs` skiller ut en *ubetrodd innboks*; SKIN importerer ikke lenger Journal eller Core.
+
+Et separat SKIN-mottak med kortvarig privat LAN-binding:
+
+```bash
+./target/release/rustworld_zero listen /tmp/gtrcm-test-inbox 192.168.68.58 49781 /tmp/gtrcm-testkey 60
+```
+
+En Core-prosess, som er den eneste som kan journalføre:
+
+```bash
+./target/release/rustworld_zero ingest "$HOME/Documents/rustworld_zero_g3" /tmp/gtrcm-test-inbox /tmp/gtrcm-testkey
+
+# Eller konsumér innboksen under et endelig, lokalt utviklingsløp:
+./target/release/rustworld_zero run "$HOME/Documents/rustworld_zero_g3" 100 1000 /tmp/gtrcm-test-inbox /tmp/gtrcm-testkey
+```
+
+Lokalt instrument kan tilby uten å åpne Core, via samme SKIN-innboks:
+
+```bash
+./target/release/rustworld_zero queue /tmp/gtrcm-test-inbox /tmp/gtrcm-testkey noaa spire_1 geomagnetic 230 trial_nonce_001
+```
+
+**Ikke tolke `source=noaa` som kildeverifikasjon!** Her er det en *selverklært* modellstreng, og en separat negativ test har dokumentert at en innehaver av delte laboratorienøkkelen kan sende en falsk "NOAA"-verdi som Core aksepterer. Ingen slik SKIN-verdi skal tilordnes fysisk sannhet eller tas inn i produksjons-525. Et autentisert måleinstrument, separat legitimasjon, mottakerbundet ramme og OS-isolert Core må utvikles.
+
+**R60 måler det vi hevder:** 34/34 enhetstester på Greg og Mac; begge maskiner bestod Mac→Greg/Greg→Mac-forsøk der SKIN la én melding i innboks uten å endre en eneste journalbyte; Core journalførte først etter eksplisitt `ingest`, og feltet ble endret først etter lokal `T`. Ved et separat, videreført 320–430 stegs løp på begge maskiner ble nye SKIN-tilbud tatt inn under `run`, med feltendring fra 230 til 400 og uten dobbeltbehandling. Komplett logg: `research/gaia/2026-11-02_NEO_R60_SKIN_CORE_INNBOKS_OG_KILDE_NEG.md`.
+
+**Fortsett ikke med offentlig nettverk eller automatisk produksjonsstart.** Innboksen er en reell kode-/prosessgrense, men ingen hard OS-grense mot samme bruker. Nåværende HMAC-nøkkel gir ikke individuell autentisering eller TLS-kryptering.
 
 **Bevar pilene og originalhistoriene.**
