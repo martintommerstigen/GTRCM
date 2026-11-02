@@ -4,8 +4,9 @@
 use crate::hash::{hash,hex,unhex};
 use crate::world::World;
 use std::fs::{self,File,OpenOptions};
-use std::io::{Read,Write};
+use std::io::{Read,Write,Seek,SeekFrom};
 use std::path::{Path,PathBuf};
+use std::time::{SystemTime,UNIX_EPOCH};
 use std::os::fd::AsRawFd;
 unsafe extern "C" {fn flock(fd:i32,operation:i32)->i32;}
 const MAX_EVENTS:u64=100_000;
@@ -14,6 +15,8 @@ const ZERO:&str="000000000000000000000000000000000000000000000000000000000000000
 #[derive(Debug)]
 pub struct Journal{
     home:PathBuf,pub world:World,pub head:String,pub count:u64,
+    /// Verified byte position: append/refresh never trusts unverified tails.
+    offset:u64,
 }
 pub struct SingleWriter{_lock:File}
 pub fn writer(home:&Path)->Result<SingleWriter,String>{
@@ -34,23 +37,22 @@ impl Journal{
     pub fn new(home:&Path,genesis:&str)->Result<Self,String>{
         if home.join("events.rw0").exists(){return Err("journal already exists".into())}
         fs::create_dir_all(home).map_err(|e|e.to_string())?;
-        let mut j=Self{home:home.to_owned(),world:World::empty(),head:ZERO.to_string(),count:0};
+        let mut j=Self{home:home.to_owned(),world:World::empty(),head:ZERO.to_string(),count:0,offset:0};
         // Atomically create an empty new file; never truncate existing data.
         OpenOptions::new().write(true).create_new(true).open(home.join("events.rw0"))
           .map_err(|e|e.to_string())?.sync_all().map_err(|e|e.to_string())?;
         j.append(genesis)?;
         Ok(j)
     }
-    pub fn open(home:&Path)->Result<Self,String>{
-        let path=home.join("events.rw0");
-        let meta=fs::metadata(&path).map_err(|e|format!("world absent: {e}"))?;
-        if meta.len()>MAX_BYTES{return Err("journal size bound exceeded".into())}
-        let mut f=File::open(&path).map_err(|e|e.to_string())?;
-        let mut data=String::new();f.read_to_string(&mut data).map_err(|e|e.to_string())?;
-        if data.is_empty()||!data.ends_with('\n'){
-            return Err("empty or torn journal; no automatic repair".into())
-        }
-        let mut world=World::empty();let mut head=ZERO.to_string();let mut count=0;
+    /// Validate a complete continuation in a temporary state BEFORE committing
+    /// anything to the live process. The bytes are already durable on disk.
+    fn ingest_suffix(&mut self,bytes:&[u8])->Result<(),String>{
+        if bytes.is_empty(){return Ok(())}
+        if !bytes.ends_with(b"\n"){return Err("torn journal tail; manual repair required".into())}
+        let data=std::str::from_utf8(bytes).map_err(|e|e.to_string())?;
+        let mut world=self.world.clone();
+        let mut head=self.head.clone();
+        let mut count=self.count;
         for line in data.lines(){
             count+=1;
             if count>MAX_EVENTS{return Err("event count limit".into())}
@@ -58,7 +60,7 @@ impl Journal{
             if v.len()!=4{return Err(format!("malformed journal line {count}"))}
             let seq=v[0].parse::<u64>().map_err(|_|"noninteger sequence")?;
             if seq!=count||v[1]!=head||v[3].len()!=64||
-                  !v[3].bytes().all(|b|b.is_ascii_hexdigit()){
+                !v[3].bytes().all(|b|b.is_ascii_hexdigit()){
                 return Err(format!("integrity/sequence failure at {count}"))
             }
             let calculated=digest(seq,v[1],v[2]);
@@ -67,23 +69,93 @@ impl Journal{
             world.apply(&body).map_err(|e|format!("invalid event {count}: {e}"))?;
             head=v[3].to_string();
         }
-        if world.nodes.is_empty()||world.event_index!=count{return Err("world reconstruction failure".into())}
-        Ok(Self{home:home.to_owned(),world,head,count})
+        if world.event_index!=count || self.offset+bytes.len() as u64>MAX_BYTES {
+            return Err("world counter/size mismatch".into())
+        }
+        self.world=world;self.head=head;self.count=count;
+        self.offset+=bytes.len() as u64;
+        Ok(())
+    }
+    pub fn open(home:&Path)->Result<Self,String>{
+        let path=home.join("events.rw0");
+        let metadata=fs::metadata(&path).map_err(|e|format!("world absent: {e}"))?;
+        if metadata.len()>MAX_BYTES{return Err("journal size bound exceeded".into())}
+        let mut file=File::open(&path).map_err(|e|e.to_string())?;
+        let mut data=Vec::new();file.read_to_end(&mut data).map_err(|e|e.to_string())?;
+        if data.is_empty(){return Err("empty world journal".into())}
+        let mut j=Self{home:home.to_owned(),world:World::empty(),
+                       head:ZERO.to_string(),count:0,offset:0};
+        j.ingest_suffix(&data)?;
+        if j.world.nodes.is_empty() || j.count==0{return Err("missing valid genesis".into())}
+        Ok(j)
+    }
+    /// Called by a writer that HOLDS the kernel lock. This validates only
+    /// unseen bytes: O(new events) instead of replaying all history each tick.
+    pub fn refresh(&mut self)->Result<(),String>{
+        let path=self.home.join("events.rw0");
+        let mut file=File::open(&path).map_err(|e|e.to_string())?;
+        let size=file.metadata().map_err(|e|e.to_string())?.len();
+        if size<self.offset{return Err("journal shrank: refuse continuation".into())}
+        if size>MAX_BYTES{return Err("journal size limit".into())}
+        file.seek(SeekFrom::Start(self.offset)).map_err(|e|e.to_string())?;
+        let mut extra=Vec::new();file.read_to_end(&mut extra).map_err(|e|e.to_string())?;
+        if self.offset+extra.len() as u64!=size{
+            return Err("concurrent journal change during refresh".into())
+        }
+        self.ingest_suffix(&extra)
     }
     pub fn append(&mut self,body:&str)->Result<(),String>{
         if self.count>=MAX_EVENTS{return Err("event count limit".into())}
-        // Check entire prospective transition BEFORE recording.
+        // A complete, valid transition must be constructed before disk write.
         let mut candidate=self.world.clone();
         candidate.apply(body)?;
         let seq=self.count+1;let payload=hex(body.as_bytes());
-        let digest=digest(seq,&self.head,&payload);
-        let record=format!("{seq}\t{}\t{payload}\t{digest}\n",self.head);
+        let new_head=digest(seq,&self.head,&payload);
+        let record=format!("{seq}\t{}\t{payload}\t{new_head}\n",self.head);
+        if self.offset+record.len() as u64>MAX_BYTES{return Err("journal size limit".into())}
         let path=self.home.join("events.rw0");
         let mut file=OpenOptions::new().append(true).open(&path).map_err(|e|e.to_string())?;
+        if file.metadata().map_err(|e|e.to_string())?.len()!=self.offset{
+            return Err("unseen file bytes: refresh and validate under lock".into())
+        }
         file.write_all(record.as_bytes()).map_err(|e|e.to_string())?;
         file.sync_all().map_err(|e|e.to_string())?;
-        self.world=candidate;self.head=digest;self.count=seq;
+        self.world=candidate;self.head=new_head;self.count=seq;
+        self.offset+=record.len() as u64;
         Ok(())
+    }
+    /// Explicit manual recovery ONLY from an incomplete final line; all earlier
+    /// full lines must independently replay correctly. Archive exact original
+    /// bytes before truncating; never auto-recover or discard a complete event.
+    /// Caller MUST hold writer() lock.
+    pub fn recover_torn_tail(home:&Path)->Result<String,String>{
+        let path=home.join("events.rw0");
+        let original=fs::read(&path).map_err(|e|e.to_string())?;
+        if original.is_empty()||original.ends_with(b"\n"){
+            return Err("not a torn tail: refuse destructive repair".into())
+        }
+        let end=original.iter().rposition(|&b|b==b'\n')
+            .ok_or("no complete first event; refuse repair")?+1;
+        let mut verification=Self{home:home.to_owned(),world:World::empty(),
+                    head:ZERO.to_string(),count:0,offset:0};
+        verification.ingest_suffix(&original[..end])?;
+        if verification.world.nodes.is_empty(){return Err("invalid genesis".into())}
+        let nanos=SystemTime::now().duration_since(UNIX_EPOCH)
+             .map_err(|e|e.to_string())?.as_nanos();
+        let backup=home.join(format!("events.rw0.torn_backup_{}_{}.bin",
+                                    std::process::id(),nanos));
+        let mut archive=OpenOptions::new().write(true).create_new(true).open(&backup)
+             .map_err(|e|e.to_string())?;
+        archive.write_all(&original).map_err(|e|e.to_string())?;
+        archive.sync_all().map_err(|e|e.to_string())?;
+        // Archive verified, so only now truncate the irreparably incomplete
+        // tail. The original's valid prefix is preserved byte-for-byte.
+        let file=OpenOptions::new().write(true).open(&path).map_err(|e|e.to_string())?;
+        file.set_len(end as u64).map_err(|e|e.to_string())?;
+        file.sync_all().map_err(|e|e.to_string())?;
+        Self::open(home)?; // verify after truncation
+        Ok(format!("ARCHIVED_TORN_TAIL {} bytes removed={}; backup={}",
+                   verification.count,original.len()-end,backup.display()))
     }
     pub fn checked_replay(&self)->Result<(),String>{
         let recovered=Self::open(&self.home)?;
@@ -128,4 +200,48 @@ let old=fs::read(d.join("events.rw0")).unwrap();assert!(j.append("X;bad").is_err
 assert_eq!(old,fs::read(d.join("events.rw0")).unwrap());
 fs::remove_dir_all(d).unwrap();
 }
+#[test]fn refresh_only_new_events_and_no_stale_append(){
+ let d=temp();let _lk=writer(&d).unwrap();
+ let mut persistent=Journal::new(&d,&World::initial_record_v2(&[1,2,3,4])).unwrap();
+ let mut other=Journal::open(&d).unwrap();
+ persistent.append("T").unwrap();
+ assert!(other.append("T").is_err());
+ other.refresh().unwrap();
+ other.append("O;noaa;spire_3;geomagnetic;230;delta1").err(); // no spire yet
+ other.append("O;noaa;spire_2;geomagnetic;230;delta2").unwrap();
+ persistent.refresh().unwrap();
+ assert_eq!(persistent.count,other.count);
+ assert_eq!(persistent.head,other.head);
+ persistent.append("T").unwrap();
+ persistent.checked_replay().unwrap();
+ fs::remove_dir_all(d).unwrap();
+}
+#[test]fn torn_tail_never_auto_repaired_but_manual_backup_recovers(){
+ let d=temp();let _lk=writer(&d).unwrap();
+ let mut j=Journal::new(&d,&World::initial_record(&[1,2,3,4])).unwrap();
+ j.append("T").unwrap();drop(j);
+ let path=d.join("events.rw0");
+ let mut f=OpenOptions::new().append(true).open(&path).unwrap();
+ f.write_all(b"3\\tABORTED").unwrap();f.sync_all().unwrap();drop(f);
+ assert!(Journal::open(&d).is_err());
+ let message=Journal::recover_torn_tail(&d).unwrap();
+ assert!(message.contains("ARCHIVED_TORN_TAIL"));
+ let recovered=Journal::open(&d).unwrap();
+ assert_eq!(recovered.count,2);
+ assert!(fs::read_dir(&d).unwrap().any(|v|v.unwrap().file_name().to_string_lossy().contains("torn_backup")));
+ assert!(Journal::recover_torn_tail(&d).is_err());
+ fs::remove_dir_all(d).unwrap();
+}
+#[test]fn full_corruption_cannot_be_repaired_by_tail_truncation(){
+ let d=temp();let _lk=writer(&d).unwrap();
+ let mut j=Journal::new(&d,&World::initial_record(&[1,2,3,4])).unwrap();
+ j.append("T").unwrap();drop(j);
+ let path=d.join("events.rw0");let original=fs::read(&path).unwrap();
+ let mut bytes=original.clone();bytes[2]=b'X';bytes.extend_from_slice(b"torn");
+ fs::write(&path,bytes).unwrap();
+ assert!(Journal::recover_torn_tail(&d).is_err());
+ assert_eq!(fs::read(&path).unwrap().last().copied(),Some(b'n'));
+ fs::remove_dir_all(d).unwrap();
+}
+
 }
