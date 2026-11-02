@@ -89,7 +89,7 @@ pub fn ingest(j:&mut Journal,inbox:&Path,key:&[u8])->Result<IngestReport,String>
     let pending=folder(inbox,"pending");let completed=folder(inbox,"completed");
     ensure_dir(&pending)?;ensure_dir(&completed)?;
     let messages=list(&pending)?;
-    let recipient=j.genesis_head()?; // verified independently from Core genesis journal
+    let recipient=j.recipient_id(); // active lineage recipient, verified by Core replay
     let mut out=IngestReport::default();
     for path in messages{
         let name=path.file_name().ok_or("unnamed inbox entry")?;
@@ -228,6 +228,34 @@ fn temp()->PathBuf{
     fs::remove_dir_all(base).unwrap();
 }
 
+#[test]fn forked_recipient_refuses_parent_packet_and_accepts_new_lineage(){
+    let base=temp();let parent_home=base.join("parent");let child_home=base.join("child");
+    let inbox=base.join("inbox");let key=[3u8;32];
+    let _p=writer(&parent_home).unwrap();let _c=writer(&child_home).unwrap();
+    let parent=Journal::new(&parent_home,&World::initial_record_v3(&[1,2,3,4])).unwrap();
+    let mut child=Journal::new(&child_home,&World::initial_record_v3(&[1,2,3,4])).unwrap();
+    assert_eq!(parent.recipient_id(),child.recipient_id());
+    child.append("F;1234567890abcdef1234567890abcdef").unwrap();
+    let branch=child.recipient_id();
+    assert_ne!(branch,parent.recipient_id());
+    assert_eq!(child.genesis_head().unwrap(),parent.genesis_head().unwrap());
+    let old=skin::create_packet_with_key(&key,&parent.recipient_id(),
+        "noaa","spire_1","geomagnetic",430,"parentOnly").unwrap();
+    spool(&inbox,&old).unwrap();
+    let report=ingest(&mut child,&inbox,&key).unwrap();
+    assert_eq!(report.refused,1);assert_eq!(report.accepted,0);
+    assert_eq!(child.count,2);
+    let new=skin::create_packet_with_key(&key,&branch,
+        "noaa","spire_1","geomagnetic",430,"newBranchOnly").unwrap();
+    spool(&inbox,&new).unwrap();
+    let report=ingest(&mut child,&inbox,&key).unwrap();
+    assert_eq!(report.accepted,1);
+    child.append("T").unwrap();
+    assert_eq!(child.world.external_field,0);
+    assert!(child.world.nodes[2].declines>0);
+    child.checked_replay().unwrap();
+    fs::remove_dir_all(base).unwrap();
+}
 #[test]fn cross_world_signed_proposal_cannot_enter_unrelated_core(){
     let base=temp();let world_a=base.join("world_a");let world_b=base.join("world_b");
     let inbox=base.join("inbox");
