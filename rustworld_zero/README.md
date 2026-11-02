@@ -68,13 +68,16 @@ cargo build --release --offline
 ### SKIN kun for privat laboratorium
 
 ```bash
-# Mottaker, privat IPv4, kortlevd, pre-delt testnøkkel (32 random bytes hex):
-./target/release/rustworld_zero listen "$HOME/Documents/rustworld_zero_g3" 192.168.68.58 49762 /path/to/secret 60
+# SKIN-mottaker: INNBOKS, ikke verdensjournal. Privat IPv4, kortlevd.
+./target/release/rustworld_zero listen /tmp/gtrcm-test-inbox 192.168.68.58 49762 /path/to/secret 60
 
-# Avsender; tilbud om en målestørrelse, IKKE direkte CORE-kommando:
-./target/release/rustworld_zero send "$HOME/Documents/rustworld_zero_g3" 192.168.68.58 49762 /path/to/secret noaa spire_2 geomagnetic 230 fresh_unique_nonce
+# Avsender på annen autorisert maskin. Første HOME-argument er bare CLI-kontekst:
+./target/release/rustworld_zero send /tmp/gtrcm-client-context 192.168.68.58 49762 /path/to/secret noaa spire_2 geomagnetic 230 fresh_unique_nonce
 
-# CORE vurderer lokalt:
+# Bare lokal CORE kan overføre det signerte, ubetrodde tilbudet til journal:
+./target/release/rustworld_zero ingest "$HOME/Documents/rustworld_zero_g3" /tmp/gtrcm-test-inbox /path/to/secret
+
+# CORE vurderer eventuelt påvirkning ved neste lokale hendelse:
 ./target/release/rustworld_zero step "$HOME/Documents/rustworld_zero_g3" 1
 ```
 
