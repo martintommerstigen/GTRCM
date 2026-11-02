@@ -168,6 +168,38 @@ impl World {
         let offers=std::mem::take(&mut self.pending);
         for offer in offers {
             let idx=self.nodes.iter().position(|n|n.label==offer.target).unwrap();
+            // G4 is permitted to learn TENTATIVELY from a Skin-delivered
+            // unverified observation. This NEVER authorizes an environmental
+            // field change. The channel's 3-value alphabet is a chosen REP.
+            if self.policy_version==4 && offer.channel=="kp_change" {
+                let permitted=offer.source=="unverified"
+                    && offer.target=="spire_1"
+                    && (-1..=1).contains(&offer.amount)
+                    && self.nodes[idx].energy>=1;
+                if permitted {
+                    let symbol=if offer.amount<0{"down"}
+                               else if offer.amount>0{"up"}else{"same"};
+                    let seq=self.learning.streams.get("kp_change")
+                                 .map(|s|s.next_seq).unwrap_or(0);
+                    let change=self.learning.observe(
+                        "kp_change",seq,symbol,"unverified")
+                        .expect("bounded Core Kp channel must admit declared token");
+                    let n=&mut self.nodes[idx];
+                    n.energy-=1;
+                    n.senses+=1;
+                    n.last_difference=if change.surprised{1}else{0};
+                    n.accepts+=1;
+                    self.dissipated_energy+=1;
+                    self.last_outcomes.push(format!(
+                        "TENTATIVE_KP_LEARN:{}:{}:seq={}:revision={}:no_field_authority",
+                        symbol,offer.nonce,seq,change.changed_model));
+                } else {
+                    self.nodes[idx].declines+=1;
+                    self.last_outcomes.push(format!(
+                        "REFUSE_UNVERIFIED_KP:{}:{}",offer.target,offer.nonce));
+                }
+                continue;
+            }
             let n=&mut self.nodes[idx];
             // The source field is untrusted. These are locally chosen bounded
             // policies, not authentication, intent or a new physical law.
@@ -467,6 +499,43 @@ impl World {
     }
 }
 #[cfg(test)]mod tests{
+#[test]fn g4_skin_unverified_kp_informs_learning_not_environment(){
+ let mut w=World::empty();
+ w.apply(&World::initial_record_v4(&[1,2,3,4])).unwrap();
+ let energy=w.total_energy_v3();
+ w.apply("O;unverified;spire_1;kp_change;1;live_a").unwrap();
+ assert!(w.learning.streams.is_empty());
+ assert_eq!(w.external_field,0);
+ w.apply("T").unwrap();
+ assert_eq!(w.external_field,0);
+ assert_eq!(w.learning.streams["kp_change"].next_seq,1);
+ assert_eq!(w.learning.streams["kp_change"].history,vec!["up"]);
+ assert_eq!(w.learning.streams["kp_change"].origin_claim,"unverified");
+ assert_eq!(w.total_energy_v3(),energy+w.external_energy_in);
+ w.apply("O;noaa;spire_1;kp_change;-1;fake_source").unwrap();
+ w.apply("T").unwrap();
+ assert_eq!(w.learning.streams["kp_change"].next_seq,1);
+ assert_eq!(w.external_field,0);
+ let mut old=World::empty();
+ old.apply(&World::initial_record_v3(&[1,2,3,4])).unwrap();
+ old.apply("O;unverified;spire_1;kp_change;1;legacy").unwrap();
+ old.apply("T").unwrap();
+ assert!(old.learning.streams.is_empty());
+ assert_eq!(old.external_field,0);
+}
+#[test]fn g4_kp_learning_refuses_unpaid_or_out_of_domain_offer(){
+ let mut w=World::empty();
+ w.apply(&World::initial_record_v4(&[1,2,3,4])).unwrap();
+ w.nodes[2].energy=0;
+ w.apply("O;unverified;spire_1;kp_change;1;noenergy").unwrap();
+ w.apply("T").unwrap();
+ assert_eq!(w.learning.streams.len(),0);
+ w.nodes[2].energy=50;
+ w.apply("O;unverified;spire_1;kp_change;99;badvalue").unwrap();
+ w.apply("T").unwrap();
+ assert_eq!(w.learning.streams.len(),0);
+}
+
 #[test]fn g4_cannot_experience_without_paid_capacity(){
  let mut w=World::empty();
  w.apply(&World::initial_record_v4(&[1,2,3,4])).unwrap();
