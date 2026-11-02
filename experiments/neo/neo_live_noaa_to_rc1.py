@@ -64,54 +64,58 @@ def run(args):
         raise AssertionError("Invalid RFP3 was incorrectly accepted")
 
     # The World is a local isolated copy, not the user's original 525 CORE.
-    with tempfile.TemporaryDirectory(prefix="neo_rc1_bridge_") as directory:
-        path=Path(directory)/"world.sqlite"
-        key=b"isolated-demo-only-neo-gtrcm-journal-test-key"
-        journal=Journal(path,key)
-        gateway=Gateway(journal)
-        gateway.setup("bootstrap_agent","neo_sensor_lab")
-        gateway.setup("add_room","observation_square",kind="square")
-        gateway.setup("add_room","private_room",kind="home",privacy="private",steward="neo_sensor_lab")
-        pre=gateway.public_snapshot()
-        rev0=journal.revision
+    # A named lab journal makes cold-start recovery externally testable.
+    directory=Path(args.output).parent / "world"
+    directory.mkdir(parents=True,exist_ok=True)
+    path=directory / "world.sqlite"
+    if path.exists():
+        raise RuntimeError("Refuse to overwrite an existing lab journal")
+    key=b"isolated-demo-only-neo-gtrcm-journal-test-key"
+    journal=Journal(path,key)
+    gateway=Gateway(journal)
+    gateway.setup("bootstrap_agent","neo_sensor_lab")
+    gateway.setup("add_room","observation_square",kind="square")
+    gateway.setup("add_room","private_room",kind="home",privacy="private",steward="neo_sensor_lab")
+    pre=gateway.public_snapshot()
+    rev0=journal.revision
 
-        # Neither raw packet nor claimed node identity can authorize an action.
-        denied=gateway.receive(raw)
-        denied2=gateway.receive(forged)
-        assert not denied["ok"] and not denied2["ok"]
-        assert gateway.public_snapshot()==pre and journal.revision==rev0
-        log.append({"stage":"raw_and_forged_rfp3_have_no_authority",
-                    "original":denied,"forged":denied2,"revision":rev0})
+    # Neither raw packet nor claimed node identity can authorize an action.
+    denied=gateway.receive(raw)
+    denied2=gateway.receive(forged)
+    assert not denied["ok"] and not denied2["ok"]
+    assert gateway.public_snapshot()==pre and journal.revision==rev0
+    log.append({"stage":"raw_and_forged_rfp3_have_no_authority",
+                "original":denied,"forged":denied2,"revision":rev0})
 
-        # A local host policy, NOT an instruction in the RFP3 packet, may
-        # propose a real SKIN action in the simulated world.
-        if float(v["kp"]) <= 5:
-            skin=gateway.bind_trusted_skin("neo_sensor_lab")
-            signed=skin.signed_packet("enter","observation_square")
-            accepted=gateway.receive(signed)
-            assert accepted["ok"] is True and journal.revision==rev0+1
-            assert gateway.world.location["neo_sensor_lab"]=="observation_square"
-            replay=gateway.receive(signed)
-            assert replay=={"ok":False,"error":"replayed_or_out_of_order"}
-            gateway.revoke_skin(skin)
-            expected_event=1
-            log.append({"stage":"separate_trusted_skin_action","result":accepted,
-                        "replay":replay})
-        else:
-            expected_event=0
-            log.append({"stage":"threshold_refusal","kp":v["kp"]})
+    # A local host policy, NOT an instruction in the RFP3 packet, may
+    # propose a real SKIN action in the simulated world.
+    if float(v["kp"]) <= 5:
+        skin=gateway.bind_trusted_skin("neo_sensor_lab")
+        signed=skin.signed_packet("enter","observation_square")
+        accepted=gateway.receive(signed)
+        assert accepted["ok"] is True and journal.revision==rev0+1
+        assert gateway.world.location["neo_sensor_lab"]=="observation_square"
+        replay=gateway.receive(signed)
+        assert replay=={"ok":False,"error":"replayed_or_out_of_order"}
+        gateway.revoke_skin(skin)
+        expected_event=1
+        log.append({"stage":"separate_trusted_skin_action","result":accepted,
+                    "replay":replay})
+    else:
+        expected_event=0
+        log.append({"stage":"threshold_refusal","kp":v["kp"]})
 
-        end=gateway.public_snapshot()
-        assert end["event_count"]-pre["event_count"]==expected_event
-        journal.close()
+    end=gateway.public_snapshot()
+    assert end["event_count"]-pre["event_count"]==expected_event
+    journal.close()
 
-        # New process would not inherit the old SKIN session:
-        journal2=Journal(path,key)
-        restored=Gateway(journal2)
-        assert restored.public_snapshot()==end and restored._sessions=={}
-        assert restored.world.location["neo_sensor_lab"]==(
-            "observation_square" if expected_event else None)
-        journal2.close()
+    # New process would not inherit the old SKIN session:
+    journal2=Journal(path,key)
+    restored=Gateway(journal2)
+    assert restored.public_snapshot()==end and restored._sessions=={}
+    assert restored.world.location["neo_sensor_lab"]==(
+        "observation_square" if expected_event else None)
+    journal2.close()
 
     result={"status":"PASS","source":"real HTTPS NOAA via Greg, authenticated LAN Greg to Mac",
         "noaa":v,"rfp3_packet_hex":raw.hex(),
