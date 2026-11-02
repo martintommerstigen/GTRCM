@@ -134,6 +134,11 @@ impl World {
                 n.last_difference=(offer.amount-self.external_field).abs();
                 self.external_field=offer.amount;
                 n.trust=clamp(n.trust+2);
+                if self.policy_version==3{
+                    // Accepted external information is not costless.
+                    n.energy-=3;
+                    self.dissipated_energy+=3;
+                }
                 self.last_outcomes.push(format!("ACCEPT:{}:{}",n.label,offer.nonce));
             }else{
                 n.declines+=1;
@@ -496,6 +501,31 @@ fn world()->World{
  assert!(b.nodes.iter().filter(|n|!n.mature).any(|n|n.energy==0));
  assert_eq!(a.external_energy_in,0);
  assert_eq!(b.external_energy_in,0);
+}
+#[test]fn v3_starvation_refuses_free_experience(){
+ let mut w=World::empty();
+ w.apply(&World::initial_record_v3(&[101,202,303,404])).unwrap();
+ w.region_resources=[0;6]; // lab negative control: no inherited stored resources
+ w.nodes[2].energy=0;w.nodes[3].energy=0;
+ let prior=w.total_energy_v3();
+ w.apply("T").unwrap();
+ assert_eq!(w.total_energy_v3(),prior+w.external_energy_in);
+ assert!(w.rest_events>0,"a zero-resource learner must rest");
+ assert_eq!(w.nodes[3].senses,0,"no sensory experience without paid cost");
+ for _ in 0..30{w.apply("T").unwrap();}
+ assert_eq!(w.total_energy_v3(),prior+w.external_energy_in);
+ assert!(w.nodes[3].senses>0,"resource supply can permit later observation");
+}
+#[test]fn v3_external_signal_has_dissipative_cost(){
+ let mut w=World::empty();
+ w.apply(&World::initial_record_v3(&[1,2,3,4])).unwrap();
+ let prior=w.total_energy_v3();
+ w.apply("O;noaa;spire_1;geomagnetic;230;costed1").unwrap();
+ assert_eq!(w.total_energy_v3(),prior);
+ w.apply("T").unwrap();
+ assert_eq!(w.total_energy_v3(),prior+w.external_energy_in);
+ assert_eq!(w.external_field,230);
+ assert_eq!(w.nodes[2].accepts,1);
 }
 #[test]fn record_format_refuses_payload(){
  assert!(World::offer_record("x;w","spire_1","geomagnetic",1,"n").is_err());
