@@ -89,6 +89,7 @@ pub fn ingest(j:&mut Journal,inbox:&Path,key:&[u8])->Result<IngestReport,String>
     let pending=folder(inbox,"pending");let completed=folder(inbox,"completed");
     ensure_dir(&pending)?;ensure_dir(&completed)?;
     let messages=list(&pending)?;
+    let recipient=j.genesis_head()?; // verified independently from Core genesis journal
     let mut out=IngestReport::default();
     for path in messages{
         let name=path.file_name().ok_or("unnamed inbox entry")?;
@@ -103,7 +104,7 @@ pub fn ingest(j:&mut Journal,inbox:&Path,key:&[u8])->Result<IngestReport,String>
         if name.to_string_lossy()!=expected{
             return Err("inbox content hash/name mismatch; fail closed".into())
         }
-        let decision=skin::verify_request(key,raw).and_then(|event|{
+        let decision=skin::verify_request(key,&recipient,raw).and_then(|event|{
             // A semantic rejection belongs to Core policy and can be
             // archived as refused. A storage failure must STOP ingestion
             // without moving the envelope out of the pending queue.
@@ -146,7 +147,7 @@ fn temp()->PathBuf{
     let j=Journal::new(&world,&World::initial_record_v3(&[1,2,3,4])).unwrap();
     let hash=j.head.clone();let events=j.count;drop(j);
     let key=[3u8;32];
-    let frame=skin::create_packet_with_key(&key,"noaa","spire_1","geomagnetic",230,"inboxTest1").unwrap();
+    let frame=skin::create_packet_with_key(&key,&j.genesis_head().unwrap(),"noaa","spire_1","geomagnetic",230,"inboxTest1").unwrap();
     assert!(spool(&inbox,&frame).unwrap().starts_with("SPOOLED_UNTRUSTED"));
     let j=Journal::open(&world).unwrap();
     assert_eq!(events,j.count);assert_eq!(hash,j.head);
@@ -156,7 +157,9 @@ fn temp()->PathBuf{
     let report=ingest(&mut j,&inbox,&key).unwrap();
     assert_eq!(report,IngestReport{accepted:1,refused:0,moved:1});
     assert_eq!(j.count,2);assert_eq!(j.world.external_field,0);
-    j.append("T").unwrap();assert_eq!(j.world.external_field,230);
+    j.append("T").unwrap();assert_eq!(j.world.external_field,0);
+    assert_eq!(j.world.nodes[2].declines,1);
+    assert_eq!(j.world.nodes[2].accepts,0);
     assert_eq!(list(&inbox.join("completed")).unwrap().len(),1);
     fs::remove_dir_all(base).unwrap();
 }
@@ -164,7 +167,7 @@ fn temp()->PathBuf{
     let base=temp();let world=base.join("world");let inbox=base.join("inbox");
     let _lock=writer(&world).unwrap();
     let mut j=Journal::new(&world,&World::initial_record_v3(&[1,2,3,4])).unwrap();
-    let legitimate=skin::create_packet_with_key(&[3u8;32],"noaa","spire_1","geomagnetic",230,"forgedNonce").unwrap();
+    let legitimate=skin::create_packet_with_key(&[3u8;32],&j.genesis_head().unwrap(),"noaa","spire_1","geomagnetic",230,"forgedNonce").unwrap();
     let forged=legitimate.replace(";230;",";231;");
     spool(&inbox,&forged).unwrap();
     let report=ingest(&mut j,&inbox,&[3u8;32]).unwrap();
@@ -178,9 +181,9 @@ fn temp()->PathBuf{
     let _lock=writer(&world).unwrap();
     let mut j=Journal::new(&world,&World::initial_record_v3(&[1,2,3,4])).unwrap();
     let key=[3u8;32];
-    let msg=skin::create_packet_with_key(&key,"noaa","spire_1","geomagnetic",230,"repeatA1").unwrap();
+    let msg=skin::create_packet_with_key(&key,&j.genesis_head().unwrap(),"noaa","spire_1","geomagnetic",230,"repeatA1").unwrap();
     spool(&inbox,&msg).unwrap();
-    let event=skin::verify_request(&key,&msg).unwrap();
+    let event=skin::verify_request(&key,&j.genesis_head().unwrap(),&msg).unwrap();
     j.append(&event).unwrap(); // mimic crash right before mailbox ACK rename
     let count=j.count;
     let report=ingest(&mut j,&inbox,&key).unwrap();
@@ -216,7 +219,7 @@ fn temp()->PathBuf{
     let _lock=writer(&world).unwrap();
     let mut j=Journal::new(&world,&World::initial_record_v3(&[1,2,3,4])).unwrap();
     let key=[3u8;32];
-    let msg=skin::create_packet_with_key(&key,"noaa","spire_1","geomagnetic",230,"e1").unwrap();
+    let msg=skin::create_packet_with_key(&key,&j.genesis_head().unwrap(),"noaa","spire_1","geomagnetic",230,"e1").unwrap();
     spool(&inbox,&msg).unwrap();
     let file=list(&inbox.join("pending")).unwrap().pop().unwrap();
     fs::write(&file,b"corrupted").unwrap();
@@ -224,4 +227,23 @@ fn temp()->PathBuf{
     assert_eq!(j.count,1);
     fs::remove_dir_all(base).unwrap();
 }
+
+#[test]fn cross_world_signed_proposal_cannot_enter_unrelated_core(){
+    let base=temp();let world_a=base.join("world_a");let world_b=base.join("world_b");
+    let inbox=base.join("inbox");
+    let lock_a=writer(&world_a).unwrap();let _lock_b=writer(&world_b).unwrap();
+    let a=Journal::new(&world_a,&World::initial_record_v3(&[1,2,3,4])).unwrap();
+    let mut b=Journal::new(&world_b,&World::initial_record_v3(&[11,12,13,14])).unwrap();
+    let key=[3u8;32];
+    let frame=skin::create_packet_with_key(&key,&a.genesis_head().unwrap(),"noaa",
+        "spire_1","geomagnetic",230,"wrongWorld").unwrap();
+    spool(&inbox,&frame).unwrap();
+    let report=ingest(&mut b,&inbox,&key).unwrap();
+    assert_eq!(report.accepted,0);
+    assert_eq!(report.refused,1);
+    assert_eq!(b.count,1);
+    b.append("T").unwrap();assert_eq!(b.world.external_field,0);
+    drop(lock_a);fs::remove_dir_all(base).unwrap();
+}
+
 }
