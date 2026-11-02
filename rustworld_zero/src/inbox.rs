@@ -7,20 +7,30 @@ use crate::journal::Journal;
 use crate::skin;
 use std::fs::{self,File,OpenOptions};
 use std::io::Write;
-use std::os::unix::fs::{OpenOptionsExt,PermissionsExt};
+use std::os::unix::fs::{OpenOptionsExt,PermissionsExt,DirBuilderExt};
 use std::path::{Path,PathBuf};
 
 const MAX_PENDING:usize=64;
 const MAX_PACKET:usize=512;
 fn folder(home:&Path,name:&str)->PathBuf{home.join(name)}
 fn ensure_dir(path:&Path)->Result<(),String>{
-    fs::create_dir_all(path).map_err(|e|e.to_string())?;
+    // NEVER chmod an existing arbitrary directory, which could change a
+    // user's home directory or even system root if a CLI path is wrong.
+    if !path.exists(){
+        let mut create=fs::DirBuilder::new();
+        create.mode(0o700);
+        create.create(path).map_err(|e|e.to_string())?;
+    }
     let meta=fs::symlink_metadata(path).map_err(|e|e.to_string())?;
     if !meta.file_type().is_dir(){return Err("inbox path is not a directory".into())}
-    fs::set_permissions(path,fs::Permissions::from_mode(0o700)).map_err(|e|e.to_string())
+    if meta.permissions().mode()&0o077!=0{
+        return Err("mailbox directory must already be private (0700)".into())
+    }
+    Ok(())
 }
 fn checked_name(s:&str)->bool{
-    s.len()==70&&s.ends_with(".offer")&&s[..64].bytes().all(|b|b.is_ascii_hexdigit())
+    let bytes=s.as_bytes();
+    bytes.len()==70&&bytes.ends_with(b".offer")&&bytes[..64].iter().all(|b|b.is_ascii_hexdigit())
 }
 fn fsync_dir(path:&Path)->Result<(),String>{
     File::open(path).and_then(|f|f.sync_all()).map_err(|e|e.to_string())
@@ -47,21 +57,26 @@ pub fn spool(inbox:&Path,signed_request:&str)->Result<String,String>{
     ensure_dir(inbox)?;
     let pending=folder(inbox,"pending");
     let completed=folder(inbox,"completed");
-    ensure_dir(&pending)?;ensure_dir(&completed)?;
+    let staging=folder(inbox,"staging");
+    ensure_dir(&pending)?;ensure_dir(&completed)?;ensure_dir(&staging)?;
     let file_name=format!("{}.offer",hex(&hash(signed_request.as_bytes())));
     let path=pending.join(&file_name);
     if completed.join(&file_name).exists()||path.exists(){
         return Err("duplicate request; do not replay".into())
     }
     if list(&pending)?.len()>=MAX_PENDING{return Err("inbox capacity reached".into())}
-    // create_new prevents overwriting any existing mailbox record.
-    // On crash before a complete durable write, Core must reject the
-    // incomplete item; no automatic partial-message replay.
+    // The Core must NEVER see a partially written message. Create a
+    // same-filesystem staging file, sync it, then atomically rename into
+    // the visible pending queue. The deterministic staging name prevents
+    // simultaneous writes of the same request.
+    let stage=staging.join(format!("{}.tmp",&file_name[..64]));
     let mut f=OpenOptions::new().write(true).create_new(true).mode(0o600)
-        .open(&path).map_err(|e|e.to_string())?;
+        .open(&stage).map_err(|e|e.to_string())?;
     f.write_all(signed_request.as_bytes()).map_err(|e|e.to_string())?;
     f.sync_all().map_err(|e|e.to_string())?;
-    fsync_dir(&pending)?;
+    fsync_dir(&staging)?;
+    fs::rename(&stage,&path).map_err(|e|e.to_string())?;
+    fsync_dir(&pending)?;fsync_dir(&staging)?;
     Ok(format!("SPOOLED_UNTRUSTED;{}", &file_name[..64]))
 }
 #[derive(Debug,Default,Clone,PartialEq,Eq)]
@@ -172,6 +187,28 @@ fn temp()->PathBuf{
     assert_eq!(report.accepted,0);assert_eq!(report.refused,1);
     assert_eq!(j.count,count);
     assert_eq!(list(&inbox.join("completed")).unwrap().len(),1);
+    fs::remove_dir_all(base).unwrap();
+}
+#[test]fn corrupted_staging_file_never_visible_to_core(){
+    let base=temp();let world=base.join("world");let inbox=base.join("inbox");
+    let _lock=writer(&world).unwrap();
+    let mut j=Journal::new(&world,&World::initial_record_v3(&[1,2,3,4])).unwrap();
+    let key=[3u8;32];
+    let stage=inbox.join("staging");
+    ensure_dir(&inbox).unwrap();ensure_dir(&stage).unwrap();
+    fs::write(stage.join("partial.tmp"),b"partial unsigned data").unwrap();
+    let report=ingest(&mut j,&inbox,&key).unwrap();
+    assert_eq!(report,IngestReport::default());
+    assert_eq!(j.count,1);
+    fs::remove_dir_all(base).unwrap();
+}
+#[test]fn never_repermission_preexisting_shared_directory(){
+    let base=temp();fs::create_dir(&base).unwrap();
+    fs::set_permissions(&base,fs::Permissions::from_mode(0o755)).unwrap();
+    let before=fs::metadata(&base).unwrap().permissions().mode()&0o777;
+    assert!(spool(&base,"none").is_err());
+    let after=fs::metadata(&base).unwrap().permissions().mode()&0o777;
+    assert_eq!(before,after);
     fs::remove_dir_all(base).unwrap();
 }
 #[test]fn corrupt_mailbox_does_not_change_core(){
