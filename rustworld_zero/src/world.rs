@@ -128,8 +128,23 @@ impl World {
                     return Err("learning events require explicit G4".into())
                 }
                 let sequence=seq.parse::<u64>().map_err(|_|"invalid experience sequence")?;
-                let result=self.learning.observe(stream,sequence,symbol,origin)?;
-                self.last_outcomes=vec![format!("CORE_EXPERIENCE:{}:{}:surprised={}:revision={}:depth={}:inquiry={}",
+                // G4 experience is not free. It consumes one locally bounded
+                // energy unit from the learner handle, not a fabricated sensor.
+                let observer=self.nodes.iter().position(|n|n.label=="spire_1")
+                    .ok_or("G4 learner handle missing")?;
+                if self.nodes[observer].energy<1 {
+                    return Err("no paid capacity for further experience".into());
+                }
+                // Validate the correction without mutating *any* Core fields
+                // until both source/sequence and energy checks have passed.
+                let mut corrected=self.learning.clone();
+                let result=corrected.observe(stream,sequence,symbol,origin)?;
+                self.learning=corrected;
+                self.nodes[observer].energy-=1;
+                self.nodes[observer].senses+=1;
+                self.nodes[observer].last_difference=if result.surprised{1}else{0};
+                self.dissipated_energy+=1;
+                self.last_outcomes=vec![format!("PAID_CORE_EXPERIENCE:{}:{}:surprised={}:revision={}:depth={}:inquiry={}",
                     stream,sequence,result.surprised,result.changed_model,result.preferred,result.inquiry)];
             }
             ["W",target,mode]=>{
@@ -452,6 +467,22 @@ impl World {
     }
 }
 #[cfg(test)]mod tests{
+#[test]fn g4_cannot_experience_without_paid_capacity(){
+ let mut w=World::empty();
+ w.apply(&World::initial_record_v4(&[1,2,3,4])).unwrap();
+ w.nodes[2].energy=0;
+ let original=w.summary();
+ assert!(w.apply("E;synthetic;sp;0;new").is_err());
+ assert_eq!(original,w.summary());
+ assert_eq!(w.learning.streams.len(),0);
+ w.nodes[2].energy=1;
+ let before=w.total_energy_v3();
+ w.apply("E;synthetic;sp;0;new").unwrap();
+ assert_eq!(before,w.total_energy_v3());
+ assert_eq!(w.nodes[2].energy,0);
+ assert_eq!(w.dissipated_energy,1);
+}
+
 #[test]fn g4_experience_core_is_opt_in_and_old_world_stays_unchanged(){
  let mut w=World::empty();
  w.apply(&World::initial_record_v4(&[11,22,33,44])).unwrap();
