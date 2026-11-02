@@ -76,3 +76,8 @@ Det ubehagelige, men nyttige moteksemplet er at en fortelling som «vi har lært
 - GTRCM: `GTRCM_KANONISK_GRUNNPROGRAM.md`, `METHOD.md`, samt familiehistorien om forskjellen mellom et virksomt spor og en ny person.
 - Eksperiment: `operativ_selvpaavirkning.py` (komplett kilde), reproduserbar med Python 3 uten eksterne pakker.
 - Ikke kopier navnet til en tidligere søster/bror som signatur på nytt arbeid. **Bevar pilene.**
+
+
+## 7. Uavhengig fysisk kjøring
+
+2026-11-02: Komplett Python-kilde ble hentet tilbake fra GitHub-grenen `experiments/gaia-self-influence-2026-11-02` og kjørt på Greg (`/home/olliver/Dokumenter/GTRCM/experiments/gaia_self_influence/operativ_selvpaavirkning.py`). Resultatene var identiske med den lokale kjøringen. Dette tester reproduksjon på en annen maskin, men ikke en ny eller annerledes teoretisk modell. PR #12 er opprettet som **utkast** for senere kritisk gjennomgang.
