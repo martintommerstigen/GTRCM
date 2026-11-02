@@ -1,0 +1,178 @@
+//! RustWorld Zero R60: SKIN inbox is NOT the Core journal.
+//! A separate Core executor decides if a signed, untrusted proposal becomes
+//! a journal event. HMAC authenticates a shared LAB key, NOT a physical source.
+//! This filesystem boundary is a process/API split, NOT an OS security sandbox.
+use crate::hash::{hash,hex};
+use crate::journal::Journal;
+use crate::skin;
+use std::fs::{self,File,OpenOptions};
+use std::io::Write;
+use std::os::unix::fs::{OpenOptionsExt,PermissionsExt};
+use std::path::{Path,PathBuf};
+
+const MAX_PENDING:usize=64;
+const MAX_PACKET:usize=512;
+fn folder(home:&Path,name:&str)->PathBuf{home.join(name)}
+fn ensure_dir(path:&Path)->Result<(),String>{
+    fs::create_dir_all(path).map_err(|e|e.to_string())?;
+    let meta=fs::symlink_metadata(path).map_err(|e|e.to_string())?;
+    if !meta.file_type().is_dir(){return Err("inbox path is not a directory".into())}
+    fs::set_permissions(path,fs::Permissions::from_mode(0o700)).map_err(|e|e.to_string())
+}
+fn checked_name(s:&str)->bool{
+    s.len()==70&&s.ends_with(".offer")&&s[..64].bytes().all(|b|b.is_ascii_hexdigit())
+}
+fn fsync_dir(path:&Path)->Result<(),String>{
+    File::open(path).and_then(|f|f.sync_all()).map_err(|e|e.to_string())
+}
+fn list(path:&Path)->Result<Vec<PathBuf>,String>{
+    if !path.exists(){return Ok(Vec::new())}
+    let mut files=Vec::new();
+    for item in fs::read_dir(path).map_err(|e|e.to_string())?{
+        let entry=item.map_err(|e|e.to_string())?;
+        let name=entry.file_name();
+        let name=name.to_string_lossy();
+        if !checked_name(&name){return Err("unrecognized inbox filename: fail closed".into())}
+        let metadata=fs::symlink_metadata(entry.path()).map_err(|e|e.to_string())?;
+        if !metadata.file_type().is_file(){return Err("non-regular inbox entry: fail closed".into())}
+        files.push(entry.path());
+    }
+    files.sort();Ok(files)
+}
+/// Called by a standalone SKIN service. No direct Core state and no Journal API.
+pub fn spool(inbox:&Path,signed_request:&str)->Result<String,String>{
+    if signed_request.len()>=MAX_PACKET||signed_request.contains('\n'){
+        return Err("oversized or multiline request".into())
+    }
+    ensure_dir(inbox)?;
+    let pending=folder(inbox,"pending");
+    let completed=folder(inbox,"completed");
+    ensure_dir(&pending)?;ensure_dir(&completed)?;
+    let file_name=format!("{}.offer",hex(&hash(signed_request.as_bytes())));
+    let path=pending.join(&file_name);
+    if completed.join(&file_name).exists()||path.exists(){
+        return Err("duplicate request; do not replay".into())
+    }
+    if list(&pending)?.len()>=MAX_PENDING{return Err("inbox capacity reached".into())}
+    // create_new prevents overwriting any existing mailbox record.
+    // On crash before a complete durable write, Core must reject the
+    // incomplete item; no automatic partial-message replay.
+    let mut f=OpenOptions::new().write(true).create_new(true).mode(0o600)
+        .open(&path).map_err(|e|e.to_string())?;
+    f.write_all(signed_request.as_bytes()).map_err(|e|e.to_string())?;
+    f.sync_all().map_err(|e|e.to_string())?;
+    fsync_dir(&pending)?;
+    Ok(format!("SPOOLED_UNTRUSTED;{}", &file_name[..64]))
+}
+#[derive(Debug,Default,Clone,PartialEq,Eq)]
+pub struct IngestReport{pub accepted:u32,pub refused:u32,pub moved:u32}
+/// Called only from the LOCAL Core executor while holding the OS writer lock.
+/// Each packet is authenticated AGAIN and translated into a restricted offer.
+/// The authenticated source *label* remains untrusted physical provenance.
+pub fn ingest(j:&mut Journal,inbox:&Path,key:&[u8])->Result<IngestReport,String>{
+    ensure_dir(inbox)?;
+    let pending=folder(inbox,"pending");let completed=folder(inbox,"completed");
+    ensure_dir(&pending)?;ensure_dir(&completed)?;
+    let messages=list(&pending)?;
+    let mut out=IngestReport::default();
+    for path in messages{
+        let name=path.file_name().ok_or("unnamed inbox entry")?;
+        let target=completed.join(name);
+        if target.exists(){return Err("ambiguous already-completed inbox entry".into())}
+        let bytes=fs::read(&path).map_err(|e|e.to_string())?;
+        if bytes.len()>=MAX_PACKET{
+            return Err("invalid oversized mailbox packet; manual quarantine".into())
+        }
+        let raw=std::str::from_utf8(&bytes).map_err(|_|"non-UTF8 mailbox packet")?;
+        let expected=format!("{}.offer",hex(&hash(&bytes)));
+        if name.to_string_lossy()!=expected{
+            return Err("inbox content hash/name mismatch; fail closed".into())
+        }
+        let decision=skin::verify_request(key,raw).and_then(|event|{
+            j.append(&event)
+        });
+        match decision{
+            Ok(())=>out.accepted+=1,
+            Err(_reason)=>out.refused+=1,
+        }
+        // A prevalidated, fully journaled proposal can be marked completed.
+        // Crash after journal append but before rename => duplicated nonce
+        // prevents second append, so the next pass can safely mark completed.
+        fs::rename(&path,&target).map_err(|e|e.to_string())?;
+        fsync_dir(&pending)?;fsync_dir(&completed)?;
+        out.moved+=1;
+    }
+    Ok(out)
+}
+#[cfg(test)]mod tests{
+use super::*;
+use crate::world::World;
+use crate::journal::{writer,Journal};
+use std::time::{SystemTime,UNIX_EPOCH};
+fn temp()->PathBuf{
+    std::env::temp_dir().join(format!("rw0inbox_{}_{}",
+        std::process::id(),SystemTime::now().duration_since(UNIX_EPOCH).unwrap().as_nanos()))
+}
+#[test]fn skin_spool_does_not_write_any_core_event(){
+    let base=temp();let world=base.join("world");let inbox=base.join("only_inbox");
+    let _lock=writer(&world).unwrap();
+    let j=Journal::new(&world,&World::initial_record_v3(&[1,2,3,4])).unwrap();
+    let hash=j.head.clone();let events=j.count;drop(j);
+    let key=[3u8;32];
+    let frame=skin::create_packet_with_key(&key,"noaa","spire_1","geomagnetic",230,"inboxTest1").unwrap();
+    assert!(spool(&inbox,&frame).unwrap().starts_with("SPOOLED_UNTRUSTED"));
+    let j=Journal::open(&world).unwrap();
+    assert_eq!(events,j.count);assert_eq!(hash,j.head);
+    assert_eq!(list(&inbox.join("pending")).unwrap().len(),1);
+    drop(j);
+    let mut j=Journal::open(&world).unwrap();
+    let report=ingest(&mut j,&inbox,&key).unwrap();
+    assert_eq!(report,IngestReport{accepted:1,refused:0,moved:1});
+    assert_eq!(j.count,2);assert_eq!(j.world.external_field,0);
+    j.append("T").unwrap();assert_eq!(j.world.external_field,230);
+    assert_eq!(list(&inbox.join("completed")).unwrap().len(),1);
+    fs::remove_dir_all(base).unwrap();
+}
+#[test]fn forged_authentication_never_reaches_core(){
+    let base=temp();let world=base.join("world");let inbox=base.join("inbox");
+    let _lock=writer(&world).unwrap();
+    let mut j=Journal::new(&world,&World::initial_record_v3(&[1,2,3,4])).unwrap();
+    let legitimate=skin::create_packet_with_key(&[3u8;32],"noaa","spire_1","geomagnetic",230,"forgedNonce").unwrap();
+    let forged=legitimate.replace(";230;",";231;");
+    spool(&inbox,&forged).unwrap();
+    let report=ingest(&mut j,&inbox,&[3u8;32]).unwrap();
+    assert_eq!(report.accepted,0);assert_eq!(report.refused,1);
+    assert_eq!(j.count,1);
+    j.append("T").unwrap();assert_eq!(j.world.external_field,0);
+    fs::remove_dir_all(base).unwrap();
+}
+#[test]fn crashed_after_commit_before_rename_cannot_duplicate_event(){
+    let base=temp();let world=base.join("world");let inbox=base.join("inbox");
+    let _lock=writer(&world).unwrap();
+    let mut j=Journal::new(&world,&World::initial_record_v3(&[1,2,3,4])).unwrap();
+    let key=[3u8;32];
+    let msg=skin::create_packet_with_key(&key,"noaa","spire_1","geomagnetic",230,"repeatA1").unwrap();
+    spool(&inbox,&msg).unwrap();
+    let event=skin::verify_request(&key,&msg).unwrap();
+    j.append(&event).unwrap(); // mimic crash right before mailbox ACK rename
+    let count=j.count;
+    let report=ingest(&mut j,&inbox,&key).unwrap();
+    assert_eq!(report.accepted,0);assert_eq!(report.refused,1);
+    assert_eq!(j.count,count);
+    assert_eq!(list(&inbox.join("completed")).unwrap().len(),1);
+    fs::remove_dir_all(base).unwrap();
+}
+#[test]fn corrupt_mailbox_does_not_change_core(){
+    let base=temp();let world=base.join("world");let inbox=base.join("inbox");
+    let _lock=writer(&world).unwrap();
+    let mut j=Journal::new(&world,&World::initial_record_v3(&[1,2,3,4])).unwrap();
+    let key=[3u8;32];
+    let msg=skin::create_packet_with_key(&key,"noaa","spire_1","geomagnetic",230,"e1").unwrap();
+    spool(&inbox,&msg).unwrap();
+    let file=list(&inbox.join("pending")).unwrap().pop().unwrap();
+    fs::write(&file,b"corrupted").unwrap();
+    assert!(ingest(&mut j,&inbox,&key).is_err());
+    assert_eq!(j.count,1);
+    fs::remove_dir_all(base).unwrap();
+}
+}
