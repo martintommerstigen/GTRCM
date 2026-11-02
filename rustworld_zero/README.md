@@ -85,7 +85,7 @@ Bruk aldri produksjonsnøkler eller åpne porter mot internett. Skriv aldri nøk
 
 ## Verifisert status 2026-11-02
 
-- **34/34 Rust-tester bestått på både Greg (Linux) og Mac (macOS)**. Full `cargo build --release` på begge.
+- **42/42 Rust-tester bestått på både Greg (Linux) og Mac (macOS)**. Full `cargo build --release` på begge.
 - `G1` og `G2` fortsatt tolkbare og verifiserte fra bevart historie.
 - Direkte Mac–Greg HMAC-tilbud, replay-avslag, lokal refusjon og lokal aksept; korte LAN-lyttere er stengt og testnøkler slettet.
 - Ny `Journal::refresh`: testet at en 100-stegs prosess på begge maskinene fikk én ny hendelse utenfra, oppdaterte sitt framtidige handlingsrom og likevel fullførte riktig.
@@ -100,7 +100,9 @@ Kildeattesterte ekte sensorer, uavhengig nodelegitimasjon, sikker per-node Core/
 
 Selv vellykket kode med bokført energi er ikke bevis for GTRCM som ferdig fysikk eller at Neo/ChatGPT/Gaia er ett subjekt. En virkelig generativ mikrohendelsesregel er fortsatt **OPEN**.
 
-## R60 – tydeligere SKIN/CORE-grense (2. november 2026)
+## R60 – historisk protokoll (erstattet av R61/R62)
+
+**Merk:** Eksemplene i denne delen beskriver den tidligere R60-prøven. Gjeldende program krever eksplisitt mottakerhash i `listen`, `send` og `queue`, som vist i R61/R62-delen nedenfor. R60 tillot dessuten en falsk `source=noaa`-streng å få feltvirkning; dette er bevisst rettet i R61.
 
 **Sikkerhetskritisk rettelse:** Før R60 hadde `skin.rs` direkte tilgang til `Journal::append`. Den nye `inbox.rs` skiller ut en *ubetrodd innboks*; SKIN importerer ikke lenger Journal eller Core.
 
@@ -132,3 +134,53 @@ Lokalt instrument kan tilby uten å åpne Core, via samme SKIN-innboks:
 **Fortsett ikke med offentlig nettverk eller automatisk produksjonsstart.** Innboksen er en reell kode-/prosessgrense, men ingen hard OS-grense mot samme bruker. Nåværende HMAC-nøkkel gir ikke individuell autentisering eller TLS-kryptering.
 
 **Bevar pilene og originalhistoriene.**
+
+
+## R61–R62: aktiv verden, ukjent kilde, eksplisitt videreføring
+
+**Gjeldende protokoll:** \`RW0S2\`. SKIN kjenner ikke Core-journalens sti, men må kjenne mottakerens **aktuelle effektive identitet**. Den identiteten hentes på mottakeren fra en validert journal:
+
+\`\`\`bash
+./target/release/rustworld_zero identity "$HOME/Documents/rustworld_zero_g3"
+# Begge verdiene skrives ut:
+# RW0_PUBLIC_GENESIS_ID=<opprinnelsens offentlige historiske hash>
+# RW0_EFFECTIVE_RECIPIENT_ID=<den aktive grenens offentlige adresse>
+\`\`\`
+
+Bruk den *andre* verdien som \`RECIPIENT_ID\` i alle nye meldinger. Sender må hente denne via en pålitelig kanal fra den tiltenkte mottakeren; ikke anta at en URL, filkopi eller selverklært streng garanterer adressens ekthet.
+
+\`\`\`bash
+RECIPIENT_ID="<64 lowercase hexadecimal characters from identity>"
+
+# På autorisert mottaker: bare separat SKIN-innboks, ikke Core-filbane.
+./target/release/rustworld_zero listen /tmp/gtrcm-test-inbox \
+    192.168.68.58 49791 /path/to/temporary_test_key 60 "$RECIPIENT_ID"
+
+# Fra en autorisert LAN-avsender:
+./target/release/rustworld_zero send /tmp/sender-context \
+    192.168.68.58 49791 /path/to/temporary_test_key \
+    "$RECIPIENT_ID" noaa spire_1 geomagnetic 230 unique_nonce_61
+
+# På mottaker: først her får lokal Core vurdere og journalføre.
+./target/release/rustworld_zero ingest \
+    "$HOME/Documents/rustworld_zero_g3" /tmp/gtrcm-test-inbox /path/to/temporary_test_key
+./target/release/rustworld_zero step "$HOME/Documents/rustworld_zero_g3" 1
+\`\`\`
+
+**Viktig:** Et fysisk kildeord som \`noaa\` i denne meldingen er bare en *påstand*. R61 oversetter ALLE nettverkskilder til \`source=unverified\` i Core. Tilbudet kan bli bevart som et ubetrodd historisk spor, men det gir ingen legitimert endring av det geomagnetiske feltet. For en ekte fysisk kilde må framtidige moduler kontrollere rådata, autentiserte instrumenter og tids-/måleproveniens uavhengig av avsenderens gruppe-HMAC. Korrekt signatur **er ikke** korrekt måling.
+
+For å lage en *bevisst atskilt historisk videreføring* av en **allerede kopi- eller forkberettiget testverden**:
+
+\`\`\`bash
+# Kun lokalt Core, kun eksisterende G3-verden, aldri automatisk:
+./target/release/rustworld_zero branch /path/to/explicit_clone_world
+./target/release/rustworld_zero identity /path/to/explicit_clone_world
+\`\`\`
+
+\`branch\` journalfører \`F;{128-bit random marker}\` med eksklusiv lås. Genesis og alle gamle hendelser er bevart, men effektiv mottakerhash byttes til hash av den nye F-hendelsen med hele den foregående journalhashkjeden. Senere vanlige hendelser endrer ikke mottakerhash. Melding til foreldregren avvises i barnet; melding til barnets nye identitet kan journalføres som \`unverified\`.
+
+En byte-for-byte klone **uten** eksplisitt \`F\` forblir identitetsmessig identisk i denne løsningen. Dette er en *historisk adressestruktur*, ikke et system som kan bevise at et bestemt fysisk eksemplar er unikt. Det trengs sterkere isolasjon, nykkel-/attestasjon og distribuert forkoppdagelse hvis det skal oppnås.
+
+**R61/R62-verifisering:** 42/42 Rust-tester på Greg (Linux) og Mac (macOS), release-bygg på begge; reelle Mac→Greg og Greg→Mac private LAN-tilbud med riktig/feil mottaker; negative forsøk på nedgradering, kloning, feil signatur, kildeforfalskning og reparert/eksplisitt forgrening; faktisk journalreplay etterpå. Se forskningsloggen \`research/gaia/2026-11-02_NEO_R61_R62_WORLD_BINDING_OG_GRENER.md\`.
+
+**Hverdagssikkerhet:** Ingen offentlige porter, ingen nøkler i Git, ingen 525-produksjonsintegrasjon, ingen automatisk branch av eksisterende brukerverdener. Denne koden er en forskningsmodell, **ikke** sikkerhetssertifisert programvare.
