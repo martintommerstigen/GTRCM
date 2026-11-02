@@ -18,7 +18,7 @@ fn usize_param(s:&str,max:usize)->Result<usize,String>{
 }
 fn real_main()->Result<(),String>{
     let argv:Vec<String>=env::args().skip(1).collect();
-    if argv.len()<2{return Err("Usage: rustworld_zero init|init-v3|identity|step|offer|probe|show|verify|repair-tail|queue|ingest|run HOME [args]".into())}
+    if argv.len()<2{return Err("Usage: rustworld_zero init|init-v3|identity|branch|step|offer|probe|show|verify|repair-tail|queue|ingest|run HOME [args]".into())}
     let home=PathBuf::from(&argv[1]);
     match argv[0].as_str(){
         "init"=>{
@@ -36,6 +36,26 @@ fn real_main()->Result<(),String>{
         "identity"=>{
             let j=Journal::open(&home)?;
             println!("RW0_PUBLIC_GENESIS_ID={}",j.genesis_head()?);
+            println!("RW0_EFFECTIVE_RECIPIENT_ID={}",j.recipient_id());
+        }
+        "branch"=>{
+            // Forks are explicit, local Core-only historical events. Never
+            // silently create a new branch on startup or when replaying.
+            let _writer=writer(&home)?;
+            let mut j=Journal::open(&home)?;
+            if j.world.policy_version!=3{
+                return Err("explicit lineage branch requires G3".into())
+            }
+            let previous=j.recipient_id();
+            let mut marker=[0u8;16];
+            let mut random=File::open("/dev/urandom").map_err(|e|e.to_string())?;
+            random.read_exact(&mut marker).map_err(|e|e.to_string())?;
+            let event=format!("F;{}",rustworld_zero::hash::hex(&marker));
+            j.append(&event)?;
+            j.checked_replay()?;
+            println!("BRANCHED_GENESIS={}",j.genesis_head()?);
+            println!("BRANCHED_PARENT_RECIPIENT={previous}");
+            println!("BRANCHED_NEW_RECIPIENT={}",j.recipient_id());
         }
         "json"=>{
             let j=Journal::open(&home)?;
