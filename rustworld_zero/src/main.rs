@@ -26,6 +26,11 @@ fn real_main()->Result<(),String>{
             let new=Journal::new(&home,&World::initial_record_v2(&ids()?))?;
             println!("Initialized NEW version-2 world; old v1 journals remain readable.\n{}",new.world.summary());
         }
+        "json"=>{
+            let j=Journal::open(&home)?;
+            // One immutable projection; Core changes only through events.
+            println!("{}",j.world.observatory_json());
+        }
         "show"=>{
             let j=Journal::open(&home)?;println!("{}",j.world.summary());
             println!("journal_events={} journal_head={}",j.count,j.head);
