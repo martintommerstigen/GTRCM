@@ -145,9 +145,9 @@ fn temp()->PathBuf{
     let base=temp();let world=base.join("world");let inbox=base.join("only_inbox");
     let _lock=writer(&world).unwrap();
     let j=Journal::new(&world,&World::initial_record_v3(&[1,2,3,4])).unwrap();
-    let hash=j.head.clone();let events=j.count;drop(j);
+    let hash=j.head.clone();let events=j.count;let origin=j.genesis_head().unwrap();drop(j);
     let key=[3u8;32];
-    let frame=skin::create_packet_with_key(&key,&j.genesis_head().unwrap(),"noaa","spire_1","geomagnetic",230,"inboxTest1").unwrap();
+    let frame=skin::create_packet_with_key(&key,&origin,"noaa","spire_1","geomagnetic",230,"inboxTest1").unwrap();
     assert!(spool(&inbox,&frame).unwrap().starts_with("SPOOLED_UNTRUSTED"));
     let j=Journal::open(&world).unwrap();
     assert_eq!(events,j.count);assert_eq!(hash,j.head);
