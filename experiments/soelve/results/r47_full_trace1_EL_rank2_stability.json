@@ -1,0 +1,61 @@
+{
+  "status": "R47 exact DER/NEG: R46 12-atom positive rank1 design satisfies complete trace1 CFS Euler-Lagrange NECESSARY condition against any indefinite rank2 insertion",
+  "source_measure": "12-state complete MUB projective-2-design on H=C3, spin n=1, all atoms P rank1 trace1",
+  "scope": "all traceone H=C3 admissible CFS operator candidates (one positive and at most one negative eigenvalue), kappa=0 with boundedness T0=1/6<2",
+  "global_on_original_rank1_sector_S0": "1/12",
+  "external_EL_potential": "ell(X)=((TrX)^2+TrX²)/24=(1+b+b²)/12 for eig(X)=(1+b,-b,0)",
+  "EL_equality_iff_positive_rank1": true,
+  "checked_direct_full_12_source_means_for_three_different_orthogonal_Qs": true,
+  "exact_proof": {
+    "all_12_source_ell_checks": true,
+    "all_traceone_CFS_EL_condition": "ell(X)-S0=(b+b²)/12",
+    "new_atom_first_variation": "(b+b²)/6",
+    "one_existing_atom_replacement_exact_excess": "(2b+3b²)/144",
+    "boundedness_slack_for_small_insertion": true
+  },
+  "examples": [
+    {
+      "negative_eigenvalue_magnitude_b": "0",
+      "EL_support_gap": "0",
+      "new_atom_action_epsilon_1_over_100": "667/8000",
+      "new_atom_boundedness_T": "667/4000",
+      "one_atom_replacement_action": "1/12"
+    },
+    {
+      "negative_eigenvalue_magnitude_b": "1/20",
+      "EL_support_gap": "7/1600",
+      "new_atom_action_epsilon_1_over_100": "667777/8000000",
+      "new_atom_boundedness_T": "66778141/400000000",
+      "one_atom_replacement_action": "4843/57600"
+    },
+    {
+      "negative_eigenvalue_magnitude_b": "1/5",
+      "EL_support_gap": "1/50",
+      "new_atom_action_epsilon_1_over_100": "83819/1000000",
+      "new_atom_boundedness_T": "2095763/12500000",
+      "one_atom_replacement_action": "313/3600"
+    },
+    {
+      "negative_eigenvalue_magnitude_b": "1/2",
+      "EL_support_gap": "1/16",
+      "new_atom_action_epsilon_1_over_100": "6781/80000",
+      "new_atom_boundedness_T": "679/4000",
+      "one_atom_replacement_action": "55/576"
+    },
+    {
+      "negative_eigenvalue_magnitude_b": "1",
+      "EL_support_gap": "1/6",
+      "new_atom_action_epsilon_1_over_100": "3483/40000",
+      "new_atom_boundedness_T": "703/4000",
+      "one_atom_replacement_action": "17/144"
+    }
+  ],
+  "CRUCIAL_LIMIT": "EL equality/inequality is a necessary criticality condition, NOT a proof of unrestricted CFS global minimizer; positive rank1 support is not self-sufficient time-oriented physics.",
+  "not_claimed": [
+    "No timelike chronology has been generated.",
+    "No actual stochastic/deterministic physical source update derived.",
+    "No global CFS all-measures minimization or second-variation positivity proven.",
+    "No empirical GTRCM quantum/GR/Born selection established."
+  ],
+  "source": "https://causal-fermion-system.com/theory/math/el-equations/"
+}
