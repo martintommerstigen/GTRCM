@@ -2,6 +2,7 @@
 //! Rules are explicit experimental choices, NOT derived fundamental laws.
 //! A stable node ID is a handle for provenance, NOT a soul, credential or ontology.
 use crate::hash::hash;
+use crate::learning::LearningCore;
 use std::collections::BTreeSet;
 
 pub const REGIONS:[&str;6]=["ocean","shore","forest","mountain","river","marsh"];
@@ -35,12 +36,13 @@ pub struct World{
     pub region_resources:[i32;6],pub external_energy_in:i64,
     pub dissipated_energy:i64,pub rest_events:u64,
     pub last_outcomes:Vec<String>,
+    pub learning:LearningCore,
 }
 impl World {
     pub fn empty()->Self{Self{policy_version:0,event_index:0,cycles:0,nodes:vec![],pending:vec![],
         used_nonces:BTreeSet::new(),external_field:0,probes:0,births:0,
         region_resources:[0;6],external_energy_in:0,dissipated_energy:0,
-        rest_events:0,last_outcomes:vec![]}}
+        rest_events:0,last_outcomes:vec![],learning:LearningCore::default()}}
     pub fn initial_record(ids:&[u128;4])->String{
         format!("G;{};{};{};{}",ids[0],ids[1],ids[2],ids[3])
     }
@@ -49,6 +51,9 @@ impl World {
     }
     pub fn initial_record_v3(ids:&[u128;4])->String{
         format!("G3;{};{};{};{}",ids[0],ids[1],ids[2],ids[3])
+    }
+    pub fn initial_record_v4(ids:&[u128;4])->String{
+        format!("G4;{};{};{};{}",ids[0],ids[1],ids[2],ids[3])
     }
     pub fn offer_record(source:&str,target:&str,channel:&str,amount:i32,nonce:&str)->Result<String,String>{
         for s in [source,target,channel,nonce]{if !safe_token(s){return Err("unsafe field token".into())}}
@@ -63,7 +68,7 @@ impl World {
         if body.len()>320||body.contains('\n'){return Err("oversized event".into())}
         let v:Vec<&str>=body.split(';').collect();
         match v.as_slice(){
-            ["G",a,b,c,d] | ["G2",a,b,c,d] | ["G3",a,b,c,d]=>{
+            ["G",a,b,c,d] | ["G2",a,b,c,d] | ["G3",a,b,c,d] | ["G4",a,b,c,d]=>{
                 // Validate everything BEFORE mutating Core, including
                 // direct World::apply callers outside the Journal wrapper.
                 if self.event_index!=0||!self.nodes.is_empty(){return Err("second genesis denied".into())}
@@ -71,8 +76,8 @@ impl World {
                 if ids.iter().any(|x|*x==0)||ids.iter().collect::<BTreeSet<_>>().len()!=4{
                     return Err("duplicate/zero genesis identity".into())
                 }
-                self.policy_version=match v[0]{"G2"=>2,"G3"=>3,_=>1};
-                if self.policy_version==3{self.region_resources=[4000;6];}
+                self.policy_version=match v[0]{"G2"=>2,"G3"=>3,"G4"=>4,_=>1};
+                if self.policy_version>=3{self.region_resources=[4000;6];}
                 let names=["mentor_ro","mentor_lek","spire_1","spire_2"];
                 for (i,(label,id)) in names.iter().zip(ids).enumerate(){
                     let mature=i<2;
@@ -110,13 +115,22 @@ impl World {
                 // not a synonym for the byte-for-byte common genesis.
                 // The Journal recipient ID will become the hash of this F
                 // EVENT INCLUDING the previous history commitment.
-                if self.nodes.is_empty() || self.policy_version!=3{
-                    return Err("explicit fork requires an existing G3 world".into())
+                if self.nodes.is_empty() || self.policy_version<3{
+                    return Err("explicit fork requires an existing G3/G4 world".into())
                 }
                 if marker.len()!=32 || !marker.bytes().all(|b|b.is_ascii_digit()||(b'a'..=b'f').contains(&b)){
                     return Err("fork marker must be 128 random bits in lowercase hex".into())
                 }
                 self.last_outcomes=vec!["EXPLICIT_LINEAGE_BRANCH_NOT_PHYSICAL_BIRTH".into()];
+            }
+            ["E",origin,stream,seq,symbol]=>{
+                if self.nodes.is_empty()||self.policy_version!=4{
+                    return Err("learning events require explicit G4".into())
+                }
+                let sequence=seq.parse::<u64>().map_err(|_|"invalid experience sequence")?;
+                let result=self.learning.observe(stream,sequence,symbol,origin)?;
+                self.last_outcomes=vec![format!("CORE_EXPERIENCE:{}:{}:surprised={}:revision={}:depth={}:inquiry={}",
+                    stream,sequence,result.surprised,result.changed_model,result.preferred,result.inquiry)];
             }
             ["W",target,mode]=>{
                 if self.nodes.is_empty(){return Err("missing world".into())}
@@ -127,7 +141,7 @@ impl World {
                 let cost=if *mode=="strong"{5}else{1};
                 let actual=cost.min(n.energy);
                 n.energy=clamp(n.energy-cost);n.last_difference+=actual;
-                if self.policy_version==3{self.dissipated_energy+=actual as i64;}
+                if self.policy_version>=3{self.dissipated_energy+=actual as i64;}
                 self.probes+=1;
                 self.last_outcomes=vec![format!("probe-affects-subject:{}:{}",target,cost)];
             }
@@ -149,7 +163,7 @@ impl World {
                 n.last_difference=(offer.amount-self.external_field).abs();
                 self.external_field=offer.amount;
                 n.trust=clamp(n.trust+2);
-                if self.policy_version==3{
+                if self.policy_version>=3{
                     // Accepted external information is not costless.
                     n.energy-=3;
                     self.dissipated_energy+=3;
@@ -174,7 +188,7 @@ impl World {
     }
     fn advance(&mut self){
         match self.policy_version{
-            3=>self.advance_v3(),
+            4|3=>self.advance_v3(),
             2=>self.advance_v2(),
             _=>self.advance_v1(),
         }
@@ -406,20 +420,28 @@ impl World {
                 n.curiosity,n.senses,n.accepts,n.declines,memory,visited));
         }
         let regions=REGIONS.iter().map(|s|format!("\"{}\" ",s).trim().to_string()).collect::<Vec<_>>().join(",");
-        format!("{{\"protocol\":\"rustworld-zero-observer-v1\",\"policy_version\":{},\"event_count\":{},\"local_cycles\":{},\"births\":{},\"probes\":{},\"external_field\":{},\"external_energy_in\":{},\"dissipated_energy\":{},\"rest_events\":{},\"region_resources\":[{}],\"regions\":[{}],\"nodes\":[{}]}}",
+        let mut projection=format!("{{\"protocol\":\"rustworld-zero-observer-v1\",\"policy_version\":{},\"event_count\":{},\"local_cycles\":{},\"births\":{},\"probes\":{},\"external_field\":{},\"external_energy_in\":{},\"dissipated_energy\":{},\"rest_events\":{},\"region_resources\":[{}],\"regions\":[{}],\"nodes\":[{}]}}",
           self.policy_version,self.event_index,self.cycles,self.births,self.probes,
           self.external_field,self.external_energy_in,self.dissipated_energy,
           self.rest_events,self.region_resources.iter().map(|x|x.to_string()).collect::<Vec<_>>().join(","),
-          regions,entries.join(","))
+          regions,entries.join(","));
+        if self.policy_version==4 {
+            let extra=format!(",\\\"learning_streams\\\":{},\\\"learning_corrections\\\":{},\\\"learning_surprises\\\":{}",
+                self.learning.streams.len(),self.learning.corrections,self.learning.surprises);
+            projection.insert_str(projection.len()-1,&extra);
+        }
+        projection
     }
     pub fn summary(&self)->String{
         let mut s=format!("RustWorld ZERO :: policy={} events={} local_cycles={} nodes={} births={} probes={} geomagnetic_offset={}\n",
             self.policy_version,self.event_index,self.cycles,self.nodes.len(),self.births,self.probes,self.external_field);
-        if self.policy_version==3 {
-            s.push_str(&format!("v3_energy ledger_total={} injected={} dissipated={} remaining={:?} rest_events={}\n",
+        if self.policy_version>=3 {
+            s.push_str(&format!("v{}_energy ledger_total={} injected={} dissipated={} remaining={:?} rest_events={}\n",
+                self.policy_version,
                 self.total_energy_v3(),self.external_energy_in,self.dissipated_energy,
                 self.region_resources,self.rest_events));
         }
+        if self.policy_version==4{s.push_str(&self.learning.summary());}
         for n in &self.nodes {
             s.push_str(&format!("{} id={} {} place={} energy={} coherence={} trust={} experiences={} accepted={} refused={}\n",
                 n.label,n.id,if n.mature{"mentor"}else{"learner"},
@@ -430,6 +452,26 @@ impl World {
     }
 }
 #[cfg(test)]mod tests{
+#[test]fn g4_experience_core_is_opt_in_and_old_world_stays_unchanged(){
+ let mut w=World::empty();
+ w.apply(&World::initial_record_v4(&[11,22,33,44])).unwrap();
+ for i in 0..160 {
+  w.apply(&format!("E;synthetic;pattern;{};{}",i,if i%2==0{"left"}else{"right"})).unwrap();
+ }
+ assert_eq!(w.learning.streams["pattern"].next_seq,160);
+ assert!(w.learning.streams["pattern"].prediction().is_some());
+ let previous=w.summary();
+ assert!(w.apply("E;synthetic;pattern;159;left").is_err());
+ assert!(w.apply("E;noaa;pattern;160;right").is_err());
+ assert_eq!(previous,w.summary());
+ assert!(w.observatory_json().contains("learning_streams"));
+ w.apply("F;0123456789abcdef0123456789abcdef").unwrap();
+ let mut old=World::empty();
+ old.apply(&World::initial_record_v3(&[11,22,33,44])).unwrap();
+ assert!(old.apply("E;synthetic;pattern;0;left").is_err());
+ assert_eq!(old.learning.streams.len(),0);
+}
+
 use super::*;
 fn world()->World{
     let mut w=World::empty();w.apply(&World::initial_record(&[1,2,3,4])).unwrap();w
