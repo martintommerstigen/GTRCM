@@ -193,3 +193,50 @@ RustWorlds lesende observatorium bruker nå \`Journal::reader()\` med delt kerne
 Mac hadde tidligere en parallell testkatalogkollisjon; mappene i \`#[cfg(test)]\` får nå unike atomiske sekvensnumre. **Fem** kjøringer à 42 tester med 12 tråder bestod på begge; etter leseleaseendringen bestod **fire** separate kjøringer à **43 tester** på begge, med full release-bygget. En gammel Mac-release-binær la en kildepåstand i én *isolert testjournal* før kompileringen var fullført; testhistorien er bevart og ingen fysisk feltoppdatering ble utført fra denne posten. Nye separate CLI-kontroller avviser \`offer ... noaa ...\` og bevarer journalbytes uendret.
 
 Fysisk kildeidentitet er fremdeles **OPEN**. To uavhengige HTTPS-hentinger fra Greg og Mac av NOAAs offentlige Kp-serie gav begge SHA256 \`cd980db7f5a5f9d038e1d49eca39afee860d91d4e8da35c18edb8eb40bb7cda1\`, men en identisk nedlastet JSON-fil er ikke en kryptografisk signert, individuell instrumentmåling. Det finnes foreløpig ingen R63-kildevitne-/attestasjonsmodul som legitimt kan gi SKINs påstander automatisk fysisk Core-autoritet.
+
+## R63–R66: sansevitne og faktisk prediksjonsprøve
+
+De komplette, uavhengige **Python standardbibliotek**-filene ligger i `sensors/`; ingen av dem skriver i Core eller gir en kilde rett til å endre modellens fysiske felt.
+
+```bash
+# Kjør i rustworld_zero/ etter at Rust-binæren er bygget.
+python3 sensors/noaa_kp_witness.py selftest
+python3 sensors/noaa_kp_witness.py record \
+    --exe ./target/release/rustworld_zero \
+    --world /path/to/EXISTING_G3_WORLD \
+    --output /tmp/a_new_r63_witness
+
+python3 sensors/noaa_kp_witness.py verify \
+    --exe ./target/release/rustworld_zero \
+    --world /path/to/EXISTING_G3_WORLD \
+    --output /tmp/a_new_r63_witness
+
+# R64: 3-timers, kronologisk score på et bevart NOAA-vitne.
+python3 sensors/kp_prequential.py selftest
+python3 sensors/kp_prequential.py run \
+    --witness /tmp/a_new_r63_witness \
+    --output /tmp/a_new_r64_score.json
+
+# R65: eksakt samme R64-algoritme utfordres av historiske GFZ-data.
+python3 sensors/gfz_external_challenge.py \
+    --output-dir /tmp/a_new_r65_gfz
+
+# R66: frys en helt ny forventning før framtidig kildepost er kjent.
+python3 sensors/sealed_forward_kp.py commit \
+    --witness /tmp/a_new_r63_witness \
+    --output /tmp/a_new_r66_forecast.json
+```
+
+**Kjør alle kommandoer med nye utdatakataloger/filer.** De avviser bevisst overwrite for å bevare historisk proveniens. R66 kan bare kjøres på ny kildehorisont dersom målevinduet ikke er avsluttet. Fullført framtidsscore gjøres med `evaluate --commitment ORIGINAL.json --new-source PUBLISHED_LATER_NOAA_RAW.json --output NEW_SCORE.json`, **ikke** ved å endre den opprinnelige prediksjonen.
+
+**R63:** Mac og Greg hentet uavhengig 62 NOAA Kp-poster med identisk kildehash `cd980db7f5a5f9d038e1d49eca39afee860d91d4e8da35c18edb8eb40bb7cda1`, og bekreftet at manipulert råmateriale og feil mottakergren avvises.
+
+**R64:** Med 49 kronologiske prognoser fikk adaptiv AR1 MAE **0.731596** mot persistens **0.753673**. Omtrentlig 95%-intervall for MAE-forbedring inkluderer null.
+
+**R65:** Den allerede skrevne R64-algoritmen ble ikke justert under en ekstern GFZ-test med 680 tre-timers målinger, 667 prognoser og original datakildehash `14b5c22185cb97094bfdb52a41c5b00fda742ce86d3777f094ee4b4580ffacc5` (GFZ Potsdam, CC BY 4.0). Adaptiv MAE **0.641046**, persistens **0.649187**, men også her omfatter usikkerhetsintervallet null. Det finnes altså foreløpig **ingen statistisk sikker forbedring**. Begge maskiner fikk samme tall, men ikke uavhengige måledata.
+
+**R66:** Før kildevinduet `2026-11-02 18:00–21:00 UTC` var avsluttet, ble det på hver maskin laget og separat commit'et en uforanderlig forventning om Kp: **AR1 1.80625778**, **persistens 1.67**. Eksakte JSON-forpliktelser ligger under `research/gaia/2026-11-02_R66_*_SEALED_KP_FORECAST.json`. Framtidsutfallet er ikke kjent når forpliktelsen lages. De to forskjellige RustWorld-grenidentitetene er bevart.
+
+Les hele metoden og NEG-grensene i `research/gaia/2026-11-02_NEO_R63_R66_SANSING_PREQUENTIAL_OG_FORSEGLET_FRAMTID.md`.
+
+**Fysisk autoritet mangler fortsatt:** HTTPS-kildedokument er ikke en separat instrumentattestasjon; dette er en read-only observatør og et separat prediksjonslaboratorium, ikke fullført endogen nodæring eller en avledet gravitasjons-/kvantemekanisk lov.
