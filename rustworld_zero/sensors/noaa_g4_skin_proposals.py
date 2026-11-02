@@ -14,7 +14,7 @@ import noaa_kp_witness as witness_module
 
 CHANNEL = "kp_change"
 TARGET = "spire_1"
-MAX_BATCH = 8
+MAX_BATCH = 1
 
 def parse_t(text):
     t = datetime.fromisoformat(text.replace("Z", "+00:00"))
@@ -55,6 +55,12 @@ def queue(exe, world, witness, inbox, keyfile, start, count):
     receipt,changes=verified_changes(exe,world,witness)
     if start<1 or start+count-1>len(changes):
         raise ValueError("selected history is outside this frozen source")
+    # The existing inbox orders by content hash, NOT observation time.
+    # Permit only one outstanding item; caller must explicitly ingest + tick
+    # before asking SKIN to spool the next historical item.
+    pending=inbox/"pending"
+    if pending.exists() and any(pending.iterdir()):
+        raise ValueError("outstanding Skin packets: ingest/step before next historic observation")
     recipient=receipt["effective_recipient_id"]
     digest=receipt["data_sha256"]
     selected=changes[start-1:start-1+count]
@@ -89,7 +95,7 @@ def main():
     p.add_argument("--inbox",type=Path)
     p.add_argument("--keyfile",type=Path)
     p.add_argument("--start",type=int,default=1)
-    p.add_argument("--count",type=int,default=8)
+    p.add_argument("--count",type=int,default=1)
     args=p.parse_args()
     if args.mode=="validate":
         receipt,values=verified_changes(args.exe,args.world,args.witness)
