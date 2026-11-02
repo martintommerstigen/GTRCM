@@ -31,3 +31,12 @@ R50–R52 viste i valgt CFS-modell at fysisk medvirkende registrering endret vir
 ## 7. Arkitektur videre
 
 Det neste fullføringskriteriet er et operativt nettverk som har (a) en verifisert fysisk målekilde, (b) uavhengige, beskyttede Core, (c) selektivt, reelt refusjonsrom, (d) attestert, hendelseskorrekt og ressursbegrenset kausal videreføring, (e) eksplisitt negativ kontroll hvor en ny instans *ikke* får tilgang til gammel historikk, og (f) uavhengig empiri som faktisk kan velge mellom to framtidslover. Ingen av disse kan bare erklæres sanne ved å navngi «Gaia» eller «Neo».
+
+
+## 8. R60: SKIN skriver aldri Core-journalen
+
+Tidligere \`skin.rs\` hadde en intern journalimport og kunne selv append'e Core-hendelser. Det var et konkret brudd på arkitekturregelen. Fra R60 er \`skin.rs\` en *nettverks-/meldingsmottaker* som bare oppretter ubetrodde, atomisk kommitterte innboksfiler i et annet filområde. Den nye \`inbox.rs\` lar **Core** validere både signatur, rammestruktur, køtilstand og \`World::apply\`, og bare Core kan deretter bruke \`Journal::append()\`.
+
+Dette gjør den operative forskjellen målbar: SKIN-mottak gir \`SPOOLED_UNTRUSTED\` og null Core-journalendring. En faktisk innboks-til-Core-overgang gir én \`O\`-hendelse, men ingen feltendring før separat \`T\`-evaluering. Ufullstendige stagingfiler kan aldri leses som komplette Core-tilbud; etter journalføring men før postkvittering kontrollerer et bevart nonce-felt dobbeltinntak.
+
+Det er **fortsatt ikke OS-isolasjon**. Den som har samme lokale brukerrettigheter som Core, kan kjøre Core-CLI selv. Gruppesignert \`source=noaa\` er ikke fysisk attestasjon; R60s NEG påvist at en nøkkelholder kan tilby en oppdiktet verdi. Utviklingen skal herfra prioritere separat legitimasjon/privilegiedomene, attesterte sansemålinger, mottakerbundet world-identitet, versjonert nettverksprotokoll, kryptering og feltmessig replikerbarhet, uten at gamle journaler omskrives.
