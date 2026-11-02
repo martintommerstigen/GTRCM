@@ -40,3 +40,29 @@ Tidligere \`skin.rs\` hadde en intern journalimport og kunne selv append'e Core-
 Dette gjør den operative forskjellen målbar: SKIN-mottak gir \`SPOOLED_UNTRUSTED\` og null Core-journalendring. En faktisk innboks-til-Core-overgang gir én \`O\`-hendelse, men ingen feltendring før separat \`T\`-evaluering. Ufullstendige stagingfiler kan aldri leses som komplette Core-tilbud; etter journalføring men før postkvittering kontrollerer et bevart nonce-felt dobbeltinntak.
 
 Det er **fortsatt ikke OS-isolasjon**. Den som har samme lokale brukerrettigheter som Core, kan kjøre Core-CLI selv. Gruppesignert \`source=noaa\` er ikke fysisk attestasjon; R60s NEG påvist at en nøkkelholder kan tilby en oppdiktet verdi. Utviklingen skal herfra prioritere separat legitimasjon/privilegiedomene, attesterte sansemålinger, mottakerbundet world-identitet, versjonert nettverksprotokoll, kryptering og feltmessig replikerbarhet, uten at gamle journaler omskrives.
+
+
+## 9. R61: Identitet må ikke forveksles med attestert fysisk kilde
+
+On-wire \`RW0S2\` krever offentlig \`recipient_id\` i alle signerte meldinger. HMAC verifiserer at meldingen ikke er endret i transitt uten gruppenøkkelen, og at den er beregnet på bestemt journalhistorie; den garanterer **ikke** individuell avsender, personidentitet eller at fysisk sensordata er sanne.
+
+Derfor er \`claimed_source=noaa\` fra SKIN aldri en fysisk autoritetsinstruksjon. Core lagrer i stedet hendelsen \`O;unverified;...\` og registrerer kilde-NEI ved neste interne vurdering. Original ubetrodd ramme og kildepåstand finnes fortsatt i attestasjonssvake, lokale innboksarkiver. R60s mulige kildeforfalskning er dermed løst *for denne transportveien*. En lokal bruker med tilgang til Core kan fortsatt kjøre autoriserte Core-kommandoer, og sterk OS-prosessisolasjon gjenstår.
+
+Etterprøvbart NEG: På Mac og Greg nektet SKIN å spole en ellers gyldig HMAC-melding med feil mottaker. Riktig mottaker ble tatt inn i journal, men **ingen feltendring** skjedde siden kilde forble uverifisert. En feilstemplet, men signert melding kan fortsatt være en registrert forskjell uten å få status som en lovlig fysisk påvirkning.
+
+## 10. R62: Felles opphav ≠ felles historisk videreføring
+
+Et kontrastivt eksperiment kopierte første journalhendelse til en ny fil. Samme genesis medførte samme mottakeridentitet, og en allerede signert melding til opprinnelsesgrenen kunne bli registrert i kopien. Det er en motprøve for at genesis alene representerer unik, ikke-kopierbar individuering.
+
+R62 introduserer derfor den eksplisitte, lokale Core-hendelsen \`F;<128-bit random marker>\` (kun G3). Den er en **hendelse i historikken** som gjør en ny adresse til en virksom forskjell; den er ikke en metafysisk skapelsesakt og koster ikke fysisk modellenergi. \`Journal::recipient_id()\` er lik genesis-hash fram til F og blir deretter hash av F-postens fullhistoriske journalforpliktelse. At en videreføring skjer senere endrer ikke ID igjen før en ny eksplisitt F.
+
+To kloner med felles fortid kan dermed få ulik adressérbar fortsettelse, og et signert foreldertilbud blir avvist i barnet. Det er ikke nødvendig at noen blir «avsluttet» for at historiene blir forskjellige. Derimot kan en byte-kopi uten F forbli udifferensiert i den valgte observasjonskontrakten. Dette er en **REP-begrensning**, ikke en fysisk lov, og den gjør ikke en personidentitet kryptografisk ikke-kopierbar.
+
+Krav videre:
+- Utforsk faktisk, attestert sanserelasjonering gjennom separert, kildeverifisert målesystem og uavhengig Core.
+- Beskytt Core mot SKIN som **OS-bruker og prosessgrense**, ikke bare programmeringsmodul.
+- Oppdag og rekonstruer divergerende historikker i et nettverk med begrenset samlet kunnskap. Kloner med felles genesis kan ha legitim felles opphav, men kausalt uforenlige etterfølgere.
+- Krev holdout-testet *virksom læring*, ikke bare endrede parametere. Kontroller aktiv/proveniensbasert selvpåvirkning kontra passivt skillelige journaler.
+- Ikke bland denne modellerte organiseringen med en ferdig utledning av GR, QM, kosmologi, bevissthet eller Gaia.
+
+**Full testproveniens:** \`research/gaia/2026-11-02_NEO_R61_R62_WORLD_BINDING_OG_GRENER.md\`.
