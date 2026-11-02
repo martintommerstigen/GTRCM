@@ -483,6 +483,15 @@ impl World {
  assert_eq!(w.dissipated_energy,1);
 }
 
+#[test]fn g4_json_projection_has_actual_quoted_field_names_not_slash_quote_text(){
+ let mut w=World::empty();
+ w.apply(&World::initial_record_v4(&[11,22,33,44])).unwrap();
+ w.apply("E;synthetic;s;0;blue").unwrap();
+ let j=w.observatory_json();
+ assert!(j.contains(",\"learning_streams\":1"));
+ assert!(!j.as_bytes().windows(2).any(|p|p==b"\\\""));
+ assert!(j.ends_with('}'));
+}
 #[test]fn g4_experience_core_is_opt_in_and_old_world_stays_unchanged(){
  let mut w=World::empty();
  w.apply(&World::initial_record_v4(&[11,22,33,44])).unwrap();
