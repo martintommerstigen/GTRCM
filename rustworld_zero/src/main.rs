@@ -18,7 +18,7 @@ fn usize_param(s:&str,max:usize)->Result<usize,String>{
 }
 fn real_main()->Result<(),String>{
     let argv:Vec<String>=env::args().skip(1).collect();
-    if argv.len()<2{return Err("Usage: rustworld_zero init|init-v3|init-v4|init-v5|init-v6|experience|inquiry-status|learn-status|identity|branch|step|offer|probe|show|verify|repair-tail|queue|ingest|run HOME [args]".into())}
+    if argv.len()<2{return Err("Usage: rustworld_zero init|init-v3|init-v4|init-v5|init-v6|init-v7|experience|inquiry-status|learn-status|identity|branch|step|offer|probe|show|verify|repair-tail|queue|ingest|run HOME [args]".into())}
     let home=PathBuf::from(&argv[1]);
     match argv[0].as_str(){
         "init"=>{
@@ -48,10 +48,15 @@ fn real_main()->Result<(),String>{
             let new=Journal::new(&home,&World::initial_record_v6(&ids()?))?;
             println!("Initialized G6 source-period continuity Core; earlier histories untouched.\n{}",new.world.summary());
         }
+        "init-v7"=>{
+            let _writer=writer(&home)?;
+            let new=Journal::new(&home,&World::initial_record_v7(&ids()?))?;
+            println!("Initialized G7 discrepancy-led Core with no source authority.\n{}",new.world.summary());
+        }
         "inquiry-status"=>{
             let _reader=reader(&home)?;
             let j=Journal::open(&home)?;
-            if !(5..=6).contains(&j.world.policy_version){return Err("requires opt-in G5/G6 inquiry Core".into());}
+            if !(5..=7).contains(&j.world.policy_version){return Err("requires opt-in G5/G6 inquiry Core".into());}
             j.checked_replay()?;
             println!("{}",j.world.observatory_json());
         }
