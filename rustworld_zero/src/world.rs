@@ -1867,3 +1867,69 @@ mod andreas_g18_world_tests {
         assert_eq!(w.analogy_pair_conflicts,1);
     }
 }
+
+
+#[cfg(test)]
+mod andreas_g19_world_tests {
+    use super::*;
+
+    fn ids()->[u128;4]{[401,402,403,404]}
+
+    fn answer(w:&mut World,ra:u8,rb:u8)->(String,String){
+        let q=w.analogy_pair_inquiry.clone().unwrap();
+        let edge=pair_key(&q.a,&q.b);
+        let event=World::analogy_pair_answer_record(
+            &q.family,&q.event_id,&q.a,ra,&q.b,rb,"g19_unit_skin").unwrap();
+        w.apply(&event).unwrap();
+        edge
+    }
+
+    #[test]
+    fn one_error_world_is_unique_at_budget1_but_has_three_budget2_explanations(){
+        let mut w=World::empty();
+        w.apply(&World::initial_record_v9(&ids())).unwrap();
+
+        for i in 0..4{
+            w.apply("T").unwrap();
+            if i<3{answer(&mut w,0,0);}else{answer(&mut w,0,1);}
+        }
+        for _ in 0..2{
+            w.apply("T").unwrap();
+            answer(&mut w,0,0);
+        }
+        w.apply("T").unwrap();
+
+        assert_eq!(w.analogy_budget1_explanations,1);
+        assert_eq!(w.analogy_budget2_explanations,3);
+        assert!(w.analogy_localized_bad.is_some());
+        assert!(w.last_outcomes.iter().any(|x|
+            x.contains("budget1_explanations=1") &&
+            x.contains("budget2_explanations=3")));
+    }
+
+    #[test]
+    fn two_error_world_has_same_budget_counts_and_wrong_budget1_candidate(){
+        let mut w=World::empty();
+        w.apply(&World::initial_record_v9(&ids())).unwrap();
+
+        let mut actual_bad=Vec::new();
+        for i in 0..4{
+            w.apply("T").unwrap();
+            if i<3{answer(&mut w,0,0);}
+            else{actual_bad.push(answer(&mut w,0,1));}
+        }
+
+        w.apply("T").unwrap();
+        actual_bad.push(answer(&mut w,0,1));
+        w.apply("T").unwrap();
+        answer(&mut w,0,0);
+        w.apply("T").unwrap();
+
+        assert_eq!(w.analogy_budget1_explanations,1);
+        assert_eq!(w.analogy_budget2_explanations,3);
+
+        let candidate=w.analogy_localized_bad.clone().unwrap();
+        assert!(!actual_bad.contains(&candidate));
+        assert_eq!(actual_bad.len(),2);
+    }
+}
