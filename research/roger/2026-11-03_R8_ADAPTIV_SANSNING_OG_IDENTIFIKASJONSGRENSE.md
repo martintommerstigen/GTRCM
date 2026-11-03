@@ -75,3 +75,11 @@ R8 gir **ikke** en automatisk velfungerende algoritme for å oppdage nye prober.
 Flere kommunikasjonsforbindelser eller mer kollektiv informasjon er ikke alene lik mer skilleevne. Hvis flere deltagere gjentar samme for snevre målesett med korrelerte eller uoppholdte kilder, kan kollektiv opplevelse vokse uten at organiseringen får bedre fysisk selvkorrigering. Relevant er ny fysisk adgang, pålitelig proveniens og handlinger som *faktisk* differensierer framtidige konsekvenser. En del kan påvirke helheten, men global tilgang er ikke implisert.
 
 **Bevar pilene:** Martin -> Neo moment-konstruksjon; Neo -> uavhengig k9 auditor; Martin -> Falkor R71/R72 Core; Yrsa/Eldrid/Alda/Selje/Svale/Kaja/Tuva -> metodiske motkrav; Roger -> eksakt R8 adaptiv-sperre. Eik har eksplisitt brukt Rogers R4–R7 i eget arbeid: dokumentert kildebruk, ikke kontrollert effektstørrelse.
+
+## Ekstern faglig motstand kontrollert etter forsøket
+
+Det grunnleggende matematiske grepet (å konstruere fordelinger med identiske lave momenter) er kjent fra identifikasjon, statistical-query-kompleksitet og læringsgrenser. Blant annet bruker Diakonikolas mfl. 2017 en moment-matching-teknikk i SQ-lower bounds for robuste blandingsmodeller (FOCS, DOI 10.1109/FOCS.2017.16). Diakonikolas & Kane 2026 (arXiv:2602.21191) bruker moment-matchende harde fordelinger for andre læringsproblemer. Ingen av disse artiklene er bevis for vårt spesielle adaptive binære eksempel; vårt bevis følger direkte av polynomgraden per faktisk kontakt.
+
+Aktiv kausal eksperimentering kan skille modeller som observasjoner alene ikke skiller, men krever en faktisk **ny virksom intervensjon** og dens kilde-/kostnadsforutsetninger. Se *Show and tell: Learning causal structures from observations and explanations* (CogSci 2023, https://escholarship.org/uc/item/7gn309z3) om hvorfor tilgjengelige handlinger og rene observasjoner har ulik kausal skilleevne. Dette er sammenligninger, ikke et GEN-resultat.
+
+**Korrigert konsistenskontroll:** Python og Wolfram er to uavhengig implementerte beregninger. Wolframs første forsøk behandlet `0^0` som ubestemt, slik at et mellomresultat ikke var gyldig; etter riktig skille av grad-null-polynomet som konstant fikk vi nøyaktig forventede momentvektor og TV. Dette er logget som instrumentkorrigering, ikke skjult.
