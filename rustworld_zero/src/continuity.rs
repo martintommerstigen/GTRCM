@@ -133,7 +133,7 @@ impl KpContinuity{
     }
     pub fn summary(&self)->String{
         let last=self.latest_epoch().unwrap_or(0);
-        format!("r71_periods={} last_utc={} reconfirmed={} contradictions={} unresolved={} candidate_cut_centi={:?} cut_revisions={}\\n",
+        format!("r71_periods={} last_utc={} reconfirmed={} contradictions={} unresolved={} candidate_cut_centi={:?} cut_revisions={}\n",
             self.periods.len(),last,self.reconfirmed,self.contradictions,
             self.unresolved(),self.proposed_cut,self.revised_cuts)
     }
