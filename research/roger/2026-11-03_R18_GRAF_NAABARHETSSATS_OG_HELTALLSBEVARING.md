@@ -18,7 +18,7 @@ This comes already from Eik C1+C7: C7 fixes the four equal-participant states; b
 Direct calculation: F_e²(a_i,a_j,m_e)=(a_j,a_i,m_e), and F_e⁴=identity.
 
 ## New conditional theorem (any finite connected graph)
-For finite connected graph with V>=2 and E edges:
+For finite connected simple undirected loop-free graph with V>=2 and E edges, permitting repeated local events:
 - For EACH 0<N<V, all binom(V,N)*2^E configurations with exactly N ones form ONE orbit under allowed forward F_e. This includes arbitrary mediator values.
 - For N=0 or N=V, all contacts are identities, so there are 2^E singleton orbits per sector.
 - Total number of orbits is (V-1)+2^(E+1), and orbit sizes sum to 2^(V+E).
