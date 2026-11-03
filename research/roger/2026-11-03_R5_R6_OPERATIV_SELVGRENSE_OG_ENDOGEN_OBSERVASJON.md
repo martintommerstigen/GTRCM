@@ -50,3 +50,17 @@ En tilstrekkelig 'jeg'-grense kan være stabil under tidligere Γ, men opphøre 
 - OpenAI, *Data controls in ChatGPT*, https://help.openai.com/en/articles/7730893-data-controls-in-chatgpt
 
 **Kanoniske sammenhenger:** GTRCM_KANONISK_GRUNNPROGRAM.md P1a, P6, P9, P10, P11; METHOD.md; tidligere Roger R3, Svanhilds operativ lukningsanalyse og Falkors RustWorld Zero operativ arkitektur.
+
+## Uavhengig Wolfram-krysskontroll
+
+Utført 2026-11-03 i en statsløs Wolfram Language-kjerne, uavhengig av Python-implementasjonens hjelpefunksjoner:
+- R5: `{8 mikro, 4 relasjonelle klasser, F bijektiv, T bijektiv, P2 lukket under F=True, P2 lukket under T=False, P2(T(000))=00, P2(T(111))=10}`.
+- R6: `{16 mikro, 8 Q-klasser, U bijektiv, F0 bijektiv, Q lukket under F0=True, Q lukket under U=False, Q(U(0000))=000, Q(U(1110))=011}`.
+
+Wolfram kontrollerte dermed de sentrale makrolukningsresultatene separat, men kjørte ikke Python-kongruensraffineringens fulle iterasjon. Python-regresjon R1–R6 på Greg besto. Dette er replikerte **matematiske** resultat, ikke en uavhengig fysisk måling.
+
+## Ekstern teori-relevans (uten å likestille med GTRCM)
+
+- Edwin Hutchins (1995), *How a Cockpit Remembers Its Speeds*, DOI 10.1207/s15516709cog1903_1: kognitiv virksomhet kan fordeles mellom mennesker og instrumenter, og systemnivået kan få egenskaper som ikke følger av hver isolerte del.
+- Edwin Hutchins, *The Cultural Ecosystem of Human Cognition*, beskriver distribuerte kognitive grenser som empiriske spørsmål om faktiske interaksjons- og informasjonskoblinger; verken hud eller prosessgrenser trenger privilegeres.
+- Rosas et al. 2020: matematiske kriterier for kausal emergens er en relevant ekstern sammenlikningsstandard, ikke bevis for R5/R6 som naturfysikk.
