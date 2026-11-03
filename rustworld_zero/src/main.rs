@@ -18,7 +18,7 @@ fn usize_param(s:&str,max:usize)->Result<usize,String>{
 }
 fn real_main()->Result<(),String>{
     let argv:Vec<String>=env::args().skip(1).collect();
-    if argv.len()<2{return Err("Usage: rustworld_zero init|init-v3|init-v4|init-v5|init-v6|init-v7|init-v8|init-v9|init-v10|active-status|active-permit|active-answer|active-predict|experience|analogy-observe|analogy-predict|analogy-pair-status|analogy-pair-answer|analogy-pair-decline|analogy-pair-predict|inquiry-status|learn-status|identity|branch|step|offer|probe|show|verify|repair-tail|queue|ingest|run HOME [args]".into())}
+    if argv.len()<2{return Err("Usage: rustworld_zero init|init-v3|init-v4|init-v5|init-v6|init-v7|init-v8|init-v9|experience|analogy-observe|analogy-predict|analogy-pair-status|analogy-pair-answer|analogy-pair-decline|analogy-pair-predict|inquiry-status|learn-status|identity|branch|step|offer|probe|show|verify|repair-tail|queue|ingest|run HOME [args]".into())}
     let home=PathBuf::from(&argv[1]);
     match argv[0].as_str(){
         "init"=>{
@@ -68,10 +68,59 @@ fn real_main()->Result<(),String>{
             let new=Journal::new(&home,&World::initial_record_v10(&ids()?))?;
             println!("Initialized opt-in G10 Core-selected finite inquiry. All source reports remain unverified.\n{}",new.world.summary());
         }
+        "init-v11"=>{
+            let _writer=writer(&home)?;
+            let new=Journal::new(&home,&World::initial_record_v11(&ids()?))?;
+            println!("Initialized opt-in G11 witness-CLAIM inquiry; not a signed physical instrument.\n{}",new.world.summary());
+        }
+        "witness-permit"=>{
+            if argv.len()!=3{return Err("witness-permit HOME allow|deny".into())}
+            let _writer=writer(&home)?;
+            let mut j=Journal::open(&home)?;
+            if j.world.policy_version!=11{return Err("witness-permit requires G11".into())}
+            let req=j.world.active_probe.pending.clone()
+                .ok_or_else(||"no Core-originated permission request".to_string())?;
+            if !matches!(req,rustworld_zero::active_probe::Request::Permission{..}){
+                return Err("pending request is not permission".into())
+            }
+            let e=format!("P11G;{};{};{}",req.seq(),req.probe(),argv[2]);
+            j.append(&e)?;
+            j.checked_replay()?;
+            println!("G11_UNVERIFIED_PERMISSION_STORED seq={} probe={} head={}",
+                req.seq(),req.probe(),j.head);
+        }
+        "witness-answer"=>{
+            if argv.len()!=5{return Err("witness-answer HOME binary_value sha256 YYYYMMDDTHHMMSSZ".into())}
+            let _writer=writer(&home)?;
+            let mut j=Journal::open(&home)?;
+            if j.world.policy_version!=11{return Err("witness-answer requires G11".into())}
+            let req=j.world.active_probe.pending.clone()
+                .ok_or_else(||"no Core-originated observation request".to_string())?;
+            if !matches!(req,rustworld_zero::active_probe::Request::Observation{..}){
+                return Err("pending request is not observation".into())
+            }
+            let e=format!("PW;{};{};{};{};{}",req.seq(),req.probe(),argv[2],argv[3],argv[4]);
+            j.append(&e)?;
+            j.checked_replay()?;
+            println!("G11_WITNESS_CLAIM_STORED seq={} probe={} raw_sha256={} sample={} head={} NOT_NOAA_SIGNED",
+                req.seq(),req.probe(),argv[3],argv[4],j.head);
+        }
+        "witness-log"=>{
+            let _reader=reader(&home)?;
+            let j=Journal::open(&home)?;
+            if j.world.policy_version!=11{return Err("witness-log requires G11".into())}
+            j.checked_replay()?;
+            for link in &j.world.active_probe.witnesses{
+                println!("G11_LINK seq={} probe={} answer={} sha256={} sample={}",
+                    link.seq,link.probe,link.answer,link.raw_sha256,link.sample_utc);
+            }
+            println!("G11_LINK_TOTAL={} head={}",j.world.active_probe.witnesses.len(),j.head);
+        }
         "active-status"=>{
             let _reader=reader(&home)?;
             let j=Journal::open(&home)?;
-            if j.world.policy_version!=10{return Err("active-status requires G10".into())}
+            if j.world.policy_version!=10 && j.world.policy_version!=11{
+                return Err("active-status requires G10/G11".into())}
             j.checked_replay()?;
             println!("{}",j.world.active_probe.summary());
         }
@@ -110,7 +159,8 @@ fn real_main()->Result<(),String>{
             let p=argv[2].parse::<u8>().map_err(|_|"bad input probe id")?;
             let _reader=reader(&home)?;
             let j=Journal::open(&home)?;
-            if j.world.policy_version!=10{return Err("active-predict requires G10".into())}
+            if j.world.policy_version!=10 && j.world.policy_version!=11{
+                return Err("active-predict requires G10/G11".into())}
             j.checked_replay()?;
             println!("G10_CONDITIONAL_MODEL_PREDICTION_NOT_OBSERVATION probe={} outcome={:?} live={} min_mismatches={}",
                 p,j.world.active_probe.predict(p),j.world.active_probe.live_count(),

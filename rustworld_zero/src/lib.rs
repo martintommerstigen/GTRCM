@@ -11,3 +11,4 @@ pub mod analogy;
 pub mod skin;
 pub mod inbox;
 #[cfg(test)] mod r35_integration_tests;
+#[cfg(test)] mod r36_integration_tests;

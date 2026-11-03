@@ -1,0 +1,41 @@
+{
+  "age_hours_on_acquisition": 5.300252439166666,
+  "data_sha256": "6d5484ee2d78e2c75d1421d9938d35b4039d9fc85d7f1c5613d2a1c22848d1bc",
+  "identity": {
+    "effective_recipient_id": "bb51347bd72bb12892ced12ec52e1446b893ab58b7fce2fd41997ac2e23cec73",
+    "genesis_id": "bb51347bd72bb12892ced12ec52e1446b893ab58b7fce2fd41997ac2e23cec73"
+  },
+  "independent_instruments": 1,
+  "latest_kp": 1.33,
+  "not_future_forecast": true,
+  "obtained_at_utc": "2026-11-03T20:18:00.908781+00:00",
+  "probe_semantics": "probe p exposes p-th row in last eight chronologically, Kp>=1.50",
+  "protocol": "GTRCM_R36_NOAA_RECORDED_CORE_INQUIRY_V1",
+  "sample_kp": [
+    1.0,
+    0.33,
+    0.67,
+    1.67,
+    2.0,
+    1.67,
+    0.67,
+    1.33
+  ],
+  "sample_times": [
+    "20261102T180000Z",
+    "20261102T210000Z",
+    "20261103T000000Z",
+    "20261103T030000Z",
+    "20261103T060000Z",
+    "20261103T090000Z",
+    "20261103T120000Z",
+    "20261103T150000Z"
+  ],
+  "source_first_time": "2026-10-27T00:00:00+00:00",
+  "source_kind": "NOAA published 3h Kp product, not signed instrument output",
+  "source_last_time": "2026-11-03T15:00:00+00:00",
+  "source_row_count": 62,
+  "source_url": "https://services.swpc.noaa.gov/products/noaa-planetary-k-index.json",
+  "source_witness_limit": "public HTTPS OS validation; raw hash only",
+  "threshold_centi_kp": 150
+}

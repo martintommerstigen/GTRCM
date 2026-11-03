@@ -1,0 +1,216 @@
+{
+  "accepted_links": [
+    {
+      "answer": 0,
+      "probe": 0,
+      "sample": "20261102T180000Z",
+      "seq": 0,
+      "sha256": "6d5484ee2d78e2c75d1421d9938d35b4039d9fc85d7f1c5613d2a1c22848d1bc"
+    },
+    {
+      "answer": 0,
+      "probe": 1,
+      "sample": "20261102T210000Z",
+      "seq": 1,
+      "sha256": "6d5484ee2d78e2c75d1421d9938d35b4039d9fc85d7f1c5613d2a1c22848d1bc"
+    },
+    {
+      "answer": 0,
+      "probe": 2,
+      "sample": "20261103T000000Z",
+      "seq": 3,
+      "sha256": "6d5484ee2d78e2c75d1421d9938d35b4039d9fc85d7f1c5613d2a1c22848d1bc"
+    },
+    {
+      "answer": 1,
+      "probe": 4,
+      "sample": "20261103T060000Z",
+      "seq": 5,
+      "sha256": "6d5484ee2d78e2c75d1421d9938d35b4039d9fc85d7f1c5613d2a1c22848d1bc"
+    },
+    {
+      "answer": 1,
+      "probe": 3,
+      "sample": "20261103T030000Z",
+      "seq": 7,
+      "sha256": "6d5484ee2d78e2c75d1421d9938d35b4039d9fc85d7f1c5613d2a1c22848d1bc"
+    },
+    {
+      "answer": 1,
+      "probe": 5,
+      "sample": "20261103T090000Z",
+      "seq": 9,
+      "sha256": "6d5484ee2d78e2c75d1421d9938d35b4039d9fc85d7f1c5613d2a1c22848d1bc"
+    },
+    {
+      "answer": 0,
+      "probe": 6,
+      "sample": "20261103T120000Z",
+      "seq": 11,
+      "sha256": "6d5484ee2d78e2c75d1421d9938d35b4039d9fc85d7f1c5613d2a1c22848d1bc"
+    },
+    {
+      "answer": 0,
+      "probe": 7,
+      "sample": "20261103T150000Z",
+      "seq": 13,
+      "sha256": "6d5484ee2d78e2c75d1421d9938d35b4039d9fc85d7f1c5613d2a1c22848d1bc"
+    }
+  ],
+  "counts": {
+    "answers": 8,
+    "denials": 0,
+    "live": 1,
+    "min_mismatches": 1,
+    "permissions": 6,
+    "timeouts": 0
+  },
+  "event_trace": [
+    {
+      "answer": 0,
+      "before_live": 16,
+      "kind": "observed_claim",
+      "probe": 0,
+      "sample": "20261102T180000Z",
+      "seq": 0,
+      "source_sha256": "6d5484ee2d78e2c75d1421d9938d35b4039d9fc85d7f1c5613d2a1c22848d1bc"
+    },
+    {
+      "answer": 0,
+      "before_live": 8,
+      "kind": "observed_claim",
+      "probe": 1,
+      "sample": "20261102T210000Z",
+      "seq": 1,
+      "source_sha256": "6d5484ee2d78e2c75d1421d9938d35b4039d9fc85d7f1c5613d2a1c22848d1bc"
+    },
+    {
+      "before_live": 4,
+      "decision": "allow",
+      "kind": "access_claim",
+      "probe": 2,
+      "seq": 2
+    },
+    {
+      "answer": 0,
+      "before_live": 4,
+      "kind": "observed_claim",
+      "probe": 2,
+      "sample": "20261103T000000Z",
+      "seq": 3,
+      "source_sha256": "6d5484ee2d78e2c75d1421d9938d35b4039d9fc85d7f1c5613d2a1c22848d1bc"
+    },
+    {
+      "before_live": 2,
+      "decision": "allow",
+      "kind": "access_claim",
+      "probe": 4,
+      "seq": 4
+    },
+    {
+      "answer": 1,
+      "before_live": 2,
+      "kind": "observed_claim",
+      "probe": 4,
+      "sample": "20261103T060000Z",
+      "seq": 5,
+      "source_sha256": "6d5484ee2d78e2c75d1421d9938d35b4039d9fc85d7f1c5613d2a1c22848d1bc"
+    },
+    {
+      "before_live": 1,
+      "decision": "allow",
+      "kind": "access_claim",
+      "probe": 3,
+      "seq": 6
+    },
+    {
+      "answer": 1,
+      "before_live": 1,
+      "kind": "observed_claim",
+      "probe": 3,
+      "sample": "20261103T030000Z",
+      "seq": 7,
+      "source_sha256": "6d5484ee2d78e2c75d1421d9938d35b4039d9fc85d7f1c5613d2a1c22848d1bc"
+    },
+    {
+      "before_live": 4,
+      "decision": "allow",
+      "kind": "access_claim",
+      "probe": 5,
+      "seq": 8
+    },
+    {
+      "answer": 1,
+      "before_live": 4,
+      "kind": "observed_claim",
+      "probe": 5,
+      "sample": "20261103T090000Z",
+      "seq": 9,
+      "source_sha256": "6d5484ee2d78e2c75d1421d9938d35b4039d9fc85d7f1c5613d2a1c22848d1bc"
+    },
+    {
+      "before_live": 2,
+      "decision": "allow",
+      "kind": "access_claim",
+      "probe": 6,
+      "seq": 10
+    },
+    {
+      "answer": 0,
+      "before_live": 2,
+      "kind": "observed_claim",
+      "probe": 6,
+      "sample": "20261103T120000Z",
+      "seq": 11,
+      "source_sha256": "6d5484ee2d78e2c75d1421d9938d35b4039d9fc85d7f1c5613d2a1c22848d1bc"
+    },
+    {
+      "before_live": 1,
+      "decision": "allow",
+      "kind": "access_claim",
+      "probe": 7,
+      "seq": 12
+    },
+    {
+      "answer": 0,
+      "before_live": 1,
+      "kind": "observed_claim",
+      "probe": 7,
+      "sample": "20261103T150000Z",
+      "seq": 13,
+      "source_sha256": "6d5484ee2d78e2c75d1421d9938d35b4039d9fc85d7f1c5613d2a1c22848d1bc"
+    }
+  ],
+  "limitations": [
+    "same public NOAA product, NOT eight independent instruments",
+    "historical heldout samples are not forecasts of future Kp",
+    "permission is adapter-granted software access, not physical hardware authorization",
+    "Core accepts well-formed digest claims, not cryptographic NOAA signatures"
+  ],
+  "method": "G11 Core-chosen 8 historic bins from one frozen NOAA publication",
+  "sealed_at_four_replies": [
+    {
+      "predicted": 0,
+      "probe": 3,
+      "subsequently_checked": 1
+    },
+    {
+      "predicted": 1,
+      "probe": 5,
+      "subsequently_checked": 1
+    },
+    {
+      "predicted": 1,
+      "probe": 6,
+      "subsequently_checked": 0
+    },
+    {
+      "predicted": 1,
+      "probe": 7,
+      "subsequently_checked": 0
+    }
+  ],
+  "sealed_heldout_correct": 1,
+  "source_sha256": "6d5484ee2d78e2c75d1421d9938d35b4039d9fc85d7f1c5613d2a1c22848d1bc",
+  "stage": "R36_REAL_PUBLIC_SOURCE_CORE_INQUIRY"
+}

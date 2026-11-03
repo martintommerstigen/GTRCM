@@ -36,6 +36,16 @@ pub struct Evidence {
     pub answer: u8,
     pub source_claim: String,
 }
+/// Represents an audit *claim* to one immutable public feed snapshot.
+/// A SHA-256 reference is NOT proof that the feed or a magnetometer signed it.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct WitnessLink {
+    pub seq:u64,
+    pub probe:u8,
+    pub answer:u8,
+    pub raw_sha256:String,
+    pub sample_utc:String,
+}
 
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct ActiveProbeCore {
@@ -49,6 +59,7 @@ pub struct ActiveProbeCore {
     pub denials: u64,
     pub replies: u64,
     pub observations: Vec<Evidence>,
+    pub witnesses: Vec<WitnessLink>,
     pub live: u16,
     pub minimum_mismatches: u32,
     pub used_probes: u8,
@@ -61,7 +72,7 @@ impl Default for ActiveProbeCore {
             refused: 0, unresponsive: 0, timeouts: 0,
             pending: None, issued: 0,
             permissions: 0, denials: 0, replies: 0,
-            observations: Vec::new(), live: HYPOTHESES,
+            observations: Vec::new(), witnesses: Vec::new(), live: HYPOTHESES,
             minimum_mismatches: 0, used_probes: 0, exhausted: false,
         }
     }
@@ -177,6 +188,27 @@ impl ActiveProbeCore {
         self.replies+=1;
         self.pending=None;
         self.refit();
+        Ok(())
+    }
+    /// G11 only. The Core validates the request/record shape, not the
+    /// authenticity of the physical source. The external read-only witness
+    /// retains the raw HTTPS response for later independent comparison.
+    pub fn observe_witness(&mut self,seq:u64,probe:u8,answer:u8,
+        digest:&str,sample:&str)->Result<(),String>{
+        if digest.len()!=64 || !digest.bytes().all(|x|
+            x.is_ascii_digit() || (b'a'..=b'f').contains(&x)){
+            return Err("invalid claimed raw sha256 digest".into());
+        }
+        let t=sample.as_bytes();
+        if t.len()!=16 || t[8]!=b'T' || t[15]!=b'Z' ||
+           !t.iter().enumerate().all(|(i,b)|i==8||i==15||b.is_ascii_digit()){
+            return Err("invalid claimed UTC source timestamp".into());
+        }
+        self.observe(seq,probe,answer,"unverified")?;
+        self.witnesses.push(WitnessLink{
+            seq,probe,answer,
+            raw_sha256:digest.to_string(),sample_utc:sample.to_string(),
+        });
         Ok(())
     }
     fn refit(&mut self) {

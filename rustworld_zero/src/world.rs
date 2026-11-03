@@ -140,6 +140,9 @@ impl World {
     pub fn initial_record_v10(ids:&[u128;4])->String{
         format!("G10;{};{};{};{}",ids[0],ids[1],ids[2],ids[3])
     }
+    pub fn initial_record_v11(ids:&[u128;4])->String{
+        format!("G11;{};{};{};{}",ids[0],ids[1],ids[2],ids[3])
+    }
     pub fn analogy_pair_answer_record(
         family:&str,event_id:&str,a:&str,report_a:u8,b:&str,report_b:u8,provenance:&str
     )->Result<String,String>{
@@ -178,7 +181,7 @@ impl World {
         if body.len()>320||body.contains('\n'){return Err("oversized event".into())}
         let v:Vec<&str>=body.split(';').collect();
         match v.as_slice(){
-            ["G",a,b,c,d] | ["G2",a,b,c,d] | ["G3",a,b,c,d] | ["G4",a,b,c,d] | ["G5",a,b,c,d] | ["G6",a,b,c,d] | ["G7",a,b,c,d] | ["G8",a,b,c,d] | ["G9",a,b,c,d] | ["G10",a,b,c,d]=>{
+            ["G",a,b,c,d] | ["G2",a,b,c,d] | ["G3",a,b,c,d] | ["G4",a,b,c,d] | ["G5",a,b,c,d] | ["G6",a,b,c,d] | ["G7",a,b,c,d] | ["G8",a,b,c,d] | ["G9",a,b,c,d] | ["G10",a,b,c,d] | ["G11",a,b,c,d]=>{
                 // Validate everything BEFORE mutating Core, including
                 // direct World::apply callers outside the Journal wrapper.
                 if self.event_index!=0||!self.nodes.is_empty(){return Err("second genesis denied".into())}
@@ -186,7 +189,7 @@ impl World {
                 if ids.iter().any(|x|*x==0)||ids.iter().collect::<BTreeSet<_>>().len()!=4{
                     return Err("duplicate/zero genesis identity".into())
                 }
-                self.policy_version=match v[0]{"G2"=>2,"G3"=>3,"G4"=>4,"G5"=>5,"G6"=>6,"G7"=>7,"G8"=>8,"G9"=>9,"G10"=>10,_=>1};
+                self.policy_version=match v[0]{"G2"=>2,"G3"=>3,"G4"=>4,"G5"=>5,"G6"=>6,"G7"=>7,"G8"=>8,"G9"=>9,"G10"=>10,"G11"=>11,_=>1};
                 if self.policy_version>=3{self.region_resources=[4000;6];}
                 let names=["mentor_ro","mentor_lek","spire_1","spire_2"];
                 for (i,(label,id)) in names.iter().zip(ids).enumerate(){
@@ -204,6 +207,35 @@ impl World {
                     self.analogy=Some(AnalogyLedger::new(labels)?);
                 }
                 self.last_outcomes=vec!["genesis-created-four-handles-not-physical-beginnings".into()];
+            }
+            ["PW",seq,probe,answer,digest,sample]=>{
+                if self.policy_version!=11{
+                    return Err("witness-linked answer requires opt-in G11".into())
+                }
+                let seq=seq.parse::<u64>().map_err(|_|"invalid witness sequence")?;
+                let probe=probe.parse::<u8>().map_err(|_|"invalid witness probe")?;
+                let answer=answer.parse::<u8>().map_err(|_|"invalid witness answer")?;
+                self.active_probe.observe_witness(seq,probe,answer,digest,sample)?;
+                self.last_outcomes=vec![format!(
+                    "G11_UNVERIFIED_PUBLIC_HTTPS_WITNESS:seq={}:probe={}:raw_sha256={}:sample={}:model_mismatch={}:NOT_INSTRUMENT_ATTESTATION",
+                    seq,probe,digest,sample,self.active_probe.minimum_mismatches)];
+            }
+            ["P11G",seq,probe,decision]=>{
+                if self.policy_version!=11{
+                    return Err("witness-permission requires opt-in G11".into())
+                }
+                let seq=seq.parse::<u64>().map_err(|_|"invalid permission sequence")?;
+                let probe=probe.parse::<u8>().map_err(|_|"invalid permission probe")?;
+                let allow=match *decision {
+                    "allow"=>true,"deny"=>false,
+                    _=>return Err("invalid permission value".into()),
+                };
+                // This records only offered API capability, not verified
+                // independent physical hardware or instrument signature.
+                self.active_probe.permission(seq,probe,allow,"unverified")?;
+                self.last_outcomes=vec![format!(
+                    "G11_UNVERIFIED_SOURCE_ACCESS:{}:probe={}:NOT_SENSOR_PERMISSION",
+                    if allow{"ALLOW"}else{"DENY"},probe)];
             }
             ["PA",seq,probe,answer,origin]=>{
                 if self.policy_version!=10 {
@@ -813,7 +845,7 @@ impl World {
            +(node.curiosity-500)/10
     }
     fn choose_active_probe(&mut self){
-        if self.policy_version!=10 {return}
+        if self.policy_version!=10 && self.policy_version!=11 {return}
         if self.active_probe.pending.is_some() &&
            self.cycles.saturating_sub(self.active_probe_open_cycle)>=4 {
             self.active_probe.expire_without_answer();
@@ -838,7 +870,7 @@ impl World {
     }
     fn advance(&mut self){
         match self.policy_version{
-            10=>{self.advance_v3();self.choose_active_probe();},
+            11|10=>{self.advance_v3();self.choose_active_probe();},
             9=>{self.advance_v3();self.g9_expire_pair_inquiry();self.choose_analogy_pair_inquiry();},
             8|7=>{self.advance_v3();self.g7_expire_unanswered();self.choose_inquiry();},
             6|5=>{self.advance_v3();self.choose_inquiry();},
@@ -1128,7 +1160,7 @@ impl World {
                 pending.map(|q|q.b.as_str()).unwrap_or(""));
             projection.insert_str(projection.len()-1,&extra);
         }
-        if self.policy_version==10 {
+        if self.policy_version==10 || self.policy_version==11 {
             let pending=self.active_probe.pending.as_ref();
             let extra=format!(
                 ",\"g10_active_live\":{},\"g10_min_mismatches\":{},\"g10_allowed\":{},\"g10_refused\":{},\"g10_unresponsive\":{},\"g10_pending_kind\":\"{}\",\"g10_pending_probe\":{},\"g10_pending_seq\":{},\"g10_observations\":{},\"g10_unverified_not_absolute_truth\":true",
@@ -1139,6 +1171,12 @@ impl World {
                 pending.map(|p|p.probe()).unwrap_or(0),
                 pending.map(|p|p.seq()).unwrap_or(0),
                 self.active_probe.observations.len());
+            projection.insert_str(projection.len()-1,&extra);
+        }
+        if self.policy_version==11 {
+            let extra=format!(
+                ",\"g11_claimed_raw_links\":{},\"g11_source_signed\":false,\"g11_frozen_raw_outside_core\":true",
+                self.active_probe.witnesses.len());
             projection.insert_str(projection.len()-1,&extra);
         }
         projection
@@ -1178,7 +1216,14 @@ impl World {
                 capability.as_ref().map(|c|c.can_localize_any_single_bad_relation).unwrap_or(false),
                 self.analogy_pair_complete,self.analogy_pair_inquiry));
         }
-        if self.policy_version==10{s.push_str(&self.active_probe.summary());}
+        if self.policy_version==10 || self.policy_version==11 {
+            s.push_str(&self.active_probe.summary());
+            if self.policy_version==11 {
+                s.push_str(&format!(
+                    "g11_unverified_witness_links={} (raw source bytes NOT in Core journal)\n",
+                    self.active_probe.witnesses.len()));
+            }
+        }
         for n in &self.nodes {
             s.push_str(&format!("{} id={} {} place={} energy={} coherence={} trust={} experiences={} accepted={} refused={}\n",
                 n.label,n.id,if n.mature{"mentor"}else{"learner"},
