@@ -18,7 +18,7 @@ fn usize_param(s:&str,max:usize)->Result<usize,String>{
 }
 fn real_main()->Result<(),String>{
     let argv:Vec<String>=env::args().skip(1).collect();
-    if argv.len()<2{return Err("Usage: rustworld_zero init|init-v3|init-v4|init-v5|init-v6|init-v7|init-v8|init-v9|experience|analogy-observe|analogy-predict|analogy-pair-status|analogy-pair-answer|analogy-pair-decline|analogy-pair-predict|inquiry-status|learn-status|identity|branch|step|offer|probe|show|verify|repair-tail|queue|ingest|run HOME [args]".into())}
+    if argv.len()<2{return Err("Usage: rustworld_zero init|init-v3|init-v4|init-v5|init-v6|init-v7|init-v8|init-v9|init-v10|active-status|active-permit|active-answer|active-predict|experience|analogy-observe|analogy-predict|analogy-pair-status|analogy-pair-answer|analogy-pair-decline|analogy-pair-predict|inquiry-status|learn-status|identity|branch|step|offer|probe|show|verify|repair-tail|queue|ingest|run HOME [args]".into())}
     let home=PathBuf::from(&argv[1]);
     match argv[0].as_str(){
         "init"=>{
