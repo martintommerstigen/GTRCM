@@ -5,5 +5,6 @@ pub mod journal;
 pub mod world;
 pub mod learning;
 pub mod continuity;
+pub mod discrimination;
 pub mod skin;
 pub mod inbox;
