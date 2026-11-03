@@ -412,6 +412,19 @@ impl World {
                 epoch,self.continuity.unresolved()>0));
         }
     }
+    /// Local missing reply is not NEI from Skin and not a Kp observation.
+    /// Bounded wait prevents a node being pinned forever by silence.
+    fn g7_expire_unanswered(&mut self){
+        if self.policy_version!=7{return;}
+        let elapsed=self.inquiry.as_ref().map(|q|
+            self.cycles.saturating_sub(q.opened_cycle)).unwrap_or(0);
+        if elapsed<4 || self.inquiry.is_none(){return;}
+        self.inquiry_mind.time_out();
+        self.inquiry=None;
+        self.next_inquiry_cycle=self.cycles+2;
+        self.last_outcomes.push(format!(
+            "G7_INQUIRY_TIMEOUT_NO_SENSOR_REPLY:local_elapsed={}",elapsed));
+    }
     fn sensor_response(&mut self){
         let offers=std::mem::take(&mut self.pending);
         for offer in offers {
@@ -498,7 +511,8 @@ impl World {
     }
     fn advance(&mut self){
         match self.policy_version{
-            7|6|5=>{self.advance_v3();self.choose_inquiry();},
+            7=>{self.advance_v3();self.g7_expire_unanswered();self.choose_inquiry();},
+            6|5=>{self.advance_v3();self.choose_inquiry();},
             4|3=>self.advance_v3(),
             2=>self.advance_v2(),
             _=>self.advance_v1(),
@@ -761,11 +775,11 @@ impl World {
         }
         if self.policy_version==7 {
             let pending=self.inquiry_mind.pending.as_ref();
-            let extra=format!(",\"r72_probe_type\":\"{}\",\"r72_probe_epoch\":{},\"r72_probe_count\":{},\"r72_probe_answered\":{},\"r72_probe_denied\":{},\"r72_abstentions\":{},\"r72_unresolved\":{}",
+            let extra=format!(",\"r72_probe_type\":\"{}\",\"r72_probe_epoch\":{},\"r72_probe_count\":{},\"r72_probe_answered\":{},\"r72_probe_denied\":{},\"r72_probe_timeout\":{},\"r72_abstentions\":{},\"r72_unresolved\":{}",
                 pending.map(|p|p.label()).unwrap_or("NONE"),
                 pending.and_then(|p|p.epoch()).unwrap_or(0),
                 self.inquiry_mind.offered,self.inquiry_mind.answered,
-                self.inquiry_mind.declined,self.inquiry_mind.unresolved_decisions,
+                self.inquiry_mind.declined,self.inquiry_mind.timed_out,self.inquiry_mind.unresolved_decisions,
                 self.continuity.unresolved());
             projection.insert_str(projection.len()-1,&extra);
         }
@@ -797,6 +811,19 @@ impl World {
     }
 }
 #[cfg(test)]mod tests{
+#[test]fn g7_sensor_silence_is_timeout_not_denial_or_false_observation(){
+ let mut w=World::empty();
+ w.apply(&World::initial_record_v7(&[11,22,33,44])).unwrap();
+ w.apply("T").unwrap();assert!(w.inquiry.is_some());
+ let before=w.continuity.clone();
+ for _ in 0..4{w.apply("T").unwrap();}
+ assert_eq!(w.inquiry_mind.timed_out,1);
+ assert_eq!(w.inquiry_mind.declined,0);
+ assert!(w.inquiry.is_none());
+ assert_eq!(w.continuity,before);
+ assert_eq!(w.external_field,0);
+ assert!(w.observatory_json().contains("\"r72_probe_timeout\":1"));
+}
 fn g7_wait_for_inquiry(w:&mut World){
   for _ in 0..12{
     if w.inquiry.is_some(){return;}
