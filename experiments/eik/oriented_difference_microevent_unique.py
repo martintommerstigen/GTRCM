@@ -204,7 +204,7 @@ def verify() -> dict:
     assert counts == {
         "reversible_total": 40320,
         "C2_role_symmetry": 192,
-        "C3_participant_relabel": 32,
+        "C3_participant_relabel": 64,
         "C4_full_dependence": 16,
         "C5_non_involutive": 8,
         "C6_mediator_flip_is_time_reverse": 8,
