@@ -33,6 +33,7 @@ pub struct InquiryMind{
     pub offered:u64,
     pub answered:u64,
     pub declined:u64,
+    pub timed_out:u64,
     /// Retained decision to NOT pick a winner of unauthenticated claims.
     pub unresolved_decisions:u64,
 }
@@ -81,9 +82,15 @@ impl InquiryMind{
         if answered{self.answered+=1}else{self.declined+=1}
         self.pending=None;
     }
+    pub fn time_out(&mut self){
+        // Local time is a sequence of Core turns, not a universal clock.
+        // No observation is fabricated and this is not a Skin refusal.
+        self.timed_out+=1;
+        self.pending=None;
+    }
     pub fn summary(&self,evidence:&KpContinuity)->String{
-        format!("r72_questions={} answered={} declined={} unresolved_decisions={} disputed_periods={} active={:?}\n",
-            self.offered,self.answered,self.declined,self.unresolved_decisions,
+        format!("r72_questions={} answered={} declined={} timed_out={} unresolved_decisions={} disputed_periods={} active={:?}\n",
+            self.offered,self.answered,self.declined,self.timed_out,self.unresolved_decisions,
             evidence.unresolved(),self.pending)
     }
 }
