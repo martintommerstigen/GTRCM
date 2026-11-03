@@ -118,6 +118,20 @@ impl InquiryMind{
   assert!(matches!(mind.suggest(&e),Purpose::Next{..}));
   assert_eq!(mind.unresolved_decisions,2);
  }
+ #[test]fn a_spoofed_extreme_can_misdirect_gap_priority(){
+   let t=at();
+   let mut ledger=KpContinuity::default();
+   // Entire setup is SYNTHETIC; no real physical source attested.
+   ledger.observe(t,100,A).unwrap();
+   ledger.observe(t,900,B).unwrap();
+   ledger.observe(t+10_800,200,A).unwrap();
+   ledger.observe(t+10_800,250,C).unwrap();
+   let decision=InquiryMind::default().suggest(&ledger);
+   // Negative result: the unverified 800-centi conflict wins even when
+   // the later (smaller) conflict might be scientifically more meaningful.
+   assert_eq!(decision,Purpose::Conflict{epoch:t,alternatives:vec![100,900]});
+   assert_eq!(ledger.unresolved(),2);
+ }
  #[test]fn a_duplicate_publication_does_not_count_as_new_evidence(){
   let mut e=KpContinuity::default();let t=at();
   e.observe(t,150,A).unwrap();
