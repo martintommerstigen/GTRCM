@@ -5,7 +5,7 @@ use crate::hash::hash;
 use crate::learning::LearningCore;
 use crate::continuity::{KpContinuity,EvidenceOutcome,parse_r71_nonce};
 use crate::discrimination::{InquiryMind,Purpose};
-use crate::analogy::AnalogyLedger;
+use crate::analogy::{AnalogyLedger,AuditTarget,audit_capability,minimal_audit_upgrade_plan,pair_graph_consistent,pair_transfer};
 use std::collections::{BTreeMap,BTreeSet};
 
 pub const REGIONS:[&str;6]=["ocean","shore","forest","mountain","river","marsh"];
@@ -19,6 +19,9 @@ fn safe_token(s:&str)->bool{
 }
 fn num(v:&str)->Result<i32,String>{v.parse::<i32>().map_err(|_|"invalid numeric argument".into())}
 fn uid(v:&str)->Result<u128,String>{v.parse::<u128>().map_err(|_|"invalid id".into())}
+fn pair_key(a:&str,b:&str)->(String,String){
+    if a<b{(a.to_string(),b.to_string())}else{(b.to_string(),a.to_string())}
+}
 fn r63_nonce_index(nonce:&str)->Option<(String,u64)>{
     let v=nonce.split('_').collect::<Vec<_>>();
     if v.len()!=3 || v[0]!="r63" || v[1].len()!=24 || v[2].len()!=3
@@ -53,6 +56,11 @@ pub struct Offer{pub source:String,pub target:String,pub channel:String,
 /// A Core-originated, revocable request; no SKIN or physical authority.
 #[derive(Clone,Debug,PartialEq,Eq)]
 pub struct Inquiry{pub expected_seq:u64,pub stream:Option<String>,pub opened_cycle:u64}
+#[derive(Clone,Debug,PartialEq,Eq)]
+pub struct AnalogyPairInquiry{
+    pub family:String,pub event_id:String,pub a:String,pub b:String,
+    pub target:AuditTarget,pub opened_cycle:u64,
+}
 #[derive(Clone,Debug)]
 pub struct World{
     pub policy_version:u32,pub event_index:u64,pub cycles:u64,pub nodes:Vec<Node>,
@@ -71,6 +79,15 @@ pub struct World{
     pub inquiry_mind:InquiryMind,
     pub analogy:Option<AnalogyLedger>,
     pub analogy_pending:BTreeMap<(String,String),BTreeMap<String,u8>>,
+    pub analogy_pair_edges:BTreeMap<String,BTreeMap<(String,String),u8>>,
+    pub analogy_pair_forbidden:BTreeMap<String,BTreeSet<(String,String)>>,
+    pub analogy_pair_inquiry:Option<AnalogyPairInquiry>,
+    pub analogy_pair_requests:u64,
+    pub analogy_pair_declines:u64,
+    pub analogy_pair_timeouts:u64,
+    pub analogy_pair_conflicts:u64,
+    pub next_analogy_cycle:u64,
+    pub analogy_pair_complete:bool,
 }
 impl World {
     pub fn empty()->Self{Self{policy_version:0,event_index:0,cycles:0,nodes:vec![],pending:vec![],
@@ -80,7 +97,10 @@ impl World {
         inquiry:None,inquiry_stream:None,inquiries:0,inquiry_denials:0,silences:0,
         next_inquiry_cycle:0,continuity:KpContinuity::default(),tested_cut:None,
         inquiry_mind:InquiryMind::default(),analogy:None,
-        analogy_pending:BTreeMap::new()}}
+        analogy_pending:BTreeMap::new(),analogy_pair_edges:BTreeMap::new(),
+        analogy_pair_forbidden:BTreeMap::new(),analogy_pair_inquiry:None,
+        analogy_pair_requests:0,analogy_pair_declines:0,analogy_pair_timeouts:0,
+        analogy_pair_conflicts:0,next_analogy_cycle:0,analogy_pair_complete:false}}
     pub fn initial_record(ids:&[u128;4])->String{
         format!("G;{};{};{};{}",ids[0],ids[1],ids[2],ids[3])
     }
@@ -105,6 +125,27 @@ impl World {
     pub fn initial_record_v8(ids:&[u128;4])->String{
         format!("G8;{};{};{};{}",ids[0],ids[1],ids[2],ids[3])
     }
+    pub fn initial_record_v9(ids:&[u128;4])->String{
+        format!("G9;{};{};{};{}",ids[0],ids[1],ids[2],ids[3])
+    }
+    pub fn analogy_pair_answer_record(
+        family:&str,event_id:&str,a:&str,report_a:u8,b:&str,report_b:u8,provenance:&str
+    )->Result<String,String>{
+        for s in [family,event_id,a,b,provenance]{
+            if !safe_token(s){return Err("unsafe pair analogy token".into())}
+        }
+        if a==b || report_a>1 || report_b>1{return Err("invalid pair analogy answer".into())}
+        Ok(format!("AR;{family};{event_id};{a};{report_a};{b};{report_b};{provenance}"))
+    }
+    pub fn analogy_pair_decline_record(
+        family:&str,event_id:&str,a:&str,b:&str,provenance:&str
+    )->Result<String,String>{
+        for s in [family,event_id,a,b,provenance]{
+            if !safe_token(s){return Err("unsafe pair analogy token".into())}
+        }
+        if a==b{return Err("invalid pair analogy decline".into())}
+        Ok(format!("AD;{family};{event_id};{a};{b};{provenance}"))
+    }
     pub fn analogy_record(family:&str,event_id:&str,node:&str,report:u8,provenance:&str)->Result<String,String>{
         for s in [family,event_id,node,provenance]{
             if !safe_token(s){return Err("unsafe analogy token".into())}
@@ -125,7 +166,7 @@ impl World {
         if body.len()>320||body.contains('\n'){return Err("oversized event".into())}
         let v:Vec<&str>=body.split(';').collect();
         match v.as_slice(){
-            ["G",a,b,c,d] | ["G2",a,b,c,d] | ["G3",a,b,c,d] | ["G4",a,b,c,d] | ["G5",a,b,c,d] | ["G6",a,b,c,d] | ["G7",a,b,c,d] | ["G8",a,b,c,d]=>{
+            ["G",a,b,c,d] | ["G2",a,b,c,d] | ["G3",a,b,c,d] | ["G4",a,b,c,d] | ["G5",a,b,c,d] | ["G6",a,b,c,d] | ["G7",a,b,c,d] | ["G8",a,b,c,d] | ["G9",a,b,c,d]=>{
                 // Validate everything BEFORE mutating Core, including
                 // direct World::apply callers outside the Journal wrapper.
                 if self.event_index!=0||!self.nodes.is_empty(){return Err("second genesis denied".into())}
@@ -133,7 +174,7 @@ impl World {
                 if ids.iter().any(|x|*x==0)||ids.iter().collect::<BTreeSet<_>>().len()!=4{
                     return Err("duplicate/zero genesis identity".into())
                 }
-                self.policy_version=match v[0]{"G2"=>2,"G3"=>3,"G4"=>4,"G5"=>5,"G6"=>6,"G7"=>7,"G8"=>8,_=>1};
+                self.policy_version=match v[0]{"G2"=>2,"G3"=>3,"G4"=>4,"G5"=>5,"G6"=>6,"G7"=>7,"G8"=>8,"G9"=>9,_=>1};
                 if self.policy_version>=3{self.region_resources=[4000;6];}
                 let names=["mentor_ro","mentor_lek","spire_1","spire_2"];
                 for (i,(label,id)) in names.iter().zip(ids).enumerate(){
@@ -146,11 +187,63 @@ impl World {
                         memory:[500;6],visits:[0;6],accepts:0,declines:0,senses:0,
                         last_difference:0});
                 }
-                if self.policy_version==8{
+                if self.policy_version>=8{
                     let labels=self.nodes.iter().map(|n|n.label.clone()).collect::<Vec<_>>();
                     self.analogy=Some(AnalogyLedger::new(labels)?);
                 }
                 self.last_outcomes=vec!["genesis-created-four-handles-not-physical-beginnings".into()];
+            }
+            ["AR",family,event_id,a,report_a,b,report_b,provenance]=>{
+                if self.policy_version!=9{return Err("pair analogy answer requires opt-in G9 world".into())}
+                if ![family,event_id,a,b,provenance].iter().all(|x|safe_token(x)){
+                    return Err("invalid pair analogy field".into())
+                }
+                let va=report_a.parse::<u8>().map_err(|_|"invalid pair report")?;
+                let vb=report_b.parse::<u8>().map_err(|_|"invalid pair report")?;
+                if va>1||vb>1||a==b{return Err("invalid pair analogy answer".into())}
+                let expected=self.analogy_pair_inquiry.clone()
+                    .ok_or_else(||"no Core-owned pair inquiry".to_string())?;
+                if expected.family!=*family || expected.event_id!=*event_id ||
+                   pair_key(&expected.a,&expected.b)!=pair_key(a,b){
+                    return Err("off-target pair analogy answer".into())
+                }
+                let labels=self.nodes.iter().map(|n|n.label.clone()).collect::<Vec<_>>();
+                if !labels.iter().any(|n|n==a)||!labels.iter().any(|n|n==b){
+                    return Err("unknown pair analogy node".into())
+                }
+                let key=pair_key(a,b);
+                let mut proposed=self.analogy_pair_edges.clone();
+                let family_edges=proposed.entry(family.to_string()).or_default();
+                if family_edges.contains_key(&key){return Err("pair analogy edge already observed".into())}
+                family_edges.insert(key.clone(),va^vb);
+                let consistent=pair_graph_consistent(&labels,family_edges)?;
+                self.analogy_pair_edges=proposed;
+                if !consistent{self.analogy_pair_conflicts+=1;}
+                self.analogy_pair_inquiry=None;
+                self.next_analogy_cycle=self.cycles+1;
+                self.last_outcomes=vec![format!(
+                    "G9_PAIR_AUDIT_ACCEPTED:family={}:event={}:edge={}-{}:consistent={}:RELATION_NOT_ABSOLUTE_TRUTH",
+                    family,event_id,key.0,key.1,consistent)];
+            }
+            ["AD",family,event_id,a,b,provenance]=>{
+                if self.policy_version!=9{return Err("pair analogy decline requires opt-in G9 world".into())}
+                if ![family,event_id,a,b,provenance].iter().all(|x|safe_token(x))||a==b{
+                    return Err("invalid pair analogy decline".into())
+                }
+                let expected=self.analogy_pair_inquiry.clone()
+                    .ok_or_else(||"no Core-owned pair inquiry".to_string())?;
+                let key=pair_key(a,b);
+                if expected.family!=*family || expected.event_id!=*event_id ||
+                   pair_key(&expected.a,&expected.b)!=key{
+                    return Err("off-target pair analogy decline".into())
+                }
+                self.analogy_pair_forbidden.entry(family.to_string()).or_default().insert(key.clone());
+                self.analogy_pair_declines+=1;
+                self.analogy_pair_inquiry=None;
+                self.next_analogy_cycle=self.cycles+1;
+                self.last_outcomes=vec![format!(
+                    "G9_PAIR_AUDIT_DECLINED:family={}:event={}:edge={}-{}:NO_RELATION_CREATED",
+                    family,event_id,key.0,key.1)];
             }
             ["A",family,event_id,node,report,provenance]=>{
                 if self.policy_version!=8{return Err("analogy audit requires opt-in G8 world".into())}
