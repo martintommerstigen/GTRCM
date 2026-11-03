@@ -128,7 +128,7 @@ def main():
         "Z2_exactly_one_deterministic_choices":0,
         "Z2_equivariant_reversible_6_state_dynamics_with_memory":len(eq_perms),
         "Z2_any_of_16_reversible_dynamics_can_break_symmetric_state":False,
-        "Z2_equivariant_nondeterministic_maps_3_states":len(all_dynamical),
+        "Z2_equivariant_state_maps_not_required_bijective":len(all_dynamical),
         "Z2_symmetric_random_unique_event":[str(Fraction(1,2))]*2,
         "C3_equivariant_deterministic_selectors":len(fs3),
         "C3_exactly_one_deterministic_choices":0,
