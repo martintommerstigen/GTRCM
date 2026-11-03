@@ -334,6 +334,122 @@ pub fn audit_capability(
     })
 }
 
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum AuditTarget {
+    Transfer,
+    DetectOneBadRelation,
+    LocalizeOneBadRelation,
+}
+
+fn capability_meets(capability: &AuditCapability, target: AuditTarget) -> bool {
+    match target {
+        AuditTarget::Transfer => capability.can_transfer,
+        AuditTarget::DetectOneBadRelation => {
+            capability.can_detect_any_single_bad_relation
+        }
+        AuditTarget::LocalizeOneBadRelation => {
+            capability.can_localize_any_single_bad_relation
+        }
+    }
+}
+
+fn normalized_pair(a: &str, b: &str) -> (String, String) {
+    if a < b {
+        (a.to_string(), b.to_string())
+    } else {
+        (b.to_string(), a.to_string())
+    }
+}
+
+fn choose_k<T: Clone>(
+    items: &[T],
+    k: usize,
+    start: usize,
+    current: &mut Vec<T>,
+    out: &mut Vec<Vec<T>>,
+) {
+    if current.len() == k {
+        out.push(current.clone());
+        return;
+    }
+    let need = k - current.len();
+    if items.len().saturating_sub(start) < need {
+        return;
+    }
+    for i in start..items.len() {
+        current.push(items[i].clone());
+        choose_k(items, k, i + 1, current, out);
+        current.pop();
+    }
+}
+
+/// Exact minimum-cardinality audit-edge planner for small research graphs.
+///
+/// This is intentionally capped at eight nodes because it enumerates missing
+/// edge subsets. It is a laboratory planner, not a production network
+/// optimizer.
+///
+/// A forbidden edge represents a Skin refusal or unavailable relationship.
+/// It is never silently reintroduced as if an audit had occurred.
+pub fn minimal_audit_upgrade_plan(
+    nodes: &[String],
+    edges: &[(String, String)],
+    target: AuditTarget,
+    forbidden: &BTreeSet<(String, String)>,
+) -> Result<Option<Vec<(String, String)>>, String> {
+    if nodes.len() > 8 {
+        return Err("exact audit planner limited to at most 8 nodes".into());
+    }
+
+    let current = audit_capability(nodes, edges)?;
+    if capability_meets(&current, target) {
+        return Ok(Some(Vec::new()));
+    }
+
+    let node_set = nodes.iter().cloned().collect::<BTreeSet<_>>();
+    if node_set.len() != nodes.len() {
+        return Err("duplicate node".into());
+    }
+
+    let present = edges
+        .iter()
+        .map(|(a, b)| normalized_pair(a, b))
+        .collect::<BTreeSet<_>>();
+
+    let forbidden = forbidden
+        .iter()
+        .map(|(a, b)| normalized_pair(a, b))
+        .collect::<BTreeSet<_>>();
+
+    let mut candidates = Vec::new();
+    for i in 0..nodes.len() {
+        for j in (i + 1)..nodes.len() {
+            let pair = normalized_pair(&nodes[i], &nodes[j]);
+            if !present.contains(&pair) && !forbidden.contains(&pair) {
+                candidates.push(pair);
+            }
+        }
+    }
+    candidates.sort();
+
+    for k in 1..=candidates.len() {
+        let mut combos = Vec::new();
+        choose_k(&candidates, k, 0, &mut Vec::new(), &mut combos);
+
+        for addition in combos {
+            let mut upgraded = edges.to_vec();
+            upgraded.extend(addition.clone());
+            let capability = audit_capability(nodes, &upgraded)?;
+            if capability_meets(&capability, target) {
+                return Ok(Some(addition));
+            }
+        }
+    }
+
+    Ok(None)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -556,5 +672,94 @@ mod topology_tests {
                 can_localize_any_single_bad_relation: true,
             }
         );
+    }
+}
+
+#[cfg(test)]
+mod planner_tests {
+    use super::*;
+
+    fn ns() -> Vec<String> {
+        ["A", "B", "C", "D"]
+            .into_iter()
+            .map(str::to_string)
+            .collect()
+    }
+
+    fn es(pairs: &[(&str, &str)]) -> Vec<(String, String)> {
+        pairs
+            .iter()
+            .map(|(a, b)| normalized_pair(a, b))
+            .collect()
+    }
+
+    #[test]
+    fn p4_to_detection_needs_one_specific_edge() {
+        let plan = minimal_audit_upgrade_plan(
+            &ns(),
+            &es(&[("A", "B"), ("B", "C"), ("C", "D")]),
+            AuditTarget::DetectOneBadRelation,
+            &BTreeSet::new(),
+        )
+        .unwrap()
+        .unwrap();
+
+        assert_eq!(plan, es(&[("A", "D")]));
+    }
+
+    #[test]
+    fn refusal_replans_instead_of_fabricating_audit() {
+        let forbidden = es(&[("A", "D")])
+            .into_iter()
+            .collect::<BTreeSet<_>>();
+
+        let plan = minimal_audit_upgrade_plan(
+            &ns(),
+            &es(&[("A", "B"), ("B", "C"), ("C", "D")]),
+            AuditTarget::DetectOneBadRelation,
+            &forbidden,
+        )
+        .unwrap()
+        .unwrap();
+
+        assert_eq!(plan, es(&[("A", "C"), ("B", "D")]));
+        assert!(!plan.iter().any(|edge| forbidden.contains(edge)));
+    }
+
+    #[test]
+    fn c4_to_localization_needs_both_diagonals() {
+        let plan = minimal_audit_upgrade_plan(
+            &ns(),
+            &es(&[
+                ("A", "B"),
+                ("B", "C"),
+                ("C", "D"),
+                ("D", "A"),
+            ]),
+            AuditTarget::LocalizeOneBadRelation,
+            &BTreeSet::new(),
+        )
+        .unwrap()
+        .unwrap();
+
+        assert_eq!(plan, es(&[("A", "C"), ("B", "D")]));
+    }
+
+    #[test]
+    fn three_nodes_cannot_localize_one_bad_edge_in_simple_graph() {
+        let nodes = ["A", "B", "C"]
+            .into_iter()
+            .map(str::to_string)
+            .collect::<Vec<_>>();
+
+        let plan = minimal_audit_upgrade_plan(
+            &nodes,
+            &es(&[("A", "B"), ("B", "C"), ("A", "C")]),
+            AuditTarget::LocalizeOneBadRelation,
+            &BTreeSet::new(),
+        )
+        .unwrap();
+
+        assert_eq!(plan, None);
     }
 }
