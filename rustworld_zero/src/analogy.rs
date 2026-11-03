@@ -204,6 +204,136 @@ pub fn drift_masks(
     Ok((first, second))
 }
 
+
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct AuditCapability {
+    pub connected: bool,
+    pub can_transfer: bool,
+    pub can_detect_any_single_bad_relation: bool,
+    pub can_localize_any_single_bad_relation: bool,
+}
+
+fn connected_with_removed_edges(
+    nodes: &[String],
+    edges: &[(String, String)],
+    removed: &BTreeSet<usize>,
+) -> bool {
+    if nodes.is_empty() {
+        return true;
+    }
+
+    let mut adjacency: BTreeMap<&str, Vec<&str>> = BTreeMap::new();
+    for node in nodes {
+        adjacency.entry(node.as_str()).or_default();
+    }
+
+    for (i, (a, b)) in edges.iter().enumerate() {
+        if removed.contains(&i) {
+            continue;
+        }
+        adjacency.entry(a.as_str()).or_default().push(b.as_str());
+        adjacency.entry(b.as_str()).or_default().push(a.as_str());
+    }
+
+    let start = nodes[0].as_str();
+    let mut seen = BTreeSet::new();
+    let mut stack = vec![start];
+    seen.insert(start);
+
+    while let Some(node) = stack.pop() {
+        if let Some(next) = adjacency.get(node) {
+            for neighbor in next {
+                if seen.insert(*neighbor) {
+                    stack.push(*neighbor);
+                }
+            }
+        }
+    }
+
+    seen.len() == nodes.len()
+}
+
+/// Classify a simple undirected pair-audit graph for the binary analogy model.
+///
+/// - connected: relations can be transported along paths;
+/// - remains connected after removal of any one edge: every single corrupt
+///   relation creates a detectable cycle inconsistency;
+/// - remains connected after removal of any two edges: single corrupt
+///   relations have unique relational syndromes and can be localized.
+///
+/// This is a finite graph contract, not source authentication.
+pub fn audit_capability(
+    nodes: &[String],
+    edges: &[(String, String)],
+) -> Result<AuditCapability, String> {
+    if nodes.len() < 2 {
+        return Err("at least two nodes required".into());
+    }
+
+    let node_set = nodes.iter().cloned().collect::<BTreeSet<_>>();
+    if node_set.len() != nodes.len() {
+        return Err("duplicate node".into());
+    }
+
+    let mut normalized = BTreeSet::new();
+    for (a, b) in edges {
+        if a == b {
+            return Err("self edge not allowed".into());
+        }
+        if !node_set.contains(a) || !node_set.contains(b) {
+            return Err("edge references unknown node".into());
+        }
+        let pair = if a < b {
+            (a.clone(), b.clone())
+        } else {
+            (b.clone(), a.clone())
+        };
+        if !normalized.insert(pair) {
+            return Err("duplicate edge".into());
+        }
+    }
+
+    let none = BTreeSet::new();
+    let is_connected = connected_with_removed_edges(nodes, edges, &none);
+    if !is_connected {
+        return Ok(AuditCapability {
+            connected: false,
+            can_transfer: false,
+            can_detect_any_single_bad_relation: false,
+            can_localize_any_single_bad_relation: false,
+        });
+    }
+
+    let mut survives_every_one = true;
+    for i in 0..edges.len() {
+        let removed = [i].into_iter().collect::<BTreeSet<_>>();
+        if !connected_with_removed_edges(nodes, edges, &removed) {
+            survives_every_one = false;
+            break;
+        }
+    }
+
+    let mut survives_every_two = survives_every_one;
+    if survives_every_two {
+        'pairs: for i in 0..edges.len() {
+            for j in (i + 1)..edges.len() {
+                let removed = [i, j].into_iter().collect::<BTreeSet<_>>();
+                if !connected_with_removed_edges(nodes, edges, &removed) {
+                    survives_every_two = false;
+                    break 'pairs;
+                }
+            }
+        }
+    }
+
+    Ok(AuditCapability {
+        connected: true,
+        can_transfer: true,
+        can_detect_any_single_bad_relation: survives_every_one,
+        can_localize_any_single_bad_relation: survives_every_two,
+    })
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -340,6 +470,91 @@ mod tests {
         assert_eq!(
             ledger.predict_from_reference("P", 1).unwrap(),
             reports([1, 0, 1, 0])
+        );
+    }
+}
+
+#[cfg(test)]
+mod topology_tests {
+    use super::*;
+
+    fn ns() -> Vec<String> {
+        ["A", "B", "C", "D"]
+            .into_iter()
+            .map(str::to_string)
+            .collect()
+    }
+
+    fn es(pairs: &[(&str, &str)]) -> Vec<(String, String)> {
+        pairs
+            .iter()
+            .map(|(a, b)| (a.to_string(), b.to_string()))
+            .collect()
+    }
+
+    #[test]
+    fn tree_transfers_but_cannot_detect_one_bad_relation() {
+        let c = audit_capability(
+            &ns(),
+            &es(&[("A", "B"), ("B", "C"), ("C", "D")]),
+        )
+        .unwrap();
+        assert_eq!(
+            c,
+            AuditCapability {
+                connected: true,
+                can_transfer: true,
+                can_detect_any_single_bad_relation: false,
+                can_localize_any_single_bad_relation: false,
+            }
+        );
+    }
+
+    #[test]
+    fn cycle_detects_but_cannot_localize_one_bad_relation() {
+        let c = audit_capability(
+            &ns(),
+            &es(&[
+                ("A", "B"),
+                ("B", "C"),
+                ("C", "D"),
+                ("D", "A"),
+            ]),
+        )
+        .unwrap();
+        assert_eq!(
+            c,
+            AuditCapability {
+                connected: true,
+                can_transfer: true,
+                can_detect_any_single_bad_relation: true,
+                can_localize_any_single_bad_relation: false,
+            }
+        );
+    }
+
+    #[test]
+    fn k4_can_localize_any_single_bad_relation() {
+        let c = audit_capability(
+            &ns(),
+            &es(&[
+                ("A", "B"),
+                ("A", "C"),
+                ("A", "D"),
+                ("B", "C"),
+                ("B", "D"),
+                ("C", "D"),
+            ]),
+        )
+        .unwrap();
+        assert_eq!(
+            c,
+            AuditCapability {
+                connected: true,
+                can_transfer: true,
+                can_detect_any_single_bad_relation: true,
+                can_localize_any_single_bad_relation: true,
+            }
         );
     }
 }
