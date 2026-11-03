@@ -1,0 +1,345 @@
+//! Andreas G13 integration: probe-relative, epoch-bounded analog relations.
+//!
+//! This module does NOT change G1-G7 world laws. It is an isolated research
+//! component that can later be wired into an opt-in inquiry path.
+//!
+//! Model contract:
+//! - a simultaneous same-event audit across all nodes for one probe family
+//!   identifies only relative binary relations;
+//! - no external truth label is required;
+//! - relations are family-specific and epoch-bounded;
+//! - a later re-audit may replace one family's relation without touching
+//!   another family's current epoch;
+//! - changed-node attribution is only identifiable up to global complement.
+//!
+//! REP/DEM only. Fixed binary orientation within an epoch is an explicit
+//! represented assumption, not a physical law.
+
+use std::collections::{BTreeMap, BTreeSet};
+
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct AnalogyEpoch {
+    pub family: String,
+    pub epoch_id: u64,
+    pub audit_event_id: String,
+    pub reference: String,
+    pub relation_to_reference: BTreeMap<String, u8>,
+    pub provenance: String,
+}
+
+impl AnalogyEpoch {
+    pub fn predict_from_reference(&self, reference_report: u8, node: &str) -> Option<u8> {
+        self.relation_to_reference
+            .get(node)
+            .map(|relation| reference_report ^ relation)
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, Eq, Default)]
+pub struct AnalogyLedger {
+    pub nodes: Vec<String>,
+    pub current: BTreeMap<String, AnalogyEpoch>,
+    pub history: Vec<AnalogyEpoch>,
+    next_epoch: BTreeMap<String, u64>,
+}
+
+impl AnalogyLedger {
+    pub fn new<I, S>(nodes: I) -> Result<Self, String>
+    where
+        I: IntoIterator<Item = S>,
+        S: Into<String>,
+    {
+        let nodes = nodes.into_iter().map(Into::into).collect::<Vec<_>>();
+        if nodes.len() < 2 {
+            return Err("at least two nodes required".into());
+        }
+        let unique = nodes.iter().collect::<BTreeSet<_>>();
+        if unique.len() != nodes.len() {
+            return Err("duplicate node".into());
+        }
+        Ok(Self {
+            nodes,
+            current: BTreeMap::new(),
+            history: Vec::new(),
+            next_epoch: BTreeMap::new(),
+        })
+    }
+
+    pub fn ingest_full_audit(
+        &mut self,
+        family: &str,
+        event_id: &str,
+        reports: &BTreeMap<String, u8>,
+        provenance: &str,
+    ) -> Result<AnalogyEpoch, String> {
+        if family.is_empty() || event_id.is_empty() || provenance.is_empty() {
+            return Err("family, event_id and provenance required".into());
+        }
+        if reports.len() != self.nodes.len() {
+            return Err("full-node audit required".into());
+        }
+        for node in &self.nodes {
+            match reports.get(node) {
+                Some(0 | 1) => {}
+                Some(_) => return Err("binary reports required".into()),
+                None => return Err("missing node report".into()),
+            }
+        }
+
+        let reference = self.nodes[0].clone();
+        let reference_report = reports[&reference];
+        let mut relation_to_reference = BTreeMap::new();
+        for node in &self.nodes {
+            relation_to_reference.insert(
+                node.clone(),
+                reference_report ^ reports[node],
+            );
+        }
+
+        let epoch_id = *self.next_epoch.get(family).unwrap_or(&0);
+        self.next_epoch.insert(family.to_string(), epoch_id + 1);
+
+        let epoch = AnalogyEpoch {
+            family: family.to_string(),
+            epoch_id,
+            audit_event_id: event_id.to_string(),
+            reference,
+            relation_to_reference,
+            provenance: provenance.to_string(),
+        };
+        self.current.insert(family.to_string(), epoch.clone());
+        self.history.push(epoch.clone());
+        Ok(epoch)
+    }
+
+    pub fn ingest_tagged_reports(
+        &mut self,
+        family: &str,
+        tagged: &BTreeMap<String, (String, u8)>,
+        provenance: &str,
+    ) -> Result<AnalogyEpoch, String> {
+        if tagged.len() != self.nodes.len() {
+            return Err("full-node audit required".into());
+        }
+        let mut event_ids = BTreeSet::new();
+        let mut reports = BTreeMap::new();
+        for node in &self.nodes {
+            let (event_id, value) = tagged
+                .get(node)
+                .ok_or_else(|| "missing node report".to_string())?;
+            event_ids.insert(event_id.clone());
+            reports.insert(node.clone(), *value);
+        }
+        if event_ids.len() != 1 {
+            return Err("mismatched event ids cannot define analogy".into());
+        }
+        let event_id = event_ids.into_iter().next().unwrap();
+        self.ingest_full_audit(family, &event_id, &reports, provenance)
+    }
+
+    pub fn predict_from_reference(
+        &self,
+        family: &str,
+        reference_report: u8,
+    ) -> Result<BTreeMap<String, u8>, String> {
+        if reference_report > 1 {
+            return Err("binary report required".into());
+        }
+        let epoch = self
+            .current
+            .get(family)
+            .ok_or_else(|| "no live analogy epoch".to_string())?;
+
+        let mut out = BTreeMap::new();
+        for node in &self.nodes {
+            let value = epoch
+                .predict_from_reference(reference_report, node)
+                .ok_or_else(|| "missing relation".to_string())?;
+            out.insert(node.clone(), value);
+        }
+        Ok(out)
+    }
+
+    pub fn relation_vector(&self, family: &str) -> Option<Vec<u8>> {
+        let epoch = self.current.get(family)?;
+        Some(
+            self.nodes
+                .iter()
+                .map(|node| epoch.relation_to_reference[node])
+                .collect(),
+        )
+    }
+}
+
+pub fn drift_masks(
+    nodes: &[String],
+    before: &[u8],
+    after: &[u8],
+) -> Result<(Vec<String>, Vec<String>), String> {
+    if nodes.len() != before.len() || before.len() != after.len() {
+        return Err("length mismatch".into());
+    }
+    if before.iter().chain(after).any(|x| *x > 1) {
+        return Err("binary relation required".into());
+    }
+
+    let delta = before
+        .iter()
+        .zip(after)
+        .map(|(a, b)| a ^ b)
+        .collect::<Vec<_>>();
+
+    let first = nodes
+        .iter()
+        .zip(&delta)
+        .filter_map(|(node, bit)| if *bit == 1 { Some(node.clone()) } else { None })
+        .collect::<Vec<_>>();
+
+    let second = nodes
+        .iter()
+        .zip(&delta)
+        .filter_map(|(node, bit)| if *bit == 0 { Some(node.clone()) } else { None })
+        .collect::<Vec<_>>();
+
+    Ok((first, second))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn nodes() -> Vec<String> {
+        ["A", "B", "C", "D"]
+            .into_iter()
+            .map(str::to_string)
+            .collect()
+    }
+
+    fn reports(values: [u8; 4]) -> BTreeMap<String, u8> {
+        nodes().into_iter().zip(values).collect()
+    }
+
+    #[test]
+    fn probe_family_epochs_are_independent_and_correctable() {
+        let mut ledger = AnalogyLedger::new(nodes()).unwrap();
+
+        let p0 = ledger
+            .ingest_full_audit(
+                "P",
+                "p0",
+                &reports([0, 1, 0, 1]),
+                "synthetic-calibration",
+            )
+            .unwrap();
+
+        let q0 = ledger
+            .ingest_full_audit(
+                "Q",
+                "q0",
+                &reports([1, 1, 0, 0]),
+                "synthetic-calibration",
+            )
+            .unwrap();
+
+        assert_eq!(p0.epoch_id, 0);
+        assert_eq!(q0.epoch_id, 0);
+
+        let pred_p = ledger.predict_from_reference("P", 1).unwrap();
+        assert_eq!(pred_p, reports([1, 0, 1, 0]));
+
+        let old_q = ledger.current["Q"].clone();
+        let p1 = ledger
+            .ingest_full_audit(
+                "P",
+                "p1",
+                &reports([1, 0, 0, 0]),
+                "synthetic-reaudit",
+            )
+            .unwrap();
+
+        assert_eq!(p1.epoch_id, 1);
+        assert_eq!(ledger.current["Q"], old_q);
+        assert_eq!(ledger.history.len(), 3);
+
+        let pred_p2 = ledger.predict_from_reference("P", 0).unwrap();
+        assert_eq!(pred_p2, reports([0, 1, 1, 1]));
+
+        let pred_q = ledger.predict_from_reference("Q", 0).unwrap();
+        assert_eq!(pred_q, reports([0, 0, 1, 1]));
+    }
+
+    #[test]
+    fn event_identity_is_part_of_the_analogy_provenance() {
+        let mut ledger = AnalogyLedger::new(nodes()).unwrap();
+        let mut tagged = BTreeMap::new();
+        tagged.insert("A".into(), ("e1".into(), 0));
+        tagged.insert("B".into(), ("e2".into(), 1));
+        tagged.insert("C".into(), ("e1".into(), 0));
+        tagged.insert("D".into(), ("e1".into(), 0));
+
+        let before = ledger.clone();
+        assert!(ledger
+            .ingest_tagged_reports("P", &tagged, "synthetic")
+            .is_err());
+        assert_eq!(ledger, before);
+
+        tagged.insert("B".into(), ("e1".into(), 1));
+        assert!(ledger
+            .ingest_tagged_reports("P", &tagged, "synthetic")
+            .is_ok());
+    }
+
+    #[test]
+    fn changed_side_is_only_identified_up_to_complement() {
+        let ns = nodes();
+        let before = vec![0, 0, 0, 0];
+        let after = vec![0, 0, 1, 0];
+        let (a, b) = drift_masks(&ns, &before, &after).unwrap();
+
+        let sa = a.into_iter().collect::<BTreeSet<_>>();
+        let sb = b.into_iter().collect::<BTreeSet<_>>();
+
+        let expected_small = ["C".to_string()].into_iter().collect::<BTreeSet<_>>();
+        let expected_large = ["A", "B", "D"]
+            .into_iter()
+            .map(str::to_string)
+            .collect::<BTreeSet<_>>();
+
+        assert_eq!(
+            BTreeSet::from([sa, sb]),
+            BTreeSet::from([expected_small, expected_large])
+        );
+    }
+
+    #[test]
+    fn global_flip_preserves_relative_transfer() {
+        let mut ledger = AnalogyLedger::new(nodes()).unwrap();
+
+        ledger
+            .ingest_full_audit(
+                "P",
+                "before",
+                &reports([0, 1, 0, 1]),
+                "synthetic",
+            )
+            .unwrap();
+        let before = ledger.relation_vector("P").unwrap();
+
+        ledger
+            .ingest_full_audit(
+                "P",
+                "after",
+                &reports([1, 0, 1, 0]),
+                "synthetic-global-flip",
+            )
+            .unwrap();
+        let after = ledger.relation_vector("P").unwrap();
+
+        assert_eq!(before, after);
+
+        assert_eq!(
+            ledger.predict_from_reference("P", 1).unwrap(),
+            reports([1, 0, 1, 0])
+        );
+    }
+}
