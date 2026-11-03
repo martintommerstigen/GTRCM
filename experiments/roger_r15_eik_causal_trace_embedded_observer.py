@@ -106,7 +106,7 @@ def no_exogenous_log_test():
         "source_adjacent_noncommuting_states":len(failures),
         "source_adjacent_noncommuting_example":[
             list(failures[0][0]),list(failures[0][1]),list(failures[0][2])],
-        "source_shared_recorder_9_bit_total_states":64*3,
+        "source_with_three_level_recorder_total_states":64*3,
         "source_shared_recorder_AC_CA_noncommuting_states":len(witnesses),
         "source_only_equal_when_full_recorder_differs":True,
         "negative_control_shared_commuting_recorder_all_AC_CA_commute":True,
