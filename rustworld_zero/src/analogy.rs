@@ -763,3 +763,169 @@ mod planner_tests {
         assert_eq!(plan, None);
     }
 }
+
+
+/// Validate represented pair relations and test whether one binary node
+/// orientation assignment can satisfy them all.
+///
+/// An inconsistent cycle is preserved as a conflict at the World layer; it
+/// must not be used as a basis for counterfactual transfer.
+pub fn pair_graph_consistent(
+    nodes: &[String],
+    relations: &BTreeMap<(String, String), u8>,
+) -> Result<bool, String> {
+    let node_set = nodes.iter().cloned().collect::<BTreeSet<_>>();
+    if node_set.len() != nodes.len() {
+        return Err("duplicate node".into());
+    }
+
+    let mut adjacency: BTreeMap<String, Vec<(String, u8)>> = BTreeMap::new();
+    for node in nodes {
+        adjacency.entry(node.clone()).or_default();
+    }
+
+    for ((a, b), relation) in relations {
+        if a == b {
+            return Err("self relation not allowed".into());
+        }
+        if *relation > 1 {
+            return Err("binary pair relation required".into());
+        }
+        if !node_set.contains(a) || !node_set.contains(b) {
+            return Err("pair relation references unknown node".into());
+        }
+        if normalized_pair(a, b) != (a.clone(), b.clone()) {
+            return Err("pair relation key must be normalized".into());
+        }
+        adjacency
+            .entry(a.clone())
+            .or_default()
+            .push((b.clone(), *relation));
+        adjacency
+            .entry(b.clone())
+            .or_default()
+            .push((a.clone(), *relation));
+    }
+
+    let mut value: BTreeMap<String, u8> = BTreeMap::new();
+    for root in nodes {
+        if value.contains_key(root) {
+            continue;
+        }
+        value.insert(root.clone(), 0);
+        let mut stack = vec![root.clone()];
+
+        while let Some(u) = stack.pop() {
+            let vu = value[&u];
+            for (v, relation) in adjacency.get(&u).into_iter().flatten() {
+                let required = vu ^ *relation;
+                match value.get(v) {
+                    Some(existing) if *existing != required => return Ok(false),
+                    Some(_) => {}
+                    None => {
+                        value.insert(v.clone(), required);
+                        stack.push(v.clone());
+                    }
+                }
+            }
+        }
+    }
+    Ok(true)
+}
+
+/// Transfer one observed binary report through a consistent represented
+/// pair-analogy graph. Returns None when target is disconnected.
+///
+/// The returned value is inference, never a new observation.
+pub fn pair_transfer(
+    nodes: &[String],
+    relations: &BTreeMap<(String, String), u8>,
+    reference: &str,
+    reference_report: u8,
+    target: &str,
+) -> Result<Option<u8>, String> {
+    if reference_report > 1 {
+        return Err("binary reference report required".into());
+    }
+    if !nodes.iter().any(|n| n == reference) || !nodes.iter().any(|n| n == target) {
+        return Err("unknown reference or target node".into());
+    }
+    if !pair_graph_consistent(nodes, relations)? {
+        return Err("analogy graph is inconsistent".into());
+    }
+
+    if reference == target {
+        return Ok(Some(reference_report));
+    }
+
+    let mut adjacency: BTreeMap<String, Vec<(String, u8)>> = BTreeMap::new();
+    for node in nodes {
+        adjacency.entry(node.clone()).or_default();
+    }
+    for ((a, b), relation) in relations {
+        adjacency
+            .entry(a.clone())
+            .or_default()
+            .push((b.clone(), *relation));
+        adjacency
+            .entry(b.clone())
+            .or_default()
+            .push((a.clone(), *relation));
+    }
+
+    let mut relative: BTreeMap<String, u8> = BTreeMap::new();
+    relative.insert(reference.to_string(), 0);
+    let mut stack = vec![reference.to_string()];
+
+    while let Some(u) = stack.pop() {
+        let ru = relative[&u];
+        for (v, edge_relation) in adjacency.get(&u).into_iter().flatten() {
+            if !relative.contains_key(v) {
+                relative.insert(v.clone(), ru ^ *edge_relation);
+                stack.push(v.clone());
+            }
+        }
+    }
+
+    Ok(relative
+        .get(target)
+        .map(|relative_to_reference| reference_report ^ *relative_to_reference))
+}
+
+#[cfg(test)]
+mod pair_relation_tests {
+    use super::*;
+
+    fn ns() -> Vec<String> {
+        ["A", "B", "C", "D"]
+            .into_iter()
+            .map(str::to_string)
+            .collect()
+    }
+
+    #[test]
+    fn consistent_path_transfers_relative_report() {
+        let mut relations = BTreeMap::new();
+        relations.insert(("A".into(), "B".into()), 1);
+        relations.insert(("B".into(), "C".into()), 0);
+        assert!(pair_graph_consistent(&ns(), &relations).unwrap());
+        assert_eq!(
+            pair_transfer(&ns(), &relations, "A", 1, "C").unwrap(),
+            Some(0)
+        );
+        assert_eq!(
+            pair_transfer(&ns(), &relations, "A", 1, "D").unwrap(),
+            None
+        );
+    }
+
+    #[test]
+    fn contradictory_cycle_blocks_transfer_without_assigning_blame() {
+        let mut relations = BTreeMap::new();
+        relations.insert(("A".into(), "B".into()), 0);
+        relations.insert(("B".into(), "C".into()), 0);
+        relations.insert(("A".into(), "C".into()), 1);
+        assert!(!pair_graph_consistent(&ns(), &relations).unwrap());
+        assert!(pair_transfer(&ns(), &relations, "A", 0, "C").is_err());
+    }
+}
