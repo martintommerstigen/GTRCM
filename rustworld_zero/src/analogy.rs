@@ -1035,3 +1035,122 @@ mod single_bad_localization_tests {
         );
     }
 }
+
+
+/// Enumerate all compatible edge-error explanations up to an explicit budget.
+///
+/// This is deliberately bounded research code. It never decides that the
+/// supplied budget is physically true; it only answers which error sets
+/// could restore a consistent binary node-relation assignment.
+///
+/// Empty result means the chosen budget/model cannot explain the graph.
+/// Multiple results must remain multiple live explanations.
+pub fn error_explanations_up_to_budget(
+    nodes: &[String],
+    relations: &BTreeMap<(String, String), u8>,
+    budget: usize,
+) -> Result<Vec<Vec<(String, String)>>, String> {
+    if budget > 3 {
+        return Err("research decoder budget capped at 3".into());
+    }
+    if relations.len() > 28 {
+        return Err("research decoder edge count capped at 28".into());
+    }
+
+    let _ = pair_graph_consistent(nodes, relations)?;
+
+    let edges = relations.keys().cloned().collect::<Vec<_>>();
+    let mut explanations = Vec::new();
+
+    for weight in 0..=budget.min(edges.len()) {
+        let mut combinations = Vec::new();
+        choose_k(&edges, weight, 0, &mut Vec::new(), &mut combinations);
+
+        for explanation in combinations {
+            let mut repaired = relations.clone();
+            for edge in &explanation {
+                let value = repaired[edge];
+                repaired.insert(edge.clone(), value ^ 1);
+            }
+            if pair_graph_consistent(nodes, &repaired)? {
+                explanations.push(explanation);
+            }
+        }
+    }
+
+    explanations.sort();
+    Ok(explanations)
+}
+
+#[cfg(test)]
+mod budgeted_explanation_tests {
+    use super::*;
+
+    fn ns4() -> Vec<String> {
+        ["A", "B", "C", "D"]
+            .into_iter()
+            .map(str::to_string)
+            .collect()
+    }
+
+    fn k4_zero() -> BTreeMap<(String, String), u8> {
+        let mut out = BTreeMap::new();
+        for (a, b) in [
+            ("A","B"),("A","C"),("A","D"),
+            ("B","C"),("B","D"),("C","D"),
+        ] {
+            out.insert(normalized_pair(a,b),0);
+        }
+        out
+    }
+
+    #[test]
+    fn genuine_one_error_is_unique_only_under_budget_one() {
+        let mut relations=k4_zero();
+        relations.insert(normalized_pair("C","D"),1);
+
+        let b1=error_explanations_up_to_budget(&ns4(),&relations,1).unwrap();
+        let b2=error_explanations_up_to_budget(&ns4(),&relations,2).unwrap();
+
+        assert_eq!(b1,vec![vec![normalized_pair("C","D")]]);
+        assert_eq!(b2.len(),3);
+        assert!(b2.contains(&vec![normalized_pair("C","D")]));
+        assert!(b2.contains(&vec![
+            normalized_pair("A","C"),
+            normalized_pair("B","C"),
+        ]));
+        assert!(b2.contains(&vec![
+            normalized_pair("A","D"),
+            normalized_pair("B","D"),
+        ]));
+    }
+
+    #[test]
+    fn two_error_world_contains_wrong_budget1_candidate_and_true_budget2_explanation() {
+        let mut relations=k4_zero();
+        let actual=vec![
+            normalized_pair("A","B"),
+            normalized_pair("A","C"),
+        ];
+        for edge in &actual {
+            relations.insert(edge.clone(),1);
+        }
+
+        let b1=error_explanations_up_to_budget(&ns4(),&relations,1).unwrap();
+        let b2=error_explanations_up_to_budget(&ns4(),&relations,2).unwrap();
+
+        assert_eq!(b1,vec![vec![normalized_pair("A","D")]]);
+        assert_eq!(b2.len(),3);
+        assert!(b2.contains(&actual));
+        assert!(b2.contains(&vec![normalized_pair("A","D")]));
+    }
+
+    #[test]
+    fn insufficient_budget_can_have_no_explanation() {
+        let mut relations=k4_zero();
+        relations.insert(normalized_pair("A","B"),1);
+        assert!(error_explanations_up_to_budget(&ns4(),&relations,0)
+            .unwrap()
+            .is_empty());
+    }
+}
