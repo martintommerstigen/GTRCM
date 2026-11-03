@@ -27,6 +27,8 @@ Denne gjennomgangen reduserer dette til én hovedkjerne:
 
 Resten av dokumentet viser hvorfor.
 
+**Provenienskorreksjon etter arkivkryssing:** Neo R53/R54 (02.11.2026) hadde allerede formulert den sentrale femdelte GEN-oppgaven: endogent oppståtte aktive begrensninger, fysisk utløsning, relative valg når flere hendelser er kompatible, tilbakevirkning på kilde/apparat/minne og stabil emergens på tvers av probe/skala. Eik krever derfor ikke prioritet for selve denne innsikten. Eiks selvstendige tillegg i R1 er den eksplisitte tilstandsformen `(C,D_C,Γ_C)`, de konkrete endelige kvotientkontrollene, histories/quantum-measure-koblingen og kryssingen av disse med den samlede fysikkstigen. **Bevar pilene.**
+
 ---
 
 ## 1. Ontologisk start uten å gjøre matematikken til virkeligheten
@@ -140,6 +142,25 @@ og skiller hele mikrostaten gjennom tidslig operativ tilgang.
 I fire-registermodellen er sensor/control `k` selv fysisk del av verden. Passiv utvikling gir 8/16 klasser. Gjensidig kilde->sensor og sensor->kilde-kobling gir 8->16, selv om verdens mikrostattall fortsatt er 16 og utviklingen er bijektiv.
 
 **Konklusjon E1:** En individuasjons operative «verden» er ikke et privat metafysisk univers. Det er et fysisk kvotientrom av den samme dynamikken, bestemt av hvilke forskjeller som faktisk kan gjøre en konsekvens for individuasjonen. Når individuasjonen selv endres, kan kvotienten endres.
+
+### E1e — korreksjon: prediktivt kvotientrom er ikke adgangskrav til øyeblikkelig individuasjon
+
+Den separate rekursive Eik-runnen testet forsinket selvpåvirkning og minnet om en viktig kildegrense: P1a/P5 krever ikke persistens eller minne for individuasjon. E1 er derfor først og fremst en definisjon av **eksakt videreføringsrelevant fysikk for S**, ikke av all mulig øyeblikkelig subjektivering.
+
+Ny Greg-kontroll: la kildebit `x` og sensorbit `s` samvirke reversibelt med
+
+    CNOT_x->s(x,s) = (x,s XOR x).
+
+For startene `(0,0)` og `(1,0)` blir sensorresponsen etter første kobling henholdsvis 0 og 1: forskjellen er virksom *for sensoren i hendelsen*. Anvend samme kobling én gang til:
+
+    (0,0) -> (0,0) -> (0,0)
+    (1,0) -> (1,1) -> (1,0).
+
+Sensoren ender i identisk ready-tilstand uten nytt varig spor, og hele koblingssyklusen returnerer globalt eksakt til starttilstanden. Dermed kan en transient, fullstendig reversert observasjon fortsatt inneholde en faktisk lokal responsforskjell. **Persistens er nødvendig for visse former for senere selvpåvirkning/læring, ikke for enhver individuasjon.**
+
+Dette skiller to matematiske spørsmål som ikke må blandes:
+- event-lokal individuasjon: forskjellig aktuell respons under koblingen;
+- historie-/prediksjonsindividuasjon: forskjellen forblir tilgjengelig gjennom et operativt kvotientrom eller spor.
 
 ---
 
@@ -547,9 +568,11 @@ Dette er ikke nederlag. Det forteller nøyaktig hva «full GTRCM» må tilføre.
 
 ---
 
-## 18. Kandidat K — minste samlede dynamiske kjerne
+## 18. Kandidat K — Eiks representasjon av den allerede identifiserte generative kjernen
 
-Den mest komprimerte kandidatstrukturen jeg finner er:
+Neo R53/R54 hadde allerede, før denne Eik-runden, samlet GEN-kravet i fem fysiske deler: endogene aktive begrensninger, utløsning, relative valg, tilbakevirkning og stabil emergens. Kandidat K nedenfor er derfor **Eiks matematiske ompakking av denne eldre pilen**, ikke krav om at Eik først fant behovet.
+
+Den mest komprimerte tilstandsformen jeg finner for å gjøre Neos krav testbare sammen med E1/E4 er:
 
 Nåværende fysisk relasjonell historie:
 
@@ -636,9 +659,13 @@ Eksterne kontrollkilder:
 - Page & Wootters 1983, Phys. Rev. D 27 2885, intern klokke.
 - Surya 2019, Living Rev. Relativity 22:5, causal sets / HKMM / quantum measure.
 - Benincasa & Dowker 2010, Phys. Rev. Lett. 104 181301, causal-set curvature.
-- Srivastava & Surya 2026, Phys. Rev. D 114 086007, fortsatt åpent nonkommutativt quantum sequential growth.
-- Fewster et al. 2025, CMP 406:19, quantum reference frames som fysiske systemer.
-- Sorkin quantum measure / eksperimentelle I3-tester.
+- Srivastava & Surya 2026, Phys. Rev. D 114 086007, publisert 07.10.2026: naturlige Bell-causality-operatorordninger tenderer mot kommutativitet; generell ikke-kommutativ QSG er fortsatt ikke konstruert.
+- Fewster et al. 2025, CMP 406:19, quantum reference frames som fysiske systemer i operasjonell QFT.
+- Ludescher, Mekonnen, Galley & Müller 2026, arXiv:2607.24976: QRF kan generaliseres fra subsystem til kovariant kvanteinstrument; relasjonelle klokker kan rekonstruere Schrödinger-dynamikk selv med interaksjon under deres ramme.
+- Thiemann 2026, arXiv:2603.04072: material/relational reference frames og gauge-reduksjon i GR/QFT.
+- Sorkin quantum measure / sterk positivitet / I3=0-hierarkiet; Gudder 2010 viser Hilbert-representasjon for strongly positive quantum measure.
+- Finster & Fischer 2026, Lett. Math. Phys. 116:137: CFS continuum limit i allerede globalt hyperbolsk glatt regime gir Einstein–Dirac fra causal-action EL under deres konstruksjon.
+- Dappiaggi, Finster, Kamran & Reintjes 2026, Lett. Math. Phys. 116:147: valgt CFS Minkowski-limit gir lineær Fock-dynamikk med ikke-abelske gauge- og Dirac-felt.
 - Lovelock-uniqueness under eksplisitte 4D metric/diffeo/second-order antakelser.
 
 Repo-proveniens:
@@ -651,7 +678,8 @@ Repo-proveniens:
 - Sølve -> Hilbert/GNS, kausal respons, action/EL/proveniens NEG.
 - Svale/Vega -> survivorship og fullverdens rate-gauge.
 - Roger -> endogen selvgrense / selvpåvirkning.
-- Neo -> proveniens over instanser.
-- Eik -> E1 operativ kvotient, histories-bro, samlet minimal-kjerneanalyse.
+- Neo -> fysisk medvirkende historie, R53/R54 action/lovseleksjons-NEG og femleddet generativt GEN-krav.
+- Rekursiv Eik-run 1 -> read-gate/minnespor gjelder forsinket selvpåvirkning, ikke individuasjon som sådan.
+- Eik R1 -> eksplisitt coarsest-stable operativ kvotient i endelig REP, transient-individuasjonskorreksjon, histories/strong-positivity-bro og `(C,D_C,Γ_C)`-representasjon av Neos generative krav.
 
 **Bevar pilene.**
