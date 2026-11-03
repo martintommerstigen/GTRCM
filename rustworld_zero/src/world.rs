@@ -406,6 +406,75 @@ impl World {
             }else if self.policy_version==6{"KP_EVIDENCE"}else{"KP_CHANGE"},
             next,self.cycles));
     }
+    fn analogy_pair_capability(&self,family:&str)->Result<crate::analogy::AuditCapability,String>{
+        let labels=self.nodes.iter().map(|n|n.label.clone()).collect::<Vec<_>>();
+        let edges=self.analogy_pair_edges.get(family)
+            .map(|m|m.keys().cloned().collect::<Vec<_>>()).unwrap_or_default();
+        audit_capability(&labels,&edges)
+    }
+    fn choose_analogy_pair_inquiry(&mut self){
+        if self.policy_version!=9 || self.analogy_pair_inquiry.is_some()
+           || self.analogy_pair_complete || self.cycles<self.next_analogy_cycle{return;}
+        let family="P";
+        let labels=self.nodes.iter().map(|n|n.label.clone()).collect::<Vec<_>>();
+        let edges=self.analogy_pair_edges.get(family)
+            .map(|m|m.keys().cloned().collect::<Vec<_>>()).unwrap_or_default();
+        let forbidden=self.analogy_pair_forbidden.get(family).cloned().unwrap_or_default();
+        let target=AuditTarget::DetectOneBadRelation;
+        let plan=match minimal_audit_upgrade_plan(&labels,&edges,target,&forbidden){
+            Ok(v)=>v,
+            Err(reason)=>{
+                self.analogy_pair_complete=true;
+                self.last_outcomes.push(format!("G9_AUDIT_PLANNER_ERROR:{}",reason));
+                return;
+            }
+        };
+        let plan=match plan{
+            Some(v)=>v,
+            None=>{
+                self.analogy_pair_complete=true;
+                self.last_outcomes.push("G9_AUDIT_TARGET_IMPOSSIBLE_AFTER_ACCESS_LIMITS".into());
+                return;
+            }
+        };
+        if plan.is_empty(){
+            self.analogy_pair_complete=true;
+            self.last_outcomes.push("G9_AUDIT_TARGET_DETECT_ACHIEVED".into());
+            return;
+        }
+        let payer=match self.nodes.iter().position(|n|n.label=="spire_1"){
+            Some(i) if self.nodes[i].energy>=1=>i,
+            _=>{
+                self.last_outcomes.push("G9_NO_ENERGY_FOR_PAIR_INQUIRY".into());
+                self.next_analogy_cycle=self.cycles+2;
+                return;
+            }
+        };
+        let (a,b)=plan[0].clone();
+        self.analogy_pair_requests+=1;
+        let event_id=format!("g9p_{}_{}",self.analogy_pair_requests,self.cycles);
+        self.nodes[payer].energy-=1;
+        self.dissipated_energy+=1;
+        self.analogy_pair_inquiry=Some(AnalogyPairInquiry{
+            family:family.into(),event_id:event_id.clone(),a:a.clone(),b:b.clone(),
+            target,opened_cycle:self.cycles,
+        });
+        self.last_outcomes.push(format!(
+            "G9_CORE_REQUESTS_PAIR_AUDIT:family={}:event={}:edge={}-{}:target=DETECT:cost=1",
+            family,event_id,a,b));
+    }
+    fn g9_expire_pair_inquiry(&mut self){
+        if self.policy_version!=9{return;}
+        let elapsed=self.analogy_pair_inquiry.as_ref()
+            .map(|q|self.cycles.saturating_sub(q.opened_cycle)).unwrap_or(0);
+        if elapsed<4 || self.analogy_pair_inquiry.is_none(){return;}
+        let expired=self.analogy_pair_inquiry.take().unwrap();
+        self.analogy_pair_timeouts+=1;
+        self.next_analogy_cycle=self.cycles+2;
+        self.last_outcomes.push(format!(
+            "G9_PAIR_AUDIT_TIMEOUT:family={}:event={}:edge={}-{}:NO_RELATION_NO_DECLINE",
+            expired.family,expired.event_id,expired.a,expired.b));
+    }
     fn g5_response(&mut self,offer:&Offer,idx:usize) {
         let current=self.inquiry.clone();
         let indexed=if offer.channel=="kp_decline" {
@@ -651,6 +720,15 @@ impl World {
         self.analogy.as_ref().ok_or_else(||"missing analogy ledger".to_string())?
             .predict_from_reference(family,reference_report)
     }
+    pub fn analogy_pair_predict(
+        &self,family:&str,reference:&str,reference_report:u8,target:&str
+    )->Result<Option<u8>,String>{
+        if self.policy_version!=9{return Err("pair analogy prediction requires G9 world".into())}
+        let labels=self.nodes.iter().map(|n|n.label.clone()).collect::<Vec<_>>();
+        let empty=BTreeMap::new();
+        let relations=self.analogy_pair_edges.get(family).unwrap_or(&empty);
+        pair_transfer(&labels,relations,reference,reference_report,target)
+    }
     pub fn field(&self,region:usize)->[i32;3]{
         let phase=(self.cycles%11) as i32-5;
         [clamp(LIGHT[region]+phase*11),
@@ -664,6 +742,7 @@ impl World {
     }
     fn advance(&mut self){
         match self.policy_version{
+            9=>{self.advance_v3();self.g9_expire_pair_inquiry();self.choose_analogy_pair_inquiry();},
             8|7=>{self.advance_v3();self.g7_expire_unanswered();self.choose_inquiry();},
             6|5=>{self.advance_v3();self.choose_inquiry();},
             4|3=>self.advance_v3(),
