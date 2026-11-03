@@ -1015,6 +1015,22 @@ impl World {
                 self.continuity.unresolved());
             projection.insert_str(projection.len()-1,&extra);
         }
+        if self.policy_version==9 {
+            let capability=self.analogy_pair_capability("P").ok();
+            let pending=self.analogy_pair_inquiry.as_ref();
+            let extra=format!(
+                ",\"g9_pair_edges\":{},\"g9_pair_forbidden\":{},\"g9_pair_requests\":{},\"g9_pair_declines\":{},\"g9_pair_timeouts\":{},\"g9_pair_conflicts\":{},\"g9_can_transfer\":{},\"g9_can_detect\":{},\"g9_can_localize\":{},\"g9_pair_active\":{},\"g9_pair_a\":\"{}\",\"g9_pair_b\":\"{}\",\"g9_inferred_not_observed\":true",
+                self.analogy_pair_edges.get("P").map(|m|m.len()).unwrap_or(0),
+                self.analogy_pair_forbidden.get("P").map(|s|s.len()).unwrap_or(0),
+                self.analogy_pair_requests,self.analogy_pair_declines,self.analogy_pair_timeouts,
+                self.analogy_pair_conflicts,
+                capability.as_ref().map(|c|c.can_transfer).unwrap_or(false),
+                capability.as_ref().map(|c|c.can_detect_any_single_bad_relation).unwrap_or(false),
+                capability.as_ref().map(|c|c.can_localize_any_single_bad_relation).unwrap_or(false),
+                pending.is_some(),pending.map(|q|q.a.as_str()).unwrap_or(""),
+                pending.map(|q|q.b.as_str()).unwrap_or(""));
+            projection.insert_str(projection.len()-1,&extra);
+        }
         projection
     }
     pub fn summary(&self)->String{
@@ -1037,6 +1053,19 @@ impl World {
             let epochs=self.analogy.as_ref().map(|a|a.history.len()).unwrap_or(0);
             s.push_str(&format!("g8_analogy_epochs={} pending_audits={} inferred_values_are_not_observations=true\n",
                 epochs,self.analogy_pending.len()));
+        }
+        if self.policy_version==9{
+            let capability=self.analogy_pair_capability("P").ok();
+            let edges=self.analogy_pair_edges.get("P").map(|m|m.len()).unwrap_or(0);
+            let forbidden=self.analogy_pair_forbidden.get("P").map(|s|s.len()).unwrap_or(0);
+            s.push_str(&format!(
+                "g9_pair_family=P edges={} forbidden={} requests={} declines={} timeouts={} conflicts={} transfer={} detect={} localize={} complete={} active={:?} inferred_values_are_not_observations=true\n",
+                edges,forbidden,self.analogy_pair_requests,self.analogy_pair_declines,
+                self.analogy_pair_timeouts,self.analogy_pair_conflicts,
+                capability.as_ref().map(|c|c.can_transfer).unwrap_or(false),
+                capability.as_ref().map(|c|c.can_detect_any_single_bad_relation).unwrap_or(false),
+                capability.as_ref().map(|c|c.can_localize_any_single_bad_relation).unwrap_or(false),
+                self.analogy_pair_complete,self.analogy_pair_inquiry));
         }
         for n in &self.nodes {
             s.push_str(&format!("{} id={} {} place={} energy={} coherence={} trust={} experiences={} accepted={} refused={}\n",
@@ -1587,5 +1616,112 @@ mod andreas_g16_tests {
         let replay=World::analogy_record("P","e1","mentor_ro",0,"local_manual").unwrap();
         assert!(w.apply(&replay).is_err());
         assert_eq!(w.analogy.as_ref().unwrap().history.len(),before);
+    }
+}
+
+#[cfg(test)]
+mod andreas_g17_tests {
+    use super::*;
+
+    fn ids()->[u128;4]{[201,202,203,204]}
+
+    fn answer_current(w:&mut World,ra:u8,rb:u8){
+        let q=w.analogy_pair_inquiry.clone().expect("Core pair inquiry");
+        let event=World::analogy_pair_answer_record(
+            &q.family,&q.event_id,&q.a,ra,&q.b,rb,"unit_skin").unwrap();
+        w.apply(&event).unwrap();
+    }
+
+    #[test]
+    fn g9_core_builds_detection_graph_and_transfer_is_read_only(){
+        let mut w=World::empty();
+        w.apply(&World::initial_record_v9(&ids())).unwrap();
+        assert_eq!(w.policy_version,9);
+
+        for _ in 0..4 {
+            w.apply("T").unwrap();
+            assert!(w.analogy_pair_inquiry.is_some());
+            answer_current(&mut w,0,0);
+        }
+        w.apply("T").unwrap();
+
+        let cap=w.analogy_pair_capability("P").unwrap();
+        assert!(cap.can_transfer);
+        assert!(cap.can_detect_any_single_bad_relation);
+        assert!(!cap.can_localize_any_single_bad_relation);
+        assert!(w.analogy_pair_complete);
+        assert_eq!(w.analogy_pair_edges["P"].len(),4);
+
+        let before=w.event_index;
+        assert_eq!(w.analogy_pair_predict("P","mentor_ro",1,"spire_2").unwrap(),Some(1));
+        assert_eq!(w.event_index,before);
+    }
+
+    #[test]
+    fn g9_decline_creates_no_relation_and_forces_replan(){
+        let mut w=World::empty();
+        w.apply(&World::initial_record_v9(&ids())).unwrap();
+        w.apply("T").unwrap();
+        let first=w.analogy_pair_inquiry.clone().unwrap();
+        let first_key=pair_key(&first.a,&first.b);
+
+        let event=World::analogy_pair_decline_record(
+            &first.family,&first.event_id,&first.a,&first.b,"unit_skin").unwrap();
+        w.apply(&event).unwrap();
+
+        assert_eq!(w.analogy_pair_edges.get("P").map(|m|m.len()).unwrap_or(0),0);
+        assert!(w.analogy_pair_forbidden["P"].contains(&first_key));
+        assert_eq!(w.analogy_pair_declines,1);
+
+        w.apply("T").unwrap();
+        let second=w.analogy_pair_inquiry.clone().unwrap();
+        assert_ne!(pair_key(&second.a,&second.b),first_key);
+    }
+
+    #[test]
+    fn g9_odd_cycle_marks_conflict_and_blocks_counterfactual_transfer(){
+        let mut w=World::empty();
+        w.apply(&World::initial_record_v9(&ids())).unwrap();
+
+        for i in 0..4 {
+            w.apply("T").unwrap();
+            if i<3 {answer_current(&mut w,0,0)}
+            else {answer_current(&mut w,0,1)}
+        }
+
+        assert_eq!(w.analogy_pair_conflicts,1);
+        let labels=w.nodes.iter().map(|n|n.label.clone()).collect::<Vec<_>>();
+        assert!(!pair_graph_consistent(&labels,&w.analogy_pair_edges["P"]).unwrap());
+        assert!(w.analogy_pair_predict("P","mentor_ro",0,"spire_2").is_err());
+    }
+
+    #[test]
+    fn g9_silence_is_timeout_not_decline_and_does_not_forbid_edge(){
+        let mut w=World::empty();
+        w.apply(&World::initial_record_v9(&ids())).unwrap();
+        w.apply("T").unwrap();
+        let q=w.analogy_pair_inquiry.clone().unwrap();
+        let edge=pair_key(&q.a,&q.b);
+
+        for _ in 0..4 {w.apply("T").unwrap();}
+
+        assert_eq!(w.analogy_pair_timeouts,1);
+        assert_eq!(w.analogy_pair_declines,0);
+        assert!(!w.analogy_pair_forbidden.get("P").map(|s|s.contains(&edge)).unwrap_or(false));
+        assert!(w.analogy_pair_inquiry.is_none());
+    }
+
+    #[test]
+    fn g8_and_g7_remain_distinct_from_g9_pair_events(){
+        let pair=World::analogy_pair_answer_record(
+            "P","e","mentor_ro",0,"mentor_lek",0,"unit_skin").unwrap();
+
+        let mut g8=World::empty();
+        g8.apply(&World::initial_record_v8(&ids())).unwrap();
+        assert!(g8.apply(&pair).is_err());
+
+        let mut g7=World::empty();
+        g7.apply(&World::initial_record_v7(&ids())).unwrap();
+        assert!(g7.apply(&pair).is_err());
     }
 }
