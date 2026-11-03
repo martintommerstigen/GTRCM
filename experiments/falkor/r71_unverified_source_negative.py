@@ -35,6 +35,10 @@ def main():
   command(a.exe,"step",world)
   state=json.loads(command(a.exe,"inquiry-status",world))
   assert state["r71_epochs"]==1 and state["external_field"]==0
+  for _ in range(10):
+   if state["core_inquiry_active"]:break
+   command(a.exe,"step",world)
+   state=json.loads(command(a.exe,"inquiry-status",world))
   assert state["core_inquiry_active"]
   command(a.exe,"queue",inbox,key,recipient,"noaa","spire_1","kp_level",100,nonce2)
   command(a.exe,"ingest",world,inbox,key)
