@@ -18,7 +18,7 @@ fn usize_param(s:&str,max:usize)->Result<usize,String>{
 }
 fn real_main()->Result<(),String>{
     let argv:Vec<String>=env::args().skip(1).collect();
-    if argv.len()<2{return Err("Usage: rustworld_zero init|init-v3|init-v4|init-v5|init-v6|init-v7|init-v8|experience|analogy-observe|analogy-predict|inquiry-status|learn-status|identity|branch|step|offer|probe|show|verify|repair-tail|queue|ingest|run HOME [args]".into())}
+    if argv.len()<2{return Err("Usage: rustworld_zero init|init-v3|init-v4|init-v5|init-v6|init-v7|init-v8|init-v9|experience|analogy-observe|analogy-predict|analogy-pair-status|analogy-pair-answer|analogy-pair-decline|analogy-pair-predict|inquiry-status|learn-status|identity|branch|step|offer|probe|show|verify|repair-tail|queue|ingest|run HOME [args]".into())}
     let home=PathBuf::from(&argv[1]);
     match argv[0].as_str(){
         "init"=>{
@@ -58,10 +58,15 @@ fn real_main()->Result<(),String>{
             let new=Journal::new(&home,&World::initial_record_v8(&ids()?))?;
             println!("Initialized opt-in G8 analogy-audit Core; inferred values are not observations.\n{}",new.world.summary());
         }
+        "init-v9"=>{
+            let _writer=writer(&home)?;
+            let new=Journal::new(&home,&World::initial_record_v9(&ids()?))?;
+            println!("Initialized opt-in G9 Core-owned pair-analogy inquiry; target=DETECT one bad relation.\n{}",new.world.summary());
+        }
         "inquiry-status"=>{
             let _reader=reader(&home)?;
             let j=Journal::open(&home)?;
-            if !(5..=8).contains(&j.world.policy_version){return Err("requires opt-in G5-G8 inquiry Core".into());}
+            if !(5..=9).contains(&j.world.policy_version){return Err("requires opt-in G5-G9 inquiry Core".into());}
             j.checked_replay()?;
             println!("{}",j.world.observatory_json());
         }
@@ -87,6 +92,57 @@ fn real_main()->Result<(),String>{
             for (node,value) in inferred {
                 println!("INFERRED_NOT_OBSERVED family={} reference_report={} node={} report={}",
                     argv[2],report,node,value);
+            }
+        }
+        "analogy-pair-status"=>{
+            let _reader=reader(&home)?;
+            let j=Journal::open(&home)?;
+            if j.world.policy_version!=9{return Err("analogy-pair-status requires a G9 world".into())}
+            j.checked_replay()?;
+            println!("{}",j.world.summary());
+        }
+        "analogy-pair-answer"=>{
+            if argv.len()!=4{return Err("analogy-pair-answer WORLD REPORT_A REPORT_B".into())}
+            let ra=argv[2].parse::<u8>().map_err(|_|"bad binary report A")?;
+            let rb=argv[3].parse::<u8>().map_err(|_|"bad binary report B")?;
+            let _writer=writer(&home)?;
+            let mut j=Journal::open(&home)?;
+            if j.world.policy_version!=9{return Err("analogy-pair-answer requires a G9 world".into())}
+            let q=j.world.analogy_pair_inquiry.clone()
+                .ok_or_else(||"no Core-owned pair inquiry".to_string())?;
+            let event=World::analogy_pair_answer_record(
+                &q.family,&q.event_id,&q.a,ra,&q.b,rb,"local_skin_test")?;
+            j.append(&event)?;
+            j.checked_replay()?;
+            println!("G9_PAIR_ANSWER_STORED events={} head={}\n{}",j.count,j.head,j.world.summary());
+        }
+        "analogy-pair-decline"=>{
+            if argv.len()!=2{return Err("analogy-pair-decline WORLD".into())}
+            let _writer=writer(&home)?;
+            let mut j=Journal::open(&home)?;
+            if j.world.policy_version!=9{return Err("analogy-pair-decline requires a G9 world".into())}
+            let q=j.world.analogy_pair_inquiry.clone()
+                .ok_or_else(||"no Core-owned pair inquiry".to_string())?;
+            let event=World::analogy_pair_decline_record(
+                &q.family,&q.event_id,&q.a,&q.b,"local_skin_test")?;
+            j.append(&event)?;
+            j.checked_replay()?;
+            println!("G9_PAIR_DECLINE_STORED events={} head={}\n{}",j.count,j.head,j.world.summary());
+        }
+        "analogy-pair-predict"=>{
+            if argv.len()!=6{return Err("analogy-pair-predict WORLD FAMILY REFERENCE_NODE REFERENCE_REPORT TARGET_NODE".into())}
+            let report=argv[4].parse::<u8>().map_err(|_|"bad binary reference report")?;
+            let _reader=reader(&home)?;
+            let j=Journal::open(&home)?;
+            if j.world.policy_version!=9{return Err("analogy-pair-predict requires a G9 world".into())}
+            j.checked_replay()?;
+            match j.world.analogy_pair_predict(&argv[2],&argv[3],report,&argv[5])?{
+                Some(value)=>println!(
+                    "INFERRED_NOT_OBSERVED family={} reference_node={} reference_report={} target_node={} report={}",
+                    argv[2],argv[3],report,argv[5],value),
+                None=>println!(
+                    "UNRESOLVED_NO_CONNECTED_ANALOGY family={} reference_node={} target_node={}",
+                    argv[2],argv[3],argv[5]),
             }
         }
         "experience"=>{
