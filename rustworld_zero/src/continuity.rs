@@ -168,6 +168,21 @@ mod tests {
   assert_eq!(k,frozen);
   assert!(parse_r71_nonce("r71_0123456789abcdef01234567_1793001600").is_ok()==(1793001600u64%PERIOD_SECONDS==0));
  }
+ #[test]fn identical_direction_histories_can_require_different_level_distinctions(){
+  let t=start();
+  let mut a=KpContinuity::default();let mut b=KpContinuity::default();
+  let low=[100,200,150,250,200,300,250,350];
+  let high=[500,600,550,650,600,700,650,750];
+  let sign=|v:&[i32;8]|(0..7).map(|i|((v[i+1]>v[i]) as i32)-((v[i+1]<v[i]) as i32)).collect::<Vec<_>>();
+  assert_eq!(sign(&low),sign(&high)); // no sign-only analyst can distinguish them
+  for (i,(x,y)) in low.iter().zip(high).enumerate(){
+   a.observe(t+(i as u64)*PERIOD_SECONDS,*x,A).unwrap();
+   b.observe(t+(i as u64)*PERIOD_SECONDS,y,B).unwrap();
+  }
+  assert_ne!(a.proposed_cut,b.proposed_cut);
+  assert_eq!(a.periods.len(),b.periods.len());
+  assert_ne!(a.periods[&t].first_centi_kp,b.periods[&t].first_centi_kp);
+ }
  #[test]fn empirical_cut_is_not_preordained_and_revises(){
   let t=start();let mut k=KpContinuity::default();
   for (i,v) in [100,200,300,600,700,800,900].iter().enumerate(){
