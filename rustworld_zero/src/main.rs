@@ -63,6 +63,59 @@ fn real_main()->Result<(),String>{
             let new=Journal::new(&home,&World::initial_record_v9(&ids()?))?;
             println!("Initialized opt-in G9 Core-owned pair-analogy inquiry; target=DETECT one bad relation.\n{}",new.world.summary());
         }
+        "init-v10"=>{
+            let _writer=writer(&home)?;
+            let new=Journal::new(&home,&World::initial_record_v10(&ids()?))?;
+            println!("Initialized opt-in G10 Core-selected finite inquiry. All source reports remain unverified.\n{}",new.world.summary());
+        }
+        "active-status"=>{
+            let _reader=reader(&home)?;
+            let j=Journal::open(&home)?;
+            if j.world.policy_version!=10{return Err("active-status requires G10".into())}
+            j.checked_replay()?;
+            println!("{}",j.world.active_probe.summary());
+        }
+        "active-permit"=>{
+            if argv.len()!=3{return Err("active-permit HOME allow|deny".into())}
+            let _writer=writer(&home)?;
+            let mut j=Journal::open(&home)?;
+            if j.world.policy_version!=10{return Err("active-permit requires G10".into())}
+            let req=j.world.active_probe.pending.clone()
+                .ok_or_else(||"Core has not requested permission".to_string())?;
+            if !matches!(req,rustworld_zero::active_probe::Request::Permission{..}) {
+                return Err("pending Core action is not a permission request".into())
+            }
+            let event=format!("PG;{};{};{};local_manual",req.seq(),req.probe(),argv[2]);
+            j.append(&event)?;
+            j.checked_replay()?;
+            println!("G10_PERMISSION_RESPONSE_UNVERIFIED head={}\n{}",j.head,j.world.active_probe.summary());
+        }
+        "active-answer"=>{
+            if argv.len()!=3{return Err("active-answer HOME 0|1".into())}
+            let _writer=writer(&home)?;
+            let mut j=Journal::open(&home)?;
+            if j.world.policy_version!=10{return Err("active-answer requires G10".into())}
+            let req=j.world.active_probe.pending.clone()
+                .ok_or_else(||"Core has not requested observation".to_string())?;
+            if !matches!(req,rustworld_zero::active_probe::Request::Observation{..}) {
+                return Err("pending Core action is not an observation".into())
+            }
+            let event=format!("PA;{};{};{};local_manual",req.seq(),req.probe(),argv[2]);
+            j.append(&event)?;
+            j.checked_replay()?;
+            println!("G10_OBSERVATION_STORED_UNVERIFIED head={}\n{}",j.head,j.world.active_probe.summary());
+        }
+        "active-predict"=>{
+            if argv.len()!=3{return Err("active-predict HOME probe_0_to_7".into())}
+            let p=argv[2].parse::<u8>().map_err(|_|"bad input probe id")?;
+            let _reader=reader(&home)?;
+            let j=Journal::open(&home)?;
+            if j.world.policy_version!=10{return Err("active-predict requires G10".into())}
+            j.checked_replay()?;
+            println!("G10_CONDITIONAL_MODEL_PREDICTION_NOT_OBSERVATION probe={} outcome={:?} live={} min_mismatches={}",
+                p,j.world.active_probe.predict(p),j.world.active_probe.live_count(),
+                j.world.active_probe.minimum_mismatches);
+        }
         "inquiry-status"=>{
             let _reader=reader(&home)?;
             let j=Journal::open(&home)?;
