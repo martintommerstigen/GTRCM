@@ -131,7 +131,7 @@ Kontrollerte de **2048** tilstandene ved fire fullstendige bijeksjoner: identite
 - én bit sensor ved node4 har 2 umiddelbare og bare **2** framtids-responsklasser.
 Node4 er ikke berørt av denne eneste tilgjengelige H3-kontakten og er derfor en absolutt kontroll innen valgte repertoar. Her er forskjellen *hvilken fysisk node sensor faktisk kan kontakte*, ikke koordinatnavn. Med alle H0…H4 og RW blir begge sensorene fullstendig framtids-skillelige i den R38 valgte modellen (**2048**).
 
-**Dette er en mer disiplinert formulering av GTRCMs spørsmål om skalafrihet:** Noen skilleevner og bevaringer er invari ante under ekte koordinatbytte. Andre er forskjellig fordi de virksomme koblingene, timing og instrumentene ER forskjellige. De skal ikke tvinges inn i samme «objektive mikroskopiske nivå».
+**Dette er en mer disiplinert formulering av GTRCMs spørsmål om skalafrihet:** Noen skilleevner og bevaringer er invariante under ekte koordinatbytte. Andre er forskjellig fordi de virksomme koblingene, timing og instrumentene ER forskjellige. De skal ikke tvinges inn i samme «objektive mikroskopiske nivå».
 
 ## 6. Prinsippet som overlever alle disse motprøvene
 En fysisk organisering O kan ikke uten videre kalles «mindre» eller «større» enn en annen bare etter lineær utstrekning eller massen den inneholder. En kandidat til den etterprøvbare, GTRCM-kompatible relasjonen er:
@@ -157,7 +157,7 @@ Dette krever ingen antatt samlet galaksebevissthet. Et slikt spørsmål er forts
 
 **Greg PASS** ved kjøring av alle fire samt Rogers originale R31. Uavhengig kildekode-ekvivalens: R38/H, R39/H, R40/H og original R31/gate ble sammenlignet på alle 2048 × 5 = **10 240** tilstand/kant-kontakter, 100 % identiske. Ingen Mac-pass er påstått i denne runden. RustWorld Core og hovedgren ble ikke modifisert av R38–R41.
 
-Matematisk grunnlag har akademisk forrang: Moore/Nerode automater og eksakt lumpability (f.eks. https://www.nature.com/articles/s42005-022-00834-1); David Wallace/Butterfield om coarse-graining av dynamikk og kausalitet https://pmc.ncbi.nlm.nih.gov/articles/PMC3262312/ ; E. Hoel m.fl., causal emergence and effective information https://pmc.ncbi.nlm.nih.gov/articles/PMC3856819/ ; nyere empiriske gjennomganger av scale relativity i causal emergence https://pmc.ncbi.nlm.nih.gov/articles/PMC12386051/ . Disse tidligere resultatene skal ikke tilskrives Roger eller GTRCM som egne matematiske oppfinnelser.
+Matematisk grunnlag har akademisk forrang: Moore/Nerode automater og eksakt lumpability (f.eks. https://www.nature.com/articles/s42005-022-00834-1); Jeremy Butterfield om coarse-graining av dynamikk og kausalitet https://pmc.ncbi.nlm.nih.gov/articles/PMC3262312/ ; E. Hoel m.fl., causal emergence and effective information https://pmc.ncbi.nlm.nih.gov/articles/PMC3856819/ ; nyere empiriske gjennomganger av scale relativity i causal emergence https://pmc.ncbi.nlm.nih.gov/articles/PMC12386051/ . Disse tidligere resultatene skal ikke tilskrives Roger eller GTRCM som egne matematiske oppfinnelser.
 
 **OPEN:** Ingen av disse programmene fant universets første mikrohendelse, en universell masselov, naturlig aktualiseringsscheduler, kvantefase/Born, 3+1 geometri, eller gravitasjon fra lokale tensorfrihetsgrader. Særlig er det STADIG en gitt antatt kontaktoperator og en antatt tilgang til den. Den neste sterke fysiske testen er en SENSOR som faktisk får tilgang til nye naturforskjeller med datakildeproveniens og egen internt utløst, ressursbundet, avvisbar, korrigerbar beslutning, og en blind framoverrettet test av et seinere fysisk svar.
 
