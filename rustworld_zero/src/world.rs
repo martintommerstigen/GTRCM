@@ -5,7 +5,8 @@ use crate::hash::hash;
 use crate::learning::LearningCore;
 use crate::continuity::{KpContinuity,EvidenceOutcome,parse_r71_nonce};
 use crate::discrimination::{InquiryMind,Purpose};
-use std::collections::BTreeSet;
+use crate::analogy::AnalogyLedger;
+use std::collections::{BTreeMap,BTreeSet};
 
 pub const REGIONS:[&str;6]=["ocean","shore","forest","mountain","river","marsh"];
 const LIGHT:[i32;6]=[380,790,340,200,610,500];
@@ -68,6 +69,8 @@ pub struct World{
     pub continuity:KpContinuity,
     pub tested_cut:Option<i32>,
     pub inquiry_mind:InquiryMind,
+    pub analogy:Option<AnalogyLedger>,
+    pub analogy_pending:BTreeMap<(String,String),BTreeMap<String,u8>>,
 }
 impl World {
     pub fn empty()->Self{Self{policy_version:0,event_index:0,cycles:0,nodes:vec![],pending:vec![],
@@ -76,7 +79,8 @@ impl World {
         rest_events:0,last_outcomes:vec![],learning:LearningCore::default(),
         inquiry:None,inquiry_stream:None,inquiries:0,inquiry_denials:0,silences:0,
         next_inquiry_cycle:0,continuity:KpContinuity::default(),tested_cut:None,
-        inquiry_mind:InquiryMind::default()}}
+        inquiry_mind:InquiryMind::default(),analogy:None,
+        analogy_pending:BTreeMap::new()}}
     pub fn initial_record(ids:&[u128;4])->String{
         format!("G;{};{};{};{}",ids[0],ids[1],ids[2],ids[3])
     }
@@ -98,6 +102,16 @@ impl World {
     pub fn initial_record_v7(ids:&[u128;4])->String{
         format!("G7;{};{};{};{}",ids[0],ids[1],ids[2],ids[3])
     }
+    pub fn initial_record_v8(ids:&[u128;4])->String{
+        format!("G8;{};{};{};{}",ids[0],ids[1],ids[2],ids[3])
+    }
+    pub fn analogy_record(family:&str,event_id:&str,node:&str,report:u8,provenance:&str)->Result<String,String>{
+        for s in [family,event_id,node,provenance]{
+            if !safe_token(s){return Err("unsafe analogy token".into())}
+        }
+        if report>1{return Err("binary analogy report required".into())}
+        Ok(format!("A;{family};{event_id};{node};{report};{provenance}"))
+    }
     pub fn offer_record(source:&str,target:&str,channel:&str,amount:i32,nonce:&str)->Result<String,String>{
         for s in [source,target,channel,nonce]{if !safe_token(s){return Err("unsafe field token".into())}}
         if !(-1000..=1000).contains(&amount){return Err("out of declared telemetry range".into())}
@@ -111,7 +125,7 @@ impl World {
         if body.len()>320||body.contains('\n'){return Err("oversized event".into())}
         let v:Vec<&str>=body.split(';').collect();
         match v.as_slice(){
-            ["G",a,b,c,d] | ["G2",a,b,c,d] | ["G3",a,b,c,d] | ["G4",a,b,c,d] | ["G5",a,b,c,d] | ["G6",a,b,c,d] | ["G7",a,b,c,d]=>{
+            ["G",a,b,c,d] | ["G2",a,b,c,d] | ["G3",a,b,c,d] | ["G4",a,b,c,d] | ["G5",a,b,c,d] | ["G6",a,b,c,d] | ["G7",a,b,c,d] | ["G8",a,b,c,d]=>{
                 // Validate everything BEFORE mutating Core, including
                 // direct World::apply callers outside the Journal wrapper.
                 if self.event_index!=0||!self.nodes.is_empty(){return Err("second genesis denied".into())}
@@ -119,7 +133,7 @@ impl World {
                 if ids.iter().any(|x|*x==0)||ids.iter().collect::<BTreeSet<_>>().len()!=4{
                     return Err("duplicate/zero genesis identity".into())
                 }
-                self.policy_version=match v[0]{"G2"=>2,"G3"=>3,"G4"=>4,"G5"=>5,"G6"=>6,"G7"=>7,_=>1};
+                self.policy_version=match v[0]{"G2"=>2,"G3"=>3,"G4"=>4,"G5"=>5,"G6"=>6,"G7"=>7,"G8"=>8,_=>1};
                 if self.policy_version>=3{self.region_resources=[4000;6];}
                 let names=["mentor_ro","mentor_lek","spire_1","spire_2"];
                 for (i,(label,id)) in names.iter().zip(ids).enumerate(){
@@ -132,7 +146,48 @@ impl World {
                         memory:[500;6],visits:[0;6],accepts:0,declines:0,senses:0,
                         last_difference:0});
                 }
+                if self.policy_version==8{
+                    let labels=self.nodes.iter().map(|n|n.label.clone()).collect::<Vec<_>>();
+                    self.analogy=Some(AnalogyLedger::new(labels)?);
+                }
                 self.last_outcomes=vec!["genesis-created-four-handles-not-physical-beginnings".into()];
+            }
+            ["A",family,event_id,node,report,provenance]=>{
+                if self.policy_version!=8{return Err("analogy audit requires opt-in G8 world".into())}
+                if ![family,event_id,node,provenance].iter().all(|x|safe_token(x)){
+                    return Err("invalid analogy field".into())
+                }
+                let value=report.parse::<u8>().map_err(|_|"invalid analogy report")?;
+                if value>1{return Err("binary analogy report required".into())}
+                if !self.nodes.iter().any(|n|n.label==*node){
+                    return Err("unknown analogy node".into())
+                }
+                if self.analogy.as_ref().map(|ledger|ledger.history.iter().any(|e|
+                    e.family==*family && e.audit_event_id==*event_id)).unwrap_or(false){
+                    return Err("completed analogy audit cannot be replayed".into())
+                }
+
+                let key=(family.to_string(),event_id.to_string());
+                let mut proposed_pending=self.analogy_pending.clone();
+                let bucket=proposed_pending.entry(key.clone()).or_default();
+                if bucket.contains_key(*node){return Err("duplicate node report in analogy audit".into())}
+                bucket.insert(node.to_string(),value);
+
+                if bucket.len()==self.nodes.len(){
+                    let reports=bucket.clone();
+                    let mut ledger=self.analogy.clone().ok_or_else(||"missing G8 analogy ledger".to_string())?;
+                    let epoch=ledger.ingest_full_audit(family,event_id,&reports,provenance)?;
+                    proposed_pending.remove(&key);
+                    self.analogy=Some(ledger);
+                    self.last_outcomes=vec![format!(
+                        "G8_ANALOGY_EPOCH_COMMITTED:family={}:epoch={}:event={}:INFERENCES_NOT_OBSERVATIONS",
+                        family,epoch.epoch_id,event_id)];
+                }else{
+                    self.last_outcomes=vec![format!(
+                        "G8_ANALOGY_AUDIT_PENDING:family={}:event={}:reports={}/{}",
+                        family,event_id,bucket.len(),self.nodes.len())];
+                }
+                self.analogy_pending=proposed_pending;
             }
             ["O",source,target,channel,amount,nonce]=>{
                 if self.nodes.is_empty(){return Err("missing world".into())}
@@ -211,19 +266,19 @@ impl World {
     /// REST is a real action (no message), with periodic reevaluation
     /// to avoid an indefinite silence lock. The cadence is chosen REP.
     fn choose_inquiry(&mut self){
-        if self.policy_version<5 || self.policy_version>7 || self.inquiry.is_some()
+        if self.policy_version<5 || self.policy_version>8 || self.inquiry.is_some()
             || self.cycles<self.next_inquiry_cycle {return;}
         let state=self.inquiry_stream.as_ref().and_then(|key|self.learning.streams.get(key));
         let rest=state.map(|x|x.curiosity()=="REST").unwrap_or(false);
         // G7 can select a *different* probe when actual reported consequences
         // disagree. A disagreement is not a verdict about which source is true.
-        let next_probe=if self.policy_version==7 {
+        let next_probe=if self.policy_version>=7 {
             Some(self.inquiry_mind.suggest(&self.continuity))
         } else {None};
         let evidence_problem=if self.policy_version==6{
             self.continuity.unresolved()>0 ||
                 self.continuity.proposed_cut!=self.tested_cut
-        }else if self.policy_version==7{
+        }else if self.policy_version>=7{
             matches!(next_probe,Some(Purpose::Conflict{..})) ||
                 self.continuity.proposed_cut!=self.tested_cut
         }else{false};
@@ -253,7 +308,7 @@ impl World {
         if self.policy_version>=6{self.tested_cut=self.continuity.proposed_cut;}
         self.inquiries+=1;
         self.last_outcomes.push(format!("CORE_REQUESTS_{}:seq={}:cycle={}",
-            if self.policy_version==7 {
+            if self.policy_version>=7 {
                 self.inquiry_mind.pending.as_ref().map(|p|p.label()).unwrap_or("NO_PURPOSE")
             }else if self.policy_version==6{"KP_EVIDENCE"}else{"KP_CHANGE"},
             next,self.cycles));
@@ -415,7 +470,7 @@ impl World {
     /// Local missing reply is not NEI from Skin and not a Kp observation.
     /// Bounded wait prevents a node being pinned forever by silence.
     fn g7_expire_unanswered(&mut self){
-        if self.policy_version!=7{return;}
+        if !(7..=8).contains(&self.policy_version){return;}
         let elapsed=self.inquiry.as_ref().map(|q|
             self.cycles.saturating_sub(q.opened_cycle)).unwrap_or(0);
         if elapsed<4 || self.inquiry.is_none(){return;}
@@ -429,7 +484,7 @@ impl World {
         let offers=std::mem::take(&mut self.pending);
         for offer in offers {
             let idx=self.nodes.iter().position(|n|n.label==offer.target).unwrap();
-            if self.policy_version==7{
+            if self.policy_version>=7{
                 self.g7_response(&offer,idx);
                 continue;
             }
@@ -498,6 +553,11 @@ impl World {
             }
         }
     }
+    pub fn analogy_predict(&self,family:&str,reference_report:u8)->Result<BTreeMap<String,u8>,String>{
+        if self.policy_version!=8{return Err("analogy prediction requires G8 world".into())}
+        self.analogy.as_ref().ok_or_else(||"missing analogy ledger".to_string())?
+            .predict_from_reference(family,reference_report)
+    }
     pub fn field(&self,region:usize)->[i32;3]{
         let phase=(self.cycles%11) as i32-5;
         [clamp(LIGHT[region]+phase*11),
@@ -511,7 +571,7 @@ impl World {
     }
     fn advance(&mut self){
         match self.policy_version{
-            7=>{self.advance_v3();self.g7_expire_unanswered();self.choose_inquiry();},
+            8|7=>{self.advance_v3();self.g7_expire_unanswered();self.choose_inquiry();},
             6|5=>{self.advance_v3();self.choose_inquiry();},
             4|3=>self.advance_v3(),
             2=>self.advance_v2(),
@@ -773,7 +833,7 @@ impl World {
                  self.continuity.revised_cuts);
             projection.insert_str(projection.len()-1,&extra);
         }
-        if self.policy_version==7 {
+        if self.policy_version>=7 {
             let pending=self.inquiry_mind.pending.as_ref();
             let extra=format!(",\"r72_probe_type\":\"{}\",\"r72_probe_epoch\":{},\"r72_probe_count\":{},\"r72_probe_answered\":{},\"r72_probe_denied\":{},\"r72_probe_timeout\":{},\"r72_abstentions\":{},\"r72_unresolved\":{}",
                 pending.map(|p|p.label()).unwrap_or("NONE"),
@@ -800,7 +860,12 @@ impl World {
                  self.inquiry,self.inquiries,self.inquiry_denials,self.silences,self.next_inquiry_cycle));
         }
         if self.policy_version>=6{s.push_str(&self.continuity.summary());}
-        if self.policy_version==7{s.push_str(&self.inquiry_mind.summary(&self.continuity));}
+        if self.policy_version>=7{s.push_str(&self.inquiry_mind.summary(&self.continuity));}
+        if self.policy_version==8{
+            let epochs=self.analogy.as_ref().map(|a|a.history.len()).unwrap_or(0);
+            s.push_str(&format!("g8_analogy_epochs={} pending_audits={} inferred_values_are_not_observations=true\n",
+                epochs,self.analogy_pending.len()));
+        }
         for n in &self.nodes {
             s.push_str(&format!("{} id={} {} place={} energy={} coherence={} trust={} experiences={} accepted={} refused={}\n",
                 n.label,n.id,if n.mature{"mentor"}else{"learner"},
@@ -1247,4 +1312,108 @@ fn world()->World{
  assert!(World::offer_record("x;w","spire_1","geomagnetic",1,"n").is_err());
  assert!(World::offer_record("x","spire_1","geomagnetic",1001,"n").is_err());
 }
+}
+#[cfg(test)]
+mod andreas_g16_tests {
+    use super::*;
+
+    fn ids()->[u128;4]{[101,102,103,104]}
+
+    #[test]
+    fn g8_full_same_event_audit_commits_epoch_and_predicts_read_only() {
+        let mut w=World::empty();
+        w.apply(&World::initial_record_v8(&ids())).unwrap();
+        assert_eq!(w.policy_version,8);
+        assert!(w.analogy.is_some());
+
+        let rows=[
+            ("mentor_ro",0u8),
+            ("mentor_lek",1u8),
+            ("spire_1",0u8),
+            ("spire_2",1u8),
+        ];
+        for (node,value) in rows {
+            let event=World::analogy_record("P","event_1",node,value,"local_manual").unwrap();
+            w.apply(&event).unwrap();
+        }
+
+        assert_eq!(w.analogy_pending.len(),0);
+        assert_eq!(w.analogy.as_ref().unwrap().history.len(),1);
+        let before_events=w.event_index;
+        let inferred=w.analogy_predict("P",1).unwrap();
+        assert_eq!(inferred["mentor_ro"],1);
+        assert_eq!(inferred["mentor_lek"],0);
+        assert_eq!(inferred["spire_1"],1);
+        assert_eq!(inferred["spire_2"],0);
+        assert_eq!(w.event_index,before_events);
+    }
+
+    #[test]
+    fn g8_different_event_ids_never_form_one_audit() {
+        let mut w=World::empty();
+        w.apply(&World::initial_record_v8(&ids())).unwrap();
+
+        for (event,node,value) in [
+            ("e1","mentor_ro",0u8),
+            ("e1","mentor_lek",1u8),
+            ("e2","spire_1",0u8),
+            ("e2","spire_2",1u8),
+        ] {
+            w.apply(&World::analogy_record("P",event,node,value,"local_manual").unwrap()).unwrap();
+        }
+
+        assert_eq!(w.analogy.as_ref().unwrap().history.len(),0);
+        assert_eq!(w.analogy_pending.len(),2);
+        assert!(w.analogy_predict("P",0).is_err());
+    }
+
+    #[test]
+    fn g8_reaudit_changes_only_target_family_epoch() {
+        let mut w=World::empty();
+        w.apply(&World::initial_record_v8(&ids())).unwrap();
+
+        for (family,event,values) in [
+            ("P","p0",[0u8,1,0,1]),
+            ("Q","q0",[1u8,1,0,0]),
+        ] {
+            for (node,value) in ["mentor_ro","mentor_lek","spire_1","spire_2"].into_iter().zip(values) {
+                w.apply(&World::analogy_record(family,event,node,value,"local_manual").unwrap()).unwrap();
+            }
+        }
+
+        let q_before=w.analogy.as_ref().unwrap().current["Q"].clone();
+
+        for (node,value) in ["mentor_ro","mentor_lek","spire_1","spire_2"].into_iter().zip([1u8,0,0,0]) {
+            w.apply(&World::analogy_record("P","p1",node,value,"local_manual").unwrap()).unwrap();
+        }
+
+        let ledger=w.analogy.as_ref().unwrap();
+        assert_eq!(ledger.current["P"].epoch_id,1);
+        assert_eq!(ledger.current["Q"],q_before);
+        assert_eq!(ledger.history.len(),3);
+    }
+
+    #[test]
+    fn g7_cannot_accept_g8_analogy_events() {
+        let mut w=World::empty();
+        w.apply(&World::initial_record_v7(&ids())).unwrap();
+        let before=w.summary();
+        let event=World::analogy_record("P","e1","mentor_ro",0,"local_manual").unwrap();
+        assert!(w.apply(&event).is_err());
+        assert_eq!(w.summary(),before);
+        assert_eq!(w.policy_version,7);
+    }
+
+    #[test]
+    fn completed_g8_audit_cannot_be_replayed_as_new_epoch() {
+        let mut w=World::empty();
+        w.apply(&World::initial_record_v8(&ids())).unwrap();
+        for (node,value) in ["mentor_ro","mentor_lek","spire_1","spire_2"].into_iter().zip([0u8,1,0,1]) {
+            w.apply(&World::analogy_record("P","e1",node,value,"local_manual").unwrap()).unwrap();
+        }
+        let before=w.analogy.as_ref().unwrap().history.len();
+        let replay=World::analogy_record("P","e1","mentor_ro",0,"local_manual").unwrap();
+        assert!(w.apply(&replay).is_err());
+        assert_eq!(w.analogy.as_ref().unwrap().history.len(),before);
+    }
 }
