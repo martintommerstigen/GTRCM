@@ -4,6 +4,7 @@
 use crate::hash::hash;
 use crate::learning::LearningCore;
 use crate::continuity::{KpContinuity,EvidenceOutcome,parse_r71_nonce};
+use crate::discrimination::{InquiryMind,Purpose};
 use std::collections::BTreeSet;
 
 pub const REGIONS:[&str;6]=["ocean","shore","forest","mountain","river","marsh"];
@@ -66,6 +67,7 @@ pub struct World{
     pub next_inquiry_cycle:u64,
     pub continuity:KpContinuity,
     pub tested_cut:Option<i32>,
+    pub inquiry_mind:InquiryMind,
 }
 impl World {
     pub fn empty()->Self{Self{policy_version:0,event_index:0,cycles:0,nodes:vec![],pending:vec![],
@@ -73,7 +75,8 @@ impl World {
         region_resources:[0;6],external_energy_in:0,dissipated_energy:0,
         rest_events:0,last_outcomes:vec![],learning:LearningCore::default(),
         inquiry:None,inquiry_stream:None,inquiries:0,inquiry_denials:0,silences:0,
-        next_inquiry_cycle:0,continuity:KpContinuity::default(),tested_cut:None}}
+        next_inquiry_cycle:0,continuity:KpContinuity::default(),tested_cut:None,
+        inquiry_mind:InquiryMind::default()}}
     pub fn initial_record(ids:&[u128;4])->String{
         format!("G;{};{};{};{}",ids[0],ids[1],ids[2],ids[3])
     }
@@ -92,6 +95,9 @@ impl World {
     pub fn initial_record_v6(ids:&[u128;4])->String{
         format!("G6;{};{};{};{}",ids[0],ids[1],ids[2],ids[3])
     }
+    pub fn initial_record_v7(ids:&[u128;4])->String{
+        format!("G7;{};{};{};{}",ids[0],ids[1],ids[2],ids[3])
+    }
     pub fn offer_record(source:&str,target:&str,channel:&str,amount:i32,nonce:&str)->Result<String,String>{
         for s in [source,target,channel,nonce]{if !safe_token(s){return Err("unsafe field token".into())}}
         if !(-1000..=1000).contains(&amount){return Err("out of declared telemetry range".into())}
@@ -105,7 +111,7 @@ impl World {
         if body.len()>320||body.contains('\n'){return Err("oversized event".into())}
         let v:Vec<&str>=body.split(';').collect();
         match v.as_slice(){
-            ["G",a,b,c,d] | ["G2",a,b,c,d] | ["G3",a,b,c,d] | ["G4",a,b,c,d] | ["G5",a,b,c,d] | ["G6",a,b,c,d]=>{
+            ["G",a,b,c,d] | ["G2",a,b,c,d] | ["G3",a,b,c,d] | ["G4",a,b,c,d] | ["G5",a,b,c,d] | ["G6",a,b,c,d] | ["G7",a,b,c,d]=>{
                 // Validate everything BEFORE mutating Core, including
                 // direct World::apply callers outside the Journal wrapper.
                 if self.event_index!=0||!self.nodes.is_empty(){return Err("second genesis denied".into())}
@@ -113,7 +119,7 @@ impl World {
                 if ids.iter().any(|x|*x==0)||ids.iter().collect::<BTreeSet<_>>().len()!=4{
                     return Err("duplicate/zero genesis identity".into())
                 }
-                self.policy_version=match v[0]{"G2"=>2,"G3"=>3,"G4"=>4,"G5"=>5,"G6"=>6,_=>1};
+                self.policy_version=match v[0]{"G2"=>2,"G3"=>3,"G4"=>4,"G5"=>5,"G6"=>6,"G7"=>7,_=>1};
                 if self.policy_version>=3{self.region_resources=[4000;6];}
                 let names=["mentor_ro","mentor_lek","spire_1","spire_2"];
                 for (i,(label,id)) in names.iter().zip(ids).enumerate(){
@@ -205,21 +211,28 @@ impl World {
     /// REST is a real action (no message), with periodic reevaluation
     /// to avoid an indefinite silence lock. The cadence is chosen REP.
     fn choose_inquiry(&mut self){
-        if self.policy_version<5 || self.policy_version>6 || self.inquiry.is_some()
+        if self.policy_version<5 || self.policy_version>7 || self.inquiry.is_some()
             || self.cycles<self.next_inquiry_cycle {return;}
         let state=self.inquiry_stream.as_ref().and_then(|key|self.learning.streams.get(key));
         let rest=state.map(|x|x.curiosity()=="REST").unwrap_or(false);
-        // A newly data-derived boundary or unresolved source conflict makes
-        // further investigation operationally relevant even during REST.
-        let evidence_problem=self.policy_version==6 &&
-            (self.continuity.unresolved()>0 ||
-             self.continuity.proposed_cut!=self.tested_cut);
+        // G7 can select a *different* probe when actual reported consequences
+        // disagree. A disagreement is not a verdict about which source is true.
+        let next_probe=if self.policy_version==7 {
+            Some(self.inquiry_mind.suggest(&self.continuity))
+        } else {None};
+        let evidence_problem=if self.policy_version==6{
+            self.continuity.unresolved()>0 ||
+                self.continuity.proposed_cut!=self.tested_cut
+        }else if self.policy_version==7{
+            matches!(next_probe,Some(Purpose::Conflict{..})) ||
+                self.continuity.proposed_cut!=self.tested_cut
+        }else{false};
         if rest && !evidence_problem && self.cycles%5!=0 {
             self.silences+=1;
             self.last_outcomes.push("CORE_CHOSE_REST_NO_INQUIRY".into());
             return;
         }
-        let next=if self.policy_version==6{self.continuity.periods.len() as u64}
+        let next=if self.policy_version>=6{self.continuity.periods.len() as u64}
                  else{state.map(|s|s.next_seq).unwrap_or(0)};
         if next>=999 {
             self.last_outcomes.push("INQUIRY_SEQUENCE_LIMIT".into());
@@ -231,13 +244,19 @@ impl World {
             self.last_outcomes.push("NO_ENERGY_FOR_INQUIRY".into());
             return;
         }
+        if let Some(goal)=next_probe {
+            self.inquiry_mind.open(goal,&self.continuity);
+        }
         self.inquiry=Some(Inquiry{expected_seq:next,
-            stream:if self.policy_version==6{None}else{self.inquiry_stream.clone()},
+            stream:if self.policy_version>=6{None}else{self.inquiry_stream.clone()},
             opened_cycle:self.cycles});
-        if self.policy_version==6{self.tested_cut=self.continuity.proposed_cut;}
+        if self.policy_version>=6{self.tested_cut=self.continuity.proposed_cut;}
         self.inquiries+=1;
         self.last_outcomes.push(format!("CORE_REQUESTS_{}:seq={}:cycle={}",
-            if self.policy_version==6{"KP_EVIDENCE"}else{"KP_CHANGE"},next,self.cycles));
+            if self.policy_version==7 {
+                self.inquiry_mind.pending.as_ref().map(|p|p.label()).unwrap_or("NO_PURPOSE")
+            }else if self.policy_version==6{"KP_EVIDENCE"}else{"KP_CHANGE"},
+            next,self.cycles));
     }
     fn g5_response(&mut self,offer:&Offer,idx:usize) {
         let current=self.inquiry.clone();
@@ -350,10 +369,70 @@ impl World {
         self.last_outcomes.push(format!("G6_CLAIM:{:?}:cut={:?}:no_field_authority",
                                         result,self.continuity.proposed_cut));
     }
+    /// A G7 query has an explicit target. Unsolicited source assertions,
+    /// including ones signed by the local SKIN group, cannot change a period.
+    /// The third party may lie, so even a query answer is only a *claim*.
+    fn g7_response(&mut self,offer:&Offer,idx:usize){
+        let goal=match self.inquiry_mind.pending.clone(){
+            Some(q) if self.inquiry.is_some()=>q,
+            _=>{
+                self.nodes[idx].declines+=1;
+                self.last_outcomes.push("G7_NO_CORE_QUERY_REFUSE".into());
+                return;
+            }
+        };
+        if offer.channel=="kp_decline"{
+            // Distinguish an access refusal from an incompatible value.
+            self.g6_response(offer,idx);
+            if self.inquiry.is_none(){self.inquiry_mind.conclude(false);}
+            return;
+        }
+        let epoch=match parse_r71_nonce(&offer.nonce){
+            Ok((_,epoch))=>epoch,
+            Err(_)=>{
+                self.nodes[idx].declines+=1;
+                self.last_outcomes.push("G7_REJECT_NO_EPOCH".into());return;
+            }
+        };
+        let matches=match goal{
+            Purpose::First=>self.continuity.periods.is_empty(),
+            Purpose::Next{epoch:target}|Purpose::Audit{epoch:target}|
+            Purpose::Conflict{epoch:target,..}=>epoch==target
+        };
+        if !matches {
+            self.nodes[idx].declines+=1;
+            self.last_outcomes.push("G7_REJECT_OFF_TARGET_SOURCE_CLAIM".into());
+            return;
+        }
+        self.g6_response(offer,idx);
+        if self.inquiry.is_none(){
+            self.inquiry_mind.conclude(true);
+            self.last_outcomes.push(format!(
+                "G7_QUERY_COMPLETED:{}:reality_status_UNRESOLVED={}",
+                epoch,self.continuity.unresolved()>0));
+        }
+    }
+    /// Local missing reply is not NEI from Skin and not a Kp observation.
+    /// Bounded wait prevents a node being pinned forever by silence.
+    fn g7_expire_unanswered(&mut self){
+        if self.policy_version!=7{return;}
+        let elapsed=self.inquiry.as_ref().map(|q|
+            self.cycles.saturating_sub(q.opened_cycle)).unwrap_or(0);
+        if elapsed<4 || self.inquiry.is_none(){return;}
+        self.inquiry_mind.time_out();
+        self.inquiry=None;
+        self.next_inquiry_cycle=self.cycles+2;
+        self.last_outcomes.push(format!(
+            "G7_INQUIRY_TIMEOUT_NO_SENSOR_REPLY:local_elapsed={}",elapsed));
+    }
     fn sensor_response(&mut self){
         let offers=std::mem::take(&mut self.pending);
         for offer in offers {
             let idx=self.nodes.iter().position(|n|n.label==offer.target).unwrap();
+            if self.policy_version==7{
+                self.g7_response(&offer,idx);
+                continue;
+            }
             if self.policy_version==6{
                 self.g6_response(&offer,idx);
                 continue;
@@ -432,6 +511,7 @@ impl World {
     }
     fn advance(&mut self){
         match self.policy_version{
+            7=>{self.advance_v3();self.g7_expire_unanswered();self.choose_inquiry();},
             6|5=>{self.advance_v3();self.choose_inquiry();},
             4|3=>self.advance_v3(),
             2=>self.advance_v2(),
@@ -684,13 +764,23 @@ impl World {
               self.inquiry_denials,self.silences,self.inquiries);
             projection.insert_str(projection.len()-1,&extra);
         }
-        if self.policy_version==6 {
+        if self.policy_version>=6 {
             let extra=format!(",\"r71_epochs\":{},\"r71_last_epoch\":{},\"r71_confirmed\":{},\"r71_contradictions\":{},\"r71_disputed_periods\":{},\"r71_candidate_cut_centi\":{},\"r71_cut_revisions\":{}",
                  self.continuity.periods.len(),self.continuity.latest_epoch().unwrap_or(0),
                  self.continuity.reconfirmed,self.continuity.contradictions,
                  self.continuity.unresolved(),
                  self.continuity.proposed_cut.map(|v|v.to_string()).unwrap_or("null".into()),
                  self.continuity.revised_cuts);
+            projection.insert_str(projection.len()-1,&extra);
+        }
+        if self.policy_version==7 {
+            let pending=self.inquiry_mind.pending.as_ref();
+            let extra=format!(",\"r72_probe_type\":\"{}\",\"r72_probe_epoch\":{},\"r72_probe_count\":{},\"r72_probe_answered\":{},\"r72_probe_denied\":{},\"r72_probe_timeout\":{},\"r72_abstentions\":{},\"r72_unresolved\":{}",
+                pending.map(|p|p.label()).unwrap_or("NONE"),
+                pending.and_then(|p|p.epoch()).unwrap_or(0),
+                self.inquiry_mind.offered,self.inquiry_mind.answered,
+                self.inquiry_mind.declined,self.inquiry_mind.timed_out,self.inquiry_mind.unresolved_decisions,
+                self.continuity.unresolved());
             projection.insert_str(projection.len()-1,&extra);
         }
         projection
@@ -709,7 +799,8 @@ impl World {
             s.push_str(&format!("g5_inquiry={:?} requests={} denials={} rest={} next_cycle={}\n",
                  self.inquiry,self.inquiries,self.inquiry_denials,self.silences,self.next_inquiry_cycle));
         }
-        if self.policy_version==6{s.push_str(&self.continuity.summary());}
+        if self.policy_version>=6{s.push_str(&self.continuity.summary());}
+        if self.policy_version==7{s.push_str(&self.inquiry_mind.summary(&self.continuity));}
         for n in &self.nodes {
             s.push_str(&format!("{} id={} {} place={} energy={} coherence={} trust={} experiences={} accepted={} refused={}\n",
                 n.label,n.id,if n.mature{"mentor"}else{"learner"},
@@ -720,6 +811,76 @@ impl World {
     }
 }
 #[cfg(test)]mod tests{
+#[test]fn g7_sensor_silence_is_timeout_not_denial_or_false_observation(){
+ let mut w=World::empty();
+ w.apply(&World::initial_record_v7(&[11,22,33,44])).unwrap();
+ w.apply("T").unwrap();assert!(w.inquiry.is_some());
+ let before=w.continuity.clone();
+ for _ in 0..4{w.apply("T").unwrap();}
+ assert_eq!(w.inquiry_mind.timed_out,1);
+ assert_eq!(w.inquiry_mind.declined,0);
+ assert!(w.inquiry.is_none());
+ assert_eq!(w.continuity,before);
+ assert_eq!(w.external_field,0);
+ assert!(w.observatory_json().contains("\"r72_probe_timeout\":1"));
+}
+fn g7_wait_for_inquiry(w:&mut World){
+  for _ in 0..12{
+    if w.inquiry.is_some(){return;}
+    w.apply("T").unwrap();
+  }
+  panic!("Core did not inquire within bounded rest intervals");
+}
+#[test]fn g7_asks_for_discrimination_instead_of_repeating_next_forever(){
+ let mut w=World::empty();w.apply(&World::initial_record_v7(&[1,2,3,4])).unwrap();
+ let t=1_793_001_600u64-1_793_001_600u64%10800;
+ w.apply("T").unwrap();
+ w.apply(&format!("O;unverified;spire_1;kp_level;100;r71_0123456789abcdef01234567_{}",t)).unwrap();
+ w.apply("T").unwrap();
+ for i in 1..8u64 {
+   g7_wait_for_inquiry(&mut w);
+   w.apply(&format!("O;unverified;spire_1;kp_level;{};r71_0123456789abcdef01234567_{}",
+                     100+(i as i32)*10,t+i*10800)).unwrap();
+   w.apply("T").unwrap();
+ }
+ assert_eq!(w.continuity.periods.len(),8);
+ g7_wait_for_inquiry(&mut w);
+ assert!(matches!(w.inquiry_mind.pending,Some(Purpose::Audit{..})));
+ let last=t+7*10800;
+ w.apply(&format!("O;unverified;spire_1;kp_level;444;r71_fedcba9876543210fedcba98_{}",last)).unwrap();
+ w.apply("T").unwrap();
+ assert_eq!(w.continuity.periods.len(),8);
+ assert_eq!(w.continuity.unresolved(),1);
+ g7_wait_for_inquiry(&mut w);
+ assert!(matches!(w.inquiry_mind.pending,Some(Purpose::Conflict{epoch,..}) if epoch==last));
+ // An off-target 'answer' is refused, and cannot change Core evidence.
+ let claims=w.continuity.periods[&last].claims.len();
+ w.apply(&format!("O;unverified;spire_1;kp_level;555;r71_aaaaaaaaaaaaaaaaaaaaaaaa_{}",t)).unwrap();
+ w.apply("T").unwrap();
+ assert_eq!(w.continuity.periods[&last].claims.len(),claims);
+ assert_eq!(w.continuity.periods[&t].claims.len(),1);
+ assert!(matches!(w.inquiry_mind.pending,Some(Purpose::Conflict{..})));
+ // Skin may deny; this is no new Kp measurement and no resolution.
+ let cycle=w.inquiry.as_ref().unwrap().opened_cycle;
+ let idx=w.inquiry.as_ref().unwrap().expected_seq+1;
+ w.apply(&format!("O;unverified;spire_1;kp_decline;0;deny_000000000000000000000000_{:03}_{}",idx,cycle)).unwrap();
+ w.apply("T").unwrap();
+ assert!(w.inquiry.is_none());
+ assert_eq!(w.continuity.unresolved(),1);
+ assert_eq!(w.inquiry_mind.declined,1);
+}
+#[test]fn g7_repeated_incompatible_claims_never_become_a_privileged_truth(){
+ let mut w=World::empty();w.apply(&World::initial_record_v7(&[1,2,3,4])).unwrap();
+ let t=1_793_001_600u64-1_793_001_600u64%10800;
+ w.continuity.observe(t,100,"0123456789abcdef01234567").unwrap();
+ w.continuity.observe(t,300,"fedcba9876543210fedcba98").unwrap();
+ w.apply("T").unwrap();
+ assert!(matches!(w.inquiry_mind.pending,Some(Purpose::Conflict{..})));
+ assert_eq!(w.continuity.periods[&t].first_centi_kp,100);
+ assert_eq!(w.continuity.unresolved(),1);
+ assert_eq!(w.external_field,0);
+}
+
 
 #[test]fn g6_carries_unverified_kp_over_new_publications_without_history_reset(){
  let mut w=World::empty();

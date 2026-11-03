@@ -1,0 +1,17 @@
+{
+  "answered": 10,
+  "data": "synthetic_only",
+  "declined": 1,
+  "discriminating_questions_asked": 2,
+  "external_field": 0,
+  "journal_event_count": 39,
+  "mutually_incompatible_reports": 2,
+  "next_probe": "NEXT",
+  "off_target_source_refused": true,
+  "replay": "PASS",
+  "result": "R72_G7_DISCRIMINATING_INQUIRY_UNRESOLVED_PASS",
+  "skin_denial_without_false_measurement": true,
+  "still_disputed": 1,
+  "unique_intervals": 8,
+  "unresolved_decisions": 3
+}
