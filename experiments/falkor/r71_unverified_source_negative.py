@@ -30,7 +30,8 @@ def main():
   assert command(a.exe,"ingest",world,inbox,key).startswith("CORE_INGEST accepted=1")
   after=(world/"events.rw0").read_bytes()
   assert len(after)>len(before)
-  assert b"O;unverified;spire_1;kp_level;167;" in after
+  decoded=[bytes.fromhex(row.split(b"\\t")[2].decode()) for row in after.splitlines() if len(row.split(b"\\t"))==4]
+  assert any(row.startswith(b"O;unverified;spire_1;kp_level;167;") for row in decoded)
   command(a.exe,"step",world)
   state=json.loads(command(a.exe,"inquiry-status",world))
   assert state["r71_epochs"]==1 and state["external_field"]==0
