@@ -18,7 +18,7 @@ fn usize_param(s:&str,max:usize)->Result<usize,String>{
 }
 fn real_main()->Result<(),String>{
     let argv:Vec<String>=env::args().skip(1).collect();
-    if argv.len()<2{return Err("Usage: rustworld_zero init|init-v3|init-v4|init-v5|init-v6|init-v7|experience|inquiry-status|learn-status|identity|branch|step|offer|probe|show|verify|repair-tail|queue|ingest|run HOME [args]".into())}
+    if argv.len()<2{return Err("Usage: rustworld_zero init|init-v3|init-v4|init-v5|init-v6|init-v7|init-v8|experience|analogy-observe|analogy-predict|inquiry-status|learn-status|identity|branch|step|offer|probe|show|verify|repair-tail|queue|ingest|run HOME [args]".into())}
     let home=PathBuf::from(&argv[1]);
     match argv[0].as_str(){
         "init"=>{
@@ -53,12 +53,41 @@ fn real_main()->Result<(),String>{
             let new=Journal::new(&home,&World::initial_record_v7(&ids()?))?;
             println!("Initialized G7 discrepancy-led Core with no source authority.\n{}",new.world.summary());
         }
+        "init-v8"=>{
+            let _writer=writer(&home)?;
+            let new=Journal::new(&home,&World::initial_record_v8(&ids()?))?;
+            println!("Initialized opt-in G8 analogy-audit Core; inferred values are not observations.\n{}",new.world.summary());
+        }
         "inquiry-status"=>{
             let _reader=reader(&home)?;
             let j=Journal::open(&home)?;
-            if !(5..=7).contains(&j.world.policy_version){return Err("requires opt-in G5/G6 inquiry Core".into());}
+            if !(5..=8).contains(&j.world.policy_version){return Err("requires opt-in G5-G8 inquiry Core".into());}
             j.checked_replay()?;
             println!("{}",j.world.observatory_json());
+        }
+        "analogy-observe"=>{
+            if argv.len()!=6{return Err("analogy-observe WORLD FAMILY EVENT_ID NODE REPORT".into())}
+            let report=argv[5].parse::<u8>().map_err(|_|"bad binary report")?;
+            let event=World::analogy_record(&argv[2],&argv[3],&argv[4],report,"local_manual")?;
+            let _writer=writer(&home)?;
+            let mut j=Journal::open(&home)?;
+            if j.world.policy_version!=8{return Err("analogy-observe requires a G8 world".into())}
+            j.append(&event)?;
+            j.checked_replay()?;
+            println!("G8_ANALOGY_OBSERVATION_STORED events={} head={}\n{}",j.count,j.head,j.world.summary());
+        }
+        "analogy-predict"=>{
+            if argv.len()!=4{return Err("analogy-predict WORLD FAMILY REFERENCE_REPORT".into())}
+            let report=argv[3].parse::<u8>().map_err(|_|"bad binary reference report")?;
+            let _reader=reader(&home)?;
+            let j=Journal::open(&home)?;
+            if j.world.policy_version!=8{return Err("analogy-predict requires a G8 world".into())}
+            j.checked_replay()?;
+            let inferred=j.world.analogy_predict(&argv[2],report)?;
+            for (node,value) in inferred {
+                println!("INFERRED_NOT_OBSERVED family={} reference_report={} node={} report={}",
+                    argv[2],report,node,value);
+            }
         }
         "experience"=>{
             if argv.len()!=5{return Err("experience WORLD STREAM SEQUENCE SYMBOL".into())}
