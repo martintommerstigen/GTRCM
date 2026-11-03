@@ -452,7 +452,7 @@ impl World {
                     Ok(Some(edge))=>{
                         self.analogy_localized_bad=Some(edge.clone());
                         self.last_outcomes.push(format!(
-                            "G9_SINGLE_BAD_RELATION_LOCALIZED:edge={}-{}:ASSUMPTION_EXACTLY_ONE_BAD_RELATION",
+                            "G9_SINGLE_BAD_RELATION_CANDIDATE_UNDER_BUDGET_1:edge={}-{}:NOT_ABSOLUTE_BLAME",
                             edge.0,edge.1));
                     }
                     Ok(None)=>{
