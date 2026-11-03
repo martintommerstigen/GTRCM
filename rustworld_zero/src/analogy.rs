@@ -1019,14 +1019,19 @@ mod single_bad_localization_tests {
     }
 
     #[test]
-    fn two_bad_relations_are_not_force_fit_to_one_culprit() {
+    fn two_bad_relations_can_masquerade_as_one_if_budget_assumption_is_false() {
         let mut relations=k4_zero();
         relations.insert(normalized_pair("A","B"),1);
         relations.insert(normalized_pair("A","C"),1);
         assert!(!pair_graph_consistent(&ns(),&relations).unwrap());
+
+        // Under the *assumed* model "exactly one bad edge", this syndrome is
+        // uniquely decoded as AD. In the constructed world the actual bad
+        // edges are AB+AC. This is deliberate NEG: topology cannot verify its
+        // own error-budget premise.
         assert_eq!(
             localize_single_bad_relation(&ns(),&relations).unwrap(),
-            None
+            Some(normalized_pair("A","D"))
         );
     }
 }
