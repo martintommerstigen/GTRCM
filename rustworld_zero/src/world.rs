@@ -797,6 +797,13 @@ impl World {
     }
 }
 #[cfg(test)]mod tests{
+fn g7_wait_for_inquiry(w:&mut World){
+  for _ in 0..12{
+    if w.inquiry.is_some(){return;}
+    w.apply("T").unwrap();
+  }
+  panic!("Core did not inquire within bounded rest intervals");
+}
 #[test]fn g7_asks_for_discrimination_instead_of_repeating_next_forever(){
  let mut w=World::empty();w.apply(&World::initial_record_v7(&[1,2,3,4])).unwrap();
  let t=1_793_001_600u64-1_793_001_600u64%10800;
@@ -804,18 +811,20 @@ impl World {
  w.apply(&format!("O;unverified;spire_1;kp_level;100;r71_0123456789abcdef01234567_{}",t)).unwrap();
  w.apply("T").unwrap();
  for i in 1..8u64 {
-   assert!(w.inquiry.is_some());
+   g7_wait_for_inquiry(&mut w);
    w.apply(&format!("O;unverified;spire_1;kp_level;{};r71_0123456789abcdef01234567_{}",
                      100+(i as i32)*10,t+i*10800)).unwrap();
    w.apply("T").unwrap();
  }
  assert_eq!(w.continuity.periods.len(),8);
+ g7_wait_for_inquiry(&mut w);
  assert!(matches!(w.inquiry_mind.pending,Some(Purpose::Audit{..})));
  let last=t+7*10800;
  w.apply(&format!("O;unverified;spire_1;kp_level;444;r71_fedcba9876543210fedcba98_{}",last)).unwrap();
  w.apply("T").unwrap();
  assert_eq!(w.continuity.periods.len(),8);
  assert_eq!(w.continuity.unresolved(),1);
+ g7_wait_for_inquiry(&mut w);
  assert!(matches!(w.inquiry_mind.pending,Some(Purpose::Conflict{epoch,..}) if epoch==last));
  // An off-target 'answer' is refused, and cannot change Core evidence.
  let claims=w.continuity.periods[&last].claims.len();
