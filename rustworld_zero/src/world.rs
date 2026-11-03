@@ -3,6 +3,7 @@
 //! A stable node ID is a handle for provenance, NOT a soul, credential or ontology.
 use crate::hash::hash;
 use crate::learning::LearningCore;
+use crate::continuity::{KpContinuity,EvidenceOutcome,parse_r71_nonce};
 use std::collections::BTreeSet;
 
 pub const REGIONS:[&str;6]=["ocean","shore","forest","mountain","river","marsh"];
@@ -63,6 +64,8 @@ pub struct World{
     pub inquiry:Option<Inquiry>,pub inquiry_stream:Option<String>,
     pub inquiries:u64,pub inquiry_denials:u64,pub silences:u64,
     pub next_inquiry_cycle:u64,
+    pub continuity:KpContinuity,
+    pub tested_cut:Option<i32>,
 }
 impl World {
     pub fn empty()->Self{Self{policy_version:0,event_index:0,cycles:0,nodes:vec![],pending:vec![],
@@ -70,7 +73,7 @@ impl World {
         region_resources:[0;6],external_energy_in:0,dissipated_energy:0,
         rest_events:0,last_outcomes:vec![],learning:LearningCore::default(),
         inquiry:None,inquiry_stream:None,inquiries:0,inquiry_denials:0,silences:0,
-        next_inquiry_cycle:0}}
+        next_inquiry_cycle:0,continuity:KpContinuity::default(),tested_cut:None}}
     pub fn initial_record(ids:&[u128;4])->String{
         format!("G;{};{};{};{}",ids[0],ids[1],ids[2],ids[3])
     }
@@ -86,6 +89,9 @@ impl World {
     pub fn initial_record_v5(ids:&[u128;4])->String{
         format!("G5;{};{};{};{}",ids[0],ids[1],ids[2],ids[3])
     }
+    pub fn initial_record_v6(ids:&[u128;4])->String{
+        format!("G6;{};{};{};{}",ids[0],ids[1],ids[2],ids[3])
+    }
     pub fn offer_record(source:&str,target:&str,channel:&str,amount:i32,nonce:&str)->Result<String,String>{
         for s in [source,target,channel,nonce]{if !safe_token(s){return Err("unsafe field token".into())}}
         if !(-1000..=1000).contains(&amount){return Err("out of declared telemetry range".into())}
@@ -99,7 +105,7 @@ impl World {
         if body.len()>320||body.contains('\n'){return Err("oversized event".into())}
         let v:Vec<&str>=body.split(';').collect();
         match v.as_slice(){
-            ["G",a,b,c,d] | ["G2",a,b,c,d] | ["G3",a,b,c,d] | ["G4",a,b,c,d] | ["G5",a,b,c,d]=>{
+            ["G",a,b,c,d] | ["G2",a,b,c,d] | ["G3",a,b,c,d] | ["G4",a,b,c,d] | ["G5",a,b,c,d] | ["G6",a,b,c,d]=>{
                 // Validate everything BEFORE mutating Core, including
                 // direct World::apply callers outside the Journal wrapper.
                 if self.event_index!=0||!self.nodes.is_empty(){return Err("second genesis denied".into())}
@@ -107,7 +113,7 @@ impl World {
                 if ids.iter().any(|x|*x==0)||ids.iter().collect::<BTreeSet<_>>().len()!=4{
                     return Err("duplicate/zero genesis identity".into())
                 }
-                self.policy_version=match v[0]{"G2"=>2,"G3"=>3,"G4"=>4,"G5"=>5,_=>1};
+                self.policy_version=match v[0]{"G2"=>2,"G3"=>3,"G4"=>4,"G5"=>5,"G6"=>6,_=>1};
                 if self.policy_version>=3{self.region_resources=[4000;6];}
                 let names=["mentor_ro","mentor_lek","spire_1","spire_2"];
                 for (i,(label,id)) in names.iter().zip(ids).enumerate(){
@@ -199,16 +205,22 @@ impl World {
     /// REST is a real action (no message), with periodic reevaluation
     /// to avoid an indefinite silence lock. The cadence is chosen REP.
     fn choose_inquiry(&mut self){
-        if self.policy_version!=5 || self.inquiry.is_some()
+        if self.policy_version<5 || self.policy_version>6 || self.inquiry.is_some()
             || self.cycles<self.next_inquiry_cycle {return;}
         let state=self.inquiry_stream.as_ref().and_then(|key|self.learning.streams.get(key));
         let rest=state.map(|x|x.curiosity()=="REST").unwrap_or(false);
-        if rest && self.cycles%5!=0 {
+        // A newly data-derived boundary or unresolved source conflict makes
+        // further investigation operationally relevant even during REST.
+        let evidence_problem=self.policy_version==6 &&
+            (self.continuity.unresolved()>0 ||
+             self.continuity.proposed_cut!=self.tested_cut);
+        if rest && !evidence_problem && self.cycles%5!=0 {
             self.silences+=1;
             self.last_outcomes.push("CORE_CHOSE_REST_NO_INQUIRY".into());
             return;
         }
-        let next=state.map(|s|s.next_seq).unwrap_or(0);
+        let next=if self.policy_version==6{self.continuity.periods.len() as u64}
+                 else{state.map(|s|s.next_seq).unwrap_or(0)};
         if next>=999 {
             self.last_outcomes.push("INQUIRY_SEQUENCE_LIMIT".into());
             return;
@@ -219,10 +231,13 @@ impl World {
             self.last_outcomes.push("NO_ENERGY_FOR_INQUIRY".into());
             return;
         }
-        self.inquiry=Some(Inquiry{expected_seq:next,stream:self.inquiry_stream.clone(),
-                                  opened_cycle:self.cycles});
+        self.inquiry=Some(Inquiry{expected_seq:next,
+            stream:if self.policy_version==6{None}else{self.inquiry_stream.clone()},
+            opened_cycle:self.cycles});
+        if self.policy_version==6{self.tested_cut=self.continuity.proposed_cut;}
         self.inquiries+=1;
-        self.last_outcomes.push(format!("CORE_REQUESTS_KP_CHANGE:seq={}:cycle={}",next,self.cycles));
+        self.last_outcomes.push(format!("CORE_REQUESTS_{}:seq={}:cycle={}",
+            if self.policy_version==6{"KP_EVIDENCE"}else{"KP_CHANGE"},next,self.cycles));
     }
     fn g5_response(&mut self,offer:&Offer,idx:usize) {
         let current=self.inquiry.clone();
@@ -280,10 +295,69 @@ impl World {
             "G5_CORE_LEARNED:{}:seq={}:changed={}:without_field_authority",
             offer.nonce,seq,result.changed_model));
     }
+    /// G6 keeps published claims separately from measured-period identity.
+    /// Even a conflicting source cannot silently overwrite past observations.
+    fn g6_response(&mut self, offer:&Offer,idx:usize){
+        if offer.channel=="kp_decline" {
+            self.g5_response(offer,idx);
+            return;
+        }
+        if offer.channel!="kp_level" || offer.source!="unverified" ||
+           offer.target!="spire_1" || self.inquiry.is_none() ||
+           self.nodes[idx].energy<1 {
+            self.nodes[idx].declines+=1;
+            self.last_outcomes.push("G6_REFUSE_UNSOLICITED_OR_UNPAID_SOURCE".into());
+            return;
+        }
+        let (snapshot,epoch)=match parse_r71_nonce(&offer.nonce){
+            Ok(x)=>x,Err(_)=>{
+                self.nodes[idx].declines+=1;
+                self.last_outcomes.push("G6_REFUSE_BAD_EPOCH_PROVENANCE".into());
+                return;
+            }
+        };
+        let mut proposed=self.continuity.clone();
+        let result=match proposed.observe(epoch,offer.amount,&snapshot){
+            Ok(x)=>x,Err(reason)=>{
+                self.nodes[idx].declines+=1;
+                self.last_outcomes.push(format!("G6_REFUSE_MEASUREMENT:{}",reason));
+                return;
+            }
+        };
+        let mut learner=self.learning.clone();
+        let new_experience=if let EvidenceOutcome::Next{changed_direction,..}=result {
+            let key="planetary_kp_direction";
+            let sequence=learner.streams.get(key).map(|s|s.next_seq).unwrap_or(0);
+            match learner.observe(key,sequence,changed_direction,"unverified"){
+                Ok(v)=>Some(v),Err(_)=>{
+                    self.nodes[idx].declines+=1;
+                    self.last_outcomes.push("G6_REFUSE_LEARNING_BUDGET".into());
+                    return;
+                }
+            }
+        } else {None};
+        // Commit atomically only after validating both the claim and learning.
+        self.continuity=proposed;
+        self.learning=learner;
+        self.inquiry_stream=Some("planetary_kp_direction".into());
+        self.inquiry=None;
+        self.next_inquiry_cycle=self.cycles+1;
+        let node=&mut self.nodes[idx];
+        node.energy-=1;node.senses+=1;node.accepts+=1;
+        node.last_difference=if new_experience.as_ref().map(|v|v.surprised)
+                                   .unwrap_or(false){1}else{0};
+        self.dissipated_energy+=1;
+        self.last_outcomes.push(format!("G6_CLAIM:{:?}:cut={:?}:no_field_authority",
+                                        result,self.continuity.proposed_cut));
+    }
     fn sensor_response(&mut self){
         let offers=std::mem::take(&mut self.pending);
         for offer in offers {
             let idx=self.nodes.iter().position(|n|n.label==offer.target).unwrap();
+            if self.policy_version==6{
+                self.g6_response(&offer,idx);
+                continue;
+            }
             if self.policy_version==5 {
                 self.g5_response(&offer,idx);
                 continue;
@@ -358,7 +432,7 @@ impl World {
     }
     fn advance(&mut self){
         match self.policy_version{
-            5=>{self.advance_v3();self.choose_inquiry();},
+            6|5=>{self.advance_v3();self.choose_inquiry();},
             4|3=>self.advance_v3(),
             2=>self.advance_v2(),
             _=>self.advance_v1(),
@@ -601,13 +675,22 @@ impl World {
                 self.learning.streams.len(),self.learning.corrections,self.learning.surprises);
             projection.insert_str(projection.len()-1,&extra);
         }
-        if self.policy_version==5 {
+        if self.policy_version>=5 {
             let inquiry=self.inquiry.as_ref();
             let extra=format!(",\"core_inquiry_active\":{},\"core_expected_kp_index\":{},\"core_inquiry_stream\":\"{}\",\"core_inquiry_opened_cycle\":{},\"core_inquiry_denials\":{},\"core_inquiry_rest\":{},\"core_inquiry_count\":{}",
               inquiry.is_some(),inquiry.map(|q|q.expected_seq+1).unwrap_or(0),
               inquiry.and_then(|q|q.stream.as_deref()).unwrap_or(""),
               inquiry.map(|q|q.opened_cycle).unwrap_or(0),
               self.inquiry_denials,self.silences,self.inquiries);
+            projection.insert_str(projection.len()-1,&extra);
+        }
+        if self.policy_version==6 {
+            let extra=format!(",\"r71_epochs\":{},\"r71_last_epoch\":{},\"r71_confirmed\":{},\"r71_contradictions\":{},\"r71_disputed_periods\":{},\"r71_candidate_cut_centi\":{},\"r71_cut_revisions\":{}",
+                 self.continuity.periods.len(),self.continuity.latest_epoch().unwrap_or(0),
+                 self.continuity.reconfirmed,self.continuity.contradictions,
+                 self.continuity.unresolved(),
+                 self.continuity.proposed_cut.map(|v|v.to_string()).unwrap_or("null".into()),
+                 self.continuity.revised_cuts);
             projection.insert_str(projection.len()-1,&extra);
         }
         projection
@@ -622,10 +705,11 @@ impl World {
                 self.region_resources,self.rest_events));
         }
         if self.policy_version>=4{s.push_str(&self.learning.summary());}
-        if self.policy_version==5 {
+        if self.policy_version>=5 {
             s.push_str(&format!("g5_inquiry={:?} requests={} denials={} rest={} next_cycle={}\n",
                  self.inquiry,self.inquiries,self.inquiry_denials,self.silences,self.next_inquiry_cycle));
         }
+        if self.policy_version==6{s.push_str(&self.continuity.summary());}
         for n in &self.nodes {
             s.push_str(&format!("{} id={} {} place={} energy={} coherence={} trust={} experiences={} accepted={} refused={}\n",
                 n.label,n.id,if n.mature{"mentor"}else{"learner"},
@@ -636,6 +720,65 @@ impl World {
     }
 }
 #[cfg(test)]mod tests{
+
+#[test]fn g6_carries_unverified_kp_over_new_publications_without_history_reset(){
+ let mut w=World::empty();
+ w.apply(&World::initial_record_v6(&[1,2,3,4])).unwrap();
+ let t=1_793_001_600u64-(1_793_001_600u64%10800);
+ let a="0123456789abcdef01234567";
+ let b="fedcba9876543210fedcba98";
+ for (i,val) in [167,100,133,200].iter().enumerate(){
+     w.apply("T").unwrap();
+     assert!(w.inquiry.is_some());
+     w.apply(&format!("O;unverified;spire_1;kp_level;{};r71_{}_{}",val,a,t+i as u64*10800)).unwrap();
+     w.apply("T").unwrap();
+ }
+ assert_eq!(w.continuity.periods.len(),4);
+ assert_eq!(w.learning.streams["planetary_kp_direction"].next_seq,3);
+ let prior=w.learning.clone();
+ w.apply("T").unwrap();
+ w.apply(&format!("O;unverified;spire_1;kp_level;200;r71_{}_{}",b,t+3*10800)).unwrap();
+ w.apply("T").unwrap();
+ assert_eq!(w.continuity.periods.len(),4);
+ assert_eq!(w.continuity.reconfirmed,1);
+ assert_eq!(w.learning,prior);
+ w.apply("T").unwrap();
+ w.apply(&format!("O;unverified;spire_1;kp_level;100;r71_{}_{}",b,t+4*10800)).unwrap();
+ w.apply("T").unwrap();
+ assert_eq!(w.continuity.periods.len(),5);
+ assert_eq!(w.learning.streams["planetary_kp_direction"].next_seq,4);
+ assert_eq!(w.external_field,0);
+}
+#[test]fn g6_preserves_disagreement_as_disagreement_not_overwrite(){
+ let mut w=World::empty();
+ w.apply(&World::initial_record_v6(&[1,2,3,4])).unwrap();
+ let t=1_793_001_600u64-(1_793_001_600u64%10800);
+ w.apply("T").unwrap();
+ w.apply(&format!("O;unverified;spire_1;kp_level;167;r71_0123456789abcdef01234567_{}",t)).unwrap();
+ w.apply("T").unwrap();
+ w.apply("T").unwrap();
+ w.apply(&format!("O;unverified;spire_1;kp_level;100;r71_fedcba9876543210fedcba98_{}",t)).unwrap();
+ w.apply("T").unwrap();
+ assert_eq!(w.continuity.periods[&t].first_centi_kp,167);
+ assert_eq!(w.continuity.contradictions,1);
+ assert_eq!(w.continuity.unresolved(),1);
+ assert!(w.learning.streams.is_empty());
+ assert_eq!(w.external_field,0);
+}
+#[test]fn g6_old_g5_rejects_new_channel_and_g6_requires_core_inquiry(){
+ let mut old=World::empty();
+ old.apply(&World::initial_record_v5(&[1,2,3,4])).unwrap();
+ old.apply("O;unverified;spire_1;kp_level;167;r71_0123456789abcdef01234567_1792972800").unwrap();
+ old.apply("T").unwrap();
+ assert_eq!(old.external_field,0);
+ assert_eq!(old.learning.streams.len(),0);
+ let mut w=World::empty();
+ w.apply(&World::initial_record_v6(&[1,2,3,4])).unwrap();
+ w.apply("O;unverified;spire_1;kp_level;167;r71_0123456789abcdef01234567_1792972800").unwrap();
+ w.apply("T").unwrap();
+ assert_eq!(w.continuity.periods.len(),0);
+}
+
 
 #[test]fn g5_request_is_core_owned_and_refusal_is_not_fake_observation(){
  let mut w=World::empty();
