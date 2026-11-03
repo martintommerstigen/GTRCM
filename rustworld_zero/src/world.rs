@@ -5,7 +5,7 @@ use crate::hash::hash;
 use crate::learning::LearningCore;
 use crate::continuity::{KpContinuity,EvidenceOutcome,parse_r71_nonce};
 use crate::discrimination::{InquiryMind,Purpose};
-use crate::analogy::{AnalogyLedger,AuditTarget,audit_capability,minimal_audit_upgrade_plan,pair_graph_consistent,pair_transfer,localize_single_bad_relation};
+use crate::analogy::{AnalogyLedger,AuditTarget,audit_capability,minimal_audit_upgrade_plan,pair_graph_consistent,pair_transfer,error_explanations_up_to_budget};
 use std::collections::{BTreeMap,BTreeSet};
 
 pub const REGIONS:[&str;6]=["ocean","shore","forest","mountain","river","marsh"];
@@ -87,6 +87,8 @@ pub struct World{
     pub analogy_pair_timeouts:u64,
     pub analogy_pair_conflicts:u64,
     pub analogy_localized_bad:Option<(String,String)>,
+    pub analogy_budget1_explanations:usize,
+    pub analogy_budget2_explanations:usize,
     pub next_analogy_cycle:u64,
     pub analogy_pair_complete:bool,
 }
@@ -102,6 +104,7 @@ impl World {
         analogy_pair_forbidden:BTreeMap::new(),analogy_pair_inquiry:None,
         analogy_pair_requests:0,analogy_pair_declines:0,analogy_pair_timeouts:0,
         analogy_pair_conflicts:0,analogy_localized_bad:None,
+        analogy_budget1_explanations:0,analogy_budget2_explanations:0,
         next_analogy_cycle:0,analogy_pair_complete:false}}
     pub fn initial_record(ids:&[u128;4])->String{
         format!("G;{};{};{};{}",ids[0],ids[1],ids[2],ids[3])
@@ -448,18 +451,26 @@ impl World {
             self.analogy_pair_complete=true;
             if target==AuditTarget::LocalizeOneBadRelation{
                 let relations=self.analogy_pair_edges.get(family).cloned().unwrap_or_default();
-                match localize_single_bad_relation(&labels,&relations){
-                    Ok(Some(edge))=>{
-                        self.analogy_localized_bad=Some(edge.clone());
-                        self.last_outcomes.push(format!(
-                            "G9_SINGLE_BAD_RELATION_CANDIDATE_UNDER_BUDGET_1:edge={}-{}:NOT_ABSOLUTE_BLAME",
-                            edge.0,edge.1));
+                match (
+                    error_explanations_up_to_budget(&labels,&relations,1),
+                    error_explanations_up_to_budget(&labels,&relations,2),
+                ){
+                    (Ok(b1),Ok(b2))=>{
+                        self.analogy_budget1_explanations=b1.len();
+                        self.analogy_budget2_explanations=b2.len();
+                        if b1.len()==1 && b1[0].len()==1{
+                            let edge=b1[0][0].clone();
+                            self.analogy_localized_bad=Some(edge.clone());
+                            self.last_outcomes.push(format!(
+                                "G9_SINGLE_BAD_RELATION_CANDIDATE_UNDER_BUDGET_1:edge={}-{}:budget1_explanations={}:budget2_explanations={}:NOT_ABSOLUTE_BLAME",
+                                edge.0,edge.1,b1.len(),b2.len()));
+                        }else{
+                            self.last_outcomes.push(format!(
+                                "G9_LOCALIZATION_UNRESOLVED:budget1_explanations={}:budget2_explanations={}",
+                                b1.len(),b2.len()));
+                        }
                     }
-                    Ok(None)=>{
-                        self.last_outcomes.push(
-                            "G9_LOCALIZATION_UNRESOLVED:TOPOLOGY_SUFFICIENT_BUT_SINGLE_BAD_MODEL_NOT_UNIQUE".into());
-                    }
-                    Err(reason)=>{
+                    (Err(reason),_)|(_,Err(reason))=>{
                         self.last_outcomes.push(format!("G9_LOCALIZATION_ERROR:{}",reason));
                     }
                 }
@@ -1085,9 +1096,10 @@ impl World {
             let edges=self.analogy_pair_edges.get("P").map(|m|m.len()).unwrap_or(0);
             let forbidden=self.analogy_pair_forbidden.get("P").map(|s|s.len()).unwrap_or(0);
             s.push_str(&format!(
-                "g9_pair_family=P edges={} forbidden={} requests={} declines={} timeouts={} conflicts={} localized_bad={:?} transfer={} detect={} localize={} complete={} active={:?} inferred_values_are_not_observations=true\n",
+                "g9_pair_family=P edges={} forbidden={} requests={} declines={} timeouts={} conflicts={} localized_bad={:?} budget1_explanations={} budget2_explanations={} transfer={} detect={} localize={} complete={} active={:?} inferred_values_are_not_observations=true\n",
                 edges,forbidden,self.analogy_pair_requests,self.analogy_pair_declines,
                 self.analogy_pair_timeouts,self.analogy_pair_conflicts,self.analogy_localized_bad,
+                self.analogy_budget1_explanations,self.analogy_budget2_explanations,
                 capability.as_ref().map(|c|c.can_transfer).unwrap_or(false),
                 capability.as_ref().map(|c|c.can_detect_any_single_bad_relation).unwrap_or(false),
                 capability.as_ref().map(|c|c.can_localize_any_single_bad_relation).unwrap_or(false),
