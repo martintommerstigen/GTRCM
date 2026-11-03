@@ -1,0 +1,21 @@
+{
+  "conflicts": 0,
+  "core_requests": 64,
+  "cut_revisions": 7,
+  "field": 0,
+  "generated_cut_centi": 250,
+  "learned_directions": 62,
+  "new_rows": 63,
+  "new_source_sha256": "51fa94a5ff6315482c31eb633057a7e1055aa1318e298b4fe49d8cf6a8b1f1ad",
+  "old_rows": 62,
+  "old_source_sha256": "cd980db7f5a5f9d038e1d49eca39afee860d91d4e8da35c18edb8eb40bb7cda1",
+  "overlap": 62,
+  "reconfirmed": 1,
+  "replay": "PASS event_replay=200 head=edb195fb5f03ad905933803880446260301430c5a20153bccc3ec1cace015706 learners=3",
+  "rest_ticks": 7,
+  "result": "R71_G6_CROSS_SNAPSHOT_PASS",
+  "source_not_relabelled_to_target_world": true,
+  "unchanged_overlap": 62,
+  "unique_periods": 63,
+  "world_journal_sha256": "5c455e3558fdd3b32762da79d064617fb88196a3ba5d2fa3f1390e9f3c011924"
+}
