@@ -17,7 +17,7 @@ Rogers viktige vending var:
 Men formuleringen
 
 [
-	ext{virksomhet}	o	ext{forskjell}	o	ext{individuasjon}
+\text{virksomhet}\to\text{forskjell}\to\text{individuasjon}
 ]
 
 er fortsatt farlig dersom den leses som en universell produksjonsrekkefølge med tre ferdige ontologiske bestanddeler.
@@ -25,7 +25,7 @@ er fortsatt farlig dersom den leses som en universell produksjonsrekkefølge med
 Den strengere formuleringen i denne linjen er:
 
 [
-oxed{	ext{dette er ikkedette}}
+\boxed{\text{dette er ikkedette}}
 ]
 
 Dette betyr **ikke**:
@@ -89,7 +89,7 @@ Dette er REP, ikke fundamentontologi.
 Velg en vilkårlig ikke-tom mengde (K), og lag en ny presentasjon med states
 
 [
-widetilde X=X	imes K.
+widetilde X=X\times K.
 ]
 
 Projeksjon:
@@ -123,9 +123,9 @@ der (kappa) kan være vilkårlig så lenge den ikke lekker tilbake til den opera
 Da følger ved induksjon over ethvert tillatt handlingsord (w):
 
 [
-	ext{output}_M(x,w)
+\text{output}_M(x,w)
 =
-	ext{output}_{widetilde M}((x,k),w)
+\text{output}_{widetilde M}((x,k),w)
 ]
 
 for alle (k).
@@ -177,7 +177,7 @@ og tre forskjellige skjulte copy-dynamikker:
 Totalt:
 
 [
-64	imes8	imes3=1536
+64\times8\times3=1536
 ]
 
 atferdsbevarende blow-up-presentasjoner.
@@ -219,7 +219,7 @@ Bare handlingene hold/toggle påvirker synlig bit; skjult (k) gjør ingen forskj
 Operative klasser:
 
 [
-8	ext{ labels}	o2	ext{ classes}.
+8\text{ labels}\to2\text{ classes}.
 ]
 
 ### Repertoar Q1
@@ -229,7 +229,7 @@ En tilgjengelig relasjon gjør laveste bit i (k) virksom.
 Da:
 
 [
-2	o4.
+2\to4.
 ]
 
 ### Repertoar Q2
@@ -239,13 +239,13 @@ En ytterligere relasjon gjør også høyeste bit virksom.
 Da:
 
 [
-4	o8.
+4\to8.
 ]
 
 Eksakt resultat:
 
 [
-oxed{2	o4	o8}
+\boxed{2\to4\to8}
 ]
 
 på **samme representerte carrier-sett**.
@@ -271,10 +271,10 @@ Ingen valgt kontaktflate kan inferere at dens operative quotient er naturens end
 Symbolsk:
 
 [
-	ext{samme tilgjengelige konsekvenser}
+\text{samme tilgjengelige konsekvenser}
 
 Rightarrow
-	ext{samme skjulte carrier-cardinalitet}.
+\text{samme skjulte carrier-cardinalitet}.
 ]
 
 ### IKKE vist
@@ -304,7 +304,7 @@ Dette er en REP-operasjonalisering av Rogers antibygging.
 Uttrykket
 
 [
-	ext{dette er ikkedette}
+\text{dette er ikkedette}
 ]
 
 er lokalt formen til ett skille.
@@ -316,7 +316,7 @@ Flere overlappende virksomt relevante skiller kan produsere vilkårlig mange ope
 G20s enkle eksempel gjør nettopp:
 
 [
-2	o4	o8.
+2\to4\to8.
 ]
 
 «Ikke-dette» er den andre siden av **det aktuelle skillet**, ikke navnet på én universell type materie.
@@ -469,8 +469,8 @@ G20 sier bare hva vi ikke lenger har lov til å få gratis i utledningen.
 Den mest presise formuleringen jeg kan forsvare nå er:
 
 [
-oxed{
-	ext{Fysisk individuasjon begynner ikke med et carrier.
+\boxed{
+\text{Fysisk individuasjon begynner ikke med et carrier.
 Den begynner når en mulig sammenblanding ikke lenger er konsekvensfri.}
 }
 ]
@@ -482,7 +482,7 @@ De er navn på de sidene som **blir operative som forskjellige** fordi substitus
 Og fordi en hvilken som helst operativ quotient kan ha vilkårlig atferdsekvivalent skjult refinement, kan ingen slik quotient uten videre erklæres:
 
 [
-	ext{naturens minste nivå}.
+\text{naturens minste nivå}.
 ]
 
 ## 15. Neste spørsmål
