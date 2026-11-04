@@ -58,7 +58,7 @@ def audit_qubit():
     assert simp(p0+p1-1)==0 and simp(s.diff(p0,ph))==0
     # In X basis the phase becomes detectable when the comparator exists.
     X_plus=s.Matrix([1,1])/s.sqrt(2)
-    px=simp(inner(X_plus,psi)*s.conjugate(inner(X_plus,psi)))
+    px=simp(s.expand_complex(inner(X_plus,psi)*s.conjugate(inner(X_plus,psi))))
     assert simp(px-(1+s.sin(th)*s.cos(ph))/2)==0
     val={th:s.pi/2,ph:s.pi/3}
     p=simp(px.subs(val))
