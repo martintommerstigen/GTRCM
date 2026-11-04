@@ -162,7 +162,7 @@ En SPE­SIELL forberedelse av bare de 12 økende Eik-verdenene gir 12/12 økning
 
 Operativ influens kan definere en RELATIV årsaksorden etter at faktiske påvirkningsveier er realisert. For a og b: a kan påvirke b bare dersom et fysisk tilgjengelig alternativ ved a kan gjøre forskjell for en senere mulig respons ved b. En påvirkningssyklus er ikke automatisk en logisk paradoksal tidsløkke; den kan individuere en gjensidig koblet organisering på passende skala.
 
-**ROM/LORENTZ:** Hvis et regime HAR opparbeidet en framtid/fortid-skillelig, glatt Lorentzsk manifold av dimensjon d>2, bestemmer kausal orden konformmetrikken [g]. Med uavhengig, fysikkbegrundet volumform får man den gjenværende konformfaktoren (HKMM/Malament-broen; [Living Reviews](https://doi.org/10.1007/s41114-019-0023-1)). MEN verken glatthet, Lorentz-signatur, d=4 eller volumkilden er utledet fra GTRCMs P0/P1a.
+**ROM/LORENTZ:** Hvis et regime HAR opparbeidet en framtid/fortid-skillelig, glatt Lorentzsk manifold av dimensjon d>2, bestemmer kausal orden konformmetrikken [g]. Med uavhengig, fysisk begrunnet volumform får man den gjenværende konformfaktoren (HKMM/Malament-broen; [Living Reviews](https://doi.org/10.1007/s41114-019-0023-1)). MEN verken glatthet, Lorentz-signatur, d=4 eller volumkilden er utledet fra GTRCMs P0/P1a.
 
 **DIMENSJON:** Hvis man allerede ANTAR en Weyl-invariant kvadratisk kinetikk for en k-form, er skalaeksponenten \(\Omega^{d-2k}\), altså \(d=2k\). R48: k=1→d2, k=2→d4, k=3→d6, osv. Å hevde at dette «beviser fire dimensjoner» krever at teorien først genererer k=2 fra fysisk virksom relasjonering. Dette står fortsatt OPEN.
 
@@ -236,6 +236,8 @@ En oppdagelse som virkelig fortjener GEN-status vil forankre en ny lov uten å i
 
 På Greg PASS: R47/R48/R49 alle; offisiell Eik R39 fra commit `8dfaf63484` kjørt selvstendig PASS; Eik R39 `step(s)` identisk med R47s `mask=10` for samtlige **256** fulltilstander.
 
+**Råresultatene er også bevart som hele JSON-filer:** `research/roger/results/roger_r47_individuation_event_selection_no_go_2026_11_04_result.json`, `research/roger/results/roger_r48_action_quantum_dimension_bridge_audit_2026_11_04_result.json`, og `research/roger/results/roger_r49_reversible_individuation_entropy_arrow_2026_11_04_result.json`. Dette er deterministiske resultater fra Greg, ikke data fra naturens uavhengige apparater.
+
 **Uavhengig Wolfram:**
 - R47: \(\{256,24,35,8,\{8,\dots,15\},8,29,\mathrm{True},\{0,2,0,4\},\{0,0,3,4\}\}\).
 - R48: \(\mathrm{CHSH}\in\{-2,+2\}\), same aktivitetstabell, eksakt \(I_3=0\), \(I_2=(1,-1/2,-7/60)\), Weyl \((2,4,6,8,10)\).
@@ -249,6 +251,6 @@ På Greg PASS: R47/R48/R49 alle; offisiell Eik R39 fra commit `8dfaf63484` kjør
 
 > Virksom relasjonering kan i et gitt fysisk regime realisere forskjellige individuasjoner som operatorisk skillbare konsekvensforløp; deres tilsynelatende «ting», «klokker», «rom» og «minner» er skala- og kontaktflategyldige strukturer. En slik organisering kan oppstå eller opphøre uten ny ontisk substans. Men et virkelig fysikksystem krever en konkret, fysisk aktualisert lov som bestemmer hvilke tillatte hendelsesrelasjoner som faktisk realiseres, samt hvilke framtidige forskjeller som er målbare.
 
-R47 er en KLOKKEREN, REVERSIBEL og ANONYM motprøve: Det finnes åtte forskjellige, fysisk prøve-skillelige lover med nøyaktig samme kvalitative individuasjonsfødsel. R48 avviser at tilfeldig scalar action/klassisk reversibilitet/felles Weyl-status automatisk leverer kvantegravitasjon. R49 avviser at synlig individuasjonsfødsel automatisk gir tidsretning.
+R47 er en KLASSISK, REVERSIBEL og ANONYM motprøve: Det finnes åtte forskjellige, fysisk prøve-skillelige lover med nøyaktig samme kvalitative individuasjonsfødsel. R48 avviser at tilfeldig scalar action/klassisk reversibilitet/felles Weyl-status automatisk leverer kvantegravitasjon. R49 avviser at synlig individuasjonsfødsel automatisk gir tidsretning.
 
 **Den FULLSTENDIGE GTRCM-FYSIKKEN ER DERFOR IKKE FERDIG.** Å hevde det nå ville direkte krenke P9 og GTRCMs egen metode. Det som er nytt, er en presis kildebevarende innsnevring av hva en full fysikk må forklare — og konkrete eksakte lover, probekrav og moteksempler som neste utledning kan bli tvunget til å respektere.
