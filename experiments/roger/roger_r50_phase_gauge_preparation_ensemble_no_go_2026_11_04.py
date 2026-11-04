@@ -90,6 +90,11 @@ def direct():
     assert purity_z==sp.Rational(1,2)
     assert purity_tilt>purity_z
 
+    # Direct nonlinearity witness: scalar homogeneity already fails.
+    # A physical state-amplitude transformation cannot be inferred to be
+    # real-linear from norm preservation or phase symmetry.
+    assert not equal(F(2*e0),2*F(e0))
+
     # Explicit projective phase equivariance on 2 components, for phases
     # 1,-1,i,-i; analytic p depends only on |z|² => arbitrary phase.
     samples=(e0,e1,plus,minus,M([1/sqrt(2),I/sqrt(2)]))
