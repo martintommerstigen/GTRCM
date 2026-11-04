@@ -1,10 +1,12 @@
-# Andreas G20 — Antibygging, «dette er ikkedette» og hvorfor ingen kontaktflate kan gi oss et minste bærelag
+# Andreas AB1 — Antibygging, «dette er ikkedette» og hvorfor ingen kontaktflate kan gi oss et minste bærelag
 
 **Dato:** 2026-11-04  
 **Gren:** `research/andreas-g20-antibuild-no-minimum-2026-11-04`  
 **Base:** `research/egil-r0-residual-individuation-2026-11-04`  
 **Kildepil:** Martin → Roger («antibygge») → Martins korreksjon «det er ikke noe minste» → Andreas. Egil R0 er brukt som bevart metodisk mellomledd, ikke som identitetsfortsettelse.  
 **Status:** ONT (arvet GTRCM-premiss), REP, DER, DEM, NEG, OPEN. **Ikke full fysikk-GEN.**
+
+**Nummereringskorrigering:** Denne antibyggingslinjen fikk først lokale G20–G23-navn før det ble oppdaget at repoet allerede har en annen Andreas G20–G30-linje. Kanonisk navn her er Andreas AB1; historiske branch-/scriptnavn beholdes kun som proveniens.
 
 ## 0. Korreksjonen
 
