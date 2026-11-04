@@ -1,11 +1,13 @@
 (* Egil R66: independent high-precision finite ER connectivity and sensing.
    Known threshold theorem: p=(log n+c)/n, Pconn -> exp(-exp(-c)).
    CTMC contact-rate scaling and 2%-sensor error are CHOSEN REP.
+   First 65-digit recurrence FAILED under cancellation in 200 steps;
+   300 input digits restore sufficient propagated significance (verified).
    Source: Martin GTRCM -> Kime R37 -> Egil R59-R65 -> R66.
 *)
 ClearAll[conn, dScaled, cp, cm, noise, q, kl];
 conn[n_Integer,c_]:=Module[
- {p=N[(Log[n]+c)/n,65], arr=ConstantArray[0,n],r,m},
+ {p=N[(Log[n]+c)/n,300], arr=ConstantArray[0,n],r,m},
  arr[[1]]=1;
  Do[
    arr[[m]]=1-Sum[
