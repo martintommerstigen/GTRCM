@@ -1,9 +1,11 @@
-# Andreas G21 — «Dette er ikkedette» som tap av operativ utbyttbarhet
+# Andreas AB2 — «Dette er ikkedette» som tap av operativ utbyttbarhet
 
 **Dato:** 2026-11-04  
 **Gren:** `research/andreas-g21-antibuild-interchangeability-2026-11-04`  
 **Forelder:** Andreas G20.  
 **Status:** REP / DER / DEM / NEG. Ikke fysisk gauge-GEN og ikke full ontologi.
+
+**Nummereringskorrigering:** Denne antibyggingslinjen fikk først lokale G20–G23-navn før det ble oppdaget at repoet allerede har en annen Andreas G20–G30-linje. Kanonisk navn her er Andreas AB2; historiske branch-/scriptnavn beholdes kun som proveniens.
 
 ## 1. Hvorfor G20 ikke var ferdig
 
