@@ -8,13 +8,13 @@
 ## 0. Den korte setningen
 
 [
-oxed{	ext{Dette er ikkedette.}}
+\boxed{\text{Dette er ikkedette.}}
 ]
 
 Denne setningen må ikke gjøres om til fire skjulte LEGO-klosser:
 
 [
-	ext{virksomhet}	o	ext{forskjell}	o	ext{individuasjon}	o	ext{ting}.
+\text{virksomhet}\to\text{forskjell}\to\text{individuasjon}\to\text{ting}.
 ]
 
 En slik pil kan være pedagogisk, men som grunnontologi smugler den lett inn:
@@ -57,7 +57,7 @@ Msim_Q M'.
 Da kan en størrelse eller påstand (F) bare være fysisk identifisert **ved denne kontaktflaten** dersom
 
 [
-oxed{
+\boxed{
 Msim_Q M'
 Longrightarrow
 F(M)=F(M').
@@ -80,7 +80,7 @@ Dette er ikke en ny generell matematisk sats. Det er GTRCMs metodiske bruk av be
 AB1 konstruerer for enhver valgt deterministisk input/output-modell (M) en blow-up:
 
 [
-widetilde X=X	imes K
+widetilde X=X\times K
 ]
 
 med vilkårlig skjult multiplicity (K).
@@ -106,7 +106,7 @@ Alle:
 ble kontrollert.
 
 [
-64	imes8	imes3=1536
+64\times8\times3=1536
 ]
 
 blow-ups.
@@ -122,10 +122,10 @@ Ingen blow-up skapte én ny operativ individuasjon.
 ### Følge
 
 [
-	ext{samme tilgjengelige fysikk}
+\text{samme tilgjengelige fysikk}
 
 Rightarrow
-	ext{samme skjulte carrier-cardinalitet}.
+\text{samme skjulte carrier-cardinalitet}.
 ]
 
 Derfor kan et effektivt regime aldri bare fordi det er lukket konkludere:
@@ -164,10 +164,10 @@ Altså når minst én tilgjengelig videreføring gjør substitusjonen konsekvens
 Dette gir:
 
 [
-oxed{
-	ext{operativ grense}
+\boxed{
+\text{operativ grense}
 =
-	ext{tap av konsekvensbevarende substituerbarhet}.
+\text{tap av konsekvensbevarende substituerbarhet}.
 }
 ]
 
@@ -178,13 +178,13 @@ Samme åtte representerte labels får gradvis flere virksomme skillekanaler.
 Operative klasser:
 
 [
-2	o4	o8.
+2\to4\to8.
 ]
 
 Innen-klasse-permutasjoner som fortsatt er konsekvensløse:
 
 [
-576	o16	o1.
+576\to16\to1.
 ]
 
 Korteste witness:
@@ -213,7 +213,7 @@ x_i'=f(x_i,k_i).
 Alle (2^8=256) regler ble testet for full (S_4)-ekvivarians.
 
 [
-256	imes16	imes24
+256\times16\times24
 =
 98,304
 ]
@@ -241,7 +241,7 @@ Rollene følger alle 24 labelpermutasjoner.
 Dermed kan:
 
 [
-	ext{carrier}
+\text{carrier}
 ]
 
 være en **historisk/relasjonell rolle**, ikke en fundamental type ting.
@@ -251,7 +251,7 @@ være en **historisk/relasjonell rolle**, ikke en fundamental type ting.
 Samme 256 anonyme regler og alle one-difference startpar:
 
 [
-256	imes16	imes4=16,384.
+256\times16\times4=16,384.
 ]
 
 Følg paret til forskjellen enten utslettes eller går inn i recurrent struktur.
@@ -279,17 +279,17 @@ leftrightarrow
 Dermed må vi holde fra hverandre:
 
 [
-oxed{
-	ext{individuasjon}
+\boxed{
+\text{individuasjon}
 
 eq
-	ext{carrier}
+\text{carrier}
 
 eq
-	ext{persistens}
+\text{persistens}
 
 eq
-	ext{thing-lignende closure}.
+\text{thing-lignende closure}.
 }
 ]
 
@@ -370,10 +370,10 @@ Ingen ny matematisk prioritet hevdes.
 Den sterkeste formuleringen jeg kan forsvare etter repetisjonene er:
 
 [
-oxed{
-	ext{Dette er ikkedette}
+\boxed{
+\text{Dette er ikkedette}
 ;Longleftrightarrow;
-	ext{det finnes en virksom sammenheng der substitusjonen ikke bevarer konsekvensen}.
+\text{det finnes en virksom sammenheng der substitusjonen ikke bevarer konsekvensen}.
 }
 ]
 
@@ -403,10 +403,10 @@ Hvis en framtidig distinguisher allerede er fysisk tilgjengelig, kan to historie
 Men:
 
 [
-	ext{mulig skille}
+\text{mulig skille}
 
 eq
-	ext{realisert JA}.
+\text{realisert JA}.
 ]
 
 AB2s (x
@@ -431,8 +431,8 @@ Egil R3 lærer en nyttig probeprotokoll, men handlingenes mulighet, reset og kom
 Derfor er den dypeste åpne pilen fortsatt:
 
 [
-oxed{
-	ext{Hvordan blir selve retten/muligheten til å skille virksom?}
+\boxed{
+\text{Hvordan blir selve retten/muligheten til å skille virksom?}
 }
 ]
 
