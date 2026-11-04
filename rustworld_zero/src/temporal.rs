@@ -6,7 +6,9 @@
 //!
 //! For node drift d_i = z_i^(0) XOR z_i^(1), a temporal pair report is
 //!
-//!     q_ij = d_i XOR d_j.
+//! ```text
+//! q_ij = d_i XOR d_j
+//! ```
 //!
 //! Thus a connected, consistent no-error audit graph determines the complete
 //! change of all pair relations up to one global node-flip gauge.
