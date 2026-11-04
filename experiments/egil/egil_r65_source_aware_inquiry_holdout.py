@@ -110,12 +110,22 @@ def test_permutation(held_old,held_new,rng,repeats=399):
         exceeds+=js_bits(a,b)>=observed
     return observed,(exceeds+1)/(repeats+1),exceeds
 
-def audit_null(rng):
-    # No changed source law: two independently prepared epochs same sign.
-    aa=event_stream(1,TRAIN,rng,"null_old")
-    bb=event_stream(1,TRAIN,rng,"null_new")
-    scores={key:js_bits(counts(key,aa),counts(key,bb)) for key in repertoire()}
-    return max(scores.values()),sorted(scores.items(),key=lambda t:-t[1])[0]
+def audit_null(rng,cost):
+    # Control: NO actual law change, and the same freedom to select a probe.
+    # Selection uses only training; independent holdout tests abstention.
+    aa=event_stream(1,TRAIN,rng,"null_train_old")
+    bb=event_stream(1,TRAIN,rng,"null_train_new")
+    ah=event_stream(1,HOLDOUT,rng,"null_holdout_old")
+    bh=event_stream(1,HOLDOUT,rng,"null_holdout_new")
+    scores={key:js_bits(counts(key,aa),counts(key,bb))-cost[key]
+            for key in repertoire()}
+    chosen=max(scores,key=scores.get)
+    if scores[chosen]<=0:
+        return chosen,scores[chosen],0.,1.,"ABSTAIN BEFORE HOLDOUT"
+    held, p, _ = test_permutation(counts(chosen,ah),counts(chosen,bh),rng)
+    # Fixed p<=.01 test on a separate holdout from model selection.
+    decision="FALSE POSITIVE" if p<=.01 else "ABSTAIN AFTER HOLDOUT"
+    return chosen,scores[chosen],held,p,decision
 
 def main():
     rng=Random(SEED)
@@ -155,10 +165,13 @@ def main():
         if name!=winner:
             tr=js_bits(counts(name,oldtrain),counts(name,newtrain))
             assert tr<.0008,(name,tr)
-    worstnull,nullname=audit_null(rng)
-    print(f"NULL no actual law change: max training JS={worstnull:.8f} "
-          f"from {nullname[0]} (do NOT promote this to change)")
-    assert worstnull<.0008
+    nullname,nulltrain,nullheld,nullp,nulldecision=audit_null(rng,cost)
+    print(f"NULL no law change: selected={nullname}, train adjusted "
+          f"JS={nulltrain:.8f}, heldout JS={nullheld:.8f}, "
+          f"p={nullp:.5f}, decision={nulldecision}")
+    assert nulldecision.startswith("ABSTAIN"), (
+        "False positive occurred in this seeded negative control; report it"
+    )
     print("NEG: the meaningful comparison had to be AVAILABLE as a "
           "predefined contact, and an old/new baseline had to be supplied.")
     print("NEG: exploration policy, cost, physical effects and candidate "
