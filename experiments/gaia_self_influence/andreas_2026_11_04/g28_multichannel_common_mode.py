@@ -26,7 +26,7 @@ Results investigated
 
 3. With m independently sampled exact-two error patterns, the probability that
    all channels alias to the same wrong K4 one-error candidate is
-      6 * (2/15)^m
+      4 * (3/15)^m
    under the explicit IID-uniform process prior.
    This is a statistical prior-dependent gain, not a deterministic theorem.
 
@@ -168,8 +168,12 @@ def two_bad_channels_check() -> dict:
                     different_or_contradictory += 1
 
     assert checked == 8 * 15 * 15 == 1800
-    assert same_wrong_unique == 8 * 24 == 192
-    assert all(per_q_same[q] == 24 for q in CUTS)
+    # Exact enumeration: for each true q, the 12 aliasing two-error patterns
+    # collapse onto four wrong one-error candidates, three patterns per wrong
+    # candidate. Two channels therefore agree falsely in 4 * 3^2 = 36
+    # ordered error-pairs per q.
+    assert same_wrong_unique == 8 * 36 == 288
+    assert all(per_q_same[q] == 36 for q in CUTS)
     assert different_or_contradictory == checked - same_wrong_unique
     assert both_contradiction == 8 * 9 == 72
 
@@ -185,12 +189,14 @@ def two_bad_channels_check() -> dict:
 def iid_uniform_alias_probability() -> dict:
     table = {}
     for channels in range(1, 7):
-        p = 6 * Fraction(2, 15) ** channels
+        # Per true q there are four wrong alias candidates, each reached by
+        # three of the 15 exact-two error patterns.
+        p = 4 * Fraction(3, 15) ** channels
         table[channels] = p
 
     assert table[1] == Fraction(4, 5)
-    assert table[2] == Fraction(8, 75)
-    assert table[3] == Fraction(16, 1125)
+    assert table[2] == Fraction(4, 25)
+    assert table[3] == Fraction(4, 125)
 
     return table
 
