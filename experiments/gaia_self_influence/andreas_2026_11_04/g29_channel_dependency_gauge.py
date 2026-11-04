@@ -280,7 +280,9 @@ def three_channel_examples() -> dict:
     # Three components each affect a different single channel.
     single_channel_columns = (0b001, 0b010, 0b100)
     d = quotient_fault_distance(single_channel_columns, channels)
-    assert d == INF
+    # Each single component is distinct and localizable, but all three faults
+    # together XOR to 111, which is gauge-equivalent to a physical q flip.
+    assert d == 3
     assert actual_detect_all(single_channel_columns, channels, 1)
     assert actual_correct_all(single_channel_columns, channels, 1)
 
@@ -303,7 +305,8 @@ def three_channel_examples() -> dict:
             "columns": single_channel_columns,
             "one_fault_detect": True,
             "one_fault_localize": True,
-            "quotient_distance": "infinite",
+            "quotient_distance": 3,
+            "three_simultaneous_faults_become_global_gauge": True,
         },
         "complement_pair": {
             "columns": complement_pair,
