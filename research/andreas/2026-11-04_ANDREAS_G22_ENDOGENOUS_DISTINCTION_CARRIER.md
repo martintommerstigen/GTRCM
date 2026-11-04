@@ -1,229 +1,91 @@
-# Andreas AB3 — Endogen rolle som bærer av et skille under anonym dynamikk
+# Andreas AB3 — Endogen rolle som bærer av et skille
 
-**Dato:** 2026-11-04  
-**Gren:** `research/andreas-g22-endogenous-distinction-carrier-2026-11-04`  
-**Forelder:** Andreas G21.  
-**Status:** REP / DER / DEM / NEG. Ikke instrument-GEN, ikke naturens mikroregel.
+Dato: 2026-11-04  
+Kanonisk navn: AB3. Historisk branch/script-navn inneholder G22 kun som proveniens.  
+Forelder: AB2.  
+Status: REP / DER / DEM / NEG.
 
-**Nummereringskorrigering:** Denne antibyggingslinjen fikk først lokale G20–G23-navn før det ble oppdaget at repoet allerede har en annen Andreas G20–G30-linje. Kanonisk navn her er Andreas AB3; historiske branch-/scriptnavn beholdes kun som proveniens.
+## Spørsmål
 
-## 1. Spørsmålet
+Kan rollen «bærer av et skille» oppstå fra virkningen uten at en bestemt node på forhånd kalles sensor, mediator eller target?
 
-G21 lot analytikeren installere et probe-repertoar.
+## Uniform modell
 
-Neste spørsmål var derfor svakere og mer konkret enn «skap instrumentet fra ingenting»:
+Fire binære representerte posisjoner følger samme totalistiske regel:
 
-> Kan rollen **bærer av en forskjell** oppstå fra samme dynamikk uten at en bestemt representert node på forhånd kalles sensor, mediator eller mål?
+next_i = f(current_i, antall 1-er blant de tre andre).
 
-## 2. Uniform representasjon
+Det finnes 2⁸ = 256 regler.
 
-Fire representerte binære posisjoner brukes som bokføring.
+Ingen node-ID finnes i regelen.
 
-Alle følger **samme** totalistiske lokale regel:
+## Rolle bestemmes etter konsekvens
 
-[
-x_i' = f(x_i,k_i),
-]
-
-der (k_i) er antall 1-verdier blant de tre andre representerte posisjonene.
-
-Ingen node-ID forekommer i regelen.
-
-Det finnes åtte mulige lokale inputtilfeller:
-
-[
-(x_i,k_i)in{0,1}\times{0,1,2,3},
-]
-
-og dermed:
-
-[
-2^8=256
-]
-
-mulige binære totalistiske regler.
-
-## 3. Roller bestemmes etter virkningen
-
-Vi sammenligner to aktuelle representasjoner som avviker i nøyaktig én koordinat.
-
-Den koordinaten kalles **source** bare etter at paret er valgt.
+Vi sammenligner to current configurations som avviker i nøyaktig én koordinat.
 
 Et strengt relay-witness krever:
+1. forskjellen ligger først bare ved source s;
+2. etter én update ligger forskjellen bare ved mediator m, med m ≠ s;
+3. source er da lik på begge sider;
+4. etter neste update oppstår forskjell ved minst én tredje koordinat.
 
-1. ved (t_0): forskjell på nøyaktig én koordinat (s);
-2. etter én uniform oppdatering: forskjell på nøyaktig én koordinat (m
-eq s);
-3. ved dette tidspunktet er source-koordinaten igjen lik i de to forløpene;
-4. etter neste oppdatering finnes minst én forskjell på en tredje koordinat (t
-otin{s,m}).
+Rollen «source / mediator / downstream» er altså inferert etter virkningen.
 
-Da har skillet blitt båret av en annen representert del før det gjør forskjell videre.
+## S4-kontroll
 
-Ingen av rollene er primitive typer i overgangsregelen.
+Alle:
+256 regler × 16 states × 24 labelpermutasjoner = 98 304.
 
-## 4. S4-anonymitet
+98 304 / 98 304 PASS.
 
-Alle 256 totalistiske regler ble kontrollert mot alle:
+F(state) permuterer nøyaktig med labels.
 
-- 16 firebits-konfigurasjoner;
-- 24 permutasjoner av de fire labels.
+## Uttømmende relay-resultat
 
-Totalt:
+- 768 strenge relay-witnesses;
+- fordelt på 28 av 256 regler;
+- 576 witnesses i 20 regler der mediatorforskjellen selv har flyttet videre ved neste update.
 
-[
-256\times16\times24=98,304
-]
+Alle witnesses transformeres korrekt under alle 24 labelpermutasjoner.
 
-ekvivarianskontroller.
+## Kanonisk witness
 
-**98 304 / 98 304 PASS.**
+Rule bits:
+(0,0,1,0,0,1,1,0)
 
-For hver regel:
+A0=(0,0,1,1)
+B0=(1,0,1,1)
+Forskjell bare ved label 0.
 
-[
-F(pi x)=pi F(x).
-]
+Etter én update:
+A1=(1,1,1,1)
+B1=(1,0,1,1)
+Forskjell bare ved label 1.
 
-Dermed kan ingen bestemt label være skjult privilegert av selve regelen.
+Etter neste:
+A2=(0,0,0,0)
+B2=(1,0,1,1)
+Label 1 er lik igjen; forskjellen har flyttet videre til blant annet labels 2 og 3.
 
-## 5. Uttømmende relay-resultat
+## Negativ kontroll
 
-Over alle 256 regler, alle 16 aktuelle konfigurasjoner og alle fire one-bit alternativer:
+En hardkodet regel der node 1 kopierer node 0 feiler permutasjonstesten.
 
-- **768** strenge relay-witnesses;
-- fordelt på **28** av 256 regler.
+Det demonstrerer forskjellen mellom:
+- en rolle som følger virksomhetsmønsteret;
+- en rolle analytikeren har gjemt i labelen.
 
-I **576** av witnessene er mediator-koordinaten selv ikke lenger forskjellig ved neste steg; skillet er da flyttet videre fra mediatorrollen.
+## Grense
 
-Disse 576 forekommer i **20** regler.
-
-For hvert funnet witness ble alle 24 label-permutasjoner kontrollert.
-
-Source-, mediator- og downstream-rollene flyttet seg nøyaktig med permutasjonen.
-
-## 6. Kanonisk witness
-
-En funnet uniform regel har bit-tabell:
-
-[
-(0,0,1,0,0,1,1,0).
-]
-
-Aktuelle representasjoner:
-
-[
-A_0=(0,0,1,1),
-]
-
-[
-B_0=(1,0,1,1).
-]
-
-Forskjellen ligger først bare ved label 0.
-
-Etter én virkning:
-
-[
-A_1=(1,1,1,1),
-]
-
-[
-B_1=(1,0,1,1).
-]
-
-Nå er label 0 lik på begge sider.
-
-**Kun label 1 bærer skillet.**
-
-Etter neste virkning:
-
-[
-A_2=(0,0,0,0),
-]
-
-[
-B_2=(1,0,1,1).
-]
-
-Label 1 er igjen lik.
-
-Forskjellen har konsekvens ved blant annet labels 2 og 3.
-
-Rollen:
-
-[
-\text{source}\to\text{carrier}\to\text{downstream}
-]
-
-er derfor en historieegenskap, ikke en nodeart.
-
-## 7. Negativ kontroll
-
-En separat regel lot representert node 1 eksplisitt kopiere node 0.
-
-Denne regelen **feilet** permutasjonstesten.
-
-Det er nettopp den typen skjult LEGO G22 skal avsløre:
-
-> En modell kan se ut som om et instrument «oppstår» når analytikeren egentlig har kodet sensorrollen inn i labelen.
-
-G22 teller bare relaywitness fra de uniforme, S4-ekvivalente reglene.
-
-## 8. Hva som faktisk er utledet
-
-I valgt REP er følgende mulig:
-
-> En fysisk-lignende rolle som «den delen som akkurat nå bærer en forskjell videre» trenger ikke være identisk med et permanent, forhåndsnavngitt objekt.
-
-Det passer direkte med antibyggingen.
-
-«Bæreren» er den representerte delen som **i denne historien** har den nødvendige operative konsekvensen.
-
-Ved en annen permutasjon eller historie kan en annen label ha samme rolle.
-
-## 9. Hva som IKKE er utledet
-
-G22 har fortsatt store gratis premisser:
-
+AB3 har fortsatt:
 - fire representerte posisjoner;
 - binære verdier;
-- synkron oppdatering;
-- et valgt totalistisk regelformat;
-- analytikerens evne til å sammenligne to alternative aktuelle konfigurasjoner;
-- en ekstern modellindeks (t_0,t_1,t_2).
+- synkron update;
+- totalistisk regelfamilie;
+- analytikerens kontrafaktiske par.
 
-Derfor har G22 **ikke generert et fysisk instrument**.
+Det genererer ikke et fysisk instrument fra pre-differensiert virkelighet.
 
-Det har bare fjernet ett premiss:
+Det viser bare at carrier-/mediatorrollen ikke trenger å være en fundamental nodetype.
 
-[
-\text{instrumentrolle}
-
-eq
-\text{fast nodetype}.
-]
-
-## 10. GTRCM-lesning
-
-«Noe blir noe når det er noe for noe» kan i denne REP-en leses slik:
-
-En representert del blir individuert som **carrier** når skillet den bærer er nødvendig for en forskjellig videre konsekvens.
-
-Det er ikke carrierens navn eller stoff som gir rollen.
-
-Det er den aktuelle virksomheten.
-
-## 11. Neste spørsmål
-
-Rogers poeng om ikke-persistens følger nå naturlig.
-
-Hvis en carrierrolle kan flytte eller opphøre, må vi skille:
-
-- at en individuasjon **var virksom**;
-- at den **vedvarer**;
-- at den vedvarende forskjellen danner en gjenbrukbar thing-lignende organisering.
-
-G23 tester akkurat dette uttømmende.
-
-**Bevar pilene.**
+Bevar pilene.
