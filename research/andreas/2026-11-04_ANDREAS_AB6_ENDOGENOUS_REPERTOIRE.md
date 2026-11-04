@@ -1,361 +1,136 @@
 # Andreas AB6 — Endogent hendelsesrepertoar uten separat access-bit
 
-**Dato:** 2026-11-04  
-**Gren:** `research/andreas-ab6-endogenous-repertoire-2026-11-04`  
-**Forelder:** Andreas AB5.  
-**Status:** REP / DER / DEM / NEG / OPEN. **Ikke naturens JA-selektor.**
+Dato: 2026-11-04  
+Forelder: AB5.  
+Status: REP / DER / DEM / NEG / OPEN.
 
-## 1. Fra AB5 til AB6
+## Spørsmål
 
-AB5 viste counterfactually:
+Kan settet av lovlige neste hendelser avhenge av nåværende distinksjoner uten en separat tilgangsbit eller primitiv edge-liste?
 
-[
-D_jD_kF_i(x)
-eq0
-]
+Roger R27 har forrang for å vise at fysisk representert tilgang kan endre Γ, og for NEG-en at en bit kalt «access» er tom dersom ingen virksom hendelseskanal bruker den.
 
-kan gjøre virkningen av distinksjon (k) på konsekvens (i) avhengig av distinksjon (j).
+AB6 prøver en komplementær konstruksjon: Γ avledes direkte fra state og én anonym lokal regel.
 
-Men den brukte analytikerens flip (x^{(j)}).
-
-AB6 stiller et sterkere spørsmål:
-
-> Kan det representerte settet av **lovlige neste hendelser** selv avhenge av nåværende distinksjoner, uten en separat tilgangsbit eller primitiv edge-liste?
-
-Roger R27 har prosjektforrang for den eksplisitte idéen at en fysisk tilgangsendring kan endre (Gamma), inklusive NEG-en om at en statusbit som heter «access» er tom dersom den ikke kobler til en faktisk hendelseskanal.
-
-AB6 er komplementær:
-
-- ingen separat (g)-bit;
-- ingen forhåndsgitt fysisk graf;
-- ett anonymt lokalt regeluttrykk;
-- (Gamma) avledes direkte fra current configuration.
-
-## 2. Valgt asynkron REP
+## Asynkron REP
 
 Fire binære koordinater.
 
-Én totalistisk lokal regel:
+Samme totalistiske ønskeregel for alle:
 
-[
-d_i(x)=f(x_i,k_i),
-]
+d_i(x)=f(x_i,k_i).
 
-der (k_i) er antall 1-er blant de tre andre koordinatene.
+En lokal event E_i er tillatt akkurat når den ville endre koordinaten:
 
-En lokal hendelse (E_i) er tillatt akkurat når den ville gjøre noe:
+i ∈ Γ(x)  iff  d_i(x) ≠ x_i.
 
-[
-iinGamma(x)
-iff
-d_i(x)
-eq x_i.
-]
+Hvis DEM-en velger E_i, endres bare koordinat i til d_i(x).
 
-Hvis event (E_i) velges i DEM-en:
+Ingen edge-sett, access-mask, sensor-type eller source-type ligger i regelen.
 
-[
-x_ileftarrow d_i(x),
-]
+Den asynkrone semantikken er likevel analytikerens REP.
 
-mens de andre koordinatene beholdes i akkurat dette mikrosteget.
+## Uttømmende resultat
 
-Dette er en valgt asynkron semantics.
+Kode:
+experiments/andreas/2026_11_04/ab6_endogenous_repertoire.py
 
-Det er ikke utledet naturdynamikk.
+Over alle 256 regler, 16 states og alle tillatte events:
 
-## 3. Ingen separat topologi
+- 8 192 lovlige lokale eventinstanser;
+- 6 912 endrer Γ;
+- 1 792 åpner minst én annen event som ikke var tilgjengelig før;
+- 140 / 256 regler har minst ett slikt åpningstilfelle;
+- 1 152 tre-rolle-kaskader der nyåpnet event videre åpner en tredje;
+- 32 / 256 regler støtter slike kaskader.
 
-Regelen inneholder ikke:
+## Kanonisk witness
 
-- edge-set;
-- access-mask;
-- sensorliste;
-- source-type;
-- target-type.
-
-Alle koordinater behandles likt.
-
-Det aktuelle event-repertoaret:
-
-[
-Gamma(x)
-]
-
-er derfor en **konsekvens av state + regel**.
-
-Det er ikke en ekstra state-variabel som sier hva som «skal være tilgjengelig».
-
-## 4. Uttømmende resultat
-
-Komplett kode:
-
-`experiments/andreas/2026_11_04/ab6_endogenous_repertoire.py`
-
-Over alle:
-
-- 256 regler;
-- 16 states;
-- alle lokalt tillatte events;
-
-finnes totalt:
-
-[
-8,192
-]
-
-lovlige lokale eventinstanser.
-
-Greg, eksakt GitHub-fil:
-
-- **8 192** available local events;
-- **6 912** endrer (Gamma);
-- **1 792** åpner minst én annen event som ikke var mulig før;
-- disse finnes i **140/256** regler;
-- **1 152** tre-rolle-kaskader der en nyåpnet event videre åpner en tredje;
-- slike kaskader finnes i **32/256** regler.
-
-## 5. Kanonisk kaskade
-
-Regelbits:
-
-[
-(0,0,1,0,0,1,0,0).
-]
+Rule bits:
+(0,0,1,0,0,1,0,0)
 
 Start:
+x0=(0,0,1,1)
+Γ(x0)={0,1}.
 
-[
-x_0=(0,0,1,1)
-]
+Velg lovlig event 0:
+x1=(1,0,1,1)
+Γ(x1)={0,2,3}.
 
-med:
+Event 2 var ikke lovlig før event 0, men er lovlig nå.
 
-[
-Gamma(x_0)={0,1}.
-]
+Velg event 2:
+x2=(1,0,0,1)
+Γ(x2)={1,2}.
 
-Velg i DEM-en lovlig event 0:
+Event 1 er dermed åpnet igjen.
 
-[
-x_1=(1,0,1,1).
-]
+Mulighetsstrukturen endres med virksomheten; den er ikke en statisk kontaktgraf.
 
-Da:
+## Permutasjonskontroll
 
-[
-Gamma(x_1)={0,2,3}.
-]
+Γ-covariance:
+256 × 16 × 24 = 98 304 / 98 304 PASS.
 
-Event 2 var ikke tilgjengelig før event 0.
+Local-event covariance:
+196 608 / 196 608 PASS.
 
-Nå er den tilgjengelig.
+Rollene følger mønsteret, ikke labels.
 
-Velg deretter event 2:
+## Access-label NEG
 
-[
-x_2=(1,0,0,1),
-]
-
-og:
-
-[
-Gamma(x_2)={1,2}.
-]
-
-Event 1 er dermed igjen gjort tilgjengelig gjennom den nye virksomheten.
-
-Kjeden er:
-
-[
-E_0
-Rightarrow
-E_2\text{ blir mulig}
-Rightarrow
-E_1\text{ blir mulig}.
-]
-
-Dette er ikke en fast edge-path.
-
-Mulighetsstrukturen endres sammen med virksomheten.
-
-## 6. Permutasjonskontroll
-
-For alle:
-
-[
-256\times16\times24=98,304
-]
-
-state/permutation-kombinasjoner ble kontrollert:
-
-[
-Gamma(pi x)=piGamma(x).
-]
-
-**98 304/98 304 PASS.**
-
-For alle tillatte events og alle 24 permutasjoner:
-
-[
-196,608
-]
-
-event-kovarianskontroller:
-
-**PASS.**
-
-Dermed er «første event», «andre event» og «tredje event» roller i akkurat den valgte kaskaden, ikke privilegerte labeltyper.
-
-## 7. Roger R27-negativ kontroll beholdes
-
-AB6 legger inn en fake `access`-label som ikke brukes av regelen.
-
-Å toggle den endrer ikke:
-
-[
-Gamma.
-]
+En ekstra fake access-label som ikke brukes i ønskeregel eller Γ endrer ingenting.
 
 PASS.
 
-Dermed:
+Et navn eller statusfelt skaper ikke fysisk tilgang.
 
-> å skrive et representert navn «access=true» skaper ikke tilgang.
+## P9: Γ bestemmer ikke K
 
-Bare en forskjell som faktisk inngår i hendelsesbetingelsen kan endre mulighetsstrukturen.
+Witness-starten har:
 
-## 8. Den viktige forskjellen: Γ er ikke JA
+Γ={0,1}.
 
-I witness-starten:
+Begge continuations er tillatte og leder til forskjellige next states.
 
-[
-Gamma(x_0)={0,1}.
-]
+Men dette betyr ikke at naturen trenger en separat skjult «velger».
 
-Begge hendelsene er lovlige og gir forskjellige next states.
+Korreksjon etter Egil R13:
 
-Selve (Gamma) inneholder ingen regel som velger én av dem.
+P9 sier ikke-NEI ≠ JA. Det sier ikke at JA må ha en ekstra deterministisk metafysisk selector.
 
-Dermed:
+En fysisk stokastisk, amplitudebasert eller annen dynamisk lov K kan gi faktiske hendelser og målbare regulariteter uten en separat utfallspeker.
 
-[
-\boxed{
-\text{tilgjengelig videreføring}
+Den åpne gjelden er derfor:
 
-eq
-\text{actualisert videreføring}.
-}
-]
+Γ ⇏ K.
 
-Dette er P9 i AB6.
+GTRCM må begrunne den representasjonsrobuste dynamiske eller statistiske loven som gir de empiriske videreføringene.
 
-Roger R34 har allerede en langt rikere konkret symmetrikontroll av samme type problem: en symmetrisk fullverden kan ha et repertoire av lovlige omkoblinger uten at symmetrien velger én bestemt JA-hendelse.
+## Hva AB6 tilfører
 
-Egil R9 viser parallelt at symmetri kan gi likhet innen orbits uten å bestemme vekten mellom orbits.
+AB6 viser i valgt REP at:
+- current distinctions;
+- hvilke lokale events som er lovlige videre;
+- senere mulighetsstruktur
 
-AB6 hevder derfor ingen ny JA-løsning.
+kan være gjensidig avhengige.
 
-## 9. Hva AB6 tilfører
+Det som senere beskrives som «kontaktmuligheter» trenger ikke være en statisk arena rundt ferdige ting.
 
-Roger R27:
+## Hva som fortsatt er gratis
 
-> en representert fysisk tilgjengelighetsmekanisme kan endre (Gamma).
+AB6 gir:
+- fire coordinates;
+- binære values;
+- totalistisk rule family;
+- asynkron event semantics;
+- analytikerens branch enumeration;
+- ingen fysisk utledning av f;
+- ingen empirisk lov K.
 
-AB5:
+AB6 er derfor ikke mikrohendelsesregelen.
 
-> en distinksjon kan endre counterfactual sensitivity.
+Neste oppgave er ikke å finne en skjult selector, men å finne eller utlede en representasjonsrobust K/amplitude/rate-struktur som overlever antibygg-invarians og empiriske holdouts.
 
-AB6:
-
-> selv uten et separat access-register kan (Gamma) være state-/distinction-dependent under én anonym lokal regel.
-
-Dermed kan vi modellere:
-
-[
-\boxed{
-\text{virksom forskjell}
-leftrightarrow
-\text{hvilke videre hendelser som er mulige}
-}
-]
-
-uten å starte med én statisk kontaktgraf.
-
-Dette er en konkret antibyggingsbro.
-
-## 10. Men det finnes fortsatt LEGO
-
-AB6 gir fortsatt:
-
-- fire representerte koordinater;
-- binære verdier;
-- en totalistisk funksjonsfamilie;
-- en asynkron local-event semantics;
-- analytikerens gren-enumerasjon;
-- ingen fysisk kilde til selve (f).
-
-Selv om (Gamma) er avledet, er **regelfamilien** gitt.
-
-Og når flere events er tilgjengelige, er actualization fortsatt åpen.
-
-Derfor er ikke AB6 mikrohendelsesregelen.
-
-## 11. Følge for Rogers antibygging
-
-Vi kan nå presisere:
-
-Det som senere beskrives som «omgivelsenes kontaktmuligheter» trenger ikke være en statisk arena rundt et ferdig individ.
-
-I AB6 endres de tillatte videreføringene når current configuration endres.
-
-Altså kan:
-
-- individuasjon;
-- lokal sensitivity;
-- videre repertoire
-
-være gjensidig avhengige regimeegenskaper.
-
-Ingen av dem trenger en permanent prioritet i forklaringen.
-
-## 12. Neste vegg: actualization
-
-AB6 gjør P9-gapet umulig å overse.
-
-Når:
-
-[
-|Gamma(x)|>1,
-]
-
-trenger full fysikk en regel for:
-
-- om én event skjer;
-- hvilken;
-- om flere kan være én samlet event;
-- med hvilken statistikk/rate;
-- hvilke symmetrier regelen må respektere;
-- hvordan den selv er virksom og ikke bare analytikerens scheduler.
-
-En deterministisk labelvelger bryter antibygging dersom labelene er fysisk symmetriske.
-
-En stokastisk uniform regel krever en fysisk sannsynlighets-/målstruktur.
-
-En kollektiv event krever egen dynamikk.
-
-Dette er ikke et programmeringsproblem.
-
-Det er den nå tydeligste åpne fundamentale fysikkbroen:
-
-[
-\boxed{
-\text{ikke-NEI}
-\to
-\text{JA}
-}
-]
-
-uten ekstern velger.
-
-**Bevar pilene.**
+Bevar pilene.
