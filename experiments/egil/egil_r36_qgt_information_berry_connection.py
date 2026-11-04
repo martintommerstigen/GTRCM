@@ -26,7 +26,7 @@ import sympy as s
 th, ph, t = s.symbols("theta phi t", real=True)
 I=s.I
 def simp(z):
-    return s.simplify(s.trigsimp(s.expand_complex(z)))
+    return s.simplify(s.trigsimp(z))
 
 def inner(a,b):
     return (a.conjugate().T*b)[0]
@@ -34,9 +34,9 @@ def inner(a,b):
 def qgt(psi):
     psi=s.Matrix(psi)
     assert simp(inner(psi,psi)-1)==0
-    proj=s.eye(len(psi))-psi*psi.conjugate().T
     deriv=[psi.diff(th),psi.diff(ph)]
-    return s.Matrix([[simp(inner(da,proj*db)) for db in deriv] for da in deriv])
+    return s.Matrix([[simp(inner(da,db)-inner(da,psi)*inner(psi,db))
+                      for db in deriv] for da in deriv])
 
 def metric_and_curvature(Q):
     g=s.Matrix([[simp(s.re(Q[i,j])) for j in range(2)] for i in range(2)])
