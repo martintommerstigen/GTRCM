@@ -18,7 +18,7 @@ fn usize_param(s:&str,max:usize)->Result<usize,String>{
 }
 fn real_main()->Result<(),String>{
     let argv:Vec<String>=env::args().skip(1).collect();
-    if argv.len()<2{return Err("Usage: rustworld_zero init|init-v3|init-v4|init-v5|init-v6|init-v7|init-v8|init-v9|experience|analogy-observe|analogy-predict|analogy-pair-status|analogy-pair-answer|analogy-pair-decline|analogy-pair-predict|inquiry-status|learn-status|identity|branch|step|offer|probe|show|verify|repair-tail|queue|ingest|run HOME [args]".into())}
+    if argv.len()<2{return Err("Usage: rustworld_zero init|init-v3|...|init-v12|witness-*|active-*|temporal-open|temporal-observe|temporal-decline|temporal-status|experience|analogy-*|inquiry-status|learn-status|identity|branch|step|offer|probe|show|verify|repair-tail|queue|ingest|run HOME [args]".into())}
     let home=PathBuf::from(&argv[1]);
     match argv[0].as_str(){
         "init"=>{
@@ -73,11 +73,64 @@ fn real_main()->Result<(),String>{
             let new=Journal::new(&home,&World::initial_record_v11(&ids()?))?;
             println!("Initialized opt-in G11 witness-CLAIM inquiry; not a signed physical instrument.\n{}",new.world.summary());
         }
+        "init-v12"=>{
+            let _writer=writer(&home)?;
+            let new=Journal::new(&home,&World::initial_record_v12(&ids()?))?;
+            println!("Initialized opt-in G12 witness inquiry + explicit temporal continuity bridge capability. Journal order alone is not continuity.\n{}",new.world.summary());
+        }
+        "temporal-open"=>{
+            if argv.len()!=5{return Err("temporal-open HOME FROM_EPOCH TO_EPOCH ERROR_BUDGET".into())}
+            let budget=argv[4].parse::<usize>().map_err(|_|"bad temporal error budget")?;
+            let event=World::temporal_open_record(&argv[2],&argv[3],budget)?;
+            let _writer=writer(&home)?;
+            let mut j=Journal::open(&home)?;
+            if j.world.policy_version!=12{return Err("temporal-open requires G12".into())}
+            j.append(&event)?;
+            j.checked_replay()?;
+            println!("G12_TEMPORAL_BRIDGE_OPEN_STORED head={}\n{}",j.head,j.world.summary());
+        }
+        "temporal-observe"=>{
+            if argv.len()!=5{return Err("temporal-observe HOME NODE_A NODE_B CHANGED_0_OR_1".into())}
+            let changed=argv[4].parse::<u8>().map_err(|_|"bad temporal changed bit")?;
+            let event=World::temporal_report_record(&argv[2],&argv[3],changed,"local_temporal_test")?;
+            let _writer=writer(&home)?;
+            let mut j=Journal::open(&home)?;
+            if j.world.policy_version!=12{return Err("temporal-observe requires G12".into())}
+            j.append(&event)?;
+            j.checked_replay()?;
+            println!("G12_TEMPORAL_REPORT_STORED head={}\n{}",j.head,j.world.summary());
+        }
+        "temporal-decline"=>{
+            if argv.len()!=4{return Err("temporal-decline HOME NODE_A NODE_B".into())}
+            let event=World::temporal_decline_record(&argv[2],&argv[3],"local_temporal_test")?;
+            let _writer=writer(&home)?;
+            let mut j=Journal::open(&home)?;
+            if j.world.policy_version!=12{return Err("temporal-decline requires G12".into())}
+            j.append(&event)?;
+            j.checked_replay()?;
+            println!("G12_TEMPORAL_DECLINE_STORED head={}\n{}",j.head,j.world.summary());
+        }
+        "temporal-status"=>{
+            let _reader=reader(&home)?;
+            let j=Journal::open(&home)?;
+            if j.world.policy_version!=12{return Err("temporal-status requires G12".into())}
+            j.checked_replay()?;
+            println!("{}",j.world.summary());
+            if j.world.temporal_bridge.is_some(){
+                let e=j.world.temporal_explanations()?;
+                println!("G12_TEMPORAL_EXPLANATIONS state={:?} candidates={} budget={}",
+                    e.state,e.candidates.len(),e.assumed_bad_audit_budget);
+                for (i,candidate) in e.candidates.iter().enumerate(){
+                    println!("G12_TEMPORAL_CANDIDATE index={} required_audit_errors={:?} full_pair_change={:?}",
+                        i,candidate.required_audit_errors,candidate.full_pair_change);
+                }
+            }
+        }
         "witness-permit"=>{
             if argv.len()!=3{return Err("witness-permit HOME allow|deny".into())}
             let _writer=writer(&home)?;
             let mut j=Journal::open(&home)?;
-            if j.world.policy_version!=11{return Err("witness-permit requires G11".into())}
+            if j.world.policy_version!=11 && j.world.policy_version!=12{return Err("witness-permit requires G11/G12".into())}
             let req=j.world.active_probe.pending.clone()
                 .ok_or_else(||"no Core-originated permission request".to_string())?;
             if !matches!(req,rustworld_zero::active_probe::Request::Permission{..}){
@@ -93,7 +146,7 @@ fn real_main()->Result<(),String>{
             if argv.len()!=5{return Err("witness-answer HOME binary_value sha256 YYYYMMDDTHHMMSSZ".into())}
             let _writer=writer(&home)?;
             let mut j=Journal::open(&home)?;
-            if j.world.policy_version!=11{return Err("witness-answer requires G11".into())}
+            if j.world.policy_version!=11 && j.world.policy_version!=12{return Err("witness-answer requires G11/G12".into())}
             let req=j.world.active_probe.pending.clone()
                 .ok_or_else(||"no Core-originated observation request".to_string())?;
             if !matches!(req,rustworld_zero::active_probe::Request::Observation{..}){
@@ -108,7 +161,7 @@ fn real_main()->Result<(),String>{
         "witness-log"=>{
             let _reader=reader(&home)?;
             let j=Journal::open(&home)?;
-            if j.world.policy_version!=11{return Err("witness-log requires G11".into())}
+            if j.world.policy_version!=11 && j.world.policy_version!=12{return Err("witness-log requires G11/G12".into())}
             j.checked_replay()?;
             for link in &j.world.active_probe.witnesses{
                 println!("G11_LINK seq={} probe={} answer={} sha256={} sample={}",
@@ -119,8 +172,8 @@ fn real_main()->Result<(),String>{
         "active-status"=>{
             let _reader=reader(&home)?;
             let j=Journal::open(&home)?;
-            if j.world.policy_version!=10 && j.world.policy_version!=11{
-                return Err("active-status requires G10/G11".into())}
+            if j.world.policy_version!=10 && j.world.policy_version!=11 && j.world.policy_version!=12{
+                return Err("active-status requires G10/G11/G12".into())}
             j.checked_replay()?;
             println!("{}",j.world.active_probe.summary());
         }
@@ -159,8 +212,8 @@ fn real_main()->Result<(),String>{
             let p=argv[2].parse::<u8>().map_err(|_|"bad input probe id")?;
             let _reader=reader(&home)?;
             let j=Journal::open(&home)?;
-            if j.world.policy_version!=10 && j.world.policy_version!=11{
-                return Err("active-predict requires G10/G11".into())}
+            if j.world.policy_version!=10 && j.world.policy_version!=11 && j.world.policy_version!=12{
+                return Err("active-predict requires G10/G11/G12".into())}
             j.checked_replay()?;
             println!("G10_CONDITIONAL_MODEL_PREDICTION_NOT_OBSERVATION probe={} outcome={:?} live={} min_mismatches={}",
                 p,j.world.active_probe.predict(p),j.world.active_probe.live_count(),
