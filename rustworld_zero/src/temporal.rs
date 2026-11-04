@@ -98,6 +98,33 @@ fn temporal_edge_connectivity_research(
 }
 
 #[derive(Clone, Debug, PartialEq, Eq)]
+pub enum TemporalExplanationState {
+    Contradiction,
+    ZeroOnly,
+    UniqueNonzero,
+    Ambiguous,
+}
+
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct TemporalDriftCandidate {
+    /// Gauge-fixed representative with the first node drift set to zero.
+    pub canonical_node_drift: BTreeMap<String, u8>,
+    /// Predicted temporal change on the actually audited edges.
+    pub observed_edge_change: BTreeMap<Pair, u8>,
+    /// Predicted temporal change for every node pair.
+    pub full_pair_change: BTreeMap<Pair, u8>,
+    /// Audited edges whose reports must be wrong for this candidate.
+    pub required_audit_errors: Vec<Pair>,
+}
+
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct TemporalExplanationSet {
+    pub assumed_bad_audit_budget: usize,
+    pub state: TemporalExplanationState,
+    pub candidates: Vec<TemporalDriftCandidate>,
+}
+
+#[derive(Clone, Debug, PartialEq, Eq)]
 pub struct TemporalBudgetRights {
     pub assumed_bad_audit_budget: usize,
     pub edge_connectivity: usize,
@@ -262,6 +289,94 @@ impl TemporalContinuityLedger {
         Ok((component_count, value))
     }
 
+
+    /// Enumerate the full instance-specific temporal explanation set.
+    ///
+    /// The first node is gauge-fixed to drift 0, so each full relational
+    /// drift pattern appears exactly once. This research decoder is capped at
+    /// 16 nodes and budget<=8 to avoid accidental combinatorial use as a
+    /// production decoder.
+    pub fn explanation_set(
+        &self,
+        assumed_bad_audit_budget: usize,
+    ) -> Result<TemporalExplanationSet, String> {
+        if self.nodes.len() > 16 {
+            return Err("temporal explanation decoder limited to <=16 nodes".into());
+        }
+        if assumed_bad_audit_budget > 8 {
+            return Err("temporal explanation decoder limited to budget<=8".into());
+        }
+        if self.nodes.is_empty() {
+            return Err("temporal explanation decoder requires nodes".into());
+        }
+
+        let audited = self.reports.keys().cloned().collect::<Vec<_>>();
+        let mut candidates = Vec::new();
+
+        // Global complement is gauge for pair relations. Fix node[0]=0 and
+        // enumerate drifts for nodes 1..n-1.
+        let variable_nodes = self.nodes.len() - 1;
+        let count = 1usize
+            .checked_shl(variable_nodes as u32)
+            .ok_or_else(|| "too many temporal drift candidates".to_string())?;
+
+        for mask in 0..count {
+            let mut drift = BTreeMap::new();
+            drift.insert(self.nodes[0].clone(), 0);
+            for (offset, node) in self.nodes.iter().skip(1).enumerate() {
+                drift.insert(node.clone(), ((mask >> offset) & 1) as u8);
+            }
+
+            let mut observed_edge_change = BTreeMap::new();
+            let mut required_audit_errors = Vec::new();
+
+            for pair in &audited {
+                let predicted = drift[&pair.0] ^ drift[&pair.1];
+                observed_edge_change.insert(pair.clone(), predicted);
+                if predicted != self.reports[pair].changed {
+                    required_audit_errors.push(pair.clone());
+                }
+            }
+
+            if required_audit_errors.len() > assumed_bad_audit_budget {
+                continue;
+            }
+
+            let mut full_pair_change = BTreeMap::new();
+            for i in 0..self.nodes.len() {
+                for j in (i + 1)..self.nodes.len() {
+                    let pair = norm(&self.nodes[i], &self.nodes[j]);
+                    let q = drift[&self.nodes[i]] ^ drift[&self.nodes[j]];
+                    full_pair_change.insert(pair, q);
+                }
+            }
+
+            candidates.push(TemporalDriftCandidate {
+                canonical_node_drift: drift,
+                observed_edge_change,
+                full_pair_change,
+                required_audit_errors,
+            });
+        }
+
+        let zero_count = candidates
+            .iter()
+            .filter(|candidate| candidate.full_pair_change.values().all(|q| *q == 0))
+            .count();
+
+        let state = match candidates.len() {
+            0 => TemporalExplanationState::Contradiction,
+            1 if zero_count == 1 => TemporalExplanationState::ZeroOnly,
+            1 => TemporalExplanationState::UniqueNonzero,
+            _ => TemporalExplanationState::Ambiguous,
+        };
+
+        Ok(TemporalExplanationSet {
+            assumed_bad_audit_budget,
+            state,
+            candidates,
+        })
+    }
 
     /// Exact small-graph edge connectivity for research claims.
     ///
@@ -606,5 +721,126 @@ mod g22_budget_right_tests {
         assert_eq!(rights.edge_connectivity, 5);
         assert!(rights.can_certify_zero_drift_if_observed_zero);
         assert!(rights.can_recover_arbitrary_drift);
+    }
+}
+
+
+#[cfg(test)]
+mod g23_explanation_set_tests {
+    use super::*;
+
+    fn ns4() -> Vec<String> {
+        ["A", "B", "C", "D"]
+            .into_iter()
+            .map(str::to_string)
+            .collect()
+    }
+
+    fn ledger_with_reports(
+        edges: &[(&str, &str, u8)],
+    ) -> TemporalContinuityLedger {
+        let mut t = TemporalContinuityLedger::new("e0", "e1", ns4()).unwrap();
+        for (a, b, q) in edges {
+            t.observe(a, b, *q, "g23_unit").unwrap();
+        }
+        t
+    }
+
+    #[test]
+    fn k4_one_observed_one_is_zero_only_at_budget1() {
+        let t = ledger_with_reports(&[
+            ("A","B",1),
+            ("A","C",0),
+            ("A","D",0),
+            ("B","C",0),
+            ("B","D",0),
+            ("C","D",0),
+        ]);
+
+        let e = t.explanation_set(1).unwrap();
+        assert_eq!(e.state, TemporalExplanationState::ZeroOnly);
+        assert_eq!(e.candidates.len(), 1);
+        let c = &e.candidates[0];
+        assert!(c.full_pair_change.values().all(|q| *q == 0));
+        assert_eq!(c.required_audit_errors, vec![norm("A","B")]);
+    }
+
+    #[test]
+    fn c4_same_one_bit_form_is_ambiguous_at_budget1() {
+        let t = ledger_with_reports(&[
+            ("A","B",1),
+            ("B","C",0),
+            ("C","D",0),
+            ("D","A",0),
+        ]);
+
+        let e = t.explanation_set(1).unwrap();
+        assert_eq!(e.state, TemporalExplanationState::Ambiguous);
+        assert_eq!(e.candidates.len(), 4);
+        assert!(e.candidates.iter().any(|candidate|
+            candidate.full_pair_change.values().all(|q| *q == 0)));
+    }
+
+    #[test]
+    fn relaxing_k4_budget_can_turn_unique_zero_into_ambiguity() {
+        let t = ledger_with_reports(&[
+            ("A","B",1),
+            ("A","C",0),
+            ("A","D",0),
+            ("B","C",0),
+            ("B","D",0),
+            ("C","D",0),
+        ]);
+
+        let e1 = t.explanation_set(1).unwrap();
+        let e2 = t.explanation_set(2).unwrap();
+
+        assert_eq!(e1.state, TemporalExplanationState::ZeroOnly);
+        assert_eq!(e1.candidates.len(), 1);
+        assert_eq!(e2.state, TemporalExplanationState::Ambiguous);
+        assert!(e2.candidates.len() > e1.candidates.len());
+    }
+
+    #[test]
+    fn k4_budget1_can_report_contradiction_instead_of_force_fitting() {
+        // K4 edge order in the Python theorem:
+        // AB, AC, AD, BC, BD, CD. Mask 0b001011 = AB+AC+BC is the
+        // exact-two-only syndrome class and has distance 2 from the cut code.
+        let t = ledger_with_reports(&[
+            ("A","B",1),
+            ("A","C",1),
+            ("A","D",0),
+            ("B","C",1),
+            ("B","D",0),
+            ("C","D",0),
+        ]);
+
+        let e1 = t.explanation_set(1).unwrap();
+        assert_eq!(e1.state, TemporalExplanationState::Contradiction);
+        assert!(e1.candidates.is_empty());
+
+        let e2 = t.explanation_set(2).unwrap();
+        assert_eq!(e2.state, TemporalExplanationState::Ambiguous);
+        assert!(!e2.candidates.is_empty());
+    }
+
+    #[test]
+    fn candidate_representation_is_pair_named_not_edge_order_dependent() {
+        let t = ledger_with_reports(&[
+            ("A","B",1),
+            ("B","C",1),
+            ("C","D",0),
+        ]);
+
+        let e = t.explanation_set(0).unwrap();
+        assert_eq!(e.state, TemporalExplanationState::UniqueNonzero);
+        assert_eq!(e.candidates.len(), 1);
+        let c = &e.candidates[0];
+
+        assert_eq!(c.canonical_node_drift["A"], 0);
+        assert_eq!(c.full_pair_change[&norm("A","B")], 1);
+        assert_eq!(c.full_pair_change[&norm("A","C")], 0);
+        assert_eq!(c.full_pair_change[&norm("A","D")], 0);
+        assert!(c.required_audit_errors.is_empty());
     }
 }
