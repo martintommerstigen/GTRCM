@@ -31,10 +31,10 @@ def run():
         populations=(P0(v),P1(v))
         assert populations==(s.Rational(1,2),s.Rational(1,2))
         out=h*v
-        p=P0(out)
+        p=s.simplify(s.expand_complex(P0(out)))
         assert s.simplify(p-(1+s.cos(theta))/2)==0
         global_shifted=s.exp(s.I*alpha)*v
-        assert s.simplify(P0(h*global_shifted)-p)==0
+        assert s.simplify(s.expand_complex(P0(h*global_shifted)-p))==0
         rows.append({"relative_phase":str(theta),
                      "without_comparison_P0":str(populations[0]),
                      "with_comparison_P0":str(p),
