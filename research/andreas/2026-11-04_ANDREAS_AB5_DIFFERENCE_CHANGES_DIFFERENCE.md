@@ -74,7 +74,7 @@ vil one-bit-distinksjonen ved (j) endre neste representerte konsekvens ved (i).
 Man kan etterpå tegne en **avledet influence graph**:
 
 [
-j	o i
+j\to i
 iff
 D_jF_i(x)=1.
 ]
@@ -110,14 +110,14 @@ er effekten av distinksjon (k) på konsekvens (i) forskjellig avhengig av om dis
 Altså:
 
 [
-oxed{
-	ext{ett skille endrer hvilken virkning et annet skille har}.
+\boxed{
+\text{ett skille endrer hvilken virkning et annet skille har}.
 }
 ]
 
 I den avledede grafen betyr dette nøyaktig:
 
-> flipping av (j) toggler edge (k	o i).
+> flipping av (j) toggler edge (k\to i).
 
 Dette er standard diskret/Boolean derivatmatematikk. Ingen ny matematisk prioritet hevdes.
 
@@ -141,7 +141,7 @@ eq j);
 Totalt:
 
 [
-256	imes16	imes4	imes3	imes4
+256\times16\times4\times3\times4
 =
 196,608.
 ]
@@ -197,7 +197,7 @@ For hver one-bit-kontekstendring testes om grafen endres.
 Antall one-bit contexts:
 
 [
-256	imes16	imes4
+256\times16\times4
 =
 16,384.
 ]
@@ -217,7 +217,7 @@ For alle 196 608 tilfeller ble kontrollert:
 D_jD_kF_i(x)=1
 ]
 
-iff edge (k	o i) har ulik tilstedeværelse i influence graph ved:
+iff edge (k\to i) har ulik tilstedeværelse i influence graph ved:
 
 [
 x
@@ -270,7 +270,7 @@ x=(0,0,1,1).
 I dette state-et er den avledede influence graph tom:
 
 [
-G_x=arnothing.
+G_x=\varnothing.
 ]
 
 La context-distinksjonen være flip av bit 0:
@@ -285,10 +285,10 @@ Da får vi:
 G_{x'}
 =
 {
-1	o0,
-1	o1,
-1	o2,
-1	o3
+1\to0,
+1\to1,
+1\to2,
+1\to3
 }.
 ]
 
@@ -335,7 +335,7 @@ Dette er fortsatt ikke full endogen tilgang.
 (D_j) bruker analytikerens kontrafaktiske flip:
 
 [
-x	o x^{(j)}.
+x\to x^{(j)}.
 ]
 
 Vi har ikke vist at denne alternative prep-en er fysisk tilgjengelig.
@@ -406,22 +406,22 @@ Vi kan nå stramme inn Rogers formulering.
 Ikke:
 
 [
-	ext{ting}	o	ext{fast relasjon}	o	ext{virkning}.
+\text{ting}\to\text{fast relasjon}\to\text{virkning}.
 ]
 
 Heller ikke:
 
 [
-	ext{først forskjell}	o	ext{så fast nettverk}.
+\text{først forskjell}\to\text{så fast nettverk}.
 ]
 
 AB5 viser en mulig senere form:
 
 [
-oxed{
-	ext{virksom distinksjon}
+\boxed{
+\text{virksom distinksjon}
 leftrightarrow
-	ext{hvilke andre distinksjoner som kan få konsekvens}.
+\text{hvilke andre distinksjoner som kan få konsekvens}.
 }
 ]
 
