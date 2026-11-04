@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Eik R41 — provenance arrows cannot be collapsed into person identity.
+r"""Eik R41 — provenance arrows cannot be collapsed into person identity.
 
 Minimal directed provenance DAG:
 
