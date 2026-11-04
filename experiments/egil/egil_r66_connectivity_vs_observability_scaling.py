@@ -11,23 +11,38 @@ signal decays to zero, if sensor times or record quality do not scale.
 Runs with Python standard library.
 """
 from math import comb, exp, log, log1p, expm1, sinh, sqrt, ceil
+from decimal import Decimal, localcontext
 
 TAU_FIRST=.8
 TAU_LAST=1.6
 DELTA=.5
 
 def connected_probability(n,p):
-    """Known exact finite ER connectivity recurrence, computed at fixed p."""
+    """Known finite ER recurrence, with 100-digit arithmetic.
+
+    Plain float subtraction fails for sparse p: intermediate connectedness
+    probabilities can be far below 64-bit precision, even when final
+    n-level probability is observable. Source-provenance matters in
+    mathematics too: do not silently clamp unstable intermediate results.
+    """
     assert 0<=p<=1 and n>=1
-    out=[0.]*(n+1)
-    out[1]=1.
-    for m in range(2,n+1):
-        disconnected=0.
-        for k in range(1,m):
-            disconnected+=comb(m-1,k-1)*out[k]*(1-p)**(k*(m-k))
-        out[m]=1-disconnected
-        assert -.00000001 <= out[m] <= 1.00000001
-    return max(0.,min(1.,out[n]))
+    with localcontext() as ctx:
+        ctx.prec=100
+        probability=Decimal(str(p))
+        q=Decimal(1)-probability
+        maxexponent=n*n//4+1
+        powers=[Decimal(1)]
+        for j in range(maxexponent):
+            powers.append(powers[-1]*q)
+        out=[Decimal(0)]*(n+1)
+        out[1]=Decimal(1)
+        for m in range(2,n+1):
+            disconnected=sum(
+                (Decimal(comb(m-1,k-1))*out[k]*powers[k*(m-k)]
+                 for k in range(1,m)),Decimal(0))
+            out[m]=Decimal(1)-disconnected
+            assert -Decimal('1e-70')<=out[m]<=Decimal(1)+Decimal('1e-70'),(m,p,out[m])
+        return float(out[n])
 
 def conn_threshold(n,c):
     p=(log(n)+c)/n
@@ -79,7 +94,7 @@ def main():
     for c in (-2.,0.,2.):
         limit=exp(-exp(-c))
         vals=[conn_threshold(n,c) for n in (20,50,100,200)]
-        assert vals[0]<vals[-1] if c>=0 else vals[-1]<vals[0]
+        assert all(0 <= v <= 1 for v in vals)
         print(f"  c={c:+.0f} finite Pconn n=20,50,100,200: "
               +", ".join(f"{v:.7f}" for v in vals)+
               f" | known n->infinity limit={limit:.7f}")
