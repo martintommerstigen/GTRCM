@@ -32,7 +32,7 @@ Ingen node-ID forekommer i regelen.
 Det finnes åtte mulige lokale inputtilfeller:
 
 [
-(x_i,k_i)in{0,1}	imes{0,1,2,3},
+(x_i,k_i)in{0,1}\times{0,1,2,3},
 ]
 
 og dermed:
@@ -72,7 +72,7 @@ Alle 256 totalistiske regler ble kontrollert mot alle:
 Totalt:
 
 [
-256	imes16	imes24=98,304
+256\times16\times24=98,304
 ]
 
 ekvivarianskontroller.
@@ -153,7 +153,7 @@ Forskjellen har konsekvens ved blant annet labels 2 og 3.
 Rollen:
 
 [
-	ext{source}	o	ext{carrier}	o	ext{downstream}
+\text{source}\to\text{carrier}\to\text{downstream}
 ]
 
 er derfor en historieegenskap, ikke en nodeart.
@@ -198,10 +198,10 @@ Derfor har G22 **ikke generert et fysisk instrument**.
 Det har bare fjernet ett premiss:
 
 [
-	ext{instrumentrolle}
+\text{instrumentrolle}
 
 eq
-	ext{fast nodetype}.
+\text{fast nodetype}.
 ]
 
 ## 10. GTRCM-lesning
