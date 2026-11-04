@@ -5,7 +5,7 @@ use crate::hash::hash;
 use crate::learning::LearningCore;
 use crate::continuity::{KpContinuity,EvidenceOutcome,parse_r71_nonce};
 use crate::discrimination::{InquiryMind,Purpose};
-use crate::analogy::{AnalogyLedger,AuditTarget,audit_capability,minimal_audit_upgrade_plan,pair_graph_consistent,pair_transfer};
+use crate::analogy::{AnalogyLedger,AuditTarget,audit_capability,minimal_audit_upgrade_plan,pair_graph_consistent,pair_transfer,localize_single_bad_relation};
 use std::collections::{BTreeMap,BTreeSet};
 
 pub const REGIONS:[&str;6]=["ocean","shore","forest","mountain","river","marsh"];
@@ -86,6 +86,7 @@ pub struct World{
     pub analogy_pair_declines:u64,
     pub analogy_pair_timeouts:u64,
     pub analogy_pair_conflicts:u64,
+    pub analogy_localized_bad:Option<(String,String)>,
     pub next_analogy_cycle:u64,
     pub analogy_pair_complete:bool,
 }
@@ -100,7 +101,8 @@ impl World {
         analogy_pending:BTreeMap::new(),analogy_pair_edges:BTreeMap::new(),
         analogy_pair_forbidden:BTreeMap::new(),analogy_pair_inquiry:None,
         analogy_pair_requests:0,analogy_pair_declines:0,analogy_pair_timeouts:0,
-        analogy_pair_conflicts:0,next_analogy_cycle:0,analogy_pair_complete:false}}
+        analogy_pair_conflicts:0,analogy_localized_bad:None,
+        next_analogy_cycle:0,analogy_pair_complete:false}}
     pub fn initial_record(ids:&[u128;4])->String{
         format!("G;{};{};{};{}",ids[0],ids[1],ids[2],ids[3])
     }
@@ -215,10 +217,11 @@ impl World {
                 let mut proposed=self.analogy_pair_edges.clone();
                 let family_edges=proposed.entry(family.to_string()).or_default();
                 if family_edges.contains_key(&key){return Err("pair analogy edge already observed".into())}
+                let was_consistent=pair_graph_consistent(&labels,family_edges)?;
                 family_edges.insert(key.clone(),va^vb);
                 let consistent=pair_graph_consistent(&labels,family_edges)?;
                 self.analogy_pair_edges=proposed;
-                if !consistent{self.analogy_pair_conflicts+=1;}
+                if was_consistent && !consistent{self.analogy_pair_conflicts+=1;}
                 self.analogy_pair_inquiry=None;
                 self.next_analogy_cycle=self.cycles+1;
                 self.last_outcomes=vec![format!(
@@ -420,7 +423,11 @@ impl World {
         let edges=self.analogy_pair_edges.get(family)
             .map(|m|m.keys().cloned().collect::<Vec<_>>()).unwrap_or_default();
         let forbidden=self.analogy_pair_forbidden.get(family).cloned().unwrap_or_default();
-        let target=AuditTarget::DetectOneBadRelation;
+        let target=if self.analogy_pair_conflicts>0{
+            AuditTarget::LocalizeOneBadRelation
+        }else{
+            AuditTarget::DetectOneBadRelation
+        };
         let plan=match minimal_audit_upgrade_plan(&labels,&edges,target,&forbidden){
             Ok(v)=>v,
             Err(reason)=>{
@@ -439,7 +446,26 @@ impl World {
         };
         if plan.is_empty(){
             self.analogy_pair_complete=true;
-            self.last_outcomes.push("G9_AUDIT_TARGET_DETECT_ACHIEVED".into());
+            if target==AuditTarget::LocalizeOneBadRelation{
+                let relations=self.analogy_pair_edges.get(family).cloned().unwrap_or_default();
+                match localize_single_bad_relation(&labels,&relations){
+                    Ok(Some(edge))=>{
+                        self.analogy_localized_bad=Some(edge.clone());
+                        self.last_outcomes.push(format!(
+                            "G9_SINGLE_BAD_RELATION_CANDIDATE_UNDER_BUDGET_1:edge={}-{}:NOT_ABSOLUTE_BLAME",
+                            edge.0,edge.1));
+                    }
+                    Ok(None)=>{
+                        self.last_outcomes.push(
+                            "G9_LOCALIZATION_UNRESOLVED:TOPOLOGY_SUFFICIENT_BUT_SINGLE_BAD_MODEL_NOT_UNIQUE".into());
+                    }
+                    Err(reason)=>{
+                        self.last_outcomes.push(format!("G9_LOCALIZATION_ERROR:{}",reason));
+                    }
+                }
+            }else{
+                self.last_outcomes.push("G9_AUDIT_TARGET_DETECT_ACHIEVED".into());
+            }
             return;
         }
         let payer=match self.nodes.iter().position(|n|n.label=="spire_1"){
@@ -460,8 +486,8 @@ impl World {
             target,opened_cycle:self.cycles,
         });
         self.last_outcomes.push(format!(
-            "G9_CORE_REQUESTS_PAIR_AUDIT:family={}:event={}:edge={}-{}:target=DETECT:cost=1",
-            family,event_id,a,b));
+            "G9_CORE_REQUESTS_PAIR_AUDIT:family={}:event={}:edge={}-{}:target={:?}:cost=1",
+            family,event_id,a,b,target));
     }
     fn g9_expire_pair_inquiry(&mut self){
         if self.policy_version!=9{return;}
@@ -1059,9 +1085,9 @@ impl World {
             let edges=self.analogy_pair_edges.get("P").map(|m|m.len()).unwrap_or(0);
             let forbidden=self.analogy_pair_forbidden.get("P").map(|s|s.len()).unwrap_or(0);
             s.push_str(&format!(
-                "g9_pair_family=P edges={} forbidden={} requests={} declines={} timeouts={} conflicts={} transfer={} detect={} localize={} complete={} active={:?} inferred_values_are_not_observations=true\n",
+                "g9_pair_family=P edges={} forbidden={} requests={} declines={} timeouts={} conflicts={} localized_bad={:?} transfer={} detect={} localize={} complete={} active={:?} inferred_values_are_not_observations=true\n",
                 edges,forbidden,self.analogy_pair_requests,self.analogy_pair_declines,
-                self.analogy_pair_timeouts,self.analogy_pair_conflicts,
+                self.analogy_pair_timeouts,self.analogy_pair_conflicts,self.analogy_localized_bad,
                 capability.as_ref().map(|c|c.can_transfer).unwrap_or(false),
                 capability.as_ref().map(|c|c.can_detect_any_single_bad_relation).unwrap_or(false),
                 capability.as_ref().map(|c|c.can_localize_any_single_bad_relation).unwrap_or(false),
@@ -1723,5 +1749,109 @@ mod andreas_g17_tests {
         let mut g7=World::empty();
         g7.apply(&World::initial_record_v7(&ids())).unwrap();
         assert!(g7.apply(&pair).is_err());
+    }
+}
+
+
+#[cfg(test)]
+mod andreas_g18_world_tests {
+    use super::*;
+
+    fn ids()->[u128;4]{[301,302,303,304]}
+
+    fn answer(w:&mut World,ra:u8,rb:u8)->(String,String){
+        let q=w.analogy_pair_inquiry.clone().expect("active pair inquiry");
+        let edge=pair_key(&q.a,&q.b);
+        let event=World::analogy_pair_answer_record(
+            &q.family,&q.event_id,&q.a,ra,&q.b,rb,"g18_unit_skin").unwrap();
+        w.apply(&event).unwrap();
+        edge
+    }
+
+    fn build_detect_conflict(w:&mut World)->(String,String){
+        let mut bad=None;
+        for i in 0..4 {
+            w.apply("T").unwrap();
+            if i<3 {answer(w,0,0);}
+            else {bad=Some(answer(w,0,1));}
+        }
+        assert_eq!(w.analogy_pair_conflicts,1);
+        bad.unwrap()
+    }
+
+    #[test]
+    fn conflict_escalates_from_detect_to_localize_and_finds_budget1_candidate(){
+        let mut w=World::empty();
+        w.apply(&World::initial_record_v9(&ids())).unwrap();
+        let bad=build_detect_conflict(&mut w);
+
+        // C4-like DETECT topology is insufficient for localization.
+        let cap=w.analogy_pair_capability("P").unwrap();
+        assert!(cap.can_detect_any_single_bad_relation);
+        assert!(!cap.can_localize_any_single_bad_relation);
+
+        // Core now asks for localization rather than stopping at detection.
+        w.apply("T").unwrap();
+        let q5=w.analogy_pair_inquiry.clone().unwrap();
+        assert_eq!(q5.target,AuditTarget::LocalizeOneBadRelation);
+        answer(&mut w,0,0);
+
+        w.apply("T").unwrap();
+        let q6=w.analogy_pair_inquiry.clone().unwrap();
+        assert_eq!(q6.target,AuditTarget::LocalizeOneBadRelation);
+        answer(&mut w,0,0);
+
+        // One more Core cycle evaluates the now sufficient topology.
+        w.apply("T").unwrap();
+        let cap=w.analogy_pair_capability("P").unwrap();
+        assert!(cap.can_localize_any_single_bad_relation);
+        assert_eq!(w.analogy_pair_edges["P"].len(),6);
+        assert_eq!(w.analogy_pair_conflicts,1);
+        assert_eq!(w.analogy_localized_bad,Some(bad));
+        assert!(w.analogy_pair_complete);
+        assert!(w.last_outcomes.iter().any(|x|
+            x.contains("CANDIDATE_UNDER_BUDGET_1")));
+    }
+
+    #[test]
+    fn refusal_of_required_localization_edge_preserves_unresolved_blame(){
+        let mut w=World::empty();
+        w.apply(&World::initial_record_v9(&ids())).unwrap();
+        build_detect_conflict(&mut w);
+
+        w.apply("T").unwrap();
+        let q=w.analogy_pair_inquiry.clone().unwrap();
+        assert_eq!(q.target,AuditTarget::LocalizeOneBadRelation);
+        let refused=pair_key(&q.a,&q.b);
+        let event=World::analogy_pair_decline_record(
+            &q.family,&q.event_id,&q.a,&q.b,"g18_unit_skin").unwrap();
+        w.apply(&event).unwrap();
+
+        assert!(w.analogy_pair_forbidden["P"].contains(&refused));
+        assert_eq!(w.analogy_localized_bad,None);
+
+        // K4 is the only simple four-node topology with lambda>=3.
+        // Permanently forbidding one missing edge makes the target impossible.
+        w.apply("T").unwrap();
+        assert!(w.analogy_pair_complete);
+        assert_eq!(w.analogy_localized_bad,None);
+        assert!(w.last_outcomes.iter().any(|x|
+            x.contains("TARGET_IMPOSSIBLE_AFTER_ACCESS_LIMITS")));
+    }
+
+    #[test]
+    fn unresolved_conflict_is_counted_once_while_extra_audits_accumulate(){
+        let mut w=World::empty();
+        w.apply(&World::initial_record_v9(&ids())).unwrap();
+        build_detect_conflict(&mut w);
+        assert_eq!(w.analogy_pair_conflicts,1);
+
+        w.apply("T").unwrap();
+        answer(&mut w,0,0);
+        assert_eq!(w.analogy_pair_conflicts,1);
+
+        w.apply("T").unwrap();
+        answer(&mut w,0,0);
+        assert_eq!(w.analogy_pair_conflicts,1);
     }
 }

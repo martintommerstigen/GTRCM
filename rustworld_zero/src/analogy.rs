@@ -929,3 +929,109 @@ mod pair_relation_tests {
         assert!(pair_transfer(&ns(), &relations, "A", 0, "C").is_err());
     }
 }
+
+
+/// Under the explicit model "exactly one stored pair relation is corrupted",
+/// return the uniquely localizable bad edge.
+///
+/// This function refuses to localize unless the *topology* has the G14
+/// localization right. A consistent graph has no detected bad relation. If
+/// zero or multiple single-edge flips restore consistency, the result remains
+/// unresolved.
+pub fn localize_single_bad_relation(
+    nodes: &[String],
+    relations: &BTreeMap<(String, String), u8>,
+) -> Result<Option<(String, String)>, String> {
+    let edges = relations.keys().cloned().collect::<Vec<_>>();
+    let capability = audit_capability(nodes, &edges)?;
+    if !capability.can_localize_any_single_bad_relation {
+        return Ok(None);
+    }
+    if pair_graph_consistent(nodes, relations)? {
+        return Ok(None);
+    }
+
+    let mut candidates = Vec::new();
+    for edge in relations.keys() {
+        let mut repaired = relations.clone();
+        let value = repaired[edge];
+        repaired.insert(edge.clone(), value ^ 1);
+        if pair_graph_consistent(nodes, &repaired)? {
+            candidates.push(edge.clone());
+        }
+    }
+
+    if candidates.len() == 1 {
+        Ok(Some(candidates.remove(0)))
+    } else {
+        Ok(None)
+    }
+}
+
+#[cfg(test)]
+mod single_bad_localization_tests {
+    use super::*;
+
+    fn ns() -> Vec<String> {
+        ["A", "B", "C", "D"]
+            .into_iter()
+            .map(str::to_string)
+            .collect()
+    }
+
+    fn k4_zero() -> BTreeMap<(String, String), u8> {
+        let mut out = BTreeMap::new();
+        for (a, b) in [
+            ("A","B"),("A","C"),("A","D"),
+            ("B","C"),("B","D"),("C","D"),
+        ] {
+            out.insert(normalized_pair(a,b),0);
+        }
+        out
+    }
+
+    #[test]
+    fn k4_localizes_each_single_bad_relation() {
+        for edge in k4_zero().keys().cloned().collect::<Vec<_>>() {
+            let mut relations=k4_zero();
+            relations.insert(edge.clone(),1);
+            assert!(!pair_graph_consistent(&ns(),&relations).unwrap());
+            assert_eq!(
+                localize_single_bad_relation(&ns(),&relations).unwrap(),
+                Some(edge)
+            );
+        }
+    }
+
+    #[test]
+    fn c4_detects_but_does_not_localize() {
+        let mut relations=BTreeMap::new();
+        for (a,b,v) in [
+            ("A","B",0),("B","C",0),("C","D",0),("A","D",1),
+        ] {
+            relations.insert(normalized_pair(a,b),v);
+        }
+        assert!(!pair_graph_consistent(&ns(),&relations).unwrap());
+        assert_eq!(
+            localize_single_bad_relation(&ns(),&relations).unwrap(),
+            None
+        );
+    }
+
+    #[test]
+    fn two_bad_relations_can_masquerade_as_one_if_budget_assumption_is_false() {
+        let mut relations=k4_zero();
+        relations.insert(normalized_pair("A","B"),1);
+        relations.insert(normalized_pair("A","C"),1);
+        assert!(!pair_graph_consistent(&ns(),&relations).unwrap());
+
+        // Under the *assumed* model "exactly one bad edge", this syndrome is
+        // uniquely decoded as AD. In the constructed world the actual bad
+        // edges are AB+AC. This is deliberate NEG: topology cannot verify its
+        // own error-budget premise.
+        assert_eq!(
+            localize_single_bad_relation(&ns(),&relations).unwrap(),
+            Some(normalized_pair("A","D"))
+        );
+    }
+}
