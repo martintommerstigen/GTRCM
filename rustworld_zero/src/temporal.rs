@@ -58,6 +58,53 @@ pub struct TemporalAnalysis {
     pub full_pair_change: Option<BTreeMap<Pair, u8>>,
 }
 
+
+fn temporal_edge_connectivity_research(
+    nodes: &[String],
+    edges: &[Pair],
+) -> Result<usize, String> {
+    if nodes.len() > 12 {
+        return Err("exact temporal edge-connectivity limited to <=12 nodes".into());
+    }
+    if nodes.len() < 2 {
+        return Ok(0);
+    }
+
+    let mut index = BTreeMap::new();
+    for (i, node) in nodes.iter().enumerate() {
+        index.insert(node.as_str(), i);
+    }
+
+    let full = (1usize << nodes.len()) - 1;
+    let mut best = edges.len();
+
+    for subset in 1usize..full {
+        let mut cut = 0usize;
+        for (a, b) in edges {
+            let ia = *index
+                .get(a.as_str())
+                .ok_or_else(|| "unknown temporal edge node".to_string())?;
+            let ib = *index
+                .get(b.as_str())
+                .ok_or_else(|| "unknown temporal edge node".to_string())?;
+            if (((subset >> ia) & 1) ^ ((subset >> ib) & 1)) == 1 {
+                cut += 1;
+            }
+        }
+        best = best.min(cut);
+    }
+
+    Ok(best)
+}
+
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct TemporalBudgetRights {
+    pub assumed_bad_audit_budget: usize,
+    pub edge_connectivity: usize,
+    pub can_certify_zero_drift_if_observed_zero: bool,
+    pub can_recover_arbitrary_drift: bool,
+}
+
 impl TemporalContinuityLedger {
     pub fn new<I, S>(
         from_epoch: impl Into<String>,
@@ -213,6 +260,57 @@ impl TemporalContinuityLedger {
         }
 
         Ok((component_count, value))
+    }
+
+
+    /// Exact small-graph edge connectivity for research claims.
+    ///
+    /// This is deliberately capped at 12 nodes because it enumerates vertex
+    /// bipartitions. The current RustWorld research worlds use four nodes.
+    pub fn edge_connectivity_research(&self) -> Result<usize, String> {
+        temporal_edge_connectivity_research(&self.nodes, &self.observed_edges())
+    }
+
+    /// Structural rights under an explicitly assumed worst-case audit-error
+    /// budget. This does not assert that the budget is physically true.
+    pub fn budget_rights(
+        &self,
+        assumed_bad_audit_budget: usize,
+    ) -> Result<TemporalBudgetRights, String> {
+        let lambda = self.edge_connectivity_research()?;
+        Ok(TemporalBudgetRights {
+            assumed_bad_audit_budget,
+            edge_connectivity: lambda,
+            can_certify_zero_drift_if_observed_zero:
+                lambda > assumed_bad_audit_budget,
+            can_recover_arbitrary_drift:
+                lambda > 2 * assumed_bad_audit_budget,
+        })
+    }
+
+    /// Apply the weaker G22 right to this actual ledger:
+    /// all observed temporal reports are zero, and the graph has enough edge
+    /// connectivity that <=budget bad audits cannot hide a nonzero drift.
+    pub fn licenses_zero_drift_under_error_budget(
+        &self,
+        assumed_bad_audit_budget: usize,
+    ) -> Result<bool, String> {
+        if self.reports.values().any(|report| report.changed != 0) {
+            return Ok(false);
+        }
+        let rights = self.budget_rights(assumed_bad_audit_budget)?;
+        Ok(rights.can_certify_zero_drift_if_observed_zero)
+    }
+
+    /// Stronger G22 topology right: arbitrary relational drift can be
+    /// uniquely recovered under the assumed audit-error budget.
+    pub fn can_recover_arbitrary_drift_under_error_budget(
+        &self,
+        assumed_bad_audit_budget: usize,
+    ) -> Result<bool, String> {
+        Ok(self
+            .budget_rights(assumed_bad_audit_budget)?
+            .can_recover_arbitrary_drift)
     }
 
     pub fn analyze(&self) -> Result<TemporalAnalysis, String> {
@@ -403,5 +501,110 @@ mod tests {
         assert_eq!(full[&norm("A", "C")], 1);
         assert_eq!(full[&norm("A", "D")], 0);
         assert_eq!(full[&norm("B", "D")], 1);
+    }
+}
+
+
+#[cfg(test)]
+mod g22_budget_right_tests {
+    use super::*;
+
+    fn ns4() -> Vec<String> {
+        ["A", "B", "C", "D"]
+            .into_iter()
+            .map(str::to_string)
+            .collect()
+    }
+
+    fn add_zero_edges(
+        ledger: &mut TemporalContinuityLedger,
+        edges: &[(&str, &str)],
+    ) {
+        for (a, b) in edges {
+            ledger.observe(a, b, 0, "g22_unit").unwrap();
+        }
+    }
+
+    #[test]
+    fn p4_cannot_certify_zero_drift_against_one_bad_audit() {
+        let mut t = TemporalContinuityLedger::new("e0", "e1", ns4()).unwrap();
+        add_zero_edges(&mut t, &[("A","B"),("B","C"),("C","D")]);
+
+        let rights = t.budget_rights(1).unwrap();
+        assert_eq!(rights.edge_connectivity, 1);
+        assert!(!rights.can_certify_zero_drift_if_observed_zero);
+        assert!(!rights.can_recover_arbitrary_drift);
+        assert!(!t.licenses_zero_drift_under_error_budget(1).unwrap());
+    }
+
+    #[test]
+    fn c4_certifies_zero_but_cannot_recover_arbitrary_drift_at_budget1() {
+        let mut t = TemporalContinuityLedger::new("e0", "e1", ns4()).unwrap();
+        add_zero_edges(
+            &mut t,
+            &[("A","B"),("B","C"),("C","D"),("D","A")],
+        );
+
+        let rights = t.budget_rights(1).unwrap();
+        assert_eq!(rights.edge_connectivity, 2);
+        assert!(rights.can_certify_zero_drift_if_observed_zero);
+        assert!(!rights.can_recover_arbitrary_drift);
+        assert!(t.licenses_zero_drift_under_error_budget(1).unwrap());
+        assert!(!t.can_recover_arbitrary_drift_under_error_budget(1).unwrap());
+    }
+
+    #[test]
+    fn k4_separates_budget1_and_budget2_recovery_rights() {
+        let mut t = TemporalContinuityLedger::new("e0", "e1", ns4()).unwrap();
+        add_zero_edges(
+            &mut t,
+            &[
+                ("A","B"),("A","C"),("A","D"),
+                ("B","C"),("B","D"),("C","D"),
+            ],
+        );
+
+        let b1 = t.budget_rights(1).unwrap();
+        assert_eq!(b1.edge_connectivity, 3);
+        assert!(b1.can_certify_zero_drift_if_observed_zero);
+        assert!(b1.can_recover_arbitrary_drift);
+
+        let b2 = t.budget_rights(2).unwrap();
+        assert!(b2.can_certify_zero_drift_if_observed_zero);
+        assert!(!b2.can_recover_arbitrary_drift);
+    }
+
+    #[test]
+    fn nonzero_report_never_licenses_zero_drift_even_with_strong_topology() {
+        let mut t = TemporalContinuityLedger::new("e0", "e1", ns4()).unwrap();
+        for (a,b,q) in [
+            ("A","B",1),("A","C",1),("A","D",1),
+            ("B","C",0),("B","D",0),("C","D",0),
+        ] {
+            t.observe(a,b,q,"g22_unit").unwrap();
+        }
+
+        assert!(t.budget_rights(1).unwrap().can_recover_arbitrary_drift);
+        assert!(!t.licenses_zero_drift_under_error_budget(1).unwrap());
+    }
+
+    #[test]
+    fn k6_recovers_arbitrary_drift_under_budget2() {
+        let nodes = ["A","B","C","D","E","F"]
+            .into_iter()
+            .map(str::to_string)
+            .collect::<Vec<_>>();
+        let mut t = TemporalContinuityLedger::new("e0", "e1", nodes.clone()).unwrap();
+
+        for i in 0..nodes.len() {
+            for j in (i+1)..nodes.len() {
+                t.observe(&nodes[i],&nodes[j],0,"g22_unit").unwrap();
+            }
+        }
+
+        let rights = t.budget_rights(2).unwrap();
+        assert_eq!(rights.edge_connectivity, 5);
+        assert!(rights.can_certify_zero_drift_if_observed_zero);
+        assert!(rights.can_recover_arbitrary_drift);
     }
 }
