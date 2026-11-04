@@ -967,7 +967,9 @@ impl World {
         }
     }
     pub fn temporal_explanations(&self)->Result<TemporalExplanationSet,String>{
-        if self.policy_version!=12{return Err("temporal explanations require G12 world".into())}
+        if self.policy_version!=12 && self.policy_version!=13{
+            return Err("temporal explanations require G12/G13 world".into())
+        }
         let bridge=self.temporal_bridge.as_ref()
             .ok_or_else(||"no temporal bridge open".to_string())?;
         let budget=self.temporal_budget.ok_or_else(||"missing temporal budget".to_string())?;
@@ -1098,7 +1100,7 @@ impl World {
         *self.temporal_unresponsive.entry(expired.pair.clone()).or_insert(0)+=1;
         self.temporal_cooldown.insert(expired.pair.clone());
         self.temporal_timeouts+=1;
-        self.next_temporal_cycle=self.cycles+1;
+        self.next_temporal_cycle=self.cycles;
         self.last_outcomes.push(format!(
             "G13_TEMPORAL_TIMEOUT:edge={}-{}:UNRESPONSIVE_NOT_DECLINED:NO_REPORT_CREATED",
             expired.pair.0,expired.pair.1));
