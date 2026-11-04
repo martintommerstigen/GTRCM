@@ -7,6 +7,7 @@ use crate::continuity::{KpContinuity,EvidenceOutcome,parse_r71_nonce};
 use crate::discrimination::{InquiryMind,Purpose};
 use crate::active_probe::{ActiveProbeCore,Request};
 use crate::analogy::{AnalogyLedger,AuditTarget,audit_capability,minimal_audit_upgrade_plan,pair_graph_consistent,pair_transfer,error_explanations_up_to_budget};
+use crate::temporal::{TemporalContinuityLedger,TemporalExplanationSet};
 use std::collections::{BTreeMap,BTreeSet};
 
 pub const REGIONS:[&str;6]=["ocean","shore","forest","mountain","river","marsh"];
@@ -94,6 +95,8 @@ pub struct World{
     pub analogy_pair_complete:bool,
     pub active_probe:ActiveProbeCore,
     pub active_probe_open_cycle:u64,
+    pub temporal_bridge:Option<TemporalContinuityLedger>,
+    pub temporal_budget:Option<usize>,
 }
 impl World {
     pub fn empty()->Self{Self{policy_version:0,event_index:0,cycles:0,nodes:vec![],pending:vec![],
@@ -109,7 +112,8 @@ impl World {
         analogy_pair_conflicts:0,analogy_localized_bad:None,
         analogy_budget1_explanations:0,analogy_budget2_explanations:0,
         next_analogy_cycle:0,analogy_pair_complete:false,
-        active_probe:ActiveProbeCore::default(),active_probe_open_cycle:0}}
+        active_probe:ActiveProbeCore::default(),active_probe_open_cycle:0,
+        temporal_bridge:None,temporal_budget:None}}
     pub fn initial_record(ids:&[u128;4])->String{
         format!("G;{};{};{};{}",ids[0],ids[1],ids[2],ids[3])
     }
@@ -142,6 +146,26 @@ impl World {
     }
     pub fn initial_record_v11(ids:&[u128;4])->String{
         format!("G11;{};{};{};{}",ids[0],ids[1],ids[2],ids[3])
+    }
+    pub fn initial_record_v12(ids:&[u128;4])->String{
+        format!("G12;{};{};{};{}",ids[0],ids[1],ids[2],ids[3])
+    }
+    pub fn temporal_open_record(from_epoch:&str,to_epoch:&str,budget:usize)->Result<String,String>{
+        if !safe_token(from_epoch)||!safe_token(to_epoch)||from_epoch==to_epoch{
+            return Err("invalid temporal epoch ids".into())
+        }
+        if budget>8{return Err("temporal audit-error budget exceeds research cap".into())}
+        Ok(format!("TB;{};{};{}",from_epoch,to_epoch,budget))
+    }
+    pub fn temporal_report_record(a:&str,b:&str,changed:u8,provenance:&str)->Result<String,String>{
+        for token in [a,b,provenance]{if !safe_token(token){return Err("unsafe temporal token".into())}}
+        if a==b||changed>1{return Err("invalid temporal report".into())}
+        Ok(format!("TR;{};{};{};{}",a,b,changed,provenance))
+    }
+    pub fn temporal_decline_record(a:&str,b:&str,provenance:&str)->Result<String,String>{
+        for token in [a,b,provenance]{if !safe_token(token){return Err("unsafe temporal token".into())}}
+        if a==b{return Err("invalid temporal decline".into())}
+        Ok(format!("TD;{};{};{}",a,b,provenance))
     }
     pub fn analogy_pair_answer_record(
         family:&str,event_id:&str,a:&str,report_a:u8,b:&str,report_b:u8,provenance:&str
@@ -181,7 +205,7 @@ impl World {
         if body.len()>320||body.contains('\n'){return Err("oversized event".into())}
         let v:Vec<&str>=body.split(';').collect();
         match v.as_slice(){
-            ["G",a,b,c,d] | ["G2",a,b,c,d] | ["G3",a,b,c,d] | ["G4",a,b,c,d] | ["G5",a,b,c,d] | ["G6",a,b,c,d] | ["G7",a,b,c,d] | ["G8",a,b,c,d] | ["G9",a,b,c,d] | ["G10",a,b,c,d] | ["G11",a,b,c,d]=>{
+            ["G",a,b,c,d] | ["G2",a,b,c,d] | ["G3",a,b,c,d] | ["G4",a,b,c,d] | ["G5",a,b,c,d] | ["G6",a,b,c,d] | ["G7",a,b,c,d] | ["G8",a,b,c,d] | ["G9",a,b,c,d] | ["G10",a,b,c,d] | ["G11",a,b,c,d] | ["G12",a,b,c,d]=>{
                 // Validate everything BEFORE mutating Core, including
                 // direct World::apply callers outside the Journal wrapper.
                 if self.event_index!=0||!self.nodes.is_empty(){return Err("second genesis denied".into())}
@@ -189,7 +213,7 @@ impl World {
                 if ids.iter().any(|x|*x==0)||ids.iter().collect::<BTreeSet<_>>().len()!=4{
                     return Err("duplicate/zero genesis identity".into())
                 }
-                self.policy_version=match v[0]{"G2"=>2,"G3"=>3,"G4"=>4,"G5"=>5,"G6"=>6,"G7"=>7,"G8"=>8,"G9"=>9,"G10"=>10,"G11"=>11,_=>1};
+                self.policy_version=match v[0]{"G2"=>2,"G3"=>3,"G4"=>4,"G5"=>5,"G6"=>6,"G7"=>7,"G8"=>8,"G9"=>9,"G10"=>10,"G11"=>11,"G12"=>12,_=>1};
                 if self.policy_version>=3{self.region_resources=[4000;6];}
                 let names=["mentor_ro","mentor_lek","spire_1","spire_2"];
                 for (i,(label,id)) in names.iter().zip(ids).enumerate(){
@@ -208,9 +232,52 @@ impl World {
                 }
                 self.last_outcomes=vec!["genesis-created-four-handles-not-physical-beginnings".into()];
             }
+            ["TB",from_epoch,to_epoch,budget]=>{
+                if self.policy_version!=12{return Err("temporal bridge requires opt-in G12".into())}
+                if self.temporal_bridge.is_some(){return Err("temporal bridge already open".into())}
+                if !safe_token(from_epoch)||!safe_token(to_epoch)||from_epoch==to_epoch{
+                    return Err("invalid temporal epoch ids".into())
+                }
+                let budget=budget.parse::<usize>().map_err(|_|"invalid temporal budget")?;
+                if budget>8{return Err("temporal audit-error budget exceeds research cap".into())}
+                let labels=self.nodes.iter().map(|n|n.label.clone()).collect::<Vec<_>>();
+                self.temporal_bridge=Some(TemporalContinuityLedger::new(
+                    from_epoch.to_string(),to_epoch.to_string(),labels)?);
+                self.temporal_budget=Some(budget);
+                self.last_outcomes=vec![format!(
+                    "G12_TEMPORAL_BRIDGE_OPEN:from={}:to={}:budget={}:MODEL_PREMISE_NOT_IDENTITY_PROOF",
+                    from_epoch,to_epoch,budget)];
+            }
+            ["TR",a,b,changed,provenance]=>{
+                if self.policy_version!=12{return Err("temporal report requires opt-in G12".into())}
+                if !safe_token(a)||!safe_token(b)||!safe_token(provenance){
+                    return Err("invalid temporal report field".into())
+                }
+                let changed=changed.parse::<u8>().map_err(|_|"invalid temporal changed bit")?;
+                let bridge=self.temporal_bridge.as_mut()
+                    .ok_or_else(||"no temporal bridge open".to_string())?;
+                bridge.observe(a,b,changed,provenance.to_string())?;
+                let budget=self.temporal_budget.ok_or_else(||"missing temporal budget".to_string())?;
+                let e=bridge.explanation_set(budget)?;
+                self.last_outcomes=vec![format!(
+                    "G12_TEMPORAL_REPORT_STORED:edge={}-{}:changed={}:state={:?}:candidates={}:BUDGET_PREMISE={}",
+                    a,b,changed,e.state,e.candidates.len(),budget)];
+            }
+            ["TD",a,b,provenance]=>{
+                if self.policy_version!=12{return Err("temporal decline requires opt-in G12".into())}
+                if !safe_token(a)||!safe_token(b)||!safe_token(provenance){
+                    return Err("invalid temporal decline field".into())
+                }
+                let bridge=self.temporal_bridge.as_mut()
+                    .ok_or_else(||"no temporal bridge open".to_string())?;
+                bridge.decline(a,b)?;
+                self.last_outcomes=vec![format!(
+                    "G12_TEMPORAL_AUDIT_DECLINED:edge={}-{}:provenance={}:NO_CONTINUITY_REPORT_CREATED",
+                    a,b,provenance)];
+            }
             ["PW",seq,probe,answer,digest,sample]=>{
-                if self.policy_version!=11{
-                    return Err("witness-linked answer requires opt-in G11".into())
+                if self.policy_version!=11 && self.policy_version!=12{
+                    return Err("witness-linked answer requires opt-in G11/G12".into())
                 }
                 let seq=seq.parse::<u64>().map_err(|_|"invalid witness sequence")?;
                 let probe=probe.parse::<u8>().map_err(|_|"invalid witness probe")?;
@@ -221,8 +288,8 @@ impl World {
                     seq,probe,digest,sample,self.active_probe.minimum_mismatches)];
             }
             ["P11G",seq,probe,decision]=>{
-                if self.policy_version!=11{
-                    return Err("witness-permission requires opt-in G11".into())
+                if self.policy_version!=11 && self.policy_version!=12{
+                    return Err("witness-permission requires opt-in G11/G12".into())
                 }
                 let seq=seq.parse::<u64>().map_err(|_|"invalid permission sequence")?;
                 let probe=probe.parse::<u8>().map_err(|_|"invalid permission probe")?;
@@ -819,6 +886,13 @@ impl World {
             }
         }
     }
+    pub fn temporal_explanations(&self)->Result<TemporalExplanationSet,String>{
+        if self.policy_version!=12{return Err("temporal explanations require G12 world".into())}
+        let bridge=self.temporal_bridge.as_ref()
+            .ok_or_else(||"no temporal bridge open".to_string())?;
+        let budget=self.temporal_budget.ok_or_else(||"missing temporal budget".to_string())?;
+        bridge.explanation_set(budget)
+    }
     pub fn analogy_predict(&self,family:&str,reference_report:u8)->Result<BTreeMap<String,u8>,String>{
         if self.policy_version!=8{return Err("analogy prediction requires G8 world".into())}
         self.analogy.as_ref().ok_or_else(||"missing analogy ledger".to_string())?
@@ -845,7 +919,7 @@ impl World {
            +(node.curiosity-500)/10
     }
     fn choose_active_probe(&mut self){
-        if self.policy_version!=10 && self.policy_version!=11 {return}
+        if self.policy_version!=10 && self.policy_version!=11 && self.policy_version!=12 {return}
         if self.active_probe.pending.is_some() &&
            self.cycles.saturating_sub(self.active_probe_open_cycle)>=4 {
             self.active_probe.expire_without_answer();
@@ -870,7 +944,7 @@ impl World {
     }
     fn advance(&mut self){
         match self.policy_version{
-            11|10=>{self.advance_v3();self.choose_active_probe();},
+            12|11|10=>{self.advance_v3();self.choose_active_probe();},
             9=>{self.advance_v3();self.g9_expire_pair_inquiry();self.choose_analogy_pair_inquiry();},
             8|7=>{self.advance_v3();self.g7_expire_unanswered();self.choose_inquiry();},
             6|5=>{self.advance_v3();self.choose_inquiry();},
@@ -1160,7 +1234,7 @@ impl World {
                 pending.map(|q|q.b.as_str()).unwrap_or(""));
             projection.insert_str(projection.len()-1,&extra);
         }
-        if self.policy_version==10 || self.policy_version==11 {
+        if self.policy_version==10 || self.policy_version==11 || self.policy_version==12 {
             let pending=self.active_probe.pending.as_ref();
             let extra=format!(
                 ",\"g10_active_live\":{},\"g10_min_mismatches\":{},\"g10_allowed\":{},\"g10_refused\":{},\"g10_unresponsive\":{},\"g10_pending_kind\":\"{}\",\"g10_pending_probe\":{},\"g10_pending_seq\":{},\"g10_observations\":{},\"g10_unverified_not_absolute_truth\":true",
@@ -1173,7 +1247,7 @@ impl World {
                 self.active_probe.observations.len());
             projection.insert_str(projection.len()-1,&extra);
         }
-        if self.policy_version==11 {
+        if self.policy_version==11 || self.policy_version==12 {
             let extra=format!(
                 ",\"g11_claimed_raw_links\":{},\"g11_source_signed\":false,\"g11_frozen_raw_outside_core\":true",
                 self.active_probe.witnesses.len());
@@ -1216,12 +1290,27 @@ impl World {
                 capability.as_ref().map(|c|c.can_localize_any_single_bad_relation).unwrap_or(false),
                 self.analogy_pair_complete,self.analogy_pair_inquiry));
         }
-        if self.policy_version==10 || self.policy_version==11 {
+        if self.policy_version==10 || self.policy_version==11 || self.policy_version==12 {
             s.push_str(&self.active_probe.summary());
-            if self.policy_version==11 {
+            if self.policy_version==11 || self.policy_version==12 {
                 s.push_str(&format!(
                     "g11_unverified_witness_links={} (raw source bytes NOT in Core journal)\n",
                     self.active_probe.witnesses.len()));
+            }
+        }
+        if self.policy_version==12 {
+            match (&self.temporal_bridge,self.temporal_budget) {
+                (Some(bridge),Some(budget))=>{
+                    match bridge.explanation_set(budget) {
+                        Ok(e)=>s.push_str(&format!(
+                            "g12_temporal from={} to={} budget={} reports={} refused={} state={:?} candidates={} journal_order_is_not_continuity=true\n",
+                            bridge.from_epoch,bridge.to_epoch,budget,bridge.reports.len(),
+                            bridge.refused.len(),e.state,e.candidates.len())),
+                        Err(reason)=>s.push_str(&format!(
+                            "g12_temporal state=ERROR reason={} journal_order_is_not_continuity=true\n",reason)),
+                    }
+                }
+                _=>s.push_str("g12_temporal bridge=NONE journal_order_is_not_continuity=true\n"),
             }
         }
         for n in &self.nodes {
@@ -2050,5 +2139,87 @@ mod andreas_g19_world_tests {
         let candidate=w.analogy_localized_bad.clone().unwrap();
         assert!(!actual_bad.contains(&candidate));
         assert_eq!(actual_bad.len(),2);
+    }
+}
+
+
+#[cfg(test)]
+mod andreas_g24_world_tests {
+    use super::*;
+    use crate::temporal::TemporalExplanationState;
+
+    fn ids()->[u128;4]{[401,402,403,404]}
+
+    #[test]
+    fn g12_requires_explicit_bridge_before_temporal_reports(){
+        let mut w=World::empty();
+        w.apply(&World::initial_record_v12(&ids())).unwrap();
+        assert_eq!(w.policy_version,12);
+        assert!(w.temporal_bridge.is_none());
+
+        let report=World::temporal_report_record(
+            "mentor_ro","mentor_lek",0,"unit").unwrap();
+        assert!(w.apply(&report).is_err());
+        assert!(w.temporal_bridge.is_none());
+    }
+
+    #[test]
+    fn g12_k4_one_bit_report_is_zero_only_under_budget1(){
+        let mut w=World::empty();
+        w.apply(&World::initial_record_v12(&ids())).unwrap();
+        w.apply(&World::temporal_open_record("epoch0","epoch1",1).unwrap()).unwrap();
+
+        for (a,b,q) in [
+            ("mentor_ro","mentor_lek",1),
+            ("mentor_ro","spire_1",0),
+            ("mentor_ro","spire_2",0),
+            ("mentor_lek","spire_1",0),
+            ("mentor_lek","spire_2",0),
+            ("spire_1","spire_2",0),
+        ] {
+            w.apply(&World::temporal_report_record(a,b,q,"unit").unwrap()).unwrap();
+        }
+
+        let e=w.temporal_explanations().unwrap();
+        assert_eq!(e.state,TemporalExplanationState::ZeroOnly);
+        assert_eq!(e.candidates.len(),1);
+        assert_eq!(e.candidates[0].required_audit_errors.len(),1);
+        assert!(e.candidates[0].full_pair_change.values().all(|q|*q==0));
+    }
+
+    #[test]
+    fn g12_decline_is_not_zero_report(){
+        let mut w=World::empty();
+        w.apply(&World::initial_record_v12(&ids())).unwrap();
+        w.apply(&World::temporal_open_record("epoch0","epoch1",1).unwrap()).unwrap();
+
+        w.apply(&World::temporal_report_record(
+            "mentor_ro","mentor_lek",0,"unit").unwrap()).unwrap();
+        w.apply(&World::temporal_decline_record(
+            "mentor_lek","spire_1","unit").unwrap()).unwrap();
+
+        let bridge=w.temporal_bridge.as_ref().unwrap();
+        assert_eq!(bridge.reports.len(),1);
+        assert_eq!(bridge.refused.len(),1);
+        assert!(!bridge.reports.contains_key(&pair_key("mentor_lek","spire_1")));
+    }
+
+    #[test]
+    fn g11_rejects_g12_temporal_events_and_remains_unchanged(){
+        let mut w=World::empty();
+        w.apply(&World::initial_record_v11(&ids())).unwrap();
+        let before=w.summary();
+        let event=World::temporal_open_record("epoch0","epoch1",1).unwrap();
+        assert!(w.apply(&event).is_err());
+        assert_eq!(w.summary(),before);
+        assert!(w.temporal_bridge.is_none());
+    }
+
+    #[test]
+    fn g12_preserves_g11_active_probe_loop(){
+        let mut w=World::empty();
+        w.apply(&World::initial_record_v12(&ids())).unwrap();
+        w.apply("T").unwrap();
+        assert!(w.active_probe.pending.is_some());
     }
 }
