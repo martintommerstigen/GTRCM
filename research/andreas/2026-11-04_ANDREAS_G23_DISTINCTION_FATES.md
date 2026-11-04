@@ -1,9 +1,11 @@
-# Andreas G23 — Distinksjonens skjebner: opphør, fast vedvaring og bevegelig mønster
+# Andreas AB4 — Distinksjonens skjebner: opphør, fast vedvaring og bevegelig mønster
 
 **Dato:** 2026-11-04  
 **Gren:** `research/andreas-g23-distinction-fates-2026-11-04`  
 **Forelder:** Andreas G22.  
 **Status:** REP / DER / DEM / NEG. Ikke partikkel-GEN og ikke naturens tidslov.
+
+**Nummereringskorrigering:** Denne antibyggingslinjen fikk først lokale G20–G23-navn før det ble oppdaget at repoet allerede har en annen Andreas G20–G30-linje. Kanonisk navn her er Andreas AB4; historiske branch-/scriptnavn beholdes kun som proveniens.
 
 ## 1. Rogers korreksjon
 
