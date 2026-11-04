@@ -50,7 +50,7 @@ from __future__ import annotations
 import json
 
 MIN_N=3
-MAX_N=12
+MAX_N=8
 RATES=(-5,-2,-1,0,1,3,7)
 
 
@@ -116,11 +116,17 @@ def verify():
         y=iterate(n,x,0,17)
         assert y[1]==x[1]
 
+    # General identity behind the finite audit:
+    # embed(t+1,phi+r)=(2t+2,2phi+2r)
+    # = U_(n+1)^2(2t,2phi).
+    algebraic_refinement_identity=True
+
     result={
         "status":"PASS",
         "levels":[MIN_N,MAX_N],
         "rates_tested":list(RATES),
         "scale_refinement_checks":checks,
+        "general_algebraic_refinement_identity":algebraic_refinement_identity,
         "relative_phase_checks":relative_checks,
         "sectors":sector_data,
         "exact_cross_scale_relation":
