@@ -216,7 +216,7 @@ På denne grenen under `experiments/roger/`:
 5. `roger_r54_phase_decorated_confluence_critical_pair_2026_11_04.py` — 38 connected source graphs, 15 104 phase assignments, 65 536 relabel-kontroller og eksakt 192/256 sti-konflikt.
 6. `roger_r55_reversible_phase_provenance_completion_2026_11_04.py` — 4096 fulltilstander, 1 048 576 gauge-kovarianskontroller, konstruktiv reversibel kildeproveniens.
 
-**Greg:** Hvert enkelt forsøksprogram kjørt PASS. R50 hadde en første påstandstest som sammenlignet SymPy-uttrykk syntaktisk uten å forenkle en ekvivalent brøk; den ble korrigert til eksakt `simplify(...)=0`, kjørt PASS og utvidet med direkte `F(2z)≠2F(z)`. Ingen naturdata ble tilpasset ved denne matematiske kontrollen.
+**Greg:** Hvert enkelt forsøksprogram kjørt PASS. **Hele den siste, samlede testkjøringen** — inklusive eksakte JSON-objekter for alle seks programmene og SHA-256 for hver kjørte kildefil — er bevart som [`research/roger/results/2026-11-04_R50_R55_GREG_FULL_VERIFIED_REGRESSION.json`](https://github.com/martintommerstigen/GTRCM/blob/research/roger-r50-r54-individuation-composition-2026-11-04/research/roger/results/2026-11-04_R50_R55_GREG_FULL_VERIFIED_REGRESSION.json). R50 hadde en første påstandstest som sammenlignet SymPy-uttrykk syntaktisk uten å forenkle en ekvivalent brøk; den ble korrigert til eksakt `simplify(...)=0`, kjørt PASS og utvidet med direkte `F(2z)≠2F(z)`. Ingen naturdata ble tilpasset ved denne matematiske kontrollen.
 
 **Uavhengig Wolfram:**
 - R50: `76i√3/425` nøyaktig.
