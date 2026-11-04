@@ -66,8 +66,12 @@ def circle_distance(x:F,y:F)->F:
 
 
 def nearest_grid_error(x:F,n:int)->F:
-    G=group(n)
-    return min(circle_distance(x,g) for g in G)
+    """Exact distance to nearest level-n dyadic phase, no grid scan."""
+    den=1<<n
+    scaled=x*den
+    floor=scaled.numerator//scaled.denominator
+    frac=scaled-F(floor)
+    return min(frac,F(1)-frac)/den
 
 
 def verify():
@@ -101,9 +105,10 @@ def verify():
         mesh=F(1,1<<n)
         worst_nearest_bound=mesh/2
 
-        # Exact test on a much finer dyadic audit grid.
-        audit_den=1<<(n+4)
-        audit_points=[F(k,audit_den) for k in range(audit_den)]
+        # Exact local-cell audit. Translation invariance means it is enough to
+        # test the 16 substeps inside one level-n mesh interval.
+        audit_den=16*(1<<n)
+        audit_points=[F(k,audit_den) for k in range(17)]
         errors=[nearest_grid_error(x,n) for x in audit_points]
         max_error=max(errors)
         assert max_error==worst_nearest_bound
