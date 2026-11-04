@@ -8,6 +8,7 @@ pub mod continuity;
 pub mod discrimination;
 pub mod active_probe;
 pub mod analogy;
+pub mod temporal;
 pub mod skin;
 pub mod inbox;
 #[cfg(test)] mod r35_integration_tests;
