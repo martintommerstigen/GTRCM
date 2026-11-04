@@ -170,9 +170,9 @@ Kjeden er:
 [
 E_0
 Rightarrow
-E_2	ext{ blir mulig}
+E_2\text{ blir mulig}
 Rightarrow
-E_1	ext{ blir mulig}.
+E_1\text{ blir mulig}.
 ]
 
 Dette er ikke en fast edge-path.
@@ -184,7 +184,7 @@ Mulighetsstrukturen endres sammen med virksomheten.
 For alle:
 
 [
-256	imes16	imes24=98,304
+256\times16\times24=98,304
 ]
 
 state/permutation-kombinasjoner ble kontrollert:
@@ -240,11 +240,11 @@ Selve (Gamma) inneholder ingen regel som velger én av dem.
 Dermed:
 
 [
-oxed{
-	ext{tilgjengelig videreføring}
+\boxed{
+\text{tilgjengelig videreføring}
 
 eq
-	ext{actualisert videreføring}.
+\text{actualisert videreføring}.
 }
 ]
 
@@ -273,10 +273,10 @@ AB6:
 Dermed kan vi modellere:
 
 [
-oxed{
-	ext{virksom forskjell}
+\boxed{
+\text{virksom forskjell}
 leftrightarrow
-	ext{hvilke videre hendelser som er mulige}
+\text{hvilke videre hendelser som er mulige}
 }
 ]
 
@@ -349,10 +349,10 @@ Dette er ikke et programmeringsproblem.
 Det er den nå tydeligste åpne fundamentale fysikkbroen:
 
 [
-oxed{
-	ext{ikke-NEI}
-	o
-	ext{JA}
+\boxed{
+\text{ikke-NEI}
+\to
+\text{JA}
 }
 ]
 
