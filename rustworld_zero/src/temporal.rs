@@ -118,6 +118,15 @@ pub struct TemporalDriftCandidate {
 }
 
 #[derive(Clone, Debug, PartialEq, Eq)]
+pub struct TemporalQueryChoice {
+    pub pair: Pair,
+    pub candidates_if_zero: usize,
+    pub candidates_if_one: usize,
+    pub worst_case_candidates: usize,
+    pub total_branch_candidates: usize,
+}
+
+#[derive(Clone, Debug, PartialEq, Eq)]
 pub struct TemporalExplanationSet {
     pub assumed_bad_audit_budget: usize,
     pub state: TemporalExplanationState,
@@ -376,6 +385,90 @@ impl TemporalContinuityLedger {
             state,
             candidates,
         })
+    }
+
+    /// Choose the next temporal pair-audit using only the current
+    /// explanation geometry.
+    ///
+    /// For each available unaudited pair, simulate report 0 and report 1 and
+    /// choose the pair minimizing:
+    ///   1. worst surviving candidate count,
+    ///   2. total branch candidate count,
+    ///   3. pair name as deterministic tie-break.
+    ///
+    /// temporarily_unresponsive is scheduling state only. It is not a
+    /// refusal and it does not create a temporal report.
+    pub fn choose_next_audit(
+        &self,
+        assumed_bad_audit_budget: usize,
+        temporarily_unresponsive: &BTreeSet<Pair>,
+    ) -> Result<Option<TemporalQueryChoice>, String> {
+        if self.explanation_set(assumed_bad_audit_budget)?.state
+            == TemporalExplanationState::Contradiction
+        {
+            return Ok(None);
+        }
+
+        let mut choices = Vec::new();
+
+        for i in 0..self.nodes.len() {
+            for j in (i + 1)..self.nodes.len() {
+                let pair = norm(&self.nodes[i], &self.nodes[j]);
+                if self.reports.contains_key(&pair)
+                    || self.refused.contains(&pair)
+                    || temporarily_unresponsive.contains(&pair)
+                {
+                    continue;
+                }
+
+                let mut zero = self.clone();
+                zero.observe(
+                    &pair.0,
+                    &pair.1,
+                    0,
+                    "simulated_query_branch_zero",
+                )?;
+                let mut one = self.clone();
+                one.observe(
+                    &pair.0,
+                    &pair.1,
+                    1,
+                    "simulated_query_branch_one",
+                )?;
+
+                let c0 = zero
+                    .explanation_set(assumed_bad_audit_budget)?
+                    .candidates
+                    .len();
+                let c1 = one
+                    .explanation_set(assumed_bad_audit_budget)?
+                    .candidates
+                    .len();
+
+                choices.push(TemporalQueryChoice {
+                    pair,
+                    candidates_if_zero: c0,
+                    candidates_if_one: c1,
+                    worst_case_candidates: c0.max(c1),
+                    total_branch_candidates: c0 + c1,
+                });
+            }
+        }
+
+        choices.sort_by(|a, b| {
+            (
+                a.worst_case_candidates,
+                a.total_branch_candidates,
+                &a.pair,
+            )
+                .cmp(&(
+                    b.worst_case_candidates,
+                    b.total_branch_candidates,
+                    &b.pair,
+                ))
+        });
+
+        Ok(choices.into_iter().next())
     }
 
     /// Exact small-graph edge connectivity for research claims.
@@ -842,5 +935,82 @@ mod g23_explanation_set_tests {
         assert_eq!(c.full_pair_change[&norm("A","C")], 0);
         assert_eq!(c.full_pair_change[&norm("A","D")], 0);
         assert!(c.required_audit_errors.is_empty());
+    }
+}
+
+
+#[cfg(test)]
+mod g27_active_query_tests {
+    use super::*;
+
+    fn ns4() -> Vec<String> {
+        ["A","B","C","D"].into_iter().map(str::to_string).collect()
+    }
+
+    #[test]
+    fn query_choice_is_deterministic_and_truth_free() {
+        let t=TemporalContinuityLedger::new("e0","e1",ns4()).unwrap();
+        let none=BTreeSet::new();
+        let first=t.choose_next_audit(1,&none).unwrap().unwrap();
+        let second=t.choose_next_audit(1,&none).unwrap().unwrap();
+        assert_eq!(first,second);
+        assert_eq!(first.pair,norm("A","B"));
+        assert_eq!(first.candidates_if_zero,8);
+        assert_eq!(first.candidates_if_one,8);
+    }
+
+    #[test]
+    fn uniqueness_does_not_stop_query_when_unaudited_pair_remains() {
+        let mut t=TemporalContinuityLedger::new("e0","e1",ns4()).unwrap();
+        for (a,b,q) in [
+            ("A","B",0),("A","C",0),("A","D",0),
+            ("B","C",0),("B","D",0),
+        ] {
+            t.observe(a,b,q,"g27_unit").unwrap();
+        }
+
+        let e=t.explanation_set(1).unwrap();
+        assert!(matches!(
+            e.state,
+            TemporalExplanationState::ZeroOnly |
+            TemporalExplanationState::UniqueNonzero
+        ));
+
+        let next=t.choose_next_audit(1,&BTreeSet::new()).unwrap().unwrap();
+        assert_eq!(next.pair,norm("C","D"));
+    }
+
+    #[test]
+    fn contradiction_stops_further_query() {
+        let mut t=TemporalContinuityLedger::new("e0","e1",ns4()).unwrap();
+        for (a,b,q) in [
+            ("A","B",1),("A","C",1),("A","D",0),
+            ("B","C",1),("B","D",0),("C","D",0),
+        ] {
+            t.observe(a,b,q,"g27_unit").unwrap();
+        }
+        assert_eq!(
+            t.explanation_set(1).unwrap().state,
+            TemporalExplanationState::Contradiction
+        );
+        assert_eq!(
+            t.choose_next_audit(1,&BTreeSet::new()).unwrap(),
+            None
+        );
+    }
+
+    #[test]
+    fn temporary_unresponsive_changes_scheduling_without_refusal() {
+        let t=TemporalContinuityLedger::new("e0","e1",ns4()).unwrap();
+        let first=t.choose_next_audit(1,&BTreeSet::new()).unwrap().unwrap();
+
+        let cooldown=BTreeSet::from([first.pair.clone()]);
+        let alternate=t.choose_next_audit(1,&cooldown).unwrap().unwrap();
+        assert_ne!(alternate.pair,first.pair);
+        assert!(!t.refused.contains(&first.pair));
+        assert!(!t.reports.contains_key(&first.pair));
+
+        let after=t.choose_next_audit(1,&BTreeSet::new()).unwrap().unwrap();
+        assert_eq!(after.pair,first.pair);
     }
 }
