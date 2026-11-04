@@ -14,10 +14,10 @@ G20 viste at carrier-labels kan multipliseres vilkårlig uten at operativ fysikk
 Det ga en sterk NEG:
 
 [
-	ext{flere representerte labels}
+\text{flere representerte labels}
 
 otRightarrow
-	ext{flere operative individer}.
+\text{flere operative individer}.
 ]
 
 Men «dette er ikkedette» krever også en positiv formulering av når et skille faktisk finnes.
@@ -74,10 +74,10 @@ ikke lenger en symmetri av den tilgjengelige responsstrukturen.
 Dette gir G21s operative grensebegrep:
 
 [
-oxed{
-	ext{grense}
+\boxed{
+\text{grense}
 =
-	ext{tap av konsekvensbevarende substituerbarhet}.
+\text{tap av konsekvensbevarende substituerbarhet}.
 }
 ]
 
@@ -164,16 +164,16 @@ Interchangeability:
 Dermed:
 
 [
-oxed{
-576	o16	o1
+\boxed{
+576\to16\to1
 }
 ]
 
 samtidig som:
 
 [
-oxed{
-2	o4	o8.
+\boxed{
+2\to4\to8.
 }
 ]
 
@@ -189,7 +189,7 @@ G21 beregner også korteste distinguisher.
 
 [
 (0,0)
-quad	ext{og}quad
+quad\text{og}quad
 (0,1)
 ]
 
@@ -213,7 +213,7 @@ Da finnes en virksom grense mellom dem.
 
 [
 (0,0)
-quad	ext{og}quad
+quad\text{og}quad
 (0,2)
 ]
 
@@ -244,7 +244,7 @@ G21 gjør formuleringen mindre metaforisk.
 I en konkret operativ modell betyr:
 
 [
-	ext{dette er ikkedette}
+\text{dette er ikkedette}
 ]
 
 at de to ikke lenger kan substitueres under den relevante virksomheten uten at en konsekvens endres.
@@ -262,15 +262,15 @@ Men flere virksomt uavhengige distinctions kan kryssklassifisere.
 G21 viser allerede:
 
 [
-2	o4	o8.
+2\to4\to8.
 ]
 
 Dermed følger ikke:
 
 [
-	ext{ett lokalt binært skille}
+\text{ett lokalt binært skille}
 Rightarrow
-	ext{universet består av to typer ting}.
+\text{universet består av to typer ting}.
 ]
 
 Binær form er formen på én ja/nei-skilleprøve, ikke nødvendigvis naturens totale ontologi.
