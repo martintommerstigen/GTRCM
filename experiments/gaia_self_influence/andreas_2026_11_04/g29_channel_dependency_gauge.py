@@ -53,7 +53,7 @@ matrices with:
     components k = 1..4
 
 Total matrices:
-    sum 2^(m*k) = 70,308.
+    sum 2^(m*k) = 74,924.
 
 REP/DER/DEM/NEG only. A itself is an architectural/source-provenance model,
 not learned here.
@@ -236,7 +236,7 @@ def exhaustive_matrix_check() -> dict:
         for m in range(2, 5)
         for k in range(1, 5)
     )
-    assert total == expected_total == 70308
+    assert total == expected_total == 74924
 
     return {
         "matrices": total,
