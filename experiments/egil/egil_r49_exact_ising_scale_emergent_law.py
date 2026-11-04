@@ -65,7 +65,6 @@ def audit():
             assert nextK>0 and nextK<coupling
             assert is_close(mp.tanh(nextK),mp.tanh(coupling)**2)
             assert is_close(xi(nextK,nexta),baseline_xi)
-            assert is_close(T(coupling)**2,prefactor(coupling)*T(nextK)) if False else True
             originalT2=T(coupling)**2
             coarseT=prefactor(coupling)*T(nextK)
             for row in range(2):
