@@ -101,7 +101,7 @@ def run():
                     opening_in_rule+=1
                     has_open=True
                     counts["openings"]+=1
-                    assert i not in gamma(y,a,b) # never reversible local flip
+                    assert all(event(y,j)[j]>y[j] for j in gamma(y,a,b))  # no reverse; a further step at i is allowed
                     assert s not in sinks(y)
                     if w is None and (a,b)==(1,1) and s==(1,1,0,0):
                         w={"a":a,"b":b,"initial":s,
