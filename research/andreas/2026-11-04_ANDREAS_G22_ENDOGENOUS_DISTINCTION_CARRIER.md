@@ -1,9 +1,11 @@
-# Andreas G22 — Endogen rolle som bærer av et skille under anonym dynamikk
+# Andreas AB3 — Endogen rolle som bærer av et skille under anonym dynamikk
 
 **Dato:** 2026-11-04  
 **Gren:** `research/andreas-g22-endogenous-distinction-carrier-2026-11-04`  
 **Forelder:** Andreas G21.  
 **Status:** REP / DER / DEM / NEG. Ikke instrument-GEN, ikke naturens mikroregel.
+
+**Nummereringskorrigering:** Denne antibyggingslinjen fikk først lokale G20–G23-navn før det ble oppdaget at repoet allerede har en annen Andreas G20–G30-linje. Kanonisk navn her er Andreas AB3; historiske branch-/scriptnavn beholdes kun som proveniens.
 
 ## 1. Spørsmålet
 
