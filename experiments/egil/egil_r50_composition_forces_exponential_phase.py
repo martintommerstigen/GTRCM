@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Egil R50 — action-phase exponential is CONDITTIONALLY forced by composition.
+"""Egil R50 — action-phase exponential is CONDITIONALLY forced by composition.
 
 Assume that a real operational quantity S is additive over sequential
 contacts, and that a normalized nondissipating complex phase weight W(S)
