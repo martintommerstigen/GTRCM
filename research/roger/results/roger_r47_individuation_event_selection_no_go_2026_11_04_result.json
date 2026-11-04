@@ -1,0 +1,148 @@
+{
+  "all_16_laws_are_bijective_involutions": true,
+  "all_16_laws_distinct_on_anonymous_quotient": true,
+  "anonymous_permutation_orbits": 35,
+  "chosen_alternative_majority": {
+    "anonymous_orbits": 35,
+    "from_unindividuated_r0_no_spontaneous_birth": true,
+    "full_four_macro_birth": true,
+    "full_four_macro_death": true,
+    "initial_visible_count_and_reservoir_count_classes": 25,
+    "law_mask_binary": "1100",
+    "minimum_response_closed_classes_for_this_two_count_probe": 28,
+    "preparation_response_visible_count_for_reservoir_k_1_to_4": {
+      "1": 0,
+      "2": 0,
+      "3": 3,
+      "4": 4
+    }
+  },
+  "chosen_example_eik_parity": {
+    "anonymous_orbits": 35,
+    "from_unindividuated_r0_no_spontaneous_birth": true,
+    "full_four_macro_birth": true,
+    "full_four_macro_death": true,
+    "initial_visible_count_and_reservoir_count_classes": 25,
+    "law_mask_binary": "1010",
+    "minimum_response_closed_classes_for_this_two_count_probe": 29,
+    "preparation_response_visible_count_for_reservoir_k_1_to_4": {
+      "1": 0,
+      "2": 2,
+      "3": 0,
+      "4": 4
+    }
+  },
+  "classification": "REP/DER/DEM/NEG. No verified GR/QM/SM or actual event selector generated.",
+  "equivariant_stochastic_selector_parameter_not_determined_by_symmetry": {
+    "0": {
+      "P_one_participant": "0",
+      "P_two_participants": "1",
+      "nonzero_outcomes": 6
+    },
+    "1": {
+      "P_one_participant": "1",
+      "P_two_participants": "0",
+      "nonzero_outcomes": 4
+    },
+    "1/2": {
+      "P_one_participant": "1/2",
+      "P_two_participants": "1/2",
+      "nonzero_outcomes": 10
+    },
+    "1/4": {
+      "P_one_participant": "1/4",
+      "P_two_participants": "3/4",
+      "nonzero_outcomes": 10
+    },
+    "3/4": {
+      "P_one_participant": "3/4",
+      "P_two_participants": "1/4",
+      "nonzero_outcomes": 10
+    }
+  },
+  "fine_states": 256,
+  "full_equivariance_checks_all_16_laws": 98304,
+  "full_macro_birth_and_death_compatible_laws": 8,
+  "information_lower_bound_bits": 3,
+  "limits": [
+    "Fixed K4 of four carriers and binary reservoirs were pre-given.",
+    "The family of 16 gate functions is an investigator-chosen REP.",
+    "Reversible and S4-equivariant does not automatically select a physical JA event.",
+    "All four full-birth transitions have actual r=1111 in the current physical state.",
+    "The stochastic alpha families are mathematical symmetry-allowed kernels, not a quantum Born rule.",
+    "The choice among many permitted laws needs additional physically discriminating structure, observed source law or a justified event-selection principle.",
+    "Analytic q(v_count,r_count) is not an installed physical sensor."
+  ],
+  "masks_of_birth_compatible_laws": [
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "minimum_physically_prepared_source_probes_to_identify_eight_laws": 3,
+  "present_one_hot_reservoir_as_causal_symmetry_breaker": {
+    "after_visible_count": 1,
+    "initial_reservoir_seed_count": 1,
+    "initial_visible_count": 0,
+    "label_equivariant": true
+  },
+  "source": "Eik R39 scale_relative_participant_birth.py, verified distinct follow-up",
+  "symmetry_stabilizer_no_go": {
+    "S4_fixed_fine_states": 4,
+    "deterministic_equivariant_one_hot_birth_from_fully_homogeneous_state_impossible": true,
+    "fully_symmetric_initial_state": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "one_visible_participant_is_not_symmetry_fixed": true,
+    "one_visible_participant_outputs": 4,
+    "simultaneous_four_birth_permitted": true
+  },
+  "two_count_macro_closure_failure_witness": {
+    "different_later_observations": [
+      [
+        1,
+        2
+      ],
+      [
+        3,
+        2
+      ]
+    ],
+    "eik_model_minimum_closed_count_probe_classes": 29,
+    "input_a": [
+      1,
+      0,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0
+    ],
+    "input_b": [
+      0,
+      0,
+      1,
+      0,
+      1,
+      1,
+      0,
+      0
+    ],
+    "same_initial_observations": [
+      1,
+      2
+    ]
+  }
+}
