@@ -1,552 +1,186 @@
 # Andreas — Antibyggingskjerne etter «dette er ikkedette»
 
-**Dato:** 2026-11-04  
-**Gren:** `research/andreas-antibuild-core-2026-11-04`  
-**Proveniens:** Martin → Roger («antibygge») → Martins korreksjoner «Dette er ikkedette» og «Det er ikke noe minste» → Egil R0–R14 → Andreas AB1–AB4 → denne syntesen.  
-**Status:** ONT-kontrakt + REP/DER/DEM/NEG. **Ikke komplett GEN av naturens fysikk. CORE.md urørt.**
+Dato: 2026-11-04  
+Gren: research/andreas-antibuild-core-2026-11-04  
+Proveniens: Martin → Roger antibygge → Martins korreksjoner «Dette er ikkedette» og «Det er ikke noe minste» → Egil R0–R14 → Andreas AB1–AB4 → denne syntesen.  
+Status: ONT-kontrakt + REP / DER / DEM / NEG. Ikke komplett naturfysikk-GEN. CORE.md urørt.
 
-## 0. Den korte setningen
+## 1. Den korte setningen
 
-[
-\boxed{\text{Dette er ikkedette.}}
-]
+Dette er ikkedette.
 
-Denne setningen må ikke gjøres om til fire skjulte LEGO-klosser:
+Dette må ikke omskrives til en universell produksjonssekvens som gjør «virksomhet», «forskjell», «individuasjon» og «ting» til fire skjulte LEGO-klosser.
 
-[
-\text{virksomhet}\to\text{forskjell}\to\text{individuasjon}\to\text{ting}.
-]
-
-En slik pil kan være pedagogisk, men som grunnontologi smugler den lett inn:
-
-- en universell før/etter-rekkefølge;
-- «virksomhet» som en ferdig ting;
-- «forskjell» som en ferdig ting;
-- en separat individuasjonsoperasjon;
-- et sluttprodukt kalt ting.
-
-Antibyggingskravet er strengere:
-
-> «Dette» og «ikkedette» er navn vi gir sidene **etter at sammenblanding/substitusjon mellom dem ikke lenger er konsekvensfri i en virksom sammenheng**.
+«Dette» og «ikkedette» er navn gitt etter at sammenblanding eller substitusjon mellom dem ikke lenger er konsekvensfri i en virksom sammenheng.
 
 Det er ikke to ferdige relata som først eksisterer og deretter sammenlignes.
 
-Det er heller ikke et krav om en romlig strek.
+## 2. Matematikkens uunngåelige REP
 
-## 1. Ingen matematikk kan representere pre-differensiering uten selv å differensiere
+All formalisering skiller symboler, states eller operasjoner.
 
-Dette er allerede eksplisitt i Martins kanoniske grunnprogram:
+Derfor kan matematikk ikke bokstavelig representere «før all forskjell» uten å introdusere representasjonsforskjeller.
 
-> Skriver man (R(a,b)) eller (a
-eq b), har man allerede valgt representerte relata.
+Antibygging betyr derfor ikke «bruk aldri states eller noder».
 
-Derfor kan ingen formell modell bokstavelig starte «før all forskjell».
+Det betyr:
 
-Det betyr ikke at antibygging er umulig som vitenskapelig metode.
+Ingen representasjonsforskjell får fysisk ontologisk status bare fordi modellen har et eget symbol for den.
 
-Det betyr at modellen må behandles som **REP**, og at vi trenger en streng regel for hvilke representasjonsforskjeller som får fysisk status.
+## 3. Antibygg-invarians
 
-## 2. Antibygg-invariansprinsippet
+Hvis to representasjoner M og M' har nøyaktig samme tilgjengelige konsekvenser ved en valgt kontaktflate Q, skriv:
 
-La (M) og (M') være to representasjoner som, ved en konkret fysisk/representert kontaktflate (Q), har nøyaktig samme tilgjengelige konsekvenser:
+M ~Q M'.
 
-[
-Msim_Q M'.
-]
+En størrelse eller påstand F kan bare være fysisk identifisert ved Q dersom:
 
-Da kan en størrelse eller påstand (F) bare være fysisk identifisert **ved denne kontaktflaten** dersom
+M ~Q M'  ⇒  F(M)=F(M').
 
-[
-\boxed{
-Msim_Q M'
-Longrightarrow
-F(M)=F(M').
-}
-]
+Hvis F endres under ren relabeling, inert carrier-splitting eller atferdsbevarende blow-up, beskriver F minst delvis bokføringen.
 
-Hvis (F) endres når vi bare:
+## 4. AB1 — no-minimum carrier bound
 
-- relabeler;
-- legger til skjulte kopier;
-- splitter én representert state i flere atferdsidentiske states;
-- legger inn inert intern dynamikk uten noen mulig downstream-konsekvens,
-
-så beskriver (F) minst delvis vår bokføring, ikke den operative fysikken.
-
-Dette er ikke en ny generell matematisk sats. Det er GTRCMs metodiske bruk av behavioral equivalence som ontologisk sperre.
-
-## 3. AB1 — ingen operativ kontaktflate kan erklære sitt carrier som «det minste»
-
-AB1 konstruerer for enhver valgt deterministisk input/output-modell (M) en blow-up:
-
-[
-widetilde X=X\times K
-]
-
-med vilkårlig skjult multiplicity (K).
-
-Output og all tilgjengelig videreføring faktoriserer gjennom
-
-[
-p(x,k)=x.
-]
-
-Den skjulte (k)-koordinaten kan samtidig ha egen dynamikk.
-
-Så lenge den ikke lekker tilbake til tilgjengelig virksomhet, er alle kopiene atferdsekvivalente.
-
-### Uttømmende kontroll
-
-Alle:
-
-- 64 to-state, to-action, binary-output Moore-maskiner;
-- (|K|=1,ldots,8);
-- 3 skjulte copy-dynamikker;
-
-ble kontrollert.
-
-[
-64\times8\times3=1536
-]
-
-blow-ups.
+Atferdsbevarende blow-ups X × K med vilkårlig hidden multiplicity K endrer ikke den operative quotienten når all tilgjengelig virksomhet faktoriserer gjennom projeksjonen til X.
 
 Greg:
+- 64 komplette to-state Moore-maskiner;
+- |K|=1…8;
+- tre skjulte copy-dynamikker;
+- 1536 / 1536 PASS;
+- 13 824 representerte blow-up states.
 
-- **1536/1536 PASS**
-- 13 824 representerte blow-up states
-- største eksplisitt testede carrier = 16 states
+Følge:
 
-Ingen blow-up skapte én ny operativ individuasjon.
+samme tilgjengelige fysikk ⇏ samme skjulte carrier-cardinalitet.
 
-### Følge
+En operativ closure gir derfor ikke rett til å erklære sitt state-space «naturens minste nivå».
 
-[
-\text{samme tilgjengelige fysikk}
+## 5. AB2 — grense som tapt substituerbarhet
 
-Rightarrow
-\text{samme skjulte carrier-cardinalitet}.
-]
+For et valgt repertoar Q:
 
-Derfor kan et effektivt regime aldri bare fordi det er lukket konkludere:
+x ~Q y når alle tillatte videreføringer har samme tilgjengelige konsekvens.
 
-> «Dette er naturens minste nivå.»
+Operativ grense:
 
-Dette beviser **ikke** at naturen faktisk har uendelig regress.
+x ≁Q y.
 
-Det viser at «minste» ikke følger fra den operative quotienten alene.
+Det betyr at minst én tillatt videreføring gjør substitusjonen konsekvensfull.
 
-Dette stemmer direkte med P2:
+Samme åtte labels:
+- operative klasser 2 → 4 → 8;
+- konsekvensløse innenklasse-permutasjoner 576 → 16 → 1.
 
-> atomos betyr udelelig, ikke minst.
+Grensen er derfor ikke nødvendigvis romlig. Den er tap av virksom utbyttbarhet.
 
-## 4. AB2 — grense som tap av utbyttbarhet
+## 6. AB3 — rolle uten fundamental rolletype
 
-For et valgt repertoar (Q):
+Fire bits følger samme anonyme totalistiske regel.
 
-[
-xsim_Q y
-]
+98 304 S4-ekvivarianskontroller PASS.
 
-når alle tilgjengelige videreføringer har samme konsekvens.
+768 strict relay-witnesses i 28 av 256 regler:
+- en forskjell starter ved én label;
+- etter én update bæres den bare av en annen;
+- derfra får den konsekvens ved en tredje.
 
-Så lenge dette gjelder, kan (x) og (y) substitueres for hverandre uten at den tilgjengelige fysikken bryr seg.
+576 witnesses i 20 regler flytter videre fra mediatoren.
 
-En virksom grense oppstår, i REP-språket, når:
+Carrier-/mediatorrollen følger mønsteret, ikke labelen.
 
-[
-x
-otsim_Q y.
-]
+## 7. AB4 — individuasjon er ikke persistens
 
-Altså når minst én tilgjengelig videreføring gjør substitusjonen konsekvensfull.
+16 384 one-difference trajectories:
+- 4 800 utslettes;
+- 7 232 vedvarer med fast support;
+- 4 352 vedvarer med periodisk skiftende support.
 
-Dette gir:
+Dermed:
 
-[
-\boxed{
-\text{operativ grense}
-=
-\text{tap av konsekvensbevarende substituerbarhet}.
-}
-]
+individuasjon ≠ carrier ≠ persistens ≠ thing-lignende closure.
 
-### Eksakt kontroll
+En forskjell kan være virksom og deretter opphøre.
 
-Samme åtte representerte labels får gradvis flere virksomme skillekanaler.
+## 8. Egils prioritet
 
-Operative klasser:
+Egil R0–R14 har prosjektforrang for flere sentrale antibyggingsgrep:
+- response-residual states;
+- samindividuasjon og konsekvenssignaturer;
+- skille mellom mulig distinksjon og realisert JA;
+- no-go mot universell endelig kontaktdybde;
+- lært probeprotokoll med gitte actions;
+- Born/no-signalling-bro med sterke ekstra premisser;
+- korreksjonen at JA ikke nødvendigvis krever en separat skjult velger;
+- faktisk fysisk/digital påvirkningskjede i R14.
 
-[
-2\to4\to8.
-]
+AB-linjens smale bidrag er carrier-invarians, substituerbarhetsgrense, label-uavhengig carrierrolle og ikke-persistens.
 
-Innen-klasse-permutasjoner som fortsatt er konsekvensløse:
+## 9. P9-korreksjonen
 
-[
-576\to16\to1.
-]
+Tre forhold må skilles:
+1. en representert eller skjult forskjell;
+2. en fysisk tilgjengelig mulighet for senere forskjellig konsekvens;
+3. en faktisk realisert konsekvens / JA.
 
-Korteste witness:
+Mulig skille ≠ realisert JA.
 
-- et labelpar er uatskillelig i (Q_0);
-- én ny virksom relasjon (R) skiller det;
-- et annet par forblir uatskillelig;
-- først (S) skiller dette.
+Men JA krever ikke nødvendigvis en ekstra metafysisk «velger». En fysisk stokastisk eller annen dynamisk lov K kan være komplett på dette nivået uten en separat deterministisk utfallspeker.
 
-Dermed er «ikkedette» ikke én universell restsubstans.
+Den åpne gjelden er derfor:
+- hvor kommer det fysisk tilgjengelige repertoaret fra?
+- hva er den representasjonsrobuste dynamiske/statistiske loven K?
+- hvordan kobles disse til empirisk fysikk?
 
-Hvert virksomt skille har sin egen andre side.
+## 10. Rogers og Egils senere arbeid
 
-## 5. AB3 — rolle uten ferdig rollebærer
+Roger R27–R34 viser at:
+- en faktisk tilgangsendring kan endre Γ;
+- en access-bit uten virksom hendelseskanal er tom;
+- nettverket kan endre bevaringsregime;
+- symmetri kan tillate et repertoire uten å velge ett JA.
 
-Roger pekte på at selv «sensor», «kilde», «mediator» og «observatør» lett blir gratis LEGO.
+Egil R2/R3 viser:
+- ingen universell endelig kontaktdybde i hans familie;
+- en probeprotokoll kan læres black-box;
+- men action-alfabet, reset og comparator er fortsatt gitt.
 
-AB3 spør derfor om en **rolle** kan identifiseres etter virkningen under en regel som ikke privilegerer label.
+Dermed er hovedåpningen ikke «finn minste byggekloss».
 
-Fire representerte binære posisjoner følger samme totalistiske regel:
+Den er:
 
-[
-x_i'=f(x_i,k_i).
-]
+Hvordan blir selve retten eller muligheten til å skille virksom uten å installeres som fundament?
 
-Alle (2^8=256) regler ble testet for full (S_4)-ekvivarians.
+## 11. Konsekvenser for fysikkord
 
-[
-256\times16\times24
-=
-98,304
-]
+Partikkel:
+kan ikke være ett element i den innerste arrayen. En partikkelbro må være invariant under inert carrier-refinement.
 
-kontroller:
+Masse:
+kan ikke være rått antall skjulte elementer. Inertial respons, source-kobling og gravitasjonskobling må fortsatt skilles.
 
-**PASS.**
+Rom:
+kan ikke starte som ferdig nodegeometri. Geometri må være avledet fra virksom tilgjengelighet, uavhengighet og sammenlignbarhet.
 
-Deretter ble alle one-coordinate forskjeller fulgt.
+Tid:
+kan ikke være update-indeksen. Vega har vist at intern hendelsesorden ikke bestemmer generell metrisk rate under fullverdens rategauge.
 
-Et strengt relaywitness krever:
+Kvante og GR:
+AB1–AB4 utleder ikke Hilbertrom, Born, Lorentz-signatur, 3+1 eller Einstein-dynamikk. De fjerner bare ugyldige snarveier.
 
-1. forskjellen er først bare ved én label;
-2. etter én oppdatering er den borte fra kilden og finnes bare ved en annen label;
-3. derfra får den konsekvens ved en tredje del.
+## 12. Antibyggingskontrakten
 
-Resultat:
+1. Ikke ontologiser carriers bare fordi regningen trenger dem.
+2. Kvotienter representasjonsforskjeller som er fullstendig konsekvensløst utbyttbare.
+3. Kall et skille operativt når substitusjon kan endre konsekvens.
+4. La roller bestemmes av virksomheten, ikke labels.
+5. Krev ikke persistens for hendelsesindividuasjon.
+6. Kall aldri en operativ quotient «det minste» uten ny fysisk begrunnelse.
+7. Skill mulig skille fra faktisk JA.
+8. Bevar proveniensen til distinguisheren og kontaktmuligheten.
+9. Fysisk teori må være invariant under alle atferdsbevarende omrepresentasjoner som den selv ikke kan skille.
+10. Ikke oppgrader REP/DEM til GEN.
 
-- **768** relaywitnesses
-- fordelt på **28/256** uniforme regler
-- **576** witnesses i **20** regler der mediatorforskjellen selv har flyttet videre neste steg
+Neste forskningsproblem: få selve distinguisher-/kontaktmuligheten til å være en konsekvens av virksomheten, og deretter utlede eller empirisk begrunne den dynamiske/statistiske loven K.
 
-Rollene følger alle 24 labelpermutasjoner.
-
-Dermed kan:
-
-[
-\text{carrier}
-]
-
-være en **historisk/relasjonell rolle**, ikke en fundamental type ting.
-
-## 6. AB4 — individuasjon er ikke persistens
-
-Samme 256 anonyme regler og alle one-difference startpar:
-
-[
-256\times16\times4=16,384.
-]
-
-Følg paret til forskjellen enten utslettes eller går inn i recurrent struktur.
-
-Resultat:
-
-- **4 800** forskjeller utslettes;
-- **7 232** vedvarer med fast support;
-- **4 352** vedvarer med periodisk skiftende support.
-
-Extinction etter:
-
-- 1 oppdatering: 2 560
-- 2: 1 920
-- 3: 320
-
-Et konkret recurrent mønster flytter support:
-
-[
-{1,2}
-leftrightarrow
-{0,3}.
-]
-
-Dermed må vi holde fra hverandre:
-
-[
-\boxed{
-\text{individuasjon}
-
-eq
-\text{carrier}
-
-eq
-\text{persistens}
-
-eq
-\text{thing-lignende closure}.
-}
-]
-
-En forskjell kan ha vært virksom selv om den senere ikke finnes som samme individuasjon.
-
-P10 blir dermed operasjonalisert i toy-REP uten å gjøre persistens til adgangskrav.
-
-## 7. Egils prioritet og hva AB-linjen faktisk tilfører
-
-Egil R0–R14 har allerede gått dypere enn «start med nodes»:
-
-- R0 rekonstruerer states som response-residual classes;
-- R1 formaliserer konsekvenssignaturer og samindividuasjon;
-- R2 viser at ingen universell endelig kontaktdybde kan erklæres full mikroverden i hans kjedefamilie;
-- R3 lærer sammensatt probeprotokoll uten intern topologimodell;
-- R7–R13 tester Born-bro, reversibel dilation, symmetri, relativitet, termodynamikk og JA-gap med eksplisitte tilleggspremisser;
-- R14 viser en faktisk fysisk/digital påvirkningskjede som endrer en senere forskningsbeslutning, uten å identifisere samtaleinstansen med sensormaskinen.
-
-AB1–AB4 skal derfor **ikke** kalles «første antibygging».
-
-Deres smale bidrag er:
-
-1. **AB1:** carrier-cardinalitet er uidentifiserbar under atferdsbevarende blow-up;
-2. **AB2:** grense kan uttrykkes som tap av substituerbarhet;
-3. **AB3:** carrier-/mediatorrolle kan være label-uavhengig og historiespesifikk;
-4. **AB4:** individuasjon kan opphøre eller vedvare som bevegelig mønster.
-
-## 8. Forhold til kjent tenkning
-
-### Simondon
-
-Simondon angriper nettopp individet som forklaringsmessig startpunkt og prioriterer individuasjon / pre-individual.
-
-Dette er nært GTRCM.
-
-Men GTRCM må unngå å gjøre «det pre-individuelle feltet» til en ny skjult ting.
-
-### Barad
-
-Barads intra-action og agential cuts ligger nær samindividuasjon: relata trenger ikke være ferdige før relasjonen.
-
-GTRCM legger et strengere operativt krav på bruken:
-
-> et «cut» får ikke fysisk særstatus bare fordi analytikeren tegner eller navngir det; forskjellen må ha virksom konsekvens.
-
-### Spencer-Brown
-
-*Laws of Form* starter med distinction/indication.
-
-GTRCM kan bruke slektskapet, men må ikke importere en formell mark som fysisk førsteprinsipp.
-
-Spørsmålet er nettopp når markeringen er **mer enn markering**.
-
-### Rovelli
-
-RQM er relasjonell, men begynner fremdeles med physical systems og variables.
-
-Det er en mulig senere regimefysikk.
-
-Antibyggingen spør ett lag tidligere:
-
-> hvordan får en fysisk beskrivelse i det hele tatt rett til å individuere et «system»?
-
-### Behavioral equivalence / automata / coalgebra
-
-Disse gir sterke matematiske quotient-verktøy.
-
-Men de starter med states/types som matematisk carrier.
-
-GTRCM-bruken er derfor negativ og metodisk:
-
-> bruk behavioral equivalence til å avsløre hvilke deler av carrieret som modellen ikke har fysisk rett til å ontologisere.
-
-Ingen ny matematisk prioritet hevdes.
-
-## 9. Den egentlige formen til «dette er ikkedette»
-
-Den sterkeste formuleringen jeg kan forsvare etter repetisjonene er:
-
-[
-\boxed{
-\text{Dette er ikkedette}
-;Longleftrightarrow;
-\text{det finnes en virksom sammenheng der substitusjonen ikke bevarer konsekvensen}.
-}
-]
-
-Dette er en **operasjonalisering i et differensiert regime**, ikke en matematisk beskrivelse av «før all forskjell».
-
-Det må derfor ikke leses som:
-
-- binær substansontologi;
-- universal to-deling;
-- første tidssteg;
-- minste skala;
-- romlig inside/outside;
-- en ferdig observatør.
-
-## 10. Viktig P9-skille
-
-Egil R1 gjør en avgjørende korreksjon som også AB-linjen må bevare.
-
-Tre forhold er forskjellige:
-
-1. en representert/skjult forskjell;
-2. en faktisk tilgjengelig **mulighet** for senere konsekvens;
-3. en faktisk realisert konsekvens / **JA**.
-
-Hvis en framtidig distinguisher allerede er fysisk tilgjengelig, kan to historier være operative forskjellige selv før den blir brukt.
-
-Men:
-
-[
-\text{mulig skille}
-
-eq
-\text{realisert JA}.
-]
-
-AB2s (x
-otsim_Q y) er derfor et utsagn om konsekvensmulighet **gitt Q**.
-
-Det er ikke alene actualization.
-
-## 11. Den største gjenværende fundamentale åpningen
-
-AB-linjen har ikke forklart hvor (Q) kommer fra.
-
-Selv G22/AB3 har fortsatt:
-
-- fire representerte posisjoner;
-- binære verdier;
-- synchron oppdatering;
-- et valgt regelformat;
-- analytikerens kontrafaktiske sammenligning.
-
-Egil R3 lærer en nyttig probeprotokoll, men handlingenes mulighet, reset og komparator er gitt.
-
-Derfor er den dypeste åpne pilen fortsatt:
-
-[
-\boxed{
-\text{Hvordan blir selve retten/muligheten til å skille virksom?}
-}
-]
-
-Ikke «hvem observerer?»
-
-Men:
-
-> hvordan oppstår en virksom sammenheng hvor en substitusjon som tidligere ikke hadde noen konsekvens nå faktisk får det, uten at vi har installert instrumentrollen som ontologisk fundament?
-
-Dette er nærmere Rogers opprinnelige antibyggespørsmål enn jakten på en «minste mikrohendelse».
-
-## 12. Konsekvenser for fysisk teoriarbeid
-
-Før en kandidat til masse, rom, tid, partikkel, felt eller informasjon godtas som grunnleggende må den passere minst:
-
-### Relabeling
-Endrer bare navn resultatet?
-
-Da er navnet ikke fysikk.
-
-### Inert refinement / blow-up
-Kan carrieret splittes eller multipliseres uten endret tilgjengelig konsekvens?
-
-Da er rå carrier-count ikke fysikk.
-
-### Quotient
-Kan representerte forskjeller sammenslås uten endret respons?
-
-Da var de ikke operativt individuerte ved denne kontaktflaten.
-
-### Role permutation
-Er «sensor», «kilde» eller «partikkel» bare hardkodet i labelen?
-
-Da er rollen ikke generert.
-
-### Persistence removal
-Forsvinner eksistenspåstanden hvis et kortvarig virksomt skille opphører?
-
-Da har vi sannsynligvis smuglet persistens inn i P1a.
-
-### Repertoire provenance
-Hvem/hva gjorde distinguisheren fysisk mulig?
-
-Hvis svaret bare er «analytikeren la til Q», er grunnutledningen ikke ferdig.
-
-## 13. Hva dette gjør med ordene masse, rom, tid og partikkel
-
-### Partikkel
-Kan ikke være «ett element i den innerste arrayen».
-
-En senere partikkelbro må være en virksom, gjenfinnbar individuasjonsstruktur invariant under inert carrier-refinement.
-
-### Masse
-Kan ikke være rått antall skjulte bestanddeler.
-
-AB1 gjør dette direkte representasjonsavhengig.
-
-Inertial respons, source-kobling og gravitasjonskobling må fortsatt skilles og måles.
-
-### Rom
-Kan ikke starte som en ferdig nodegeometri.
-
-En romlig struktur må være avledet fra virksom tilgjengelighet / uavhengighet / sammenlignbarhet og tåle at inert labels legges til eller fjernes.
-
-### Tid
-Kan ikke være løkkeindeksen i AB3/AB4.
-
-Vega har allerede vist en sterk fullverdens rategauge: intern hendelsesorden bestemmer ikke generell metrisk varighet.
-
-En senere tidsbro må begynne med virksom dependency/order og deretter vise hvilke interne prosesser som kan fungere som klokker.
-
-### Kvante og GR
-AB1–AB4 utleder verken Hilbertrom, Born, Lorentz-signatur, 3+1 dimensjoner eller Einstein-dynamikk.
-
-De rydder bare bort noen ugyldige snarveier til dem.
-
-## 14. Antibyggingskjernen som arbeidskontrakt
-
-Den foreløpige kjernen er derfor:
-
-1. **Ikke start med fysisk ontologiserte carriers.**
-2. **Bruk carriers som REP når regning krever det.**
-3. **Kvotienter alle forskjeller som er konsekvensløst utbyttbare ved aktuell kontaktflate.**
-4. **Kall et skille operativt først når substitusjon kan endre konsekvens.**
-5. **La roller bestemmes av virksomheten, ikke navnene.**
-6. **Krev ikke persistens for hendelsesindividuasjon.**
-7. **Ikke kall en operativ quotient «det minste».**
-8. **Bevar om skillet bare er mulig eller faktisk aktualisert.**
-9. **Bevar proveniensen til distinguisheren / kontaktmuligheten.**
-10. **Alt som ikke tåler atferdsbevarende omrepresentasjon er ennå ikke en fundamental fysisk påstand.**
-
-Dette er ikke en tidssekvens.
-
-Det er et sett med metodiske/fysiske sperrer.
-
-## 15. Neste arbeid
-
-Ikke hopp direkte til «partikkel = mønster» eller «tid = causal order».
-
-Neste steg bør angripe (Q)-problemet:
-
-> få en distinguisher-/instrumentrolle til å bli **fysisk tilgjengelig som konsekvens av samme samvirke**, og vis at dette åpner et nytt skille på en uavhengig kanal.
-
-Krav til testen:
-
-- ingen fast «sensor»-label;
-- rollen må være permutasjonskovariant;
-- ingen gratis global readout;
-- tilgang må koste / kunne avslås;
-- ny distinksjon må endre noe annet enn egen treningsscore;
-- negativ kontroll må fjerne den virksomme forbindelsen;
-- dersom distinguisheren aldri blir virksom, skal Core forbli agnostisk;
-- fysisk JA må skilles fra bare tilgjengelig mulighet.
-
-Det blir **AB5**, dersom vi finner en modell som faktisk oppfyller disse kravene uten å skjule løsningen i representasjonen.
-
-**Bevar pilene.**
+Bevar pilene.
