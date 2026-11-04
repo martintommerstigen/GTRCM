@@ -31,7 +31,7 @@ Vi beholder:
 Totalt:
 
 [
-256	imes16	imes4
+256\times16\times4
 =
 16,384
 ]
@@ -108,9 +108,9 @@ Alle var likevel reelle one-bit forskjeller ved start i REP-en.
 Dermed gir modellen en helt eksplisitt NEG mot:
 
 [
-	ext{må vedvare}
+\text{må vedvare}
 Rightarrow
-	ext{må ha eksistert}.
+\text{må ha eksistert}.
 ]
 
 ## 6. Recurrent struktur
@@ -265,17 +265,17 @@ Selve skillet kan:
 Dermed er:
 
 [
-oxed{
-	ext{individuasjon}
+\boxed{
+\text{individuasjon}
 
 eq
-	ext{carrier}
+\text{carrier}
 
 eq
-	ext{persistens}
+\text{persistens}
 
 eq
-	ext{thing-lignende closure}.
+\text{thing-lignende closure}.
 }
 ]
 
