@@ -158,7 +158,7 @@ def audit_time_history_changes_rate():
     # change the local hazard/rate variable, even while the underlying
     # fixed meta-rule was supplied by the modeller.
     plain=calculator()
-    assert all(f("",t).rate==plain("",t).rate for t<=3)
+    assert all(f("",t).rate==plain("",t).rate for t in range(4))
     assert f("",4).rate!=plain("",4).rate
     # All sites change current rate in every step for any q and
     # any modulus >=3: increment=1 or 2, never 0 mod p.
