@@ -12,8 +12,12 @@ derived by this combinatorial identity.
 ClearAll[q,first,examples,prefixQ];
 q[t_,L_] := Mod[Binomial[t,L],2];
 first[L_] := First@Select[Range[0,L+8],q[#,L]==1&];
-checks = And@@Table[first[L]==L && And@@Table[q[t,L]==0,{t,0,L-1}],
-                    {L,1,30}];
+checks = AllTrue[Range[1,30],
+ Function[depth,
+   first[depth] == depth &&
+   AllTrue[Range[0,depth-1], Function[t, q[t,depth] == 0]]
+ ]
+];
 examples = Table[{L,first[L],Table[q[t,L],{t,0,L+5}]},
                  {L,{1,3,5,10,30}}];
 prefixQ[a_,b_] := StringStartsQ[a,b] || StringStartsQ[b,a];
