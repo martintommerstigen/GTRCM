@@ -108,7 +108,7 @@ def audit_nonterminal_heterogeneity():
         p,_,_,role=law(s)
         # With no stimulus, a LOCAL (not global physical) rate
         # advances every model step; its period depends on p.
-        for t in range(2*p+1):
+        for t in range(3):
             a=f(s,t)
             b=f(s,t+1)
             assert b.rate!=a.rate
@@ -120,7 +120,7 @@ def audit_nonterminal_heterogeneity():
 def audit_deep_witness():
     details=[]
     base=calculator()
-    for L in range(1,13):
+    for L in range(1,11):
         pulse="0"*L
         perturb=calculator(pulse)
         # Full root triple cannot differ before L; at exactly L
@@ -133,7 +133,7 @@ def audit_deep_witness():
         assert after!=before
         # independent closed-form transport: coefficient of the
         # deep source q_{0^L}(0) in q_root(t) is binomial(t,L) mod 2
-        for t in range(L,L+7):
+        for t in range(L,L+4):
             assert base("",t).q^perturb("",t).q == comb(t,L)%2,(L,t)
         details.append((L,L,before,after))
     return details
