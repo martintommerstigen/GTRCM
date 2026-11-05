@@ -183,3 +183,36 @@ Dette er den sterkeste matematiske helheten vi foreløpig kan forsvare:
 **Konkret neste metodiske undersøkelse:** GTRCMs faktiske måle-/oversettelseskjeder fra sensor→Core→SB→525→menneskesans og tilbakevirkning må beskrives som komponerbare, kildebevarte, fysisk interagerende response-morphisms, med test av når ulike skala- og klokkeregimer kan dele én konsistent operativ fysisk kontakt. En ny kontrollert målekanal må kunne diskriminere mellom minst to modellprediksjoner på uavhengige data. Uten slik eksperimentell motstand er vi fremdeles i matematisk konsistens, ikke ferdig fysikk.
 
 **Kjørte filer:** R77, R78, R79, R80, R81 Python fra GitHub på Greg, alle sluttversjoner PASS; R77/R78 uavhengig Wolfram binomial/prefix kontroll PASS med diagnostisk symbolvarsel. GitHub commit-historikk bevarer korreksjoner. `CORE.md`, main og andres forskningsgrener urørt. **Bevar pilene.**
+
+
+---
+
+## TILLEGG — R82, 2026-11-05: INGEN SISTE YTRE HELLER — KORREKSJON AV R77s ROT
+
+**Ny, faktisk oppdaget REP-feil:** R77s `T=2^<omega` har riktignok ingen siste indre dybde, men en **matematisk topp / root**. Hvis GTRCM nekter en primitiv siste ytre individuasjon, kan ikke denne roten forveksles med hele virkelighetens første/øverste individuasjon. Den må høyst være et VALGT observasjonssted.
+
+**R82-korreksjon:** Bygg en ACTUAL uendelig, rotløs lokal kontaktstruktur
+
+`V=Z × 2^<omega`.
+
+La en indeks `v=(k,w)` ha
+- en `parent(k,w)=(k,w[:-1])` når `w` er ikke-tom;
+- en `parent(k,"")=(k−1,"")` langs en endeløs ytre spine;
+- for ikke-tom w, to barn `(k,w0),(k,w1)`;
+- for tom w, tre barn `(k+1,""),(k,"0"),(k,"1")`.
+
+Ethvert v har dermed faktisk uendelig mange distinkte forfedre uten ytterste/øverste node og fullstendige binære uendelige etterkommere uten et siste innerste/«minste» nivå. Slik kan en hva-som-helst valgt individuasjon være *innenfor større*, og samtidig *ha videre differensierte*, uten ett rotpunkt.
+
+**Sats 1 (trestruktur):** Ingen syklisk forfedrekjede kan oppstå. For alle sidegrener minker strenglengden mot spine, der første-koordinaten k minsker strengt ved foreldre. Ingen vertex er sin egen strict ancestor. Enhver node har 1 parent og 2 eller 3 barn.
+
+**Sats 2 (ekte uendelig i begge retninger):** Ethvert v har uendelig mange forskjellige strenge forfedre `parent^n(v)` for alle `n∈N` og binært mange nye underkontakter på enhver vilkårlig stor dybde. Derfor ingen representert absolutt øvre eller nedre grense. Mengden finite vertices er tellbar; antallet infinite rays fra enhver v er continuum `2^aleph_0`. Dette er et faktisk matematisk objekt, ikke et uendelig-løfte om mer RAM.
+
+**Sats 3 (heterogen dynamikk er tillatt):** For hver v kan vi selvstendig velge et ikke-tomt responssrom `A_v` og finitt-argument lokal map `F_v:A_v×∏_(child of v)A_child -> A_v`. Samlet `F:∏_v A_v -> ∏_v A_v` er veldefinert koordinatvis, uansett ingen terminale nivåer. Ingen felles lokal fysikk, p eller semantikk tvinges av matematikken; kontaktenes valgte kodekompatibilitet er fortsatt premiss.
+
+**Konsekvens for R81:** En slik rotløs kontaktstruktur avgrenser ikke flere samtidige «foreldre» i operativ forstand; R81s fibred products og Eiks contextual gluing forblir nødvendig for **overlappende** sammenhenger uten en eneste tre-parent. R82 og R81 er komplementære konsistensvitner, IKKE ett fullført, fysisk kontaktgenerator-teorem.
+
+**Kjøring:** `experiments/egil/egil_r82_rootless_biunbounded_individuation.py`, GitHub blob `c9b6fb7430dcca05f5cf4dfabf24f407020d1229`, kjørt på Greg `ALL R82 CHECKS PASS`; 255 lokale parent-child-verifiseringer og ikke-terminal/branch checks.
+
+**NEG:** Strukturene har fremdeles matematisk gitt vertekssett, foreldrekobling, endelig lokal aritet og en omgivende metaregelfamilie. De *kan* være gode representasjoner av noe uten materiell ur-substans, men de **har ikke** bevist Martins ontologi eller utledet lovene som virker i vårt faktiske observerte regime. R77s root er dermed korrigert som matematisk velvalgt INSTRUMENT-REFERANSE, ikke som absolutthierarki i virkeligheten.
+
+Bevar denne korreksjonspilen. Ingen ROOT installeres ontologisk.
