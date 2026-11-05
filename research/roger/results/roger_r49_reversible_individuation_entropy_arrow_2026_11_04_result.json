@@ -1,0 +1,625 @@
+{
+  "assumed_Boltzmann_entropy": "S_B(k) = k_B ln(16 * binomial(4,k))",
+  "assumed_macro_multiplicity": {
+    "0": 16,
+    "1": 64,
+    "2": 96,
+    "3": 64,
+    "4": 16
+  },
+  "coarse_macro_count": 5,
+  "critical_limitations": [
+    "Uniform counting in the full 256-state space is a CHOSEN statistical premise, not physics derived from P0.",
+    "Visible birth 0->4 keeps multiplicity 16->16; macro participant birth is not entropy growth.",
+    "Fine reversible laws can still yield phenomenologically irreversible coarse processes with restricted initial ensemble/bath; not ruled out.",
+    "The model is finite with exact recurrence; the actual cosmos may be infinite/open/quantum and not subject to this exact finite theorem.",
+    "No cosmological arrow, low-entropy initial condition or physical k_B scale is generated."
+  ],
+  "entropy_transition_counts_by_law": {
+    "10": {
+      "coarse_transition_histogram": {
+        "0->0": 9,
+        "0->2": 6,
+        "0->4": 1,
+        "1->1": 48,
+        "1->3": 16,
+        "2->0": 6,
+        "2->2": 84,
+        "2->4": 6,
+        "3->1": 16,
+        "3->3": 48,
+        "4->0": 1,
+        "4->2": 6,
+        "4->4": 9
+      },
+      "decrease": 12,
+      "increase": 12,
+      "microstate_bijection": true,
+      "same": 232,
+      "strict_change_witnesses": {
+        "-1": {
+          "after": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          "after_visible_count": 0,
+          "before": [
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            1,
+            1
+          ],
+          "before_visible_count": 2,
+          "multiplicity_after": 16,
+          "multiplicity_before": 96
+        },
+        "1": {
+          "after": [
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            1,
+            1
+          ],
+          "after_visible_count": 2,
+          "before": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          "before_visible_count": 0,
+          "multiplicity_after": 96,
+          "multiplicity_before": 16
+        }
+      }
+    },
+    "11": {
+      "coarse_transition_histogram": {
+        "0->0": 5,
+        "0->1": 4,
+        "0->2": 6,
+        "0->4": 1,
+        "1->0": 4,
+        "1->1": 32,
+        "1->2": 12,
+        "1->3": 16,
+        "2->0": 6,
+        "2->1": 12,
+        "2->2": 60,
+        "2->3": 12,
+        "2->4": 6,
+        "3->1": 16,
+        "3->2": 12,
+        "3->3": 32,
+        "3->4": 4,
+        "4->0": 1,
+        "4->2": 6,
+        "4->3": 4,
+        "4->4": 5
+      },
+      "decrease": 44,
+      "increase": 44,
+      "microstate_bijection": true,
+      "same": 168,
+      "strict_change_witnesses": {
+        "-1": {
+          "after": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "after_visible_count": 0,
+          "before": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          "before_visible_count": 1,
+          "multiplicity_after": 16,
+          "multiplicity_before": 64
+        },
+        "1": {
+          "after": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          "after_visible_count": 1,
+          "before": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "before_visible_count": 0,
+          "multiplicity_after": 64,
+          "multiplicity_before": 16
+        }
+      }
+    },
+    "12": {
+      "coarse_transition_histogram": {
+        "0->0": 11,
+        "0->3": 4,
+        "0->4": 1,
+        "1->1": 44,
+        "1->2": 12,
+        "1->3": 4,
+        "1->4": 4,
+        "2->1": 12,
+        "2->2": 72,
+        "2->3": 12,
+        "3->0": 4,
+        "3->1": 4,
+        "3->2": 12,
+        "3->3": 44,
+        "4->0": 1,
+        "4->1": 4,
+        "4->4": 11
+      },
+      "decrease": 32,
+      "increase": 32,
+      "microstate_bijection": true,
+      "same": 192,
+      "strict_change_witnesses": {
+        "-1": {
+          "after": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0
+          ],
+          "after_visible_count": 4,
+          "before": [
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            0
+          ],
+          "before_visible_count": 1,
+          "multiplicity_after": 16,
+          "multiplicity_before": 64
+        },
+        "1": {
+          "after": [
+            0,
+            1,
+            1,
+            1,
+            0,
+            1,
+            1,
+            1
+          ],
+          "after_visible_count": 3,
+          "before": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1
+          ],
+          "before_visible_count": 0,
+          "multiplicity_after": 64,
+          "multiplicity_before": 16
+        }
+      }
+    },
+    "13": {
+      "coarse_transition_histogram": {
+        "0->0": 7,
+        "0->1": 4,
+        "0->3": 4,
+        "0->4": 1,
+        "1->0": 4,
+        "1->1": 28,
+        "1->2": 24,
+        "1->3": 4,
+        "1->4": 4,
+        "2->1": 24,
+        "2->2": 48,
+        "2->3": 24,
+        "3->0": 4,
+        "3->1": 4,
+        "3->2": 24,
+        "3->3": 28,
+        "3->4": 4,
+        "4->0": 1,
+        "4->1": 4,
+        "4->3": 4,
+        "4->4": 7
+      },
+      "decrease": 64,
+      "increase": 64,
+      "microstate_bijection": true,
+      "same": 128,
+      "strict_change_witnesses": {
+        "-1": {
+          "after": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "after_visible_count": 0,
+          "before": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          "before_visible_count": 1,
+          "multiplicity_after": 16,
+          "multiplicity_before": 64
+        },
+        "1": {
+          "after": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          "after_visible_count": 1,
+          "before": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "before_visible_count": 0,
+          "multiplicity_after": 64,
+          "multiplicity_before": 16
+        }
+      }
+    },
+    "14": {
+      "coarse_transition_histogram": {
+        "0->0": 5,
+        "0->2": 6,
+        "0->3": 4,
+        "0->4": 1,
+        "1->1": 32,
+        "1->2": 12,
+        "1->3": 16,
+        "1->4": 4,
+        "2->0": 6,
+        "2->1": 12,
+        "2->2": 60,
+        "2->3": 12,
+        "2->4": 6,
+        "3->0": 4,
+        "3->1": 16,
+        "3->2": 12,
+        "3->3": 32,
+        "4->0": 1,
+        "4->1": 4,
+        "4->2": 6,
+        "4->4": 5
+      },
+      "decrease": 44,
+      "increase": 44,
+      "microstate_bijection": true,
+      "same": 168,
+      "strict_change_witnesses": {
+        "-1": {
+          "after": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0
+          ],
+          "after_visible_count": 4,
+          "before": [
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            0
+          ],
+          "before_visible_count": 1,
+          "multiplicity_after": 16,
+          "multiplicity_before": 64
+        },
+        "1": {
+          "after": [
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            1,
+            1
+          ],
+          "after_visible_count": 2,
+          "before": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          "before_visible_count": 0,
+          "multiplicity_after": 96,
+          "multiplicity_before": 16
+        }
+      }
+    },
+    "15": {
+      "coarse_transition_histogram": {
+        "0->0": 1,
+        "0->1": 4,
+        "0->2": 6,
+        "0->3": 4,
+        "0->4": 1,
+        "1->0": 4,
+        "1->1": 16,
+        "1->2": 24,
+        "1->3": 16,
+        "1->4": 4,
+        "2->0": 6,
+        "2->1": 24,
+        "2->2": 36,
+        "2->3": 24,
+        "2->4": 6,
+        "3->0": 4,
+        "3->1": 16,
+        "3->2": 24,
+        "3->3": 16,
+        "3->4": 4,
+        "4->0": 1,
+        "4->1": 4,
+        "4->2": 6,
+        "4->3": 4,
+        "4->4": 1
+      },
+      "decrease": 76,
+      "increase": 76,
+      "microstate_bijection": true,
+      "same": 104,
+      "strict_change_witnesses": {
+        "-1": {
+          "after": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "after_visible_count": 0,
+          "before": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          "before_visible_count": 1,
+          "multiplicity_after": 16,
+          "multiplicity_before": 64
+        },
+        "1": {
+          "after": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          "after_visible_count": 1,
+          "before": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "before_visible_count": 0,
+          "multiplicity_after": 64,
+          "multiplicity_before": 16
+        }
+      }
+    },
+    "8": {
+      "coarse_transition_histogram": {
+        "0->0": 15,
+        "0->4": 1,
+        "1->1": 60,
+        "1->3": 4,
+        "2->2": 96,
+        "3->1": 4,
+        "3->3": 60,
+        "4->0": 1,
+        "4->4": 15
+      },
+      "decrease": 0,
+      "increase": 0,
+      "microstate_bijection": true,
+      "same": 256,
+      "strict_change_witnesses": {}
+    },
+    "9": {
+      "coarse_transition_histogram": {
+        "0->0": 11,
+        "0->1": 4,
+        "0->4": 1,
+        "1->0": 4,
+        "1->1": 44,
+        "1->2": 12,
+        "1->3": 4,
+        "2->1": 12,
+        "2->2": 72,
+        "2->3": 12,
+        "3->1": 4,
+        "3->2": 12,
+        "3->3": 44,
+        "3->4": 4,
+        "4->0": 1,
+        "4->3": 4,
+        "4->4": 11
+      },
+      "decrease": 32,
+      "increase": 32,
+      "microstate_bijection": true,
+      "same": 192,
+      "strict_change_witnesses": {
+        "-1": {
+          "after": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "after_visible_count": 0,
+          "before": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          "before_visible_count": 1,
+          "multiplicity_after": 16,
+          "multiplicity_before": 64
+        },
+        "1": {
+          "after": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          "after_visible_count": 1,
+          "before": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "before_visible_count": 0,
+          "multiplicity_after": 64,
+          "multiplicity_before": 16
+        }
+      }
+    }
+  },
+  "fine_states": 256,
+  "general_no_strict_closed_finite_monotone_entropy": {
+    "coarse_entropy_on_this_cycle_is_constant": true,
+    "full_macro_birth_cycle": [
+      0,
+      4,
+      0
+    ],
+    "mathematical_statement": "For bijective U on finite X and real S with S(Ux)>=S(x) for every x, S is constant on every orbit.",
+    "proof": "Every orbit is a finite directed cycle and sum[S(Ux)-S(x)] on a cycle is zero; nonnegative terms must each vanish."
+  },
+  "reversible_macro_birth_laws": 8,
+  "special_preparation_demonstration": {
+    "physical_assumption": "special initial ensemble and actually available preparation or source constraint; not implied by the local law",
+    "preselected_low_entropy_initial_histories_next_step_increasing": 12,
+    "time_reversed_initial_histories_next_step_decreasing": 12
+  },
+  "status": "REP/DER/DEM/NEG: reversible relative birth does not generate a thermodynamic arrow"
+}

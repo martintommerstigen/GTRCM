@@ -1,0 +1,79 @@
+{
+  "chosen_amplitude_quantum_measure": {
+    "I2_AB": "1",
+    "I2_AC": "-1/2",
+    "I2_BC": "-7/60",
+    "I3_ABC": "0",
+    "physical_assumptions": "complex amplitudes, coherent combination and Born norm put in by hand"
+  },
+  "fully_anonymous_reversible_bijective_laws_checked": 16,
+  "identical_scalar_action_but_distinct_physical_source_responses": {
+    "Eik_R39_mask10": {
+      "action": 256,
+      "responses": {
+        "1": 0,
+        "2": 2,
+        "3": 0,
+        "4": 4
+      }
+    },
+    "alternative_mask12": {
+      "action": 256,
+      "responses": {
+        "1": 0,
+        "2": 0,
+        "3": 3,
+        "4": 4
+      }
+    }
+  },
+  "integrated_total_visible_bit_flip_action_over_256_states": {
+    "10": 256,
+    "11": 320,
+    "12": 256,
+    "13": 320,
+    "14": 448,
+    "15": 512,
+    "8": 64,
+    "9": 128
+  },
+  "local_hidden_variable_CHSH_no_go": {
+    "deterministic_local_strategies": 16,
+    "distinct_CHSH_values": [
+      -2,
+      2
+    ],
+    "max_absolute": 2,
+    "mixtures_also_bounded_by_2": true
+  },
+  "macro_birth_compatible_physical_laws": 8,
+  "max_action_law_if_extra_maximization_postulate": 15,
+  "min_action_law_if_extra_minimization_postulate": 8,
+  "remaining_physical_bridges": [
+    "No physically generated event selector or observed probability weights",
+    "No generated physical clock / Lorentz cone / metric from P0-P11",
+    "No derivation of a complex strongly positive histories functional and tensor-product composition",
+    "No physically independent proof of equivalence between inertial response and gravitational source",
+    "No derivation of the Standard Model constants, QCD, cosmology or thermodynamic arrow",
+    "A candidate is a falsifiable family, not nature's uniquely verified full theory"
+  ],
+  "standard_quantum_conditional_counterregime": {
+    "assumptions": "Hilbert tensor product, state, noncommuting measurements and Born expectations input",
+    "chosen_measurements": "Z,X and (Z±X)/sqrt(2)",
+    "expected_2sqrt2": 2.8284271247461903,
+    "local_classical_bound": 2,
+    "quantum_CHSH": 2.8284271247461894,
+    "state": "(|00>+|11>)/sqrt(2)"
+  },
+  "status": "REP/DER/DEM/NEG: selection and continuum-physics bridge gaps, not a GEN",
+  "weyl_dimension_4_not_selected_without_k_equals2": true,
+  "weyl_invariant_dimension_given_k_form_degree": {
+    "1": 2,
+    "2": 4,
+    "3": 6,
+    "4": 8,
+    "5": 10
+  },
+  "weyl_quadratic_k_form_scale_exponent": "n - 2k",
+  "why_this_does_not_derive_LEAST_ACTION": "The action functional and optimization direction are new independent choices. Relative to fixed physical preparation the laws remain distinguishable."
+}
