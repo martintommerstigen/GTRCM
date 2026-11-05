@@ -58,7 +58,7 @@ def main():
     # p, but they become DIFFERENT for q; a concrete comparison matters.
     p_only=partition({"p"})
     pq=partition({"p","q"})
-    assert p_only==frozenset(({ "a","b"},{ "c","d"}))
+    assert p_only==frozenset((frozenset({"a","b"}),frozenset({"c","d"})))
     assert len(pq)==4
     assert refines(pq,p_only)
     # A contact capacity can be destroyed and operational difference
