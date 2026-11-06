@@ -145,6 +145,36 @@ Dermed er «rate» bare én representasjon av mer generell **asymmetrisk endring
 
 ---
 
+## 5b. Common-mode: perfekt samendring lager ingen intern forskjell
+
+Historikken viser samme struktur i flere forskjellige, allerede etablerte regimer:
+
+- relative klokker: en felles reskalering av alle relevante prosessrater er internt uten forskjell dersom alle rateforhold bevares;
+- kvantemekanikk: global fase er ikke en observerbar relativ fase;
+- gaugefysikk: representasjonsendringer som ikke endrer gauge-invariante konsekvenser er ikke nye fysiske tilstander;
+- gravitasjon: en lokal fritt-fall-beskrivelse kan fjerne en felles gravitasjonsakselerasjon ved ett punkt/regime, mens relative/tidale forskjeller ikke generelt kan fjernes;
+- Kajas/Vera sine relative klokke- og fellesforskyvningsmodeller: felles shift eller felles skalering kan være redundant mens forskjeller mellom lokale responser er virksomme.
+
+Disse er **forskjellige fysiske teorier** og må ikke erklæres som ett teorem bare fordi formen ligner.
+
+Men som GTRCM-metode peker de samme vei:
+
+> **Hvis to virksomheter endres perfekt sammen under alle relevante kontakter, finnes ingen operativ forskjell mellom dem langs akkurat denne endringsretningen. Individuasjon krever en rest av ikke-samendring.**
+
+Dette skjerper Martins formulering «det nektes å endres i samme takt som det andre».
+
+Det fundamentale trenger ikke være en absolutt treghet. Det kan være **svikt i perfekt kovariasjon**: en endring i A kan ikke absorberes som den samme endringen i B uten at en konsekvens står igjen.
+
+I en valgt lineær REP kan en common-mode-retning representeres som en endringsretning som ligger i nullrommet til alle aktuelle differanseprober. Fysiske skiller ligger i komplementet/quotienten som faktisk gir respons. Dette er standard lineær/gauge-lignende matematikk, ikke ontologisk GEN.
+
+En mulig GTRCM-kandidat blir derfor:
+
+> **Noe blir noe for noe der perfekt samendring brytes og bruddet får konsekvens.**
+
+Dette er mer generelt enn «langsommere». Fjellet/mennesket kan skilles gjennom ratekontrast; andre individuasjoner kan skilles gjennom retning, fase, koblingstype, sensitivitet eller ikke-kommuterende respons.
+
+---
+
 ## 6. Viktig NEG: langsom naturlig endring er ikke inertial masse
 
 Fjellet endres langsomt på mange makroskopiske måter. Det betyr ikke at geologisk langsomhet **er** inertial masse.
