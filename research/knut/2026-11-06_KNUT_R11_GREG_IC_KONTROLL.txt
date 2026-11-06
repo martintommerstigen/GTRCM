@@ -1,0 +1,22 @@
+Knut R11 causal-provenance / information-causality sanity check
+Date: 2026-11-06
+Device: Greg
+
+Program:
+experiments/knut/r11_information_causality_pr_box.py
+
+Output:
+R11 causal-provenance / IC sanity check: PASS
+classical_one_bit    success=0.750000000000  IC_score=0.377443751082
+quantum_CHSH         success=0.853553390593  IC_score=0.798247926614
+PR_box               success=1.000000000000  IC_score=2.000000000000
+communicated classical capacity in this representation: 1 bit
+PR protocol verified exhaustively for all x0,x1,b,A outputs
+
+Interpretation:
+This is a DEM of standard information-causality/RAC structure, not a new theorem.
+It is used to pressure-test the GTRCM KAND:
+source-dependent distinguishability should not appear at a receiver without
+adequate causal provenance through the physically available contacts.
+
+CORE.md unchanged.
