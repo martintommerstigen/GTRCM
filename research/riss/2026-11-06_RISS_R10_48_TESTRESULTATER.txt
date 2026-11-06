@@ -1,0 +1,53 @@
+01 PASS A1: connected path rank n-1
+02 PASS A2: closing loop adds no rank
+03 PASS A3: two 3-site components rank n-2
+04 PASS A4: connected path sectors 2
+05 PASS A5: disconnected 6-site sectors 4
+06 PASS A6: one bridge reduces sector count to 2
+07 PASS B1: every pair flip conserves total parity
+08 PASS B2: connected dynamics connects all even configurations
+09 PASS B3: connected dynamics connects all odd configurations
+10 PASS B4: separate components give 16-element orbit
+11 PASS B5: bridge gives 32-element orbit
+12 PASS B6: single-bit-flip permission destroys parity invariance
+13 PASS C1: n=3, all 2^n-1 proper subset marginals coincide
+14 PASS C2: n=4, all 2^n-1 proper subset marginals coincide
+15 PASS C3: n=5, all 2^n-1 proper subset marginals coincide
+16 PASS C4: n=6, all 2^n-1 proper subset marginals coincide
+17 PASS C5: n=7, all 2^n-1 proper subset marginals coincide
+18 PASS C6: n=8, all 2^n-1 proper subset marginals coincide
+19 PASS D1: n=3, actual full joint parity perfectly separates
+20 PASS D2: n=4, actual full joint parity perfectly separates
+21 PASS D3: n=5, actual full joint parity perfectly separates
+22 PASS D4: one local readout has identical distributions
+23 PASS D5: repeated copy of one bit produces no new distinction
+24 PASS D6: independent marginal copies produce same product law
+25 PASS E1: GHZ2 +/- share both proper one-qubit marginals
+26 PASS E2: GHZ3 +/- share all one-qubit marginals
+27 PASS E3: GHZ3 +/- share all two-qubit marginals
+28 PASS E4: GHZ4 proper reduced states identical
+29 PASS E5: GHZ5 proper reduced states identical
+30 PASS E6: GHZ6 global coherence distinguishes signs
+31 PASS F1: parity survives any positive choice of pair-flip rates
+32 PASS F2: equal versus skew rates share reachable sector
+33 PASS F3: next-event probability differs with rates
+34 PASS F4: common clock rescale does not alter event-type ratio
+35 PASS F5: exchange dynamics preserves Hamming weight
+36 PASS F6: same contact edges permit swap sectors versus flip sectors
+37 PASS G1: pre-bridge component parity is (odd,even)
+38 PASS G2: bridge flips each prior component parity
+39 PASS G3: bridge preserves new aggregate parity
+40 PASS G4: a bridge is reversible as one allowed event
+41 PASS G5: no pre-bridge contact can switch component parity
+42 PASS G6: removal restores disconnected-component orbit sectors
+43 PASS H1: pair-flip dynamics maps each even state to another even
+44 PASS H2: pair-flip dynamics maps each odd state to another odd
+45 PASS H3: a one-bit perturbation moves between collective sectors
+46 PASS H4: zero observed violations cannot prove exact zero rate
+47 PASS H5: finite root-only observation can miss distant differing bit
+48 PASS H6: local swaps propagate difference from distance L in L events
+RISS R10 PASS 48/48 selected mathematical checks (8 families of 6).
+NEW CONDITIONAL THEOREM: pair-flip orbit number=2^c for n-site graph with c connected components.
+NEW CONDITIONAL CONSEQUENCE: bridge c->c-1 destroys two individual parity conservations but retains total parity.
+CLASSICAL/QUANTUM ANALOGY: all proper local marginals equal, joint parity/coherence differs.
+NEG: topology, conservation and global distinctions still do NOT select transition rates, actual JA, or a phenomenal subject.
