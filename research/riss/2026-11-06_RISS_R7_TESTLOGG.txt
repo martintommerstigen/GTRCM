@@ -1,0 +1,19 @@
+RISS R7: PASS 88 explicit finite assertions
+Family count= 5 D4 size= 8 S4 size= 24
+A: a=1 b=1 activity=3 opposite=1/3 parity(t=.5)= 0.432332358382
+B: a=3/4 b=3/2 activity=3 opposite=1/2 parity(t=.5)= 0.388434919926
+KL(B||A), opposite event = 0.058891517828
+10 jumps, 7 opposite: likelihood ratio B/A = 7.208129882812
+MaxEnt 3 unsplit physical outcomes = ['1/3', '1/3', '1/3']
+MaxEnt after 2 labels for first outcome = ['1/2', '1/4', '1/4']
+Z-index intensity upper bound = 9/4 (not a physical measurement)
+NEG: equilibrium, uniform stationary measure, D4 symmetry, fixed count rate do NOT select K
+NEG: naive maximum entropy over labels changes when a label is duplicated
+POS: event category + activity identifies this two-parameter REP conditional on a verified probe
+OPEN: generating physical event rates / symmetries / measure from P0/P1a
+RISS R7b: PASS 46 exact source/probe alias checks
+unperturbed source A (Fraction(1, 1), Fraction(1, 1)) source B (Fraction(3, 4), Fraction(3, 2))
+instrumented observed law A (Fraction(1, 1), Fraction(1, 1)) B (Fraction(1, 1), Fraction(1, 1))
+NEG: identical complete instrumented traces do not identify unperturbed source if instrument coupling is unknown
+POS: verified source-instrument calibration can recover in this multiplicative two-parameter REP
+OPEN: physical source/instrument disentanglement and actual GTRCM continuation law
