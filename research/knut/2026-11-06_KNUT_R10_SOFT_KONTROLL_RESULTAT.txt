@@ -1,0 +1,43 @@
+Knut R10 soft-consistency control — Greg
+Date: 2026-11-06
+
+Purpose:
+Independent symbolic sanity check of the linear-algebra consequence used in R10.
+This is NOT a derivation of Weinberg's soft theorem and not a new theorem.
+
+Model:
+Four generic represented 4-vectors p_i with the single linear relation sum_i p_i = 0.
+
+Spin-2 condition:
+sum_i g_i p_i^mu = 0.
+
+Result:
+momentum matrix rank: 3
+spin-2 coupling nullspace basis: [1, 1, 1, 1]
+
+Thus, in this generic represented sample, the only nontrivial coupling vector is universal:
+g1 = g2 = g3 = g4.
+
+Illustrative higher-spin-style rank-2 product condition:
+sum_i g_i p_i^mu p_i^nu = 0.
+
+Result:
+rank-2 momentum-product matrix rank: 4
+nullspace: trivial.
+
+Execution:
+Greg device, Python/SymPy.
+Program:
+experiments/knut/r10_soft_consistency.py
+
+Terminal output:
+R10 soft-consistency sanity check: PASS
+momentum matrix rank: 3
+spin-2 coupling nullspace basis: [1, 1, 1, 1]
+rank-2 momentum-product matrix rank: 4
+rank-2 momentum-product nullspace: trivial
+
+Status:
+DEM of known linear algebra under chosen represented momenta.
+The physical theorem remains Weinberg's soft-consistency result under its own assumptions.
+No CORE promotion.
