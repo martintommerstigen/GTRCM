@@ -1,0 +1,21 @@
+01 PASS B01 source observations consist of four changes
+02 PASS B02 before graph-free inference gives four invariants
+03 PASS B03 observed difference rank=4
+04 PASS B04 inferred nontrivial invariant dimension is 2
+05 PASS B05 first local mask conserved on each recorded event
+06 PASS B06 second local mask conserved on each recorded event
+07 PASS B07 total mask conserved on each recorded event
+08 PASS B08 holdout bridge falsifies first local invariant
+09 PASS B09 holdout bridge falsifies second local invariant
+10 PASS B10 holdout bridge leaves total invariant
+11 PASS B11 adding holdout changes difference rank to 5
+12 PASS B12 after empirical correction only total survives
+13 PASS B13 single-site intervention breaks remaining nontrivial invariant
+14 PASS B14 after single-site observation no nontrivial mask survives
+15 PASS B15 repeated same source changes do not add rank
+16 PASS B16 coordinate renaming retains invariant structure
+RISS R10b PASS 16 of 16 model checks.
+OBSERVE-ONLY: 4 invariants [0, 7, 56, 63]
+BRIDGE-HOLDOUT: 2 invariants [0, 63]
+SINGLE-FLIP-HOLDOUT: 1 invariants [0]
+NEG: inferences from a finite event log are hypotheses, not exact physical prohibitions.
