@@ -56,20 +56,17 @@ Ta et allerede individuert, representert regime med historiespor `h`, tilgjengel
 
 Definer en grov ekvivalens:
 
-[
-h sim_C h'
-quadLongleftrightarrowquad
-Resp(h,c)=Resp(h',c)
-	ext{ for alle faktisk relevante } cin C.
-]
+```text
+h ~_C h'  iff  Resp(h,c) = Resp(h',c) for every physically relevant c in C
+```
 
 Hvis to historiespor slås sammen i samme nåbeskrivelse, men en senere lovlig videreføring kan skille dem, er beskrivelsen **ikke lukket nok** for det aktuelle formålet.
 
 Formelt: For en representert videreføring `T` må en quotient som skal bære autonom videreføring minst tilfredsstille en kongruensbetingelse:
 
-[
-hsim_C h' Rightarrow T(h)sim_C T(h').
-]
+```text
+h ~_C h'  =>  T(h) ~_C T(h')
+```
 
 Hvis dette feiler, må én av tre ting være sant:
 
@@ -115,29 +112,27 @@ La `Q_i` være en operativ response-quotient for kontaktregime `i`.
 
 La en **fysisk etablert** oversettelse mellom to kontaktregimer være
 
-[
-T_{ij}:Q_iightarrow Q_j.
-]
+```text
+T_ij: Q_i -> Q_j
+```
 
 Dette er ikke en fri matematisk koordinattransformasjon. Den må ha en faktisk kalibrerings-/kontaktvei, kildeproveniens og gyldighetsområde.
 
-La `p_i:Q_i	o V_i` være en lokal kandidat til det vi vil kalle «samme egenskap».
+La `p_i: Q_i -> V_i` være en lokal kandidat til det vi vil kalle «samme egenskap».
 
 En sterk krysskontakt-kandidat finnes bare hvis resultatet overlever fysisk legitime oversettelser:
 
-[
-p_j(T_{ij}(q)) simeq 	au_{ij}(p_i(q)),
-]
+```text
+p_j(T_ij(q)) ~= tau_ij(p_i(q))
+```
 
-der (	au_{ij}) er den målte/utledede oversettelsen mellom representasjonene av egenskapen.
+der `tau_ij` er den målte/utledede oversettelsen mellom representasjonene av egenskapen.
 
-For to forskjellige fysiske oversettelsesveier (gamma_1,gamma_2:i	o j) kreves ikke nødvendigvis at hele tilstanden blir lik — gauge/holonomi kan gjøre det fysisk feil — men den **påståtte egenskapen** må være rute-konsistent innen sitt gyldighetsområde:
+For to forskjellige fysiske oversettelsesveier `path1` og `path2` fra `i` til `j` kreves ikke nødvendigvis at hele tilstanden blir lik — gauge/holonomi kan gjøre det fysisk feil — men den **påståtte egenskapen** må være rute-konsistent innen sitt gyldighetsområde:
 
-[
-p_j(T_{gamma_1}(q))
-=
-p_j(T_{gamma_2}(q))
-]
+```text
+p_j(T_path1(q)) = p_j(T_path2(q))
+```
 
 dersom ruteforskjellen påstås å være irrelevant for akkurat denne egenskapen.
 
@@ -213,13 +208,11 @@ Dette er den viktigste konkrete konsekvensen.
 
 Historisk GTRCM har allerede et bindende NEG:
 
-[
-Q=int Phi^2
-quad
-otRightarrowquad
-M_{trans}=int |
-ablaPhi|^2.
-]
+```text
+Q = integral(Phi^2)
+does NOT imply
+M_trans = integral(|grad Phi|^2)
+```
 
 Integrert relasjonell «tetthet» og translational inertia kan variere uavhengig. Masse kan derfor ikke defineres som én skjult mengde og deretter brukes til å forklare både treghet og gravitasjon.
 
@@ -229,19 +222,19 @@ Kime R56–R61 viste også at masselignende spektrale gap kan komme fra relasjon
 
 Ikke begynn med:
 
-[
-m_i=m_g.
-]
+```text
+m_inertial = m_gravitational
+```
 
 Begynn med to **uavhengig operative kontaktfamilier**:
 
-1. **Inertial kontakt:** Hvordan endres videreføringen når organiseringen utsettes for en kontrollert påvirkning/impuls/akselerasjonsprotokoll? Kall den målte response-klassen (mathcal I).
+1. **Inertial kontakt:** Hvordan endres videreføringen når organiseringen utsettes for en kontrollert påvirkning/impuls/akselerasjonsprotokoll? Kall den målte response-klassen `I`.
 
-2. **Gravitasjons-/kildekontakt:** Hvordan endrer den samme individueringen andre prosessers videreføring, og hvordan responderer den selv i et eksternt gravitasjonsregime? Kall response-klassen (mathcal G).
+2. **Gravitasjons-/kildekontakt:** Hvordan endrer den samme individueringen andre prosessers videreføring, og hvordan responderer den selv i et eksternt gravitasjonsregime? Kall response-klassen `G`.
 
 Deretter spør:
 
-> Finnes det en fysisk, kildebevart oversettelse mellom (mathcal I) og (mathcal G) som naturen tvinger til å være universell, komposisjonsriktig og rute-konsistent?
+> Finnes det en fysisk, kildebevart oversettelse mellom `I` og `G` som naturen tvinger til å være universell, komposisjonsriktig og rute-konsistent?
 
 Hvis ja, kan «masse» bli navnet på den **felles krysskontakt-invarianten**.
 
@@ -276,7 +269,7 @@ Felles fysikk er det som **overlever korrigerbare oversettelser** mellom virksom
 
 ## 8. Forholdet til lovseleksjonsproblemet
 
-Denne syntesen løser ikke (GammaRightarrow K).
+Denne syntesen løser ikke `Gamma => K`.
 
 Det finnes fremdeles mange dynamiske lover med samme tilgjengelighet, samme symmetri og ofte samme lokale observasjoner.
 
@@ -324,9 +317,9 @@ Ikke bygg en ny «massevariabel».
 
 Ta en familie av allerede fungerende organiseringer/modeller og mål tre helt separat definerte responsefamilier:
 
-- (mathcal I): påvirkning → akselerasjons-/inertial respons;
-- (mathcal S): organisering → virkning på en annen kilde/probe;
-- (mathcal C): lokal prosess-/klokkerespons under samme kildebevarte forberedelser.
+- `I`: påvirkning → akselerasjons-/inertial respons;
+- `S`: organisering → virkning på en annen kilde/probe;
+- `C`: lokal prosess-/klokkerespons under samme kildebevarte forberedelser.
 
 Ingen felles latent skalar får mates inn.
 
