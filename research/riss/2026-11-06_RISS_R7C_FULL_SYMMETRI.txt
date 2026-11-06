@@ -1,0 +1,6 @@
+RISS R7c PASS 30 exact and floating bounded assertions
+Full support Aut=S4 (24); A_revised Aut=D4 (8); B Aut=D4 (8); A_original Aut=S4 (24)
+A_revised a=1/2,b=2, p_opposite=2/3, parity(t=1/2)= 0.316060279414
+B a=3/4,b=3/2, p_opposite=1/2, parity(t=1/2)= 0.388434919926
+NEG: the symmetry of the unweighted access graph does not imply symmetry of actual rates
+CORRECTION: previous A/B example shared D4 SUBGROUP but not exact full symmetry group
