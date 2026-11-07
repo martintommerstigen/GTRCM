@@ -1,0 +1,14 @@
+{
+  "started": 1794086846.2427087,
+  "ended": 1794086971.393344,
+  "duration_seconds": 125.15063571929932,
+  "new_real_publications": 2,
+  "initial_seq": 95,
+  "final_seq": 97,
+  "state_before": "learn_streams=1 corrections=0 surprises=19\nlearn:observed seen=95 depth=0 revisions=0 missed=19 next=Some(\"same\") inquiry=REST origin_claim=local_manual\n",
+  "state_after": "learn_streams=1 corrections=0 surprises=19\nlearn:observed seen=97 depth=0 revisions=0 missed=19 next=Some(\"same\") inquiry=REST origin_claim=local_manual\n",
+  "verify": "PASS event_replay=98 head=84982a584c0b48fd78301e8437125b02e6d0116d5a0f7e54b3e0c90fffac7b23 learners=2",
+  "source": "existing local recorder of unverified USGS feed",
+  "role": "passive live Skin plus G4 learning; no language agent, no autonomous sensor choice",
+  "limits": "Core confidence does not yet control the recorder; stored observations do not prove future predictive gain or subjective life"
+}

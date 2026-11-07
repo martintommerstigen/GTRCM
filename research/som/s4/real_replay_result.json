@@ -1,0 +1,116 @@
+{
+  "kind": "retrospective_real_recorder_replay_NOT_future_validation",
+  "unique_publications": 96,
+  "symbols": 95,
+  "source_snapshot_sha256": "e963efb19f2d59c8b58ca3b75755652e37fa409e631939a339745c8b7a42f8a9",
+  "same_multiset_history_shuffled": true,
+  "results": {
+    "history": {
+      "n": 95,
+      "prediction_errors": 19,
+      "error_rate": 0.2,
+      "state": {
+        "seen": 95,
+        "depth": 0,
+        "revisions": 0,
+        "missed": 19,
+        "prediction": "same",
+        "inquiry": "REST"
+      },
+      "midpoint": {
+        "seen": 47,
+        "depth": 0,
+        "revisions": 0,
+        "missed": 10,
+        "prediction": "same",
+        "inquiry": "REST"
+      },
+      "duplicate_refused_without_journal_change": true,
+      "restart_projection_exact": true,
+      "journal_sha256": "2cbe74f7f0ac585c417dc6ad911a93b3ecabe80359a47837d65a512464067674"
+    },
+    "shuffled": {
+      "n": 95,
+      "prediction_errors": 20,
+      "error_rate": 0.21052631578947367,
+      "state": {
+        "seen": 95,
+        "depth": 0,
+        "revisions": 2,
+        "missed": 20,
+        "prediction": "same",
+        "inquiry": "REST"
+      },
+      "midpoint": {
+        "seen": 47,
+        "depth": 0,
+        "revisions": 2,
+        "missed": 11,
+        "prediction": "same",
+        "inquiry": "REST"
+      },
+      "duplicate_refused_without_journal_change": true,
+      "restart_projection_exact": true,
+      "journal_sha256": "5b6e39d96e972ad9bc63b170bfe63a3f1f115e5dbc4de5798d5dc9826e3a44a6"
+    },
+    "reversed": {
+      "n": 95,
+      "prediction_errors": 19,
+      "error_rate": 0.2,
+      "state": {
+        "seen": 95,
+        "depth": 0,
+        "revisions": 0,
+        "missed": 19,
+        "prediction": "same",
+        "inquiry": "REST"
+      },
+      "midpoint": {
+        "seen": 47,
+        "depth": 0,
+        "revisions": 0,
+        "missed": 10,
+        "prediction": "same",
+        "inquiry": "REST"
+      },
+      "duplicate_refused_without_journal_change": true,
+      "restart_projection_exact": true,
+      "journal_sha256": "e95788250234af35f6f49e82bd87f1a1baa35b4cb7fff43d3f9d83d670960fd9"
+    },
+    "cold": {
+      "n": 48,
+      "prediction_errors": 10,
+      "error_rate": 0.20833333333333334,
+      "state": {
+        "seen": 48,
+        "depth": 0,
+        "revisions": 0,
+        "missed": 10,
+        "prediction": "same",
+        "inquiry": "REST"
+      },
+      "midpoint": {
+        "seen": 47,
+        "depth": 0,
+        "revisions": 0,
+        "missed": 10,
+        "prediction": "same",
+        "inquiry": "REST"
+      },
+      "duplicate_refused_without_journal_change": true,
+      "restart_projection_exact": true,
+      "journal_sha256": "415940a635e31736661e3973451c335b48ee91d2baa15fa03010fc55a94966a8"
+    }
+  },
+  "first_vs_last_epoch": [
+    1794080893000,
+    1794086716000
+  ],
+  "observed_at": 1794086736.477603,
+  "limits": [
+    "fixed 4 context depths and explicit symbol transform",
+    "history is not a direct physical-source attestation",
+    "no inference of generic intelligence, subjective experience or general improvement",
+    "different journal hashes alone are not a learning test; inspect public prediction state and errors"
+  ]
+}

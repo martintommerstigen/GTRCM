@@ -1,0 +1,10 @@
+{
+  "github_commit": "29cebe16f8e6432f007a6fb56b7fd6eec4b4b364",
+  "checked_materialized_files": 18,
+  "differences": [
+    {
+      "path": "sensors/gfz_external_challenge.py",
+      "reason": "not materialized"
+    }
+  ]
+}
