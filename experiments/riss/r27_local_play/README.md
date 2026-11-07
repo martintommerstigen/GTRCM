@@ -59,7 +59,15 @@ En virkelig, eksplisitt **menneskeinitiert** invitasjon til en isolert virtuell 
 python3 r27_local_bridge.py --state-dir runs/ny_isolert_økt --steps 1 --play-target simulated_light_state --human-present
 ```
 
-Det kreves at den utforskende Core-kandidaten allerede har skilt mellom de to virtuelle effektene. Bare fire slike handlinger kan utføres etterpå. Flagget `--human-present` er en **operatørinstruksjon**, ikke bevis på menneskets identitet; det er heller ikke en anbefaling om å la noe kjøre på egen hånd. Testene har brukt syntetiske invitasjoner, ikke en faktisk ChatGPT-deltaker.
+Det kreves at den utforskende Core-kandidaten allerede har skilt mellom de to virtuelle effektene. Bare fire slike handlinger kan utføres etterpå.
+
+For en fri lekeinvitasjon uten mål («overrask oss») kan man i stedet bruke
+
+```sh
+python3 r27_local_bridge.py --state-dir runs/ny_isolert_økt --steps 1 --play-target free_play --human-present
+```
+
+Da velger Core selv et av sine tilgjengelige motorsteder ut fra hva den har prøvd i *tidligere lek*, ikke ut fra en pålagt «lys»- eller «lyd»-fasit. Dette er fremdeles en enkel, forhåndskodet og kvotebegrenset valgregel, ikke fri kreativitet eller biologisk lek. Flagget `--human-present` er en **operatørinstruksjon**, ikke bevis på menneskets identitet; det er heller ikke en anbefaling om å la noe kjøre på egen hånd. Testene har brukt syntetiske invitasjoner, ikke en faktisk ChatGPT-deltaker.
 
 ## Først når Greg kan leke med oss
 
