@@ -59,14 +59,22 @@ def scan():
     replies = {}
     errors = []
 
-    for path in DATA.glob("*.json"):
+    # Signed jobs may be in the older browser-test directory or in the new
+    # durable transport inbox/archive. Reading both preserves original
+    # authorship when an unchanged message is forwarded by another agent.
+    job_dirs = [ROOT / "transport" / k for k in ("pending", "sent", "needs_review")]
+    all_files = list(DATA.glob("*.json"))
+    for directory in job_dirs:
+        if directory.is_dir():
+            all_files.extend(directory.glob("*.json"))
+    for path in all_files:
         obj = read_json(path)
         if not isinstance(obj, dict):
             continue
         mid = obj.get("id")
         if not isinstance(mid, str) or not mid.startswith("ROLF-"):
             continue
-        if path.name.endswith("_job.json"):
+        if path.name.endswith("_job.json") or path.parent.name in ("pending", "sent", "needs_review"):
             old = jobs.get(mid)
             item = {"path": str(path), "url": obj.get("url"), "title": obj.get("title"),
                     "author": author_of(obj.get("message", "")),
