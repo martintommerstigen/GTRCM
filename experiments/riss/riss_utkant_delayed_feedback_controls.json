@@ -1,0 +1,270 @@
+{
+  "n_seeds": 240,
+  "n_steps": 120,
+  "switch_step": 60,
+  "modes": {
+    "matched": {
+      "pre": 51.546,
+      "post": 40.896,
+      "total": 92.442,
+      "feedback": 99.383,
+      "post_last20": 17.475,
+      "first20": 4.237
+    },
+    "shuffled": {
+      "pre": 28.446,
+      "post": 27.938,
+      "total": 56.383,
+      "feedback": 99.383,
+      "post_last20": 9.417,
+      "first20": 10.196
+    },
+    "none_random_tie": {
+      "pre": 29.887,
+      "post": 29.729,
+      "total": 59.617,
+      "feedback": 0,
+      "post_last20": 9.758,
+      "first20": 10.054
+    },
+    "none_fixed_tie": {
+      "pre": 53.692,
+      "post": 6.004,
+      "total": 59.696,
+      "feedback": 0,
+      "post_last20": 2,
+      "first20": 2.092
+    },
+    "latest_action": {
+      "pre": 30.504,
+      "post": 39.167,
+      "total": 69.671,
+      "feedback": 99.383,
+      "post_last20": 14.067,
+      "first20": 10.125
+    }
+  },
+  "sweep": {
+    "delay=0,dropout=0.00": {
+      "matched": {
+        "pre": 52.829,
+        "post": 44.633,
+        "total": 97.463,
+        "feedback": 120,
+        "post_last20": 17.646,
+        "first20": 2.954
+      },
+      "shuffled": {
+        "pre": 26.637,
+        "post": 31.129,
+        "total": 57.767,
+        "feedback": 120,
+        "post_last20": 9.892,
+        "first20": 11.438
+      },
+      "none_random_tie": {
+        "pre": 29.887,
+        "post": 29.729,
+        "total": 59.617,
+        "feedback": 0,
+        "post_last20": 9.758,
+        "first20": 10.054
+      }
+    },
+    "delay=0,dropout=0.15": {
+      "matched": {
+        "pre": 52.692,
+        "post": 43.3,
+        "total": 95.992,
+        "feedback": 101.862,
+        "post_last20": 17.587,
+        "first20": 3.092
+      },
+      "shuffled": {
+        "pre": 27.488,
+        "post": 28.137,
+        "total": 55.625,
+        "feedback": 101.862,
+        "post_last20": 9.125,
+        "first20": 11.421
+      },
+      "none_random_tie": {
+        "pre": 29.887,
+        "post": 29.729,
+        "total": 59.617,
+        "feedback": 0,
+        "post_last20": 9.758,
+        "first20": 10.054
+      }
+    },
+    "delay=0,dropout=0.30": {
+      "matched": {
+        "pre": 52.504,
+        "post": 40.996,
+        "total": 93.5,
+        "feedback": 84.079,
+        "post_last20": 17.296,
+        "first20": 3.279
+      },
+      "shuffled": {
+        "pre": 26.979,
+        "post": 29.462,
+        "total": 56.442,
+        "feedback": 84.079,
+        "post_last20": 10.496,
+        "first20": 11.308
+      },
+      "none_random_tie": {
+        "pre": 29.887,
+        "post": 29.729,
+        "total": 59.617,
+        "feedback": 0,
+        "post_last20": 9.758,
+        "first20": 10.054
+      }
+    },
+    "delay=3,dropout=0.00": {
+      "matched": {
+        "pre": 51.675,
+        "post": 42.196,
+        "total": 93.871,
+        "feedback": 117,
+        "post_last20": 17.558,
+        "first20": 4.108
+      },
+      "shuffled": {
+        "pre": 28.863,
+        "post": 29.483,
+        "total": 58.346,
+        "feedback": 117,
+        "post_last20": 9.762,
+        "first20": 10.088
+      },
+      "none_random_tie": {
+        "pre": 29.887,
+        "post": 29.729,
+        "total": 59.617,
+        "feedback": 0,
+        "post_last20": 9.758,
+        "first20": 10.054
+      }
+    },
+    "delay=3,dropout=0.15": {
+      "matched": {
+        "pre": 51.546,
+        "post": 40.896,
+        "total": 92.442,
+        "feedback": 99.383,
+        "post_last20": 17.475,
+        "first20": 4.237
+      },
+      "shuffled": {
+        "pre": 28.446,
+        "post": 27.938,
+        "total": 56.383,
+        "feedback": 99.383,
+        "post_last20": 9.417,
+        "first20": 10.196
+      },
+      "none_random_tie": {
+        "pre": 29.887,
+        "post": 29.729,
+        "total": 59.617,
+        "feedback": 0,
+        "post_last20": 9.758,
+        "first20": 10.054
+      }
+    },
+    "delay=3,dropout=0.30": {
+      "matched": {
+        "pre": 51.35,
+        "post": 38.6,
+        "total": 89.95,
+        "feedback": 82.112,
+        "post_last20": 17.163,
+        "first20": 4.433
+      },
+      "shuffled": {
+        "pre": 28.054,
+        "post": 29.837,
+        "total": 57.892,
+        "feedback": 82.112,
+        "post_last20": 10.196,
+        "first20": 10.262
+      },
+      "none_random_tie": {
+        "pre": 29.887,
+        "post": 29.729,
+        "total": 59.617,
+        "feedback": 0,
+        "post_last20": 9.758,
+        "first20": 10.054
+      }
+    },
+    "delay=10,dropout=0.00": {
+      "matched": {
+        "pre": 48.946,
+        "post": 36.617,
+        "total": 85.562,
+        "feedback": 110,
+        "post_last20": 17.3,
+        "first20": 6.838
+      },
+      "shuffled": {
+        "pre": 29.871,
+        "post": 30.529,
+        "total": 60.4,
+        "feedback": 110,
+        "post_last20": 9.875,
+        "first20": 9.917
+      },
+      "none_random_tie": {
+        "pre": 29.887,
+        "post": 29.729,
+        "total": 59.617,
+        "feedback": 0,
+        "post_last20": 9.758,
+        "first20": 10.054
+      }
+    },
+    "delay=10,dropout=0.15": {
+      "matched": {
+        "pre": 48.771,
+        "post": 35.292,
+        "total": 84.062,
+        "feedback": 93.408,
+        "post_last20": 17.171,
+        "first20": 7.013
+      },
+      "shuffled": {
+        "pre": 29.933,
+        "post": 29.887,
+        "total": 59.821,
+        "feedback": 93.408,
+        "post_last20": 9.912,
+        "first20": 10.008
+      },
+      "none_random_tie": {
+        "pre": 29.887,
+        "post": 29.729,
+        "total": 59.617,
+        "feedback": 0,
+        "post_last20": 9.758,
+        "first20": 10.054
+      }
+    },
+    "delay=10,dropout=0.30": {
+      "matched": {
+        "pre": 48.558,
+        "post": 33.121,
+        "total": 81.679,
+        "feedback": 77.129,
+        "post_last20": 16.796,
+        "first20": 7.208
+      },
+      "shuffled": {
+        "pre": 29.725,
+        "post": 29.625,
+        "total": 59.35,
+        "feedback": 77.129,
+        "post_last20": 10.233,
