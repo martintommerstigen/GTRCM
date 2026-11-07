@@ -12,6 +12,7 @@ unit tests use synthetic fixtures, NEVER use fixture verifiers in production.
 from __future__ import annotations
 import hashlib
 import json
+import math
 import sqlite3
 import time
 from pathlib import Path
@@ -37,6 +38,36 @@ class AffordanceSkin:
         "sound": "simulated_short_tone",
         "chat": "request_existing_mentor",
     }
+    # Meaning and labels belong to Skin, not to Core's unlabelled reach.
+    # One-dimensional x positions are engineering placeholders for future
+    # Core-authored, physically/simulated motor outputs. The Core need only
+    # emit a location; it does NOT need to know what a button means.
+    LAYOUT_REV = "nursery_r26_fixture_v1"
+    CONTACT_REGIONS = (
+        ("light", 0.0, 1.0),
+        ("sound", 1.0, 2.0),
+        ("chat", 2.0, 3.0),
+    )
+
+    def hit(self, core_event):
+        """Find an externally defined Skin surface from motor coordinates."""
+        if core_event.get("action") != "reach" or "button" in core_event:
+            raise Refused("Core may attempt a reach but may not name the effect")
+        motor = core_event.get("motor")
+        if not isinstance(motor, dict):
+            raise Refused("missing motor coordinate")
+        x, y = motor.get("x"), motor.get("y")
+        if (type(x) not in (int, float) or type(y) not in (int, float)
+                or not math.isfinite(x) or not math.isfinite(y)):
+            raise Refused("nonfinite or missing motor coordinate")
+        if not (0 <= y < 1):
+            raise Refused("reach did not hit an available contact surface")
+        for name, left, right in self.CONTACT_REGIONS:
+            if left <= x < right:
+                if name not in self.enabled:
+                    raise Refused("contact surface not currently available")
+                return name
+        raise Refused("reach did not hit an available contact surface")
 
     def __init__(self, file, enabled=("light", "sound", "chat")):
         self.path = Path(file)
@@ -90,12 +121,11 @@ class AffordanceSkin:
     def touch(self, core_event, verify_journal):
         """Only a pre-existing, independently verifiable Core action may touch."""
         event_id = core_event.get("event_id")
-        button = core_event.get("action")
-        if (not isinstance(event_id, str) or not event_id.startswith("CORE-")
-                or button not in self.enabled):
-            raise Refused("no enabled matching affordance")
+        if not isinstance(event_id, str) or not event_id.startswith("CORE-"):
+            raise Refused("invalid Core event ID")
         if not verify_journal(core_event):
             raise Refused("Core did not demonstrate originating this action")
+        button = self.hit(core_event)
         source_hash = digest(core_event)
         existing = self.info(event_id)
         if existing:
@@ -135,7 +165,7 @@ class AffordanceSkin:
             """, (event_id, button, source_hash, canonical(effect),
                   digest(effect), time.time()))
             self._log(event_id, "Skin_effect_produced",
-                      {"button": button, "effect_sha": digest(effect)})
+                      {"button": button, "skin_layout": self.LAYOUT_REV, "effect_sha": digest(effect)})
         return effect
 
     def acknowledge_local(self, event_id, proof, verify_core_receipt):
