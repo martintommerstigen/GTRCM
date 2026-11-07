@@ -129,11 +129,22 @@ class CoreCandidate:
                 raise Refused("supervised play not available before exploration and test")
             if len(rows) >= MAX_TOUCHES:
                 raise Refused("supervised play budget exhausted")
-            if play_target not in ("simulated_light_state", "simulated_tone_pulse"):
-                raise Refused("only two safe virtual play effects are supported")
+            if play_target not in ("simulated_light_state", "simulated_tone_pulse", "free_play"):
+                raise Refused("only bounded safe virtual play is supported")
             if not self.ready_for_play():
                 raise Refused("source-contingent predictions not discriminating yet")
-            site = self.predict(play_target)["selected_motor_x"]
+            if play_target == "free_play":
+                # A turn without a demanded target: Core picks a motor based on
+                # how much it has already practiced each path during play.
+                # Not a human reward instruction, not an inference of desires.
+                played = Counter(
+                    json.loads(r["action_json"])["motor"]["x"]
+                    for r in rows
+                    if json.loads(r["action_json"]).get("mode") == "supervised_virtual_play"
+                )
+                site = min(SITES, key=lambda x: (played[x], SITES.index(x)))
+            else:
+                site = self.predict(play_target)["selected_motor_x"]
             mode = "supervised_virtual_play"
         else:
             counts = self.samples()
@@ -148,7 +159,9 @@ class CoreCandidate:
             "sequence": len(rows)+1,
             "mode": mode,
         }
-        if play_target is not None:
+        if play_target == "free_play":
+            event["invited_play"] = "free_play"
+        elif play_target is not None:
             event["invited_effect"] = play_target
         with self.con:
             self.con.execute(
