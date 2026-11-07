@@ -105,7 +105,7 @@ def one_cycle(core_db, skin_db, *, simulate_crash_before_receipt=False, play_tar
             "motor": action["motor"], "effect": effect,
             "Core_received": True, "Skin_ack": ack, "recovered": resumed,
             "ChatGPT_sent": False, "device_controlled": False,
-            "play_request": action.get("invited_effect"),
+            "play_request": action.get("invited_effect", action.get("invited_play")),
             "requested_effect_observed": (
                 effect.get("type") == action["invited_effect"]
                 if "invited_effect" in action else None
@@ -153,7 +153,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--state-dir", type=Path, required=True)
     p.add_argument("--steps", type=int, default=6)
-    p.add_argument("--play-target", choices=("simulated_light_state","simulated_tone_pulse"))
+    p.add_argument("--play-target", choices=("simulated_light_state","simulated_tone_pulse","free_play"))
     p.add_argument("--human-present", action="store_true",
                    help="operator initiated this single virtual play request")
     a = p.parse_args()
