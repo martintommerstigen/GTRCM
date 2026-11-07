@@ -64,4 +64,3 @@ def main():
     print(f'POST-LOOKUP AUDIT: {len(checks)}/{len(checks)} PASS; NO NEW FUNDAMENTAL THEORY CLAIM')
 
 if __name__=='__main__':main()
-```
