@@ -1,5 +1,5 @@
 # Eik kilde-retur — Søms nødvendighetskorreksjon og G0–G4s identifikasjonsgrense
-Dato: 2026-11-07 20:48–21:00 CET (Greg, Europe/Oslo)
+Dato: 2026-11-07, undersøkelsen startet 20:48 CET (Greg, Europe/Oslo); sluttid ikke attestert
 Status: KILDEKONTROLL / REP / DEM / NEG / OPEN. Eiks bootstrap er metode, ikke identitet eller autoritet.
 
 ## Kildepiler og hva som faktisk er bekreftet
