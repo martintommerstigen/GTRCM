@@ -21,8 +21,11 @@ class Tests(unittest.TestCase):
         self.s.close()
         self.tmp.cleanup()
 
-    def e(self, i, action):
-        return {"event_id": f"CORE-TEST-{i}", "action": action,
+    def e(self, i, surface):
+        # Test operator knows the geometry; Core receives no button labels.
+        x = {"light":0.4, "sound":1.4, "chat":2.4}.get(surface, -1.0)
+        return {"event_id": f"CORE-TEST-{i}", "action": "reach",
+                "motor":{"x":x,"y":0.5},
                 "source": "synthetic_fixture", "fixture_verified": True}
 
     def receipt(self, i, effect):
@@ -148,6 +151,31 @@ class Tests(unittest.TestCase):
         self.s=AffordanceSkin(self.p,enabled=("light","sound"))
         with self.assertRaises(Refused):
             self.s.touch(self.e(1,"chat"),fixture_verified)
+
+    def test_core_does_not_have_to_name_button(self):
+        action=self.e(1,"light")
+        self.assertNotIn("button",action)
+        self.assertNotIn("light",str(action))
+        effect=self.s.touch(action,fixture_verified)
+        self.assertEqual(effect["state"],1)
+
+    def test_core_cannot_forge_button_label(self):
+        forged={**self.e(1,"light"),"button":"chat"}
+        with self.assertRaises(Refused):
+            self.s.touch(forged,fixture_verified)
+        self.assertEqual(self.s.lamp(),0)
+
+    def test_reach_outside_contact_region_does_nothing(self):
+        out={**self.e(1,"light"),"motor":{"x":-10,"y":0.5}}
+        with self.assertRaises(Refused):
+            self.s.touch(out,fixture_verified)
+        self.assertEqual(self.s.lamp(),0)
+        self.assertEqual(self.s.db.execute("SELECT count(*) FROM touches").fetchone()[0],0)
+
+    def test_nonfinite_coordinates_rejected(self):
+        for x in (float("nan"),float("inf"),-float("inf"),True):
+            with self.subTest(x=str(x)),self.assertRaises(Refused):
+                self.s.touch({**self.e(1,"light"),"motor":{"x":x,"y":0.5}},fixture_verified)
 
     def test_unknown_action_rejected_no_side_effect(self):
         with self.assertRaises(Refused):
