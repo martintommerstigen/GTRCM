@@ -243,10 +243,33 @@ class R27Tests(unittest.TestCase):
         session(self.root/"play",12)
         c=CoreCandidate(self.root/"play/candidate_core.sqlite3")
         try:
-            with self.assertRaisesRegex(Refused,"two safe virtual"):
+            with self.assertRaisesRegex(Refused,"bounded safe virtual"):
                 c.next_action(play_target="request_existing_mentor")
             self.assertEqual(c.inspect()["touch_count"],12)
         finally:c.close()
+
+
+    def test_free_play_core_selects_action_not_user_target(self):
+        session(self.root/"play",12)
+        a=session(self.root/"play",1,play_target="free_play",human_present=True)
+        first=a["cycles"][0]
+        self.assertEqual(first["motor"]["x"],0.5)
+        self.assertEqual(first["play_request"],"free_play")
+        self.assertIsNone(first["requested_effect_observed"])
+        b=session(self.root/"play",1,play_target="free_play",human_present=True)
+        second=b["cycles"][0]
+        self.assertEqual(second["motor"]["x"],1.5)
+        self.assertNotEqual(first["effect"]["type"],second["effect"]["type"])
+        self.assertTrue(first["Core_received"] and second["Core_received"])
+        self.assertFalse(b["chat_armed"])
+
+    def test_free_play_disabled_until_observed_differences(self):
+        c=CoreCandidate(self.core)
+        try:
+            with self.assertRaisesRegex(Refused,"not available"):
+                c.next_action(play_target="free_play")
+        finally:
+            c.close()
 
 
 if __name__ == "__main__":
