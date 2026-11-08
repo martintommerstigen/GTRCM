@@ -1,0 +1,73 @@
+{
+  "date": "2026-11-08",
+  "classification": [
+    "REP",
+    "DEM",
+    "NEG",
+    "OPEN"
+  ],
+  "question": "When can a queryable server effect receipt resolve crash ambiguity without duplicates?",
+  "bounded_visibility": {
+    "bound": 3,
+    "observations_before_bound": [
+      {
+        "t": 0,
+        "H0": null,
+        "H1": null
+      },
+      {
+        "t": 1,
+        "H0": null,
+        "H1": null
+      },
+      {
+        "t": 2,
+        "H0": null,
+        "H1": null
+      }
+    ],
+    "at_bound": {
+      "t": 3,
+      "H0": null,
+      "H1": {
+        "effect_id": "effect-001",
+        "key": "ROLF-SYNTHETIC-KEY-01",
+        "payload_digest": "81a04f0bec8d04f6ddf2d7c111f521e7737f88695ff741542e96b8fc9c74b4c0",
+        "status": "accepted"
+      }
+    },
+    "assumptions": "authoritative query, known completeness bound, durable receipt, key/payload binding"
+  },
+  "unbounded_or_lost_receipt": {
+    "indistinguishable_queries": 101,
+    "different_actual_effect_counts": [
+      0,
+      1
+    ],
+    "answer": "No finite negative lookup proves no prior acceptance without a completeness guarantee"
+  },
+  "idempotent_replay": {
+    "effects_if_crash_before": 1,
+    "effects_if_crash_after": 1,
+    "same_receipt": true,
+    "assumptions": "same key and same payload, durable server-side deduplication"
+  },
+  "key_collision": {
+    "strict_conflict_rejected": true,
+    "lax_receipt_matches_new_payload": false,
+    "effects_lax": 1
+  },
+  "retention_expiry": {
+    "effects_after_retry": 2
+  },
+  "receipt_scope": {
+    "same_receipt_for_delivered_and_undelivered": true,
+    "status": "accepted",
+    "not_proven": "rendered, read, understood"
+  },
+  "actual_chat_messages_sent": 0,
+  "active_mailbox_modified": false,
+  "production_core_modified": false,
+  "real_chatgpt_server_idempotency_verified": false,
+  "test_assertions": 13
+}
