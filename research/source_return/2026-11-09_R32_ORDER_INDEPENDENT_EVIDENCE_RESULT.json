@@ -1,0 +1,51 @@
+{
+  "archive": {
+    "flags": {
+      "job_variants": 4,
+      "orphan_receipt": 8,
+      "orphan_reply": 5,
+      "possible_wrapper_not_verified": 2,
+      "receipt_variants": 1,
+      "unverified_receipt": 5
+    },
+    "ids": 260,
+    "job_variants": [
+      {
+        "count": 2,
+        "id": "ROLF-20261107-RISS-SOM-01",
+        "wrapper_candidate": false
+      },
+      {
+        "count": 2,
+        "id": "ROLF-20261107-SIV-VEV-02",
+        "wrapper_candidate": true
+      },
+      {
+        "count": 2,
+        "id": "ROLF-20261107-SPIRE-SOM-01",
+        "wrapper_candidate": true
+      },
+      {
+        "count": 2,
+        "id": "ROLF-20261108-SIV-VEV-CHAT-METHOD-02",
+        "wrapper_candidate": false
+      }
+    ],
+    "receipt_variants": [
+      "ROLF-20261107-RISS-LODD-04"
+    ],
+    "reply_variants": [],
+    "scanned_files": 727
+  },
+  "holdout": {
+    "assertions": 7,
+    "permutations_checked": 120,
+    "stable_canonical_outputs": 1
+  },
+  "limits": "No browser delivery proof, no causal reply proof, no model-weight or subjective-experience inference.",
+  "real_archive_order_holdout": {
+    "permutations_checked": 12,
+    "all_equal": true,
+    "canonical_sha256": "dd5d4d00d42d8a7bd0861133ef60da95861aad6c55a4baf98134fd02ccb71d43"
+  }
+}
