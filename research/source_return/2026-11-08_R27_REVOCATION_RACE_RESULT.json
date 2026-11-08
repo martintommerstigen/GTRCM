@@ -1,0 +1,80 @@
+{
+  "source": "/home/olliver/GTRCM-newborn-bootstrap/browser-test/rolf_mailbox.py",
+  "cases": [
+    {
+      "mode": "normal",
+      "guarded": false,
+      "engine_event": "sent",
+      "clicks": 1,
+      "final_status": "sent",
+      "events": [
+        "submitted",
+        "delivery_unknown",
+        "sent"
+      ]
+    },
+    {
+      "mode": "pause_during_open",
+      "guarded": false,
+      "engine_event": "sent",
+      "clicks": 1,
+      "final_status": "sent",
+      "events": [
+        "submitted",
+        "paused",
+        "delivery_unknown",
+        "sent"
+      ]
+    },
+    {
+      "mode": "pause_during_send",
+      "guarded": false,
+      "engine_event": "sent",
+      "clicks": 1,
+      "final_status": "sent",
+      "events": [
+        "submitted",
+        "delivery_unknown",
+        "paused",
+        "sent"
+      ]
+    },
+    {
+      "mode": "expire_during_open",
+      "guarded": false,
+      "engine_event": "sent",
+      "clicks": 1,
+      "final_status": "sent",
+      "events": [
+        "submitted",
+        "delivery_unknown",
+        "sent"
+      ]
+    },
+    {
+      "mode": "pause_during_open",
+      "guarded": true,
+      "engine_event": "blocked",
+      "clicks": 0,
+      "final_status": "paused",
+      "events": [
+        "submitted",
+        "paused",
+        "deferred"
+      ]
+    },
+    {
+      "mode": "pause_during_send",
+      "guarded": true,
+      "engine_event": "blocked",
+      "clicks": 0,
+      "final_status": "paused",
+      "events": [
+        "submitted",
+        "delivery_unknown",
+        "paused",
+        "deferred"
+      ]
+    }
+  ]
+}
