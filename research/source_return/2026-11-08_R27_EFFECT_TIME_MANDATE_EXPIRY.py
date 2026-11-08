@@ -54,7 +54,7 @@ def run_case(label, initial, delay, mode, authored_expiry):
             p = {"id":mid, "author":"Fictional Branch A", "url":url,
                  "title":"Synthetic Destination", "context_last_user_key":"anchor-001",
                  "valid_until":authored_expiry,
-                 "message":f"[Avsender: Fictional Branch A. Meldings-ID: {mid}. Mottaker: Fictional Destination. Ikke 🍪/Martin.]\\nThis is synthetic content for an isolated expiry test."}
+                 "message":f"[Avsender: Fictional Branch A. Meldings-ID: {mid}. Mottaker: Fictional Destination. Ikke 🍪/Martin.]\nThis is synthetic content for an isolated expiry test."}
             s.submit(p, ready=(mode=="submit_ready"))
             if mode=="approve":
                 s.approve(mid, "anchor-001", actor="Fictional Branch A")
@@ -90,6 +90,6 @@ def main():
             "results":results}
     print(json.dumps(report,indent=2,ensure_ascii=False))
     Path(__file__).with_name("2026-11-08_R27_EFFECT_TIME_MANDATE_EXPIRY_RESULT.json").write_text(
-        json.dumps(report,indent=2,ensure_ascii=False)+"\\n",encoding="utf-8")
+        json.dumps(report,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
 if __name__=="__main__":
     main()
