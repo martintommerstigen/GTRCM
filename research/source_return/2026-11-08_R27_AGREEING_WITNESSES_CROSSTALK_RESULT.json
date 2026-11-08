@@ -1,0 +1,95 @@
+{
+  "date": "2026-11-08",
+  "status": "REP/DER/DEM/NEG; synthetic exhaustive model",
+  "question": "Can agreeing sensors have identical observations but different effect mechanisms?",
+  "hypothesis_falsified": "Two agreeing sensors and randomized commands suffice to identify the physical effect.",
+  "counts": {
+    "sequences": 70,
+    "identical_baseline_logs": 70,
+    "sensor_agreement_both_worlds": 70,
+    "false_causal_conclusion_in_crosstalk": 70,
+    "independent_reference_distinguishes": 70,
+    "shared_reference_fails_to_distinguish": 70,
+    "disconnected_motor_distinguishes": 70
+  },
+  "sample": {
+    "actions": [
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1
+    ],
+    "causal_true_contrast": 1.0,
+    "crosstalk_true_contrast": 0.0,
+    "both_observed_contrast": 1.0,
+    "baseline_observable": [
+      [
+        0,
+        0,
+        0,
+        0,
+        null
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        null
+      ],
+      [
+        2,
+        0,
+        0,
+        0,
+        null
+      ],
+      [
+        3,
+        0,
+        0,
+        0,
+        null
+      ],
+      [
+        4,
+        1,
+        1,
+        1,
+        null
+      ],
+      [
+        5,
+        1,
+        1,
+        1,
+        null
+      ],
+      [
+        6,
+        1,
+        1,
+        1,
+        null
+      ],
+      [
+        7,
+        1,
+        1,
+        1,
+        null
+      ]
+    ]
+  },
+  "limitations": [
+    "Worlds are constructed, not measured on Greg hardware.",
+    "Reference breaks equivalence only if independently coupled to actual effect.",
+    "Disconnected-motor control assumes command pickup remains while physical actuation is cut.",
+    "No conclusion about production Core, model weights, or experience."
+  ],
+  "next_question": "Can a reference channel itself be independently audited for common-mode pickup without assuming an ultimate trusted oracle?"
+}
