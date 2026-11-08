@@ -1,0 +1,73 @@
+{
+  "date": "2026-11-08",
+  "kind": "isolated_actual_store_engine_simulated_adapter",
+  "question": "Can crash recovery ensure both eventual delivery and no duplicates from an identical local journal and temporarily invisible remote effect?",
+  "answer": "No; the same observation has two different remote histories. A blind retry duplicates one, while no retry loses the other.",
+  "scenarios": [
+    {
+      "crash_at": "before_insert",
+      "actual_remote_effects": 0,
+      "observation": {
+        "first_event": "error",
+        "first_reason": "RuntimeError:simulated_worker_crash",
+        "persisted_status": "delivery_unknown",
+        "persisted_reason": "exception_after_intent:RuntimeError",
+        "persisted_events": [
+          [
+            "submitted",
+            "{\"state\": \"ready\"}"
+          ],
+          [
+            "delivery_unknown",
+            "{\"reason\": \"durable intent before UI insertion\"}"
+          ],
+          [
+            "deferred",
+            "{\"reason\": \"exception_after_intent:RuntimeError\"}"
+          ]
+        ],
+        "ui_visible": false,
+        "restart_event": "idle",
+        "restart_status": "delivery_unknown",
+        "restart_reason": "exception_after_intent:RuntimeError"
+      },
+      "no_retry_total": 0,
+      "blind_retry_total": 1,
+      "hypothetical_idempotent_total": 1
+    },
+    {
+      "crash_at": "after_click_before_receipt",
+      "actual_remote_effects": 1,
+      "observation": {
+        "first_event": "error",
+        "first_reason": "RuntimeError:simulated_worker_crash",
+        "persisted_status": "delivery_unknown",
+        "persisted_reason": "exception_after_intent:RuntimeError",
+        "persisted_events": [
+          [
+            "submitted",
+            "{\"state\": \"ready\"}"
+          ],
+          [
+            "delivery_unknown",
+            "{\"reason\": \"durable intent before UI insertion\"}"
+          ],
+          [
+            "deferred",
+            "{\"reason\": \"exception_after_intent:RuntimeError\"}"
+          ]
+        ],
+        "ui_visible": false,
+        "restart_event": "idle",
+        "restart_status": "delivery_unknown",
+        "restart_reason": "exception_after_intent:RuntimeError"
+      },
+      "no_retry_total": 1,
+      "blind_retry_total": 2,
+      "hypothetical_idempotent_total": 1
+    }
+  ],
+  "external_idempotency": "hypothetical_only",
+  "actual_chat_messages_sent": 0,
+  "production_modified": false
+}
