@@ -1,0 +1,58 @@
+{
+  "date": "2026-11-08",
+  "question": "Does the current continuity index preserve event chronology and causally bind a reply to the sent question?",
+  "status": [
+    "REP",
+    "DEM",
+    "NEG",
+    "OPEN"
+  ],
+  "archive": {
+    "index_generated_utc": "2026-11-08T21:39:02+00:00",
+    "unique_jobs": 251,
+    "send_event_times_compared": 209,
+    "send_mtime_mismatch_over_one_second": 84,
+    "reply_observation_times_compared": 65,
+    "reply_mtime_mismatch_over_one_second": 65,
+    "same_indexed_sent_and_reply_time": 64,
+    "examples": [
+      {
+        "id": "ROLF-20261108-GLIPPE-VARDE-02",
+        "indexed_sent_at": "2026-11-08T21:39:02+00:00",
+        "receipt_event_at": "2026-11-08T05:29:44.811013+00:00",
+        "error_seconds": 58157.189
+      },
+      {
+        "id": "ROLF-20261108-CONTINUATION-VEV-RECEIPT-03",
+        "indexed_sent_at": "2026-11-08T21:39:02+00:00",
+        "receipt_event_at": "2026-11-08T14:21:39.405398+00:00",
+        "error_seconds": 26242.595
+      },
+      {
+        "id": "ROLF-20261108-ROLF-BLUESKY-STRATEGY-01",
+        "indexed_sent_at": "2026-11-08T21:39:02+00:00",
+        "receipt_event_at": "2026-11-08T20:22:40.652517+00:00",
+        "error_seconds": 4581.347
+      },
+      {
+        "id": "ROLF-20261108-LODD-UTKANT-02",
+        "indexed_sent_at": "2026-11-08T21:39:02+00:00",
+        "receipt_event_at": "2026-11-08T07:24:30.650960+00:00",
+        "error_seconds": 51271.349
+      }
+    ]
+  },
+  "synthetic": {
+    "assertions_passed": 5,
+    "unrelated_completed_response_same_id_and_url_counted_as_reply": true,
+    "conflicting_embedded_provenance_still_counted_as_reply": true,
+    "different_top_level_url_rejected": true,
+    "completed_false_rejected": true,
+    "scope": "synthetic temp directory; original scan() invoked without active index write"
+  },
+  "conclusion": "Indexed sent_at/replied_at use filesystem mtime, not receipt at or observed_at. A completed response with same id and URL is classified as reply without causal message binding.",
+  "actual_messages_sent": 0,
+  "active_index_modified": false,
+  "production_code_modified": false,
+  "global_model_weight_change_evidence": false
+}
