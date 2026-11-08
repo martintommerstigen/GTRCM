@@ -1,0 +1,316 @@
+{
+  "date": "2026-11-08",
+  "status": [
+    "REP",
+    "DEM",
+    "NEG",
+    "OPEN"
+  ],
+  "question": "Does a signed two-phase display permit establish authorization at the external display effect?",
+  "assumptions": [
+    "Four event orders A(queue), G(gate), D(display), R(revoke) with A<G<D",
+    "A is queue acceptance, not permission to display",
+    "A network partition lasts from G through D",
+    "The idealized atomic_effect is not a real browser implementation",
+    "Revocation must precede effect to block display under this policy"
+  ],
+  "counts": {
+    "cached_permit/partition=False": {
+      "unsafe_display": 3,
+      "missed_valid_display": 0,
+      "display_effect": 4,
+      "cases": 4
+    },
+    "fresh_gate/partition=False": {
+      "unsafe_display": 1,
+      "missed_valid_display": 0,
+      "display_effect": 2,
+      "cases": 4
+    },
+    "atomic_effect/partition=False": {
+      "unsafe_display": 0,
+      "missed_valid_display": 0,
+      "display_effect": 1,
+      "cases": 4
+    },
+    "cached_permit/partition=True": {
+      "unsafe_display": 3,
+      "missed_valid_display": 0,
+      "display_effect": 4,
+      "cases": 4
+    },
+    "fresh_gate/partition=True": {
+      "unsafe_display": 0,
+      "missed_valid_display": 1,
+      "display_effect": 0,
+      "cases": 4
+    },
+    "atomic_effect/partition=True": {
+      "unsafe_display": 0,
+      "missed_valid_display": 1,
+      "display_effect": 0,
+      "cases": 4
+    }
+  },
+  "indistinguishable_gate_worlds": {
+    "orders": [
+      "AGRD",
+      "AGDR"
+    ],
+    "identical_signed_gate_receipt": true,
+    "different_effect_authorization": true
+  },
+  "display_not_read": {
+    "identical_signed_display_receipt": true,
+    "human_read_states": [
+      false,
+      true
+    ]
+  },
+  "cases": [
+    {
+      "order": "AGDR",
+      "partitioned": false,
+      "protocol": "cached_permit",
+      "display_effect": true,
+      "authorized_at_effect": true,
+      "unsafe_display": false,
+      "missed_valid_display": false,
+      "permit_at_gate": true
+    },
+    {
+      "order": "AGDR",
+      "partitioned": false,
+      "protocol": "fresh_gate",
+      "display_effect": true,
+      "authorized_at_effect": true,
+      "unsafe_display": false,
+      "missed_valid_display": false,
+      "permit_at_gate": true
+    },
+    {
+      "order": "AGDR",
+      "partitioned": false,
+      "protocol": "atomic_effect",
+      "display_effect": true,
+      "authorized_at_effect": true,
+      "unsafe_display": false,
+      "missed_valid_display": false,
+      "permit_at_gate": true
+    },
+    {
+      "order": "AGDR",
+      "partitioned": true,
+      "protocol": "cached_permit",
+      "display_effect": true,
+      "authorized_at_effect": true,
+      "unsafe_display": false,
+      "missed_valid_display": false,
+      "permit_at_gate": true
+    },
+    {
+      "order": "AGDR",
+      "partitioned": true,
+      "protocol": "fresh_gate",
+      "display_effect": false,
+      "authorized_at_effect": true,
+      "unsafe_display": false,
+      "missed_valid_display": true,
+      "permit_at_gate": true
+    },
+    {
+      "order": "AGDR",
+      "partitioned": true,
+      "protocol": "atomic_effect",
+      "display_effect": false,
+      "authorized_at_effect": true,
+      "unsafe_display": false,
+      "missed_valid_display": true,
+      "permit_at_gate": true
+    },
+    {
+      "order": "AGRD",
+      "partitioned": false,
+      "protocol": "cached_permit",
+      "display_effect": true,
+      "authorized_at_effect": false,
+      "unsafe_display": true,
+      "missed_valid_display": false,
+      "permit_at_gate": true
+    },
+    {
+      "order": "AGRD",
+      "partitioned": false,
+      "protocol": "fresh_gate",
+      "display_effect": true,
+      "authorized_at_effect": false,
+      "unsafe_display": true,
+      "missed_valid_display": false,
+      "permit_at_gate": true
+    },
+    {
+      "order": "AGRD",
+      "partitioned": false,
+      "protocol": "atomic_effect",
+      "display_effect": false,
+      "authorized_at_effect": false,
+      "unsafe_display": false,
+      "missed_valid_display": false,
+      "permit_at_gate": true
+    },
+    {
+      "order": "AGRD",
+      "partitioned": true,
+      "protocol": "cached_permit",
+      "display_effect": true,
+      "authorized_at_effect": false,
+      "unsafe_display": true,
+      "missed_valid_display": false,
+      "permit_at_gate": true
+    },
+    {
+      "order": "AGRD",
+      "partitioned": true,
+      "protocol": "fresh_gate",
+      "display_effect": false,
+      "authorized_at_effect": false,
+      "unsafe_display": false,
+      "missed_valid_display": false,
+      "permit_at_gate": true
+    },
+    {
+      "order": "AGRD",
+      "partitioned": true,
+      "protocol": "atomic_effect",
+      "display_effect": false,
+      "authorized_at_effect": false,
+      "unsafe_display": false,
+      "missed_valid_display": false,
+      "permit_at_gate": true
+    },
+    {
+      "order": "ARGD",
+      "partitioned": false,
+      "protocol": "cached_permit",
+      "display_effect": true,
+      "authorized_at_effect": false,
+      "unsafe_display": true,
+      "missed_valid_display": false,
+      "permit_at_gate": false
+    },
+    {
+      "order": "ARGD",
+      "partitioned": false,
+      "protocol": "fresh_gate",
+      "display_effect": false,
+      "authorized_at_effect": false,
+      "unsafe_display": false,
+      "missed_valid_display": false,
+      "permit_at_gate": false
+    },
+    {
+      "order": "ARGD",
+      "partitioned": false,
+      "protocol": "atomic_effect",
+      "display_effect": false,
+      "authorized_at_effect": false,
+      "unsafe_display": false,
+      "missed_valid_display": false,
+      "permit_at_gate": false
+    },
+    {
+      "order": "ARGD",
+      "partitioned": true,
+      "protocol": "cached_permit",
+      "display_effect": true,
+      "authorized_at_effect": false,
+      "unsafe_display": true,
+      "missed_valid_display": false,
+      "permit_at_gate": false
+    },
+    {
+      "order": "ARGD",
+      "partitioned": true,
+      "protocol": "fresh_gate",
+      "display_effect": false,
+      "authorized_at_effect": false,
+      "unsafe_display": false,
+      "missed_valid_display": false,
+      "permit_at_gate": false
+    },
+    {
+      "order": "ARGD",
+      "partitioned": true,
+      "protocol": "atomic_effect",
+      "display_effect": false,
+      "authorized_at_effect": false,
+      "unsafe_display": false,
+      "missed_valid_display": false,
+      "permit_at_gate": false
+    },
+    {
+      "order": "RAGD",
+      "partitioned": false,
+      "protocol": "cached_permit",
+      "display_effect": true,
+      "authorized_at_effect": false,
+      "unsafe_display": true,
+      "missed_valid_display": false,
+      "permit_at_gate": false
+    },
+    {
+      "order": "RAGD",
+      "partitioned": false,
+      "protocol": "fresh_gate",
+      "display_effect": false,
+      "authorized_at_effect": false,
+      "unsafe_display": false,
+      "missed_valid_display": false,
+      "permit_at_gate": false
+    },
+    {
+      "order": "RAGD",
+      "partitioned": false,
+      "protocol": "atomic_effect",
+      "display_effect": false,
+      "authorized_at_effect": false,
+      "unsafe_display": false,
+      "missed_valid_display": false,
+      "permit_at_gate": false
+    },
+    {
+      "order": "RAGD",
+      "partitioned": true,
+      "protocol": "cached_permit",
+      "display_effect": true,
+      "authorized_at_effect": false,
+      "unsafe_display": true,
+      "missed_valid_display": false,
+      "permit_at_gate": false
+    },
+    {
+      "order": "RAGD",
+      "partitioned": true,
+      "protocol": "fresh_gate",
+      "display_effect": false,
+      "authorized_at_effect": false,
+      "unsafe_display": false,
+      "missed_valid_display": false,
+      "permit_at_gate": false
+    },
+    {
+      "order": "RAGD",
+      "partitioned": true,
+      "protocol": "atomic_effect",
+      "display_effect": false,
+      "authorized_at_effect": false,
+      "unsafe_display": false,
+      "missed_valid_display": false,
+      "permit_at_gate": false
+    }
+  ],
+  "assertions_passed": 16,
+  "actual_messages_sent": 0,
+  "production_code_changed": false,
+  "real_server_receipt_verified": false
+}
