@@ -1,0 +1,62 @@
+{
+  "date": "2026-11-08",
+  "seeds": 16,
+  "contacts_per_case": 16,
+  "cases_per_seed": 3,
+  "causal_full": {
+    "r27_ready_count": 16,
+    "audited_ready_count": 16,
+    "example": {
+      "observed": 16,
+      "abstained": 0,
+      "samples": {
+        "0.5": 8,
+        "1.5": 8
+      },
+      "predicted_light": {
+        "0.5": 0.8333333333333334,
+        "1.5": 0.16666666666666666
+      }
+    }
+  },
+  "clock_null_full": {
+    "r27_ready_count": 0,
+    "audited_ready_count": 0,
+    "example": {
+      "observed": 16,
+      "abstained": 0,
+      "samples": {
+        "0.5": 8,
+        "1.5": 8
+      },
+      "predicted_light": {
+        "0.5": 0.5,
+        "1.5": 0.5
+      }
+    }
+  },
+  "clock_null_selectively_unwitnessed": {
+    "r27_ready_count": 16,
+    "audited_ready_count": 0,
+    "example": {
+      "observed": 8,
+      "abstained": 8,
+      "samples": {
+        "0.5": 4,
+        "1.5": 4
+      },
+      "predicted_light": {
+        "0.5": 0.8333333333333334,
+        "1.5": 0.16666666666666666
+      }
+    }
+  },
+  "negative_witness_controls": {
+    "missing": true,
+    "tampered_effect_sha": true,
+    "invalid_mac": true
+  },
+  "result": "randomization and valid signed witnesses do not prevent selection bias when the witness mechanism hides action/outcome-discordant events; R27 complete-case readiness is false positive; conservative complete-pair audit abstains",
+  "limitations": "constructed outcome-dependent witness availability; auditor uses full planned schedule and refuses all missing; deterministic PRNG within Core subclass; synthetic Skin, not physical sensor; original R27 and production Core unchanged",
+  "passed": true
+}
