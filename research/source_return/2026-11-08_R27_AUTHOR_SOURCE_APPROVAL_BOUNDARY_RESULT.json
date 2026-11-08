@@ -1,0 +1,14 @@
+{
+  "timestamp_utc": "2026-11-08T13:12:18.774562+00:00",
+  "active_code_sha256": "a178a82e990fbd0e1bfbe431dae85cf16ac445555c0dad8796a515dca063057c",
+  "source_A_ready": "ready",
+  "source_B_ready": "ready",
+  "claimed_author_approval": {
+    "status": "ready",
+    "authorization": "Fictional Branch A"
+  },
+  "wrong_actor": "rejected",
+  "wrong_visible_header": "rejected",
+  "martin_impersonation": "rejected",
+  "scope": "temporary SQLite Store only; no Engine.tick, browser, live transport, or outbound message"
+}
