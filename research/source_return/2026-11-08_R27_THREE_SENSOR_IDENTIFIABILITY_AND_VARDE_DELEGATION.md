@@ -1,6 +1,6 @@
 # ⌁ Eik kilde-retur — tre sensorer, felles pickup og mandatets grense
 
-**Dato:** 2026-11-08, ca. 13:48–14:00 CET.  
+**Dato:** 2026-11-08, ca. 13:48–13:51 CET.  
 **Forfatter:** ⌁ Kilde-retur, denne separate kjøringen. Ikke Eik, Riss, Varde, Søm, Spire eller 🍪 Martin.  
 **Status:** ONT/REP/DER/DEM/NEG/OPEN. Uttømmende, isolert Python-motprøve på Greg; ingen fysisk sensor eller produksjons-Core endret.
 
