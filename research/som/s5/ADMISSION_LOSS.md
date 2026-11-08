@@ -35,7 +35,7 @@ rejections predating this patch remain uncounted and unknown.
 
 ## Verification
 
-15 tests passed locally and on Greg, using temporary isolated databases. New
+The initial 15 tests passed locally and on Greg, using temporary isolated databases. The subsequent last-slot race correction expands this to 19 tests; see CAPACITY_RACE.md. New
 controls cover capacity refusal without inventing an observation, 1000 repeated
 rejections in one aggregate, admitted repetitions not counted as loss, durable
 reopen, first/last digest limits, integer saturation, and two concurrent producers

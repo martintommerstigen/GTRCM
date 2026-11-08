@@ -1,0 +1,74 @@
+[
+  {
+    "initial_count": 255,
+    "final_count": 257,
+    "results": [
+      {
+        "token": "NEW-A",
+        "result": "GREG-50c19c1c15e94afa4c930135"
+      },
+      {
+        "token": "NEW-B",
+        "result": "GREG-da03c0099f8b3cbe9db50e8a"
+      }
+    ],
+    "capacity_invariant_256": false,
+    "loss_summary": [],
+    "synthetic_only": true,
+    "live_db_modified": false
+  },
+  {
+    "initial_count": 255,
+    "final_count": 257,
+    "results": [
+      {
+        "token": "NEW-A",
+        "result": "GREG-50c19c1c15e94afa4c930135"
+      },
+      {
+        "token": "NEW-B",
+        "result": "GREG-da03c0099f8b3cbe9db50e8a"
+      }
+    ],
+    "capacity_invariant_256": false,
+    "loss_summary": [],
+    "synthetic_only": true,
+    "live_db_modified": false
+  },
+  {
+    "initial_count": 255,
+    "final_count": 257,
+    "results": [
+      {
+        "token": "NEW-A",
+        "result": "GREG-50c19c1c15e94afa4c930135"
+      },
+      {
+        "token": "NEW-B",
+        "result": "GREG-da03c0099f8b3cbe9db50e8a"
+      }
+    ],
+    "capacity_invariant_256": false,
+    "loss_summary": [],
+    "synthetic_only": true,
+    "live_db_modified": false
+  },
+  {
+    "initial_count": 255,
+    "final_count": 257,
+    "results": [
+      {
+        "token": "NEW-A",
+        "result": "GREG-50c19c1c15e94afa4c930135"
+      },
+      {
+        "token": "NEW-B",
+        "result": "GREG-da03c0099f8b3cbe9db50e8a"
+      }
+    ],
+    "capacity_invariant_256": false,
+    "loss_summary": [],
+    "synthetic_only": true,
+    "live_db_modified": false
+  }
+]

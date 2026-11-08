@@ -42,32 +42,45 @@ class Outlet:
   """Admission metadata only: attempts, not unique signals or Core observations."""
   return [dict(r) for r in self.db.execute('SELECT * FROM admission_loss ORDER BY reason')]
  def _lost_input(self,reason,text):
+  # Caller owns the admission transaction; never commit a nested context here.
   # Two fixed aggregate rows, not an unbounded journal of rejected payloads.
   now=self.clock();fingerprint=sha(text);limit=(1<<63)-1
-  with self.db:
-   self.db.execute("""INSERT INTO admission_loss VALUES(?,?,?,?,?,?,?)
-    ON CONFLICT(reason) DO UPDATE SET
-     attempts=CASE WHEN admission_loss.attempts>=? THEN ? ELSE admission_loss.attempts+1 END,
-     at_least=CASE WHEN admission_loss.attempts>=? THEN 1 ELSE admission_loss.at_least END,
-     last_at=excluded.last_at,last_payload_sha=excluded.last_payload_sha""",
-     (reason,1,0,now,now,fingerprint,fingerprint,limit,limit,limit-1))
+  self.db.execute("""INSERT INTO admission_loss VALUES(?,?,?,?,?,?,?)
+   ON CONFLICT(reason) DO UPDATE SET
+    attempts=CASE WHEN admission_loss.attempts>=? THEN ? ELSE admission_loss.attempts+1 END,
+    at_least=CASE WHEN admission_loss.attempts>=? THEN 1 ELSE admission_loss.at_least END,
+    last_at=excluded.last_at,last_payload_sha=excluded.last_payload_sha""",
+    (reason,1,0,now,now,fingerprint,fingerprint,limit,limit,limit-1))
  def record(self,origin,token,raw):
   if not origin or not token or max(len(origin),len(token))>200:raise ValueError('bounded source/token required')
-  text=dump(raw);old=self.db.execute('SELECT * FROM signals WHERE origin=? AND token=?',(origin,token)).fetchone()
-  if old:
-   with self.db:
+  text=dump(raw)
+  if self.db.in_transaction:raise ValueError('record owns its admission transaction; caller transaction already active')
+  # Acquire the writer reservation BEFORE observing duplicates or capacity.
+  # WAL readers can run concurrently; admission decisions must serialize.
+  self.db.execute('BEGIN IMMEDIATE')
+  failure=None;result=None
+  try:
+   old=self.db.execute('SELECT * FROM signals WHERE origin=? AND token=?',(origin,token)).fetchone()
+   if old:
     self.db.execute('UPDATE signals SET seen=seen+1 WHERE id=?',(old['id'],))
     if old['sha']!=sha(text):self.event(old['id'],'token_payload_conflict',{'new_sha':sha(text)})
-   return self.get(old['id'])
-  if self.db.execute('SELECT count(*) FROM signals').fetchone()[0]>=256:
-   self._lost_input('archive_capacity',text)
-   raise ValueError('archive capacity; refusal counted in admission_loss; payload not retained')
-  if len(text.encode())>8192:
-   self._lost_input('raw_size',text)
-   raise ValueError('8192 byte raw-signal budget; refusal counted; payload not retained')
-  id='GREG-'+sha(origin+'\n'+token)[:24]
-  with self.db:self.db.execute('INSERT INTO signals(id,origin,token,raw,sha,status,created) VALUES(?,?,?,?,?,?,?)',(id,origin,token,text,sha(text),'pending',self.clock()));self.event(id,'raw_signal_recorded')
-  return self.get(id)
+    result=self.get(old['id'])
+   elif self.db.execute('SELECT count(*) FROM signals').fetchone()[0]>=256:
+    self._lost_input('archive_capacity',text)
+    failure='archive capacity; refusal counted in admission_loss; payload not retained'
+   elif len(text.encode())>8192:
+    self._lost_input('raw_size',text)
+    failure='8192 byte raw-signal budget; refusal counted; payload not retained'
+   else:
+    id='GREG-'+sha(origin+'\n'+token)[:24]
+    self.db.execute('INSERT INTO signals(id,origin,token,raw,sha,status,created) VALUES(?,?,?,?,?,?,?)',(id,origin,token,text,sha(text),'pending',self.clock()))
+    self.event(id,'raw_signal_recorded');result=self.get(id)
+   # A known refusal is a committed admission fact. Raise AFTER committing it.
+   self.db.commit()
+  except Exception:
+   self.db.rollback();raise
+  if failure:raise ValueError(failure)
+  return result
  def eligible(self,id):
   r=self.get(id)
   if r['status']!='pending':return False,'not_pending'

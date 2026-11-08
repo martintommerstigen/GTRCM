@@ -72,4 +72,53 @@ class Tests(unittest.TestCase):
    finally:o.close()
   with ThreadPoolExecutor(max_workers=2) as pool:list(pool.map(worker,[1,2]))
   self.assertEqual(self.o.loss_summary()[0]['attempts'],200)
+ def test_last_slot_serialized_under_external_writer_lock(self):
+  import sqlite3,time
+  from threading import Barrier
+  from concurrent.futures import ThreadPoolExecutor
+  for i in range(255):self.o.record('FIXTURE',str(i),'old')
+  ready=Barrier(3);go=Barrier(3);file=self.o.path;hold=sqlite3.connect(file,timeout=5)
+  def writer(token):
+   o=Outlet(file)
+   try:
+    ready.wait();go.wait()
+    try:o.record('FIXTURE',token,'new');return 'admitted'
+    except ValueError:return 'refused'
+   finally:o.close()
+  with ThreadPoolExecutor(max_workers=2) as pool:
+   jobs=[pool.submit(writer,t) for t in ['A','B']];ready.wait();hold.execute('BEGIN IMMEDIATE');go.wait();time.sleep(.1);hold.commit();answers=[j.result(timeout=6) for j in jobs]
+  hold.close();self.assertEqual(sorted(answers),['admitted','refused'])
+  self.assertEqual(self.o.db.execute('select count(*) from signals').fetchone()[0],256)
+  self.assertEqual(self.o.loss_summary()[0]['attempts'],1)
+ def test_same_new_token_concurrently_is_one_admission(self):
+  from threading import Barrier
+  from concurrent.futures import ThreadPoolExecutor
+  ready=Barrier(2);file=self.o.path
+  def writer(n):
+   o=Outlet(file)
+   try:ready.wait();return o.record('FIXTURE','SAME','data')['id']
+   finally:o.close()
+  with ThreadPoolExecutor(max_workers=2) as pool:ids=list(pool.map(writer,[1,2]))
+  self.assertEqual(ids[0],ids[1]);self.assertEqual(self.o.db.execute('select count(*) from signals').fetchone()[0],1)
+  self.assertEqual(self.o.get(ids[0])['seen'],2);self.assertEqual(self.o.loss_summary(),[])
+ def test_unexpected_audit_failure_rolls_back_admission(self):
+  original=self.o.event
+  def fail(*args):raise RuntimeError('simulated audit failure')
+  self.o.event=fail
+  with self.assertRaises(RuntimeError):self.o.record('FIXTURE','x','data')
+  self.assertEqual(self.o.db.execute('select count(*) from signals').fetchone()[0],0);self.assertFalse(self.o.db.in_transaction)
+  self.o.event=original;self.assertEqual(self.o.record('FIXTURE','x','data')['status'],'pending')
+ def test_concurrent_burst_preserves_capacity_and_exact_refusal_count(self):
+  from concurrent.futures import ThreadPoolExecutor
+  for i in range(248):self.o.record('FIXTURE',str(i),'old')
+  file=self.o.path
+  def writer(n):
+   o=Outlet(file)
+   try:
+    try:o.record('FIXTURE','NEW_'+str(n),'new');return 1
+    except ValueError:return 0
+   finally:o.close()
+  with ThreadPoolExecutor(max_workers=8) as pool:admitted=sum(pool.map(writer,range(16)))
+  self.assertEqual(admitted,8);self.assertEqual(self.o.db.execute('select count(*) from signals').fetchone()[0],256)
+  self.assertEqual(self.o.loss_summary()[0]['attempts'],8)
 if __name__=='__main__':unittest.main()

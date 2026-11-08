@@ -1,0 +1,114 @@
+[
+  {
+    "initial_count": 255,
+    "final_count": 256,
+    "results": [
+      {
+        "token": "NEW-A",
+        "error": "ValueError:archive capacity; refusal counted in admission_loss; payload not retained"
+      },
+      {
+        "token": "NEW-B",
+        "result": "GREG-da03c0099f8b3cbe9db50e8a"
+      }
+    ],
+    "capacity_invariant_256": true,
+    "loss_summary": [
+      {
+        "reason": "archive_capacity",
+        "attempts": 1,
+        "at_least": 0,
+        "first_at": 1794137782.4204133,
+        "last_at": 1794137782.4204133,
+        "first_payload_sha": "80270e39ab5a8e50f949b1287e9432cef723e843964056ef04e1f185a4d3b301",
+        "last_payload_sha": "80270e39ab5a8e50f949b1287e9432cef723e843964056ef04e1f185a4d3b301"
+      }
+    ],
+    "synthetic_only": true,
+    "live_db_modified": false
+  },
+  {
+    "initial_count": 255,
+    "final_count": 256,
+    "results": [
+      {
+        "token": "NEW-A",
+        "error": "ValueError:archive capacity; refusal counted in admission_loss; payload not retained"
+      },
+      {
+        "token": "NEW-B",
+        "result": "GREG-da03c0099f8b3cbe9db50e8a"
+      }
+    ],
+    "capacity_invariant_256": true,
+    "loss_summary": [
+      {
+        "reason": "archive_capacity",
+        "attempts": 1,
+        "at_least": 0,
+        "first_at": 1794137782.9541576,
+        "last_at": 1794137782.9541576,
+        "first_payload_sha": "80270e39ab5a8e50f949b1287e9432cef723e843964056ef04e1f185a4d3b301",
+        "last_payload_sha": "80270e39ab5a8e50f949b1287e9432cef723e843964056ef04e1f185a4d3b301"
+      }
+    ],
+    "synthetic_only": true,
+    "live_db_modified": false
+  },
+  {
+    "initial_count": 255,
+    "final_count": 256,
+    "results": [
+      {
+        "token": "NEW-A",
+        "result": "GREG-50c19c1c15e94afa4c930135"
+      },
+      {
+        "token": "NEW-B",
+        "error": "ValueError:archive capacity; refusal counted in admission_loss; payload not retained"
+      }
+    ],
+    "capacity_invariant_256": true,
+    "loss_summary": [
+      {
+        "reason": "archive_capacity",
+        "attempts": 1,
+        "at_least": 0,
+        "first_at": 1794137783.490033,
+        "last_at": 1794137783.490033,
+        "first_payload_sha": "80270e39ab5a8e50f949b1287e9432cef723e843964056ef04e1f185a4d3b301",
+        "last_payload_sha": "80270e39ab5a8e50f949b1287e9432cef723e843964056ef04e1f185a4d3b301"
+      }
+    ],
+    "synthetic_only": true,
+    "live_db_modified": false
+  },
+  {
+    "initial_count": 255,
+    "final_count": 256,
+    "results": [
+      {
+        "token": "NEW-A",
+        "error": "ValueError:archive capacity; refusal counted in admission_loss; payload not retained"
+      },
+      {
+        "token": "NEW-B",
+        "result": "GREG-da03c0099f8b3cbe9db50e8a"
+      }
+    ],
+    "capacity_invariant_256": true,
+    "loss_summary": [
+      {
+        "reason": "archive_capacity",
+        "attempts": 1,
+        "at_least": 0,
+        "first_at": 1794137784.0246747,
+        "last_at": 1794137784.0246747,
+        "first_payload_sha": "80270e39ab5a8e50f949b1287e9432cef723e843964056ef04e1f185a4d3b301",
+        "last_payload_sha": "80270e39ab5a8e50f949b1287e9432cef723e843964056ef04e1f185a4d3b301"
+      }
+    ],
+    "synthetic_only": true,
+    "live_db_modified": false
+  }
+]
