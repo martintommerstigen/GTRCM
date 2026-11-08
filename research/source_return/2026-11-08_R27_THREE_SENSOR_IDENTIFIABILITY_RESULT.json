@@ -1,0 +1,24 @@
+{
+  "date": "2026-11-08",
+  "author": "⌁ Kilde-retur",
+  "classification": "REP/DER/DEM/NEG; no physical measurements",
+  "question": "Can 3 cross-coupled sensors establish an independent effect witness without a final oracle?",
+  "model": "3 binary sensors; all 512 GF(2) 3x3 coupling matrices; 8 flip interventions; 4 (a,d) pairs; external plant perturbation l=0/1.",
+  "null_model": "Motor has no plant effect, all sensors read a common command pickup.",
+  "positive_model": "Motor affects plant, all sensors read plant effect.",
+  "mimic_model": "Motor has no plant effect, but common pickup also follows external perturbation.",
+  "counts": {
+    "baseline_conditions": 16384,
+    "baseline_observationally_equal": 16384,
+    "baseline_different_plant_effect": 4096,
+    "external_conditions": 16384,
+    "external_distinguishes_pickup": 14336,
+    "external_fails_to_distinguish_pickup": 2048,
+    "external_fails_to_distinguish_mimic": 16384,
+    "matrices_total": 512,
+    "matrices_annihilating_common_mode": 64,
+    "identity_matrix_external_distinguishes": 32
+  },
+  "interpretation": "Under all allowed command, disconnect and sensor-network interventions, P and X are observationally equivalent. External plant perturbation separates P from X only when sensor network transmits common mode; unrestricted common-mode mimicry restores equivalence. Identification is relative to an explicit exclusion restriction, not established by sensor count.",
+  "next_question": "Which independently auditable physical intervention and witness-path exclusions can RustWorld implement without a privileged oracle?"
+}
