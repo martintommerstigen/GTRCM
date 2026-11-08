@@ -1,0 +1,68 @@
+{
+  "date": "2026-11-08",
+  "source": "/home/olliver/GTRCM-newborn-bootstrap/browser-test/rolf_mailbox.py",
+  "source_sha256": "357a21450536cfd3c4c32b3166a36a386f64ebde6cc480b514606d2846e9e575",
+  "scope": "isolated fake adapter, temporary SQLite, no real UI or active mailbox",
+  "results": [
+    {
+      "case": "positive_fast",
+      "mode": "submit_ready",
+      "author_expiry": 1005,
+      "authorized_expiry": 1005.0,
+      "clock_after": 1000,
+      "send_at": 1000,
+      "send_after_author_expiry": false,
+      "send_after_stored_expiry": false,
+      "status": "sent",
+      "event": "sent"
+    },
+    {
+      "case": "negative_expired_at_tick",
+      "mode": "submit_ready",
+      "author_expiry": 1005,
+      "authorized_expiry": 1005.0,
+      "clock_after": 1006,
+      "send_at": null,
+      "send_after_author_expiry": false,
+      "send_after_stored_expiry": false,
+      "status": "paused",
+      "event": "mandate_expired"
+    },
+    {
+      "case": "holdout_expires_during_open",
+      "mode": "submit_ready",
+      "author_expiry": 1005,
+      "authorized_expiry": 1005.0,
+      "clock_after": 1010,
+      "send_at": 1010,
+      "send_after_author_expiry": true,
+      "send_after_stored_expiry": true,
+      "status": "sent",
+      "event": "sent"
+    },
+    {
+      "case": "holdout_approve_overrides_shorter_author_expiry",
+      "mode": "approve",
+      "author_expiry": 1005,
+      "authorized_expiry": 4600,
+      "clock_after": 1006,
+      "send_at": 1006,
+      "send_after_author_expiry": true,
+      "send_after_stored_expiry": false,
+      "status": "sent",
+      "event": "sent"
+    },
+    {
+      "case": "holdout_approve_expires_during_open",
+      "mode": "approve",
+      "author_expiry": 1005,
+      "authorized_expiry": 4600,
+      "clock_after": 4601,
+      "send_at": 4601,
+      "send_after_author_expiry": true,
+      "send_after_stored_expiry": true,
+      "status": "sent",
+      "event": "sent"
+    }
+  ]
+}\n
