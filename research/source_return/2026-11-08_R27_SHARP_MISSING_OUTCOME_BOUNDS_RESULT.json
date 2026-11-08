@@ -1,0 +1,60 @@
+{
+  "date": "2026-11-08",
+  "source": "/tmp/eik_r27_selective_witness_2026_11_08.py",
+  "seeds": 16,
+  "contacts_per_case": 16,
+  "full_causal": {
+    "lower": "1",
+    "upper": "1",
+    "missing_per_arm": {
+      "0.5": 0,
+      "1.5": 0
+    },
+    "robust_positive": true,
+    "possible_zero": false,
+    "completions_checked": 1
+  },
+  "full_clock_null": {
+    "lower": "0",
+    "upper": "0",
+    "missing_per_arm": {
+      "0.5": 0,
+      "1.5": 0
+    },
+    "robust_positive": false,
+    "possible_zero": true,
+    "completions_checked": 1
+  },
+  "selected_clock_null": {
+    "lower": "0",
+    "upper": "1",
+    "missing_per_arm": {
+      "0.5": 4,
+      "1.5": 4
+    },
+    "robust_positive": false,
+    "possible_zero": true,
+    "completions_checked": 256
+  },
+  "partially_missing_causal": {
+    "lower": "1/2",
+    "upper": "1",
+    "missing_per_arm": {
+      "0.5": 2,
+      "1.5": 2
+    },
+    "robust_positive": true,
+    "possible_zero": false,
+    "completions_checked": 16
+  },
+  "robust_positive_counts": {
+    "full_causal": 16,
+    "full_clock_null": 0,
+    "selected_clock_null": 0,
+    "partially_missing_causal": 16
+  },
+  "negative_control": "R27 complete-case rule returns ready in all selected clock-null runs, whereas full-denominator lower bound is zero.",
+  "meaning": "Sharp deterministic missing-outcome bounds for assigned-arm response difference; nonzero interval lower bound is necessary but not sufficient for causal control. Randomization inference and independent environment checks remain OPEN.",
+  "limitations": "Synthetic deterministic outcomes, four post-hoc suppressed causal outcomes (preselected blocks), selection mechanism adversarial in null, R27 test subclass not production; no model-weight or consciousness inference.",
+  "passed": true
+}
