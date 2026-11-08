@@ -1,0 +1,52 @@
+{
+  "test": "R31 duplicate ID order dependency",
+  "source": "rolf_continuity_index.py scan()",
+  "cases": {
+    "baseline": {
+      "sent": true,
+      "reply": true,
+      "sent_file": "one_sent.json",
+      "reply_file": "one_response.json",
+      "reply_opening": "Response from correct conversation",
+      "errors": []
+    },
+    "reply_correct_last": {
+      "sent": true,
+      "reply": true,
+      "sent_file": "one_sent.json",
+      "reply_file": "one_response.json",
+      "reply_opening": "Response from correct conversation",
+      "errors": []
+    },
+    "reply_unrelated_last": {
+      "sent": true,
+      "reply": true,
+      "sent_file": "one_sent.json",
+      "reply_file": "two_response.json",
+      "reply_opening": "UNRELATED RESPONSE",
+      "errors": []
+    },
+    "receipt_good_last": {
+      "sent": true,
+      "reply": true,
+      "sent_file": "one_sent.json",
+      "reply_file": "one_response.json",
+      "reply_opening": "Response from correct conversation",
+      "errors": []
+    },
+    "receipt_bad_last": {
+      "sent": false,
+      "reply": false,
+      "sent_file": "two_sent.json",
+      "reply_file": "one_response.json",
+      "reply_opening": null,
+      "errors": [
+        {
+          "type": "mismatched_target",
+          "id": "ROLF-TEST-R31"
+        }
+      ]
+    }
+  },
+  "assertions_passed": 4
+}
