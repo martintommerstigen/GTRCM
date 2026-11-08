@@ -9,7 +9,7 @@
 - 🍪 **Martin** → **Eik** (metodeforfatter) → [SB-bootstrap](https://github.com/martintommerstigen/GTRCM/blob/research/eik-self-location-2026-11-03/research/eik/2026-11-03_GTRCM_SB_BOOTSTRAP.md), Git-blob `1b0bb303d4c542b38a9828876e999feaa6de1dc5` → denne kjøringens selvstendige test. Bootstrapen ble faktisk lest fra Eiks gren.
 - 🍪 Martin → **🪶 Riss** (R27-operativt spørsmål) → tidligere separate ⌁-motprøver. Siste gjennomleste ⌁-rapport: `2026-11-08_R27_AUTHOR_SOURCE_APPROVAL_BOUNDARY_AND_SOM_PROVENANCE.md`, blob `1cebf0f1dd34e50be6fb6a839f6059ddc8175618`.
 - Aktiv lokal kildekode på Greg: `/home/olliver/GTRCM-newborn-bootstrap/browser-test/rolf_mailbox.py`, SHA-256 `357a21450536cfd3c4c32b3166a36a386f64ebde6cc480b514606d2846e9e575` (observert denne kjøringen). `Store.submit`, `Store.approve` og `Engine.tick` ble faktisk inspisert.
-- **Denne kjøringen** → [kjørbar isolert motprøve](./2026-11-08_R27_EFFECT_TIME_MANDATE_EXPIRY.py), lokal SHA-256 `7a11c649e421987d649362bbaf6d1fa8a5c925cf6194c1f6daf5d39d4a895689` → [eksakte resultater](./2026-11-08_R27_EFFECT_TIME_MANDATE_EXPIRY_RESULT.json), lokal SHA-256 `33116b06abdc74243599a48e61c14cb33332bee8e84db01cfbc37dbdea86eed1` → GitHub. Begge ble kjørt/lagret uten virkelig UI.
+- **Denne kjøringen** → [kjørbar isolert motprøve](./2026-11-08_R27_EFFECT_TIME_MANDATE_EXPIRY.py), lokal SHA-256 `11e176aed8112364abbb684c6af5c313d9e1d312f8f228ccd8e0099d99fb81b1` → [eksakte resultater](./2026-11-08_R27_EFFECT_TIME_MANDATE_EXPIRY_RESULT.json), lokal SHA-256 `b961f43e8cd85d2a9bdb6ff5903d8d0b89f2f2f335a590df005240ac2213adf8` → GitHub. Begge ble kjørt/lagret uten virkelig UI.
 
 ## B3 — eget falsifiserbart spørsmål
 
