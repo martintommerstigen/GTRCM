@@ -1,0 +1,78 @@
+{
+  "date": "2026-11-08",
+  "design": "8 independently randomized paired blocks; slot-driven sharp null",
+  "one_sided_alpha": "1/20",
+  "null_worlds": {
+    "complete": {
+      "assignments": 256,
+      "naive_rejections": 9,
+      "robust_rejections": 9,
+      "example_naive_only": null
+    },
+    "precommitted": {
+      "assignments": 256,
+      "naive_rejections": 4,
+      "robust_rejections": 0,
+      "example_naive_only": {
+        "observed_pairs": 6,
+        "naive_p": "1/64",
+        "robust_p": "37/256"
+      }
+    },
+    "selective": {
+      "assignments": 256,
+      "naive_rejections": 93,
+      "robust_rejections": 9,
+      "example_naive_only": {
+        "observed_pairs": 5,
+        "naive_p": "1/32",
+        "robust_p": "93/256"
+      }
+    }
+  },
+  "positive_causal_control_by_missing_pairs": {
+    "0": {
+      "visible_pairs": 8,
+      "naive_p": "1/256",
+      "robust_p": "1/256",
+      "robust_rejects": true,
+      "worst_completion": []
+    },
+    "1": {
+      "visible_pairs": 7,
+      "naive_p": "1/128",
+      "robust_p": "9/256",
+      "robust_rejects": true,
+      "worst_completion": [
+        -1
+      ]
+    },
+    "2": {
+      "visible_pairs": 6,
+      "naive_p": "1/64",
+      "robust_p": "37/256",
+      "robust_rejects": false,
+      "worst_completion": [
+        -1,
+        -1
+      ]
+    },
+    "4": {
+      "visible_pairs": 4,
+      "naive_p": "1/16",
+      "robust_p": "163/256",
+      "robust_rejects": false,
+      "worst_completion": [
+        -1,
+        -1,
+        -1,
+        -1
+      ]
+    }
+  },
+  "method": "maximize exact Fisher sharp-null randomization p-value over all missing pair contrasts in {-1,0,+1}",
+  "theorem_scope": "Under valid random assignment, a true sharp null, no interference, and binary outcomes, the max-completion p is conservative even if witness loss depends on assignment and outcome.",
+  "limitation": "Can be very conservative and tests Fisher sharp null, not effect size or generic causality; no physical sensor attestation.",
+  "independent_check": "all 3^4 signed 4-block configurations brute-checked against exact binomial tails",
+  "passed": true
+}
