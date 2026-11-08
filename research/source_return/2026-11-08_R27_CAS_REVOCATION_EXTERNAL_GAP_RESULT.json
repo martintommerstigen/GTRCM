@@ -1,0 +1,148 @@
+{
+  "source": "/home/olliver/GTRCM-newborn-bootstrap/browser-test/rolf_mailbox.py",
+  "cases": [
+    {
+      "case": "normal",
+      "checks": [
+        true,
+        true
+      ],
+      "simulated_clicks": 1,
+      "final_status": "delivery_unknown",
+      "revoked": false,
+      "mandate_version": 1,
+      "events": [
+        "submitted",
+        "cas_claim"
+      ]
+    },
+    {
+      "case": "revoke_before_claim",
+      "checks": [
+        true,
+        false,
+        false
+      ],
+      "simulated_clicks": 0,
+      "final_status": "paused",
+      "revoked": true,
+      "mandate_version": 2,
+      "events": [
+        "submitted",
+        "revoked"
+      ]
+    },
+    {
+      "case": "revoke_after_claim_before_fence",
+      "checks": [
+        true,
+        true,
+        false
+      ],
+      "simulated_clicks": 0,
+      "final_status": "delivery_unknown",
+      "revoked": true,
+      "mandate_version": 2,
+      "events": [
+        "submitted",
+        "cas_claim",
+        "revoked"
+      ]
+    },
+    {
+      "case": "revoke_after_fence_before_click",
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "simulated_clicks": 1,
+      "final_status": "delivery_unknown",
+      "revoked": true,
+      "mandate_version": 2,
+      "events": [
+        "submitted",
+        "cas_claim",
+        "revoked"
+      ]
+    },
+    {
+      "case": "two_workers_claim",
+      "checks": [
+        true,
+        false
+      ],
+      "simulated_clicks": 1,
+      "final_status": "delivery_unknown",
+      "revoked": false,
+      "mandate_version": 1,
+      "events": [
+        "submitted",
+        "cas_claim"
+      ]
+    },
+    {
+      "case": "expired_before_claim",
+      "checks": [
+        false,
+        false
+      ],
+      "simulated_clicks": 0,
+      "final_status": "ready",
+      "revoked": false,
+      "mandate_version": 1,
+      "events": [
+        "submitted"
+      ]
+    },
+    {
+      "case": "stale_version_after_revoke",
+      "checks": [
+        true,
+        false
+      ],
+      "simulated_clicks": 0,
+      "final_status": "paused",
+      "revoked": true,
+      "mandate_version": 2,
+      "events": [
+        "submitted",
+        "revoked"
+      ]
+    },
+    {
+      "case": "crash_after_claim",
+      "checks": [
+        true,
+        false
+      ],
+      "simulated_clicks": 0,
+      "final_status": "delivery_unknown",
+      "revoked": false,
+      "mandate_version": 1,
+      "events": [
+        "submitted",
+        "cas_claim"
+      ]
+    },
+    {
+      "case": "revoke_after_claim_then_original_receipt",
+      "checks": [
+        true,
+        true
+      ],
+      "simulated_clicks": 0,
+      "final_status": "sent",
+      "revoked": true,
+      "mandate_version": 2,
+      "events": [
+        "submitted",
+        "cas_claim",
+        "revoked",
+        "sent"
+      ]
+    }
+  ]
+}
+
+[executed on device: Greg (59e04d52-5731-4d40-979f-9ab0df034684)]
