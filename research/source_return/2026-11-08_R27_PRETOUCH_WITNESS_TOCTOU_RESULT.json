@@ -1,0 +1,20 @@
+{
+  "question": "Does valid event/action-bound signed pre-touch evidence guarantee layout at effect time?",
+  "schedules": 64,
+  "contacts_per_complete_trial": 12,
+  "signed_pre_touch_null_false_ready": 8,
+  "signed_pre_touch_null_completed": 64,
+  "signed_pre_touch_null_actual_mismatches_per_trial": 6,
+  "signed_pre_touch_causal_ready": 64,
+  "atomic_local_gate_null_refusals": 64,
+  "atomic_local_gate_null_completed": 0,
+  "atomic_local_gate_causal_completed": 64,
+  "negative_controls": {
+    "wrong_event_rejected": true,
+    "wrong_slot_rejected": true,
+    "tampered_hash_rejected": true,
+    "missing_witness_rejected": true
+  },
+  "limitations": "HMAC key, snapshot, and actual layout all controlled by isolated test harness; no independent physical witness; gate is experimental, not production Core.",
+  "passed": true
+}
