@@ -1,0 +1,105 @@
+{
+  "date": "2026-11-08",
+  "classification": [
+    "REP",
+    "DEM",
+    "NEG",
+    "OPEN"
+  ],
+  "question": "Does a signed receipt binding author, recipient, content, mandate version and accept-time prove current authorization or display?",
+  "same_receipt_different_accept_authorization": {
+    "revocation_times": [
+      9,
+      11
+    ],
+    "accept_at": 10,
+    "receipt_equal": true,
+    "valid_signature_both": true,
+    "authorized_at_accept": [
+      false,
+      true
+    ]
+  },
+  "same_receipt_different_display_authorization": {
+    "revocation_times": [
+      11,
+      13
+    ],
+    "display_at": 12,
+    "authorized_at_display": [
+      false,
+      true
+    ]
+  },
+  "tampering_rejected_fields": [
+    "recipient",
+    "content_sha256",
+    "mandate_version",
+    "accepted_at"
+  ],
+  "all_orderings": [
+    {
+      "order": "ARDQ",
+      "accept_authorized": true,
+      "display_authorized": false,
+      "signed_acceptance_receipt_valid": true
+    },
+    {
+      "order": "ARQD",
+      "accept_authorized": true,
+      "display_authorized": false,
+      "signed_acceptance_receipt_valid": true
+    },
+    {
+      "order": "ADRQ",
+      "accept_authorized": true,
+      "display_authorized": true,
+      "signed_acceptance_receipt_valid": true
+    },
+    {
+      "order": "ADQR",
+      "accept_authorized": true,
+      "display_authorized": true,
+      "signed_acceptance_receipt_valid": true
+    },
+    {
+      "order": "AQRD",
+      "accept_authorized": true,
+      "display_authorized": false,
+      "signed_acceptance_receipt_valid": true
+    },
+    {
+      "order": "AQDR",
+      "accept_authorized": true,
+      "display_authorized": true,
+      "signed_acceptance_receipt_valid": true
+    },
+    {
+      "order": "RADQ",
+      "accept_authorized": false,
+      "display_authorized": false,
+      "signed_acceptance_receipt_valid": true
+    },
+    {
+      "order": "RAQD",
+      "accept_authorized": false,
+      "display_authorized": false,
+      "signed_acceptance_receipt_valid": true
+    }
+  ],
+  "count_orderings": 8,
+  "authorized_accept_count": 6,
+  "authorized_display_count": 3,
+  "partition_indistinguishability": true,
+  "receipt_scope": "signed server acceptance, not proof of fresh author revocation state, display, or reading",
+  "policy_distinction": {
+    "acceptance_cutoff": "revoke affects future acceptance only",
+    "display_cutoff": "revoke also blocks future display, requiring separate display gate"
+  },
+  "assertions_passed": 15,
+  "actual_messages_sent": 0,
+  "production_code_changed": false,
+  "real_server_contract_verified": false
+}
+
+[executed on device: Greg (59e04d52-5731-4d40-979f-9ab0df034684)]
