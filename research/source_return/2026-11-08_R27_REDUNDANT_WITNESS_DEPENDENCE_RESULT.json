@@ -1,0 +1,37 @@
+{
+  "alpha": 0.05,
+  "blocks": 8,
+  "conditional_independent_uniform_masks": {
+    "positive_detection_count": 756,
+    "positive_detection_denominator": 784,
+    "shared_failure_counts": {
+      "0": 420,
+      "1": 336,
+      "2": 28
+    },
+    "sharp_null_assignments": 200704,
+    "sharp_null_false_rejection_count": 4452
+  },
+  "interpretation": "Both witness channels have the same marginal 6/8 coverage. Independent conditional failure masks yield 756/784 detections; common-mode failures yield 0/28. No independence follows from redundancy alone.",
+  "masks_per_sensor": 28,
+  "ordered_mask_pairs": 784,
+  "p_max_positive_by_number_of_shared_failures": {
+    "0": 0.00390625,
+    "1": 0.03515625,
+    "2": 0.14453125
+  },
+  "per_sensor_coverage": "6/8",
+  "perfect_common_mode_masks": {
+    "positive_detection_count": 0,
+    "positive_detection_denominator": 28,
+    "sharp_null_assignments": 7168,
+    "sharp_null_false_rejection_count": 0
+  },
+  "question": "Does two-sensor redundancy help with fixed 6/8 per-sensor coverage without a dependence assumption?",
+  "scope": "Constructed paired binary outcomes, Fisher sharp null, no interference, no false positive witness values; missing whole pair witnesses only.",
+  "sharp_null_rejections_out_of_256_by_shared_failures": {
+    "0": 9,
+    "1": 2,
+    "2": 0
+  }
+}
