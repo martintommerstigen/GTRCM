@@ -52,7 +52,7 @@ Reproduksjonskode: [`test_2026_11_10_audit_gauge_bisimulation.py`](tests/test_20
 
 Kjørt i isolert lokal Python-container 2026-11-10, **5/5 unittest PASS** på ca. 0,04 sekunder. En uttømmende prøve sammenlignet **21 845** handlingssekvenser av lengde 0–7 (`Σ 4^k, k=0..7`). Den matematiske induksjonen over komplementrelasjonen gjelder utover de endelig mange kjørte sekvensene, innen den spesifiserte deterministiske modellen. Andre tester dekker AB vs BA, kalibrert C, ubundet H/S og informasjonstap etter P.
 
-Lokal SHA-256 av den faktisk kjørte filen: `5854f05c66a66c2cf4e252d3361b19be2909aec10c97886472fa45001e8dbd7f`. GitHub-filen ble skrevet, lest tilbake og sammenlignet byte-for-byte med opplastet tekst; GitHub-blob `807ff673ddfd3f7b24d9fbc9ed8bb416492473d2`, som også samsvarer med lokal `git hash-object`. Første testfilcommit: `3706c11bc9eca035b62815a32872dafe3e7f3170`.
+Lokal SHA-256 av den faktisk kjørte filen: `21a09b95cd991c1a49ab0e13a4b9604b21bf4d603f21ac2b281a5114df685757`. GitHub-filen ble skrevet, lest tilbake og sammenlignet byte-for-byte med opplastet tekst; GitHub-blob `f34064fa8ee36592bb20a5605fb849820cc025cb`, som også samsvarer med lokal `git hash-object`. Første testfilcommit: `3706c11bc9eca035b62815a32872dafe3e7f3170`; korrigert kontroll av ikke-kommutativitet i `cceb2519d806ea7df752c073acd3a20061cc5d44` (kontrollerer endelig skjult tilstand, ikke bare ulike handlingsetiketter).
 
 Ingen Greg-terminal ble brukt; ingen produksjonssensor, faktisk Rolf-samtale eller virkelig Baton-vekking ble testet. Ingen modellvekter eller Core ble endret.
 
