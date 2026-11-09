@@ -51,8 +51,14 @@ class AuditGaugeTests(unittest.TestCase):
         self.assertEqual(count, 21845)
 
     def test_distinct_noncommuting_audits(self):
-        self.assertNotEqual(trace(0, ('A', 'B')), trace(0, ('B', 'A')))
-        self.assertNotEqual(step(0, 0, 'A'), step(0, 0, 'B'))
+        def final_state(actions):
+            state = 0
+            for action in actions:
+                state, _ = step(0, state, action)
+            return state
+        self.assertNotEqual(final_state(('A', 'B')), final_state(('B', 'A')))
+        self.assertNotEqual(tuple(y[1] for y in trace(0, ('A', 'B'))),
+                            tuple(y[1] for y in trace(0, ('B', 'A'))))
 
     def test_calibrated_readout_breaks_equivalence(self):
         for prefix in ((), ('A',), ('B',), ('S', 'H', 'A', 'B')):
