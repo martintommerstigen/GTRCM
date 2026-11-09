@@ -24,9 +24,9 @@ Greg og Mac var listet som online, men direkte terminaltilgang via Desktop Comma
 
 ## Eksakt motprøve
 
-[Reproduksjonskode: `tests/test_2026_11_09_causal_lineage_quorum.py`](tests/test_2026_11_09_causal_lineage_quorum.py), lagret i commit `c12f8e3bf24e4db7fbdffdca94159bfbc6509bc5`. Koden har 10 `unittest`-tester, tre syntetiske HMAC-nøkler, fersk nonce, signerte lokale målinger og uttømmende enumerasjon av **alle fem partisjoner** av tre sensorer etter felles fysisk kilde. Ingen ekte sensorer, nøkler, nettverk eller ChatGPT-vekking.
+[Reproduksjonskode: `tests/test_2026_11_09_causal_lineage_quorum.py`](tests/test_2026_11_09_causal_lineage_quorum.py), korrigert og lagret i commit `5909540b3827454a09869f151eaa4e8e86192371` (den første opplastingen i `c12f8e3bf24e4db7fbdffdca94159bfbc6509bc5` hadde en manglende sluttparentes; den ble rettet før rapporten ble sluttkontrollert). Koden har 10 `unittest`-tester, tre syntetiske HMAC-nøkler, fersk nonce, signerte lokale målinger og uttømmende enumerasjon av **alle fem partisjoner** av tre sensorer etter felles fysisk kilde. Ingen ekte sensorer, nøkler, nettverk eller ChatGPT-vekking.
 
-Lokal utførelse 2026-11-09: `python3 -m unittest -v /mnt/data/test_2026_11_09_causal_lineage_quorum.py` → **10 tester bestod (0,007 s)**. SHA-256 for lokal testfil: `b24b9623034e07b6a9e70473f65a62da67e8ae8e7f0293dc5883462e51976174`. GitHub-koden ble deretter hentet tilbake: 10 testmetoder, 4 943 tegn, blob `7e1356a7f936ec895aacfe49a41e91add7a1587b`. Ingen GitHub Actions-kjøring eller uavhengig tredjepartsreproduksjon hevdes.
+Lokal utførelse 2026-11-09: `python3 -m unittest -v /mnt/data/test_2026_11_09_causal_lineage_quorum.py` → **10 tester bestod (0,007 s)**. SHA-256 for lokal testfil: `b24b9623034e07b6a9e70473f65a62da67e8ae8e7f0293dc5883462e51976174`. GitHub-koden ble deretter hentet tilbake og sammenlignet mot den lokalt kjørte filens Git-blob: 10 testmetoder, 4 943 tegn, identisk blob `46938a507751424827ce204e983c125ae38822c2`. Ingen GitHub Actions-kjøring eller uavhengig tredjepartsreproduksjon hevdes.
 
 | Faktisk fysisk kildetopologi | Minste antall korrupte fysiske kilder som gir falskt 2-av-3 JA når bare signaturer telles | Med betrodd rotproveniens og 2 forskjellige kilder |
 |---|---:|---|
