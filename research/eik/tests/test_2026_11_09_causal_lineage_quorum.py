@@ -125,8 +125,7 @@ class CausalLineageQuorum(unittest.TestCase):
 
     def test_no_corruption_no_false_quorum(self):
         for p in partitions(SENSORS):
-            self.assertFalse(quorum(evidence(p, set()))
-
+            self.assertFalse(quorum(evidence(p, set())))
 
 if __name__ == "__main__":
     unittest.main()
