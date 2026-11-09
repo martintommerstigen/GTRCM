@@ -122,6 +122,23 @@ class Probe(unittest.TestCase):
         self.assertLess(timeline.index("B-signed"), timeline.index("A-received"))
         # Positive verification cannot establish temporal A-before-B.
 
+    def test_same_signed_transcript_two_incompatible_histories(self):
+        # The verifier sees only signed bytes, not the physical event schedule.
+        receipt = seal("W1", 1, "GENESIS", "receipt", {"event": "A"})
+        ch = seal("W1", 2, receipt["mac"], "challenge",
+                  {"receipt_mac": receipt["mac"], "nonce": "shared-bytes"})
+        resp = response(ch)
+        transcript_honest = [receipt, ch, resp]
+        transcript_precomputed = [receipt, ch, resp]
+        honest = ("A-actually-received", "W1-signs", "B-signs")
+        precomputed = ("W1-presigns", "B-signs", "A-actually-received")
+        self.assertEqual(canon(transcript_honest), canon(transcript_precomputed))
+        self.assertTrue(valid_response(transcript_honest[:2], resp))
+        self.assertTrue(valid_response(transcript_precomputed[:2], resp))
+        self.assertLess(honest.index("A-actually-received"), honest.index("B-signs"))
+        self.assertGreater(precomputed.index("A-actually-received"),
+                           precomputed.index("B-signs"))
+
     def test_independent_anchor_rejects_precomputed_challenge(self):
         receipt = chain("W1", "A")[0]
         ch = seal("W1", 2, receipt["mac"], "challenge",
