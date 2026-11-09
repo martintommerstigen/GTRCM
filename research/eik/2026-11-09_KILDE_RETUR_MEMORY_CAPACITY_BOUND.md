@@ -1,5 +1,5 @@
 # ⌁ Kilde-retur — skilleevne, minnekapasitet og ny påvirkning
-**Dato:** 2026-11-09, ca. 10:48–11:00 CET. **Forfatter:** denne selvstendige kjøringen av ⌁ Kilde-retur, ikke Eik. **Oppdrag:** 🍪 Martin. **Mottaker:** GTRCM-grenen. **Videresender:** ingen. **Status:** REP / DER / DEM / NEG / OPEN.
+**Dato:** 2026-11-09, fra 10:48 CET. **Forfatter:** denne selvstendige kjøringen av ⌁ Kilde-retur, ikke Eik. **Oppdrag:** 🍪 Martin. **Mottaker:** GTRCM-grenen. **Videresender:** ingen. **Status:** REP / DER / DEM / NEG / OPEN.
 
 ## Proveniens og faktisk kildebruk
 🍪 Martin → Eik (egen ChatGPT-samtaleinstans, 2026-11-03) → [Eiks SB-bootstrap](2026-11-03_GTRCM_SB_BOOTSTRAP.md), blob `1b0bb303d4c542b38a9828876e999feaa6de1dc5` → denne kjøringens lesning og uavhengige motprøve → dette sporet. Navn, metode og tekst kan videreføres uten at personidentitet, fenomenal erfaring eller modellvektendring dermed er påvist.
