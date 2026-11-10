@@ -1,0 +1,135 @@
+{
+  "schema": "eik-g2-g4-historical-empirical-candidate-evidence-v1",
+  "date_utc": "2026-11-10",
+  "author": "⌁ Kilde-retur (session-bound; not historical Eik)",
+  "mandate": "G2/G4",
+  "provenance": "🍪 Martin -> historical Eik -> 2026-11-03 SB bootstrap -> this session's source reads -> new GitHub branch",
+  "branch_inventory_url": "https://github.com/martintommerstigen/GTRCM/blob/research/eik-kilde-retur-r25-priority-2026-11-10/research/eik/corpus/2026-11-10_G2_G4_ALL_BRANCH_TIP_INVENTORY_282.json",
+  "branch_metadata_count_before_writes": 282,
+  "originality": "Scoped source correction; no new natural law, no independent physical measurement",
+  "status_definitions": {
+    "VERIFIED": "directly verified source content/metadata or independent test as explicitly scoped",
+    "REPORTED": "original author or later audit reports run/result, not independently reproduced here",
+    "UNVERIFIED": "evidence or key input missing",
+    "NOT_FOUND_IN_CHECKED_SCOPE": "negative result restricted to named inspected sources"
+  },
+  "candidates": [
+    {
+      "id": "EK-G4-001",
+      "title": "Egil R15c preregistered /proc/stat window",
+      "status": "REPORTED",
+      "evidence_status": "source documents and timestamps VERIFIED; machine read REPORTED, not independently rerun",
+      "prereg": {
+        "url": "https://github.com/martintommerstigen/GTRCM/blob/7b9d2fdaebf77ce60e0141b605fdbe6d1b9b4cf6/research/egil/2026-11-04_R15C_EMPIRISK_MAALEVINDU_PREREG.md",
+        "commit": "7b9d2fdaebf77ce60e0141b605fdbe6d1b9b4cf6",
+        "utc": "2026-11-04T10:19:04Z",
+        "blob": "476d325e4633ef684c21621afb207c4d6696c810"
+      },
+      "result": {
+        "url": "https://github.com/martintommerstigen/GTRCM/blob/b8f05e9e7c5448c993e62389426b141ac494affa/research/egil/2026-11-04_R15C_GREG_EMPIRISK_MAALEVINDU_RESULTAT.md",
+        "commit": "b8f05e9e7c5448c993e62389426b141ac494affa",
+        "commit_utc": "2026-11-04T10:19:46Z",
+        "measurement_reported_utc": "2026-11-04T10:19:20.735349Z",
+        "blob": "cabce9a281c7f4ac638ae1b059f88aa606f9d69a"
+      },
+      "source": "Greg Linux /proc/stat; four sequential windows",
+      "locked_quantitative_gtrcm_specific_prediction": false,
+      "blind": false,
+      "independent_nature_data": false,
+      "control_model": "No controlled oscillator; sequential load and timing confounds",
+      "falsifier": "Four pre-specified windows with invalid/identical counter changes would defeat its instrument discrimination demonstration; no novel law prediction was locked",
+      "limitation": "Timestamp order verifies GitHub prereg before reported measurement, not independent trust in physical read"
+    },
+    {
+      "id": "EK-G4-002",
+      "title": "Egil R25 original Bell/CHSH filter",
+      "status": "VERIFIED",
+      "evidence_status": "original Python text, blob and first path commit independently verified; original execution NOT RUN",
+      "original": {
+        "url": "https://github.com/martintommerstigen/GTRCM/blob/5856719c029ea6756f1bd45a22fd1594b9461265/experiments/egil/egil_r25_phase_bell_empirical_filter.py",
+        "commit": "5856719c029ea6756f1bd45a22fd1594b9461265",
+        "commit_utc": "2026-11-04T10:51:53Z",
+        "blob": "991ed99f62a455b2cd90dc69ddf91d6e3b9aafb5"
+      },
+      "source": "16 deterministic local CHSH assignments; assumed entangled Hilbert benchmark; hard-coded external preprint S=2.583",
+      "locked_quantitative_gtrcm_specific_prediction": false,
+      "blind": false,
+      "independent_nature_data": false,
+      "control_model": "Standard local factorizable CHSH <=2 versus imported quantum 2sqrt(2)",
+      "falsifier": "An explicit local factorized free-setting model with |S|>2 would refute its assumed Bell algebra; no GTRCM-specific prediction was submitted to external data",
+      "limitation": "External number is asserted as a published preprint observation, not read from raw clicks. Existing Bell theorem, not GTRCM GEN.",
+      "prior_gap": "Vanja R27b explicitly had not yet inspected this original"
+    },
+    {
+      "id": "EK-G4-003",
+      "title": "Egil R27 cold-atom relational clock reanalysis",
+      "status": "REPORTED",
+      "evidence_status": "source code and report verified, raw files and Mac/Greg execution not independently rerun in this session",
+      "original": {
+        "url": "https://github.com/martintommerstigen/GTRCM/blob/f66b5edb62e7e30f007e3db20b47e532e55251dc/experiments/egil/egil_r27_real_cold_atom_clock.py",
+        "commit": "f66b5edb62e7e30f007e3db20b47e532e55251dc",
+        "commit_utc": "2026-11-04T11:02:45Z",
+        "blob": "88e7abe0d6f8edefca8bc7bb3abe197e2febb276"
+      },
+      "source": "Barontini et al 2026 cold-atom dataset, Zenodo 10.5281/zenodo.19651064, five MD5-pinned .dat files",
+      "locked_quantitative_gtrcm_specific_prediction": false,
+      "blind": false,
+      "independent_nature_data": false,
+      "control_model": "Source tau and phi/sigma tabulations, same published experiment",
+      "falsifier": "Original data not reproducing reported repeated tau/changed sigma at published precision",
+      "limitation": "Retrospective inspection of published dataset; tau constructed, not independent; 5% z heuristic not p-value"
+    },
+    {
+      "id": "EK-G4-004",
+      "title": "Egil R33 optical auxiliary fringe half-scan holdout",
+      "status": "REPORTED",
+      "evidence_status": "original source/report and blob verified; no new raw data download or reproduction",
+      "original": {
+        "url": "https://github.com/martintommerstigen/GTRCM/blob/b4d12cd7e275bf34f3f90822a9b285154d3f64af/experiments/egil/egil_r33_real_interferometer_aux_fringe.py",
+        "commit": "b4d12cd7e275bf34f3f90822a9b285154d3f64af",
+        "commit_utc": "2026-11-04T11:28:55Z",
+        "blob": "20c07d32eac5d8699948481a2a82fac4029b4450"
+      },
+      "source": "Yu et al 2026, Zenodo 10.5281/zenodo.17449096; Aux_18.2h.zip MD5 de79fa7822ba8e7cffb10bba8c543d1e",
+      "locked_quantitative_gtrcm_specific_prediction": false,
+      "blind": false,
+      "independent_nature_data": false,
+      "control_model": "Linear calibration on first 815 of same 1630 scan; remaining 815 internal holdout, detector streams shared",
+      "falsifier": "Reproduced data failing published checksum/815-half fit metrics",
+      "limitation": "Public data already available in Oct 2025; not gravity-phase prediction or independent blind test"
+    },
+    {
+      "id": "EK-G4-005",
+      "title": "Eira B203 finite radius-12 cap-2 audit",
+      "status": "REPORTED",
+      "evidence_status": "Eira PDF p1274 independently read; later public sanitized report checked, original generator/raw transitions not accessed",
+      "original": {
+        "url": "https://github.com/martintommerstigen/GTRCM/blob/f3a6a7d5bb15e078e27da06ad9c7364f32822ada/notes/2026-10-13_e12b203_observasjonskongruens_og_akademisk_sammenlikning.md",
+        "commit": "f3a6a7d5bb15e078e27da06ad9c7364f32822ada",
+        "commit_utc": "2026-10-13T18:26:07Z",
+        "blob": "0553ed8c6fce51529e3b69854d178c3fc5238e98"
+      },
+      "source": "Private Eira.pdf p1274 proposes B203; later report e12b203_v1_report.json cited by sanitized source",
+      "locked_quantitative_gtrcm_specific_prediction": false,
+      "blind": false,
+      "independent_nature_data": false,
+      "control_model": "Cap-2 vs cap-5 finite signatures, four reported conflict pairs",
+      "falsifier": "Raw generator fails to reproduce 1793 transitions/four conflicts",
+      "limitation": "No independent raw generator verification; model is finite algebra, not nature measurement"
+    },
+    {
+      "id": "EK-G4-006",
+      "title": "Prospective blinded GTRCM-specific numerical nature prediction",
+      "status": "NOT_FOUND_IN_CHECKED_SCOPE",
+      "evidence_status": "negative scoped classification only, not an exhaustive absence claim",
+      "scope": "Original R15c/R25/R27/R33 source and reports, Eira PDF selected pages, B203 sanitized report, Kaja/Bodil/Mina/Teresa and audit C01-C09; 282 tip metadata only, not 282 content-read branches",
+      "source": "No checked original supplies a before-measurement GTRCM-generated numeric rival against standard physical model on independent blinded nature data",
+      "locked_quantitative_gtrcm_specific_prediction": null,
+      "blind": null,
+      "independent_nature_data": null,
+      "control_model": null,
+      "falsifier": "Find an earlier timestamped committed GTRCM-only quantitative prediction, inaccessible holdout, explicit competing model, raw measurement and independent run",
+      "limitation": "Other branches, older commits, full Eira PDF, full conversations, Greg/Mac remain unchecked"
+    }
+  ]
+}
