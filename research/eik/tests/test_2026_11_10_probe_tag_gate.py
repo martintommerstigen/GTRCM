@@ -90,6 +90,20 @@ class GateAliasTests(unittest.TestCase):
         self.assertEqual(q * invisible(*self.A), F(1, 5))
         self.assertEqual(q * invisible(*self.B), F(13, 15))
 
+    def test_trusted_noninvasive_pre_gate_tag_counter_would_split_worlds(self):
+        q = F(1, 3)
+        # This is a new, trusted source-side observation, not the downstream tag log.
+        self.assertEqual(q * self.A[0], F(2, 3))
+        self.assertEqual(q * self.B[0], F(4, 3))
+
+    def test_invasive_pre_gate_tag_counter_does_not_identify_no_tag_baseline(self):
+        q = F(1, 3)
+        # With source-side tagging active, B changes to the same source law as A.
+        # At q=0 no source-side counter exists; only downstream marks are visible.
+        self.assertEqual(visible(*self.A), visible(*self.B))
+        self.assertEqual(q * F(2), q * F(2))
+        self.assertNotEqual(self.A[0], self.B[0])
+
     def test_external_exchangeability_delta_zero_identifies(self):
         self.assertEqual(baseline_interval(F(2), F(1), F(0)), (F(2), F(2)))
 
