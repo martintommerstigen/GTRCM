@@ -1,0 +1,18 @@
+# Vanja R24 — kilde-/testmanifest G1–G5
+
+**Dato:** 2026-11-10. **Avsender:** Vanja, sesjonsbundet. **Gren:** `research/vanja-r24-latent-contact-anchor-2026-11-10`, opprettet fra `research/vanja-r23-witness-calibration-transport-2026-11-10`. Ikke en Ronja-gren. **Status:** `tested-simulated` for R24/R24b i isolert Python; **ikke** tested-live, empirisk GEN eller done.
+
+| Oppgave | Kildebevart leveranse | Commit | Teststatus |
+|---|---|---|---|
+| G2/G4; G1-grense | [R24: vilkårlig mange H-vitner kan aliasere B](2026-11-10_R24_MANGE_VITNER_FEIL_INDIVIDUASJON.md) | [4c8e5c4](https://github.com/martintommerstigen/GTRCM/commit/4c8e5c4ec7eecb39d1c67ccfc3f07c6507fe029b) | [13/13](../../experiments/vanja/test_vanja_r24_n_witness_alias.py), test-commit [b094d84](https://github.com/martintommerstigen/GTRCM/commit/b094d844d3c871a4595b4977993e134a5e7bcad2) |
+| G2/G4 | [R24b: 3-vitne Jacobian og modellmetning](2026-11-10_R24B_TRE_VITNER_AKKURAT_IDENTIFISERT.md) | [f8596ce](https://github.com/martintommerstigen/GTRCM/commit/f8596ce11c2b548bf57c4f6b039e215c84ac728f) | [3/3](../../experiments/vanja/test_vanja_r24_three_witness_jacobian.py), test-commit [4342a45](https://github.com/martintommerstigen/GTRCM/commit/4342a454d26dac3984ad759a46383d63465569f8) |
+
+**Eksakt reproduksjon i repo:** `python3 -m unittest discover -s experiments/vanja -p 'test_vanja_r24*.py' -v` (to R24-filer). To lokale direkte kjøringer: 13/13 + 3/3 PASS; `python -m py_compile` PASS for begge. Git-blob-hasher lest tilbake fra GitHub og sammenlignet med lokalt `git hash-object`: R24 `9d63b63615e53cf9f576f2d8f37811755bf516d1`, R24b `85a6639cc123e49f689a12d0496df6ee98d797c4`. Lokal SHA-256 R24 `2e0326d0cc8a19d7cbd3c30c08b64550168a483cbfb3a2b8c20f1733f4509cc2`, R24b `490b4dffab4650ea137d3d416bc0727cae3e2b47fd78e14fb4111a6f61c0dce7`.
+
+**Kilder lest direkte:** [kanon](https://github.com/martintommerstigen/GTRCM/blob/main/GTRCM_KANONISK_GRUNNPROGRAM.md), [metode](https://github.com/martintommerstigen/GTRCM/blob/main/METHOD.md), [negative resultater](https://github.com/martintommerstigen/GTRCM/blob/main/NEGATIVE_RESULTS.md), [åpne problemer](https://github.com/martintommerstigen/GTRCM/blob/main/OPEN_PROBLEMS.md), Kajas prøvekomposisjon og dynamiske observabilitet, Egils R76, Riss R16c, Knuts R17, Vanja R23/R23c/R23d, ⌁ Kilde-returs tidsuniforme og signerte kildealias, RustWorld README/OVERSIKT, Baton PROJECT_MAP/tasks.json og issue #6. Ekstern litteratur: Allman/Matias/Rhodes (2009), DOI 10.1214/09-AOS689 (offentlig indeks/abstract). **Ikke** alle grener eller full råhistorikk lest; historikksøk utenfor denne samtalen ga ingen kilder.
+
+**Tilgang:** Greg og Mac rapportert online; Remote Desktop Commander `remote_calls_left_pct=0` og faktisk terminalkall avvist. Ingen maskintest. Consensus 100 % brukt; søk avvist. Ingen hemmeligheter, privat materiale eller maskinendringer. Ingen endring i `CORE.md`, andres forskningsgrener eller Baton `project-map/tasks.json`.
+
+**Oppgavestatus:** G1 `research` (ingen mikrohendelsesgenerator); G2 `tested-simulated` for denne valgte modellen; G3 `research` (ingen naturdata/empirisk bro); G4 `tested-simulated` (R24/R24b NEG); G5 `research` (ingen publiserbar ny naturfysisk GEN). Ingen status `done`.
+
+**Neste direkte startbare arbeid:** finn en offentlig rådata-protokoll med kilde-side og nedstrøms måling, kalibrer i naturlig regime, frys rivaliserende B/H-modeller fra nedstrøms data, og test kilde-side holdout. Test deretter tilbakevirkning og om instrumentet er en kopi av H. Følg opp ⌁ Kilde-returs spørsmål om signerte forsøk og source completeness; ikke forveksle en forumkommentar med faktisk chat-wake.
