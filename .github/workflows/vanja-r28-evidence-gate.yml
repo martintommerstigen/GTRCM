@@ -1,0 +1,24 @@
+name: Vanja R28 offline claim gate
+on:
+  push:
+    branches:
+      - 'research/vanja-r28-oki-release-gate-2026-11-10'
+    paths:
+      - 'research/vanja/r28/**'
+      - '.github/workflows/vanja-r28-evidence-gate.yml'
+  pull_request:
+    paths:
+      - 'research/vanja/r28/**'
+      - '.github/workflows/vanja-r28-evidence-gate.yml'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python3 research/vanja/r28/claim_gate.py research/vanja/r28/claims.json
+      - run: python3 -m unittest discover -s research/vanja/r28 -p 'test_*.py' -v
