@@ -16,6 +16,12 @@ def main():
     for line in pathlib.Path(a.manifest).read_text().splitlines():
         x=json.loads(line)
         snapshots[(x["branch"],x["commit"])]=x
+    # Historical snapshots must not inflate current branch-head counts.
+    branch_index=pathlib.Path(a.manifest).with_name("branches.json")
+    if not branch_index.exists():
+        raise SystemExit("Missing branches.json; current branch heads are unknown")
+    current={(b["name"],b["commit"]["sha"]) for b in json.loads(branch_index.read_text())}
+    snapshots={k:v for k,v in snapshots.items() if k in current}
     rows=[{"branch":s["branch"],**f} for s in snapshots.values() if s.get("complete") for f in s["files"]]
     sha=collections.defaultdict(list)
     for r in rows:sha[r["blob_sha"]].append({"branch":r["branch"],"path":r["path"]})
