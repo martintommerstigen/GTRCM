@@ -18,3 +18,10 @@
 At initial document creation: implemented-unverified until GitHub Actions runs the updated real-Core Xvfb test. Historical original source bodies read directly for Kaja, Roger and Kime this run; no complete branch histories read (0/287). Current 287 is the paginated tip-metadata count (100+100+87+0), not 287 source bodies. Greg live blocked by Desktop Commander monthly quota; no Greg GUI or 525 network test.
 
 **Next:** verify the exact Actions job log for the new O/K method, then attempt authorized Greg double-click/read-only/K/restart acceptance when quota resumes. Any I test must first freeze baseline, sham and future-response holdout without importing a desired result.
+
+
+## Post-test verification, 2026-11-10 UTC
+
+[Desktop CI run 42904640649](https://github.com/martintommerstigen/GTRCM/actions/runs/42904640649), pinned head effeeb74956bbd6efae4e268e195ac3e9d94e929, completed **success**. Decoded job log for job 130139317495 explicitly shows the new **test_gui_o_is_read_only_k_is_core_mutation_cancel_is_neither ... ok** under Xvfb, alongside the original real-Core GUI roundtrip **ok** (2/2 real Core GUI tests). The initial no-display discovery ran 23 cases with 3 expected GUI skips; separately the 43 Rust Core tests passed and isolated launcher installation passed. This is **tested-simulated on hosted Linux** for the real software chain, not Greg-live, not a blind future-response I test. The [portable workflow run 42904640648](https://github.com/martintommerstigen/GTRCM/actions/runs/42904640648) also completed success at the same code head.
+
+The earlier source status 'implemented-unverified' is therefore superseded for this exact O/K regression by **tested-simulated**; all natural-physics and Greg-live claims remain unverified.
