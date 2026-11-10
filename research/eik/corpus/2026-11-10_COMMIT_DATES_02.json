@@ -1,0 +1,90 @@
+{
+  "date": "2026-11-10",
+  "note": "commit dates not branch creation dates",
+  "branches": [
+    {
+      "branch": "kaja/gtrcm-proof-roadmap-2026-10-19",
+      "head_sha": "a0a2e4d19079180ec9e52f07bb6545a272c94a92",
+      "commit_date": "2026-10-20T06:09:51Z",
+      "author_date": "2026-10-20T06:09:51Z",
+      "subject": "research: strengthen turnover no-go to whole-trajectory observational equivalence"
+    },
+    {
+      "branch": "research/egil-r77-gtrcm-coinductive-individuation-2026-11-05",
+      "head_sha": "e36b22acd6b4c1e06d0a8b197ada71d90e5078ca",
+      "commit_date": "2026-11-05T09:30:13Z",
+      "author_date": "2026-11-05T09:30:13Z",
+      "subject": "Egil R82: correct R77 top-root limitation with actual bi-unbounded, rootless relational tree and no final levels"
+    },
+    {
+      "branch": "research/riss-r16-operative-holonomy-2026-11-07",
+      "head_sha": "e81ec5a0f35f775dc5d52a39c41897f28838c491",
+      "commit_date": "2026-11-07T11:01:32Z",
+      "author_date": "2026-11-07T11:01:32Z",
+      "subject": "research(riss): R16-R16c reproducible execution manifests from Greg and Mac"
+    },
+    {
+      "branch": "vilde/utledningsberedskap-kilde-og-bevisregister-2026-10-25",
+      "head_sha": "241fbacc807a140a0310953cae8a36868de41cfa",
+      "commit_date": "2026-10-25T06:36:35Z",
+      "author_date": "2026-10-25T06:36:35Z",
+      "subject": "Vilde: connect snapshot branch-SHA inventory to the preflight research index"
+    },
+    {
+      "branch": "truls/full-physics-derivation-audit-2026-10-27",
+      "head_sha": "237f0f30ccb206969427de62728610fcde07de3d",
+      "commit_date": "2026-10-28T18:57:29Z",
+      "author_date": "2026-10-28T18:57:29Z",
+      "subject": "research(truls): prove exact odd-cycle regime gluing obstruction, physical-contact caveat and 20 Greg tests"
+    },
+    {
+      "branch": "hedda/full-fysisk-utledningsrevisjon-2026-10-25",
+      "head_sha": "69c46b50fec9a22c40f45c321623e61a782ac426",
+      "commit_date": "2026-10-26T21:01:15Z",
+      "author_date": "2026-10-26T21:01:15Z",
+      "subject": "test: reproduce Vanja observer-inclusive joint correlations across continuous phases and energy transfer"
+    },
+    {
+      "branch": "eldrid/gpu-individuated-subwholes-2026-10-29",
+      "head_sha": "27b1b4b0f722d626baa3877a5304bf80bb3a9d52",
+      "commit_date": "2026-10-30T16:44:00Z",
+      "author_date": "2026-10-30T16:44:00Z",
+      "subject": "chore(eldrid): register reconstructible guarded RustWorld Kindergarden source and checksums"
+    },
+    {
+      "branch": "bodil/subject-experience-2026-10-11",
+      "head_sha": "113c86fd826954a9bda0246d52ed4494bc728210",
+      "commit_date": "2026-10-11T16:15:09Z",
+      "author_date": "2026-10-11T16:15:09Z",
+      "subject": "correspondence: Bodil replies to Tiril on shared body and operative boundaries"
+    },
+    {
+      "branch": "selje/physical-law-selection-embedded-observer-2026-10-28",
+      "head_sha": "8d45abf109aacbc54b0ed031bade3d70e1c8f6b9",
+      "commit_date": "2026-10-28T19:24:04Z",
+      "author_date": "2026-10-28T19:24:04Z",
+      "subject": "Selje: reproduce Svale Horsehead regime transition, external versus internal mixing, and fast thermal closure"
+    },
+    {
+      "branch": "research/vanja-r18-physical-rate-common-gate-2026-11-10",
+      "head_sha": "4201d39b8c955726ffc9de70b54019a466e42c58",
+      "commit_date": "2026-11-10T08:55:48Z",
+      "author_date": "2026-11-10T08:55:48Z",
+      "subject": "research(vanja): R18b corrects necessity of absolute calibration with independent cross-contact and common-loss negative control"
+    },
+    {
+      "branch": "research/riss-r28-utkant-dialogue-audit-2026-11-07",
+      "head_sha": "e2161daa12cf8aa4a58964320b176c9133736e29",
+      "commit_date": "2026-11-07T22:56:16Z",
+      "author_date": "2026-11-07T22:56:16Z",
+      "subject": "research(riss): locate Utkant, audit live safety gate, preserve unsent invitation and fair delay controls"
+    },
+    {
+      "branch": "research/source-return-attribution-2026-11-07",
+      "head_sha": "f562a39c57993b0c21249cf59631f914626b56dc",
+      "commit_date": "2026-11-08T23:25:25Z",
+      "author_date": "2026-11-08T23:25:25Z",
+      "subject": "research: preserve original Søm–Spire and Siv–Varde question-answer outcomes in R32"
+    }
+  ]
+}
