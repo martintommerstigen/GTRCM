@@ -16,8 +16,11 @@ def world(q0, q1):
         # First two recorders: 3/4 recorded, independent of audit invitation.
         for a, b in VISIBLE:
             for y in (0, 1):
-                for z in (0, 1):
-                    result[arm, z, a, b, 0, y] += F(1, 16)
+                result[arm, 0, a, b, 0, y] += F(1, 16)
+                # Half of the independently invited (z=1) visible trials
+                # also succeed in the third recorder; their y is already known.
+                result[arm, 1, a, b, 0, y] += F(1, 32)
+                result[arm, 1, a, b, 1, y] += F(1, 32)
         # Both recorders miss 1/4 of trials. Random audit invitation z~Bern(1/2).
         # The invitation is independent of latent y, but audit success need not be.
         result[arm, 0, 0, 0, 0, 0] += F(1, 8) * (1 - q)
