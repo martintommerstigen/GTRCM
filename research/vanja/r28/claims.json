@@ -148,6 +148,64 @@
         "future independent holdout unopened",
         "missing physically calibrated contact/selector"
       ]
+    },
+    {
+      "id": "R28-C21-ROGER-EMBEDDED-OBSERVER",
+      "kind": "simulated-model",
+      "state": "research",
+      "premises": [
+        "2048 selected source states plus one observer bit",
+        "chosen reversible sensor/actuator",
+        "preexisting physical local edge"
+      ],
+      "sources": [
+        {
+          "repo": "martintommerstigen/GTRCM",
+          "ref": "research/roger-r38-r41-micro-for-whom-2026-11-03",
+          "path": "research/roger/2026-11-03_R38_R41_MIKRO_FOR_HVEM_GALAKSE_OBSERVATOR_TID_OG_SKALA.md",
+          "blob_sha": "e5063973453a194c340fec36efdbd04f10937c67",
+          "url": "https://github.com/martintommerstigen/GTRCM/blob/research/roger-r38-r41-micro-for-whom-2026-11-03/research/roger/2026-11-03_R38_R41_MIKRO_FOR_HVEM_GALAKSE_OBSERVATOR_TID_OG_SKALA.md",
+          "read_scope": "original-content"
+        },
+        {
+          "repo": "martintommerstigen/GTRCM",
+          "ref": "research/roger-r38-r41-micro-for-whom-2026-11-03",
+          "path": "experiments/roger_r39_observer_as_physical_actor_2026_11_03.py",
+          "blob_sha": "89fa7b9246fcefd3bae212cebaa49db4015772e8",
+          "url": "https://github.com/martintommerstigen/GTRCM/blob/research/roger-r38-r41-micro-for-whom-2026-11-03/experiments/roger_r39_observer_as_physical_actor_2026_11_03.py",
+          "read_scope": "original-code-not-rerun"
+        }
+      ],
+      "limitations": [
+        "historical 65536 checks not rerun",
+        "physical gate assumed not generated",
+        "no natural-physics or consciousness claim"
+      ]
+    },
+    {
+      "id": "R28-C22-ELDRID-NORMALIZATION",
+      "kind": "historical-math",
+      "state": "research",
+      "premises": [
+        "chosen JAX field dynamics",
+        "normalization by max(abs(phi))+EPS every step",
+        "boundedness measured after updates"
+      ],
+      "sources": [
+        {
+          "repo": "martintommerstigen/GTRCM",
+          "ref": "eldrid/gpu-individuated-subwholes-2026-10-29",
+          "path": "research/eldrid/2026-10-29_GPU_STRATEGI_OG_MOTPROVER.md",
+          "blob_sha": "8ee791b862d3aef49f87f2a4c38ebb0e480236e4",
+          "url": "https://github.com/martintommerstigen/GTRCM/blob/eldrid/gpu-individuated-subwholes-2026-10-29/research/eldrid/2026-10-29_GPU_STRATEGI_OG_MOTPROVER.md",
+          "read_scope": "original-content"
+        }
+      ],
+      "limitations": [
+        "source audit observation not an executed normalization ablation",
+        "no new GPU code or benchmark in Eldrid branch",
+        "test same seed with/without normalization before claiming GEN persistence"
+      ]
     }
   ]
 }
