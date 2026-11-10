@@ -203,8 +203,10 @@
       "conversation_original_verified": false,
       "relation": "candidate operational individuation fault; novelty unverified",
       "classification": "candidate-NEG/OPEN",
-      "empirical_status": "implemented-unverified",
-      "source_url": "https://github.com/martintommerstigen/GTRCM/blob/RustWorld/source/Dokumenter/kindergarden/src/world.rs"
+      "empirical_status": "tested-simulated (4/4 Python surrogate); archived Rust code unexecuted",
+      "source_url": "https://github.com/martintommerstigen/GTRCM/blob/RustWorld/source/Dokumenter/kindergarden/src/world.rs",
+      "test_source_url": "https://github.com/martintommerstigen/GTRCM/blob/research/eik-kilde-retur-rolf-provenance-2026-11-10/research/eik/tests/test_2026_11_10_legacy_rustworld_node_id_narrowing.py",
+      "test_scope": "u128-to-u64 narrowing and modeled existing-node replacement only; not Rust/UDP/current Core"
     },
     {
       "id": "P14",
