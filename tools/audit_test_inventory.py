@@ -54,7 +54,9 @@ def main():
     if manifest.exists():
         for line in manifest.read_text(encoding="utf-8").splitlines():
             try:
-                row=json.loads(line);done.add((row["branch"],row["commit"]))
+                row=json.loads(line)
+                if row.get("complete") is True:
+                    done.add((row["branch"],row["commit"]))
             except (ValueError,KeyError):pass
     with manifest.open("a",encoding="utf-8") as f:
         for i,b in enumerate(selected,1):
@@ -68,7 +70,7 @@ def main():
                 rows=[{"path":e["path"],"blob_sha":e["sha"],"size":e.get("size"),
                        "areas":classify(e["path"]),"kind":"code" if e["path"].endswith(".py") else "documentation"}
                       for e in entries if e["type"]=="blob" and
-                      (e["path"].startswith(("experiments/","research/","tests/","notes/")) and
+                      (e["path"].startswith(("experiments/","research/","tests/","notes/","tools/")) and
                        e["path"].endswith((".py",".md",".json",".rs",".wgsl")))]
                 f.write(json.dumps({"branch":name,"commit":sha,"files":rows,"complete":True})+"\n")
                 f.flush()
