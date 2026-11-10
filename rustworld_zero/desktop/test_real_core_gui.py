@@ -94,5 +94,48 @@ class RealCoreGuiSmoke(unittest.TestCase):
             finally:
                 ui.close()
 
+    def test_real_core_auto_stops_when_readback_fails_after_commit(self):
+        """Real G3 Core commits one step, then the UI loses O/readback.
+
+        A failure to observe must not schedule another irreversible step.
+        This injects a read failure, not a fake Core write or a physics result.
+        """
+        from app import Observatory
+        from core_bridge import BridgeError
+
+        binary = Path(os.environ["RUSTWORLD_BIN"])
+        with tempfile.TemporaryDirectory(dir=str(Path.home())) as root:
+            bridge = CoreBridge(binary, Path(root) / "readback-loss-g3-world")
+            bridge.initialize()
+            before = bridge.snapshot()
+            ui = Observatory(bridge)
+            ui.withdraw()
+            original_snapshot = bridge.snapshot
+            reads = 0
+
+            def interrupted_snapshot():
+                nonlocal reads
+                reads += 1
+                if reads == 2:
+                    raise BridgeError("synthetic O/readback channel unavailable")
+                return original_snapshot()
+
+            try:
+                with patch.object(bridge, "snapshot", side_effect=interrupted_snapshot):
+                    ui.start()
+                after = bridge.snapshot()
+                self.assertEqual(after["local_cycles"], before["local_cycles"] + 1)
+                self.assertEqual(after["event_count"], before["event_count"] + 1)
+                self.assertFalse(ui.auto)
+                self.assertIsNone(ui.timer)
+                self.assertIsNone(ui.last_snapshot)
+                self.assertIn("O/readback channel unavailable", ui.status.get())
+                self.assertIn("PASS", bridge.verify())
+                ui.update_idletasks()
+                self.assertEqual(bridge.snapshot(), after)
+            finally:
+                ui.close()
+
+
 if __name__ == "__main__":
     unittest.main()
