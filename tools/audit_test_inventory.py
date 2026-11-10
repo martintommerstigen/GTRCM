@@ -83,6 +83,8 @@ def main():
     # Branch-scoped entries remain separate; shared blob SHA signals duplicate content.
     lines=[json.loads(s) for s in manifest.read_text(encoding="utf-8").splitlines()]
     latest={(x["branch"],x["commit"]):x for x in lines}
+    selected_keys={(b["name"],b["commit"]["sha"]) for b in selected}
+    latest={k:v for k,v in latest.items() if k in selected_keys}
     complete=[x for x in latest.values() if x["complete"]]
     blobs={}
     for row in complete:
