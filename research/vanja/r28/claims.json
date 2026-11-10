@@ -1,7 +1,7 @@
 {
   "schema": "gtrcm-r28-evidence-gate-v1",
   "date_utc": "2026-11-10",
-  "note": "R28 metadata schema extended in independent R29 branch: 10 claims; R29 source SHA matched and original Python model tests rerun, no empirical nature claim.",
+  "note": "R30 C26-C30: Tuva/Vilde/Truls/Selje source-priority correction and G3 physical selection gate; 15 claims; no new natural-law test.",
   "claims": [
     {
       "id": "R28-C16-KAJA-THING",
@@ -297,6 +297,169 @@
         "vilde_microgenerator_20261024.zip not found in available Library title search or current container; prior chat path is not current mounted artifact",
         "same_rule and swap_conservation original code and raw data not independently rerun",
         "not Einstein horizon entropy or natural physical GEN"
+      ]
+    },
+    {
+      "id": "R30-C26-TUVA-TRAJECTORY-NO-LAW-SELECTION",
+      "kind": "historical-math",
+      "state": "research",
+      "premises": [
+        "stationary finite-alphabet stochastic process",
+        "chosen consistent bilateral path measure",
+        "invertible shift representation"
+      ],
+      "sources": [
+        {
+          "repo": "martintommerstigen/GTRCM",
+          "ref": "tuva/clock-holonomy-response-2026-10-21",
+          "path": "notes/2026-10-24_tuva_trajectory_extension_law_selection_nogo.md",
+          "blob_sha": "76ad821df7b56ce826883d4a52898d764a96c026",
+          "url": "https://github.com/martintommerstigen/GTRCM/blob/tuva/clock-holonomy-response-2026-10-21/notes/2026-10-24_tuva_trajectory_extension_law_selection_nogo.md",
+          "read_scope": "original-content"
+        }
+      ],
+      "limitations": [
+        "already established Tuva 2026-10-24; source-verified not rerun",
+        "trajectory measure already encodes target law",
+        "reversibility alone does not select empirical physical law"
+      ]
+    },
+    {
+      "id": "R30-C27-VILDE-PREREG-EISCO-NO-HNEW",
+      "kind": "blocked",
+      "state": "planned",
+      "premises": [
+        "chosen effective 3D benchmark",
+        "four existing model classes H_A H_B H_E H_G",
+        "independently measured energy/inertia source clock optics"
+      ],
+      "sources": [
+        {
+          "repo": "martintommerstigen/GTRCM",
+          "ref": "vilde/helhetsutledning-tid-relativ-endring-2026-10-25",
+          "path": "research/full_derivation_preflight/04_FORSTE_PREREGISTRERTE_FORSOK.md",
+          "blob_sha": "526a87081eb99640c0f3d7fdca14fe1f53bf9840",
+          "url": "https://github.com/martintommerstigen/GTRCM/blob/vilde/helhetsutledning-tid-relativ-endring-2026-10-25/research/full_derivation_preflight/04_FORSTE_PREREGISTRERTE_FORSOK.md",
+          "read_scope": "original-content"
+        },
+        {
+          "repo": "martintommerstigen/GTRCM",
+          "ref": "vilde/helhetsutledning-tid-relativ-endring-2026-10-25",
+          "path": "research/full_derivation_preflight/01_KILDE_OG_RESULTATREGISTER.md",
+          "blob_sha": "358234d4b8b212e1b5c652edeff0e369145e4d18",
+          "url": "https://github.com/martintommerstigen/GTRCM/blob/vilde/helhetsutledning-tid-relativ-endring-2026-10-25/research/full_derivation_preflight/01_KILDE_OG_RESULTATREGISTER.md",
+          "read_scope": "original-content"
+        }
+      ],
+      "limitations": [
+        "original explicitly a PLAN not executed",
+        "no H_NEW or prospectively locked numeric GTRCM natural-physics prediction",
+        "earlier multi-channel design must not be called new"
+      ]
+    },
+    {
+      "id": "R30-C28-SELJE-PHYSICAL-GATE-CONDITIONAL-SELECTION",
+      "kind": "simulated-model",
+      "state": "research",
+      "premises": [
+        "selected K4 source-clock grammar and gamma=3",
+        "prepared shared U and independent V uniform bath registers",
+        "selected AND offspring gate and inherited eta",
+        "finite bath N=256 and 61 trait classes"
+      ],
+      "sources": [
+        {
+          "repo": "martintommerstigen/GTRCM",
+          "ref": "selje/physical-law-selection-embedded-observer-2026-10-28",
+          "path": "research/selje/2026-10-28_law_selection/CONDITIONAL_LAW_SELECTION_WITHOUT_LABEL_ORACLE.md",
+          "blob_sha": "9601e432be396ab58fd9da130970508e3e4cfc8c",
+          "url": "https://github.com/martintommerstigen/GTRCM/blob/selje/physical-law-selection-embedded-observer-2026-10-28/research/selje/2026-10-28_law_selection/CONDITIONAL_LAW_SELECTION_WITHOUT_LABEL_ORACLE.md",
+          "read_scope": "original-content"
+        },
+        {
+          "repo": "martintommerstigen/GTRCM",
+          "ref": "selje/physical-law-selection-embedded-observer-2026-10-28",
+          "path": "research/selje/2026-10-28_law_selection/2026_10_28_physical_self_selection_toy.py",
+          "blob_sha": "a9feea80f6bfff8513d1c65a8387330f09c1bc98",
+          "url": "https://github.com/martintommerstigen/GTRCM/blob/selje/physical-law-selection-embedded-observer-2026-10-28/research/selje/2026-10-28_law_selection/2026_10_28_physical_self_selection_toy.py",
+          "read_scope": "original-code-not-rerun"
+        },
+        {
+          "repo": "martintommerstigen/GTRCM",
+          "ref": "selje/physical-law-selection-embedded-observer-2026-10-28",
+          "path": "research/selje/2026-10-28_law_selection/2026_10_28_physical_self_selection_toy_results.json",
+          "blob_sha": "9b4fd232d3f9e315699e616069f14559c99b4259",
+          "url": "https://github.com/martintommerstigen/GTRCM/blob/selje/physical-law-selection-embedded-observer-2026-10-28/research/selje/2026-10-28_law_selection/2026_10_28_physical_self_selection_toy_results.json",
+          "read_scope": "author-reported-results-not-rerun"
+        }
+      ],
+      "limitations": [
+        "eta=9/10 is conditional on selected AND gate and bath, not a fundamental constant",
+        "alternate gates select eta=0 or eta=3 in same source/clock grammar",
+        "historical author DEM; original code/results inspected but not rerun R30",
+        "not independent physical natural data"
+      ]
+    },
+    {
+      "id": "R30-C29-SELJE-SELFCLOCK-ALIAS-PHYSICAL-REFERENCE",
+      "kind": "historical-math",
+      "state": "research",
+      "premises": [
+        "chosen finite CTMC with Q and positive clock hazard Lambda",
+        "state-dependent positive diagonal rescaling D",
+        "known physical clock update R",
+        "separate calibrated reference required to break alias"
+      ],
+      "sources": [
+        {
+          "repo": "martintommerstigen/GTRCM",
+          "ref": "selje/physical-law-selection-embedded-observer-2026-10-28",
+          "path": "research/selje/2026-10-28_law_selection/PHYSICAL_COMPARATIVE_PRINCIPLE.md",
+          "blob_sha": "9a2a2f70eeb365d0274b875af2757b31917eec00",
+          "url": "https://github.com/martintommerstigen/GTRCM/blob/selje/physical-law-selection-embedded-observer-2026-10-28/research/selje/2026-10-28_law_selection/PHYSICAL_COMPARATIVE_PRINCIPLE.md",
+          "read_scope": "original-content"
+        }
+      ],
+      "limitations": [
+        "already established Selje 2026-10-28, not new R30 theorem",
+        "exact own-clock transcript may be identical for different physical Q/Lambda",
+        "external reference may have backaction and must be independently calibrated",
+        "not a new fundamental physical law"
+      ]
+    },
+    {
+      "id": "R30-C30-TRULS-EMBEDDED-K4-LAW-FAMILY",
+      "kind": "simulated-model",
+      "state": "research",
+      "premises": [
+        "selected K4 token and GF2 edge-archive dynamics",
+        "selected reciprocal clock bit and local event hazards",
+        "chosen eta>=0 family and finite-state CTMC",
+        "uniform fine stationary measure and fixed mean source/clock activities"
+      ],
+      "sources": [
+        {
+          "repo": "martintommerstigen/GTRCM",
+          "ref": "truls/full-physics-derivation-audit-2026-10-27",
+          "path": "research/truls/2026-10-28_physical_holonomy_observer_feedback_exact_law_selection_no_go.md",
+          "blob_sha": "93fb63b4130f2dc3ab1d5e4cd338db6211b4cd13",
+          "url": "https://github.com/martintommerstigen/GTRCM/blob/truls/full-physics-derivation-audit-2026-10-27/research/truls/2026-10-28_physical_holonomy_observer_feedback_exact_law_selection_no_go.md",
+          "read_scope": "original-report-not-rerun"
+        },
+        {
+          "repo": "martintommerstigen/GTRCM",
+          "ref": "truls/full-physics-derivation-audit-2026-10-27",
+          "path": "research/truls/2026-10-28_every_microstate_exit_fixed_physical_detector_kinetic_no_go.md",
+          "blob_sha": "85b0f2c16fab1ec4a5186bde5b6f875ba502701f",
+          "url": "https://github.com/martintommerstigen/GTRCM/blob/truls/full-physics-derivation-audit-2026-10-27/research/truls/2026-10-28_every_microstate_exit_fixed_physical_detector_kinetic_no_go.md",
+          "read_scope": "original-report-partially-inspected"
+        }
+      ],
+      "limitations": [
+        "Truls predates or supplies Selje's K4 conditional gate as explicit source dependency; exact same-day commit-time precedence not established",
+        "fixed average source activity 3 and clock activity 3/4 do not select eta; blank source-first probability 4/(9+10 eta)",
+        "physical observer is modeled internally, not an independently measured natural microphysical observer",
+        "historical tests author-reported, not rerun R30"
       ]
     }
   ]
