@@ -1,13 +1,16 @@
 """Per-user Linux desktop launcher installer for RustWorld Zero.
 
-Does not build Rust, touch journals, start services or modify system directories.
-Existing unrelated launcher/icon files are never overwritten.
+No journal changes, network listener, system-wide install or service start.
+Directory traversal is anchored to open no-follow directory descriptors.
+This resists symlink swaps by other UIDs, not a malicious same-UID process.
+Historical security precursor: Baton B1/B5 launcher PR #24 (2026-11-10).
 """
 from __future__ import annotations
 
 import argparse
 import os
 from pathlib import Path
+import stat
 import sys
 
 from core_bridge import BridgeError, no_symlink_components
@@ -25,25 +28,89 @@ ICON = """<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewB
 def desktop_arg(value: str) -> str:
     if any(ord(c) < 32 or ord(c) == 127 for c in value):
         raise BridgeError("Control character in desktop argument")
-    # Freedesktop Exec uses double quotes and escaped reserved characters.
     value = value.replace("\\", "\\\\").replace('"', '\\"')
     value = value.replace("$", "\\$").replace(chr(96), "\\" + chr(96)).replace("%", "%%")
     return '"' + value + '"'
 
 
+def _open_private_parent(parent: Path) -> int:
+    """Create/open directories through dirfds without following any symlink.
+
+    The final directory must be owned by the current effective UID and not
+    writable by group/other. Intermediate directories are pinned by fd.
+    """
+    if not parent.is_absolute() or ".." in parent.parts:
+        raise BridgeError("Installer destination must be absolute and traversal-free")
+    flags = os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW | os.O_CLOEXEC
+    fd = os.open("/", flags)
+    try:
+        for part in parent.parts[1:]:
+            try:
+                os.mkdir(part, 0o700, dir_fd=fd)
+            except FileExistsError:
+                pass
+            child = os.open(part, flags, dir_fd=fd)
+            os.close(fd)
+            fd = child
+        info = os.fstat(fd)
+        if not stat.S_ISDIR(info.st_mode) or info.st_uid != os.geteuid() or info.st_mode & 0o022:
+            raise BridgeError("Installer directory must be owned by user and not group/other writable")
+        return fd
+    except BaseException:
+        os.close(fd)
+        raise
+
+
 def write_once(path: Path, content: str, mode: int) -> None:
-    no_symlink_components(path.parent)
-    path.parent.mkdir(parents=True, mode=0o700, exist_ok=True)
-    no_symlink_components(path)
-    if path.exists():
-        if path.is_file() and path.read_text(encoding="utf-8") == content:
-            return
-        raise BridgeError("Refusing to overwrite existing file: " + str(path))
-    fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, mode)
-    with os.fdopen(fd, "w", encoding="utf-8") as stream:
-        stream.write(content)
-        stream.flush()
-        os.fsync(stream.fileno())
+    """Install a single immutable launcher/icon; never replace existing bytes.
+
+    Existing identical, private, singly linked regular files are accepted.
+    The final directory descriptor is held across check/create/write/fsync.
+    """
+    path = Path(path)
+    if not path.is_absolute() or path.name in ("", ".", ".."):
+        raise BridgeError("Absolute installer path required")
+    data = content.encode("utf-8")
+    try:
+        parent_fd = _open_private_parent(path.parent)
+        try:
+            flags = os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK | os.O_CLOEXEC
+            try:
+                old_fd = os.open(path.name, flags, dir_fd=parent_fd)
+            except FileNotFoundError:
+                old_fd = None
+            if old_fd is not None:
+                with os.fdopen(old_fd, "rb") as existing:
+                    info = os.fstat(existing.fileno())
+                    if (
+                        not stat.S_ISREG(info.st_mode)
+                        or info.st_uid != os.geteuid()
+                        or info.st_nlink != 1
+                        or info.st_mode & 0o022
+                    ):
+                        raise BridgeError("Unsafe existing launcher/icon file: " + str(path))
+                    if existing.read(len(data) + 1) != data:
+                        raise BridgeError("Refusing to overwrite existing file: " + str(path))
+                return
+            create_flags = os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW | os.O_CLOEXEC
+            new_fd = os.open(path.name, create_flags, mode, dir_fd=parent_fd)
+            try:
+                with os.fdopen(new_fd, "wb") as output:
+                    output.write(data)
+                    output.flush()
+                    os.fchmod(output.fileno(), mode)
+                    os.fsync(output.fileno())
+                os.fsync(parent_fd)
+            except BaseException:
+                try:
+                    os.unlink(path.name, dir_fd=parent_fd)
+                except OSError:
+                    pass
+                raise
+        finally:
+            os.close(parent_fd)
+    except OSError as exc:
+        raise BridgeError("Unsafe or unavailable installer path: " + str(path)) from exc
 
 
 def install(core: Path, app: Path, home: Path, shortcut: bool = True) -> list[Path]:
