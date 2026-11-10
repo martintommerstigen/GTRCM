@@ -15,6 +15,33 @@
   },
   "candidates": [
     {
+      "id": "EK-G4-000",
+      "title": "Egil R14A/R14B first checked prospective sensor-to-decision contact",
+      "status": "REPORTED",
+      "evidence_status": "GitHub prereg and result source plus commit ordering VERIFIED; Greg GPU sensor reading REPORTED, not independently rerun",
+      "prereg": {
+        "url": "https://github.com/martintommerstigen/GTRCM/blob/fa5d778a782ac982883d262627170a906c4f04ba/research/egil/2026-11-04_R14A_FORHAANDSREGISTRERT_SELVPROVE.md",
+        "commit": "fa5d778a782ac982883d262627170a906c4f04ba",
+        "commit_utc": "2026-11-04T10:10:34Z",
+        "blob": "24f9ad0155fa7b8dc349109c41f445e4939a7e72"
+      },
+      "result": {
+        "url": "https://github.com/martintommerstigen/GTRCM/blob/1e196f8c3c30f3e219287c9eb5c563670a1dc377/research/egil/2026-11-04_R14B_FAKTISK_INPUT_OG_NOE_FOR_NOE.md",
+        "commit": "1e196f8c3c30f3e219287c9eb5c563670a1dc377",
+        "commit_utc": "2026-11-04T10:12:17Z",
+        "sensor_reported_utc": "2026-11-04T10:10:45Z",
+        "sensor_reported_value_celsius": 22,
+        "blob": "4e13cc2ae5197437e82c49f3d853e87eda9b2ddd"
+      },
+      "source": "Greg GPU temperature via nvidia-smi / Remote Desktop Commander",
+      "locked_quantitative_gtrcm_specific_prediction": false,
+      "blind": false,
+      "independent_nature_data": false,
+      "control_model": "Pre-committed parity branch: even T -> INN, odd T -> UT, missing -> UKJENT; unavailable-file negative control",
+      "falsifier": "If source returned odd value but INN was chosen, or missing source treated as valid reading, precommitted decision rule fails",
+      "limitation": "Only a prospective sensor-dependent decision protocol; not a GTRCM natural-law prediction; no independent calibration or external physical replication"
+    },
+    {
       "id": "EK-G4-001",
       "title": "Egil R15c preregistered /proc/stat window",
       "status": "REPORTED",
@@ -131,5 +158,7 @@
       "falsifier": "Find an earlier timestamped committed GTRCM-only quantitative prediction, inaccessible holdout, explicit competing model, raw measurement and independent run",
       "limitation": "Other branches, older commits, full Eira PDF, full conversations, Greg/Mac remain unchecked"
     }
-  ]
+  ],
+  "candidate_count": 7,
+  "history_extension": "Read previously uninspected Egil R14 branch; verified 2026-11-04T10:10:34Z prereg before 10:10:45Z reported sensor and 10:12:17Z result commit."
 }
