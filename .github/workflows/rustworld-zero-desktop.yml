@@ -1,0 +1,47 @@
+name: RustWorld Zero desktop smoke
+
+on:
+  push:
+    branches:
+      - integration/eik-rustworld-zero-desktop-*
+  pull_request:
+    paths:
+      - "rustworld_zero/**"
+      - ".github/workflows/rustworld-zero-desktop.yml"
+  workflow_dispatch:
+
+jobs:
+  offline-desktop-and-core:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - name: Python bridge and installer tests
+        run: python3 -m unittest discover -s rustworld_zero/desktop -p 'test_*.py' -v
+      - name: Python syntax
+        run: python3 -m py_compile rustworld_zero/desktop/*.py
+      - name: Rust Core tests (no external dependencies)
+        run: cargo test --offline --manifest-path rustworld_zero/Cargo.toml
+      - name: Rust Core release build
+        run: cargo build --release --offline --manifest-path rustworld_zero/Cargo.toml
+      - name: Real Core CLI smoke (new disposable world)
+        shell: bash
+        run: |
+          set -euo pipefail
+          BIN="$PWD/rustworld_zero/target/release/rustworld_zero"
+          WORLD="$RUNNER_TEMP/rustworld-eik-smoke"
+          "$BIN" init-v3 "$WORLD"
+          "$BIN" step "$WORLD" 2
+          "$BIN" json "$WORLD" > "$RUNNER_TEMP/rustworld-observer.json"
+          python3 - "$RUNNER_TEMP/rustworld-observer.json" <<'PY'
+          import json,sys
+          data=json.load(open(sys.argv[1]))
+          assert data["protocol"]=="rustworld-zero-observer-v1"
+          assert data["policy_version"]==3
+          assert data["local_cycles"]==2
+          assert len(data["nodes"])>=4
+          print("PASS real Core JSON projection")
+          PY
+          "$BIN" verify "$WORLD"
+          "$BIN" show "$WORLD"
