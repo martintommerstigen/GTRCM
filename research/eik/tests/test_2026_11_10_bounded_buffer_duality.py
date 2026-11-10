@@ -136,5 +136,27 @@ class BoundedBufferDuality(unittest.TestCase):
             self.assertEqual(pgf(A), pgf(B))
 
 
+    def test_passive_moments_identify_only_unordered_parameters(self):
+        mu = mean_emission(A)
+        r = history_prob(A, (1,1), stationary(A)) / mu
+        self.assertEqual(r, F(3,16))  # p*q
+        self.assertEqual(r / mu + r, F(1))  # p+q
+        for params in (A, B):
+            p,q = params
+            self.assertEqual(p*q, r)
+            self.assertEqual(p+q, r/mu+r)
+
+    def test_saturating_audit_erases_hidden_occupancy_without_reset(self):
+        # With p_on=1, output is Bernoulli(q_on) independent of previous buffer.
+        saturated = (F(1), F(1,2))
+        for n_off in range(1, 5):
+            for n_on in range(1, 5):
+                for ys in product((0,1), repeat=n_off+n_on):
+                    a = schedule_prob((A,)*n_off + (saturated,)*n_on, ys)
+                    b = schedule_prob((B,)*n_off + (saturated,)*n_on, ys)
+                    self.assertEqual(a, b, (n_off,n_on,ys))
+                    self.assertEqual(a, history_prob(A,ys[:n_off])*F(1,2)**n_on)
+
+
 if __name__ == '__main__':
     unittest.main()
