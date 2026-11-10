@@ -14,27 +14,27 @@ Hver forsøkt blokk er en baseline-tikk etterfulgt av en *fysisk felles kalibrer
 
 Alle forsøkte blokker må få en bevart ID, også når rapporten tapes. Sett M=1 ved manglende utfall og definer
 
-\`\`\`text
+```text
 Xminus = E*(1-M)       # komplett rapportert E
 Xplus  = E*(1-M) + M   # enhver manglende rapport kan være E
 Sminus = sum Xminus; Splus = sum Xplus
-\`\`\`
+```
 
 Pathwise gjelder Xminus≤E≤Xplus uansett adaptiv, korrelert eller utfallsavhengig sensur, så lenge forsøk og tapsflagg faktisk telles.
 
 Velg d=1/16 som alternativparameter for styrke (ikke for type-I-gyldighet), q=b-d>a og r=a+d<b. Definer to e-prosesser
 
-\`\`\`text
+```text
 EA(n) = (q/a)^Sminus * ((1-q)/(1-a))^(n-Sminus)
 EB(n) = (r/b)^Splus  * ((1-r)/(1-b))^(n-Splus)
-\`\`\`
+```
 
 Under A er P(Xminus=1|rapportert fortid)≤a, slik at EA er en ikke-negativ supermartingal. Under B er P(Xplus=1|rapportert fortid)≥b, slik at EB er en ikke-negativ supermartingal. Villes ulikhet gir
 
-\`\`\`text
+```text
 P_A(ever EA >= 20) <= 0.05
 P_B(ever EB >= 20) <= 0.05.
-\`\`\`
+```
 
 EA≥20 forkaster A; EB≥20 forkaster B. Ved samtidig kryssing flagges konflikt. Ved første entydige kryssing er risikoen for feil valg høyst 5 % under hver spesifisert modell. **Ingen øvre tapsrate kreves for denne gyldigheten.** Det kreves riktige naturlig-regime-grenser og komplett registrering av forsøkte blokker.
 
