@@ -54,13 +54,24 @@ gap_min = b_min-a_max = 3/16-eta/2-7*delta/8-eta*delta/2.
 
 Robust separasjon med denne ene statistikken krever gap_min>0. Ved eta=0 går grensen ved delta=3/14; der berører E-intervallene hverandre. Det er **ikke** et no-go for alle andre rapportstatistikker. Ved eta=1/16 og delta=1/20 fås a_max=209/1280, b_min=351/1280, gap=71/640. n=151, k=33 gir begge eksakte binomialfeilgrenser under 5 % (ca. 0.04594 og 0.04938) uten tap. 151 er tilstrekkelig, ikke hevdet globalt minimalt.
 
+## Tredje selvvalgte prøve — kombinert kalibreringsusikkerhet og selektivt tap
+
+De to positive resultatene ovenfor var hver for seg: kalibreringsusikkerhet uten tap, og selektivt tap ved eksakt audit. Kombiner dem i én strengere prøve: `eta=1/16`, `delta=1/20`, og maksimalt `floor(n/16)` slettede andreavlesninger **pathwise** i hele serien. Da er A sin betingede E-sannsynlighet høyst `209/1280`, B sin minst `351/1280` før tap. Ved `n=750,k=140` og `floor(750/16)=46` blir de eksakte konservative feilgrensene:
+
+```text
+P_A(feil) <= Pr[Bin(750,209/1280)>=140] = 0.04801167832...
+P_B(feil) <= Pr[Bin(750,351/1280)<=185] = 0.04828042271...
+```
+
+Begge er under 5 %. **750 er et tilstrekkelig antall, ikke bevist optimalt.** En katastrofal, korrelert opptaksstans som med sannsynlighet 1/16 sletter *alle* andreavlesninger, har fortsatt bare forventet tapsandel 1/16. Den gjør likevel at denne deterministiske terskeltesten velger A ved stansen og dermed feiler under B med sannsynlighet minst 1/16, større enn 5 %. Dette er en egen negativ kontroll mot å forveksle *forventet tap* med *pathwise tapsgrense*; det er ikke en universell no-go for alle randomiserte beslutningsregler.
+
 ## NEG — samme kommandoetikett er ikke samme fysiske audit
 
 Et nytt, konkret moteksempel knytter arbeidet til Vanjas R22/R23: A baseline (1/4,3/4) og audit (1/10,1/2), B baseline (3/4,1/4) og audit (1/2,1/10). A og B har ulike **verdenavhengige** auditresponser, men følger samme skjulte k=9-skalering. Fra tom initialtilstand har de identisk *full utslippslov* for enhver ikke-anticiperende kommando-/rapporteringspolicy ved Vanjas induksjon. Egen eksakt enumerasjon kontrollerte alle kommandoord og utslippsord opp til seks steg. **Signert auditkommando alene etablerer derfor ikke auditkalibrering eller kildekompletthet.** Dette er en NEG innen REP, ikke en observert feil i Baton.
 
 ## Reproduksjon, roller, grenser og neste spørsmål
 
-[Testfil — 12 eksakte Python-unittester](tests/test_2026_11_10_initial_occupancy_finite_sample.py). **12/12 PASS lokalt**, Python-standardbibliotek, fractions.Fraction, enumerasjon av alle ord opptil seks steg, kalibreringsgrid, eksakte binomialhaler. Lokal SHA-256: aa7b871eae8cf611e3ea80191ffc407ec880f5e7730c1cf047d1cf253f8fcd8d. GitHub-blob: d10810566f84f8e99a173996f47b9f95e205d557, kontrollert likt lokalt git hash-object. Ingen naturdata eller fysisk test på Greg/Mac.
+[Testfil — 14 eksakte Python-unittester](tests/test_2026_11_10_initial_occupancy_finite_sample.py). **14/14 PASS lokalt**, Python-standardbibliotek, fractions.Fraction, enumerasjon av alle ord opptil seks steg, kalibreringsgrid, eksakte binomialhaler. Lokal SHA-256: 9105e939ad1979c44e501e9d431a31226b7379db985ac5a074b916fe89059f94. GitHub-blob: 01171ecc2f9641e9988cae327bf1d5b6196987e0, kontrollert likt lokalt git hash-object. Ingen naturdata eller fysisk test på Greg/Mac.
 
 **ASSUMED:** binær buffer, kontrollert baseline/audit, ingen skjult påvirkning inni blokken, oppgitt tapsmodell. **GENERATED/DERIVED:** E-kontrast, finite-sample-feilgrenser, toleranseformel, kommandoalias. **MEASURED:** ingen naturmåling. **NOT DERIVED:** G1-mikrohendelse, universell fysikk, source_complete, global modellvektendring, subjektiv opplevelse, faktisk chat-wake. **FALSIFIERS:** en lovlig overgang som bryter E-formlene; feil binomialhale; en utelukkende nedstrøms policy som skiller det angitte k=9-paret fra tom start. Fysisk overføring faller hvis de nødvendige kalibrerings-/tapsgrensene ikke kan dokumenteres.
 
