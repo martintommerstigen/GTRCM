@@ -1,0 +1,241 @@
+"""RustWorld Zero desktop observatory: projections, not an ontological model.
+
+Launch: python3 rustworld_zero/desktop/app.py --core /absolute/path/to/rustworld_zero
+The only mutable operations are explicit Core CLI calls (init, step, probe).
+"""
+from __future__ import annotations
+
+import argparse
+import json
+from pathlib import Path
+import sys
+import tkinter as tk
+from tkinter import messagebox, ttk
+
+sys.path.insert(0, str(Path(__file__).parent))
+from core_bridge import BridgeError, CoreBridge
+
+
+def default_core() -> Path:
+    return Path(__file__).resolve().parents[1] / "target/release/rustworld_zero"
+
+
+def default_world() -> Path:
+    return Path.home() / ".local/share/rustworld-zero/worlds/default"
+
+
+class Observatory(tk.Tk):
+    def __init__(self, bridge: CoreBridge):
+        super().__init__()
+        self.bridge = bridge
+        self.title("RustWorld Zero — Hugin observatorium")
+        self.geometry("1100x730")
+        self.minsize(760, 520)
+        self.auto = False
+        self.timer = None
+        self.last_snapshot = None
+        self.munin_baseline = None
+        self.status = tk.StringVar(value="Ingen Core-data lest ennå")
+        self._build()
+        self.protocol("WM_DELETE_WINDOW", self.close)
+        self.refresh()
+
+    def _build(self):
+        toolbar = ttk.Frame(self, padding=8)
+        toolbar.pack(fill="x")
+        for label, command in [
+            ("Opprett G3-verden", self.initialize),
+            ("Les / O", self.refresh),
+            ("Ett Core-steg", self.step),
+            ("Start", self.start),
+            ("Stopp", self.stop),
+            ("Verifiser journal", self.verify),
+            ("Mål / K", self.probe),
+            ("Munin: behold bilde", self.capture),
+        ]:
+            ttk.Button(toolbar, text=label, command=command).pack(side="left", padx=3)
+        ttk.Label(self, textvariable=self.status, padding=(10, 3)).pack(fill="x")
+        tabs = ttk.Notebook(self)
+        tabs.pack(fill="both", expand=True, padx=8, pady=6)
+        self.hugin = tk.Canvas(tabs, background="#121923", highlightthickness=0)
+        tabs.add(self.hugin, text="Hugin · projeksjon")
+        self.regions_text = tk.Text(tabs, wrap="word", font=("DejaVu Sans Mono", 11))
+        tabs.add(self.regions_text, text="Yggdrasil · regioner")
+        nodes_frame = ttk.Frame(tabs)
+        self.nodes = ttk.Treeview(
+            nodes_frame,
+            columns=("label", "region", "energy", "coherence", "trust", "senses"),
+            show="headings",
+        )
+        for key in self.nodes["columns"]:
+            self.nodes.heading(key, text=key)
+            self.nodes.column(key, width=130 if key in ("label", "region") else 85)
+        self.nodes.pack(fill="both", expand=True)
+        tabs.add(nodes_frame, text="Sefirot · nodeverdier")
+        self.munin_text = tk.Text(tabs, wrap="word", font=("DejaVu Sans Mono", 11))
+        tabs.add(self.munin_text, text="Munin · historisk sammenligning")
+        self.diagnostics = tk.Text(tabs, wrap="word", font=("DejaVu Sans Mono", 10))
+        tabs.add(self.diagnostics, text="Instrumenter / rå JSON")
+        ttk.Label(
+            self,
+            text="O = ny tilgang. K = eksplisitt probe. I = mulig vedvarende responsforskjell, IKKE bevist individuasjon. "
+                 "Core endres bare gjennom Core-kommandoer.",
+            padding=8, wraplength=1050,
+        ).pack(fill="x")
+
+    def _error(self, exc):
+        self.status.set("NEI: " + str(exc)[:250])
+
+    def initialize(self):
+        if not messagebox.askyesno(
+            "Ny verden", "Opprette en NY G3-journal? Eksisterende journaler blir aldri nullstilt."
+        ):
+            return
+        try:
+            self.bridge.initialize()
+            self.refresh()
+        except BridgeError as exc:
+            self._error(exc)
+
+    def refresh(self):
+        try:
+            snapshot = self.bridge.snapshot()
+        except BridgeError as exc:
+            self._error(exc)
+            return
+        self.last_snapshot = snapshot
+        self.status.set(
+            f"Core-verden: {self.bridge.world}  ·  policy={snapshot.get('policy_version')}  "
+            f"hendelser={snapshot.get('event_count')}  sykluser={snapshot.get('local_cycles')}  "
+            f"noder={len(snapshot['nodes'])}"
+        )
+        self._render(snapshot)
+
+    def _render(self, snapshot):
+        self.hugin.delete("all")
+        regions = [str(x).strip() for x in snapshot["regions"]]
+        width = max(self.hugin.winfo_width(), 920)
+        gap = width / max(len(regions), 1)
+        for i, region in enumerate(regions):
+            x = int((i + 0.5) * gap)
+            self.hugin.create_text(x, 36, text=region, fill="#d7e5ff", font=("Sans", 12, "bold"))
+            self.hugin.create_line(x, 65, x, 620, fill="#28364a", dash=(3, 6))
+        per_region = {}
+        for node in snapshot["nodes"]:
+            region = str(node.get("region", "")).strip()
+            idx = regions.index(region) if region in regions else 0
+            slot = per_region.get(idx, 0)
+            per_region[idx] = slot + 1
+            x = int((idx + 0.5) * gap)
+            y = 95 + (slot % 12) * 44
+            color = "#86baf8" if node.get("mature") else "#c8e3a4"
+            self.hugin.create_oval(x - 10, y - 10, x + 10, y + 10, fill=color, outline="")
+            self.hugin.create_text(x, y + 18, text=str(node.get("label", "?"))[:18], fill="#e3e8ee", font=("Sans", 9))
+        self._text(
+            self.regions_text,
+            "Yggdrasil: Core-regionenes rapporterte ressurser (ingen separat Yggdrasil-prosess).\n\n"
+            + "\n".join(
+                f"{name}: {snapshot.get('region_resources', [])[i] if i < len(snapshot.get('region_resources', [])) else 'ukjent'}"
+                for i, name in enumerate(regions)
+            ),
+        )
+        for item in self.nodes.get_children():
+            self.nodes.delete(item)
+        for node in snapshot["nodes"]:
+            self.nodes.insert("", "end", values=tuple(node.get(key, "") for key in self.nodes["columns"]))
+        self._text(
+            self.diagnostics,
+            "Dette er en skrivebeskyttet Core-projeksjon, ikke en kausal graf.\n\n"
+            + json.dumps(snapshot, indent=2, ensure_ascii=False),
+        )
+        if self.munin_baseline is not None:
+            before = self.munin_baseline
+            self._text(
+                self.munin_text,
+                "Munin: to observerte JSON-projeksjoner, IKKE en kontrafaktisk simulator.\n\n"
+                f"Før: hendelser={before.get('event_count')} noder={len(before.get('nodes', []))}\n"
+                f"Nå:  hendelser={snapshot.get('event_count')} noder={len(snapshot['nodes'])}\n"
+                f"Endret projeksjon: {before != snapshot}\n"
+                "Forskjell i rapporter beviser ikke ny fysisk individuasjon.\n",
+            )
+
+    @staticmethod
+    def _text(widget, value):
+        widget.delete("1.0", "end")
+        widget.insert("1.0", value)
+
+    def step(self):
+        try:
+            self.bridge.step(1)
+            self.refresh()
+        except BridgeError as exc:
+            self.stop()
+            self._error(exc)
+
+    def start(self):
+        if not self.auto:
+            self.auto = True
+            self.status.set("Startet: avgrensede enkeltsteg, ingen nettverkslytter")
+            self._tick()
+
+    def _tick(self):
+        if not self.auto:
+            return
+        self.step()
+        if self.auto:
+            self.timer = self.after(1200, self._tick)
+
+    def stop(self):
+        self.auto = False
+        if self.timer is not None:
+            self.after_cancel(self.timer)
+            self.timer = None
+
+    def verify(self):
+        try:
+            result = self.bridge.verify()
+            self.status.set(result.strip()[:500])
+        except BridgeError as exc:
+            self._error(exc)
+
+    def probe(self):
+        selected = self.nodes.selection()
+        if not selected:
+            self.status.set("Velg en node i Sefirot-fanen først")
+            return
+        target = str(self.nodes.item(selected[0], "values")[0])
+        if not messagebox.askyesno("Aktiv observasjon", f"Core-probe på {target}? Målingen kan endre Core."):
+            return
+        try:
+            self.bridge.probe(target, "gentle")
+            self.refresh()
+        except BridgeError as exc:
+            self._error(exc)
+
+    def capture(self):
+        if self.last_snapshot is None:
+            self.status.set("Ingen projeksjon å bevare")
+            return
+        self.munin_baseline = json.loads(json.dumps(self.last_snapshot))
+        self.status.set("Munin beholdt nåværende projeksjon i minnet; ikke journalendring")
+        self._render(self.last_snapshot)
+
+    def close(self):
+        self.stop()
+        self.destroy()
+
+
+def main():
+    parser = argparse.ArgumentParser(description="RustWorld Zero desktop observatory")
+    parser.add_argument("--core", type=Path, default=default_core())
+    parser.add_argument("--world", type=Path, default=default_world())
+    args = parser.parse_args()
+    try:
+        bridge = CoreBridge(args.core, args.world)
+    except BridgeError as exc:
+        parser.error(str(exc))
+    Observatory(bridge).mainloop()
+
+
+if __name__ == "__main__":
+    main()
