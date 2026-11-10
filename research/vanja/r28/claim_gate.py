@@ -36,9 +36,13 @@ def numeric(x):
 
 
 def validate_claim(c):
+    if not isinstance(c, dict):
+        return ["claim must be object"]
     errors = []
     for k in ("id", "kind", "state", "premises", "sources", "limitations"):
         if not c.get(k): errors.append(f"missing {k}")
+    if not isinstance(c.get("premises"), list): errors.append("premises must be list")
+    if not isinstance(c.get("limitations"), list): errors.append("limitations must be list")
     if c.get("kind") not in KINDS: errors.append("invalid kind")
     if c.get("state") not in STATES: errors.append("invalid state")
     if not isinstance(c.get("sources"), list) or not c.get("sources"):
@@ -47,7 +51,7 @@ def validate_claim(c):
         for i, s in enumerate(c["sources"]):
             if not isinstance(s, dict) or any(not s.get(k) for k in ("repo", "ref", "path", "blob_sha", "url", "read_scope")):
                 errors.append(f"source {i} missing provenance")
-            elif len(s["blob_sha"]) != 40 or any(z not in "0123456789abcdef" for z in s["blob_sha"]):
+            elif not isinstance(s["blob_sha"], str) or len(s["blob_sha"]) != 40 or any(z not in "0123456789abcdef" for z in s["blob_sha"]):
                 errors.append(f"source {i} invalid git blob SHA")
     if c.get("kind") in {"prospective-locked-prediction", "independent-replication"}:
         p = c.get("prediction")
@@ -84,10 +88,11 @@ def validate_claim(c):
 def validate_manifest(m):
     if not isinstance(m, dict) or not isinstance(m.get("claims"), list):
         return ["manifest requires claims list"]
-    ids = [c.get("id") for c in m["claims"]]
+    ids = [str(c.get("id")) if isinstance(c, dict) else "<invalid>" for c in m["claims"]]
     errors = ["duplicate claim IDs"] if len(ids) != len(set(ids)) else []
     for c in m["claims"]:
-        errors.extend(f"{c.get('id', '?')}: {e}" for e in validate_claim(c))
+        label = c.get("id", "?") if isinstance(c, dict) else "?"
+        errors.extend(f"{label}: {e}" for e in validate_claim(c))
     return errors
 
 
