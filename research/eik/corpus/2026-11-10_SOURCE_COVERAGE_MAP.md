@@ -13,7 +13,7 @@
 | Greg / Mac | Remote Desktop Commander | Begge enheter rapportert online, men read-only directory-list avvist med **månedlig kvote oppbrukt** | Ingen faktisk fil-/terminalinnsikt, ingen live forsøk; ikke forsøk å omgå eller gjenta kvoteblokkering |
 | Lokal replikasjon | Ikke utført | **0 nye matematikk-/Python-tester** | Historisk duplikatport ble prioritert; tidligere testrapporter er kilders egne, ikke reprodusert nå |
 
-**Telling:** 276 er målt etter at den nye audit-grenen ble opprettet, ikke en korrigering av Martins tidligere verifiserte 275. 24/276 = tree-metadata coverage, **ikke** corpus read coverage. Bare 27/276 grener har minst ett originaldokument hentet. **24/276** branch-head commit-tidspunkter er verifisert via GitHub, resten har kun navnedato-hint eller manglende dato. [Beriket inventar v1](2026-11-10_GTRCM_ENRICHED_COVERAGE_INVENTORY.json); v2 skal inkludere de seks nye tre-indeksbatchene og PDF-kildeporten. Ingen «all historikk lest»-påstand.
+**Telling:** 276 er målt etter at den nye audit-grenen ble opprettet, ikke en korrigering av Martins tidligere verifiserte 275. 24/276 = tree-metadata coverage, **ikke** corpus read coverage. Bare 27/276 grener har minst ett originaldokument hentet. **24/276** branch-head commit-tidspunkter er verifisert via GitHub, resten har kun navnedato-hint eller manglende dato. [Beriket inventar v2 — 96 grentrær, 34 GitHub-kildefiler, 13 PDF-sider](2026-11-10_GTRCM_ENRICHED_COVERAGE_INVENTORY_V2.json). Ingen «all historikk lest»-påstand.
 
 ## Ny kildekorrigering fra de eldste grenene
 
