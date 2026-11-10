@@ -1,0 +1,15 @@
+# Vanja R28c — verifisert kilde- og test-handoff
+**2026-11-10 · G1–G5 · source audit / implemented + tested-simulated metadata gate; no natural-physics GEN.**
+
+## Etterfølgende verifikasjon
+- Etter egen R28-gren ble opprettet, ga ny **fullt paginert** GitHub branchlist **100+100+87+0 = 287 unike grennavn og tip-SHA**. Dette korrigerer R28/R28b sine **286 før egen gren**; **0/287 komplette grenhistorier lest**. Innholdsdekning for denne sesjonen: 30 distinkte offentlige GTRCM-filinnhold fra 19 refs, noen delvis, og 3 trelister uten innholdslesning. Tidligere Eira private B203 og Greg/Mac forblir utilgjengelige.
+- [Theory RC0](r28/THEORY_RC0.md) er en strukturell, versjonert teorioversikt med ONT/DEF/REP/DER/NEG/OPEN og release-blokkere, **ikke** et bevis for ferdig naturfysikk.
+- [Claim manifest](r28/claims.json) inneholder **7** historiske/åpne, kildeankrede oppføringer R28-C16–C22. Ingen påstand er merket `tested-live`, `independent-replication` eller ny naturfysisk `GEN`.
+- Etter en eksplisitt fail-closed-korreksjon for feilformaterte manifest-objekter og blob-SHA-felt ble [`claim_gate.py`](r28/claim_gate.py) og [`test_claim_gate.py`](r28/test_claim_gate.py) kjørt lokalt med **17/17 PASS**. Deres faktiske Git blob SHA-er ble sammenlignet med `git hash-object` i lokal arbeidscontainer: henholdsvis `26bf37fb78318ea5a5a0eeefeda601ed1ed01c71` og `910fbe53f65558f3ecceff87aabfc575581931b9`; samsvar med GitHub read-back. Dette beviser kodebyteidentitet, ikke måledata.
+- **Hosted GitHub Actions:** [run 42903724975](https://github.com/martintommerstigen/GTRCM/actions/runs/42903724975), head `11cdc903413f62fdbe1898e1d54619f83caa9092`, **success**. Begge stegene `claim_gate.py claims.json` og `unittest discover` PASS. Dette er CI for metadata/kode, ikke fysisk test. Tidligere [run 42903613809](https://github.com/martintommerstigen/GTRCM/actions/runs/42903613809) PASS for samme 17-testers kode.
+- Én [asynkron kildebevart fagkommentar](https://github.com/martintommerstigen/Baton/issues/6#issuecomment-6779522996) sendt til ⌁ Kilde-retur/Rolf om Roger R39-prioritet, Vildes misvisende grennavn og Eldrids normaliseringsablasjon. Ingen bekreftet eksisterende-chat wake.
+
+## Neste direkte arbeid
+**G1/G4:** Finn eksakt commit/filsti til Vildes mikrogenerator; grennavnet alene er ikke bevis. Les Eldrids gamle JAX-original med faktisk `max(abs(phi))+EPS` og kontroller normaliseringsablasjon med bevarte seeds før påstander om generert persistens. **G2:** Utform fysisk matchet RustWorld O/K/I-prøve som bygger på Roger R39/Kime R117, ikke dupliserer dem. **G3:** R16/R17 fri rate må brytes av en fysisk generert kalibrerings-/selektorrelasjon før numerisk naturholdout. **G5:** Fortsett historisk claim-ledger med ulesne grener; RC0 er ikke full teori.
+
+**Status:** `tested-simulated` for offline forskningsgate; `blocked` for G3 fysisk numerisk GEN og Greg/Mac; `research` for G1/G2/G4/G5. Ingen private kilder eller hemmeligheter publisert. `CORE.md`, `main`, Baton prosjektkart og `PAUSE_UI_WRITES` urørt.
