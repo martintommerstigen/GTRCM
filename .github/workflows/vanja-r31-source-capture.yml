@@ -1,0 +1,24 @@
+name: Vanja R31 source-capture alias audit
+on:
+  push:
+    branches:
+      - research/vanja-r31-capture-alias-truls-2026-11-11
+  pull_request:
+    paths:
+      - research/vanja/r31/**
+      - .github/workflows/vanja-r31-source-capture.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  exact-rational-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Exact selected-model negative controls
+        run: python3 -m unittest discover -s research/vanja/r31 -p 'test_*.py' -v
