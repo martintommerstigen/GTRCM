@@ -1,0 +1,60 @@
+# RustWorld Zero — Linux desktop observatory (Eik integration)
+
+**Status:** source implementation, not installed on Greg. **Branch:** integration/eik-rustworld-zero-desktop-2026-11-10. **Scope:** GTRCM G2/G4 source gate; RustWorld R1/R2/R3 prototype integration. This is a desktop front end for the pre-existing RustWorld Zero Core, not a new physical law or a rewrite of archived RustWorld.
+
+## Original sources and prior art
+
+- [RustWorld archived family](https://github.com/martintommerstigen/GTRCM/blob/RustWorld/OVERSIKT.md) — 45 Cargo manifests, historical Hugin/Yggdrasil/Sefirot/Munin variants; these are not one buildable integrated app.
+- [Neo's RustWorld Zero](https://github.com/martintommerstigen/GTRCM/blob/architecture/rustworld-zero-2026-11-02/rustworld_zero/README.md) — executable Core, G3 journal, bounded CLI and read-only JSON observer.
+- [Rolf O/K/I](https://github.com/martintommerstigen/GTRCM/blob/research/rolf-operative-memory-rustworld-2026-11-10/research/rolf/2026-11-10_OPERATIVE_MEMORY_OBSERVATION_RUSTWORLD.md) — access O, channel K and operative individuation I must not be conflated.
+- [Kaja dynamic observability](https://github.com/martintommerstigen/GTRCM/blob/kaja/gtrcm-proof-roadmap-2026-10-19/research/2026-10-19-kaja-dynamic-observability.md), [Eik source/ID audit](https://github.com/martintommerstigen/GTRCM/blob/research/eik-kilde-retur-rolf-provenance-2026-11-10/research/eik/corpus/2026-11-10_G2_G4_ROLF_HANDOFF_AND_RUSTWORLD_ID_NEG.md) — older constraints; no novelty claim.
+- [Baton desktop prototype](https://github.com/martintommerstigen/Baton/blob/feature/b1-b5-launcher-dirfd-2026-11-10/desktop/README.md) — separate communication client, not a RustWorld Core UI. Do not overwrite its files or relax PAUSE_UI_WRITES.
+- [C01–C06 claim ledger](https://github.com/martintommerstigen/GTRCM/blob/audit/cross-branch-claim-ledger-2026-11-10/research/audit/2026-11-10_CROSS_BRANCH_CLAIM_LEDGER.md).
+
+On 10 Nov 2026, paginated GitHub branch metadata yielded **285 branch names/heads** (100+100+85+0); this is not 285 branches of content read. For this integration, original contents read: RustWorld README/OVERSIKT, RustWorld Zero README/Cargo.toml/main.rs/world.rs/ARCHITECTURE.md, Rolf O/K/I and self-access, Eik bootstrap/prior audit, Baton project map/forum and desktop README, C01–C06. Complete branch histories read: **0/285**. Greg and Mac showed online but Desktop Commander refused execution because the monthly usage limit was reached. No Greg files, Rust toolchain, or desktop GUI were actually tested through that connection. A separate RustWorld repository was not accessible; the source is in GTRCM branches.
+
+## Build on Greg (after authorized access resumes)
+
+Requirements: Kubuntu, Rust/Cargo, Python 3 with Tkinter. No pip packages.
+
+~~~sh
+git fetch origin integration/eik-rustworld-zero-desktop-2026-11-10
+git switch integration/eik-rustworld-zero-desktop-2026-11-10
+cargo test --offline --manifest-path rustworld_zero/Cargo.toml
+cargo build --release --offline --manifest-path rustworld_zero/Cargo.toml
+python3 -m unittest discover -s rustworld_zero/desktop -p 'test_*.py' -v
+python3 -m tkinter
+python3 rustworld_zero/desktop/install.py --core "$PWD/rustworld_zero/target/release/rustworld_zero"
+~~~
+
+The installer writes **only** user-scoped icon and desktop-entry files; when an existing Desktop/Skrivebord directory exists, it also creates a double-clickable shortcut there. It never overwrites an unrelated file. It does not create or reset a world, start a listener or touch the Core journal. The app menu entry is named **RustWorld Zero**.
+
+Manual launch without installation:
+
+~~~sh
+python3 rustworld_zero/desktop/app.py --core "$PWD/rustworld_zero/target/release/rustworld_zero"
+~~~
+
+The **Opprett G3-verden** button initializes only a previously nonexistent journal under the user's home. **Les/O** calls Core JSON without mutation; **Ett Core-steg** and **Start** call one bounded Core step at a time, not a background server. **Stopp** cancels the next scheduled step; it cannot interrupt an already executing Core step. **Verifiser journal** runs Core's replay verifier. **Mål/K** requires selecting a node and confirming an explicitly backacting Core probe. Closing the UI cancels future ticks. Existing worlds are never silently reset, repaired or migrated.
+
+## Vertical data flow and gaps
+
+1. **Core**: RustWorld Zero's existing G3 journal and Core CLI. All mutations are CLI requests to Core, never edits to its files by Python.
+2. **Hugin**: Tk Canvas projects region/node JSON; circles are **not** asserted causal links.
+3. **Yggdrasil**: region-resource projection from the same Core JSON, **not** a separately running Yggdrasil implementation.
+4. **Sefirot**: node energy/coherence/trust/senses projection, **not** an independent cognition process.
+5. **Munin**: compare two in-memory JSON snapshots, **not** a counterfactual simulator.
+6. **Instruments**: raw JSON, replay verification, and explicit O/K controls. The UI does not claim that O implies K or that K implies I.
+7. **525**: not connected; archived 525 newline JSON/localhost interface is incompatible with later HMAC-bound RustWorld Zero Skin. A versioned, authenticated adapter remains open.
+
+The bridge accepts only a fixed Core action allowlist, absolute local paths, home-scoped world storage, bounded step count and probe labels, rejects known symlink path components, and invokes subprocess without a shell. It is **not** an OS sandbox or a protection against a malicious same-UID process or concurrent path swaps. Do not expose it over a network. Never use production secrets in this prototype.
+
+## Reproducible acceptance criteria
+
+- **Offline bridge tests**: verify read-only JSON does not mutate the fake Core, journal reset is refused, step/probe validation and symlink negatives.
+- **Rust Core tests**: cargo test offline on the exact branch, then release build.
+- **CLI smoke**: new temporary world → init-v3 → step → json → verify, without network.
+- **Greg-live GUI** (not yet done): double-click launcher, initialize a new world, observe nonempty nodes, step and verify journal, stop and close, relaunch same world, verify unchanged replay head after read-only actions, and confirm no process/listener remains.
+- **O/K/I negative**: changing JSON projection alone is O, a deliberate Core probe is K; a new I requires a separately preregistered future-response control. No such I evidence is claimed here.
+
+Do not mark RustWorld installed or R1/R2/R3 done until the actual Greg GUI acceptance is logged with build SHA and independent observations. No GTRCM main/Core, Baton register or historical source branch was changed.
