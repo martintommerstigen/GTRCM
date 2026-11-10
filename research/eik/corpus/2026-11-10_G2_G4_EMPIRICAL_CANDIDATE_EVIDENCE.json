@@ -123,7 +123,15 @@
       "independent_nature_data": false,
       "control_model": "Linear calibration on first 815 of same 1630 scan; remaining 815 internal holdout, detector streams shared",
       "falsifier": "Reproduced data failing published checksum/815-half fit metrics",
-      "limitation": "Public data already available in Oct 2025; not gravity-phase prediction or independent blind test"
+      "limitation": "Public data already available in Oct 2025; not gravity-phase prediction or independent blind test",
+      "independent_replication_attempt": {
+        "status": "blocked",
+        "source_url": "https://zenodo.org/records/17449096",
+        "verified_public_archive_md5": "de79fa7822ba8e7cffb10bba8c543d1e",
+        "download_attempt": "container.download failed; web fetch 22MB size cap; container curl DNS resolution failed",
+        "raw_bytes_received": 0,
+        "code_run": false
+      }
     },
     {
       "id": "EK-G4-005",
