@@ -8,7 +8,6 @@ import tempfile
 import unittest
 
 sys.path.insert(0, str(Path(__file__).parent))
-from app import Observatory
 from core_bridge import CoreBridge
 from test_desktop import FAKE_CORE
 
@@ -16,6 +15,7 @@ from test_desktop import FAKE_CORE
 @unittest.skipUnless(os.environ.get("DISPLAY"), "GUI display unavailable")
 class GuiSmoke(unittest.TestCase):
     def test_core_to_hugin_to_munin_start_stop(self):
+        from app import Observatory
         with tempfile.TemporaryDirectory(dir=str(Path.home())) as root:
             home = Path(root)
             core = home / "fake_core"
