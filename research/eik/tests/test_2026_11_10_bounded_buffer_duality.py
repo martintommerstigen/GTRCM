@@ -206,5 +206,27 @@ class BoundedBufferDuality(unittest.TestCase):
         self.assertEqual(observed_tv,F(3,32))
 
 
+    def test_sharp_equal_loss_budget_for_observed_transient(self):
+        ys=tuple(product((0,1), repeat=2))
+        a={y:schedule_prob((A,AUDIT),y) for y in ys}
+        b={y:schedule_prob((B,AUDIT),y) for y in ys}
+        for eps in (F(0),F(1,32),F(1,16),F(1,8),F(3,16)):
+            ra=dict(a); rb=dict(b)
+            ra[(0,0)]-=eps
+            rb[(0,1)]-=eps
+            # The only missing report is y2; its y1=0 is still recorded.
+            self.assertEqual(sum(a[y]-ra[y] for y in ys),eps)
+            self.assertEqual(sum(b[y]-rb[y] for y in ys),eps)
+            tv_retained=sum(abs(ra[y]-rb[y]) for y in ys)/2
+            self.assertEqual(tv_retained,F(3,16)-eps)
+        # Beyond the threshold, further equal losses can leave complete alias.
+        ra={y:min(a[y],b[y]) for y in ys}
+        rb=dict(ra)
+        ra[(1,0)]-=F(1,16)
+        rb[(1,0)]-=F(1,16)
+        self.assertEqual(ra,rb)
+        self.assertEqual(1-sum(ra.values()),F(1,4))
+
+
 if __name__ == '__main__':
     unittest.main()
