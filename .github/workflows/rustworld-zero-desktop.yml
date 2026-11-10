@@ -38,6 +38,18 @@ jobs:
         run: cargo test --offline --manifest-path rustworld_zero/Cargo.toml
       - name: Rust Core release build
         run: cargo build --release --offline --manifest-path rustworld_zero/Cargo.toml
+      - name: Real per-user launcher installation smoke
+        shell: bash
+        run: |
+          set -euo pipefail
+          FAKE_HOME="$RUNNER_TEMP/rw0-launcher-home"
+          mkdir -p "$FAKE_HOME/Desktop"
+          python3 rustworld_zero/desktop/install.py --core "$PWD/rustworld_zero/target/release/rustworld_zero" --home "$FAKE_HOME"
+          test -s "$FAKE_HOME/.local/share/applications/rustworld-zero.desktop"
+          test -s "$FAKE_HOME/.local/share/icons/hicolor/scalable/apps/rustworld-zero.svg"
+          test -s "$FAKE_HOME/Desktop/RustWorld Zero.desktop"
+          grep -q '^Exec=' "$FAKE_HOME/.local/share/applications/rustworld-zero.desktop"
+          echo 'PASS installed isolated per-user launcher and icon'
       - name: Real Core CLI smoke (new disposable world)
         shell: bash
         run: |
