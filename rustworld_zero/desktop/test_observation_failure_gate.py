@@ -12,8 +12,26 @@ import sys
 import unittest
 
 sys.path.insert(0, str(Path(__file__).parent))
-from app import Observatory
+import ast
 from core_bridge import BridgeError
+
+# The first offline CI phase intentionally lacks tkinter. Compile the actual
+# Observatory control methods from their source AST, without importing Tk.
+# Separate Xvfb smoke tests cover the real Tk class and Rust Core UI path.
+source = ast.parse((Path(__file__).parent / "app.py").read_text(encoding="utf-8"))
+class_node = next(node for node in source.body if isinstance(node, ast.ClassDef) and node.name == "Observatory")
+methods = {"refresh", "step", "start", "_tick", "stop"}
+selected = [node for node in class_node.body if isinstance(node, ast.FunctionDef) and node.name in methods]
+assert {node.name for node in selected} == methods
+namespace = {"BridgeError": BridgeError}
+exec(compile(ast.fix_missing_locations(ast.Module(body=selected, type_ignores=[])), str(Path(__file__).parent / "app.py"), "exec"), namespace)
+
+class Observatory:
+    refresh = namespace["refresh"]
+    step = namespace["step"]
+    start = namespace["start"]
+    _tick = namespace["_tick"]
+    stop = namespace["stop"]
 
 
 class Status:
