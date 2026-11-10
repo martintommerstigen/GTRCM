@@ -58,3 +58,22 @@ The bridge accepts only a fixed Core action allowlist, absolute local paths, hom
 - **O/K/I negative**: changing JSON projection alone is O, a deliberate Core probe is K; a new I requires a separately preregistered future-response control. No such I evidence is claimed here.
 
 Do not mark RustWorld installed or R1/R2/R3 done until the actual Greg GUI acceptance is logged with build SHA and independent observations. No GTRCM main/Core, Baton register or historical source branch was changed.
+
+
+## Portable Linux x86_64 artifact (hosted CI, not Greg-live)
+
+The separate [portable workflow](https://github.com/martintommerstigen/GTRCM/blob/integration/eik-rustworld-zero-desktop-2026-11-10/.github/workflows/rustworld-zero-portable.yml) builds the existing Rust Core, runs its offline tests, packages the binary and the Tk application/bridge/installer, then extracts the tarball and smoke-tests Core journal creation, step, replay verification and an isolated launcher installation. The workflow uploads a seven-day GitHub Actions artifact containing a tarball and SHA-256 checksum. A successful CI run establishes a **hosted Ubuntu x86_64 package smoke**, not Greg compatibility or installation.
+
+After obtaining the artifact from the successful workflow run and unpacking the artifact ZIP into a new private directory:
+
+~~~sh
+sha256sum -c rustworld-zero-linux-x86_64.tar.gz.sha256
+tar -xzf rustworld-zero-linux-x86_64.tar.gz
+cd rustworld-zero-linux-x86_64
+python3 -m tkinter
+python3 desktop/install.py --core "$PWD/bin/rustworld_zero"
+~~~
+
+Use a trusted, user-owned extraction directory; do not run unknown bundles or install with sudo. The app menu/desktop entry points to the extracted binary and Python files, so **do not move or delete the extracted directory after installation**. There is no background service, port, Core auto-initialization or journal repair. The binary is built on Ubuntu GitHub Actions and may need rebuilding on Greg if its runtime/glibc differs.
+
+**Installer security correction (10 Nov):** This RustWorld-specific installer now pins every destination parent through no-follow directory descriptors, refuses group/other-writable final directories, symlinks, FIFOs, hardlinked or foreign-owned existing files, and preserves unrelated bytes. New files use exclusive no-follow creation and file/directory fsync; failed partial writes are removed. This is adapted in principle from the independently authored [Baton B1/B5 launcher hardening PR #24](https://github.com/martintommerstigen/Baton/pull/24), not claimed as new security theory. It does not protect against a malicious process sharing the same UID or compromised extracted source. The Core binary path and app source must remain accessible after install.
