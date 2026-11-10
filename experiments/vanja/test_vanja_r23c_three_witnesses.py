@@ -53,7 +53,6 @@ def reconstruct_p(d):
     # Positive contrasts (s_i-f_i>0) make sign(t)=sign(1-2p).
     return (O-root)/2 if t>0 else (O+root)/2
 
-
 class R23cTests(unittest.TestCase):
     def setUp(self):
         self.low=product_bernoulli((F0,)*3)
@@ -90,6 +89,5 @@ class R23cTests(unittest.TestCase):
         q0=mix(F(1,190),self.low,self.high)
         q1=mix(F(2,19),self.low,self.high)
         for i in range(3):self.assertGreater(expectation(q1,(i,)),expectation(q0,(i,)))
-
 
 if __name__=='__main__': unittest.main(verbosity=2)
