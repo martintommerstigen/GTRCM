@@ -38,6 +38,14 @@ jobs:
         run: cargo test --offline --manifest-path rustworld_zero/Cargo.toml
       - name: Rust Core release build
         run: cargo build --release --offline --manifest-path rustworld_zero/Cargo.toml
+      - name: Real Core to Tk end-to-end smoke under Xvfb
+        shell: bash
+        run: |
+          if command -v xvfb-run >/dev/null && python3 -c 'import tkinter' >/dev/null 2>&1; then
+            RUSTWORLD_BIN="$PWD/rustworld_zero/target/release/rustworld_zero" xvfb-run -a python3 -m unittest discover -s rustworld_zero/desktop -p 'test_real_core_gui.py' -v
+          else
+            echo 'SKIP: Tk or Xvfb unavailable (not a real GUI PASS)'
+          fi
       - name: Real per-user launcher installation smoke
         shell: bash
         run: |
