@@ -45,6 +45,7 @@ class InventoryTests(unittest.TestCase):
                 {"branch":"b","commit":"2","complete":True,"files":[{"path":"experiments/a/clock_rate.py","blob_sha":"same"}]},
             ]
             manifest.write_text("\n".join(map(json.dumps,entries))+"\n")
+            (d/"branches.json").write_text(json.dumps([{"name":"a","commit":{"sha":"1"}},{"name":"b","commit":{"sha":"2"}}]))
             subprocess.run([sys.executable,str(HERE/"audit_duplicate_candidates.py"),str(manifest),"--out",str(d)],check=True,capture_output=True)
             groups=json.loads((d/"identical_blobs.json").read_text())
             self.assertEqual(len(groups),1)
