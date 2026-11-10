@@ -1,0 +1,153 @@
+{
+  "schema": "gtrcm-r28-evidence-gate-v1",
+  "date_utc": "2026-11-10",
+  "note": "Metadata indexing only; validator cannot prove source truth or natural physics.",
+  "claims": [
+    {
+      "id": "R28-C16-KAJA-THING",
+      "kind": "historical-math",
+      "state": "research",
+      "premises": [
+        "four chosen Boolean states",
+        "given observation and transition maps",
+        "15 partitions"
+      ],
+      "sources": [
+        {
+          "repo": "martintommerstigen/GTRCM",
+          "ref": "kaja/hva-er-ting-2026-10-18",
+          "path": "research/kaja_hva_er_ting/README.md",
+          "blob_sha": "a4f570bf7bc5aedad920a40c3a6b3fb33f410030",
+          "url": "https://github.com/martintommerstigen/GTRCM/blob/kaja/hva-er-ting-2026-10-18/research/kaja_hva_er_ting/README.md",
+          "read_scope": "original-content"
+        },
+        {
+          "repo": "martintommerstigen/GTRCM",
+          "ref": "kaja/hva-er-ting-2026-10-18",
+          "path": "research/kaja_hva_er_ting/ting_operative_prover.py",
+          "blob_sha": "ff7262cf17565d77e3b867c71e55d78bd90288d0",
+          "url": "https://github.com/martintommerstigen/GTRCM/blob/kaja/hva-er-ting-2026-10-18/research/kaja_hva_er_ting/ting_operative_prover.py",
+          "read_scope": "original-code-not-rerun"
+        }
+      ],
+      "limitations": [
+        "64/96/96 is author-reported; not rerun R28",
+        "no primitive-free individuation"
+      ]
+    },
+    {
+      "id": "R28-C17-KIME-HIDDEN-BOUNDARY",
+      "kind": "simulated-model",
+      "state": "research",
+      "premises": [
+        "five Boolean coordinates",
+        "chosen bijective F0/F1",
+        "restricted O and probes"
+      ],
+      "sources": [
+        {
+          "repo": "martintommerstigen/GTRCM",
+          "ref": "research/kime-r2-operative-access-2026-11-04",
+          "path": "research/kime/2026-11-06_KIME_R116_R117_SELVDANNENDE_CORE_GRENSER_NO_GO.md",
+          "blob_sha": "bdf8adde7e41acd74cf559b75be731819be8fbfb",
+          "url": "https://github.com/martintommerstigen/GTRCM/blob/research/kime-r2-operative-access-2026-11-04/research/kime/2026-11-06_KIME_R116_R117_SELVDANNENDE_CORE_GRENSER_NO_GO.md",
+          "read_scope": "original-report-not-rerun"
+        }
+      ],
+      "limitations": [
+        "O histories cannot identify SCC in selected model",
+        "historical tests not rerun",
+        "not a phenomenality test"
+      ]
+    },
+    {
+      "id": "R28-C18-EGIL-SENSOR-CHOICE",
+      "kind": "preregistered-instrument",
+      "state": "research",
+      "premises": [
+        "precommitted parity rule",
+        "physical GPU temperature via authorized tool",
+        "sensor read after protocol"
+      ],
+      "sources": [
+        {
+          "repo": "martintommerstigen/GTRCM",
+          "ref": "research/egil-r14-empirisk-selvgrense-2026-11-04",
+          "path": "research/egil/2026-11-04_R14A_FORHAANDSREGISTRERT_SELVPROVE.md",
+          "blob_sha": "24f9ad0155fa7b8dc349109c41f445e4939a7e72",
+          "url": "https://github.com/martintommerstigen/GTRCM/blob/research/egil-r14-empirisk-selvgrense-2026-11-04/research/egil/2026-11-04_R14A_FORHAANDSREGISTRERT_SELVPROVE.md",
+          "read_scope": "original-content"
+        },
+        {
+          "repo": "martintommerstigen/GTRCM",
+          "ref": "research/egil-r14-empirisk-selvgrense-2026-11-04",
+          "path": "research/egil/2026-11-04_R14B_FAKTISK_INPUT_OG_NOE_FOR_NOE.md",
+          "blob_sha": "4e13cc2ae5197437e82c49f3d853e87eda9b2ddd",
+          "url": "https://github.com/martintommerstigen/GTRCM/blob/research/egil-r14-empirisk-selvgrense-2026-11-04/research/egil/2026-11-04_R14B_FAKTISK_INPUT_OG_NOE_FOR_NOE.md",
+          "read_scope": "original-report-not-live-reproduced"
+        }
+      ],
+      "limitations": [
+        "historical reported sensor 22 C, not measured R28",
+        "not model location or fundamental law"
+      ]
+    },
+    {
+      "id": "R28-C19-OKI-INTERVENTION",
+      "kind": "blocked",
+      "state": "planned",
+      "premises": [
+        "matched physical baseline",
+        "read-only O vs authorized K",
+        "I as durable held-out response after washout"
+      ],
+      "sources": [
+        {
+          "repo": "martintommerstigen/GTRCM",
+          "ref": "research/rolf-operative-memory-rustworld-2026-11-10",
+          "path": "research/rolf/2026-11-10_OPERATIVE_MEMORY_OBSERVATION_RUSTWORLD.md",
+          "blob_sha": "401799e7ee4f614dbbe552a06f29e6189a005309",
+          "url": "https://github.com/martintommerstigen/GTRCM/blob/research/rolf-operative-memory-rustworld-2026-11-10/research/rolf/2026-11-10_OPERATIVE_MEMORY_OBSERVATION_RUSTWORLD.md",
+          "read_scope": "original-content"
+        },
+        {
+          "repo": "martintommerstigen/GTRCM",
+          "ref": "research/andreas-g30-dependency-identifiability-interventions-2026-11-04",
+          "path": "research/gaia/2026-11-04_ANDREAS_G30_DEPENDENCY_IDENTIFIABILITY_INTERVENTIONS.md",
+          "blob_sha": "8f481fdd9de335acfc3cd2b2460711b1667eca0a",
+          "url": "https://github.com/martintommerstigen/GTRCM/blob/research/andreas-g30-dependency-identifiability-interventions-2026-11-04/research/gaia/2026-11-04_ANDREAS_G30_DEPENDENCY_IDENTIFIABILITY_INTERVENTIONS.md",
+          "read_scope": "original-content"
+        }
+      ],
+      "limitations": [
+        "not run",
+        "needs baseline/sham and independent source",
+        "no phenomenality or new law inference"
+      ]
+    },
+    {
+      "id": "R28-C20-G3-NUMERICAL-LOCK",
+      "kind": "blocked",
+      "state": "blocked",
+      "premises": [
+        "P0/P1a",
+        "R16/R17 rate-scale nonuniqueness"
+      ],
+      "sources": [
+        {
+          "repo": "martintommerstigen/GTRCM",
+          "ref": "research/knut-r17-rate-scale-no-go-2026-11-06",
+          "path": "research/knut/2026-11-06_KNUT_R17_RATE_SCALE_NO_GO_OG_FERDIG_FORM.md",
+          "blob_sha": "5533833ceea86381520a0a13318c3c3b880c2586",
+          "url": "https://github.com/martintommerstigen/GTRCM/blob/research/knut-r17-rate-scale-no-go-2026-11-06/research/knut/2026-11-06_KNUT_R17_RATE_SCALE_NO_GO_OG_FERDIG_FORM.md",
+          "read_scope": "original-content"
+        }
+      ],
+      "limitations": [
+        "no derived calibrated rate or distinct numeric rival",
+        "future independent holdout unopened",
+        "missing physically calibrated contact/selector"
+      ]
+    }
+  ]
+}
