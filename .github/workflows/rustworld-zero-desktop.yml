@@ -19,6 +19,14 @@ jobs:
       - uses: actions/checkout@v4
       - name: Python bridge and installer tests
         run: python3 -m unittest discover -s rustworld_zero/desktop -p 'test_*.py' -v
+      - name: Real Tk smoke when virtual display is available
+        shell: bash
+        run: |
+          if command -v xvfb-run >/dev/null && python3 -c 'import tkinter' >/dev/null 2>&1; then
+            xvfb-run -a python3 -m unittest discover -s rustworld_zero/desktop -p 'test_gui_smoke.py' -v
+          else
+            echo 'SKIP: Tk or Xvfb unavailable on runner (not a GUI PASS)'
+          fi
       - name: Python syntax
         run: python3 -m py_compile rustworld_zero/desktop/*.py
       - name: Rust Core tests (no external dependencies)
