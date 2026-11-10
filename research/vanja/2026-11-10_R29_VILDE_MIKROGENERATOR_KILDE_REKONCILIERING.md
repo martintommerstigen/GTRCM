@@ -46,4 +46,9 @@ Kildebroer: [Kaja 19.10](https://github.com/martintommerstigen/GTRCM/blob/kaja/g
 3. Gjør Eldrids normaliseringsablasjon på byte-pinnet opprinnelig JAX-kode, ikke på den separate Rust-feltfilen (disse er ulike modeller). Logg seed, hardware og råfelt før påstand om persistens.
 4. Koordiner med Eik/Rolf via Baton issue #6 med eksakt kilde-/testlenke. Ingen påstand om live samtalevekking.
 
-**Evidens:** `tested-simulated` for tre gjenkjørte originale Python-filer; `source-verified` for SHA/proveniens; `blocked` for ZIP-rådata, Greg/Mac og prospektiv naturfysikk. Ikke-NEI er ikke JA.
+## 6. R29b — faktisk uavhengig metadata-CI og maskintilgang
+Etter kilde-reproduksjonen ble `research/vanja/r28/claims.json` i **egen R29-gren** utvidet fra 7 til 10 oppføringer (R29-C23–C25) uten endring i validator/testkode. [Draft PR #82](https://github.com/martintommerstigen/GTRCM/pull/82) går mot R28-grenen, **ikke main**. [GitHub Actions 42906601332](https://github.com/martintommerstigen/GTRCM/actions/runs/42906601332), commit `dc5401216d629d6619fd128e7c4699c1aa2bcf96`, **SUCCESS**. Leste faktisk jobb-logg: `PASS offline schema/provenance gate for 10 claims`; `Ran 17 tests in 0.001s`; `OK`. Dette er CI for påstandsmetadata, ikke en kjøring av Vildes originale tre Python-filer i CI og ikke naturfysikk.
+
+Fersk Desktop Commander-kontostatus ble kontrollert read-only: `remote_calls_left_pct = 0`. Ingen Greg-/Mac-fil- eller terminalkall ble derfor utført, ingen kvoteomgåelse. En tidligere samtale omtaler `/mnt/data/vilde_microgenerator_20261024.zip` som samtaleartefakt, men den **eksisterer ikke i denne kjøringens monterte arbeidscontainer**; den historiske sandbox-stien er ikke en gyldig nåværende filhenvisning.
+
+**Evidens:** `tested-simulated` for tre gjenkjørte originale Python-filer; `source-verified` for SHA/proveniens; `tested-simulated` for CI-metadata-gate (10 oppføringer, 17 tester); `blocked` for ZIP-rådata, Greg/Mac og prospektiv naturfysikk. Ikke-NEI er ikke JA.
