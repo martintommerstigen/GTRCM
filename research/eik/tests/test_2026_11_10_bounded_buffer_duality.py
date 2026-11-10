@@ -176,5 +176,35 @@ class BoundedBufferDuality(unittest.TestCase):
             self.assertEqual(b-a, q*(1-p)/2)
 
 
+    def test_selective_second_readout_loss_erases_transient(self):
+        # First report y1 is always retained. Only y2 may be lost.
+        ys = tuple(product((0,1), repeat=2))
+        a = {y:schedule_prob((A,AUDIT),y) for y in ys}
+        b = {y:schedule_prob((B,AUDIT),y) for y in ys}
+        keep = {y:min(a[y],b[y]) for y in ys}
+        self.assertEqual(sum(keep.values()), F(13,16))
+        self.assertEqual(sum(a.values())-sum(keep.values()), F(3,16))
+        self.assertEqual(sum(b.values())-sum(keep.values()), F(3,16))
+        for y in ys:
+            self.assertLessEqual(keep[y],a[y])
+            self.assertLessEqual(keep[y],b[y])
+        # Missing y2 flags conditional on the visible y1 also agree.
+        for y1 in (0,1):
+            miss_a=sum(a[y]-keep[y] for y in ys if y[0]==y1)
+            miss_b=sum(b[y]-keep[y] for y in ys if y[0]==y1)
+            self.assertEqual(miss_a,miss_b)
+        self.assertEqual(sum(a[y]-keep[y] for y in ys if y[0]==0),F(3,16))
+
+    def test_outcome_independent_retention_preserves_a_scaled_split(self):
+        ys=tuple(product((0,1), repeat=2))
+        a={y:schedule_prob((A,AUDIT),y) for y in ys}
+        b={y:schedule_prob((B,AUDIT),y) for y in ys}
+        tv=sum(abs(a[y]-b[y]) for y in ys)/2
+        self.assertEqual(tv,F(3,16))
+        retain=F(1,2)
+        observed_tv=sum(abs(retain*a[y]-retain*b[y]) for y in ys)/2
+        self.assertEqual(observed_tv,F(3,32))
+
+
 if __name__ == '__main__':
     unittest.main()
