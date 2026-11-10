@@ -10,6 +10,7 @@ from pathlib import Path
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).parent))
 from core_bridge import CoreBridge
@@ -47,6 +48,51 @@ class RealCoreGuiSmoke(unittest.TestCase):
                 ui.close()
             self.assertIn("PASS", bridge.verify())
 
+
+
+    def test_gui_o_is_read_only_k_is_core_mutation_cancel_is_neither(self):
+        """O/K negative control: real GUI actions, real Rust Core, disposable G3 journal.
+
+        The probe has a known Core energy cost. This is not evidence of I.
+        """
+        from app import Observatory
+
+        binary = Path(os.environ["RUSTWORLD_BIN"])
+        with tempfile.TemporaryDirectory(dir=str(Path.home())) as root:
+            bridge = CoreBridge(binary, Path(root) / "oki-g3-world")
+            bridge.initialize()
+            before = bridge.snapshot()
+            initial_verify = bridge.verify()
+            ui = Observatory(bridge)
+            ui.withdraw()
+            try:
+                ui.update_idletasks()
+                ui.refresh()
+                ui.verify()
+                ui.capture()
+                self.assertEqual(bridge.snapshot(), before)
+                self.assertEqual(bridge.verify(), initial_verify)
+                selected = ui.nodes.get_children()[0]
+                target = str(ui.nodes.item(selected, "values")[0])
+                ui.nodes.selection_set(selected)
+                with patch("app.messagebox.askyesno", return_value=False):
+                    ui.probe()
+                self.assertEqual(bridge.verify(), initial_verify)
+                self.assertEqual(bridge.snapshot(), before)
+                with patch("app.messagebox.askyesno", return_value=True):
+                    ui.probe()
+                after = bridge.snapshot()
+                self.assertEqual(after["event_count"], before["event_count"] + 1)
+                self.assertEqual(after["probes"], before["probes"] + 1)
+                self.assertEqual(after["local_cycles"], before["local_cycles"])
+                self.assertEqual(after["dissipated_energy"], before["dissipated_energy"] + 1)
+                old_energy = next(x["energy"] for x in before["nodes"] if x["label"] == target)
+                new_energy = next(x["energy"] for x in after["nodes"] if x["label"] == target)
+                self.assertEqual(new_energy, old_energy - 1)
+                self.assertNotEqual(bridge.verify(), initial_verify)
+                self.assertIn("PASS", bridge.verify())
+            finally:
+                ui.close()
 
 if __name__ == "__main__":
     unittest.main()
