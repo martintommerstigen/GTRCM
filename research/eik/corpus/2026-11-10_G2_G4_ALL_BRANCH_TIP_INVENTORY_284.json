@@ -26,22 +26,22 @@
     {
       "name": "audit/ronja-b5-research-job-provenance-2026-11-10",
       "head_sha": "765dd72cede534584379391791d4a95df42bea4f",
-      "head_commit_utc": null
+      "head_commit_utc": "2026-11-10T18:48:44Z"
     },
     {
       "name": "research/eik-kilde-retur-r25-priority-2026-11-10",
       "head_sha": "48350d1a10ba574ed9be3f27971b3051feee5d4b",
-      "head_commit_utc": null
+      "head_commit_utc": "2026-11-10T18:13:42Z"
     },
     {
       "name": "research/eik-kilde-retur-rolf-provenance-2026-11-10",
       "head_sha": "48350d1a10ba574ed9be3f27971b3051feee5d4b",
-      "head_commit_utc": null
+      "head_commit_utc": "2026-11-10T18:13:42Z"
     },
     {
       "name": "research/rolf-gaia-memory-continuity-2026-11-10",
       "head_sha": "d9e9e33522be66fd9baace7c0b09ce5bb8f29501",
-      "head_commit_utc": null
+      "head_commit_utc": "2026-11-10T18:56:26Z"
     }
   ],
   "full_branch_history_read_count": 0,
@@ -233,7 +233,7 @@
     {
       "name": "audit/ronja-b5-research-job-provenance-2026-11-10",
       "head_sha": "765dd72cede534584379391791d4a95df42bea4f",
-      "head_commit_utc": null,
+      "head_commit_utc": "2026-11-10T18:48:44Z",
       "theme": "audit",
       "source_url": "https://github.com/martintommerstigen/GTRCM/tree/audit%2Fronja-b5-research-job-provenance-2026-11-10",
       "tip_tree_indexed": false,
@@ -3106,7 +3106,7 @@
     {
       "name": "research/eik-kilde-retur-r25-priority-2026-11-10",
       "head_sha": "48350d1a10ba574ed9be3f27971b3051feee5d4b",
-      "head_commit_utc": null,
+      "head_commit_utc": "2026-11-10T18:13:42Z",
       "theme": "research",
       "source_url": "https://github.com/martintommerstigen/GTRCM/tree/research%2Feik-kilde-retur-r25-priority-2026-11-10",
       "tip_tree_indexed": false,
@@ -3179,7 +3179,7 @@
     {
       "name": "research/eik-kilde-retur-rolf-provenance-2026-11-10",
       "head_sha": "48350d1a10ba574ed9be3f27971b3051feee5d4b",
-      "head_commit_utc": null,
+      "head_commit_utc": "2026-11-10T18:13:42Z",
       "theme": "research",
       "source_url": "https://github.com/martintommerstigen/GTRCM/tree/research%2Feik-kilde-retur-rolf-provenance-2026-11-10",
       "tip_tree_indexed": false,
@@ -4638,7 +4638,7 @@
     {
       "name": "research/rolf-gaia-memory-continuity-2026-11-10",
       "head_sha": "d9e9e33522be66fd9baace7c0b09ce5bb8f29501",
-      "head_commit_utc": null,
+      "head_commit_utc": "2026-11-10T18:56:26Z",
       "theme": "research",
       "source_url": "https://github.com/martintommerstigen/GTRCM/tree/research%2Frolf-gaia-memory-continuity-2026-11-10",
       "tip_tree_indexed": false,
@@ -5816,5 +5816,6 @@
       "metadata_reused_if_same_sha": true,
       "head_changed_since_prior": false
     }
-  ]
+  ],
+  "head_sha_date_verified_count": 284
 }
