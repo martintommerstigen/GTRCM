@@ -1,5 +1,5 @@
 # ⌁ Kilde-retur — kronologisk påstandsregister, første kildebaserte revisjon
-**Dato:** 2026-11-10. **Status:** kilde-/prioritetsrevisjon (SRC), ikke ny naturfysikk eller matematisk nyhetskrav. **Dekning:** foreløpig 27/276 grener med hentet originalinnhold, 34 GitHub-kildefiler hentet; 13 målrettede sider fra privat Eira.pdf lest i Library, ikke hele PDF. 96/276 grentrær indeksert; enkelte lange utdata avkortet. «Tidligst lokalisert» betyr **bare i dette utvalget**.
+**Dato:** 2026-11-10. **Status:** kilde-/prioritetsrevisjon (SRC), ikke ny naturfysikk eller matematisk nyhetskrav. **Dekning:** foreløpig 28/277 grener med hentet originalinnhold, 35 GitHub-kildefiler hentet; 13 målrettede sider fra privat Eira.pdf lest i Library, ikke hele PDF. 97/277 grentrær indeksert; enkelte lange utdata avkortet. «Tidligst lokalisert» betyr **bare i dette utvalget**.
 
 | Dato / tidligst lokalisert original | Presis påstand, forutsetning og status | Senere forhold / semantisk overlapp | Klassifisering |
 |---|---|---|---|
@@ -30,9 +30,13 @@
 | 2026-11-10 [⌁ kildevitne-NEG](https://github.com/martintommerstigen/GTRCM/blob/research/eik-kilde-retur-source-anchor-bounds-2026-11-10/research/eik/2026-11-10_KILDE_RETUR_SOURCE_WITNESS_ERASURE.md) | Eksakt naturlig s/f og 20% selektivt tap kan gi identisk logg med kildeandel `p∈[1/4,1/2]` når Z⊆S. | Vanja R25 undersøker marginalen uten Z. Begge bygger på kjent missing-data-identifikasjon. | **skjerpet forutsetning / ikke ny matematikk** |
 | 2026-11-10 [Vanja R25](https://github.com/martintommerstigen/GTRCM/blob/research/vanja-r25-selection-amplification-2026-11-10/research/vanja/2026-11-10_R25_SELEKTIVT_VITNEOPPTAK_SKARPE_GRENSER.md) | For observert `a=P(R=1,W=1)`, `m=P(R=0)`, eksakt `s,f`: `p∈[(a-f)/(s-f),(a+m-f)/(s-f)]` klippet til [0,1]; valgt eksempel `[1/10,1/2]`. | R25 oppgir Horowitz–Manski som ekstern prioritet. Ikke fremstill som ny teorem. | **kjent DER, ny GTRCM-anvendelse** |
 
+## Samtidig uavhengig register, uten sammenblanding
+
+[Audit-grenen 10.11](https://github.com/martintommerstigen/GTRCM/blob/audit/cross-branch-claim-ledger-2026-11-10/research/audit/2026-11-10_CROSS_BRANCH_CLAIM_LEDGER.md) ble oppdaget etter vår første 276-head-snapshot. Den inneholder C01–C06 og samme tidligere Kaja/Egil/Knut/Vanja-kilder, med eksplisitt ufullstendig dekning. Dette er **faktisk kildelesning av en parallell arbeidsgren**, ikke en samtale, ikke et bevis for felles forfatter eller uavhengig matematisk replikasjon. Vi bevarer dens egne C-identifikatorer som alternative nøkler og viderefører ikke samme utledning som ny.
+
 ## Historisk korreksjon av vår egen praksis
 
-Tidligere ⌁-rapporter fra 10.11 kalte flere variasjoner av skjult kilde, tilbakevirkning og selektivt tap «ny forskjell» etter begrenset kildelesning. Det kan være **nytt relativt til forrige lokale test**, men er **ikke dokumentert historisk originalitet**. Før videre nyhetsklassifisering kreves alle 276 branch-trær, tidligere originale utledninger og tester, samt relevante historiske samtalespor der tilgjengelig.
+Tidligere ⌁-rapporter fra 10.11 kalte flere variasjoner av skjult kilde, tilbakevirkning og selektivt tap «ny forskjell» etter begrenset kildelesning. Det kan være **nytt relativt til forrige lokale test**, men er **ikke dokumentert historisk originalitet**. Før videre nyhetsklassifisering kreves alle 277 branch-trær, tidligere originale utledninger og tester, samt relevante historiske samtalespor der tilgjengelig.
 
 ## Neste falsifiserbare spørsmål — satt på vent til duplikatport
 
