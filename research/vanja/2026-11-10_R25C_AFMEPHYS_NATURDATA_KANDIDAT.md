@@ -34,3 +34,16 @@ R24c korrigerte en tidligere *simulert* to-modalitetsanalog til ikke å være na
 **Andre kandidat, foreløpig mindre presist screenet:** [Zenodo 10.5281/zenodo.5769883](https://doi.org/10.5281/zenodo.5769883), 2021, beskriver 170,3 MB rå EIS, bilde- og tidsoppløst fluorescens fra støttede lipidmembraner. Metadata viser flere modaliteter, men **ikke** om de er samtidige, råtids-synkroniserte eller egnet for R25; ingen slike påstander er gjort.
 
 **Tilgangsgrense:** Greg/Mac remote terminal avvist pga. månedskvote; offentlig Dryad README 403; GitHub-kildekode og Dryad/ZENODO-metadata lest. Ingen kodedata fra tredjeparter endret.
+
+
+## R25d — isolert syntetisk parser-motprøve (etter kildekontrollen)
+
+**Faktisk utført, ikke bare foreslått:** [`test_vanja_r25d_parser_selection.py`](../../experiments/vanja/test_vanja_r25d_parser_selection.py) speiler de relevante pandas/numpy-operasjonene fra den offentlige `loadFile.py` i en liten uavhengig fixture. Fire syntetiske tester **4/4 PASS**; samlet R25 + R25d **19/19 PASS** i isolert Python, `py_compile` PASS. Lokalt Git-blob `9244829af2281c1fdaeea13a0d5004f3ec6c27ff` = hentet GitHub-blob; SHA-256 `387eaa787f6a6ea82a8e1aba5fc4675f418fca5f3ecbf7f72afdac5f2194a3d7`.
+
+Fixture med to sweeps á tre rader:
+- Fullstendig: seks rader bevares, sweep-ID 1,1,1,2,2,2.
+- Én manglende siste rad i **begge** sweeps: `dropna` fjerner to rader; sweep-ID blir fortsatt gyldig 1,1,2,2, men to opprinnelige rader er **stille borte** fra videre analyser.
+- Én manglende siste rad i bare første sweep: rekonstruert `np.repeat`-lengde passer ikke lenger, og fixture gir `ValueError`.
+- Manglende alle rader med `index=1`: divisjon på null ved sweep-rekonstruksjon.
+
+Dette viser at en konkret **kodevei** kan være sensitiv for manglende data og kan slette enkelte mønstre uten separat flagg. Det viser **ikke** at faktiske Dryad-data inneholder disse mønstrene, at publikasjonen mistet rader, eller at eksperimentets fysikk er feil. Testen bruker syntetiske tabeller, ikke den faktiske tredjepartsparseren importert fra repoet og ikke rådata. Neste gyldige kontroll er en read-only audit på råfilene med antall før/etter og kildesjekksummer.
