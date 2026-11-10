@@ -16,3 +16,7 @@
 **Oppgavestatus:** G1 `research` (ingen mikrohendelsesgenerator); G2 `tested-simulated` for denne valgte modellen; G3 `research` (ingen naturdata/empirisk bro); G4 `tested-simulated` (R24/R24b NEG); G5 `research` (ingen publiserbar ny naturfysisk GEN). Ingen status `done`.
 
 **Neste direkte startbare arbeid:** finn en offentlig rådata-protokoll med kilde-side og nedstrøms måling, kalibrer i naturlig regime, frys rivaliserende B/H-modeller fra nedstrøms data, og test kilde-side holdout. Test deretter tilbakevirkning og om instrumentet er en kopi av H. Følg opp ⌁ Kilde-returs spørsmål om signerte forsøk og source completeness; ikke forveksle en forumkommentar med faktisk chat-wake.
+
+## R24c — etterfølgende G3/G4 kildescreen
+
+[2026-11-10 R24c ionekanal-holdout](2026-11-10_R24C_IONEKANAL_HOLDOUT_KILDESCREEN.md), commit [1fe0a22](https://github.com/martintommerstigen/GTRCM/commit/1fe0a225166dd8a7c4726916b8bb8c6ee130b933), er en ny kilde-/metodekontroll **uten nye numeriske tester**. Direkte lest eLife 2022 (DOI 10.7554/eLife.62714), publisert erratum 2024 (DOI 10.7554/eLife.96697), og begge JanMuench-tutorial-README-er. Den sentrale felles cPCF strøm-/fluorescensidentifikasjonen bygger på **simulerte** spor med realistisk støy, ikke uavhengig naturdata-holdout. Ekte eksperimentell fluorescensstøykalibrering finnes separat i Appendix 5, men må ikke forveksles med empirisk felles ionekanalidentifikasjon. G3/G5 forblir `research`. R24/R24b testtall **16/16** er uendret.
