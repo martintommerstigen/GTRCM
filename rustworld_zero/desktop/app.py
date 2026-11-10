@@ -101,8 +101,10 @@ class Observatory(tk.Tk):
         try:
             snapshot = self.bridge.snapshot()
         except BridgeError as exc:
+            # A stale projection must not authorize further automatic Core steps.
+            self.last_snapshot = None
             self._error(exc)
-            return
+            return False
         self.last_snapshot = snapshot
         self.status.set(
             f"Core-verden: {self.bridge.world}  ·  policy={snapshot.get('policy_version')}  "
@@ -110,6 +112,7 @@ class Observatory(tk.Tk):
             f"noder={len(snapshot['nodes'])}"
         )
         self._render(snapshot)
+        return True
 
     def _render(self, snapshot):
         self.hugin.delete("all")
@@ -167,13 +170,23 @@ class Observatory(tk.Tk):
     def step(self):
         try:
             self.bridge.step(1)
-            self.refresh()
+            if not self.refresh():
+                # The Core step may have committed, but observation failed.
+                # Do not silently continue making further irreversible steps.
+                self.stop()
+                return False
         except BridgeError as exc:
             self.stop()
             self._error(exc)
+            return False
+        return True
 
     def start(self):
         if not self.auto:
+            # Require a fresh readable Core projection before the first step.
+            if not self.refresh():
+                self.stop()
+                return
             self.auto = True
             self.status.set("Startet: avgrensede enkeltsteg, ingen nettverkslytter")
             self._tick()
@@ -181,8 +194,7 @@ class Observatory(tk.Tk):
     def _tick(self):
         if not self.auto:
             return
-        self.step()
-        if self.auto:
+        if self.step() and self.auto:
             self.timer = self.after(1200, self._tick)
 
     def stop(self):
