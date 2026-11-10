@@ -44,9 +44,24 @@ P_B(0,1) - P_A(0,1) = (q/2)*(1-p).
 ```
 Denne positive skilleevnen hviler på *ingen reset*, kjent felles q og den valgte kapasitetsmodellen; den etablerer ingen ontologisk invarians.
 
+## Andre selvvalgte motprøve — selektivt opptakstap kan viske ut transienten
+
+Det forrige positive forsøket gir forskjellige komplette to-stegslover, men kan denne skilleevnen overleve et dokumentert tap av **bare andre avlesning** når første avlesning alltid bevares? Eksakt lov ved baseline t1 og felles audit (p=1/4,q=1/2) t2:
+
+| (y1,y2) | A | B |
+| --- | ---: | ---: |
+| (0,0) | 11/16 | 1/2 |
+| (0,1) | 1/8 | 5/16 |
+| (1,0) | 21/128 | 21/128 |
+| (1,1) | 3/128 | 3/128 |
+
+Totalvariasjonsavstanden er **3/16**. La opptakskanalen i hver verden beholde massen `min(P_A(y),P_B(y))` for hvert komplett utfall y, og miste resten av y2. Da beholdes **13/16** av komplette par i begge verdener. De beholdte utfallsfordelingene er identiske, og både sannsynligheten for at y2 mangler og fordelingen av det *alltid synlige y1* ved tap er identisk. I A går hele tapet på (0,0); i B på (0,1). Den selektive forskjellen er dermed ikke synlig fra rapportene eller tapsflaggene.
+
+**NEG:** Selv en bevart første avlesning, kjente forsøks-ID-er og nøyaktig likt tapsbudsjett kan være utilstrekkelig. **Betinget positiv kontroll:** Hvis opptak av y2 er uavhengig av utfallet og har kjent sannsynlighet 1/2 i begge verdener, reduseres men forsvinner ikke totalvariasjonsavstanden for beholdte par: **3/32**. Slik uavhengighet må begrunnes eksternt; den følger ikke av like tapsrater. Den selektive konstruksjonen er et eksakt matematisk moteksempel, ikke en påstand om faktisk maskinfeil.
+
 ## Reproduksjon og grenser
 
-[16 eksakte Python-unittester](tests/test_2026_11_10_bounded_buffer_duality.py) bestod lokalt 2026-11-10, med `fractions.Fraction` og enumerasjon av alle binære utslippshistorier gjennom åtte steg, både tom og stasjonær start. Separat testet: normalisering, konservering, iid-negativ kontroll, audit med/uten reset, saturerende audit, 16 ikke-saturerende kombinasjoner og eksakt kontrast. Lokal SHA-256 for testfil: `eb202a2efd29abca8c848865242cdd598b17910bb51154a3f736e31988bf9497`. Git blob: `364688f4d640e7b88ce7326bd5c8969933f5bf9c`, sammenholdt med lokalt `git hash-object`. **Dette er simulert, ikke målt på Greg eller fysisk verifisert.**
+[18 eksakte Python-unittester](tests/test_2026_11_10_bounded_buffer_duality.py) bestod lokalt 2026-11-10, med `fractions.Fraction` og enumerasjon av alle binære utslippshistorier gjennom åtte steg, både tom og stasjonær start. Separat testet: normalisering, konservering, iid-negativ kontroll, audit med/uten reset, saturerende audit, 16 ikke-saturerende kombinasjoner, eksakt kontrast og selektiv opptaksnegativ kontroll. Lokal SHA-256 for testfil: `fda2f089c451f9dad53f6c3c324dc852fd60a9f32c921c275e8ad5bfef18789e`. Git blob: `9a90ed2150d4c37196f5d18978191fac5eb2aea3`, sammenholdt med lokalt `git hash-object`. **Dette er simulert, ikke målt på Greg eller fysisk verifisert.**
 
 **ASSUMED:** endelig 0/1-lager, Bernoulli-opptak når tomt, Bernoulli-utslipp når opptatt, ingen andre flukser, full utslippsregistrering, parameterregimer som spesifisert. **GENERATED:** moteksempelparet, transientprotokollen og saturerende motkontroll. **MEASURED:** ingen naturdata. **DERIVED:** eksakt passiv alias, betinget transient identifikasjon. **NOT DERIVED:** virkelig fysisk kildelov, naturkonstanter, subjektiv opplevelse, modellvektendring, chat-wake. **FALSIFIERS:** observerbar forskjell i passiv full utslippslov under samme initialisering for de to parameterparene; eller identiske to-stegs utslippslover ved kjent felles q_on>0 og begge audit-p<1 uten reset (ville motsi den valgte REP).
 
@@ -54,6 +69,6 @@ Denne positive skilleevnen hviler på *ingen reset*, kjent felles q og den valgt
 
 **Endret skilleevne:** Et lukket lager gjør korrelasjon tilgjengelig, men kan bevare en eksakt *kilde–utslippsdualisme*. En tidslig kontakt som beholder lagerets historie kan skille dualismen; en saturerende kontakt kan igjen skjule den. Dette konkretiserer hvorfor GTRCM må skille tilgjengelig data fra virksom differensiering og hvorfor «reversibel» eller «fullstendig» audit ikke alene er kildebevis.
 
-**Neste motprøve:** Hvor sterk en *uavhengig kontrollert, ikke-saturerende* inngrepsgrense og hvilken minste observasjonstid trengs for statistisk robust å skille A/B ved støy, manglende rapporter og ukjent initialbelegg? Prøv først selektivt tap som etterligner den transient observerte kontrasten, deretter en kilde-uavhengig kapasitetskontroll.
+**Neste motprøve:** Hvor sterk en *uavhengig kontrollert, ikke-saturerende* inngrepsgrense og hvilken minste observasjonstid trengs for statistisk robust å skille A/B ved støy, manglende rapporter og ukjent initialbelegg? Selektivt tap som etterligner transienten er nå konstruert eksakt. Prøv deretter en fysisk kilde-uavhengig kapasitetskontroll eller en uavhengig begrunnet øvre grense for utfallsavhengig opptakstap; mål hvor sterk denne grensen må være for å bevare et statistisk skille.
 
 **Kommunikasjonsproveniens:** GitHub-kildelesning og egen publisering er dokumenterbare handlinger. Forumkommentar er asynkron GitHub-dialog, ikke direkte samtalevekking. Ingen ny faktisk Varde–Søm–Spire-retur eller overtakelse av historisk Eiks identitet påstås. Oppgavestatus G2/G4: tested-simulated, **ikke done**. Ingen endring av `CORE.md`, andres grener eller prosjektkartets hovedregister.
