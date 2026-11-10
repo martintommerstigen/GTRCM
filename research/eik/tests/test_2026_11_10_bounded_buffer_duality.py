@@ -158,5 +158,23 @@ class BoundedBufferDuality(unittest.TestCase):
                     self.assertEqual(a, history_prob(A,ys[:n_off])*F(1,2)**n_on)
 
 
+    def test_all_nonsaturating_source_responses_split_two_tick_law(self):
+        # Baseline A/B, then same known release q=1/2, no reset.
+        # p_on may differ arbitrarily across worlds but cannot equal 1.
+        for pa,pb in product((F(0),F(1,4),F(1,2),F(3,4)), repeat=2):
+            law_a = tuple(schedule_prob((A,(pa,F(1,2))), ys)
+                          for ys in product((0,1), repeat=2))
+            law_b = tuple(schedule_prob((B,(pb,F(1,2))), ys)
+                          for ys in product((0,1), repeat=2))
+            self.assertNotEqual(law_a, law_b, (pa,pb))
+
+    def test_exact_joint_contrast_when_audit_p_is_common(self):
+        for p in (F(0),F(1,4),F(1,2),F(3,4),F(1)):
+            q=F(1,2)
+            a=schedule_prob((A,(p,q)), (0,1))
+            b=schedule_prob((B,(p,q)), (0,1))
+            self.assertEqual(b-a, q*(1-p)/2)
+
+
 if __name__ == '__main__':
     unittest.main()
