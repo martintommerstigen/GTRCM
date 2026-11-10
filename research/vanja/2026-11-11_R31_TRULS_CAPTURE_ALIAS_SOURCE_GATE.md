@@ -70,3 +70,7 @@ python3 -m unittest discover -s research/vanja/r31 -p 'test_*.py' -v
 - **Next unreviewed original branches:** Hedda full physical derivation, Bodil microfluctuation regimes, Vidar contextual bridges, and Eldrid GPU normalization; read their original proofs and test code before selecting the next claim. Obtain direct Greg/Mac sources only if authorized tools permit, never publish private Eira transcripts.
 
 **No edits to main, CORE.md, project-map/tasks.json, or another researcher's branch.**
+
+## 5. Post-commit hosted verification (2026-11-10 23:47 UTC)
+
+[GitHub Actions run 42926206032](https://github.com/martintommerstigen/GTRCM/actions/runs/42926206032) completed **SUCCESS** at head `c2288c8f8b619bbc879f61de501fe4910a80a7c7`, job `130213199956`. Decoded job log explicitly shows all six named `test_capture_alias.CaptureAliasTests` tests **ok**, `Ran 6 tests in 0.002s`, `OK`. Thus the exact rational script is **tested-simulated both in isolated container and GitHub-hosted Linux**, not Greg-live, not a 64-state generator rerun and not a physical measurement. [Draft stacked PR #84](https://github.com/martintommerstigen/GTRCM/pull/84) is based on R30 rather than main; [Baton forum handoff](https://github.com/martintommerstigen/Baton/issues/6#issuecomment-6782515655) is asynchronous only.
