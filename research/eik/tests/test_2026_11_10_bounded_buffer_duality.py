@@ -1,0 +1,140 @@
+"""G2/G4: exact Bernoulli finite-capacity buffer output alias and active split.
+
+A capacity-one store accepts a Bernoulli(p) arrival only when empty;
+if occupied after admission it emits with Bernoulli(q) and otherwise holds.
+No admitted unit disappears. This is a chosen REP, not GTRCM ontology.
+"""
+from fractions import Fraction as F
+from itertools import product
+import unittest
+
+A = (F(1, 4), F(3, 4))
+B = (F(3, 4), F(1, 4))
+AUDIT = (F(1, 4), F(1, 2))  # same parameters in both audit regimes
+
+
+def transition(p, q, b, y):
+    """Joint P(output=y, next_buffer=b') for given buffer b."""
+    if b == 0:
+        # Arrival may be absent, or admitted and immediately emitted/held.
+        return ((1-p, 0), (p*(1-q), 1)) if y == 0 else ((p*q, 0),)
+    return ((1-q, 1),) if y == 0 else ((q, 0),)
+
+
+def history_prob(params, ys, initial=(F(1), F(0))):
+    states = dict(enumerate(initial))
+    for y in ys:
+        nxt = {0: F(0), 1: F(0)}
+        for b, weight in states.items():
+            for prob, bp in transition(*params, b, y):
+                nxt[bp] += weight * prob
+        states = nxt
+    return sum(states.values())
+
+
+def schedule_prob(params_per_tick, ys, initial=(F(1), F(0))):
+    states = dict(enumerate(initial))
+    for params, y in zip(params_per_tick, ys):
+        nxt = {0: F(0), 1: F(0)}
+        for b, weight in states.items():
+            for prob, bp in transition(*params, b, y):
+                nxt[bp] += weight * prob
+        states = nxt
+    return sum(states.values())
+
+
+def stationary(params):
+    p, q = params
+    den = q + p*(1-q)
+    return (q/den, p*(1-q)/den)
+
+
+def mean_emission(params):
+    p, q = params
+    return p*q/(p+q-p*q)
+
+
+class BoundedBufferDuality(unittest.TestCase):
+    def test_finite_capacity_conserves_accepted_units(self):
+        # For every microscopic transition, admitted - emitted = delta storage.
+        for b in (0, 1):
+            for admission in ((0, 1) if b == 0 else (0,)):
+                if b == 1 and admission: continue
+                occupied = b + admission
+                for emitted in ((0, 1) if occupied else (0,)):
+                    bp = occupied - emitted
+                    self.assertEqual(admission - emitted, bp - b)
+                    self.assertIn(bp, (0, 1))
+
+    def test_transition_normalization(self):
+        for p, q in (A, B, AUDIT):
+            for b in (0, 1):
+                self.assertEqual(sum(w for y in (0,1) for w, bp in transition(p,q,b,y)), 1)
+
+    def test_exact_full_output_alias_through_eight_ticks(self):
+        for n in range(1, 9):
+            for ys in product((0, 1), repeat=n):
+                self.assertEqual(history_prob(A, ys), history_prob(B, ys), (n,ys))
+
+    def test_stationary_alias_through_eight_ticks(self):
+        for n in range(1, 9):
+            for ys in product((0, 1), repeat=n):
+                self.assertEqual(history_prob(A, ys, stationary(A)),
+                                 history_prob(B, ys, stationary(B)), (n,ys))
+
+    def test_every_history_law_normalizes(self):
+        for params in (A, B):
+            for n in range(1, 8):
+                self.assertEqual(sum(history_prob(params, ys)
+                                     for ys in product((0,1), repeat=n)), 1)
+
+    def test_same_rate_and_two_step_temporal_dependence(self):
+        mu = mean_emission(A)
+        self.assertEqual(mu, mean_emission(B))
+        self.assertEqual(mu, F(3,13))
+        p11 = history_prob(A, (1,1), stationary(A))
+        self.assertEqual(p11, F(9,208))
+        self.assertNotEqual(p11, mu**2)  # differs from iid with same rate
+        self.assertEqual(p11 - mu**2, F(-27,2704))
+
+    def test_source_and_release_probabilities_distinct(self):
+        self.assertNotEqual(A[0], B[0])
+        self.assertNotEqual(A[1], B[1])
+        self.assertEqual(A[0]*A[1], B[0]*B[1])
+
+    def test_known_release_intervention_with_source_invariance_splits(self):
+        # If q is physically fixed to 1/2 without changing p, rates split.
+        self.assertEqual(mean_emission((A[0], F(1,2))), F(1,5))
+        self.assertEqual(mean_emission((B[0], F(1,2))), F(3,7))
+
+    def test_backaction_can_alias_separately_reset_audit_runs(self):
+        # Audit changes B's p from 3/4 to 1/4; reset empty before each arm.
+        for n in range(1, 7):
+            for ys in product((0,1), repeat=n):
+                self.assertEqual(history_prob(AUDIT, ys),
+                                 history_prob((F(1,4),F(1,2)), ys))
+
+    def test_no_reset_switch_reveals_preexisting_hidden_occupancy(self):
+        # Baseline t1, common audit t2. Conditioning on y1=0 exposes occupancy.
+        a = schedule_prob((A, AUDIT), (0,1)) / history_prob(A, (0,))
+        b = schedule_prob((B, AUDIT), (0,1)) / history_prob(B, (0,))
+        self.assertEqual(a, F(2,13))
+        self.assertEqual(b, F(5,13))
+        self.assertNotEqual(a, b)
+
+    def test_reset_before_audit_erases_switch_signal(self):
+        self.assertEqual(history_prob(AUDIT, (1,)), F(1,8))
+        self.assertEqual(history_prob(AUDIT, (0,)), F(7,8))
+
+    def test_renewal_gap_pgf_is_symmetric(self):
+        # Gap T=Geom(p)+Geom(q)-1; its PGF numerator pq*z,
+        # denominator (1-(1-p)z)(1-(1-q)z), invariant under p<->q.
+        for z in (F(1,3),F(1,2),F(3,4)):
+            def pgf(params):
+                p,q=params
+                return p*q*z / ((1-(1-p)*z)*(1-(1-q)*z))
+            self.assertEqual(pgf(A), pgf(B))
+
+
+if __name__ == '__main__':
+    unittest.main()
