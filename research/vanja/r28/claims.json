@@ -1,7 +1,7 @@
 {
   "schema": "gtrcm-r28-evidence-gate-v1",
   "date_utc": "2026-11-10",
-  "note": "Metadata indexing only; validator cannot prove source truth or natural physics.",
+  "note": "R28 metadata schema extended in independent R29 branch: 10 claims; R29 source SHA matched and original Python model tests rerun, no empirical nature claim.",
   "claims": [
     {
       "id": "R28-C16-KAJA-THING",
@@ -205,6 +205,98 @@
         "source audit observation not an executed normalization ablation",
         "no new GPU code or benchmark in Eldrid branch",
         "test same seed with/without normalization before claiming GEN persistence"
+      ]
+    },
+    {
+      "id": "R29-C23-VILDE-COPY-BIRTH-FOCUS",
+      "kind": "simulated-model",
+      "state": "tested-simulated",
+      "premises": [
+        "initial triangle and binary vertex states",
+        "uniformly sampled oriented existing edge",
+        "chosen copy-birth rule",
+        "two preselected seeds 15 and 24"
+      ],
+      "sources": [
+        {
+          "repo": "martintommerstigen/GTRCM",
+          "ref": "vilde/kausal-grense-en-mikrolov-2026-10-24",
+          "path": "experiments/vilde_copy_birth_core.py",
+          "blob_sha": "675dd2c4772651973b8d23a51ab4c446e04f79df",
+          "url": "https://github.com/martintommerstigen/GTRCM/blob/vilde/kausal-grense-en-mikrolov-2026-10-24/experiments/vilde_copy_birth_core.py",
+          "read_scope": "original-code-git-blob-matched-and-rerun"
+        },
+        {
+          "repo": "martintommerstigen/GTRCM",
+          "ref": "vilde/kausal-grense-en-mikrolov-2026-10-24",
+          "path": "experiments/vilde_boundary_selection_check.py",
+          "blob_sha": "1087b316eaa966dbf7385ea03d219145952a9b10",
+          "url": "https://github.com/martintommerstigen/GTRCM/blob/vilde/kausal-grense-en-mikrolov-2026-10-24/experiments/vilde_boundary_selection_check.py",
+          "read_scope": "original-code-git-blob-matched-and-rerun"
+        }
+      ],
+      "limitations": [
+        "15 vertices/27 edges and same coarse boundary, different focusing reproduced in isolated Python NetworkX 3.6.1",
+        "not a physical natural dataset or primitive-free event selector"
+      ]
+    },
+    {
+      "id": "R29-C24-VILDE-LOGGED-REVERSIBLE-BIRTH",
+      "kind": "simulated-model",
+      "state": "tested-simulated",
+      "premises": [
+        "initial triangle and binary vertex states",
+        "chosen random directed edge and optional witness/chord",
+        "LIFO event log preserving old target bit",
+        "seed 20261024"
+      ],
+      "sources": [
+        {
+          "repo": "martintommerstigen/GTRCM",
+          "ref": "vilde/reversibel-geometri-lokalitet-2026-10-24",
+          "path": "experiments/vilde_reversible_micro_2026.py",
+          "blob_sha": "de7fbb739c149655a0c72b5909c1fcecb50bbd0b",
+          "url": "https://github.com/martintommerstigen/GTRCM/blob/vilde/reversibel-geometri-lokalitet-2026-10-24/experiments/vilde_reversible_micro_2026.py",
+          "read_scope": "original-code-git-blob-matched-and-rerun"
+        }
+      ],
+      "limitations": [
+        "4 modes x 200 steps and 200 inversions PASS in isolated Python NetworkX 3.6.1",
+        "inverse requires recorded event provenance; charge not conserved",
+        "not fundamental reversible nature or derived clock"
+      ]
+    },
+    {
+      "id": "R29-C25-VILDE-ZIP-ARTIFACT-GAP",
+      "kind": "historical-math",
+      "state": "research",
+      "premises": [
+        "finite graph and binary edge parity",
+        "boundary entropy via GF(2) incidence rank and KL deficit",
+        "historical conversation artifact reported but not byte-retrieved"
+      ],
+      "sources": [
+        {
+          "repo": "martintommerstigen/GTRCM",
+          "ref": "vilde/reversibel-geometri-lokalitet-2026-10-24",
+          "path": "notes/2026-10-24_vilde_mikrogenerator_grensekapasitet_og_negativer.md",
+          "blob_sha": "d32a15d84c4e005c2ad976dc22bed0fc7f0302ff",
+          "url": "https://github.com/martintommerstigen/GTRCM/blob/vilde/reversibel-geometri-lokalitet-2026-10-24/notes/2026-10-24_vilde_mikrogenerator_grensekapasitet_og_negativer.md",
+          "read_scope": "original-note-only-zip-not-retrieved"
+        },
+        {
+          "repo": "martintommerstigen/GTRCM",
+          "ref": "vilde/reversibel-geometri-lokalitet-2026-10-24",
+          "path": "notes/2026-10-24_vilde_mikrobytte_bevaring_diffusjon_entropy_no_go.md",
+          "blob_sha": "0f7c5d8648edf81cdabf91ffe2870466ab109880",
+          "url": "https://github.com/martintommerstigen/GTRCM/blob/vilde/reversibel-geometri-lokalitet-2026-10-24/notes/2026-10-24_vilde_mikrobytte_bevaring_diffusjon_entropy_no_go.md",
+          "read_scope": "original-note-only-code-not-retrieved"
+        }
+      ],
+      "limitations": [
+        "vilde_microgenerator_20261024.zip not found in available Library title search or current container; prior chat path is not current mounted artifact",
+        "same_rule and swap_conservation original code and raw data not independently rerun",
+        "not Einstein horizon entropy or natural physical GEN"
       ]
     }
   ]
