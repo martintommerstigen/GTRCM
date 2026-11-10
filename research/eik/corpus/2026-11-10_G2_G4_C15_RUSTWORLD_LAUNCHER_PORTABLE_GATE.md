@@ -40,3 +40,10 @@ Communication rule: 🍪 denotes Martin's authored message; 🌱 denotes Spire's
 4. For RustWorld R1/R2/R6, preregister a blind future-response test before claiming I. Hugin projection and journal integrity alone cannot establish it.
 
 **Status:** G2/G4 source-gated; RustWorld R2/R6 tested-simulated on CI, Greg-live blocked by tool quota, not done. No CORE.md, project-map register, Baton PAUSE_UI_WRITES or other processes' branches modified.
+
+
+## Verified portable follow-up, same date (after original C15 entry)
+
+[Portable CI run 42904413606](https://github.com/martintommerstigen/GTRCM/actions/runs/42904413606) **completed success** at head ea719d0514d67960cf44f7b4dd55811cb4d25d07. The portable workflow's independent job completed Core tests, built release, created the tarball/checksum, extracted it, ran Core init-v3 → step → verify and installed a launcher in a disposable home. GitHub reports uploaded artifact ID **13803508916**, name **rustworld-zero-linux-x86_64**, size **303,986 bytes** (GitHub artifact ZIP), expiring **2026-11-17 21:22:47 UTC**. The artifact contains the tarball and its SHA256 file. [Desktop CI run 42904413559](https://github.com/martintommerstigen/GTRCM/actions/runs/42904413559) also completed success at the same source head. The archive was not executed on Greg; do not infer glibc compatibility or live GUI acceptance.
+
+Next direct action: obtain this exact artifact, validate the tarball checksum and perform Greg-live double-click/journal read-only/probe/restart/close acceptance when the authorized remote quota permits. No automatic deployment is attempted.
