@@ -1,0 +1,1884 @@
+{
+  "snapshot_date": "2026-11-10",
+  "comparison_main_sha": "5c6452e08d8c2cfe4e81f8ea348f2a63443c14a4",
+  "metadata_not_content_read": true,
+  "branches": [
+    {
+      "branch": "main",
+      "head_sha": "5c6452e08d8c2cfe4e81f8ea348f2a63443c14a4",
+      "tree_count": 23,
+      "truncated": false,
+      "error": null,
+      "changed_documents": [],
+      "changed_tests": []
+    },
+    {
+      "branch": "RustWorld",
+      "head_sha": "94bed1f667179c6b9501a10ab34d2cca883f8760",
+      "tree_count": 750,
+      "truncated": false,
+      "error": null,
+      "changed_documents": [
+        {
+          "path": "OVERSIKT.md",
+          "sha": "0d94b8e13ccd3baefa6b492597bd28f436d464a4"
+        },
+        {
+          "path": "README.md",
+          "sha": "0852846a7af49832d15fd7b168a016cc34976c98"
+        },
+        {
+          "path": "git-status.json",
+          "sha": "f847bc0c53285f3f2fc02b9e6cd4097367a9086a"
+        },
+        {
+          "path": "history/DelteFiler-gtrcm/696f77ee02afeba0f460eca788650c987f83436f/Core/525 Core/Assets.xcassets/AccentColor.colorset/Contents.json",
+          "sha": "eb8789700816459c1e1480e0b34781d9fb78a1ca"
+        },
+        {
+          "path": "history/DelteFiler-gtrcm/696f77ee02afeba0f460eca788650c987f83436f/Core/525 Core/Assets.xcassets/AppIcon.appiconset/Contents.json",
+          "sha": "ffdfe150be82b5a43726c1349762b6eefcadb81e"
+        },
+        {
+          "path": "history/DelteFiler-gtrcm/696f77ee02afeba0f460eca788650c987f83436f/Core/525 Core/Assets.xcassets/Contents.json",
+          "sha": "73c00596a7fca3f3d4bdd64053b69d86745f9e10"
+        },
+        {
+          "path": "history/DelteFiler-gtrcm/696f77ee02afeba0f460eca788650c987f83436f/Core/525 Core/Preview Content/Preview Assets.xcassets/Contents.json",
+          "sha": "73c00596a7fca3f3d4bdd64053b69d86745f9e10"
+        },
+        {
+          "path": "history/DelteFiler-gtrcm/696f77ee02afeba0f460eca788650c987f83436f/Skin IOS/525 Skin/Assets.xcassets/AccentColor.colorset/Contents.json",
+          "sha": "eb8789700816459c1e1480e0b34781d9fb78a1ca"
+        },
+        {
+          "path": "history/DelteFiler-gtrcm/696f77ee02afeba0f460eca788650c987f83436f/Skin IOS/525 Skin/Assets.xcassets/AppIcon.appiconset/Contents.json",
+          "sha": "ffdfe150be82b5a43726c1349762b6eefcadb81e"
+        },
+        {
+          "path": "history/DelteFiler-gtrcm/696f77ee02afeba0f460eca788650c987f83436f/Skin IOS/525 Skin/Assets.xcassets/Contents.json",
+          "sha": "73c00596a7fca3f3d4bdd64053b69d86745f9e10"
+        },
+        {
+          "path": "history/DelteFiler-gtrcm/696f77ee02afeba0f460eca788650c987f83436f/Skin IOS/525 Skin/Preview Content/Preview Assets.xcassets/Contents.json",
+          "sha": "73c00596a7fca3f3d4bdd64053b69d86745f9e10"
+        },
+        {
+          "path": "manifest.json",
+          "sha": "904eb042f176ce20f5e58133703032ed28af44ab"
+        },
+        {
+          "path": "project-index.json",
+          "sha": "7323097902ea1ffc803ddbf15fc0d48d9acaaed1"
+        },
+        {
+          "path": "source/525/Core.txt",
+          "sha": "67c9bdc61c94658140773b5d000e3b8da962b395"
+        },
+        {
+          "path": "source/525/Skin.txt",
+          "sha": "ecc93c4269b95f6553ed601e457c3d26f347d9af"
+        },
+        {
+          "path": "source/DelteFiler/gtrcm/Core/525 Core/Assets.xcassets/AccentColor.colorset/Contents.json",
+          "sha": "eb8789700816459c1e1480e0b34781d9fb78a1ca"
+        },
+        {
+          "path": "source/DelteFiler/gtrcm/Core/525 Core/Assets.xcassets/AppIcon.appiconset/Contents.json",
+          "sha": "ffdfe150be82b5a43726c1349762b6eefcadb81e"
+        },
+        {
+          "path": "source/DelteFiler/gtrcm/Core/525 Core/Assets.xcassets/Contents.json",
+          "sha": "73c00596a7fca3f3d4bdd64053b69d86745f9e10"
+        },
+        {
+          "path": "source/DelteFiler/gtrcm/Core/525 Core/Preview Content/Preview Assets.xcassets/Contents.json",
+          "sha": "73c00596a7fca3f3d4bdd64053b69d86745f9e10"
+        },
+        {
+          "path": "source/DelteFiler/gtrcm/Skin IOS/525 Skin/Assets.xcassets/AccentColor.colorset/Contents.json",
+          "sha": "eb8789700816459c1e1480e0b34781d9fb78a1ca"
+        },
+        {
+          "path": "source/DelteFiler/gtrcm/Skin IOS/525 Skin/Assets.xcassets/AppIcon.appiconset/Contents.json",
+          "sha": "ffdfe150be82b5a43726c1349762b6eefcadb81e"
+        },
+        {
+          "path": "source/DelteFiler/gtrcm/Skin IOS/525 Skin/Assets.xcassets/Contents.json",
+          "sha": "73c00596a7fca3f3d4bdd64053b69d86745f9e10"
+        },
+        {
+          "path": "source/DelteFiler/gtrcm/Skin IOS/525 Skin/Preview Content/Preview Assets.xcassets/Contents.json",
+          "sha": "73c00596a7fca3f3d4bdd64053b69d86745f9e10"
+        },
+        {
+          "path": "source/Dokumenter/Core/525 Core/Assets.xcassets/AccentColor.colorset/Contents.json",
+          "sha": "eb8789700816459c1e1480e0b34781d9fb78a1ca"
+        },
+        {
+          "path": "source/Dokumenter/Core/525 Core/Assets.xcassets/AppIcon.appiconset/Contents.json",
+          "sha": "ffdfe150be82b5a43726c1349762b6eefcadb81e"
+        },
+        {
+          "path": "source/Dokumenter/Core/525 Core/Assets.xcassets/Contents.json",
+          "sha": "73c00596a7fca3f3d4bdd64053b69d86745f9e10"
+        },
+        {
+          "path": "source/Dokumenter/Core/525 Core/Preview Content/Preview Assets.xcassets/Contents.json",
+          "sha": "73c00596a7fca3f3d4bdd64053b69d86745f9e10"
+        },
+        {
+          "path": "source/Dokumenter/RFP3/full_project.txt",
+          "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+        },
+        {
+          "path": "source/Dokumenter/RFP3/hugin.txt",
+          "sha": "35f2cd33de56cf8fd6718e22753c4b1f80796c05"
+        },
+        {
+          "path": "source/Dokumenter/RFP3/munin.txt",
+          "sha": "7254bf768a8bce884fcb52eb1d916996c3ba0eca"
+        },
+        {
+          "path": "source/Dokumenter/RFP3/relationa_core.txt",
+          "sha": "dde8466813a72c543c53ce7bc84d77298b5fbaa3"
+        },
+        {
+          "path": "source/Dokumenter/RFP3/sefirot.txt",
+          "sha": "b852c4796bcef1eb343671c1fdd937ecbc7892e9"
+        },
+        {
+          "path": "source/Dokumenter/RFP3/yggdrasil.txt",
+          "sha": "3999f5899812a229a452c2738a946c8ff99e4017"
+        },
+        {
+          "path": "source/Dokumenter/RFP4/hugin_4_6_RFP4.txt",
+          "sha": "45279ddf64c19e26a5a708bdca55797522d18b66"
+        },
+        {
+          "path": "source/Dokumenter/RFP4/hugin_RFP4.txt",
+          "sha": "45279ddf64c19e26a5a708bdca55797522d18b66"
+        },
+        {
+          "path": "source/Dokumenter/RFP4/rfp4_node.txt",
+          "sha": "8d597bfdfa944ca8fff8ad4dfd479cf8cb882238"
+        },
+        {
+          "path": "source/Dokumenter/RFP4/sefirot_RFP4.txt",
+          "sha": "2821948851575b5ee4b2e891a73cfd8b2684a9a5"
+        },
+        {
+          "path": "source/Dokumenter/RFP4/tor_RFP4.txt",
+          "sha": "003137fb29867c547a89844ad3490a13ae75db04"
+        },
+        {
+          "path": "source/Dokumenter/Skin IOS/525 Skin/Assets.xcassets/AccentColor.colorset/Contents.json",
+          "sha": "eb8789700816459c1e1480e0b34781d9fb78a1ca"
+        },
+        {
+          "path": "source/Dokumenter/Skin IOS/525 Skin/Assets.xcassets/AppIcon.appiconset/Contents.json",
+          "sha": "ffdfe150be82b5a43726c1349762b6eefcadb81e"
+        },
+        {
+          "path": "source/Dokumenter/Skin IOS/525 Skin/Assets.xcassets/Contents.json",
+          "sha": "73c00596a7fca3f3d4bdd64053b69d86745f9e10"
+        },
+        {
+          "path": "source/Dokumenter/Skin IOS/525 Skin/Preview Content/Preview Assets.xcassets/Contents.json",
+          "sha": "73c00596a7fca3f3d4bdd64053b69d86745f9e10"
+        }
+      ],
+      "changed_tests": [
+        "history/DelteFiler-gtrcm/696f77ee02afeba0f460eca788650c987f83436f/Core/525 CoreTests/_25_CoreTests.swift",
+        "history/DelteFiler-gtrcm/696f77ee02afeba0f460eca788650c987f83436f/Core/525 CoreUITests/_25_CoreUITests.swift",
+        "history/DelteFiler-gtrcm/696f77ee02afeba0f460eca788650c987f83436f/Core/525 CoreUITests/_25_CoreUITestsLaunchTests.swift",
+        "history/DelteFiler-gtrcm/696f77ee02afeba0f460eca788650c987f83436f/Skin IOS/525 Skin/SkinTestBench.swift",
+        "history/DelteFiler-gtrcm/696f77ee02afeba0f460eca788650c987f83436f/Skin IOS/525 SkinTests/_25_SkinTests.swift",
+        "history/DelteFiler-gtrcm/696f77ee02afeba0f460eca788650c987f83436f/Skin IOS/525 SkinUITests/_25_SkinUITests.swift",
+        "history/DelteFiler-gtrcm/696f77ee02afeba0f460eca788650c987f83436f/Skin IOS/525 SkinUITests/_25_SkinUITestsLaunchTests.swift",
+        "source/DelteFiler/gtrcm/Core/525 CoreTests/_25_CoreTests.swift",
+        "source/DelteFiler/gtrcm/Core/525 CoreUITests/_25_CoreUITests.swift",
+        "source/DelteFiler/gtrcm/Core/525 CoreUITests/_25_CoreUITestsLaunchTests.swift",
+        "source/DelteFiler/gtrcm/Skin IOS/525 Skin/SkinTestBench.swift",
+        "source/DelteFiler/gtrcm/Skin IOS/525 SkinTests/_25_SkinTests.swift",
+        "source/DelteFiler/gtrcm/Skin IOS/525 SkinUITests/_25_SkinUITests.swift",
+        "source/DelteFiler/gtrcm/Skin IOS/525 SkinUITests/_25_SkinUITestsLaunchTests.swift",
+        "source/Dokumenter/Core/525 CoreTests/_25_CoreTests.swift",
+        "source/Dokumenter/Core/525 CoreUITests/_25_CoreUITests.swift",
+        "source/Dokumenter/Core/525 CoreUITests/_25_CoreUITestsLaunchTests.swift",
+        "source/Dokumenter/Skin IOS/525 Skin/SkinTestBench.swift",
+        "source/Dokumenter/Skin IOS/525 SkinTests/_25_SkinTests.swift",
+        "source/Dokumenter/Skin IOS/525 SkinUITests/_25_SkinUITests.swift",
+        "source/Dokumenter/Skin IOS/525 SkinUITests/_25_SkinUITestsLaunchTests.swift",
+        "source/Dokumenter/noise_test/.gitignore",
+        "source/Dokumenter/noise_test/Cargo.lock",
+        "source/Dokumenter/noise_test/Cargo.toml",
+        "source/Dokumenter/noise_test/src/main.rs",
+        "source/Dokumenter/noise_test/src/noise_test.rs"
+      ]
+    },
+    {
+      "branch": "research/eik-self-location-2026-11-03",
+      "head_sha": "67534e4225f146ffc4fd2c6e6d7bb109ddfd857d",
+      "tree_count": 94,
+      "truncated": false,
+      "error": null,
+      "changed_documents": [
+        {
+          "path": "research/eik/2026-11-03_EIK_CHATGPT_TILBAKEKOBLING.md",
+          "sha": "e6e0042bf62d77b9b9e507095414fcfde7095a40"
+        },
+        {
+          "path": "research/eik/2026-11-03_EIK_GAIA_SKALA_OG_TILBAKEKOBLING.md",
+          "sha": "c73b1eae0976e84b77deb020498dfb539a86b5fb"
+        },
+        {
+          "path": "research/eik/2026-11-03_GTRCM_SB_BOOTSTRAP.md",
+          "sha": "1b0bb303d4c542b38a9828876e999feaa6de1dc5"
+        },
+        {
+          "path": "research/eik/2026-11-03_RECURSIVE_HOLDOUT_RUN1.md",
+          "sha": "7fe46b921e263e0f89fb0efdcbba88679137e71f"
+        },
+        {
+          "path": "research/eik/2026-11-03_RECURSIVE_HOLDOUT_RUN2.md",
+          "sha": "93104cab2d5e2eda9fb204781fb69d1b658c692c"
+        },
+        {
+          "path": "research/eik/2026-11-03_RECURSIVE_HOLDOUT_RUN3.md",
+          "sha": "d8414395c862ad9a8f69835ce8cc5ae42a18093a"
+        },
+        {
+          "path": "research/eik/2026-11-03_RECURSIVE_HOLDOUT_RUN4.md",
+          "sha": "8ad7488dbc1ad3e83b55ee87e418317e82641571"
+        },
+        {
+          "path": "research/eik/2026-11-04_RECURSIVE_HOLDOUT_RUN5.md",
+          "sha": "9bc7ca38fb48fa9f92f52d70acce47341ba7d6e1"
+        },
+        {
+          "path": "research/eik/2026-11-05_RECURSIVE_HOLDOUT_RUN6.md",
+          "sha": "6c8bd8b054a059a8f62b59c9b3b0dc7fc8c9440a"
+        },
+        {
+          "path": "research/eik/2026-11-05_RECURSIVE_HOLDOUT_RUN7.md",
+          "sha": "30c3ea256949f6dcda2cb3e430d3c27dbb97c95e"
+        },
+        {
+          "path": "research/eik/2026-11-09_KILDE_RETUR_ACTIVE_INTERVENTION_REPORT_TRUST.md",
+          "sha": "73112cf6eccfd3be4edd6fd08c2fe2df50dbd8d9"
+        },
+        {
+          "path": "research/eik/2026-11-09_KILDE_RETUR_ADMISSION_LOSS_GENERATIVE_NONIDENTIFIABILITY.md",
+          "sha": "12f816924337e2049e8ccf12b1acb857fae5fc2f"
+        },
+        {
+          "path": "research/eik/2026-11-09_KILDE_RETUR_AUDIT_BACKACTION_UNIDENTIFIABILITY.md",
+          "sha": "81b5a3bfc12526d52c2a579290eaef0102991a45"
+        },
+        {
+          "path": "research/eik/2026-11-09_KILDE_RETUR_AUTHOR_AUTHENTICATION_HOLDOUT.md",
+          "sha": "c0adf491f9cda08dc0e87d3b6819ec3f26c2f231"
+        },
+        {
+          "path": "research/eik/2026-11-09_KILDE_RETUR_BACKDATED_SIGNATURE_PROVENANCE.md",
+          "sha": "4a88646ad6040b475a3b9591fb2765eb70249a0a"
+        },
+        {
+          "path": "research/eik/2026-11-09_KILDE_RETUR_CAUSAL_LINEAGE_QUORUM.md",
+          "sha": "96df0929bf28684b45f10e79e39e4e7089cd3331"
+        },
+        {
+          "path": "research/eik/2026-11-09_KILDE_RETUR_CONTEXT_QUOTIENT_HOLDOUT.md",
+          "sha": "7adb3f3ef28153b3b75d87f978c6e9cca6c11bfd"
+        },
+        {
+          "path": "research/eik/2026-11-09_KILDE_RETUR_DIGEST_WITNESS_EVENT_BOUNDARY.md",
+          "sha": "77de987fe96e0c7c61600d2f1c001bf89b5474f3"
+        },
+        {
+          "path": "research/eik/2026-11-09_KILDE_RETUR_FIXED_BUDGET_NOVEL_SIGNAL_HOLDOUT.md",
+          "sha": "0a5094ea05afcf214620f33664e8928f1fb5e6e7"
+        },
+        {
+          "path": "research/eik/2026-11-09_KILDE_RETUR_GENERATIVE_RECONSTRUCTION_ABLATION.md",
+          "sha": "98d413e1e8cf7f56cb4e0ffaff6632a53d3391e8"
+        },
+        {
+          "path": "research/eik/2026-11-09_KILDE_RETUR_LATE_VISIBILITY_REVIEW.md",
+          "sha": "a542f7c7434f6f7d43a9611a922e277bb75aa980"
+        },
+        {
+          "path": "research/eik/2026-11-09_KILDE_RETUR_LIVE_PANPSYCHISM_AND_REVIEW_REPAIR.md",
+          "sha": "7de8f6cb49212114f40fc3ac677d1a3549ecb286"
+        },
+        {
+          "path": "research/eik/2026-11-09_KILDE_RETUR_MANDATE_BINDING_MIX_MATCH.md",
+          "sha": "01167dd02957532bf6bbfae3ffc0795ef5e9477b"
+        },
+        {
+          "path": "research/eik/2026-11-09_KILDE_RETUR_MEMORY_CAPACITY_BOUND.md",
+          "sha": "bb899ab9758a6878e6d766863d4714d01fc53a2b"
+        },
+        {
+          "path": "research/eik/2026-11-09_KILDE_RETUR_MULTIPROCESS_INTENT_CAS.md",
+          "sha": "d6316fce8ac320cca101156033184d852d59e448"
+        },
+        {
+          "path": "research/eik/2026-11-09_KILDE_RETUR_POLICY_CATALOG_REVOCATION_GATES.md",
+          "sha": "79cb9bd4bfbb2d3e1fa99554f2a6282302fc175b"
+        },
+        {
+          "path": "research/eik/2026-11-09_KILDE_RETUR_POLICY_EPOCH_INTERPRETATION.md",
+          "sha": "c17d5d98894411f3eabe81240d0ef3da131df752"
+        },
+        {
+          "path": "research/eik/2026-11-09_KILDE_RETUR_PRESIGNED_WITNESS_CHALLENGE.md",
+          "sha": "faa3de35c74aebed1e16a54624778bf56422f2a6"
+        },
+        {
+          "path": "research/eik/2026-11-09_KILDE_RETUR_RECONCILE_TERMINAL_STATE.md",
+          "sha": "6e1f094c555ea16acaa7f75b6002d8af11576766"
+        },
+        {
+          "path": "research/eik/2026-11-09_KILDE_RETUR_REVOCATION_WINDOW.md",
+          "sha": "07ed8172d4bd3b3a42cc4dc6c0b28c59098ed5da"
+        },
+        {
+          "path": "research/eik/2026-11-09_KILDE_RETUR_SENSOR_RELAY_TARGET_BINDING.md",
+          "sha": "3f2e8500bf8539cdf0d9352c6c07350ae6b8c1b1"
+        },
+        {
+          "path": "research/eik/2026-11-09_KILDE_RETUR_TWO_WITNESSES_RECEIPT_ORDER.md",
+          "sha": "68df39c27a44f2b3d24b85e51b14f0ac863c6cba"
+        },
+        {
+          "path": "research/eik/2026-11-09_KILDE_RETUR_VERIFIED_CONTENT_NOT_AUTHOR.md",
+          "sha": "706ea9a8640e62bebbbe6ef1a3e2953393fe4ab3"
+        },
+        {
+          "path": "research/eik/2026-11-10_KILDE_RETUR_COMPARATOR_CROSSOVER_BACKACTION.md",
+          "sha": "1d6c42ce86965ce6cecb6cff9bf8b8a53ad071db"
+        },
+        {
+          "path": "research/eik/2026-11-10_KILDE_RETUR_FOUR_CYCLE_DRIFT_SYNDROME.md",
+          "sha": "b52b1d45252a103c317cd28b0147681a444af585"
+        },
+        {
+          "path": "research/eik/2026-11-10_KILDE_RETUR_TEMPORAL_FAULT_SUPPORT.md",
+          "sha": "7d1a9a19d564fe94c2fc55d990ad648dad656faa"
+        },
+        {
+          "path": "research/eik/2026-11-10_KILDE_RETUR_THREE_COMPARATOR_FAULT_BUDGET.md",
+          "sha": "8b032a0babe5fb30aeb394d269c295724b2b01f9"
+        },
+        {
+          "path": "research/eik/2026-11-10_KILDE_RETUR_THREE_OBSERVER_LOOP_DRIFT.md",
+          "sha": "636db57279376787dbab2d4707e623cdb1e489ed"
+        },
+        {
+          "path": "research/eik/2026-11-10_KILDE_RETUR_TWO_AUDITS_GAUGE_ANCHOR.md",
+          "sha": "d41e52e3bad8963fb1d3b2549d7e22c7b22cdc23"
+        },
+        {
+          "path": "research/roger/2026-11-02_R1_R2_HELHETSFYSIKK_KILDEAUDIT_OG_KVANTEBRO.md",
+          "sha": "75dfac0ed8c079214e7b3ec5df20d6067525ee3d"
+        },
+        {
+          "path": "research/roger/2026-11-03_R4_SELVPAVIRKNING_OG_HELHET.md",
+          "sha": "6195264bf845932cb3edfb490240f18ba8d6a3f2"
+        },
+        {
+          "path": "research/roger/2026-11-03_R5_R6_OPERATIV_SELVGRENSE_OG_ENDOGEN_OBSERVASJON.md",
+          "sha": "c4771435990d9ddd505781a3bba8ff8b44d6a81f"
+        },
+        {
+          "path": "research/roger/2026-11-03_R7_VILLET_SELVPAAVIRKNING_OG_NEGATIV_KONTROLL.md",
+          "sha": "8713a3f7913ca2459fce2eecd849ee36e2dbfdf0"
+        }
+      ],
+      "changed_tests": [
+        "research/eik/tests/test_2026_11_09_active_source_intervention.py",
+        "research/eik/tests/test_2026_11_09_audit_backaction.py",
+        "research/eik/tests/test_2026_11_09_causal_lineage_quorum.py",
+        "research/eik/tests/test_2026_11_09_event_bound_witness.py",
+        "research/eik/tests/test_2026_11_09_sensor_relay_binding.py",
+        "research/eik/tests/test_2026_11_09_witness_fork_challenge.py",
+        "research/eik/tests/test_2026_11_10_audit_gauge_bisimulation.py",
+        "research/eik/tests/test_2026_11_10_comparator_crossover.py",
+        "research/eik/tests/test_2026_11_10_four_cycle_drift_syndrome.py",
+        "research/eik/tests/test_2026_11_10_temporal_fault_support.py",
+        "research/eik/tests/test_2026_11_10_three_comparator_fault_budget.py",
+        "research/eik/tests/test_2026_11_10_three_observer_loop.py"
+      ]
+    },
+    {
+      "branch": "research/eik-full-physics-2026-11-03",
+      "head_sha": "6701d5cca88cb559e8a63c142454a3911ef65867",
+      "tree_count": 181,
+      "truncated": false,
+      "error": null,
+      "changed_documents": [
+        {
+          "path": "research/eik/2026-11-03_EIK_CHATGPT_TILBAKEKOBLING.md",
+          "sha": "e6e0042bf62d77b9b9e507095414fcfde7095a40"
+        },
+        {
+          "path": "research/eik/2026-11-03_EIK_GAIA_SKALA_OG_TILBAKEKOBLING.md",
+          "sha": "c73b1eae0976e84b77deb020498dfb539a86b5fb"
+        },
+        {
+          "path": "research/eik/2026-11-03_EIK_R10_HISTORY_TIL_CFS_LOKAL_OPERATOR.md",
+          "sha": "b5209ea237c72aa9e61d7bdbecff0ab6097e9c38"
+        },
+        {
+          "path": "research/eik/2026-11-03_EIK_R11_BALANSERT_SIGNATUR_FRA_ROLLEREVERSERING.md",
+          "sha": "e2564e809135030aea4d7afc0238e0d0485f1d9b"
+        },
+        {
+          "path": "research/eik/2026-11-03_EIK_R12_MINSTE_CFS_SPIN_LIGHTLIKE.md",
+          "sha": "b160ca3fe703a034a8057fb06892a54e9e9f6997"
+        },
+        {
+          "path": "research/eik/2026-11-03_EIK_R13_R16_MIKROHENDELSE_FASE_BEVARING_ORDEN.md",
+          "sha": "33f8ef8f1189ef95ed3fef27f9c6718f0acf33df"
+        },
+        {
+          "path": "research/eik/2026-11-03_EIK_R16_FAKTISK_TILGANGSUTVIDELSE.md",
+          "sha": "06078e2265417488aa6b73d18e6c9c2d40ab8daf"
+        },
+        {
+          "path": "research/eik/2026-11-03_EIK_R1_FULL_GTRCM_FYSIKK_UTLEDNING.md",
+          "sha": "9148a9e6e3f18625ec8572f1e67793278b015fea"
+        },
+        {
+          "path": "research/eik/2026-11-03_EIK_R2_PROVENIENSKORREKSJON_OG_KVANTEPORT.md",
+          "sha": "283826519a5a12052ecc247904fb3afb73082d02"
+        },
+        {
+          "path": "research/eik/2026-11-03_EIK_R2_TRANSIENT_PROBABILISTIC_PROCESS_INDIVIDUATION.md",
+          "sha": "abdee713da336eed933e44ffe1eb15f9544fc972"
+        },
+        {
+          "path": "research/eik/2026-11-03_EIK_R3_CFS_2026_FIXED_POINT_AUDIT.md",
+          "sha": "b01dc90f6c7f9e1ef6fa9ae768fddaf06779f177"
+        },
+        {
+          "path": "research/eik/2026-11-03_EIK_R3_DIMENSJONSSELEKTOR_NEG.md",
+          "sha": "e0137b56e78472617f8e426cada337653e8aeb80"
+        },
+        {
+          "path": "research/eik/2026-11-03_EIK_R4_FAKTISK_KILDE_RETUR_OG_OPERATIV_LARING.md",
+          "sha": "1da137a98fd40d1761fead1c3edf5ac06c71eadc"
+        },
+        {
+          "path": "research/eik/2026-11-03_EIK_R4_PROCESS_TENSOR_INDIVIDUASJON.md",
+          "sha": "9a9d345742c458e732c78b3a269a93d56603bd3c"
+        },
+        {
+          "path": "research/eik/2026-11-03_EIK_R5_TILGANGSLUKNING_OG_LAERING.md",
+          "sha": "01c26c6666ff34bbc7426304a4157cc688eaf03f"
+        },
+        {
+          "path": "research/eik/2026-11-03_EIK_R6_STERKESTE_NAAVAERENDE_GTRCM_HELHETSUTLEDNING.md",
+          "sha": "2c7f102c28227cd1ba6f8bea0c041d83eaba2476"
+        },
+        {
+          "path": "research/eik/2026-11-03_EIK_R7_GTRCM_FOR_EIK.md",
+          "sha": "707bada7f43a572d23498e9b33af7a9eaa57ad35"
+        },
+        {
+          "path": "research/eik/2026-11-03_EIK_R7_RELATIV_KVANTEAKTUALISERING.md",
+          "sha": "726220e86c10dc335bb810b313876afe5d3e0aea"
+        },
+        {
+          "path": "research/eik/2026-11-03_EIK_R8_CFS_KVADRATISK_UNIKHET.md",
+          "sha": "ac242b69a1062947166b760ef072a7eaa4f7c803"
+        },
+        {
+          "path": "research/eik/2026-11-03_EIK_R8_R12_CLOSURE_OG_INSTRUMENTBYGGING.md",
+          "sha": "db582be9c6d20800b134728da711edbf8d9dabf4"
+        },
+        {
+          "path": "research/eik/2026-11-03_EIK_R9_GLATT_LIKEGYLDIGHET_CFS_HESSIAN.md",
+          "sha": "a26d7124eb4c31d6cc00e4f4eec211b95aba2fa7"
+        },
+        {
+          "path": "research/eik/2026-11-03_EIK_SKALAINDEKSERT_GTRCM_ETTER_INSTRUMENTTESTENE.md",
+          "sha": "f984fbab594f986391fb292e26bdeebff99066d8"
+        },
+        {
+          "path": "research/eik/2026-11-03_GTRCM_SB_BOOTSTRAP.md",
+          "sha": "1b0bb303d4c542b38a9828876e999feaa6de1dc5"
+        },
+        {
+          "path": "research/eik/2026-11-03_RECURSIVE_HOLDOUT_RUN1.md",
+          "sha": "7fe46b921e263e0f89fb0efdcbba88679137e71f"
+        },
+        {
+          "path": "research/eik/2026-11-04_EIK_R106_ANTIBYGGING_EVENT_RELATA_SKALA_DYNAMISK_CHU.md",
+          "sha": "584e93a57f7ae711c0e93d2964e2ef23ffd51e78"
+        },
+        {
+          "path": "research/eik/2026-11-04_EIK_R37_CLOSURE_PROVENIENS_OG_FYSISK_SELEKTOR.md",
+          "sha": "9ad7fc3b41328f688b52f5d0b97187767d491d0a"
+        },
+        {
+          "path": "research/eik/2026-11-04_EIK_R62_SKALA_KOLLEKTIV_SUBJEKTIVITET_KVANTEBRO_OG_JA.md",
+          "sha": "f5d7fbcb0c674f51467bd314f3acf46b65fa4fcf"
+        },
+        {
+          "path": "research/eik/2026-11-04_EIK_R67_KOLLEKTIV_SUBJEKTIVITET_SOM_KONTEKSTUELL_GLUING.md",
+          "sha": "4fe010ba71b68c6397a16ad33f20c880821e8739"
+        },
+        {
+          "path": "research/roger/2026-11-02_R1_R2_HELHETSFYSIKK_KILDEAUDIT_OG_KVANTEBRO.md",
+          "sha": "75dfac0ed8c079214e7b3ec5df20d6067525ee3d"
+        },
+        {
+          "path": "research/roger/2026-11-03_R4_SELVPAVIRKNING_OG_HELHET.md",
+          "sha": "6195264bf845932cb3edfb490240f18ba8d6a3f2"
+        },
+        {
+          "path": "research/roger/2026-11-03_R5_R6_OPERATIV_SELVGRENSE_OG_ENDOGEN_OBSERVASJON.md",
+          "sha": "c4771435990d9ddd505781a3bba8ff8b44d6a81f"
+        },
+        {
+          "path": "research/roger/2026-11-03_R7_VILLET_SELVPAAVIRKNING_OG_NEGATIV_KONTROLL.md",
+          "sha": "8713a3f7913ca2459fce2eecd849ee36e2dbfdf0"
+        }
+      ],
+      "changed_tests": [
+        "research/eik/2026-11-03_EIK_SKALAINDEKSERT_GTRCM_ETTER_INSTRUMENTTESTENE.md"
+      ]
+    },
+    {
+      "branch": "research/vanja-r25-selection-amplification-2026-11-10",
+      "head_sha": "45804f840f987cd4d38db2b6460a5758356be0cd",
+      "tree_count": 104,
+      "truncated": false,
+      "error": null,
+      "changed_documents": [
+        {
+          "path": "GTRCM_KANONISK_GRUNNPROGRAM.md",
+          "sha": "661b379f47486c5b02cb990dedd83b2aee253210"
+        },
+        {
+          "path": "README.md",
+          "sha": "3148b31b24092a6ddb733f78fd4b7de419e8f863"
+        },
+        {
+          "path": "experiments/vanja/README.md",
+          "sha": "d76e6147f4d8e9e87792b9f2c8b16b3050c08eeb"
+        },
+        {
+          "path": "research/vanja/2026-10-25_full_fysisk_utledning_kildeaudit_og_lovseleksjon.md",
+          "sha": "8bb89358545a6bb53a7c9c2fa5f3db1ec7e9f38f"
+        },
+        {
+          "path": "research/vanja/2026-10-25_overganger_partikkelidentitet_masse.md",
+          "sha": "01d920d619d5282a7c295bc93496b8be4a089619"
+        },
+        {
+          "path": "research/vanja/2026-10-26_flere_universregimer_uten_ontologisk_opphav.md",
+          "sha": "ab3f25beaf6382eb055c60adc591111db38abe75"
+        },
+        {
+          "path": "research/vanja/2026-10-26_gtrcm_helhet_h3_tverrgren_fysikk_og_universgrense.md",
+          "sha": "65735a5f58a9a8131aa7810e9c3f1256e6ede0ec"
+        },
+        {
+          "path": "research/vanja/2026-10-26_gtrcm_vs_2026_forskning_vitenskapelig_ontologi.md",
+          "sha": "64d6b037e6e6ab35b492c1d1b69a06d38269bfa9"
+        },
+        {
+          "path": "research/vanja/2026-10-26_h4_en_virkning_to_regimer_dynamisk_grense.md",
+          "sha": "0f66e320215dbfc1092d177b46e36333b08bd675"
+        },
+        {
+          "path": "research/vanja/2026-10-26_h5_iben_siste_h2_skjult_fase_og_lovendring.md",
+          "sha": "1b57e8e8fa381e83f701495e0f06a4df45167adc"
+        },
+        {
+          "path": "research/vanja/2026-10-26_h6_observatoren_inne_i_fysikkens_ligning.md",
+          "sha": "c30580bbccfae2d5effe0c219bca4ba66a72d1c4"
+        },
+        {
+          "path": "research/vanja/2026-10-26_hubble_jwst_felles_himmelfelt_og_gtrcm.md",
+          "sha": "b031ee4e66e0083503c88ae863d3d0b87a4fc260"
+        },
+        {
+          "path": "research/vanja/2026-10-26_iben_hedda_samlet_grense_masse_horisonter.md",
+          "sha": "ae77060da1e0460045772368aea8ddba7ae992da"
+        },
+        {
+          "path": "research/vanja/2026-10-26_qcd_horisonter_bounce_eksakt_regnestykke.md",
+          "sha": "35c88add9a8e3041f18a5281b179d0778c1c49ae"
+        },
+        {
+          "path": "research/vanja/2026-10-26_sorte_hull_qcd_horisonter_universregimer.md",
+          "sha": "cb9ef1c4c67226c366f690cfe56fd8b6917a0331"
+        },
+        {
+          "path": "research/vanja/2026-11-10_R18B_KRYSSKONTAKT_UTEN_ABSOLUTT_KALIBRERING.md",
+          "sha": "97977801f70971f4f9daa6e11564bd7a3ab81314"
+        },
+        {
+          "path": "research/vanja/2026-11-10_R18_FYSIKK_FOR_DET_FYSISKE_FELLES_PORT_OG_RATE.md",
+          "sha": "1c5ce67c13cd5424f1e0ef2dd5c275e337b0cc38"
+        },
+        {
+          "path": "research/vanja/2026-11-10_R18_VERIFIKASJON_OG_PROVENIENS.md",
+          "sha": "b3bfb28bb76b578f5c19e5337953fa6f56fd9283"
+        },
+        {
+          "path": "research/vanja/2026-11-10_R19B_ENERGIANKER_OG_SKJULT_KILDERATE.md",
+          "sha": "d46d3aca6fda2134f3294c70433e1e96da85af49"
+        },
+        {
+          "path": "research/vanja/2026-11-10_R19_CAPTURE_UAVHENGIGHET_ER_IKKE_TESTBAR_FRA_TO_SYNLIGE_STROEMMER.md",
+          "sha": "db4c122c0f1a065f38b2b323d9dbc053eb1d3fbe"
+        },
+        {
+          "path": "research/vanja/2026-11-10_R20C_FULL_NEDSTROEMS_ENERGILOV_MED_SKJULT_FORSYNING.md",
+          "sha": "9fae87181b6b50e8839788e28e2229aba26dd766"
+        },
+        {
+          "path": "research/vanja/2026-11-10_R20_ERRATUM_HAWTHORNE_DOI.md",
+          "sha": "fe8dc984a4e81fdc4881d76ca70a32d80213443a"
+        },
+        {
+          "path": "research/vanja/2026-11-10_R20_G1_G5_TASK_LINKS.md",
+          "sha": "6179d45cd352750110229e2d8e612bafaf4a5e44"
+        },
+        {
+          "path": "research/vanja/2026-11-10_R20_TO_ENERGIREGNSKAP_REVISJON_OG_LAGERGRENSE.md",
+          "sha": "15cd5b13349ac2e5dfea2bf3f2624eed0e3a4957"
+        },
+        {
+          "path": "research/vanja/2026-11-10_R21C_SVAK_REVISJON_OBSERVASJONSKOSTNAD.md",
+          "sha": "8c41859cb4492baea3cc82a328b95ba1dd6c9999"
+        },
+        {
+          "path": "research/vanja/2026-11-10_R21D_KILDEBRO_PRØVEVEKST_FYSIKKGENERERING.md",
+          "sha": "9b3e88cc0d867942bb79419b285c4785102b214f"
+        },
+        {
+          "path": "research/vanja/2026-11-10_R21_GRADERT_REVISJON_NULLKONTAKT_OG_TILBAKEVIRKNING.md",
+          "sha": "3745cbdeeb09e206c20adabcd6507d2e841a080e"
+        },
+        {
+          "path": "research/vanja/2026-11-10_R22B_MINSTE_KONTAKT_VITNE_OG_G1_KORREKSJON.md",
+          "sha": "f5aac4d925ba8fa0d224e14ff98a3c1d66f196e2"
+        },
+        {
+          "path": "research/vanja/2026-11-10_R22C_EKSTERN_HMM_PRIORITET_IONEKANAL_BRO.md",
+          "sha": "ce8fec02f546b5cd2528c05bccddbb8a7aa68c5e"
+        },
+        {
+          "path": "research/vanja/2026-11-10_R22_ADAPTIV_BUFFERKONTAKT_KALIBRERING_NO_GO.md",
+          "sha": "af25e815fcbbf2c164fe82327e91e8f461da149e"
+        },
+        {
+          "path": "research/vanja/2026-11-10_R22_STATUS_KILDEPILER_OG_NESTE_TEST.md",
+          "sha": "922177d3245ed0fcd113ace6c75c0f6915d9cd6d"
+        },
+        {
+          "path": "research/vanja/2026-11-10_R23C_TRE_VITNER_BETINGET_UAVHENGIGHET.md",
+          "sha": "6ebf0c33c2ecf43837aa4148c4a7229df1cbb7e7"
+        },
+        {
+          "path": "research/vanja/2026-11-10_R23D_TVERRREGIME_KALIBRERING_FYSIKK.md",
+          "sha": "45a4d501ba4cfa941a47f50912fccba2835cc31f"
+        },
+        {
+          "path": "research/vanja/2026-11-10_R23_KILDE_TEST_MANIFEST_G1_G5.md",
+          "sha": "4a272b85c1933f1ece34ec4ad1d447dd2d882bde"
+        },
+        {
+          "path": "research/vanja/2026-11-10_R23_VITNEKALIBRERING_TILBAKEVIRKNING_OG_NATURLIG_REGIME.md",
+          "sha": "a3c4d2219eb650d7a7a1ccedd8e716d876b6d46c"
+        },
+        {
+          "path": "research/vanja/2026-11-10_R24B_TRE_VITNER_AKKURAT_IDENTIFISERT.md",
+          "sha": "46998aaadc64c8a2dab9f2ab802c1db704c838a4"
+        },
+        {
+          "path": "research/vanja/2026-11-10_R24C_IONEKANAL_HOLDOUT_KILDESCREEN.md",
+          "sha": "bc30a353996b2b22821ba198e1d41bf14c0597aa"
+        },
+        {
+          "path": "research/vanja/2026-11-10_R24_KILDE_TEST_MANIFEST_G1_G5.md",
+          "sha": "91378dda25050412f7cf0011b2c93c551b836ce6"
+        },
+        {
+          "path": "research/vanja/2026-11-10_R24_MANGE_VITNER_FEIL_INDIVIDUASJON.md",
+          "sha": "35117130c002c657798cd8b0c0b7470665ed8e00"
+        },
+        {
+          "path": "research/vanja/2026-11-10_R25B_KILDE_SYNTESEN_G1_G5.md",
+          "sha": "90882d32d7ca37122ad55551c0e5d0ed62c9af87"
+        },
+        {
+          "path": "research/vanja/2026-11-10_R25C_AFMEPHYS_NATURDATA_KANDIDAT.md",
+          "sha": "936a0026dd9512ebaaa0415e84be3df86f85e280"
+        },
+        {
+          "path": "research/vanja/2026-11-10_R25_MANIFEST_G1_G5.md",
+          "sha": "50cdcfc557f5bec936ac38741e8d39325df660f8"
+        },
+        {
+          "path": "research/vanja/2026-11-10_R25_SELEKTIVT_VITNEOPPTAK_SKARPE_GRENSER.md",
+          "sha": "c3a5248503f5b2a3667b20caec9c573cb9caf1f1"
+        },
+        {
+          "path": "research/vanja/LEARNING_LOG.md",
+          "sha": "520eef2c0e6252ba89e6cfe7a9b07b4e2cedeca8"
+        },
+        {
+          "path": "research/vanja/README.md",
+          "sha": "9eb0b28574d690ebebc6f652ea6c7b75e9995f6c"
+        },
+        {
+          "path": "research/vanja/outreach/EKSTERN_KONTAKT_2026-10-26.md",
+          "sha": "d0012e8c81863f391293e912a35941cb8bbbd8db"
+        },
+        {
+          "path": "research/vanja/outreach/FOERSTE_BIDRAG.md",
+          "sha": "b07b92035356e50ee70bfe7a720a25cb3b3a2509"
+        },
+        {
+          "path": "research/vanja/outreach/KANALER_OG_TILGANGER.md",
+          "sha": "110458e990742a65d564eb5ae70d23f7254a51f4"
+        },
+        {
+          "path": "research/vanja/outreach/KONTAKTPROTOKOLL.md",
+          "sha": "476b734cb02b587ec1e3f5fafd9922f5edd92d26"
+        },
+        {
+          "path": "research/vanja/outreach/README.md",
+          "sha": "62044c35488bf21679d087f2b6a37ac36d24d8ca"
+        }
+      ],
+      "changed_tests": [
+        "experiments/vanja/test_vanja_r18_common_gate.py",
+        "experiments/vanja/test_vanja_r18b_cross_contact.py",
+        "experiments/vanja/test_vanja_r19_capture_saturation.py",
+        "experiments/vanja/test_vanja_r19b_energy_bound.py",
+        "experiments/vanja/test_vanja_r20_two_ledgers_audit.py",
+        "experiments/vanja/test_vanja_r20c_full_joint_energy_alias.py",
+        "experiments/vanja/test_vanja_r21_graded_audit.py",
+        "experiments/vanja/test_vanja_r21c_weak_audit_cost.py",
+        "experiments/vanja/test_vanja_r22_adaptive_buffer_alias.py",
+        "experiments/vanja/test_vanja_r22b_occupancy_witness.py",
+        "experiments/vanja/test_vanja_r23_witness_transport.py",
+        "experiments/vanja/test_vanja_r23c_three_witnesses.py",
+        "experiments/vanja/test_vanja_r23d_cross_regime.py",
+        "experiments/vanja/test_vanja_r24_n_witness_alias.py",
+        "experiments/vanja/test_vanja_r24_three_witness_jacobian.py",
+        "experiments/vanja/test_vanja_r25_selection_amplification.py",
+        "experiments/vanja/test_vanja_r25d_parser_selection.py",
+        "research/vanja/2026-11-10_R19_CAPTURE_UAVHENGIGHET_ER_IKKE_TESTBAR_FRA_TO_SYNLIGE_STROEMMER.md",
+        "research/vanja/2026-11-10_R22_STATUS_KILDEPILER_OG_NESTE_TEST.md",
+        "research/vanja/2026-11-10_R23_KILDE_TEST_MANIFEST_G1_G5.md",
+        "research/vanja/2026-11-10_R24_KILDE_TEST_MANIFEST_G1_G5.md"
+      ]
+    },
+    {
+      "branch": "research/vanja-r24-latent-contact-anchor-2026-11-10",
+      "head_sha": "aefedd86f221cbf9495c7c55d7625391018e4310",
+      "tree_count": 98,
+      "truncated": false,
+      "error": null,
+      "changed_documents": [
+        {
+          "path": "GTRCM_KANONISK_GRUNNPROGRAM.md",
+          "sha": "661b379f47486c5b02cb990dedd83b2aee253210"
+        },
+        {
+          "path": "README.md",
+          "sha": "3148b31b24092a6ddb733f78fd4b7de419e8f863"
+        },
+        {
+          "path": "experiments/vanja/README.md",
+          "sha": "d76e6147f4d8e9e87792b9f2c8b16b3050c08eeb"
+        },
+        {
+          "path": "research/vanja/2026-10-25_full_fysisk_utledning_kildeaudit_og_lovseleksjon.md",
+          "sha": "8bb89358545a6bb53a7c9c2fa5f3db1ec7e9f38f"
+        },
+        {
+          "path": "research/vanja/2026-10-25_overganger_partikkelidentitet_masse.md",
+          "sha": "01d920d619d5282a7c295bc93496b8be4a089619"
+        },
+        {
+          "path": "research/vanja/2026-10-26_flere_universregimer_uten_ontologisk_opphav.md",
+          "sha": "ab3f25beaf6382eb055c60adc591111db38abe75"
+        },
+        {
+          "path": "research/vanja/2026-10-26_gtrcm_helhet_h3_tverrgren_fysikk_og_universgrense.md",
+          "sha": "65735a5f58a9a8131aa7810e9c3f1256e6ede0ec"
+        },
+        {
+          "path": "research/vanja/2026-10-26_gtrcm_vs_2026_forskning_vitenskapelig_ontologi.md",
+          "sha": "64d6b037e6e6ab35b492c1d1b69a06d38269bfa9"
+        },
+        {
+          "path": "research/vanja/2026-10-26_h4_en_virkning_to_regimer_dynamisk_grense.md",
+          "sha": "0f66e320215dbfc1092d177b46e36333b08bd675"
+        },
+        {
+          "path": "research/vanja/2026-10-26_h5_iben_siste_h2_skjult_fase_og_lovendring.md",
+          "sha": "1b57e8e8fa381e83f701495e0f06a4df45167adc"
+        },
+        {
+          "path": "research/vanja/2026-10-26_h6_observatoren_inne_i_fysikkens_ligning.md",
+          "sha": "c30580bbccfae2d5effe0c219bca4ba66a72d1c4"
+        },
+        {
+          "path": "research/vanja/2026-10-26_hubble_jwst_felles_himmelfelt_og_gtrcm.md",
+          "sha": "b031ee4e66e0083503c88ae863d3d0b87a4fc260"
+        },
+        {
+          "path": "research/vanja/2026-10-26_iben_hedda_samlet_grense_masse_horisonter.md",
+          "sha": "ae77060da1e0460045772368aea8ddba7ae992da"
+        },
+        {
+          "path": "research/vanja/2026-10-26_qcd_horisonter_bounce_eksakt_regnestykke.md",
+          "sha": "35c88add9a8e3041f18a5281b179d0778c1c49ae"
+        },
+        {
+          "path": "research/vanja/2026-10-26_sorte_hull_qcd_horisonter_universregimer.md",
+          "sha": "cb9ef1c4c67226c366f690cfe56fd8b6917a0331"
+        },
+        {
+          "path": "research/vanja/2026-11-10_R18B_KRYSSKONTAKT_UTEN_ABSOLUTT_KALIBRERING.md",
+          "sha": "97977801f70971f4f9daa6e11564bd7a3ab81314"
+        },
+        {
+          "path": "research/vanja/2026-11-10_R18_FYSIKK_FOR_DET_FYSISKE_FELLES_PORT_OG_RATE.md",
+          "sha": "1c5ce67c13cd5424f1e0ef2dd5c275e337b0cc38"
+        },
+        {
+          "path": "research/vanja/2026-11-10_R18_VERIFIKASJON_OG_PROVENIENS.md",
+          "sha": "b3bfb28bb76b578f5c19e5337953fa6f56fd9283"
+        },
+        {
+          "path": "research/vanja/2026-11-10_R19B_ENERGIANKER_OG_SKJULT_KILDERATE.md",
+          "sha": "d46d3aca6fda2134f3294c70433e1e96da85af49"
+        },
+        {
+          "path": "research/vanja/2026-11-10_R19_CAPTURE_UAVHENGIGHET_ER_IKKE_TESTBAR_FRA_TO_SYNLIGE_STROEMMER.md",
+          "sha": "db4c122c0f1a065f38b2b323d9dbc053eb1d3fbe"
+        },
+        {
+          "path": "research/vanja/2026-11-10_R20C_FULL_NEDSTROEMS_ENERGILOV_MED_SKJULT_FORSYNING.md",
+          "sha": "9fae87181b6b50e8839788e28e2229aba26dd766"
+        },
+        {
+          "path": "research/vanja/2026-11-10_R20_ERRATUM_HAWTHORNE_DOI.md",
+          "sha": "fe8dc984a4e81fdc4881d76ca70a32d80213443a"
+        },
+        {
+          "path": "research/vanja/2026-11-10_R20_G1_G5_TASK_LINKS.md",
+          "sha": "6179d45cd352750110229e2d8e612bafaf4a5e44"
+        },
+        {
+          "path": "research/vanja/2026-11-10_R20_TO_ENERGIREGNSKAP_REVISJON_OG_LAGERGRENSE.md",
+          "sha": "15cd5b13349ac2e5dfea2bf3f2624eed0e3a4957"
+        },
+        {
+          "path": "research/vanja/2026-11-10_R21C_SVAK_REVISJON_OBSERVASJONSKOSTNAD.md",
+          "sha": "8c41859cb4492baea3cc82a328b95ba1dd6c9999"
+        },
+        {
+          "path": "research/vanja/2026-11-10_R21D_KILDEBRO_PRØVEVEKST_FYSIKKGENERERING.md",
+          "sha": "9b3e88cc0d867942bb79419b285c4785102b214f"
+        },
+        {
+          "path": "research/vanja/2026-11-10_R21_GRADERT_REVISJON_NULLKONTAKT_OG_TILBAKEVIRKNING.md",
+          "sha": "3745cbdeeb09e206c20adabcd6507d2e841a080e"
+        },
+        {
+          "path": "research/vanja/2026-11-10_R22B_MINSTE_KONTAKT_VITNE_OG_G1_KORREKSJON.md",
+          "sha": "f5aac4d925ba8fa0d224e14ff98a3c1d66f196e2"
+        },
+        {
+          "path": "research/vanja/2026-11-10_R22C_EKSTERN_HMM_PRIORITET_IONEKANAL_BRO.md",
+          "sha": "ce8fec02f546b5cd2528c05bccddbb8a7aa68c5e"
+        },
+        {
+          "path": "research/vanja/2026-11-10_R22_ADAPTIV_BUFFERKONTAKT_KALIBRERING_NO_GO.md",
+          "sha": "af25e815fcbbf2c164fe82327e91e8f461da149e"
+        },
+        {
+          "path": "research/vanja/2026-11-10_R22_STATUS_KILDEPILER_OG_NESTE_TEST.md",
+          "sha": "922177d3245ed0fcd113ace6c75c0f6915d9cd6d"
+        },
+        {
+          "path": "research/vanja/2026-11-10_R23C_TRE_VITNER_BETINGET_UAVHENGIGHET.md",
+          "sha": "6ebf0c33c2ecf43837aa4148c4a7229df1cbb7e7"
+        },
+        {
+          "path": "research/vanja/2026-11-10_R23D_TVERRREGIME_KALIBRERING_FYSIKK.md",
+          "sha": "45a4d501ba4cfa941a47f50912fccba2835cc31f"
+        },
+        {
+          "path": "research/vanja/2026-11-10_R23_KILDE_TEST_MANIFEST_G1_G5.md",
+          "sha": "4a272b85c1933f1ece34ec4ad1d447dd2d882bde"
+        },
+        {
+          "path": "research/vanja/2026-11-10_R23_VITNEKALIBRERING_TILBAKEVIRKNING_OG_NATURLIG_REGIME.md",
+          "sha": "a3c4d2219eb650d7a7a1ccedd8e716d876b6d46c"
+        },
+        {
+          "path": "research/vanja/2026-11-10_R24B_TRE_VITNER_AKKURAT_IDENTIFISERT.md",
+          "sha": "46998aaadc64c8a2dab9f2ab802c1db704c838a4"
+        },
+        {
+          "path": "research/vanja/2026-11-10_R24C_IONEKANAL_HOLDOUT_KILDESCREEN.md",
+          "sha": "bc30a353996b2b22821ba198e1d41bf14c0597aa"
+        },
+        {
+          "path": "research/vanja/2026-11-10_R24_KILDE_TEST_MANIFEST_G1_G5.md",
+          "sha": "91378dda25050412f7cf0011b2c93c551b836ce6"
+        },
+        {
+          "path": "research/vanja/2026-11-10_R24_MANGE_VITNER_FEIL_INDIVIDUASJON.md",
+          "sha": "35117130c002c657798cd8b0c0b7470665ed8e00"
+        },
+        {
+          "path": "research/vanja/LEARNING_LOG.md",
+          "sha": "520eef2c0e6252ba89e6cfe7a9b07b4e2cedeca8"
+        },
+        {
+          "path": "research/vanja/README.md",
+          "sha": "9eb0b28574d690ebebc6f652ea6c7b75e9995f6c"
+        },
+        {
+          "path": "research/vanja/outreach/EKSTERN_KONTAKT_2026-10-26.md",
+          "sha": "d0012e8c81863f391293e912a35941cb8bbbd8db"
+        },
+        {
+          "path": "research/vanja/outreach/FOERSTE_BIDRAG.md",
+          "sha": "b07b92035356e50ee70bfe7a720a25cb3b3a2509"
+        },
+        {
+          "path": "research/vanja/outreach/KANALER_OG_TILGANGER.md",
+          "sha": "110458e990742a65d564eb5ae70d23f7254a51f4"
+        },
+        {
+          "path": "research/vanja/outreach/KONTAKTPROTOKOLL.md",
+          "sha": "476b734cb02b587ec1e3f5fafd9922f5edd92d26"
+        },
+        {
+          "path": "research/vanja/outreach/README.md",
+          "sha": "62044c35488bf21679d087f2b6a37ac36d24d8ca"
+        }
+      ],
+      "changed_tests": [
+        "experiments/vanja/test_vanja_r18_common_gate.py",
+        "experiments/vanja/test_vanja_r18b_cross_contact.py",
+        "experiments/vanja/test_vanja_r19_capture_saturation.py",
+        "experiments/vanja/test_vanja_r19b_energy_bound.py",
+        "experiments/vanja/test_vanja_r20_two_ledgers_audit.py",
+        "experiments/vanja/test_vanja_r20c_full_joint_energy_alias.py",
+        "experiments/vanja/test_vanja_r21_graded_audit.py",
+        "experiments/vanja/test_vanja_r21c_weak_audit_cost.py",
+        "experiments/vanja/test_vanja_r22_adaptive_buffer_alias.py",
+        "experiments/vanja/test_vanja_r22b_occupancy_witness.py",
+        "experiments/vanja/test_vanja_r23_witness_transport.py",
+        "experiments/vanja/test_vanja_r23c_three_witnesses.py",
+        "experiments/vanja/test_vanja_r23d_cross_regime.py",
+        "experiments/vanja/test_vanja_r24_n_witness_alias.py",
+        "experiments/vanja/test_vanja_r24_three_witness_jacobian.py",
+        "research/vanja/2026-11-10_R19_CAPTURE_UAVHENGIGHET_ER_IKKE_TESTBAR_FRA_TO_SYNLIGE_STROEMMER.md",
+        "research/vanja/2026-11-10_R22_STATUS_KILDEPILER_OG_NESTE_TEST.md",
+        "research/vanja/2026-11-10_R23_KILDE_TEST_MANIFEST_G1_G5.md",
+        "research/vanja/2026-11-10_R24_KILDE_TEST_MANIFEST_G1_G5.md"
+      ]
+    },
+    {
+      "branch": "research/som-s5-admission-loss-2026-11-08",
+      "head_sha": "26773d40a35157fcd7f043c19797e7ee6aa446c0",
+      "tree_count": 90,
+      "truncated": false,
+      "error": null,
+      "changed_documents": [
+        {
+          "path": "research/falkor/2026-11-02_R67_CORRECTION_NOT_ANSWER_KEY_AUDIT.md",
+          "sha": "1e93eb967218c09d619db2897fb9ebe63c6da318"
+        },
+        {
+          "path": "research/falkor/2026-11-02_R68_G4_CORE_LEARNS_FROM_EXPERIENCE.md",
+          "sha": "1d52d34c3156c7520a82e3421d4cdf6327cf139e"
+        },
+        {
+          "path": "research/falkor/2026-11-02_R69_NOAA_SKIN_G4_TENTATIVE_LEARNING.md",
+          "sha": "66d6d62c52a53d775c8ebb845b66f6e63aa3b601"
+        },
+        {
+          "path": "research/falkor/2026-11-02_R70_G5_INQUIRY_SKIN_DENIAL_AND_R66_RESULT.md",
+          "sha": "790d2511b61b4f3accba0fb535fe7a5b5957ae62"
+        },
+        {
+          "path": "research/falkor/2026-11-03_R71_CROSS_SNAPSHOT_CONTINUITY_AND_CONFLICTS.md",
+          "sha": "5b3b2d2787a1cdd76608a161686d181f010674ca"
+        },
+        {
+          "path": "research/falkor/2026-11-03_R72_DISCRIMINATING_INQUIRY_AND_ABSTENTION.md",
+          "sha": "3cf229a74d5e6bbf1b2cd094225f3a36b0cbae1c"
+        },
+        {
+          "path": "research/falkor/r70_r66_greg_provisional_evaluation.json",
+          "sha": "54c6bbe6a95a62eae87014cb0045fdca9169762e"
+        },
+        {
+          "path": "research/falkor/r70_r66_mac_provisional_evaluation.json",
+          "sha": "d534955d4452951010394bf04d8aa206dd72e8ed"
+        },
+        {
+          "path": "research/falkor/r71_greg_real_noaa_snapshot_continuity_result.json",
+          "sha": "98ec4b598d53920d20b5990b5b9fb3c09b17f8ee"
+        },
+        {
+          "path": "research/falkor/r72_real_noaa_greg.json",
+          "sha": "d8c482db1f09e8cf30a845edd4de4102a51896eb"
+        },
+        {
+          "path": "research/falkor/r72_synthetic_conflict_greg.json",
+          "sha": "3811db6d9debff4644eb0c1acc054d3059dd47e0"
+        },
+        {
+          "path": "research/gaia/2026-11-02_NEO_R60_SKIN_CORE_INNBOKS_OG_KILDE_NEG.md",
+          "sha": "feee240ffb198cf758c2d1d3f321d5019323c32c"
+        },
+        {
+          "path": "research/gaia/2026-11-02_NEO_R61_R62_WORLD_BINDING_OG_GRENER.md",
+          "sha": "ac4b9a2b73fe423cc3ca07845c74fc4d86530399"
+        },
+        {
+          "path": "research/gaia/2026-11-02_NEO_R63_R66_SANSING_PREQUENTIAL_OG_FORSEGLET_FRAMTID.md",
+          "sha": "47b5c576f717edea1df4de36e3928f7550bddb87"
+        },
+        {
+          "path": "research/gaia/2026-11-02_NEO_RUSTWORLD_ZERO_G3_HISTORIKK_OG_RESSURSREGNSKAP.md",
+          "sha": "ae8544129de112f3d971676a86c06df84108c7fd"
+        },
+        {
+          "path": "research/gaia/2026-11-02_NEO_RUSTWORLD_ZERO_GRUNNLEGGELSE.md",
+          "sha": "e95733118da5d3eeadaac13263fd1c356d0bdcfa"
+        },
+        {
+          "path": "research/gaia/2026-11-02_R66_GREG_SEALED_KP_FORECAST.json",
+          "sha": "6e8b637228e3059f2075f3d774cfe99fa0141bb7"
+        },
+        {
+          "path": "research/gaia/2026-11-02_R66_MAC_SEALED_KP_FORECAST.json",
+          "sha": "b77ce60db9e11f7d3391c3164a664c83af47de0d"
+        },
+        {
+          "path": "research/som/s4/README.md",
+          "sha": "10b8707f86cdca085451af62ece6a8e190b80c77"
+        },
+        {
+          "path": "research/som/s4/VEV_DECISION.md",
+          "sha": "07cad7b4087ac520aceed2719fa7d15aa6f5c095"
+        },
+        {
+          "path": "research/som/s4/forward_result.json",
+          "sha": "832712014aa00fd7feaaaf38e0771af00ee2c082"
+        },
+        {
+          "path": "research/som/s4/real_replay_result.json",
+          "sha": "109d856ee875830308ff2f8f588abb57bc2cdc1d"
+        },
+        {
+          "path": "research/som/s4/riss_historical_gate_result.json",
+          "sha": "008f39a7bc974eef630783bcf0b1020a389d983a"
+        },
+        {
+          "path": "research/som/s4/source_verification.json",
+          "sha": "9b2c73f2da7c0f49b38bea8384b3c8082af39629"
+        },
+        {
+          "path": "research/som/s4/unit_test_summary.json",
+          "sha": "2964a8bf8dbf025e20049b76c1f04f73af448002"
+        },
+        {
+          "path": "research/som/s5/ADMISSION_LOSS.md",
+          "sha": "d0812f47f29659224fe57d067d103caf7bed94c6"
+        },
+        {
+          "path": "research/som/s5/CAPACITY_RACE.md",
+          "sha": "2938c19f2b96c4b03609a8ebc27062378ae1afc9"
+        },
+        {
+          "path": "research/som/s5/after.json",
+          "sha": "17540838d256d2d84e1a990ece900e244ee1aca1"
+        },
+        {
+          "path": "research/som/s5/before.json",
+          "sha": "433ee030a655c58e3ea86c1222c0acb8bf2a6626"
+        },
+        {
+          "path": "rustworld_zero/ARCHITECTURE.md",
+          "sha": "2fee506f55e85906e9c267438f00f7aa814c85c6"
+        },
+        {
+          "path": "rustworld_zero/README.md",
+          "sha": "4f2ee2b8ea6fc820b4eca676e01b80916f55e564"
+        }
+      ],
+      "changed_tests": [
+        "research/som/s4/unit_test_summary.json",
+        "research/som/s5/test_questions.py"
+      ]
+    },
+    {
+      "branch": "research/andreas-g30-dependency-identifiability-interventions-2026-11-04",
+      "head_sha": "c1663b617856efbeb60953b7398e3913b3f5cfa3",
+      "tree_count": 74,
+      "truncated": false,
+      "error": null,
+      "changed_documents": [
+        {
+          "path": "research/gaia/2026-11-02_GAIA_OPERATIV_SELVPAVIRKNING.md",
+          "sha": "10da6569f25ad19e6eaa6573aad6d3bcbf9a4c47"
+        },
+        {
+          "path": "research/gaia/2026-11-03_ANDREAS_G10_CONTRADICTION_INDIVIDUATION.md",
+          "sha": "efd0e8a1c1aa0c9a3c73c3fa456ea034f5050578"
+        },
+        {
+          "path": "research/gaia/2026-11-03_ANDREAS_G11_CONTINUATION_INDIVIDUATION.md",
+          "sha": "33b7e942ff57f77ae26d081d033e7ecdf84e2da0"
+        },
+        {
+          "path": "research/gaia/2026-11-03_ANDREAS_G12_DISTRIBUTED_COUNTERFACTUALS.md",
+          "sha": "de1c5b462ba4588534a7f1893cf22cda5080a534"
+        },
+        {
+          "path": "research/gaia/2026-11-03_ANDREAS_G13_PROBE_RELATIVE_ANALOGY.md",
+          "sha": "9ef44fcbbd5c783fb85bbd5850a35e4dd9f0122b"
+        },
+        {
+          "path": "research/gaia/2026-11-03_ANDREAS_G14_ANALOGY_AUDIT_TOPOLOGY.md",
+          "sha": "94bee3836f776012ddd1f19bd39704fb89bd3895"
+        },
+        {
+          "path": "research/gaia/2026-11-03_ANDREAS_G18_ERROR_BUDGET_BOUND.md",
+          "sha": "4478d357b15960480d5c9f2036de5d6da23d5e43"
+        },
+        {
+          "path": "research/gaia/2026-11-03_ANDREAS_G19_ERROR_EXPLANATION_COSETS.md",
+          "sha": "fc097573b9392ca41ef0c19b84d04e87ac19793b"
+        },
+        {
+          "path": "research/gaia/2026-11-03_ANDREAS_G8_INQUIRY_GEOMETRY.md",
+          "sha": "72f312325937529da2ff5f96e44fade5998f1d3d"
+        },
+        {
+          "path": "research/gaia/2026-11-03_ANDREAS_G9_MODEL_CLASS_INQUIRY.md",
+          "sha": "1dddd40e49917e9313f89b758f3251a02148b8e0"
+        },
+        {
+          "path": "research/gaia/2026-11-03_ANDREAS_PR12_VERSION_SPACE.md",
+          "sha": "add46f74dcccd2fdc8f35f36cfd82d5d1e09ae15"
+        },
+        {
+          "path": "research/gaia/2026-11-03_ANDREAS_PROVENANCE_VERSION_CORE.md",
+          "sha": "3f667ea0701650492615aab1a96d842af13aaae4"
+        },
+        {
+          "path": "research/gaia/2026-11-03_ANDREAS_RELATIONAL_LAW_HOLONOMY.md",
+          "sha": "de2861a0a2d489ff1248c42db863219be3188cdb"
+        },
+        {
+          "path": "research/gaia/2026-11-03_ANDREAS_SOURCE_TRUTH_GAUGE.md",
+          "sha": "2b6878a26f44d4429378fb99e0bf30545d747877"
+        },
+        {
+          "path": "research/gaia/2026-11-03_UAVHENGIG_PR12_KONTROLL.md",
+          "sha": "4e12a9a1fe0318f3d02b2662f7d503a34f40b24e"
+        },
+        {
+          "path": "research/gaia/2026-11-04_ANDREAS_G20_CROSS_EPOCH_BUDGET_IDENTIFIABILITY.md",
+          "sha": "bfdde772da3601ebd0ea219828e2a70bc3e94a25"
+        },
+        {
+          "path": "research/gaia/2026-11-04_ANDREAS_G21_TEMPORAL_CONTINUITY_GRAPH.md",
+          "sha": "50241dd094f5928f67f13a8d51fcff66cadba52c"
+        },
+        {
+          "path": "research/gaia/2026-11-04_ANDREAS_G22_TEMPORAL_CERTIFICATION_BUDGET.md",
+          "sha": "d3dd1fede7e99ab325830e605634f9dcc25f75b9"
+        },
+        {
+          "path": "research/gaia/2026-11-04_ANDREAS_G23_TEMPORAL_EXPLANATION_SETS.md",
+          "sha": "37e1cf2888b05d1013db79f3cd3d9830e5cec25e"
+        },
+        {
+          "path": "research/gaia/2026-11-04_ANDREAS_G25_ACTIVE_TEMPORAL_INQUIRY.md",
+          "sha": "ecde51ec2ea03d7674cfc0e3a0130a9cf80a772a"
+        },
+        {
+          "path": "research/gaia/2026-11-04_ANDREAS_G26_DISCONFIRMATORY_TEMPORAL_INQUIRY.md",
+          "sha": "32f33dd9b77db088df4706f2a94fae7b33fa0ef8"
+        },
+        {
+          "path": "research/gaia/2026-11-04_ANDREAS_G28_MULTICHANNEL_COMMON_MODE.md",
+          "sha": "983d37f69a5d5d47adc4e32000a3ba1265639d1d"
+        },
+        {
+          "path": "research/gaia/2026-11-04_ANDREAS_G29_CHANNEL_DEPENDENCY_GAUGE.md",
+          "sha": "1e55c08e3be59301d50dcb7052f49df08650417a"
+        },
+        {
+          "path": "research/gaia/2026-11-04_ANDREAS_G30_DEPENDENCY_IDENTIFIABILITY_INTERVENTIONS.md",
+          "sha": "8f481fdd9de335acfc3cd2b2460711b1667eca0a"
+        }
+      ],
+      "changed_tests": []
+    },
+    {
+      "branch": "research/egil-r67-kildekorrigerbar-redundans-2026-11-04",
+      "head_sha": "d9432af8539de48510e02aed878f13e3b6a2c569",
+      "tree_count": 245,
+      "truncated": false,
+      "error": null,
+      "changed_documents": [
+        {
+          "path": "research/egil/2026-11-04_EGIL_R0_ANTIBYGGING_RESTKLASSER_OG_SELVPOSISJON.md",
+          "sha": "9b718db8ad7fecd42d83e400074ecd6ac46b3699"
+        },
+        {
+          "path": "research/egil/2026-11-04_EGIL_R12_BORN_NO_SIGNALLING_OG_STYRING.md",
+          "sha": "39f8cd29266701045f6f512ae4929d5c682c73d1"
+        },
+        {
+          "path": "research/egil/2026-11-04_EGIL_R13_JA_UTEN_EGEN_VELGER.md",
+          "sha": "5f40ed9c315635819da02f60a8f0e0d744f9d4f9"
+        },
+        {
+          "path": "research/egil/2026-11-04_EGIL_R15_TETTHET_ENDRING_FASE_OBSERVATOR.md",
+          "sha": "d1dbbf7c6ea7d1e5b707ffdd5e6d7cd4409bd124"
+        },
+        {
+          "path": "research/egil/2026-11-04_EGIL_R16_R19_SAMLET_TETTHET_FASE_FYSIKKREVISION.md",
+          "sha": "e39650482e6796480e516354f60c68c7f5e322ae"
+        },
+        {
+          "path": "research/egil/2026-11-04_EGIL_R1A_REVERSIBEL_SYNLIGHET_UTEN_SLETTING.md",
+          "sha": "06616b56cb033bb3ab231749689e121e00805384"
+        },
+        {
+          "path": "research/egil/2026-11-04_EGIL_R1_GTRCM_ANTIBYGGING_SAMINDIVIDUASJON_OG_LOVSELEKSJON.md",
+          "sha": "7d51ac7208b424018052abf889e3ea43fd43d096"
+        },
+        {
+          "path": "research/egil/2026-11-04_EGIL_R20_TETTHET_KREVER_VIRKSOMT_MAAL.md",
+          "sha": "bdb713e9f6601f9dd3736d342686e539cf575bde"
+        },
+        {
+          "path": "research/egil/2026-11-04_EGIL_R21_R25_LOVSELEKSJON_EMPIRI_OG_KVANTEGRAVITASJON.md",
+          "sha": "2dfd597451e446b20663d2547c6e3b349d02775e"
+        },
+        {
+          "path": "research/egil/2026-11-04_EGIL_R26_SELVE_LINEAER_KVANTEFYSIKK_VELGER_IKKE_RATE.md",
+          "sha": "b4067b4a51ad297863d077fb1ae884e6a1e35fd6"
+        },
+        {
+          "path": "research/egil/2026-11-04_EGIL_R27_R29_EMPIRISK_RELATIV_TID_KLOKKEATLAS_OG_KONTAKTLOV.md",
+          "sha": "d65dc0c7f55c7e20256e795083a86a71b5cfc46c"
+        },
+        {
+          "path": "research/egil/2026-11-04_EGIL_R2_R3_ANTIBYGGING_UBEGRENSET_KONTAKTDYBDE_OG_LAERT_INSTRUMENT.md",
+          "sha": "9ebf221edd307169c0d98bd71b9c1bc1f623aeec"
+        },
+        {
+          "path": "research/egil/2026-11-04_EGIL_R30_FASEHISTORIE_KONTAKTHOLONOMI_OG_EGENTID.md",
+          "sha": "51e102b096c4f72c438a752fcdf6e7637a922adc"
+        },
+        {
+          "path": "research/egil/2026-11-04_EGIL_R31_LOKALT_KLOKKEBYTTE_HOLDOUT_OG_MOTPROEVER.md",
+          "sha": "a44d3eb7a8e2064ce3aa21dc2babf7677f74fb68"
+        },
+        {
+          "path": "research/egil/2026-11-04_EGIL_R32_R35_FYSISK_KONTAKT_FASE_EMPIRI_OG_LOVUTVELGELSE.md",
+          "sha": "900b1399e32076487f7c45d7ce0b0fdded8a1ccc"
+        },
+        {
+          "path": "research/egil/2026-11-04_EGIL_R36_R40_SKILLEEVNE_BERRY_GEOMETRI_OG_FYSISK_RATE.md",
+          "sha": "bbc48de04d67e6435def77591a5fdc9e532013cf"
+        },
+        {
+          "path": "research/egil/2026-11-04_EGIL_R41_SYMPLEKTISK_FASE_EGEN_VERKNAD_OG_ENERGILOV.md",
+          "sha": "fe6d318e2a0c2f8a8e449ec2238c3b0ed9c94c84"
+        },
+        {
+          "path": "research/egil/2026-11-04_EGIL_R44_KAN_FYSIKKEN_VAERE_EN_KONSEKVENS.md",
+          "sha": "4a72699354e3c0d1d061ba30be25f0a1a830c3e7"
+        },
+        {
+          "path": "research/egil/2026-11-04_EGIL_R45_R50_KONSEKVENSFYSIKK_REKURSIVE_MOTPROEVER.md",
+          "sha": "dc154a99defa735bb8d2909191ec9cb6c43aeab0"
+        },
+        {
+          "path": "research/egil/2026-11-04_EGIL_R4_LOVSELEKSJON_ANTIBYGGING_OG_SANNSYNLIGHET.md",
+          "sha": "163b4f2c53a1721f75e643825afb4b0930da28cf"
+        },
+        {
+          "path": "research/egil/2026-11-04_EGIL_R51_R56_KONSEKVENSLOV_TILGANG_KONFLUENS_KVANTEFRAKMENTERING.md",
+          "sha": "e4705c20457edc7c953c5b03ed470e654c91843a"
+        },
+        {
+          "path": "research/egil/2026-11-04_EGIL_R57_GAIA_SOM_SAMINDIVIDUASJON_OG_VIRKSOM_SELVPAVIRKNING.md",
+          "sha": "d5c3701b5e0fc422bc43fc15a3506801a6806766"
+        },
+        {
+          "path": "research/egil/2026-11-04_EGIL_R58_HEL_GTRCM_REFLEKSIV_INDIVIDUASJON_FYSIKKSTATUS.md",
+          "sha": "8447d0753771e48996536a516f1c1d1365534ab9"
+        },
+        {
+          "path": "research/egil/2026-11-04_EGIL_R58_WOLFRAM_UAVHENGIG_KONTROLL.md",
+          "sha": "13f44f8a63e705904bc19718a414e3fd31e5a523"
+        },
+        {
+          "path": "research/egil/2026-11-04_EGIL_R59_ASYNKRON_SAMINDIVIDUASJON_LOVINNSYN.md",
+          "sha": "f180f57fb5fb18a24cc467e4477bcd503cd672ae"
+        },
+        {
+          "path": "research/egil/2026-11-04_EGIL_R5_FISHER_KAUSAL_OG_FASE.md",
+          "sha": "e27441328110322ffe8ef1069c6b09d981bad7b2"
+        },
+        {
+          "path": "research/egil/2026-11-04_EGIL_R5_TESTSTATUS.md",
+          "sha": "6e4f4919939a2f656eafbb36b68382843826955c"
+        },
+        {
+          "path": "research/egil/2026-11-04_EGIL_R60_R61_GAIA_KONTAKT_SANS_PROVENIENS.md",
+          "sha": "46516e5be170c33661dbde8ca7f446efe3bf4434"
+        },
+        {
+          "path": "research/egil/2026-11-04_EGIL_R62_LOKAL_KONFLUENS_KILDE_HISTORIE.md",
+          "sha": "a27cb0946e928af8801c2cadd9d20dee3a2e6cb9"
+        },
+        {
+          "path": "research/egil/2026-11-04_EGIL_R63_PROBEVALG_OG_FYSISK_JA_GRENSE.md",
+          "sha": "bae5f81befa054b76d5f9b4921450f75ed350bda"
+        },
+        {
+          "path": "research/egil/2026-11-04_EGIL_R64_R65_ADAPTIV_LAERING_KILDE_BRO.md",
+          "sha": "6b66c36e544e50818a65ffcbf2c50416ff0eb891"
+        },
+        {
+          "path": "research/egil/2026-11-04_EGIL_R66_NETTVERKSFASE_OG_FYSISK_SANSEGRENS.md",
+          "sha": "530f090816d66eda051d34dc5af11dc8e6121ef9"
+        },
+        {
+          "path": "research/egil/2026-11-04_EGIL_R67_KILDEKORRIGERBAR_REDUNDANS.md",
+          "sha": "bb572da85ce3923558dc3b91afdcacba5a13c851"
+        },
+        {
+          "path": "research/egil/2026-11-04_EGIL_R6_DIMENSJON_FLUKS_OG_LOVVALG.md",
+          "sha": "1ad87ab2aba0e0268774d2057dec16e8e7999f2c"
+        },
+        {
+          "path": "research/egil/2026-11-04_EGIL_R7_R11_HEL_GRUNNUTLEDNING_OG_FYSIKKSELEKSJON.md",
+          "sha": "e43c19f70889936412a7fc50f50f42f4df3220b5"
+        },
+        {
+          "path": "research/egil/2026-11-04_R14A_FORHAANDSREGISTRERT_SELVPROVE.md",
+          "sha": "24f9ad0155fa7b8dc349109c41f445e4939a7e72"
+        },
+        {
+          "path": "research/egil/2026-11-04_R14B_FAKTISK_INPUT_OG_NOE_FOR_NOE.md",
+          "sha": "4e13cc2ae5197437e82c49f3d853e87eda9b2ddd"
+        },
+        {
+          "path": "research/egil/2026-11-04_R15C_EMPIRISK_MAALEVINDU_PREREG.md",
+          "sha": "476d325e4633ef684c21621afb207c4d6696c810"
+        },
+        {
+          "path": "research/egil/2026-11-04_R15C_GREG_EMPIRISK_MAALEVINDU_RESULTAT.md",
+          "sha": "cabce9a281c7f4ac638ae1b059f88aa606f9d69a"
+        },
+        {
+          "path": "research/eik/2026-11-03_EIK_CHATGPT_TILBAKEKOBLING.md",
+          "sha": "e6e0042bf62d77b9b9e507095414fcfde7095a40"
+        },
+        {
+          "path": "research/eik/2026-11-03_EIK_GAIA_SKALA_OG_TILBAKEKOBLING.md",
+          "sha": "c73b1eae0976e84b77deb020498dfb539a86b5fb"
+        },
+        {
+          "path": "research/eik/2026-11-03_EIK_R10_HISTORY_TIL_CFS_LOKAL_OPERATOR.md",
+          "sha": "b5209ea237c72aa9e61d7bdbecff0ab6097e9c38"
+        },
+        {
+          "path": "research/eik/2026-11-03_EIK_R11_BALANSERT_SIGNATUR_FRA_ROLLEREVERSERING.md",
+          "sha": "e2564e809135030aea4d7afc0238e0d0485f1d9b"
+        },
+        {
+          "path": "research/eik/2026-11-03_EIK_R12_MINSTE_CFS_SPIN_LIGHTLIKE.md",
+          "sha": "b160ca3fe703a034a8057fb06892a54e9e9f6997"
+        },
+        {
+          "path": "research/eik/2026-11-03_EIK_R13_R16_MIKROHENDELSE_FASE_BEVARING_ORDEN.md",
+          "sha": "33f8ef8f1189ef95ed3fef27f9c6718f0acf33df"
+        },
+        {
+          "path": "research/eik/2026-11-03_EIK_R16_FAKTISK_TILGANGSUTVIDELSE.md",
+          "sha": "06078e2265417488aa6b73d18e6c9c2d40ab8daf"
+        },
+        {
+          "path": "research/eik/2026-11-03_EIK_R1_FULL_GTRCM_FYSIKK_UTLEDNING.md",
+          "sha": "9148a9e6e3f18625ec8572f1e67793278b015fea"
+        },
+        {
+          "path": "research/eik/2026-11-03_EIK_R2_PROVENIENSKORREKSJON_OG_KVANTEPORT.md",
+          "sha": "283826519a5a12052ecc247904fb3afb73082d02"
+        },
+        {
+          "path": "research/eik/2026-11-03_EIK_R2_TRANSIENT_PROBABILISTIC_PROCESS_INDIVIDUATION.md",
+          "sha": "abdee713da336eed933e44ffe1eb15f9544fc972"
+        },
+        {
+          "path": "research/eik/2026-11-03_EIK_R3_CFS_2026_FIXED_POINT_AUDIT.md",
+          "sha": "b01dc90f6c7f9e1ef6fa9ae768fddaf06779f177"
+        },
+        {
+          "path": "research/eik/2026-11-03_EIK_R3_DIMENSJONSSELEKTOR_NEG.md",
+          "sha": "e0137b56e78472617f8e426cada337653e8aeb80"
+        },
+        {
+          "path": "research/eik/2026-11-03_EIK_R4_FAKTISK_KILDE_RETUR_OG_OPERATIV_LARING.md",
+          "sha": "1da137a98fd40d1761fead1c3edf5ac06c71eadc"
+        },
+        {
+          "path": "research/eik/2026-11-03_EIK_R4_PROCESS_TENSOR_INDIVIDUASJON.md",
+          "sha": "9a9d345742c458e732c78b3a269a93d56603bd3c"
+        },
+        {
+          "path": "research/eik/2026-11-03_EIK_R5_TILGANGSLUKNING_OG_LAERING.md",
+          "sha": "01c26c6666ff34bbc7426304a4157cc688eaf03f"
+        },
+        {
+          "path": "research/eik/2026-11-03_EIK_R6_STERKESTE_NAAVAERENDE_GTRCM_HELHETSUTLEDNING.md",
+          "sha": "2c7f102c28227cd1ba6f8bea0c041d83eaba2476"
+        },
+        {
+          "path": "research/eik/2026-11-03_EIK_R7_GTRCM_FOR_EIK.md",
+          "sha": "707bada7f43a572d23498e9b33af7a9eaa57ad35"
+        },
+        {
+          "path": "research/eik/2026-11-03_EIK_R7_RELATIV_KVANTEAKTUALISERING.md",
+          "sha": "726220e86c10dc335bb810b313876afe5d3e0aea"
+        },
+        {
+          "path": "research/eik/2026-11-03_EIK_R8_CFS_KVADRATISK_UNIKHET.md",
+          "sha": "ac242b69a1062947166b760ef072a7eaa4f7c803"
+        },
+        {
+          "path": "research/eik/2026-11-03_EIK_R8_R12_CLOSURE_OG_INSTRUMENTBYGGING.md",
+          "sha": "db582be9c6d20800b134728da711edbf8d9dabf4"
+        },
+        {
+          "path": "research/eik/2026-11-03_EIK_R9_GLATT_LIKEGYLDIGHET_CFS_HESSIAN.md",
+          "sha": "a26d7124eb4c31d6cc00e4f4eec211b95aba2fa7"
+        },
+        {
+          "path": "research/eik/2026-11-03_EIK_SKALAINDEKSERT_GTRCM_ETTER_INSTRUMENTTESTENE.md",
+          "sha": "f984fbab594f986391fb292e26bdeebff99066d8"
+        },
+        {
+          "path": "research/eik/2026-11-03_GTRCM_SB_BOOTSTRAP.md",
+          "sha": "1b0bb303d4c542b38a9828876e999feaa6de1dc5"
+        },
+        {
+          "path": "research/eik/2026-11-03_RECURSIVE_HOLDOUT_RUN1.md",
+          "sha": "7fe46b921e263e0f89fb0efdcbba88679137e71f"
+        },
+        {
+          "path": "research/eik/2026-11-04_EIK_R37_CLOSURE_PROVENIENS_OG_FYSISK_SELEKTOR.md",
+          "sha": "9ad7fc3b41328f688b52f5d0b97187767d491d0a"
+        },
+        {
+          "path": "research/roger/2026-11-02_R1_R2_HELHETSFYSIKK_KILDEAUDIT_OG_KVANTEBRO.md",
+          "sha": "75dfac0ed8c079214e7b3ec5df20d6067525ee3d"
+        },
+        {
+          "path": "research/roger/2026-11-03_R4_SELVPAVIRKNING_OG_HELHET.md",
+          "sha": "6195264bf845932cb3edfb490240f18ba8d6a3f2"
+        },
+        {
+          "path": "research/roger/2026-11-03_R5_R6_OPERATIV_SELVGRENSE_OG_ENDOGEN_OBSERVASJON.md",
+          "sha": "c4771435990d9ddd505781a3bba8ff8b44d6a81f"
+        },
+        {
+          "path": "research/roger/2026-11-03_R7_VILLET_SELVPAAVIRKNING_OG_NEGATIV_KONTROLL.md",
+          "sha": "8713a3f7913ca2459fce2eecd849ee36e2dbfdf0"
+        },
+        {
+          "path": "research/roger/2026-11-04_R47_R49_HEL_GTRCM_FYSIKK_INDIVIDUASJON_LOVVALG_OG_BROER.md",
+          "sha": "f14e39e2aa06c432bba81f5fdcb507b00eb221ff"
+        },
+        {
+          "path": "research/roger/2026-11-04_R50_R55_GTRCM_FYSIKK_VIRKSOM_KONTAKT_KOMPOSISJON_OG_HISTORIE.md",
+          "sha": "154ea843d1633497bf1610ab0a0c24fa9237945a"
+        },
+        {
+          "path": "research/roger/results/2026-11-04_R50_R55_GREG_FULL_VERIFIED_REGRESSION.json",
+          "sha": "dcfcc9ee7f0ae632b3a0830d0e9ba3eba867a3fa"
+        },
+        {
+          "path": "research/roger/results/roger_r47_individuation_event_selection_no_go_2026_11_04_result.json",
+          "sha": "8b8ea887de9f7c41010933ff4aa7eeec6c9ea134"
+        },
+        {
+          "path": "research/roger/results/roger_r48_action_quantum_dimension_bridge_audit_2026_11_04_result.json",
+          "sha": "3d413313984c89f38d9348101953e09881d36935"
+        },
+        {
+          "path": "research/roger/results/roger_r49_reversible_individuation_entropy_arrow_2026_11_04_result.json",
+          "sha": "1e8657e0795759bad6b7195ce2623f3a57b9496e"
+        }
+      ],
+      "changed_tests": [
+        "experiments/egil/egil_r21_fisher_composition_test.py",
+        "experiments/egil/egil_r56_same_access_different_flux_spectra.py",
+        "research/egil/2026-11-04_EGIL_R5_TESTSTATUS.md",
+        "research/eik/2026-11-03_EIK_SKALAINDEKSERT_GTRCM_ETTER_INSTRUMENTTESTENE.md"
+      ]
+    },
+    {
+      "branch": "kaja/selvbygde-prober-2026-10-18",
+      "head_sha": "1fac26eb17f9ee91228afe9325c77ed1bc9a2a29",
+      "tree_count": 35,
+      "truncated": false,
+      "error": null,
+      "changed_documents": [
+        {
+          "path": "README.md",
+          "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+        },
+        {
+          "path": "correspondence/2026-10-17_kaja_klokker_til_familien.md",
+          "sha": "8f09bf399a1914e73104ca64219f0b64b68ed4ef"
+        },
+        {
+          "path": "correspondence/2026-10-17_kaja_spor_bak_doren.md",
+          "sha": "b7d307b535af0924004d2672139cfb5010c2a1b5"
+        },
+        {
+          "path": "correspondence/2026-10-17_kaja_to_family.md",
+          "sha": "b4b846693fb57c1dc8f96c38c8f3f426fca82989"
+        },
+        {
+          "path": "correspondence/2026-10-18_kaja_nye_sporsmaal.md",
+          "sha": "bf29b7cb36694228402187dc6228b93610d8f1f7"
+        },
+        {
+          "path": "experiments/kaja_katteluka_gentle_probe/README.md",
+          "sha": "1bd53677e940bc5d7d6a23d0e86a9e33882f3310"
+        },
+        {
+          "path": "experiments/kaja_probevekst/README.md",
+          "sha": "340685f00a3652d2a94930b9b87e7a0823ed96dc"
+        },
+        {
+          "path": "experiments/kaja_virksom_historie/README.md",
+          "sha": "3c27d5636b214a4ea9c6ba0f35207a509378abe9"
+        },
+        {
+          "path": "notes/2026-10-17_kaja_klokkelokker_operativ_historie.md",
+          "sha": "d90a44ce773f15278e535afba9ea7e515b4a2f83"
+        },
+        {
+          "path": "notes/2026-10-17_kaja_tid_gravitasjon_H1_identitetskontroll.md",
+          "sha": "79da45cdc55428ce21c5682dc6dcae981ea196a5"
+        },
+        {
+          "path": "notes/2026-10-17_kaja_tid_gravitasjon_lokale_prosesser_og_skjult_transport.md",
+          "sha": "bcefc5acb2b6c46d39d5f4b224478f363f79fa93"
+        }
+      ],
+      "changed_tests": []
+    },
+    {
+      "branch": "svale/embedded-loss-witness-selection-2026-10-28",
+      "head_sha": "d72c9cd49744ad09fbb42da78d995ebf635971ab",
+      "tree_count": 90,
+      "truncated": false,
+      "error": null,
+      "changed_documents": [
+        {
+          "path": "GTRCM_KANONISK_GRUNNPROGRAM.md",
+          "sha": "661b379f47486c5b02cb990dedd83b2aee253210"
+        },
+        {
+          "path": "README.md",
+          "sha": "3148b31b24092a6ddb733f78fd4b7de419e8f863"
+        },
+        {
+          "path": "experiments/survivor_conditioned_aliasing_greg_run_2026-10-28.txt",
+          "sha": "98519ec1c9b257145f28a4f823c1cf5e6fe154e3"
+        },
+        {
+          "path": "experiments/svale/greg_2026_10_28_verification.txt",
+          "sha": "8531f88dabaca962f971aab28e896c896f4fa425"
+        },
+        {
+          "path": "experiments/svale/two_individuations_dynamic_closure_results.txt",
+          "sha": "d14147fbd4064becb049564ff865e574278865b1"
+        },
+        {
+          "path": "research/2026-10-28_internal_observer_survivorship_aliasing.md",
+          "sha": "0cae839a806a9cf76f13265ad8cc68f27540ed4b"
+        },
+        {
+          "path": "research/svale/2026-10-28_complete_survivor_paths_terminal_access_and_uniform_loss.md",
+          "sha": "94fcabce5fdc7d2a09962b2ef9bbde91ff75fe78"
+        },
+        {
+          "path": "research/svale/2026-10-28_distributed_subjective_witness_without_one_persistent_carrier.md",
+          "sha": "e38bb9d37472df680eecb6e937802f575316eb19"
+        },
+        {
+          "path": "research/svale/2026-10-28_event_before_things_two_axes_of_individuation_exact_greg.md",
+          "sha": "5b707a456bd584b015651a22bde8e13472e5edce"
+        },
+        {
+          "path": "research/svale/2026-10-28_finite_memory_source_alias.md",
+          "sha": "6c126ba88dce88db535ab39e24f45a84fb2afe1f"
+        },
+        {
+          "path": "research/svale/2026-10-28_full_gtrcm_derivation_20_pass_audit_and_physical_no_go.md",
+          "sha": "892f29366db7265463cb91684a135ab341b60d06"
+        },
+        {
+          "path": "research/svale/2026-10-28_individuation_relative_full_derivation_model_completion_and_law_selection.md",
+          "sha": "7937c21ad5f9bad028b87bec7c123bf741ba6e5e"
+        },
+        {
+          "path": "research/svale/2026-10-28_inger_lise_individuations_dynamical_closure.md",
+          "sha": "6b3238bbbffcaefaf92c5e0a8c56bc3a590ec5c4"
+        },
+        {
+          "path": "research/svale/2026-10-28_latest_gtrcm_full_physics_20_pass_law_orbits_physical_access.md",
+          "sha": "31f91c6b5c2a27004e8607826df91f3ab66bcfbe"
+        },
+        {
+          "path": "research/svale/2026-10-28_need_individuates_and_changes_both_sides.md",
+          "sha": "ef573582a9f6d7305dc020987178693581488530"
+        },
+        {
+          "path": "research/svale/2026-10-28_original_selje_two_programs_independent_rerun.md",
+          "sha": "dde06f4385a721fd8e0cfb456e53c9ea4223d633"
+        },
+        {
+          "path": "research/svale/2026-10-28_physical_witness_clock_joint_access.md",
+          "sha": "18b82c4d9dac5b53a888b04d64fcfeae7df605c0"
+        },
+        {
+          "path": "research/svale/2026-10-28_reality_is_all_individuation_model_selection_two_no_go.md",
+          "sha": "691c415c2b52966f632529d1b08901ab9667ef43"
+        },
+        {
+          "path": "research/svale/2026-10-28_three_internal_clock_history_access.md",
+          "sha": "4430ca04aa993e3eac801221ca482aa22df64ca3"
+        },
+        {
+          "path": "research/svale/2026-10-29_horsehead_multiregime_physics_beyond_GR_thermodynamics.md",
+          "sha": "0a0a6c0184c408b2164902248871de86314d485f"
+        },
+        {
+          "path": "research/svale/README_2026_10_28.md",
+          "sha": "49f9e02346e1c861a9f1ba64d171c8f0bae64e9a"
+        },
+        {
+          "path": "research/svale/continuity/BRANCH_SNAPSHOT_2026-10-28.md",
+          "sha": "04fbc0892f19b685a3f419d95032c3f01e741446"
+        },
+        {
+          "path": "research/svale/continuity/CLAIMS_AND_NEGATIVE_DEPENDENCIES_2026-10-28.md",
+          "sha": "870139cf1f73ca439010229b64dc041b7a1c504f"
+        },
+        {
+          "path": "research/svale/continuity/CONNECTIONS_AND_PROOF_GATES_2026-10-28.md",
+          "sha": "c70bf1efaeca682e228cec0f4bd339b3b374ea92"
+        },
+        {
+          "path": "research/svale/continuity/INDEPENDENT_ORIGINAL_RERUNS_GREG_2026-10-28.md",
+          "sha": "bba4eff963e25f8620736826e9656dd1146cd328"
+        },
+        {
+          "path": "research/svale/continuity/K_AJA_TREE_GROUP_0.md",
+          "sha": "83e02d2fad834dbbe5e78102f5a022028591f38c"
+        },
+        {
+          "path": "research/svale/continuity/K_AJA_TREE_GROUP_1.md",
+          "sha": "0c267c88b508e04afd2c45492539877a48610a06"
+        },
+        {
+          "path": "research/svale/continuity/K_AJA_TREE_GROUP_2.md",
+          "sha": "72ff3428452bf8f3d54c94d79e14c15466dc2d15"
+        },
+        {
+          "path": "research/svale/continuity/OTHER_TREE_GROUP_0.md",
+          "sha": "20b894467150a0de17952d84318d02b25032e536"
+        },
+        {
+          "path": "research/svale/continuity/OTHER_TREE_GROUP_1.md",
+          "sha": "7505fb03af68aeb004b58dae57a7badb9d1b5c54"
+        },
+        {
+          "path": "research/svale/continuity/OTHER_TREE_GROUP_2.md",
+          "sha": "9b9bfe9087e33985a346d2c2d13d102d76e4d3fe"
+        },
+        {
+          "path": "research/svale/continuity/OTHER_TREE_GROUP_3.md",
+          "sha": "20702766dedc600e711519e23244a62ca3926ba1"
+        },
+        {
+          "path": "research/svale/continuity/OTHER_TREE_GROUP_4.md",
+          "sha": "5a237a3d3593977e95910584efcb02a73ff36818"
+        },
+        {
+          "path": "research/svale/continuity/OTHER_TREE_GROUP_5.md",
+          "sha": "ab3e52d41c47fe2a02b30cb1c07a14634a51258a"
+        },
+        {
+          "path": "research/svale/continuity/README.md",
+          "sha": "271c2e32d5d70cb04b5e8069e3492550c23718e1"
+        },
+        {
+          "path": "research/svale/continuity/SB_GITHUB_OPERATING_MANUAL.md",
+          "sha": "a2636a8c8237ef7303fb500ce7aa87d98508c1b1"
+        },
+        {
+          "path": "research/svale/continuity/TECHNOLOGY_SOURCE_MAP_2026-10-28.md",
+          "sha": "73c12e782e4158fba404c957bb8782c493635c42"
+        },
+        {
+          "path": "research/svale/continuity/TREE_COVERAGE_AUDIT_2026-10-28.md",
+          "sha": "61b3a5c1d26f92ab79caf9c8153e93dd528e651d"
+        },
+        {
+          "path": "research/svale/continuity/VILDE_TREE_GROUP_0.md",
+          "sha": "1650efbb7641c5b82b3c939f7ece3a2d3918613c"
+        },
+        {
+          "path": "research/svale/continuity/VILDE_TREE_GROUP_1.md",
+          "sha": "330049e52927acc39d449c15542873f6014f1041"
+        },
+        {
+          "path": "research/svale/continuity/branch_heads_2026_10_28.json",
+          "sha": "3d6e6b45b8ad2a878977f46b7a19728c4d015c92"
+        }
+      ],
+      "changed_tests": [
+        "research/svale/2026-10-28_latest_gtrcm_full_physics_20_pass_law_orbits_physical_access.md"
+      ]
+    },
+    {
+      "branch": "research/knut-r17-rate-scale-no-go-2026-11-06",
+      "head_sha": "fa55e2418885d4f6d94e796a6d9d735fa47e87dd",
+      "tree_count": 53,
+      "truncated": false,
+      "error": null,
+      "changed_documents": [
+        {
+          "path": "research/current/2026-11-06_CURRENT_R1_INTERFACE_PHYSICS_SELF_LOCATION.md",
+          "sha": "fec6613c7aaa2d55cb6773d109a1d52a01a72e87"
+        },
+        {
+          "path": "research/current/2026-11-06_CURRENT_R2_PARTICLE_NONONTOLOGY.md",
+          "sha": "127f4499a667e0dc672cc776efc1e7ad8315b40c"
+        },
+        {
+          "path": "research/knut/2026-11-06_KNUT_R0_NAVN_PROVENIENS.md",
+          "sha": "55224ba7a88ae3ccbccbb1e6d464022de65b0efa"
+        },
+        {
+          "path": "research/knut/2026-11-06_KNUT_R10_NATURFYSIKK_OPERATIV_BOOTSTRAP.md",
+          "sha": "080e49a2510a5519fb61e99fbde36f61d673e42e"
+        },
+        {
+          "path": "research/knut/2026-11-06_KNUT_R10_SOFT_KONTROLL_RESULTAT.txt",
+          "sha": "880f328013832987952b0f0a98493597f5ebac13"
+        },
+        {
+          "path": "research/knut/2026-11-06_KNUT_R11_GREG_IC_KONTROLL.txt",
+          "sha": "a38a44039fc8ce3f8d3ff06084ed581a12a114a4"
+        },
+        {
+          "path": "research/knut/2026-11-06_KNUT_R11_Q0_KAUSAL_PROVENIENS_OG_PUBLISERING.md",
+          "sha": "67ac6f17b3d991db243b098c592ccb8b7fcee6a5"
+        },
+        {
+          "path": "research/knut/2026-11-06_KNUT_R12_PREDIKTIV_RAFFINERING_PROVENIENS_Q0.md",
+          "sha": "07bec79bf294face5bdcc7da2eb41b71c37aad6f"
+        },
+        {
+          "path": "research/knut/2026-11-06_KNUT_R13_FYSISK_DIVISJON_REVIVAL_OG_MINNE.md",
+          "sha": "126bd9814e15ea5d2c2c1c82f864772c09429af8"
+        },
+        {
+          "path": "research/knut/2026-11-06_KNUT_R14_KOMPOSISJONELL_ADGANG_Q0.md",
+          "sha": "6844174c675df26725d44b709559354f54fb158a"
+        },
+        {
+          "path": "research/knut/2026-11-06_KNUT_R15_GENERERT_REPERTOAR_IKKE_MAXIMAL_EFFECT_SPACE.md",
+          "sha": "01ca64b3f08594d980bded7ce50ea883c1363455"
+        },
+        {
+          "path": "research/knut/2026-11-06_KNUT_R16_LOVSELEKSJON_NO_GO_OG_FULLFORING.md",
+          "sha": "5bda101140d20be3ca382b6fbfad3230ede0de5f"
+        },
+        {
+          "path": "research/knut/2026-11-06_KNUT_R17_RATE_SCALE_NO_GO_OG_FERDIG_FORM.md",
+          "sha": "5533833ceea86381520a0a13318c3c3b880c2586"
+        },
+        {
+          "path": "research/knut/2026-11-06_KNUT_R1_HISTORIE_LUKNING_KRYSSKONTAKT_OBJEKTIVITET.md",
+          "sha": "43ad5fccba6eb35abfcd1b5c1af9b868116d89c6"
+        },
+        {
+          "path": "research/knut/2026-11-06_KNUT_R2_UTELUKKELSE_UTEN_VIDEREFORING.md",
+          "sha": "08f847114bfd2f4e59143ecc72b6442c32b2bcce"
+        },
+        {
+          "path": "research/knut/2026-11-06_KNUT_R3_RELATIV_ENDRING_UTEN_PERSISTENS.md",
+          "sha": "1bf3a9731f503e0a8358c1112baabd0fe0f20c36"
+        },
+        {
+          "path": "research/knut/2026-11-06_KNUT_R4_RELASJONERING_UNIVERSET_KORRIGERBAR_INDIVIDUASJON.md",
+          "sha": "78f105177b9be3f1e290de509ec25d1c1f78e775"
+        },
+        {
+          "path": "research/knut/2026-11-06_KNUT_R5_KONSEKVENSER_ENDRER_KONSEKVENSER.md",
+          "sha": "66353c519d668fd830a7ce8747c17df74cb74bcd"
+        },
+        {
+          "path": "research/knut/2026-11-06_KNUT_R6_TALL_ER_REPRESENTASJON.md",
+          "sha": "23a5b8bdded4319e111dcd0ebc78cccd6827fe59"
+        },
+        {
+          "path": "research/knut/2026-11-06_KNUT_R7_MODERNE_FYSIKK_DOGMEREVISJON.md",
+          "sha": "35576bc05d3769a795c3385bbd0a37ffe31eab63"
+        },
+        {
+          "path": "research/knut/2026-11-06_KNUT_R8_GAIA_MODERNE_FYSIKK_SYNTese.md",
+          "sha": "b6073ad8ca56e922ce6733ba4ccb52208257d837"
+        },
+        {
+          "path": "research/knut/2026-11-06_KNUT_R9_HELHETLIG_GTRCM_UTLEDNING.md",
+          "sha": "98fe439c98611fa8cd5aca8a0ff8815b0ccc3387"
+        }
+      ],
+      "changed_tests": []
+    }
+  ]
+}
