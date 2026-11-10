@@ -78,6 +78,25 @@ class InstallerSecurityTests(unittest.TestCase):
         self.assertEqual(destination.stat().st_ino, before.st_ino)
         self.assertEqual(destination.stat().st_mode & 0o777, 0o755)
 
+    def test_matching_but_nonexecutable_shortcut_is_not_accepted(self):
+        """Existing matching bytes are insufficient if the desktop file cannot launch."""
+        destination = self.root / "RustWorld Zero.desktop"
+        write_once(destination, "safe", 0o755)
+        destination.chmod(0o644)
+        with self.assertRaises(BridgeError):
+            write_once(destination, "safe", 0o755)
+        self.assertEqual(destination.read_text(), "safe")
+        self.assertEqual(destination.stat().st_mode & 0o777, 0o644)
+
+    def test_private_matching_icon_remains_idempotent(self):
+        """Owner-readable icon with stricter group/other bits remains valid."""
+        destination = self.root / "rustworld-zero.svg"
+        write_once(destination, "<svg/>", 0o644)
+        destination.chmod(0o600)
+        write_once(destination, "<svg/>", 0o644)
+        self.assertEqual(destination.read_text(), "<svg/>")
+        self.assertEqual(destination.stat().st_mode & 0o777, 0o600)
+
     def test_partial_creation_is_removed_on_fsync_failure(self):
         destination = self.root / "rustworld.desktop"
         with patch("install.os.fsync", side_effect=OSError("synthetic disk failure")):
