@@ -27,7 +27,7 @@ These are earliest **directly verified in this comparison**, not proven earliest
 
 **Negative controls:** JSON read does not mutate the fake Core; probe is explicitly mutating; invalid probe labels, symlink path components and existing-world reset are refused; commands are invoked without shell. Same-UID attacks and path-swap races are not solved.
 
-**Independent hosted CI:** [Actions run 42899311225](https://github.com/martintommerstigen/GTRCM/actions/runs/42899311225) verified **11/11 headless Python bridge/installer tests**, **1/1 actual Tk widget smoke under Xvfb** (separate from headless discovery, where it was correctly skipped), **43/43 Rust Core tests**, release build, actual-binary per-user launcher/icon installation in an isolated temporary home, and real Core CLI smoke on a disposable G3 world (init-v3 → step → json → verify). This is **tested-simulated on GitHub-hosted Linux**, not a Greg install or live hardware/UI double-click test.
+**Independent hosted CI:** [Actions run 42899532984](https://github.com/martintommerstigen/GTRCM/actions/runs/42899532984) verified **11/11 headless Python bridge/installer tests**, **1/1 Tk widget smoke with fake Core**, **1/1 end-to-end real RustWorld Zero Core → Tk observatory → journal verification** under Xvfb, **43/43 Rust Core tests**, release build, actual-binary per-user launcher/icon installation in an isolated temporary home, and real Core CLI smoke on a disposable G3 world (init-v3 → step → json → verify). Headless discovery counted 13 tests, with the two display-dependent tests correctly skipped there and separately passed under Xvfb. This is **tested-simulated on GitHub-hosted Linux**, not a Greg install or live hardware/UI double-click test.
 
 ## Next falsifiers
 
