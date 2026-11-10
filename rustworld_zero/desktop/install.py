@@ -87,6 +87,11 @@ def write_once(path: Path, content: str, mode: int) -> None:
                         or info.st_uid != os.geteuid()
                         or info.st_nlink != 1
                         or info.st_mode & 0o022
+                        # A byte-identical .desktop file without owner execute
+                        # permission cannot serve as the promised desktop shortcut.
+                        # Accept stricter group/other permissions, but never a
+                        # loss of required owner permissions on reinstall.
+                        or (stat.S_IMODE(info.st_mode) & (mode & 0o700)) != (mode & 0o700)
                     ):
                         raise BridgeError("Unsafe existing launcher/icon file: " + str(path))
                     if existing.read(len(data) + 1) != data:
