@@ -26,7 +26,7 @@ def desktop_arg(value: str) -> str:
     if any(ord(c) < 32 or ord(c) == 127 for c in value):
         raise BridgeError("Control character in desktop argument")
     # Freedesktop Exec uses double quotes and escaped reserved characters.
-    value = value.replace("\\", "\\\\\\\\").replace('"', '\\"')
+    value = value.replace("\\", "\\\\").replace('"', '\\"')
     value = value.replace("$", "\\$").replace(chr(96), "\\" + chr(96)).replace("%", "%%")
     return '"' + value + '"'
 
@@ -56,7 +56,7 @@ def install(core: Path, app: Path, home: Path, shortcut: bool = True) -> list[Pa
         raise BridgeError("Desktop app source missing")
     if not home.is_dir():
         raise BridgeError("Home directory missing")
-    python = Path(sys.executable)
+    python = Path(sys.executable).resolve()
     no_symlink_components(python)
     if not python.is_file():
         raise BridgeError("Python interpreter missing")
