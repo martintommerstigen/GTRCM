@@ -142,6 +142,25 @@ class InitialOccupancyAndCensoring(unittest.TestCase):
         self.assertLessEqual(binomial_upper(151,33,a),F(1,20))
         self.assertLessEqual(binomial_lower(151,32,b),F(1,20))
 
+    def test_joint_calibration_uncertainty_and_pathwise_loss(self):
+        # Jointly allow eta=1/16, delta=1/20, and <=floor(n/16)
+        # arbitrary missing second reports over the entire series.
+        a,b=calibration_bounds(F(1,16),F(1,20))
+        n,k=750,140
+        d=n//16
+        self.assertEqual(d,46)
+        self.assertLessEqual(binomial_upper(n,k,a),F(1,20))
+        self.assertLessEqual(binomial_lower(n,k+d-1,b),F(1,20))
+
+    def test_expected_loss_not_pathwise_loss(self):
+        # A global all-readouts-erased outage with probability 1/16
+        # has expected missing fraction 1/16, but this deterministic
+        # threshold classifier chooses A in that outage and therefore
+        # errs under B with probability at least 1/16 > 5%.
+        outage_probability=F(1,16)
+        self.assertGreater(outage_probability,F(1,20))
+        self.assertEqual(outage_probability*F(750,750),F(1,16))
+
     def test_alias_when_command_has_world_specific_unverified_response(self):
         # Vanja R22-type shared k=9 family: two distinct command labels,
         # two worlds, same full output law for *every* command schedule.
