@@ -1,7 +1,7 @@
 {
   "schema": "gtrcm-r28-evidence-gate-v1",
   "date_utc": "2026-11-10",
-  "note": "R30 source-gated Tuva/Vilde/Selje priority C26-C29, 14 claims. Historical author-reported DEM not rerun; no G3 prospective numerical law.",
+  "note": "R30 C26-C30: Tuva/Vilde/Truls/Selje source-priority correction and G3 physical selection gate; 15 claims; no new natural-law test.",
   "claims": [
     {
       "id": "R28-C16-KAJA-THING",
@@ -425,6 +425,41 @@
         "exact own-clock transcript may be identical for different physical Q/Lambda",
         "external reference may have backaction and must be independently calibrated",
         "not a new fundamental physical law"
+      ]
+    },
+    {
+      "id": "R30-C30-TRULS-EMBEDDED-K4-LAW-FAMILY",
+      "kind": "simulated-model",
+      "state": "research",
+      "premises": [
+        "selected K4 token and GF2 edge-archive dynamics",
+        "selected reciprocal clock bit and local event hazards",
+        "chosen eta>=0 family and finite-state CTMC",
+        "uniform fine stationary measure and fixed mean source/clock activities"
+      ],
+      "sources": [
+        {
+          "repo": "martintommerstigen/GTRCM",
+          "ref": "truls/full-physics-derivation-audit-2026-10-27",
+          "path": "research/truls/2026-10-28_physical_holonomy_observer_feedback_exact_law_selection_no_go.md",
+          "blob_sha": "93fb63b4130f2dc3ab1d5e4cd338db6211b4cd13",
+          "url": "https://github.com/martintommerstigen/GTRCM/blob/truls/full-physics-derivation-audit-2026-10-27/research/truls/2026-10-28_physical_holonomy_observer_feedback_exact_law_selection_no_go.md",
+          "read_scope": "original-report-not-rerun"
+        },
+        {
+          "repo": "martintommerstigen/GTRCM",
+          "ref": "truls/full-physics-derivation-audit-2026-10-27",
+          "path": "research/truls/2026-10-28_every_microstate_exit_fixed_physical_detector_kinetic_no_go.md",
+          "blob_sha": "85b0f2c16fab1ec4a5186bde5b6f875ba502701f",
+          "url": "https://github.com/martintommerstigen/GTRCM/blob/truls/full-physics-derivation-audit-2026-10-27/research/truls/2026-10-28_every_microstate_exit_fixed_physical_detector_kinetic_no_go.md",
+          "read_scope": "original-report-partially-inspected"
+        }
+      ],
+      "limitations": [
+        "Truls predates or supplies Selje's K4 conditional gate as explicit source dependency; exact same-day commit-time precedence not established",
+        "fixed average source activity 3 and clock activity 3/4 do not select eta; blank source-first probability 4/(9+10 eta)",
+        "physical observer is modeled internally, not an independently measured natural microphysical observer",
+        "historical tests author-reported, not rerun R30"
       ]
     }
   ]
