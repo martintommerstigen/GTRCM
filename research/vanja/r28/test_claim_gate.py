@@ -49,6 +49,16 @@ class GateTest(unittest.TestCase):
         self.assertIn('replication missing independent_source',validate_claim(c))
     def test_duplicate_id(self):
         self.assertIn('duplicate claim IDs',validate_manifest({'claims':[BASE,copy.deepcopy(BASE)]}))
+    def test_malformed_claim_object(self):
+        self.assertIn('claim must be object',validate_claim('invalid'))
+    def test_malformed_blob_type(self):
+        c=copy.deepcopy(BASE); c['sources'][0]['blob_sha']=123
+        self.assertIn('source 0 invalid git blob SHA',validate_claim(c))
+    def test_malformed_manifest_entry(self):
+        self.assertTrue(validate_manifest({'claims':[BASE,42]}))
+    def test_invalid_premises_type(self):
+        c={**BASE,'premises':'P0'}
+        self.assertIn('premises must be list',validate_claim(c))
     def test_numeric_prediction_metadata_not_proof(self):
         c={**BASE,'kind':'prospective-locked-prediction','prediction':PRED}
         self.assertEqual(validate_claim(c),[]) # schema-valid is NOT verified physical evidence
