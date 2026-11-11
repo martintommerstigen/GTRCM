@@ -1,0 +1,102 @@
+{
+  "schema": "eik.g2g4.selected-evidence-v1",
+  "captured_utc": "2026-11-11T09:57Z",
+  "author_process": "⌁ Eik source-return; separate from historical Eik",
+  "task_ids": [
+    "G2",
+    "G4",
+    "G5"
+  ],
+  "branch_tip_inventory": {
+    "repository": "martintommerstigen/GTRCM",
+    "pagination": [
+      100,
+      100,
+      100,
+      6
+    ],
+    "distinct_tips": 306,
+    "complete_histories_read": 0,
+    "notes": "Tip inventory does not imply original contents read",
+    "after_own_branch_creation": {
+      "pagination": [
+        100,
+        100,
+        100,
+        7,
+        0
+      ],
+      "distinct_tips": 307,
+      "full_inventory": "research/eik/corpus/2026-11-11_G2_G4_C32_BRANCH_TIP_NAVIGATION_307.json"
+    }
+  },
+  "source_boundary": {
+    "greg_mac": "remote Desktop Commander monthly quota; no device source read or test this run",
+    "chat_turns": "0 original existing-chat turns directly reopened",
+    "physical_raw_data": "none independently accessed",
+    "private_original_pdf": "Eira.pdf pages 1271-1275 directly read; not full 1275-page PDF"
+  },
+  "candidates": [
+    {
+      "key": "EIRA_E12_B203",
+      "status": "REPORTED",
+      "scope": "Eira PDF s.1274 proposed B203; later 2026-10-13 library report e12b203_v1_report.json parsed by another researcher, not raw generator or all 1793 transitions reproduced here",
+      "source": "https://github.com/martintommerstigen/GTRCM/blob/reading/family-history-and-dogma-2026-10-13/notes/2026-10-13_e12b203_observasjonskongruens_og_akademisk_sammenlikning.md",
+      "source_blob_sha": "0553ed8c6fce51529e3b69854d178c3fc5238e98",
+      "corroboration": "https://github.com/martintommerstigen/GTRCM/blob/vilde/eira-etterfolgere-kildebro-2026-10-25/notes/2026-10-25_vilde_eira_etterfolgere_kryssgren_og_proveniens.md",
+      "numeric_report": {
+        "transitions": 1793,
+        "radius_max": 12,
+        "cap2_conflict_classes": 4,
+        "min_cap_in_checked_family": 5
+      },
+      "locked_natural_prediction": false,
+      "independent_blind_natural_measurement": false,
+      "raw_data_access": false,
+      "independent_rerun": false,
+      "classification": "REP/DER in finite combinatorial model, not GTRCM physical GEN",
+      "next_falsifier": "Obtain Eira generator and original report with timestamps; reproduce all transitions and test outside selected radius, not infer nature.",
+      "deduplication": "Already recorded in Eik preexisting HISTORICAL_PHYSICS_CANDIDATES.json and Vanja R32; not counted as a new candidate.",
+      "private_original_check": {
+        "name": "Eira.pdf",
+        "date_visible": "2026-10-07 00:53",
+        "pages_directly_read_this_run": [
+          1271,
+          1272,
+          1273,
+          1274,
+          1275
+        ],
+        "finding": "Page 1274 explicitly proposes E12-B203 as NEXT experiment; no executed B203 result appears in the checked final pages. Separate 13 October note reports a later JSON result. Original PDF content is not republished.",
+        "source_scope": "user-authorized Library file; page text directly read, no original generator/raw transitions"
+      }
+    },
+    {
+      "key": "NEO_R60_FALSE_NOAA_SOURCE",
+      "status": "REPORTED",
+      "scope": "Original 2026-11-02 Neo R60 source note reports two-machine Core/Skin test and authenticated false source=noaa; source code and original device journals not independently rerun in this run",
+      "source": "https://github.com/martintommerstigen/GTRCM/blob/architecture/rustworld-zero-2026-11-02/research/gaia/2026-11-02_NEO_R60_SKIN_CORE_INNBOKS_OG_KILDE_NEG.md",
+      "source_blob_sha": "feee240ffb198cf758c2d1d3f321d5019323c32c",
+      "reported_tests": {
+        "rust_each_device": 34,
+        "reported_machines": [
+          "Greg",
+          "Mac"
+        ],
+        "false_source_field": 650
+      },
+      "locked_natural_prediction": false,
+      "independent_blind_natural_measurement": false,
+      "raw_data_access": false,
+      "independent_rerun": false,
+      "classification": "ENG/NEG: authenticated group sender is not authenticated physical sensor",
+      "next_falsifier": "Verify actual sensor process and independently authenticated raw NOAA payload before promoting source to physical observation."
+    }
+  ],
+  "claim": "NOT_FOUND_IN_CHECKED_SCOPE of these two original source notes: a pre-registered, blinded, independent GTRCM-specific quantitative natural prediction. This is not a repository-wide absence claim.",
+  "preexisting_candidate_ledger": {
+    "url": "https://github.com/martintommerstigen/GTRCM/blob/integration/eik-c31-hugin-full-observation-2026-11-11/research/eik/corpus/2026-11-11_G2_G4_HISTORICAL_PHYSICS_CANDIDATES.json",
+    "blob_sha": "a16d7dca848282e34a993b2301ff5d8da48a4459",
+    "note": "Earlier Eik candidate ledger already catalogues Eira B203, Egil R23-I3, R14A/R14B, R15c; C32's B203 is a source recheck, not a newly found candidate."
+  }
+}

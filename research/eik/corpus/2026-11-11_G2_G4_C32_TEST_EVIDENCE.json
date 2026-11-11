@@ -1,0 +1,67 @@
+{
+  "schema": "eik.g2g4.c32.test-evidence.v1",
+  "recorded_utc": "2026-11-11T09:58Z",
+  "author": "⌁ Eik independent source-return process",
+  "tasks": [
+    "G2",
+    "G4",
+    "RustWorld:R2",
+    "RustWorld:R6",
+    "RustWorld:R8"
+  ],
+  "source_branch": "integration/eik-c32-hugin-external-pin-gate-2026-11-11",
+  "tested_code_commit": "a5776385153ae20f9e0cb56613dbcf6e8e8c11ae",
+  "code_paths": [
+    "rustworld_zero/desktop/hugin_v2_viewer.py",
+    "rustworld_zero/desktop/test_hugin_v2_viewer.py"
+  ],
+  "red": [
+    {
+      "run_id": 42999281226,
+      "conclusion": "failure",
+      "reason": "Python raw regex end-anchor erroneously double-escaped; 2 new valid-pin tests raised Invalid independent SHA-256 pin"
+    },
+    {
+      "run_id": 42999342690,
+      "conclusion": "failure",
+      "reason": "same code before corrected regex; source-only documentation change did not repair code"
+    }
+  ],
+  "green": {
+    "run_id": 42999391711,
+    "job_id": 130451446694,
+    "url": "https://github.com/martintommerstigen/GTRCM/actions/runs/42999391711",
+    "conclusion": "success",
+    "python_discovered": 91,
+    "python_skipped": 19,
+    "python_executed": 72,
+    "rust_core_pass": 43,
+    "real_core_tk_xvfb_pass": 18,
+    "launcher_isolated_install": "PASS",
+    "real_core_cli_replay": "PASS",
+    "new_forgery_test": "PASS",
+    "new_pin_format_test": "PASS"
+  },
+  "status": "tested-simulated/hosted Linux; not Greg-live",
+  "physical_independent_measurement": false,
+  "greg_live": false,
+  "branch_tip_inventory_after_creation": {
+    "date_utc": "2026-11-11",
+    "pages": [
+      100,
+      100,
+      100,
+      7,
+      0
+    ],
+    "distinct": 307,
+    "complete_histories_read": 0
+  },
+  "remaining_limits": [
+    "Externally supplied digest binds file bytes, not Core authorship",
+    "Unpinned viewer is explicitly exploratory",
+    "Same-software source envelope can be forged",
+    "No actual Greg installation or 525/native Hugin integration"
+  ],
+  "next_question": "Which independently trusted source can attest journal bytes without granting Hugin Core mutation or CDP/browser write authority?"
+}
