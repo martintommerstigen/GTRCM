@@ -10,19 +10,20 @@
     "Commit timestamps were not queried for all tips; name_date_hint is not a commit timestamp.",
     "GitHub branch heads may move during paginated collection; re-enumerate before a historical precedence claim.",
     "Branch tip on this navigation PR will change when this file is committed; inventory is a non-atomic snapshot and must not be treated as a self-consistent live HEAD register.",
-    "R48 C68 shows an exactly closed detector cycle is not by itself proof of physically correct source-rate ratios under nonlinear contact."
+    "R48 C68 shows an exactly closed detector cycle is not by itself proof of physically correct source-rate ratios under nonlinear contact.",
+    "2026-11-11 refreshed branch snapshot: 323 GTRCM + 65 Baton SHA-bearing tips; nine selected routing anchors rechecked live; no claim of reading complete branch histories."
   ],
   "repositories": [
     {
       "full_name": "martintommerstigen/GTRCM",
       "visibility": "private",
       "default_branch": "main",
-      "branch_count": 321,
+      "branch_count": 323,
       "api_page_sizes": [
         100,
         100,
         100,
-        21,
+        23,
         0
       ],
       "duplicate_names": 0,
@@ -69,7 +70,7 @@
         "research/self": 1,
         "research/som": 2,
         "research/source": 1,
-        "research/vanja": 31,
+        "research/vanja": 33,
         "research/vev": 1,
         "reviews": 1,
         "ronja": 1,
@@ -239,7 +240,7 @@
         },
         {
           "name": "docs/eik-g2-g4-repo-navigation-2026-11-11",
-          "head_sha": "53c03201d7dcedbac2919729cf619de46ec59fb3",
+          "head_sha": "ddb90828003e472e247d5db3b4333f0f5ec567dc",
           "family_hint": "docs",
           "date_in_name_hint": "2026-11-11",
           "commit_date_utc": null,
@@ -2569,6 +2570,24 @@
           "url": "https://github.com/martintommerstigen/GTRCM/tree/research/vanja-r48-crossed-calibration-graph-2026-11-11"
         },
         {
+          "name": "research/vanja-r49-attenuation-contact-gate-2026-11-11",
+          "head_sha": "72bb207925683ece84975da9799cd762c2d8cf8e",
+          "family_hint": "research/vanja",
+          "date_in_name_hint": "2026-11-11",
+          "commit_date_utc": null,
+          "full_history_read": false,
+          "url": "https://github.com/martintommerstigen/GTRCM/tree/research/vanja-r49-attenuation-contact-gate-2026-11-11"
+        },
+        {
+          "name": "research/vanja-r50-physical-selector-release-gate-2026-11-11",
+          "head_sha": "87f525bd9c6b68ae0d2241229c329565b63acc99",
+          "family_hint": "research/vanja",
+          "date_in_name_hint": "2026-11-11",
+          "commit_date_utc": null,
+          "full_history_read": false,
+          "url": "https://github.com/martintommerstigen/GTRCM/tree/research/vanja-r50-physical-selector-release-gate-2026-11-11"
+        },
+        {
           "name": "research/vev-operativ-perspektiv-2026-11-07",
           "head_sha": "902aaf4022079f17172925c9058f672a0c2bea4c",
           "family_hint": "research/vev",
@@ -2768,7 +2787,7 @@
         },
         {
           "name": "transport/baton-greg-bus-2026-11-10",
-          "head_sha": "e9b13b6595d5530a97fa124114256ed17dea74bc",
+          "head_sha": "92ab794471e4368ff9fbf5a9e6a26c1a74108057",
           "family_hint": "transport",
           "date_in_name_hint": "2026-11-10",
           "commit_date_utc": null,
@@ -2985,19 +3004,20 @@
       ],
       "delta_since_previous_snapshot": {
         "new_branches": [
-          "research/vanja-r48-crossed-calibration-graph-2026-11-11"
+          "research/vanja-r49-attenuation-contact-gate-2026-11-11",
+          "research/vanja-r50-physical-selector-release-gate-2026-11-11"
         ],
         "removed_branches": [],
         "changed_head_sha": [
           {
             "name": "docs/eik-g2-g4-repo-navigation-2026-11-11",
-            "previous_sha": "c1c4f7b21dc434f373d79e7e1ebb1808e0f78113",
-            "observed_sha": "53c03201d7dcedbac2919729cf619de46ec59fb3"
+            "previous_sha": "53c03201d7dcedbac2919729cf619de46ec59fb3",
+            "observed_sha": "ddb90828003e472e247d5db3b4333f0f5ec567dc"
           },
           {
             "name": "transport/baton-greg-bus-2026-11-10",
-            "previous_sha": "ec4d82ccc882ce03b85b34bc876a9f95d2ed5d36",
-            "observed_sha": "e9b13b6595d5530a97fa124114256ed17dea74bc"
+            "previous_sha": "e9b13b6595d5530a97fa124114256ed17dea74bc",
+            "observed_sha": "92ab794471e4368ff9fbf5a9e6a26c1a74108057"
           }
         ]
       }
@@ -3006,9 +3026,9 @@
       "full_name": "martintommerstigen/Baton",
       "visibility": "public",
       "default_branch": "main",
-      "branch_count": 64,
+      "branch_count": 66,
       "api_page_sizes": [
-        64,
+        66,
         0
       ],
       "duplicate_names": 0,
@@ -3019,7 +3039,7 @@
         "feature/baton": 3,
         "feature/evening": 1,
         "feature/verified": 1,
-        "fix": 3,
+        "fix": 5,
         "integration/baton": 1,
         "main": 1,
         "planning": 1,
@@ -3029,7 +3049,7 @@
       "branches": [
         {
           "name": "docs/eik-repository-onboarding-2026-11-11",
-          "head_sha": "09ca65cc9374690773745da867adbbafa9f3ae2b",
+          "head_sha": "ad5e222cccee35ad54702a06ffec12f2003b93d5",
           "family_hint": "docs",
           "date_in_name_hint": "2026-11-11",
           "commit_date_utc": null,
@@ -3334,6 +3354,24 @@
           "url": "https://github.com/martintommerstigen/Baton/tree/fix/b1-driver-failclosed-pause-2026-11-10"
         },
         {
+          "name": "fix/baton-direct-mcp-approval-prompt-2026-11-11",
+          "head_sha": "bd5a3f774eaa5a6179d19fbac113e26b492beb63",
+          "family_hint": "fix",
+          "date_in_name_hint": "2026-11-11",
+          "commit_date_utc": null,
+          "full_history_read": false,
+          "url": "https://github.com/martintommerstigen/Baton/tree/fix/baton-direct-mcp-approval-prompt-2026-11-11"
+        },
+        {
+          "name": "fix/baton-mcp-stdio-malformed-params-2026-11-11",
+          "head_sha": "1791bf0b5920b35a86d840cebe2f07c92185af82",
+          "family_hint": "fix",
+          "date_in_name_hint": "2026-11-11",
+          "commit_date_utc": null,
+          "full_history_read": false,
+          "url": "https://github.com/martintommerstigen/Baton/tree/fix/baton-mcp-stdio-malformed-params-2026-11-11"
+        },
+        {
           "name": "fix/baton-remote-b1-pause-ancestor-2026-11-10",
           "head_sha": "f502cb033034d7ced999945c81af2f481fc89211",
           "family_hint": "fix",
@@ -3605,18 +3643,16 @@
         }
       ],
       "delta_since_previous_snapshot": {
-        "new_branches": [],
+        "new_branches": [
+          "fix/baton-direct-mcp-approval-prompt-2026-11-11",
+          "fix/baton-mcp-stdio-malformed-params-2026-11-11"
+        ],
         "removed_branches": [],
         "changed_head_sha": [
           {
             "name": "docs/eik-repository-onboarding-2026-11-11",
-            "previous_sha": "6c823fe8cc14d063288c792b24b8a908ed74409a",
-            "observed_sha": "09ca65cc9374690773745da867adbbafa9f3ae2b"
-          },
-          {
-            "name": "feature/baton-readonly-install-status-bus-2026-11-11",
-            "previous_sha": "9dccbbdd60928f75baca33166fe488a2cffaffd6",
-            "observed_sha": "a97c49aed44841ad729b3c28c556ed01208fb70e"
+            "previous_sha": "09ca65cc9374690773745da867adbbafa9f3ae2b",
+            "observed_sha": "ad5e222cccee35ad54702a06ffec12f2003b93d5"
           }
         ]
       }
@@ -3831,7 +3867,14 @@
       "missing": 0,
       "drift": 0,
       "method": "17 existing anchors freshly re-fetched and SHA-matched; two R48 original files fetched directly and SHA-verified",
-      "scope": "19 selected anchors only; not 385 branch histories"
+      "scope": "19 selected historical anchors; nine route anchors rechecked in this run; no complete branch histories",
+      "latest_selected_route_recheck": {
+        "routes": 9,
+        "matched": 9,
+        "negative_exact_path_controls_rechecked": 2,
+        "checked_date_utc": "2026-11-11",
+        "note": "Live GitHub fetch_file checks, distinct from offline fixture validator"
+      }
     },
     "newcomer_routing_card": "research/navigation/2026-11-11_LLM_ROUTING_CARD.md"
   }
