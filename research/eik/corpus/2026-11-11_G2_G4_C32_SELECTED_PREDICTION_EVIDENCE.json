@@ -33,7 +33,8 @@
   "source_boundary": {
     "greg_mac": "remote Desktop Commander monthly quota; no device source read or test this run",
     "chat_turns": "0 original existing-chat turns directly reopened",
-    "physical_raw_data": "none independently accessed"
+    "physical_raw_data": "none independently accessed",
+    "private_original_pdf": "Eira.pdf pages 1271-1275 directly read; not full 1275-page PDF"
   },
   "candidates": [
     {
@@ -55,7 +56,20 @@
       "independent_rerun": false,
       "classification": "REP/DER in finite combinatorial model, not GTRCM physical GEN",
       "next_falsifier": "Obtain Eira generator and original report with timestamps; reproduce all transitions and test outside selected radius, not infer nature.",
-      "deduplication": "Already recorded in Eik preexisting HISTORICAL_PHYSICS_CANDIDATES.json and Vanja R32; not counted as a new candidate."
+      "deduplication": "Already recorded in Eik preexisting HISTORICAL_PHYSICS_CANDIDATES.json and Vanja R32; not counted as a new candidate.",
+      "private_original_check": {
+        "name": "Eira.pdf",
+        "date_visible": "2026-10-07 00:53",
+        "pages_directly_read_this_run": [
+          1271,
+          1272,
+          1273,
+          1274,
+          1275
+        ],
+        "finding": "Page 1274 explicitly proposes E12-B203 as NEXT experiment; no executed B203 result appears in the checked final pages. Separate 13 October note reports a later JSON result. Original PDF content is not republished.",
+        "source_scope": "user-authorized Library file; page text directly read, no original generator/raw transitions"
+      }
     },
     {
       "key": "NEO_R60_FALSE_NOAA_SOURCE",
