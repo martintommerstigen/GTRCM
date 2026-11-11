@@ -18,5 +18,5 @@ jobs:
         run: python3 -m py_compile experiments/vanja/r54/source_integrity_gate.py
       - name: Offline integrity and negative controls
         run: python3 experiments/vanja/r54/source_integrity_gate.py --offline-selftest
-      - name: Verify 12 original immutable Git blobs
+      - name: Verify 17 original immutable Git blobs
         run: python3 experiments/vanja/r54/source_integrity_gate.py
