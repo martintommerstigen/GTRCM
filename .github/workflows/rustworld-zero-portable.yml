@@ -5,6 +5,7 @@ on:
     branches:
       - integration/eik-rustworld-zero-desktop-*
       - integration/eik-c26-conditional-head-*
+      - integration/eik-c31-hugin-full-observation-*
   workflow_dispatch:
 
 jobs:
@@ -29,7 +30,7 @@ jobs:
           BUNDLE="$RUNNER_TEMP/rustworld-zero-linux-x86_64"
           mkdir -p "$BUNDLE/bin" "$BUNDLE/desktop"
           install -m 755 rustworld_zero/target/release/rustworld_zero "$BUNDLE/bin/rustworld_zero"
-          install -m 644 rustworld_zero/desktop/app.py rustworld_zero/desktop/core_bridge.py rustworld_zero/desktop/install.py rustworld_zero/desktop/README.md "$BUNDLE/desktop/"
+          install -m 644 rustworld_zero/desktop/app.py rustworld_zero/desktop/core_bridge.py rustworld_zero/desktop/install.py rustworld_zero/desktop/observer_export_v1.py rustworld_zero/desktop/observer_export_v2.py rustworld_zero/desktop/hugin_v2_viewer.py rustworld_zero/desktop/README.md "$BUNDLE/desktop/"
           tar -C "$RUNNER_TEMP" -czf rustworld-zero-linux-x86_64.tar.gz rustworld-zero-linux-x86_64
           sha256sum rustworld-zero-linux-x86_64.tar.gz > rustworld-zero-linux-x86_64.tar.gz.sha256
           mkdir -p "$RUNNER_TEMP/rw0-bundle-extracted" "$RUNNER_TEMP/rw0-bundle-home"
@@ -82,6 +83,37 @@ jobs:
           assert "PASS" in bridge.verify()
           print("PASS extracted portable Core -> Tk -> journal -> replay")
           PY
+      - name: Extracted Hugin v2 snapshot to offline Tk consumer
+        shell: bash
+        run: |
+          set -euo pipefail
+          BUNDLE="$RUNNER_TEMP/rw0-bundle-extracted/rustworld-zero-linux-x86_64"
+          BIN="$BUNDLE/bin/rustworld_zero"
+          WORLD="$RUNNER_TEMP/rw0-bundle-extracted/disposable-world"
+          test -f "$BUNDLE/desktop/observer_export_v2.py"
+          test -f "$BUNDLE/desktop/hugin_v2_viewer.py"
+          BEFORE="$("$BIN" verify "$WORLD")"
+          python3 "$BUNDLE/desktop/observer_export_v2.py" --core "$BIN" --world "$WORLD" > "$RUNNER_TEMP/hugin-export-v2.json"
+          xvfb-run -a python3 - "$BUNDLE" "$RUNNER_TEMP/hugin-export-v2.json" <<'PY'
+          from pathlib import Path
+          import sys
+          sys.path.insert(0, str(Path(sys.argv[1]) / "desktop"))
+          from hugin_v2_viewer import build_window, load_pinned
+          value, digest = load_pinned(Path(sys.argv[2]))
+          root = build_window(value, digest)
+          root.withdraw()
+          try:
+              root.update_idletasks()
+              ids = [str(root.hugin_node_table.item(i)["values"][0])
+                     for i in root.hugin_node_table.get_children()]
+              assert ids == [n["node_id"] for n in value["observation"]["nodes"]]
+          finally:
+              root.destroy()
+          print("PASS extracted Hugin v2 viewer")
+          PY
+          AFTER="$("$BIN" verify "$WORLD")"
+          test "$BEFORE" = "$AFTER"
+          echo 'PASS extracted Hugin observer has no Core write'
       - name: Upload portable Linux bundle and checksum
         uses: actions/upload-artifact@v4
         with:
