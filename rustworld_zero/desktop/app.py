@@ -194,7 +194,8 @@ class Observatory(tk.Tk):
                 # Do not silently continue making further irreversible steps.
                 self.stop()
                 return False
-            if self.last_snapshot["event_count"] <= before_count:
+            # G3 step(1) appends exactly one T; extra events are not ours.
+            if self.last_snapshot["event_count"] != before_count + 1:
                 # A valid-looking but old projection cannot authorize a
                 # second Core step after the first one may have committed.
                 self.last_snapshot = None
@@ -277,9 +278,10 @@ class Observatory(tk.Tk):
             self.bridge.probe(target, "gentle")
             if not self.refresh():
                 return
+            # A confirmed G3 probe appends one W; another writer is not K.
             if (
-                self.last_snapshot["event_count"] <= before_events
-                or self.last_snapshot["probes"] <= before_probes
+                self.last_snapshot["event_count"] != before_events + 1
+                or self.last_snapshot["probes"] != before_probes + 1
             ):
                 self.last_snapshot = None
                 self.status.set("NEI: foreldet Core-avlesning etter mulig K-hendelse")
