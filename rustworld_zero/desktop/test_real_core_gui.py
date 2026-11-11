@@ -231,5 +231,61 @@ class RealCoreGuiSmoke(unittest.TestCase):
                 ui.close()
 
 
+
+    def test_modal_initialize_cancel_cannot_run_pending_auto_tick(self):
+        """A new-world dialog cannot allow an old world's pending Core step."""
+        from app import Observatory
+
+        binary = Path(os.environ["RUSTWORLD_BIN"])
+        with tempfile.TemporaryDirectory(dir=str(Path.home())) as root:
+            bridge = CoreBridge(binary, Path(root) / "existing-g3-world")
+            bridge.initialize()
+            before = bridge.snapshot()
+            head_before = bridge.verify()
+            ui = Observatory(bridge)
+            ui.withdraw()
+            try:
+                ui.auto = True
+                ui.timer = ui.after(0, lambda: ui.step())
+
+                def nested_modal(*_args):
+                    ui.update()
+                    self.assertFalse(ui.auto)
+                    self.assertIsNone(ui.timer)
+                    return False
+
+                with patch("app.messagebox.askyesno", side_effect=nested_modal):
+                    ui.initialize()
+                self.assertFalse(ui.auto)
+                self.assertIsNone(ui.timer)
+                self.assertEqual(bridge.snapshot(), before)
+                self.assertEqual(bridge.verify(), head_before)
+                self.assertIn("forblir stoppet", ui.status.get())
+            finally:
+                ui.close()
+
+    def test_confirmed_initialize_existing_world_refuses_reset(self):
+        """Refused init must not reuse a potentially stale observer projection."""
+        from app import Observatory
+
+        binary = Path(os.environ["RUSTWORLD_BIN"])
+        with tempfile.TemporaryDirectory(dir=str(Path.home())) as root:
+            bridge = CoreBridge(binary, Path(root) / "existing-g3-world")
+            bridge.initialize()
+            before = bridge.snapshot()
+            head_before = bridge.verify()
+            ui = Observatory(bridge)
+            ui.withdraw()
+            try:
+                with patch("app.messagebox.askyesno", return_value=True):
+                    ui.initialize()
+                self.assertFalse(ui.auto)
+                self.assertIsNone(ui.last_snapshot)
+                self.assertIn("NEI:", ui.status.get())
+                self.assertEqual(bridge.snapshot(), before)
+                self.assertEqual(bridge.verify(), head_before)
+            finally:
+                ui.close()
+
 if __name__ == "__main__":
     unittest.main()
