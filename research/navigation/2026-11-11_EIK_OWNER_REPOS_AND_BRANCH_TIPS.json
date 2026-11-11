@@ -1,6 +1,6 @@
 {
   "schema": "gtrcm-navigation-branch-tip-inventory/v1",
-  "snapshot_date_utc": "2026-11-11",
+  "snapshot_date_utc": "2026-11-12",
   "snapshot_kind": "non_atomic_paginated_rest_branch_tips",
   "author_process": "Eik-source-return (independent run; not the historical Eik chat identity)",
   "scope": "GitHub connector owner-affiliated repositories; no claim of all account repositories outside connector",
@@ -11,24 +11,27 @@
     "GitHub branch heads may move during paginated collection; re-enumerate before a historical precedence claim.",
     "Branch tip on this navigation PR will change when this file is committed; inventory is a non-atomic snapshot and must not be treated as a self-consistent live HEAD register.",
     "R48 C68 shows an exactly closed detector cycle is not by itself proof of physically correct source-rate ratios under nonlinear contact.",
-    "2026-11-11 refreshed branch snapshot: 407 SHA-bearing tips (326 GTRCM + 81 Baton); 26 selected source anchors; zero complete branch histories; branch counts may change after this write."
+    "2026-11-11 refreshed branch snapshot: 407 SHA-bearing tips (326 GTRCM + 81 Baton); 26 selected source anchors; zero complete branch histories; branch counts may change after this write.",
+    "2026-11-12 source return: 327 GTRCM + 81 Baton = 408 non-atomic tips. One new R54 branch; navigation branch SHAs moved. This inventory commit changes its own branch tip after collection."
   ],
   "repositories": [
     {
       "full_name": "martintommerstigen/GTRCM",
       "visibility": "private",
       "default_branch": "main",
-      "branch_count": 326,
+      "branch_count": 327,
       "api_page_sizes": [
         100,
         100,
         100,
-        26,
+        27,
         0
       ],
       "duplicate_names": false,
       "all_sha_shapes_valid": true,
       "branch_families_by_name": {
+        "GTRCM": 1,
+        "RustWorld": 1,
         "alda": 1,
         "analysis": 1,
         "architecture": 1,
@@ -38,7 +41,6 @@
         "docs": 3,
         "eldrid": 1,
         "experiments": 18,
-        "GTRCM": 1,
         "hedda": 1,
         "iben": 1,
         "inger-lise": 1,
@@ -51,7 +53,6 @@
         "notes": 1,
         "reading": 1,
         "reconstruction-2026-10-06": 1,
-        "research/2026": 1,
         "research/andreas": 22,
         "research/core": 1,
         "research/current": 1,
@@ -72,10 +73,11 @@
         "research/source": 1,
         "research/vanja": 35,
         "research/vanja-r53-kaja-hedda-selje-priority-2026-11-11": 1,
+        "research/vanja-r54-physical-bootstrap-crosssource-gates-2026-11-12": 1,
         "research/vev": 1,
+        "research/2026": 1,
         "reviews": 1,
         "ronja": 1,
-        "RustWorld": 1,
         "selje": 4,
         "sigrid": 1,
         "soelve": 1,
@@ -241,7 +243,7 @@
         },
         {
           "name": "docs/eik-g2-g4-repo-navigation-2026-11-11",
-          "head_sha": "6a19e3250b222fa97faa85a6db5f912c6237bb2f",
+          "head_sha": "bc345bfb4955d2e513a2c4a4e0355a815b1a4429",
           "family_hint": "docs",
           "date_in_name_hint": "2026-11-11",
           "commit_date_utc": null,
@@ -2616,6 +2618,15 @@
           "url": "https://github.com/martintommerstigen/GTRCM/tree/research/vanja-r53-kaja-hedda-selje-priority-2026-11-11"
         },
         {
+          "name": "research/vanja-r54-physical-bootstrap-crosssource-gates-2026-11-12",
+          "head_sha": "a890686404b64d46c7742c2eafe3cb824f1db2c6",
+          "family_hint": "research/vanja-r54-physical-bootstrap-crosssource-gates-2026-11-12",
+          "date_in_name_hint": "2026-11-12",
+          "commit_date_utc": null,
+          "full_history_read": false,
+          "url": "https://github.com/martintommerstigen/GTRCM/tree/research/vanja-r54-physical-bootstrap-crosssource-gates-2026-11-12"
+        },
+        {
           "name": "research/vev-operativ-perspektiv-2026-11-07",
           "head_sha": "902aaf4022079f17172925c9058f672a0c2bea4c",
           "family_hint": "research/vev",
@@ -3032,19 +3043,14 @@
       ],
       "delta_since_previous_snapshot": {
         "new_branches": [
-          "research/vanja-r53-kaja-hedda-selje-priority-2026-11-11"
+          "research/vanja-r54-physical-bootstrap-crosssource-gates-2026-11-12"
         ],
         "removed_branches": [],
         "changed_head_sha": [
           {
             "name": "docs/eik-g2-g4-repo-navigation-2026-11-11",
-            "previous_sha": "e1ba1aae33af5a5bc732be68dc4ca5c97f8db29e",
-            "observed_sha": "6a19e3250b222fa97faa85a6db5f912c6237bb2f"
-          },
-          {
-            "name": "transport/baton-greg-bus-2026-11-10",
-            "previous_sha": "64413c55f012ca7d971c614de7687395f52defe8",
-            "observed_sha": "cdd749426c986c325c555b176362e1418be2fd1a"
+            "previous_sha": "6a19e3250b222fa97faa85a6db5f912c6237bb2f",
+            "observed_sha": "bc345bfb4955d2e513a2c4a4e0355a815b1a4429"
           }
         ]
       }
@@ -3062,10 +3068,10 @@
       "all_sha_shapes_valid": true,
       "branch_families_by_name": {
         "docs": 1,
-        "feature": 7,
         "feature/b1": 26,
         "feature/baton": 3,
         "feature/evening": 1,
+        "feature": 7,
         "feature/verified": 1,
         "fix": 13,
         "integration/baton": 1,
@@ -3077,7 +3083,7 @@
       "branches": [
         {
           "name": "docs/eik-repository-onboarding-2026-11-11",
-          "head_sha": "61083217324e276f21eb818dd4740fd1518005a6",
+          "head_sha": "8e3beaec86e0f54ab44e87b8c2d5cd71a78d0c84",
           "family_hint": "docs",
           "date_in_name_hint": "2026-11-11",
           "commit_date_utc": null,
@@ -3806,37 +3812,13 @@
         }
       ],
       "delta_since_previous_snapshot": {
-        "new_branches": [
-          "feature/model-existing-chat-relay-v1-2026-11-11",
-          "feature/model-existing-chat-relay-v1-rebased-2026-11-11",
-          "feature/model-existing-chat-relay-v2-2026-11-11",
-          "feature/model-existing-chat-relay-v2-final-2026-11-11",
-          "feature/model-existing-chat-relay-v2-rebased-2026-11-11",
-          "feature/model-to-existing-chat-send-2026-11-11",
-          "fix/baton-safe-update-greg-2026-11-11",
-          "fix/baton-safe-update-greg-v2-2026-11-11",
-          "fix/existing-chat-auto-core-2026-11-11",
-          "fix/model-bridge-observer-tool-line-2026-11-11",
-          "fix/remote-mcp-core-boundary-2026-11-11",
-          "fix/remote-mcp-core-boundary-rebased-2026-11-11",
-          "fix/shell-executable-modes-2026-11-11"
-        ],
+        "new_branches": [],
         "removed_branches": [],
         "changed_head_sha": [
           {
             "name": "docs/eik-repository-onboarding-2026-11-11",
-            "previous_sha": "9d2c755fc52fbe1eb266e28a04216a56ff730fdb",
-            "observed_sha": "61083217324e276f21eb818dd4740fd1518005a6"
-          },
-          {
-            "name": "feature/evening-local-terminal-2026-11-10",
-            "previous_sha": "451aa8e2b29f89528313c2d4d3b9808ecb49d369",
-            "observed_sha": "cbf5732ce63eff9dac3a374ff5ada8b3ae302189"
-          },
-          {
-            "name": "feature/single-core-dual-model-session-2026-11-11",
-            "previous_sha": "87d2b53ef4f755e651e194535b475f6d1d963269",
-            "observed_sha": "c41e70c3a0c7273d99cbdd505ca8999771cbf1b5"
+            "previous_sha": "61083217324e276f21eb818dd4740fd1518005a6",
+            "observed_sha": "8e3beaec86e0f54ab44e87b8c2d5cd71a78d0c84"
           }
         ]
       }
@@ -4089,6 +4071,15 @@
       "original_commit_sha": "bda2a064055fe71fa86951b0525487163d27d338",
       "retrieval": "fetched_via_authorized_connector_2026-11-11",
       "coverage": "Later R53 C83-C87 historical correction, not original proof; selected original body read, zero full branch histories"
+    },
+    {
+      "repository": "martintommerstigen/GTRCM",
+      "ref": "research/vanja-r54-physical-bootstrap-crosssource-gates-2026-11-12",
+      "path": "research/vanja/r54/2026-11-12_R54_C88_C92_PHYSICAL_BOOTSTRAP_CROSSSOURCE_GATES.md",
+      "blob_sha": "16f1593684d4f5a62a8ec3414487afa14e72c460",
+      "source_url": "https://github.com/martintommerstigen/GTRCM/blob/research/vanja-r54-physical-bootstrap-crosssource-gates-2026-11-12/research/vanja/r54/2026-11-12_R54_C88_C92_PHYSICAL_BOOTSTRAP_CROSSSOURCE_GATES.md",
+      "retrieval": "fetched_via_authorized_connector_2026-11-12",
+      "coverage": "R54 C88-C93 cross-source synthesis read directly; original prior source bodies not re-fetched in this navigation run; zero complete histories."
     }
   ],
   "navigation_quality_controls": {
@@ -4215,6 +4206,18 @@
         "malformed source anchor blob SHA"
       ],
       "scope": "offline inventory/fixture validation only"
+    },
+    "latest_refresh_2026_11_12": {
+      "branch_tips": 408,
+      "repo_counts": {
+        "GTRCM": 327,
+        "Baton": 81
+      },
+      "new_source_anchor": "R54 C88-C93",
+      "new_source_sha": "16f1593684d4f5a62a8ec3414487afa14e72c460",
+      "no_complete_branch_histories": true,
+      "live_Greg_checked": false,
+      "independent_new_LLM_trials": 0
     }
   }
 }
