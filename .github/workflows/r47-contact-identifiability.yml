@@ -1,0 +1,28 @@
+name: R47 multi-setting contact identifiability
+
+on:
+  push:
+    branches:
+      - research/vanja-r47-multisetting-contact-identifiability-2026-11-11
+    paths:
+      - research/vanja/r47/**
+      - .github/workflows/r47-contact-identifiability.yml
+  pull_request:
+    paths:
+      - research/vanja/r47/**
+      - .github/workflows/r47-contact-identifiability.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  exact-fraction-controls:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Python version
+        run: python3 --version
+      - name: Check source/contact multi-setting aliases and positive calibration controls
+        run: python3 research/vanja/r47/test_r47_multisetting_contact_identifiability.py
