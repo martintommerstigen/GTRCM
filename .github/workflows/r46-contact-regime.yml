@@ -1,0 +1,28 @@
+name: R46 exact contact-regime negative control
+
+on:
+  push:
+    branches:
+      - research/vanja-r46-third-probe-contact-gate-2026-11-11
+    paths:
+      - research/vanja/r46/**
+      - .github/workflows/r46-contact-regime.yml
+  pull_request:
+    paths:
+      - research/vanja/r46/**
+      - .github/workflows/r46-contact-regime.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  exact-fraction-control:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Python version
+        run: python3 --version
+      - name: Reproduce six exact conditional controls
+        run: python3 research/vanja/r46/test_r46_probe_backaction.py
