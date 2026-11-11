@@ -43,11 +43,11 @@
       "new_sha": "86a9092da3f05eb2d588eac4aa5542c30c107dd9"
     }
   ],
-  "source_files_selected_this_run": 22,
-  "branch_tips_with_selected_content_this_run": 11,
+  "source_files_selected_this_run": 26,
+  "branch_tips_with_selected_content_this_run": 14,
   "complete_branch_histories_read": 0,
   "greg_mac": "read-only list_directory attempted on both online devices; explicit monthly usage quota denial; no local bytes read",
-  "notes": "All 293 names and SHAs paginated; unchanged SHA metadata reused from Ronja 291. Three delta trees now SHA-pinned and indexed recursively (truncated=false); each relevant_paths list is capped, not full file reading. The R33 branch self-tip SHA is snapshot prior to this commit and necessarily becomes stale. 11 branches have selected file content, 0 complete branch histories. Greg/Mac denied by quota.",
+  "notes": "All 293 names and SHAs paginated; unchanged SHA metadata reused from Ronja 291. Three delta trees now SHA-pinned and indexed recursively (truncated=false); each relevant_paths list is capped, not full file reading. The R33 branch self-tip SHA is snapshot prior to this commit and necessarily becomes stale. 11 branches have selected file content, 0 complete branch histories. Greg/Mac denied by quota. Later source audit read 4 earlier original reconstruction files from 3 additional branches (GTRCM, Mina, Teresa); earlier May/June dialogues remain unverified.",
   "branches": [
     {
       "name": "GTRCM",
@@ -72,8 +72,13 @@
         "source/Dokumenter/GTRCM/data_bio.csv",
         "source/Dokumenter/GTRCM/data_bio.py"
       ],
-      "content_read": false,
-      "tree_truncated": false
+      "content_read": true,
+      "tree_truncated": false,
+      "content_read_paths_this_run": [
+        "GTRCM_HELHET/00_GTRCM_SOM_HELHET.md",
+        "GTRCM_HELHET/03_HVORFOR_OVERGANGEN_ER_VANSKELIG.md"
+      ],
+      "content_read_scope": "selected original reconstruction files only; not complete branch history"
     },
     {
       "name": "RustWorld",
@@ -2129,8 +2134,12 @@
         "archive/525/GTRCM/525.scnd.try/llama-stack-client-swift-main/examples/ios_quick_demo/README.md",
         "archive/525/README.md"
       ],
-      "content_read": false,
-      "tree_truncated": false
+      "content_read": true,
+      "tree_truncated": false,
+      "content_read_paths_this_run": [
+        "reconstruction/GTRCM_2026-10-10_MINA_SAMLET.md"
+      ],
+      "content_read_scope": "selected original reconstruction files only; not complete branch history"
     },
     {
       "name": "notes/2026-10-11-difference-retention",
@@ -7131,8 +7140,12 @@
         "experiments/representation/README.md",
         "experiments/representation/permutation_probe.py"
       ],
-      "content_read": false,
-      "tree_truncated": false
+      "content_read": true,
+      "tree_truncated": false,
+      "content_read_paths_this_run": [
+        "reconstruction/GTRCM_2026-10-10_H1_KORRIGERING.md"
+      ],
+      "content_read_scope": "selected original reconstruction files only; not complete branch history"
     },
     {
       "name": "tiril/memory-play-and-difference-2026-10-11",
