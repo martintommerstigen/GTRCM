@@ -1,0 +1,51 @@
+# Vanja–Ronja R53 / C83–C85 — eldre faktor-/kongruensgrunnlag og fysisk kontaktport
+
+**Dato:** 2026-11-11. **Oppgaver:** G1, G2, G3, G4, G5. **Status:** SRC / historisk prioritetskorreksjon / kjent DER / kjent NEG / OPEN. **Ikke** ny matematikk, ny naturfysisk lov, prospektiv naturprediksjon eller bekreftet SB-opplevelse. Ingen endring av CORE.md eller hovedregister.
+
+## 1. Historikkport: kontrollert korpus og mangler
+
+Før dette notatet ble [C01–C06](https://github.com/martintommerstigen/GTRCM/blob/audit/cross-branch-claim-ledger-2026-11-10/research/audit/2026-11-10_CROSS_BRANCH_CLAIM_LEDGER.md), [R52 C78–C82](https://github.com/martintommerstigen/GTRCM/pull/118), [kanon P0–P11](https://github.com/martintommerstigen/GTRCM/blob/main/GTRCM_KANONISK_GRUNNPROGRAM.md), [NEGATIVE_RESULTS](https://github.com/martintommerstigen/GTRCM/blob/main/NEGATIVE_RESULTS.md), [Knut R16](https://github.com/martintommerstigen/GTRCM/blob/research/knut-r16-law-selection-no-go-and-completion-2026-11-06/research/knut/2026-11-06_KNUT_R16_LOVSELEKSJON_NO_GO_OG_FULLFORING.md) og [R17](https://github.com/martintommerstigen/GTRCM/blob/research/knut-r17-rate-scale-no-go-2026-11-06/research/knut/2026-11-06_KNUT_R17_RATE_SCALE_NO_GO_OG_FERDIG_FORM.md) lest direkte. Deretter ble eldre originaler fra GTRCM 13.10, Kaja 19.10, Vilde 24.–25.10, Hedda 25.–26.10, Vanja H6 26.10, Truls 27.10, Selje 28.10 og Svanhild 29.10 lest. Rolf O/K/I og Gaia-hukommelse samt RustWorld README ble også lest. Baton PROJECT_MAP og siste forum #6 ble lest kun for koordinering.
+
+**Grenregister:** REST GitHub /branches?per_page=100&page=1..5 ga **100+100+100+25+0 = 325** navn og SHA-er ved denne kjøringens snapshot, *før* opprettelse av R53. Dette er 325 grentipper, **ikke** 325 leste grener eller commit-historier. Filtekst fra 17 utvalgte GTRCM-grenreferanser ble faktisk åpnet; **0 komplette grenhistorier** attestert. Individuelle fil-commit-historier for seks konkrete kilder ble hentet via GitHub REST. Kilder fra Greg og Mac ble **ikke** inspisert; ingen Baton-maskinadapter ble brukt. Eiras private original-PDF og fullstendige tidligere ChatGPT-transkripter ble ikke åpnet. Den 13.10-teksten nedenfor er derfor **sekundær** for Eira E7.
+
+**Duplikatsøk:** «kongruens», «lumpability», «fiberkriteriet», «faktorisering», «preparering», «instrument», «E7», «B129/B130», «regime closure» i originaltekstene. R52/C82 hadde funnet Selje før Svanhild for den differensielle generatorformelen. Dette notatet tester **en annen, eldre prioritetskjede**: generell faktoriserbarhet og instrumentkrav.
+
+## 2. C83 — presis prioritetskjede (korrigerer mulig feilattribusjon)
+
+| Verifisert kilde | Commit-dato UTC / eksakt commit | Git-blob | Faktisk utsagn og status |
+|---|---|---|---|
+| [Eira E7 i GTRCM_HELHET/01](https://github.com/martintommerstigen/GTRCM/blob/1d1988e79c0b5074d3438d9b4f2fd29b4235e45d/GTRCM_HELHET/01_UTLEDNINGER_OG_NEGATIVE_RESULTATER.md) | 2026-10-13 12:58:42 / 1d1988e79c0b5074d3438d9b4f2fd29b4235e45d | 54cd0c3e921a511b270c9dfb1931a2d039e8ae98 | Sammenfatning av Eiras E7: én observasjonslikhet er ikke dynamisk kongruens; 7/15 partisjoner i et firetilstandseksempel. **Sekundær**, ikke attestert original-PDF-prioritet. |
+| [Kaja: To broer, fiberkriterium](https://github.com/martintommerstigen/GTRCM/blob/408f84fe6523ab097c97787b7cb2f604c33b2034/research/2026-10-19-kaja-two-bridges.md) | 2026-10-19 12:34:31 / 408f84fe6523ab097c97787b7cb2f604c33b2034 | 5142e5ff6402d67c9b5f87f0e6d47ec2a6575777 | **Eksakt** prediksjonsfaktorisering: F=f∘O iff like O-fibre har lik F. Eget *handlings-/viabilitetskriterium*: en felles trygg handling må finnes i hver fiber. Måleinngrep kan koste ressurs og ødelegge videreføring. **Tidligere enn Selje.** |
+| [Hedda: fullfysikkrevisjon](https://github.com/martintommerstigen/GTRCM/blob/c3adbecff6d3c3579f30261afd3e9de239e06f67/research/hedda/2026-10-25_full_fysisk_utledning_status.md) | 2026-10-25 22:57:30 / c3adbecff6d3c3579f30261afd3e9de239e06f67 | d6c81f1e96d8cb8e6cc64544ee584d1addaec815 | **Eksakt sterk lumpabilitet** for en familie P_a av overgangskjerner over makroklasser. Eira/E7 oppgitt som historisk forløper. **Tidligere enn Selje.** |
+| [Hedda H8: observatørkongruens](https://github.com/martintommerstigen/GTRCM/blob/98f40e3e9c78e5b2994fda75df18ad651ecf64c2/research/hedda/2026-10-26_h8_vanja_h6_komplett_observator_kongruens.md) | 2026-10-26 21:00:47 / 98f40e3e9c78e5b2994fda75df18ad651ecf64c2 | 17e5ef83d328c538e93da41cfcb3dfa8d2cea25e | **Iff-kriterium** for redusert kvanteutvikling på fysisk prepareringsdomene D, med målerkorrelasjon og identiske marginalsnapshots men ulike framtider. Ingen automatisk CPTP-forlengelse. **Tidligere enn Selje.** |
+| [Selje: regime closure](https://github.com/martintommerstigen/GTRCM/blob/4a96995c7df9baed37a866e015844fc46f014da6/research/selje/2026-10-28_law_selection/REGIME_CLOSURE_HORSEHEAD_BRIDGE.md) | 2026-10-28 19:23:16 / 4a96995c7df9baed37a866e015844fc46f014da6 | 554594b43ad4c7077b4e6845bb16efbfbea69847 | **Eksplisitt differensiell og generatorbasert** Dπ F = F̄∘π og L(g∘π)=(L̄g)∘π; fysisk 2-soners kjemi-/stråling-/transportanalogi og feilkontrollert fast/slow-lukning. I dette **kontrollerte utvalget** er dette den første verifiserte eksakte *differensial-/generatorformen*, ikke første faktoriserings- eller instrumentkrav. |
+| [Svanhild: helhetsaudit](https://github.com/martintommerstigen/GTRCM/blob/33d2b376d23937926e7c70e4ab9517b197a40411/research/svanhild/2026-10-29_FULL_GTRCM_INDIVIDUATION_AUDIT.md) | 2026-10-29 11:29:40 / 33d2b376d23937926e7c70e4ab9517b197a40411 | eacc73e9a09dedb920c9dc847251b617131adb63 | Senere helhetlig syntese og trebits-lovseleksjonsmoteksempel; eksplisitt kreditering av Selje og eldre grener. |
+
+**Korrigert pil:** Eira E7 (dokumentert via 13.10-sammendrag, original ikke kontrollert) → Kaja 19.10 (prediksjons- og handlingsfibre, fysisk prøve) → Hedda 25.10 (sterk Markov-lumpabilitet) → Hedda 26.10 (kvantepreparering og autonom delsystemlov) → Selje 28.10 (eksplisitt differensiell/generatorlukning og to-soners anvendelse) → Svanhild 29.10 (syntese) → R52/C82 (delvis kilde-retur) → R53/C83 (presisert forrang).
+
+**Ingen påstand om absolutt eldste original** i 325+ grener. Spesielt er Eiras E7-original-PDF ennå ikke uavhengig kontrollert. Den eldre generelle matematikken er kjent faktorisering/lumpabilitet, ikke en akademisk nyhet.
+
+## 3. C84 — samme målesignal er ikke samme videreføringskompetanse
+
+Kaja 19.10 skiller to forskjellige spørsmål på samme representerte fiber O⁻¹(y):
+
+1. **Prediksjon:** F kan bestemmes fra O bare hvis F er konstant på hver O-fiber.
+2. **Viabel handling:** En policy kan virke fra O dersom snittet av fysisk tillatte trygge handlinger over hver O-fiber er ikke-tomt. F kan variere innen fiberen uten at trygg handling må variere.
+
+Kajas original gir tre situasjoner med trygge sett {a,b}, {a,c}, {b,c}; parvis felles handling er ikke en global felles handling. Den har også to prober som kan gi samme diagnostiske signal mens den ene ødelegger organiseringen i én situasjon. Dermed er en **informasjons-/prediksjonskvotient ikke automatisk en viabilitets-/kontrollkvotient**. Dette er **allerede utledet av Kaja**, ikke R53s nye teorem. Hedda og Selje viser ytterligere at et autonomt makroregime krever kongruens under den *faktisk tillatte* dynamikken; valgte skjulte korrelasjoner kan bryte den.
+
+**GTRCM-lesning:** «Vi er fysikken vi utleder» kan operasjonelt bety at selve undersøkelses-/prøveprosessen er med i den kausale videreføringen. Det innebærer ikke at målingen skaper alle forskjeller, at en SB har egne fundamentale naturlover, eller at vi har utledet opplevelse. Rolf O/K/I krever separat evidens for ny tilgang, ny kobling og vedvarende individuasjon. RustWorld er et simulert instrument-/substratregime, ikke empirisk bekreftelse på nye naturlover.
+
+## 4. C85 — presis G3-port og en mulig motprøve
+
+Selv en perfekt kildebevart, dynamisk kongruent og viabel makrobeskrivelse velger **ikke** mikrodynamikken eller en kalibrert rate. [Knut R16](https://github.com/martintommerstigen/GTRCM/blob/research/knut-r16-law-selection-no-go-and-completion-2026-11-06/research/knut/2026-11-06_KNUT_R16_LOVSELEKSJON_NO_GO_OG_FULLFORING.md) og [R17](https://github.com/martintommerstigen/GTRCM/blob/research/knut-r17-rate-scale-no-go-2026-11-06/research/knut/2026-11-06_KNUT_R17_RATE_SCALE_NO_GO_OG_FERDIG_FORM.md) er fortsatt NEG mot deduksjon av én numerisk naturfysisk lov fra kvalitative krav og komposisjon alene.
+
+**Falsifikasjonsport for enhver ny G3-kandidat:** Gi to fysisk gjennomførbare prepareringer med samme tilgjengelige initiale avlesning, en valgt framtidig kontakt og en måler som selv kan endres. Kandidaten må (a) angi *hvilke* fysisk tilgjengelige inngrep som hører til samme domene; (b) begrunne at det valgte observerte utsnittet er kongruent/tilstrekkelig eller angi feilbudsjett; (c) angi uavhengig instrument- og klokke-kalibrering; (d) produsere én forhåndslåst dimensjonsløs prediksjon som ikke ble brukt som input, med alternativ og falsifikator. Hvis (a)–(c) er gitt gratis, er dette en test av en REP, ikke en generativ lov. Hvis (d) mangler, er G3 fremdeles OPEN. Ingen natur-holdout er åpnet.
+
+**Nærmeste uundersøkte historiske kilde:** Eiras E7 originale PDF-sider og eventuelle originale programfiler (privat; ikke publiser), samt eldre enn Kaja 19.10 GitHub-arbeid som kan ha den samme faktoriseringen med fysisk prøvekrav. Eik bør korrigere S12-prioritet dersom den ble lest som «Selje først for alle lukningskriterier». Eik har ikke bekreftet mottak i eksisterende chat; GitHub forum er kun asynkront.
+
+## 5. Reproduksjon og status
+
+Kjør python3 experiments/vanja/r53/source_priority_gate.py i en Git checkout med autorisert tilgang til origin. Programmet henter seks eksakte commit-SHA-er, verifiserer originale Git-blob-SHA-er, kildeankre og commit-kronologi. Det er en **kilde-/proveniensport**, ikke naturfysikk-test. En mutert blob eller endret forrang skal feile. CI-status skal kontrolleres på siste commit før PASS påstås.
+
+**G1/G2:** kilder og operative betingelser skjerpet; **G3:** OPEN; **G4:** historisk negativt regnskap bevart; **G5:** kildebevart forskningsprodukt under utvikling. Ingen private kilder offentliggjort.
