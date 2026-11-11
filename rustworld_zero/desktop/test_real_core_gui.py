@@ -194,5 +194,42 @@ class RealCoreGuiSmoke(unittest.TestCase):
                 reopened_ui.close()
 
 
+    def test_modal_probe_cancel_cannot_run_pending_auto_tick(self):
+        """A nested Tk event loop during K consent must not execute an auto T."""
+        from app import Observatory
+
+        binary = Path(os.environ["RUSTWORLD_BIN"])
+        with tempfile.TemporaryDirectory(dir=str(Path.home())) as root:
+            bridge = CoreBridge(binary, Path(root) / "modal-auto-g3-world")
+            bridge.initialize()
+            before = bridge.snapshot()
+            original_head = bridge.verify()
+            ui = Observatory(bridge)
+            ui.withdraw()
+            try:
+                selected = ui.nodes.get_children()[0]
+                ui.nodes.selection_set(selected)
+                ui.auto = True
+                # This pending callback would mutate Core if the modal dialog
+                # re-entered Tk before the timer was canceled.
+                ui.timer = ui.after(0, lambda: ui.step())
+
+                def nested_modal(*_args):
+                    ui.update()  # run the nested Tk loop as a real dialog can
+                    self.assertFalse(ui.auto)
+                    self.assertIsNone(ui.timer)
+                    return False
+
+                with patch("app.messagebox.askyesno", side_effect=nested_modal):
+                    ui.probe()
+                self.assertFalse(ui.auto)
+                self.assertIsNone(ui.timer)
+                self.assertEqual(bridge.snapshot(), before)
+                self.assertEqual(bridge.verify(), original_head)
+                self.assertIn("forblir stoppet", ui.status.get())
+            finally:
+                ui.close()
+
+
 if __name__ == "__main__":
     unittest.main()
