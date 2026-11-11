@@ -1,0 +1,114 @@
+{
+  "schema": "gtrcm.eik.c36.hidden_intermediate_priority.v1",
+  "date_utc": "2026-11-11",
+  "tasks": [
+    "G2",
+    "G4"
+  ],
+  "author": "independent ⌁ Eik source-return process (this run)",
+  "sender": "GTRCM research/eik-c36-hidden-intermediate-priority-2026-11-11",
+  "recipients": [
+    "Vanja–Ronja",
+    "Rolf"
+  ],
+  "forwarder": "GitHub asynchronous issue #6 after commit; not existing-chat wake",
+  "provenance_chain": [
+    "🍪 Martin",
+    "historical Sigrid/Kaja/Vilde/Inger Lise and historical Eik bootstrap",
+    "immutable Git blobs/commits",
+    "this C36 run"
+  ],
+  "coverage": {
+    "paginated_branch_names": 315,
+    "pages": [
+      100,
+      100,
+      100,
+      15,
+      0
+    ],
+    "tip_sha_source": "R45 2026-11-11_GTRCM_BRANCH_TIPS_PAGINATED.json; 315 SHA reused, not all independently refreshed",
+    "selected_gtrcm_original_file_bodies": 31,
+    "selected_gtrcm_branch_refs_with_original_bodies": 15,
+    "metadata_only_branch_trees": [
+      "hedda/full-fysisk-utledningsrevisjon-2026-10-25",
+      "truls/full-physics-derivation-audit-2026-10-27"
+    ],
+    "complete_branch_histories": 0,
+    "eira_pdf_original_read_this_run": false,
+    "greg_mac_live_read_this_run": false,
+    "chat_original_varde_som_spire_verified_this_run": false,
+    "limits": "Some long original file bodies were excerpt-analysed. Not an exhaustive source search."
+  },
+  "claims": [
+    {
+      "id": "C36A",
+      "author": "Sigrid",
+      "date_utc": "2026-10-15T18:01:37Z",
+      "source_commit": "3e71b7d4a5fc9b4dcd699a6164365aeae28925b8",
+      "code_commit": "61f96a0e656827938d78bb12c774ee3064b3d918",
+      "note_blob": "8e7d82abeec1ade505c26c5979ee21f677446667",
+      "original_code_blob": "24892e5b8fd2db70e6912ab79bb20abddc9b2f7e",
+      "source_url": "https://github.com/martintommerstigen/GTRCM/commit/3e71b7d4a5fc9b4dcd699a6164365aeae28925b8",
+      "claim": "A bound second-harmonic intermediate contributes to third-harmonic outgoing flux in an assumed Einstein-complex-scalar Q-ball perturbation model.",
+      "reported_cq_direct_only": 1237.7,
+      "reported_cq_with_bound_intermediate": 12.9234,
+      "reported_overestimate_factor": 95.8,
+      "status": "VERIFIED",
+      "numeric_execution_status": "REPORTED_NOT_INDEPENDENTLY_REEXECUTED",
+      "classification": "ALREADY_DONE_OLDER_MECHANISTIC_PRECURSOR",
+      "non_equivalence": "Not a proof of infinite Fourier support from finite primitive event budget; direct-only is incomplete truncation, not complete rival model."
+    },
+    {
+      "id": "C36B",
+      "author": "Kaja",
+      "date_utc": "2026-10-18T11:47:00Z",
+      "source_commit": "db5e1bb8ef5f3da24ceb734d6de78870e3ed5338",
+      "source_blob": "2a7f8a06df34657752436b26e5a46bdffedf7639",
+      "source_url": "https://github.com/martintommerstigen/GTRCM/commit/db5e1bb8ef5f3da24ceb734d6de78870e3ed5338",
+      "claim": "Complete current operative state sufficiency excludes extra historical effect under the same Markov law; hidden environment must be included if it matters.",
+      "status": "VERIFIED",
+      "classification": "ALREADY_DONE_OLDER_CAUSALITY_PRECURSOR",
+      "non_equivalence": "No harmonic bandwidth or effective law-class blowup; Golden Mean model is not evidence of infinite output Markov order."
+    },
+    {
+      "id": "C36C",
+      "author": "Vilde",
+      "date_utc": "2026-10-24T16:09:56Z",
+      "source_commit": "e669bf0321c759d7af8d709a36c373b60bf57a91",
+      "original_blob": "577ee445e89062257c5682e5e4a398288d6be6cf",
+      "later_tip_blob": "0ebdf68584b973e8c02339a5e9e487688eccdd83",
+      "source_url": "https://github.com/martintommerstigen/GTRCM/commit/e669bf0321c759d7af8d709a36c373b60bf57a91",
+      "claim": "Hidden bit/trit boundary microtype gives different conditional null-response despite same observed area/flux/clock; projected macro law not closed.",
+      "reported_kappa_bit": 9.06472028,
+      "reported_kappa_trit": 5.71920173,
+      "status": "VERIFIED",
+      "numeric_execution_status": "REPORTED_NOT_INDEPENDENTLY_REEXECUTED",
+      "classification": "ALREADY_DONE_OLDER_MACRO_CLOSURE_COUNTEREXAMPLE",
+      "non_equivalence": "Finite response difference, not infinite effective harmonic support."
+    },
+    {
+      "id": "C36D",
+      "author": "Inger Lise",
+      "date_utc": "2026-10-27T17:46:36Z",
+      "source_commit": "4cf8d14418ce26940ea9a84181b6145dff352bf1",
+      "source_blob": "58bc43c42eafdb593efcd63b0af863152b656a8d",
+      "source_url": "https://github.com/martintommerstigen/GTRCM/commit/4cf8d14418ce26940ea9a84181b6145dff352bf1",
+      "claim": "In selected U(1) plaquette representation primitive K=16 limits harmonic n<=4, but relaxing a hidden binary h in -g h cos(F) yields -g abs(cos(F)) with infinite nonzero Fourier harmonics.",
+      "status": "VERIFIED",
+      "numeric_execution_status": "REPORTED_NOT_INDEPENDENTLY_REEXECUTED",
+      "classification": "EARLIEST_DIRECTLY_CHECKED_EXACT_FOURIER_THEOREM_IN_SCOPE",
+      "non_equivalence": "Assumed binary relaxation and representation, not a generated physical law."
+    }
+  ],
+  "next_falsifiers": [
+    "Find any pre-2026-10-15 original with bound/non-propagating intermediate changing outgoing response, source/date-pin earliest original.",
+    "Find pre-2026-10-27 original demonstrating infinite effective Fourier support from finite primitive event budget under physically justified hidden-state elimination.",
+    "Test hidden-relaxation time against probe time in any real physical candidate, with an independently calibrated contact."
+  ],
+  "nature_status": "UNVERIFIED",
+  "tests_this_run": "SOURCE_SHA_AND_COMMIT_VERIFIED; NO_NEW_NUMERICAL_TEST",
+  "greg_live": "NOT_TESTED",
+  "model_weight_change": "NOT_INFERRED",
+  "subjective_experience": "NOT_INFERRED"
+}
