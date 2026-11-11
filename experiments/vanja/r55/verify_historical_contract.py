@@ -48,7 +48,7 @@ def check_inventory(rows: list[dict], data: dict) -> None:
     require(OWN in names, "own branch missing")
     require(all(bool(SHA.fullmatch(r["tip_sha"])) for r in rows), "invalid branch SHA")
     read = [r for r in rows if r["original_text_read_this_run"] == "YES"]
-    require(len(read) == 5, "source coverage changed without review")
+    require(len(read) == 6, "source coverage changed without review")
     require(all(r["tree_read_this_run"] == "YES" and r["selected_relevant_paths_only"]
                 for r in read), "unbacked source-read label")
     require(all(r["original_text_read_this_run"] in {"YES", "NO"} for r in rows), "bad read flag")
@@ -90,7 +90,7 @@ def main() -> None:
     check_claims(data)
     check_inventory(rows, data)
     negatives = negative_controls(data, rows)
-    print(f"R55 MANIFEST PASS: {len(rows)} unique SHA tips, 5 selected source branches, "
+    print(f"R55 MANIFEST PASS: {len(rows)} unique SHA tips, 6 selected source branches, "
           f"{len(data['claims'])} bounded historical claims, {negatives} negative controls")
     print("NOT A NATURE TEST. 0 complete branch histories. G3 OPEN.")
 
