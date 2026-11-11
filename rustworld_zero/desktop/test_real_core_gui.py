@@ -287,5 +287,35 @@ class RealCoreGuiSmoke(unittest.TestCase):
             finally:
                 ui.close()
 
+    def test_real_core_stale_successful_json_cannot_authorize_next_step(self):
+        """A syntactically valid cached observer response is not fresh O."""
+        from app import Observatory
+
+        binary = Path(os.environ["RUSTWORLD_BIN"])
+        with tempfile.TemporaryDirectory(dir=str(Path.home())) as root:
+            bridge = CoreBridge(binary, Path(root) / "stale-readback-g3-world")
+            bridge.initialize()
+            before = bridge.snapshot()
+            ui = Observatory(bridge)
+            ui.withdraw()
+            original_snapshot = bridge.snapshot
+            try:
+                # Both reads look successful and protocol-correct, but are
+                # cached from before the real Rust Core journal mutation.
+                with patch.object(bridge, "snapshot", return_value=before):
+                    ui.start()
+                after = original_snapshot()
+                self.assertEqual(after["event_count"], before["event_count"] + 1)
+                self.assertEqual(after["local_cycles"], before["local_cycles"] + 1)
+                self.assertFalse(ui.auto)
+                self.assertIsNone(ui.timer)
+                self.assertIsNone(ui.last_snapshot)
+                self.assertIn("foreldet", ui.status.get())
+                ui.update_idletasks()
+                self.assertEqual(original_snapshot(), after)
+                self.assertIn("PASS", bridge.verify())
+            finally:
+                ui.close()
+
 if __name__ == "__main__":
     unittest.main()
