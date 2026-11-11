@@ -1,0 +1,70 @@
+{
+  "schema": "vanja-gtrcm-branch-coverage-delta-v1",
+  "date": "2026-11-11",
+  "baseline_url": "https://github.com/martintommerstigen/GTRCM/blob/research/vanja-r33-rc0-provenance-cfs-2026-11-11/research/vanja/r33/2026-11-11_GTRCM_BRANCH_INVENTORY_293.json",
+  "baseline_blob_sha": "790023afd61c4814f84aa11855f4edd9355db8d4",
+  "source": "https://api.github.com/repos/martintommerstigen/GTRCM/branches?per_page=100&page=N",
+  "pages": [
+    100,
+    100,
+    94,
+    0
+  ],
+  "baseline_count": 293,
+  "branch_count_before_delta_file_commit": 294,
+  "unchanged_count": 291,
+  "changed_existing_count": 2,
+  "added_count": 1,
+  "removed": [],
+  "complete_branch_histories_read_this_run": 0,
+  "greg": "Online device; terminal call denied by monthly Desktop Commander quota; zero local bytes read",
+  "mac": "Offline; zero local bytes read",
+  "note": "Baseline plus this delta reconstructs all 294 tip names/SHAs at snapshot time; old date/topic/path metadata retained for 291 unchanged tips; changed tips have current commit dates and recursively verified nontruncated trees. This branch's own tip changes when this delta is committed; no false immutable self-tip claim.",
+  "changes": [
+    {
+      "name": "integration/eik-rustworld-zero-desktop-2026-11-10",
+      "old_sha": "9ee57da6ef3411c19c31f3db491d003b95170a33",
+      "new_sha": "51ab188500e1aebb7cd2a25db8417be58b3d686f",
+      "commit_date": "2026-11-11T02:54:05Z",
+      "tree_sha": "8583681c0d414ddfbfb3b05a7eb8c0f564e4387c",
+      "tree_indexed": true,
+      "tree_truncated": false,
+      "files_total": 69,
+      "selected_relevant_paths": [
+        "research/eik/corpus/2026-11-11_G2_G4_C25_INTERLEAVED_WRITER_ATTRIBUTION.md"
+      ],
+      "selected_blob_sha": "5f1bd05fb5d209e94a366c25369f0128bd3f1c94",
+      "content_read_scope": "C25 source note, not complete branch history"
+    },
+    {
+      "name": "research/vanja-r33-rc0-provenance-cfs-2026-11-11",
+      "old_sha": "3d973cc91e4a6f773e78839a90604df0dedd53ef",
+      "new_sha": "ab27357325f8d5cdd1661563ee6e667a04719c2f",
+      "commit_date": "2026-11-11T02:11:56Z",
+      "tree_sha": "5df816e573e435e1b53f30e961fe40759399103d",
+      "tree_indexed": true,
+      "tree_truncated": false,
+      "files_total": 121,
+      "selected_relevant_paths": [
+        "research/vanja/2026-11-11_R33_RC0_KILDEKORREKSJON_CFS_OKI.md"
+      ],
+      "selected_blob_sha": "5af70015e8f44a7c7723cf0b68551d974f76f8be",
+      "content_read_scope": "R33 source note, not complete branch history"
+    },
+    {
+      "name": "research/vanja-r34-nullcone-clock-physical-selection-2026-11-11",
+      "old_sha": null,
+      "new_sha": "05838622338089df26e2c9b3e8c968215d538613",
+      "commit_date": "2026-11-11T02:56:02Z",
+      "tree_sha": "89ff36849860f44ea936dbe4b17e9870dea9407f",
+      "tree_indexed": true,
+      "tree_truncated": false,
+      "files_total": 122,
+      "selected_relevant_paths": [
+        "research/vanja/2026-11-11_R34_C33_NULLKJEGLE_KLOKKE_OPTIKK_PRIORITET.md"
+      ],
+      "selected_blob_sha": "478be04da989deeffe05c67cd23e32f533587a46",
+      "content_read_scope": "R34 source note, not complete branch history"
+    }
+  ]
+}
