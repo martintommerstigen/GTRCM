@@ -56,7 +56,7 @@ def project(snapshot: dict, journal_head: str) -> dict:
         if not isinstance(node, dict):
             raise BridgeError("Malformed node")
         node_id = node.get("node_id")
-        if not isinstance(node_id, str) or not DECIMAL_ID.fullmatch(node_id):
+        if not isinstance(node_id, str) or len(node_id) > 39 or not DECIMAL_ID.fullmatch(node_id):
             raise BridgeError("Noncanonical node ID")
         number = int(node_id)
         if number > MAX_U128 or number in seen:
