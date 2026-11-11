@@ -177,6 +177,21 @@ class RealCoreGuiSmoke(unittest.TestCase):
                 self.assertIn("PASS", bridge.verify())
             finally:
                 ui.close()
+            # A failed observer readback is not permission to replay K on
+            # reopen. A new UI instance must see the already committed event.
+            reopened_bridge = CoreBridge(binary, Path(root) / "probe-readback-g3-world")
+            reopened_ui = Observatory(reopened_bridge)
+            reopened_ui.withdraw()
+            try:
+                self.assertEqual(reopened_ui.last_snapshot, after)
+                self.assertFalse(reopened_ui.auto)
+                head_before_read_only = reopened_bridge.verify()
+                reopened_ui.refresh()
+                reopened_ui.capture()
+                self.assertEqual(reopened_bridge.snapshot(), after)
+                self.assertEqual(reopened_bridge.verify(), head_before_read_only)
+            finally:
+                reopened_ui.close()
 
 
 if __name__ == "__main__":
