@@ -148,9 +148,73 @@
         "no_GTRCM_selected_quantitative_source_law",
         "no_prelocked_independent_natural_discriminator"
       ]
+    },
+    {
+      "id": "eira-b129-b130-map",
+      "date": "2026-10-13",
+      "kind": "historical-synthesis",
+      "ref": "GTRCM",
+      "path": "GTRCM_HELHET/05_EIRA_PDF_PRIMARKILDEKART.md",
+      "sha": "d626eb810f40a5a31ea18714c00ae2013ce18dd2",
+      "url": "https://github.com/martintommerstigen/GTRCM/blob/GTRCM/GTRCM_HELHET/05_EIRA_PDF_PRIMARKILDEKART.md",
+      "obstacle": "Secondary source map to private original PDF; B130 prospective endpoint generator failed, raw PDF not re-read this run.",
+      "empirical_status": "not-independent-natural-test",
+      "g3_stage": "blocked",
+      "blockers": [
+        "no_GTRCM_selected_quantitative_source_law",
+        "no_prelocked_independent_natural_discriminator"
+      ]
+    },
+    {
+      "id": "egil-r15c",
+      "date": "2026-11-04",
+      "kind": "prospective-measurement-protocol",
+      "ref": "research/egil-r36-quantum-geometry-phase-information-2026-11-04",
+      "path": "research/egil/2026-11-04_R15C_EMPIRISK_MAALEVINDU_PREREG.md",
+      "sha": "476d325e4633ef684c21621afb207c4d6696c810",
+      "url": "https://github.com/martintommerstigen/GTRCM/blob/research/egil-r36-quantum-geometry-phase-information-2026-11-04/research/egil/2026-11-04_R15C_EMPIRISK_MAALEVINDU_PREREG.md",
+      "obstacle": "Precommitted /proc/stat reading protocol, not a precommitted numerical natural-law prediction.",
+      "empirical_status": "not-independent-natural-test",
+      "g3_stage": "blocked",
+      "blockers": [
+        "no_GTRCM_selected_quantitative_source_law",
+        "no_prelocked_independent_natural_discriminator"
+      ]
+    },
+    {
+      "id": "egil-r31",
+      "date": "2026-11-04",
+      "kind": "retrospective-holdout",
+      "ref": "research/egil-r36-quantum-geometry-phase-information-2026-11-04",
+      "path": "research/egil/2026-11-04_EGIL_R31_LOKALT_KLOKKEBYTTE_HOLDOUT_OG_MOTPROEVER.md",
+      "sha": "a44d3eb7a8e2064ce3aa21dc2babf7677f74fb68",
+      "url": "https://github.com/martintommerstigen/GTRCM/blob/research/egil-r36-quantum-geometry-phase-information-2026-11-04/research/egil/2026-11-04_EGIL_R31_LOKALT_KLOKKEBYTTE_HOLDOUT_OG_MOTPROEVER.md",
+      "obstacle": "Retrospectively chosen local clock interpolation, midpoint known to analyst.",
+      "empirical_status": "not-independent-natural-test",
+      "g3_stage": "blocked",
+      "blockers": [
+        "no_GTRCM_selected_quantitative_source_law",
+        "no_prelocked_independent_natural_discriminator"
+      ]
+    },
+    {
+      "id": "egil-r33",
+      "date": "2026-11-04",
+      "kind": "empirical-reanalysis",
+      "ref": "research/egil-r36-quantum-geometry-phase-information-2026-11-04",
+      "path": "experiments/egil/egil_r33_real_interferometer_aux_fringe.py",
+      "sha": "20c07d32eac5d8699948481a2a82fac4029b4450",
+      "url": "https://github.com/martintommerstigen/GTRCM/blob/research/egil-r36-quantum-geometry-phase-information-2026-11-04/experiments/egil/egil_r33_real_interferometer_aux_fringe.py",
+      "obstacle": "Source MD5 checked by historical author; auxiliary fringe 815/815 split, not gravitational signal nor prospectively locked GTRCM law.",
+      "empirical_status": "not-independent-natural-test",
+      "g3_stage": "blocked",
+      "blockers": [
+        "no_GTRCM_selected_quantitative_source_law",
+        "no_prelocked_independent_natural_discriminator"
+      ]
     }
   ],
   "prospective_prediction": null,
   "holdout_opened": false,
-  "notes": "A source catalog and negative release gate; no empirical GTRCM prediction is claimed."
+  "notes": "12 source-pinned historical candidate entries, including actual reanalysis and preregistered measurement protocol; all blocked for a GTRCM-selected natural law. Eira original PDF not opened in this run."
 }
