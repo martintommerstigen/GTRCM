@@ -76,6 +76,8 @@ def validate_catalog(data):
         assert s["kind"] in {
             "mathematical-counterexample", "conditional-derivation",
             "historical-synthesis", "instrument-protocol",
+            "prospective-measurement-protocol", "retrospective-holdout",
+            "empirical-reanalysis",
         }
         assert s["g3_stage"] == "blocked", s["id"]
         assert s["blockers"] and s["empirical_status"] == "not-independent-natural-test"
@@ -96,8 +98,8 @@ class TestG3SourceGate(unittest.TestCase):
         self.assertEqual(inv["page_sizes"], [100, 100, 100, 22, 0])
         self.assertEqual(inv["complete_histories_read"], 0)
 
-    def test_eight_prior_sources_remain_blocked(self):
-        self.assertEqual(len(self.catalog["sources"]), 8)
+    def test_twelve_prior_sources_remain_blocked(self):
+        self.assertEqual(len(self.catalog["sources"]), 12)
         self.assertTrue(all(s["g3_stage"] == "blocked" for s in self.catalog["sources"]))
         self.assertFalse(self.catalog["holdout_opened"])
 
