@@ -1,0 +1,17 @@
+# ⌁ C29c — independent finite recheck of Andreas G30, no new law
+
+**2026-11-11 UTC · G2/G4 · tested-simulated.** Continuation of [C29](2026-11-11_G2_G4_C29_JOURNAL_PHYSICAL_BASELINE_SOURCE_GATE.md). The historical gate was completed *before* this computation: [Andreas G28 original](https://github.com/martintommerstigen/GTRCM/blob/research/andreas-g28-multichannel-common-mode-2026-11-04/research/gaia/2026-11-04_ANDREAS_G28_MULTICHANNEL_COMMON_MODE.md), [G29 original](https://github.com/martintommerstigen/GTRCM/blob/research/andreas-g29-channel-dependency-gauge-2026-11-04/research/gaia/2026-11-04_ANDREAS_G29_CHANNEL_DEPENDENCY_GAUGE.md), [G30 original report](https://github.com/martintommerstigen/GTRCM/blob/research/andreas-g30-dependency-identifiability-interventions-2026-11-04/research/gaia/2026-11-04_ANDREAS_G30_DEPENDENCY_IDENTIFIABILITY_INTERVENTIONS.md) and [original G30 Python implementation](https://github.com/martintommerstigen/GTRCM/blob/research/andreas-g30-dependency-identifiability-interventions-2026-11-04/experiments/gaia_self_influence/andreas_2026_11_04/g30_dependency_identifiability_interventions.py) were actually read. This is an **independent reproduction of previously reported finite mathematics**, not a new derivation or physical result.
+
+**Question:** Does an independently written, simpler brute-force implementation reproduce G30's exhaustive passive-support claim and prepared-intervention partition counts, or do hidden assumptions in the original enumerator create the result?
+
+[New independent stdlib script](2026-11-11_G2_G4_C29C_ANDREAS_G30_INDEPENDENT_ENUM.py) implements its own span closure, explicit enumeration of all `q` and component-fault vectors, and separate partition grouping. Actual local execution: **3/3 unittest cases PASS** in 0.946 seconds.
+
+- For all `m=2,3,4` channels and `k=1,2,3,4` components, every one of **74,924** dependency matrices had analytic span exactly equal to independently enumerated passive support.
+- For `m=3,k=3`, 0/1/2/3 prepared named components give **5/22/112/512** classes, with largest sizes **336/48/8/1**. For `m=4,k=3`, they give **16/100/704/4096** classes, largest **1344/96/8/1**. These match Andreas G30.
+- Without a physical q-continuity certificate, fully prepared named columns remain equivalent modulo complement. Independently counted `2^((m-1)k)` classes, each with exactly `2^k` matrices, across the same shape family.
+
+**Classification:** `VERIFIED_FINITE_MODEL_REPRODUCTION`, `already done / independently confirmed`; no global novelty, natural dataset, blind physical measurement, Greg/desktop run, or instrument attestation. The two scripts C29 and C29c together execute **8 passing tests**; C29c does not imply that a physical q can be held or even directly identified in RustWorld. A matching journal SHA head still certifies only a software-history precondition.
+
+**Next falsifiable physical gate:** identify an *actual* preparable component and an independently witnessed q-stable interval (with deliberately shared-upstream control), then record a preregistered observable difference. If q cannot be stabilized or the witness is not independent, keep the quotient ambiguity and classify the result OPEN, not false physical GEN.
+
+**Source-return:** Andreas G30 (4 Nov) → source-preserved GitHub original → separate C29c implementation and local test → new GitHub commit. No direct historical chat contact or model-weight/experience inference.
