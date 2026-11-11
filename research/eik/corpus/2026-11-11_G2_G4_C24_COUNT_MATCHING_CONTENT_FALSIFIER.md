@@ -20,7 +20,7 @@ A forged observer JSON retained the **true event count** and all schema fields, 
 
 [Fix `d09234e`](https://github.com/martintommerstigen/GTRCM/commit/d09234ea17afc314fc0a65f9c0d7a4c1bae7a6a2) extends `CoreBridge.require_replay_count`: after strict full-replay receipt and exact event count, call Core `json` again and require the entire decoded projection to match. The UI already handles any mismatch as uncertain O: stop auto, invalidate projection, do not replay T/K. [Headless forged-content negative `2ba7e38`](https://github.com/martintommerstigen/GTRCM/commit/2ba7e385e341099cf710ffd6692b54da94b4db89) checks a matching counter with altered content.
 
-**Green CI:** record exact-head desktop and portable run IDs and PASS counts only after verification; no inference from queued jobs.
+**GREEN CI verified:** code/test head [`2ba7e385`](https://github.com/martintommerstigen/GTRCM/commit/2ba7e385e341099cf710ffd6692b54da94b4db89). [Desktop CI 42948803134 SUCCESS](https://github.com/martintommerstigen/GTRCM/actions/runs/42948803134), decoded job `130287941748`: 59 Python cases (45 PASS, 14 expected no-display GUI skips), **13/13 real Rust G3 Core→Tk Xvfb tests PASS**, including both C24 formerly-red cases; **43/43 Rust Core tests PASS**. [Portable CI 42948796521 SUCCESS](https://github.com/martintommerstigen/GTRCM/actions/runs/42948796521), extracted Core→Tk→journal→replay and launcher checks PASS. Exact code/test head is `2ba7e385`; the later C24 note-only commit does not alter code. The RED run remains linked above.
 
 ## Limits and next falsifier
 
