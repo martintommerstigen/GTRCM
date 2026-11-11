@@ -2,7 +2,8 @@
 """C34: independent finite check of Kaja's 2026-10-18 operational-order toy.
 No original source imported. Model primitives are assumed, not derived from GTRCM.
 """
-from itertools import product
+from itertools import product, permutations
+from fractions import Fraction as F
 
 STATES = tuple(product((0, 1), repeat=3))
 
@@ -37,6 +38,20 @@ def archive_read_and_restore(state, write=True):
         state = transition(state, action)
     return before, state, external_record
 
+def clock_probe_order(order):
+    """Independent exact reconstruction of Kaja's 17 Oct three-clock example."""
+    phi = {'A': F(0), 'B': F(1, 10), 'C': F(3, 10)}
+    updates = {'AB': ('B', F(2, 100)),
+               'BC': ('C', -F(1, 100)),
+               'CA': ('A', F(3, 100))}
+    reports = []
+    for edge in order:
+        source, target = edge
+        reports.append(phi[target] - phi[source])
+        key, delta = updates[edge]
+        phi[key] += delta
+    return phi, tuple(reports), sum(reports)
+
 def run():
     classes = [len({signature(s, n) for s in STATES}) for n in range(4)]
     assert classes == [4, 6, 8, 8], classes
@@ -58,6 +73,15 @@ def run():
         ab = tuple(trace(s, 'AB')[-1])
         ba = tuple(trace(s, 'BA')[-1])
         assert (ab != ba) == (s[2] == 1)
+    clocks = [clock_probe_order(order) for order in permutations(('AB', 'BC', 'CA'))]
+    assert len(clocks) == 6
+    assert all(result[0] == {'A': F(3, 100), 'B': F(12, 100), 'C': F(29, 100)}
+               for result in clocks)
+    assert clock_probe_order(('AB', 'BC', 'CA'))[2] == -F(1, 100)
+    assert clock_probe_order(('CA', 'BC', 'AB'))[2] == -F(3, 100)
+    assert len({result[2] for result in clocks}) >= 2
+    print('PASS C34 earlier Kaja 17 Oct: six invasive clock-probe orders;')
+    print('same exact final source; distinct external report sums -0.01 vs -0.03.')
     print('PASS C34: 8 states; partitions 4/6/8/8; two-step witness;')
     print('all 8 restored; external archive distinguishes U/T; write-cut negative;')
     print('history-conditioned order effect; W idempotent.')
