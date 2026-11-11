@@ -26,16 +26,16 @@ if action == "init-v3":
 elif not state.exists():
     print("No world", file=sys.stderr)
     sys.exit(2)
-elif action == "step":
+elif action in ("step", "step-if-head", "probe", "probe-if-head"):
     x = json.loads(state.read_text())
-    x["count"] += int(args[0])
+    if action.endswith("-if-head"):
+        expected = args[-1]
+        if expected != f"{x['count']:064x}":
+            print("stale expected journal head; no event appended", file=sys.stderr)
+            sys.exit(2)
+    x["count"] += int(args[0]) if action == "step" else 1
     state.write_text(json.dumps(x))
     print("PASS")
-elif action == "probe":
-    x = json.loads(state.read_text())
-    x["count"] += 1
-    state.write_text(json.dumps(x))
-    print("PROBED")
 elif action == "json":
     x = json.loads(state.read_text())
     print(json.dumps({
@@ -46,7 +46,7 @@ elif action == "json":
     }))
 elif action == "verify":
     x = json.loads(state.read_text())
-    print(f"PASS event_replay={x['count']} head={'a'*64} learners=2")
+    print(f"PASS event_replay={x['count']} head={x['count']:064x} learners=2")
 elif action == "show":
     print("Core state")
 else:
@@ -72,6 +72,21 @@ class BridgeTests(unittest.TestCase):
         self.bridge.step()
         self.assertEqual(self.bridge.snapshot()["event_count"], 2)
         self.assertIn("PASS", self.bridge.verify())
+
+    def test_conditional_head_rejects_interleaved_writer_without_append(self):
+        self.bridge.initialize()
+        before = self.bridge.snapshot()
+        head = self.bridge.require_replay_count(before)
+        other = CoreBridge(self.core, self.world)
+        other.step(1)
+        with self.assertRaisesRegex(BridgeError, "stale expected journal head"):
+            self.bridge.step_if_head(head)
+        with self.assertRaisesRegex(BridgeError, "stale expected journal head"):
+            self.bridge.probe_if_head("spire_1", "gentle", head)
+        self.assertEqual(self.bridge.snapshot()["event_count"], before["event_count"] + 1)
+        current_head = self.bridge.require_replay_count(self.bridge.snapshot())
+        self.bridge.step_if_head(current_head)
+        self.assertEqual(self.bridge.snapshot()["event_count"], before["event_count"] + 2)
 
     def test_forged_increased_counter_disagrees_with_replay(self):
         self.bridge.initialize()
