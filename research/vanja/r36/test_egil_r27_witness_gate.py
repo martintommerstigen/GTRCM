@@ -1,6 +1,8 @@
 import unittest
+import tempfile
+from pathlib import Path
 from decimal import Decimal
-from egil_r27_witness_gate import EXPECTED, original_guard_reproduction, validate_report, witness_in_rows
+from egil_r27_witness_gate import EXPECTED, check_raw, original_guard_reproduction, validate_report, witness_in_rows
 
 
 def row(t, tau, sigma, phi=0):
@@ -54,6 +56,12 @@ class R27WitnessGate(unittest.TestCase):
         r["conditions"][0]["largest_equal_tau_sigma_discrepancy"]["sigma_percent_diff_from_min"] = 99
         with self.assertRaisesRegex(ValueError, "percentage contradicts"):
             validate_report(r)
+
+    def test_raw_bytes_reject_forged_md5(self):
+        with tempfile.TemporaryDirectory() as d:
+            (Path(d) / EXPECTED["V0"][0]).write_text("t\\ttau\\tphi\\tsigma\\n0\\t1\\t0\\t1\\n")
+            with self.assertRaisesRegex(ValueError, "source MD5 mismatch"):
+                check_raw(d)
 
     def test_equal_tau_requires_distinct_sigma(self):
         same = [row("0", "1", "2"), row("1", "1", "2"), row("2", "2", "2")]
