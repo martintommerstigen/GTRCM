@@ -87,14 +87,22 @@ class Observatory(tk.Tk):
         self.status.set("NEI: " + str(exc)[:250])
 
     def initialize(self):
+        # A modal confirmation can run nested Tk timers. Suspend existing
+        # automatic Core steps before asking to initialize another world.
+        was_auto = self.auto
+        self.stop()
         if not messagebox.askyesno(
             "Ny verden", "Opprette en NY G3-journal? Eksisterende journaler blir aldri nullstilt."
         ):
+            if was_auto:
+                self.status.set("Ny verden avbrutt; automatisk kjøring forblir stoppet")
             return
         try:
             self.bridge.initialize()
             self.refresh()
         except BridgeError as exc:
+            # A failed initialization is not proof that no journal was created.
+            self.last_snapshot = None
             self._error(exc)
 
     def refresh(self):
