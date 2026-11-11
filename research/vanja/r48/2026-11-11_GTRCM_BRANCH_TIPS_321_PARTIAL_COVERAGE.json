@@ -6,7 +6,7 @@
   "unique_names": 321,
   "complete_branch_histories_read": 0,
   "commit_dates_verified": 0,
-  "limitations": "Git ref collection yielded all 321 refs without conventional page parameter; dates and per-branch full file trees not exhaustively audited. Branch tips are not content review.",
+  "limitations": "Git ref collection yielded all 321 refs without conventional page parameter; dates and per-branch full file trees not exhaustively audited. Branch tips are not content review. Selected tip dates were read from GitHub commit metadata; they are not earliest-original discovery dates.",
   "branches": [
     {
       "branch": "GTRCM",
