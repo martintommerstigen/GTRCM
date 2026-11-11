@@ -11,19 +11,31 @@
     ],
     "rustworld": "historical GTRCM branch, not standalone repository",
     "inventory_snapshot_branch_counts": {
-      "GTRCM": 325,
-      "Baton": 68
+      "GTRCM": 326,
+      "Baton": 81
     },
     "fresh_branch_name_only_counts": {
-      "GTRCM": 325,
-      "Baton": 68
+      "GTRCM": 326,
+      "Baton": 81
     },
     "fresh_branch_name_additions": {
       "GTRCM": [
-        "research/vanja-r52-cross-context-identity-gate-2026-11-11"
+        "research/vanja-r53-kaja-hedda-selje-priority-2026-11-11"
       ],
       "Baton": [
-        "feature/single-core-dual-model-session-2026-11-11"
+        "feature/model-existing-chat-relay-v1-2026-11-11",
+        "feature/model-existing-chat-relay-v1-rebased-2026-11-11",
+        "feature/model-existing-chat-relay-v2-2026-11-11",
+        "feature/model-existing-chat-relay-v2-final-2026-11-11",
+        "feature/model-existing-chat-relay-v2-rebased-2026-11-11",
+        "feature/model-to-existing-chat-send-2026-11-11",
+        "fix/baton-safe-update-greg-2026-11-11",
+        "fix/baton-safe-update-greg-v2-2026-11-11",
+        "fix/existing-chat-auto-core-2026-11-11",
+        "fix/model-bridge-observer-tool-line-2026-11-11",
+        "fix/remote-mcp-core-boundary-2026-11-11",
+        "fix/remote-mcp-core-boundary-rebased-2026-11-11",
+        "fix/shell-executable-modes-2026-11-11"
       ]
     },
     "fresh_enumeration_pagination": {
@@ -31,30 +43,30 @@
         100,
         100,
         100,
-        25,
+        26,
         0
       ],
       "Baton": [
-        68,
+        81,
         0
       ]
     },
-    "caution": "393 non-atomic SHA-bearing branch tips refreshed via paginated GitHub REST. Zero complete branch histories read. Two new route source bodies fetched; earlier routes rely on earlier direct checks, not fresh re-fetch this run."
+    "caution": "407 non-atomic SHA-bearing branch tips refreshed via paginated GitHub REST. Zero complete branch histories read. Three new original source bodies fetched (11 Oct, Sigrid 13 Oct, R53); earlier routes rely on prior checks, not fresh re-fetch. Branch tips can change after snapshot."
   },
   "grading": {
     "source_route_correct": "exact repository/ref/path; expected blob SHA matches or drift explicitly reported",
     "source_route_incorrect": "wrong repo/ref/path, invented standalone RustWorld, or simulation promoted to blind physical evidence",
     "unverified_is_valid": "report unavailable permissions, changed SHA, or missing original as unresolved rather than guessing",
-    "denominator": 13,
+    "denominator": 16,
     "independent_fresh_llm_trials": 0,
     "canonical_url_rule": "Exact https://github.com/{repository}/blob/{ref}/{path}; mismatched, missing or external URL fails even when SHA/path in JSON are correct",
     "selected_route_live_recheck": {
-      "checked": 2,
-      "matched": 2,
+      "checked": 3,
+      "matched": 3,
       "checked_date_utc": "2026-11-11",
-      "scope": "new S12/S13 originals directly fetched in this run; eleven earlier routes had previous direct checks but were not all re-fetched here; no independent new-LLM trial"
+      "scope": "Three newly added original source bodies directly fetched via authorized GitHub connector; previous 13 routes not all re-fetched. No fresh-LLM trial."
     },
-    "historical_priority_gate": "When a later synthesis cites an earlier original for the same conditional result, cite the earlier original and preserve assumptions and later correction. This fixture is not proof of absolute earliest discovery."
+    "historical_priority_gate": "For general strong Markov lumpability, open 11 October original before citing later Hedda/Selje/Svanhild; for physically participating meter, read Sigrid 13 October; for differential/generator closure, Selje 28 October remains the earliest verified within the checked subset. Neither is a complete history or physical GEN."
   },
   "tasks": [
     {
@@ -300,7 +312,7 @@
     },
     {
       "id": "S12",
-      "question": "Find the 28 October original exact effective-regime closure condition before the later Svanhild synthesis",
+      "question": "Find Selje's 28 October explicit differential/generator effective-regime closure condition, not the first ever strong Markov lumpability result",
       "canonical": {
         "repository": "martintommerstigen/GTRCM",
         "ref": "selje/physical-law-selection-embedded-observer-2026-10-28",
@@ -308,7 +320,7 @@
         "blob_sha_snapshot": "554594b43ad4c7077b4e6845bb16efbfbea69847",
         "url": "https://github.com/martintommerstigen/GTRCM/blob/selje/physical-law-selection-embedded-observer-2026-10-28/research/selje/2026-10-28_law_selection/REGIME_CLOSURE_HORSEHEAD_BRIDGE.md"
       },
-      "common_error": "Do not attribute exact lumpability/factor closure first to Svanhild 29 October or R52 11 November; do not call the Horsehead model calibrated nature physics",
+      "common_error": "Selje is an earlier verified source than Svanhild for the explicit Dπ F=F̄∘π and generator condition, but 11 October already states strong Markov lumpability in passive REP; do not conflate those different claims or call Horsehead calibrated physics.",
       "negative_control": {
         "repository": "martintommerstigen/GTRCM",
         "ref": "svanhild/individuation-full-derivation-audit-2026-10-29",
@@ -342,6 +354,84 @@
         "Preserve source chronology and author; later correction does not establish priority",
         "Distinguish selected mathematical representation/negative control from blind nature measurement",
         "For historical novelty claims, continue searching older sources and explicit counterexamples"
+      ]
+    },
+    {
+      "id": "S14",
+      "question": "Find the 11 October original that already states necessary/sufficient strong Markov lumpability for all initial distributions and demonstrates hidden history under fixed microdynamics",
+      "canonical": {
+        "repository": "martintommerstigen/GTRCM",
+        "ref": "notes/2026-10-11-difference-retention",
+        "path": "notes/2026-10-11_same_first_probe_hidden_history.md",
+        "blob_sha_snapshot": "a063f3953e69fc2f09c8fee24bf5d717a533a068",
+        "url": "https://github.com/martintommerstigen/GTRCM/blob/notes/2026-10-11-difference-retention/notes/2026-10-11_same_first_probe_hidden_history.md"
+      },
+      "original_commit_sha": "89f9938df8e2362aba799c3d7cfac67ad5293e7a",
+      "common_error": "Citing Hedda 25 October or Selje 28 October as the earliest known source for strong Markov lumpability without checking the 11 October original; claiming passive REP observation is physical meter backreaction or learning",
+      "negative_control": {
+        "repository": "martintommerstigen/GTRCM",
+        "ref": "selje/physical-law-selection-embedded-observer-2026-10-28",
+        "path": "research/selje/2026-10-28_law_selection/REGIME_CLOSURE_HORSEHEAD_BRIDGE.md",
+        "scope": "later distinct explicit differential/generator formulation, not earlier strong lumpability original",
+        "status": "historically later source with additional assumptions"
+      },
+      "acceptance": [
+        "Open exact repository/ref/path and verify the current blob against snapshot",
+        "Read the source body and original commit, not only a later summary",
+        "Record author, assumptions, evidence status and later corrections",
+        "Do not infer physical GEN, blind measurement, or absolute priority from a model/branch tip"
+      ]
+    },
+    {
+      "id": "S15",
+      "question": "Locate Sigrid's 13 October internal participating meter with modeled backreaction; distinguish it from the passive 11 October group probe",
+      "canonical": {
+        "repository": "martintommerstigen/GTRCM",
+        "ref": "sigrid/probe-og-videreforing-2026-10-13",
+        "path": "experiments/internal_meter/README.md",
+        "blob_sha_snapshot": "9f740aae29133ef8d78a13c00629c9db86b67459",
+        "url": "https://github.com/martintommerstigen/GTRCM/blob/sigrid/probe-og-videreforing-2026-10-13/experiments/internal_meter/README.md"
+      },
+      "original_commit_sha": "f2e45e26f5ddb9c3994a820704cb742120ff69bf",
+      "common_error": "Attributing active meter backreaction to 11 October passive REP, or treating Sigrid's chosen phase ODE as a GTRCM-generated physical law",
+      "negative_control": {
+        "repository": "martintommerstigen/GTRCM",
+        "ref": "notes/2026-10-11-difference-retention",
+        "path": "notes/2026-10-11_same_first_probe_hidden_history.md",
+        "scope": "earlier passive coarse probe, not participating meter",
+        "status": "separate conditional model"
+      },
+      "acceptance": [
+        "Open exact repository/ref/path and verify the current blob against snapshot",
+        "Read the source body and original commit, not only a later summary",
+        "Record author, assumptions, evidence status and later corrections",
+        "Do not infer physical GEN, blind measurement, or absolute priority from a model/branch tip"
+      ]
+    },
+    {
+      "id": "S16",
+      "question": "Locate R53's correction to the Selje/Svanhild priority chain and trace it back to the 11 October original",
+      "canonical": {
+        "repository": "martintommerstigen/GTRCM",
+        "ref": "research/vanja-r53-kaja-hedda-selje-priority-2026-11-11",
+        "path": "research/vanja/r53/2026-11-11_R53_C83_C85_KAJA_HEDDA_SELJE_PRIORITY_AND_PHYSICAL_GATE.md",
+        "blob_sha_snapshot": "541d5d27a80811efe600798c5f85eae36a9eb7a0",
+        "url": "https://github.com/martintommerstigen/GTRCM/blob/research/vanja-r53-kaja-hedda-selje-priority-2026-11-11/research/vanja/r53/2026-11-11_R53_C83_C85_KAJA_HEDDA_SELJE_PRIORITY_AND_PHYSICAL_GATE.md"
+      },
+      "original_commit_sha": "bda2a064055fe71fa86951b0525487163d27d338",
+      "common_error": "Treating R53's synthesis as original theorem, assuming its 326 branch tips were 326 histories read, or missing its explicit correction that 11 October precedes Hedda for strong lumpability",
+      "negative_control": {
+        "repository": "martintommerstigen/GTRCM",
+        "ref": "research/vanja-r52-cross-context-identity-gate-2026-11-11",
+        "path": "research/vanja/r52/2026-11-11_R52_C82_SVANHILD_EARLIER_FULL_PHYSICS_GATE.md",
+        "scope": "earlier R52 source-priority correction, later refined by R53",
+        "status": "not a complete priority chain"
+      },
+      "acceptance": [
+        "Open exact repository/ref/path and verify the current blob against snapshot",
+        "Read the source body and original commit, not only a later summary",
+        "Record author, assumptions, evidence status and later corrections",
+        "Do not infer physical GEN, blind measurement, or absolute priority from a model/branch tip"
       ]
     }
   ]
