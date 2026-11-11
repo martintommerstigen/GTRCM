@@ -1,0 +1,25 @@
+name: Vanja R55 historical claim and coverage gate
+on:
+  push:
+    branches:
+      - research/vanja-r55-actualization-chirality-clock-gates-2026-11-12
+  pull_request:
+    paths:
+      - "research/vanja/r55/**"
+      - "experiments/vanja/r55/**"
+      - ".github/workflows/vanja-r55-historical-contract.yml"
+
+jobs:
+  manifest-contract:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Syntax check
+        run: python -m py_compile experiments/vanja/r55/verify_historical_contract.py
+      - name: Verify source-coverage manifest and five negative controls
+        run: python experiments/vanja/r55/verify_historical_contract.py

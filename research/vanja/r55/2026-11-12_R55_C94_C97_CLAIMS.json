@@ -1,0 +1,139 @@
+{
+  "schema_version": 1,
+  "run": "R55",
+  "date": "2026-11-12",
+  "task_ids": [
+    "G1",
+    "G2",
+    "G3",
+    "G4",
+    "G5"
+  ],
+  "branch_snapshot_count": 328,
+  "coverage": "6 selected branch trees and some original files, zero complete histories",
+  "g3_status": "OPEN",
+  "nature_data_tested": false,
+  "claims": [
+    {
+      "id": "C94",
+      "label": "JA does not require separate hidden actualizer",
+      "classification": "earlier_narrow_Eik_quantum_then_Egil_generalization",
+      "empirical_status": "not_a_nature_test",
+      "assumed": [
+        "chosen physical dynamical law K for quantitative predictions"
+      ],
+      "derived": "Eik R7 already rejects mandatory global quantum branch selector; Egil R13 later rejects mandatory extra hidden actualizer beyond a complete stochastic law; distinct scopes",
+      "not_derived": [
+        "K",
+        "fundamental stochasticity"
+      ],
+      "falsifier": "Produce a GTRCM-derived quantitative constraint that excludes one of Egil R4's physically distinguishable K_p alternatives before inspecting nature data",
+      "sources": [
+        {
+          "branch": "research/eik-full-physics-2026-11-03",
+          "commit": "2c627cd5f0a4a48bceec2f15dd8a4487fef1bad2",
+          "path": "research/eik/2026-11-03_EIK_R7_RELATIV_KVANTEAKTUALISERING.md",
+          "blob": "726220e86c10dc335bb810b313876afe5d3e0aea"
+        },
+        {
+          "branch": "research/egil-r7-actualization-and-born-2026-11-04",
+          "commit": "043df5771ada6b6d9ce1851ab10ade40f0d8a26f",
+          "path": "research/egil/2026-11-04_EGIL_R13_JA_UTEN_EGEN_VELGER.md",
+          "blob": "5f40ed9c315635819da02f60a8f0e0d744f9d4f9"
+        }
+      ]
+    },
+    {
+      "id": "C95",
+      "label": "Clock rate does not fix optical or gravity response",
+      "classification": "already_done_with_priority_correction",
+      "empirical_status": "historical_models_only",
+      "assumed": [
+        "CTMC ring with physical dwell labels",
+        "chosen weak-field metric ansatz"
+      ],
+      "derived": "Kaja H1 removes reflection alias; same dwell and endpoint conductivity need not fix local direction; q clock alone leaves p optical free",
+      "not_derived": [
+        "gravity",
+        "gamma",
+        "universal inertia"
+      ],
+      "falsifier": "Pre-lock a dimensionless joint clock/deflection/source ratio from GTRCM and test independently against calibrated physical observations",
+      "sources": [
+        {
+          "branch": "kaja/tid-gravitasjon-2026-10-17",
+          "commit": "b9202e38637219ba6842e9cb252eb1b416a6476f",
+          "path": "notes/2026-10-17_kaja_tid_gravitasjon_lokale_prosesser_og_skjult_transport.md",
+          "blob": "bcefc5acb2b6c46d39d5f4b224478f363f79fa93"
+        },
+        {
+          "branch": "kaja/tid-gravitasjon-2026-10-17",
+          "commit": "b9202e38637219ba6842e9cb252eb1b416a6476f",
+          "path": "notes/2026-10-17_kaja_tid_gravitasjon_H1_identitetskontroll.md",
+          "blob": "79da45cdc55428ce21c5682dc6dcae981ea196a5"
+        }
+      ]
+    },
+    {
+      "id": "C96",
+      "label": "V-A decay ratios do not uniquely determine chirality or physical EFT law",
+      "classification": "already_done_new_cross_source_link",
+      "empirical_status": "historical_external_helicity_not_blind",
+      "assumed": [
+        "Standard Model masses and pseudoscalar two-body kinematics",
+        "chosen V-A or mirror/EFT interactions"
+      ],
+      "derived": "Rate degeneracy under mirror and chosen aligned pseudoscalar contact; helicity distinguishes ideal mirror",
+      "not_derived": [
+        "weak chirality from P0",
+        "independent phase reference",
+        "complete alternative gauge-consistent theory"
+      ],
+      "falsifier": "Provide an independently calibrated physical polarization or interference contact that separates a proposed GTRCM-derived alternative before data comparison",
+      "sources": [
+        {
+          "branch": "research/riss-r13-chiral-access-and-anomaly-2026-11-07",
+          "commit": "4328ebbb0ba6effc860bcdd025a959a50373eb25",
+          "path": "research/riss/2026-11-07_RISS_R13_KIRALITET_KONTAKT_OG_ANOMALI.md",
+          "blob": "8f19ac33f8eee5e6f100808b31afb583a341214c"
+        },
+        {
+          "branch": "research/riss-r13-chiral-access-and-anomaly-2026-11-07",
+          "commit": "4328ebbb0ba6effc860bcdd025a959a50373eb25",
+          "path": "experiments/riss/riss_r13_operative_chirality.py",
+          "blob": "fe707abb5b26f63c647ab501d3c0f430b8fc8163"
+        }
+      ]
+    },
+    {
+      "id": "C97",
+      "label": "Realized chiral regime is not proof of chiral fundamental law",
+      "classification": "already_done_new_cross_source_link",
+      "empirical_status": "chosen_CTMC_simulation_only",
+      "assumed": [
+        "parity symmetric CTMC",
+        "preselected absorbing chiral modes and rates"
+      ],
+      "derived": "Single histories can have 3/4 versus 1/4 direction response while global law remains parity symmetric",
+      "not_derived": [
+        "fundamental handedness",
+        "weak-interaction parity selection"
+      ],
+      "falsifier": "Derive a physically measurable handedness preference from GTRCM without importing chiral transition rates, and compare pre-locked prediction against independent helicity data",
+      "sources": [
+        {
+          "branch": "research/roger-r9-full-physics-2026-11-03",
+          "commit": "2cf87a61090997eb6dd77db07a7b042d27b69c6d",
+          "path": "research/roger/2026-11-03_R13_SYMMETRISK_LOV_FLERE_REALISERTE_REGIMER.md",
+          "blob": "03880ec57c8756f8049238ce0c36ae2efeb62024"
+        },
+        {
+          "branch": "research/roger-r9-full-physics-2026-11-03",
+          "commit": "2cf87a61090997eb6dd77db07a7b042d27b69c6d",
+          "path": "experiments/roger_r13_parity_symmetric_phase_selection.py",
+          "blob": "8ab2de14be6d725860eb0b01108d2a32cccc4d5f"
+        }
+      ]
+    }
+  ]
+}
