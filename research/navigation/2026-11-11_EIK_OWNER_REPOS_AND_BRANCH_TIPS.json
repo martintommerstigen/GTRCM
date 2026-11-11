@@ -11,24 +11,26 @@
     "GitHub branch heads may move during paginated collection; re-enumerate before a historical precedence claim.",
     "Branch tip on this navigation PR will change when this file is committed; inventory is a non-atomic snapshot and must not be treated as a self-consistent live HEAD register.",
     "R48 C68 shows an exactly closed detector cycle is not by itself proof of physically correct source-rate ratios under nonlinear contact.",
-    "2026-11-11 refreshed branch snapshot: 323 GTRCM + 65 Baton SHA-bearing tips; nine selected routing anchors rechecked live; no claim of reading complete branch histories."
+    "2026-11-11 refreshed branch snapshot: 324 GTRCM + 67 Baton SHA-bearing tips; 11 selected routing anchors include two newly read originals; no claim of reading complete branch histories."
   ],
   "repositories": [
     {
       "full_name": "martintommerstigen/GTRCM",
       "visibility": "private",
       "default_branch": "main",
-      "branch_count": 323,
+      "branch_count": 324,
       "api_page_sizes": [
         100,
         100,
         100,
-        23,
+        24,
         0
       ],
-      "duplicate_names": 0,
+      "duplicate_names": false,
       "all_sha_shapes_valid": true,
       "branch_families_by_name": {
+        "GTRCM": 1,
+        "RustWorld": 1,
         "alda": 1,
         "analysis": 1,
         "architecture": 1,
@@ -38,7 +40,6 @@
         "docs": 3,
         "eldrid": 1,
         "experiments": 18,
-        "GTRCM": 1,
         "hedda": 1,
         "iben": 1,
         "inger-lise": 1,
@@ -51,7 +52,6 @@
         "notes": 1,
         "reading": 1,
         "reconstruction-2026-10-06": 1,
-        "research/2026": 1,
         "research/andreas": 22,
         "research/core": 1,
         "research/current": 1,
@@ -70,11 +70,11 @@
         "research/self": 1,
         "research/som": 2,
         "research/source": 1,
-        "research/vanja": 33,
+        "research/vanja": 34,
         "research/vev": 1,
+        "research/2026": 1,
         "reviews": 1,
         "ronja": 1,
-        "RustWorld": 1,
         "selje": 4,
         "sigrid": 1,
         "soelve": 1,
@@ -240,7 +240,7 @@
         },
         {
           "name": "docs/eik-g2-g4-repo-navigation-2026-11-11",
-          "head_sha": "ddb90828003e472e247d5db3b4333f0f5ec567dc",
+          "head_sha": "35173fd96a1975e2dd032a20d7bb05e2455100f2",
           "family_hint": "docs",
           "date_in_name_hint": "2026-11-11",
           "commit_date_utc": null,
@@ -2588,6 +2588,15 @@
           "url": "https://github.com/martintommerstigen/GTRCM/tree/research/vanja-r50-physical-selector-release-gate-2026-11-11"
         },
         {
+          "name": "research/vanja-r51-generated-repertoire-selection-priority-2026-11-11",
+          "head_sha": "74be525c84a1185db8fee2c6b2751f70a21ba4fc",
+          "family_hint": "research/vanja",
+          "date_in_name_hint": "2026-11-11",
+          "commit_date_utc": null,
+          "full_history_read": false,
+          "url": "https://github.com/martintommerstigen/GTRCM/tree/research/vanja-r51-generated-repertoire-selection-priority-2026-11-11"
+        },
+        {
           "name": "research/vev-operativ-perspektiv-2026-11-07",
           "head_sha": "902aaf4022079f17172925c9058f672a0c2bea4c",
           "family_hint": "research/vev",
@@ -2787,7 +2796,7 @@
         },
         {
           "name": "transport/baton-greg-bus-2026-11-10",
-          "head_sha": "92ab794471e4368ff9fbf5a9e6a26c1a74108057",
+          "head_sha": "64413c55f012ca7d971c614de7687395f52defe8",
           "family_hint": "transport",
           "date_in_name_hint": "2026-11-10",
           "commit_date_utc": null,
@@ -3004,20 +3013,19 @@
       ],
       "delta_since_previous_snapshot": {
         "new_branches": [
-          "research/vanja-r49-attenuation-contact-gate-2026-11-11",
-          "research/vanja-r50-physical-selector-release-gate-2026-11-11"
+          "research/vanja-r51-generated-repertoire-selection-priority-2026-11-11"
         ],
         "removed_branches": [],
         "changed_head_sha": [
           {
             "name": "docs/eik-g2-g4-repo-navigation-2026-11-11",
-            "previous_sha": "53c03201d7dcedbac2919729cf619de46ec59fb3",
-            "observed_sha": "ddb90828003e472e247d5db3b4333f0f5ec567dc"
+            "previous_sha": "ddb90828003e472e247d5db3b4333f0f5ec567dc",
+            "observed_sha": "35173fd96a1975e2dd032a20d7bb05e2455100f2"
           },
           {
             "name": "transport/baton-greg-bus-2026-11-10",
-            "previous_sha": "e9b13b6595d5530a97fa124114256ed17dea74bc",
-            "observed_sha": "92ab794471e4368ff9fbf5a9e6a26c1a74108057"
+            "previous_sha": "92ab794471e4368ff9fbf5a9e6a26c1a74108057",
+            "observed_sha": "64413c55f012ca7d971c614de7687395f52defe8"
           }
         ]
       }
@@ -3026,12 +3034,12 @@
       "full_name": "martintommerstigen/Baton",
       "visibility": "public",
       "default_branch": "main",
-      "branch_count": 66,
+      "branch_count": 67,
       "api_page_sizes": [
-        66,
+        67,
         0
       ],
-      "duplicate_names": 0,
+      "duplicate_names": false,
       "all_sha_shapes_valid": true,
       "branch_families_by_name": {
         "docs": 1,
@@ -3039,7 +3047,7 @@
         "feature/baton": 3,
         "feature/evening": 1,
         "feature/verified": 1,
-        "fix": 5,
+        "fix": 6,
         "integration/baton": 1,
         "main": 1,
         "planning": 1,
@@ -3049,7 +3057,7 @@
       "branches": [
         {
           "name": "docs/eik-repository-onboarding-2026-11-11",
-          "head_sha": "ad5e222cccee35ad54702a06ffec12f2003b93d5",
+          "head_sha": "f16ae5239f648f8d6363004fbd0d180920647b70",
           "family_hint": "docs",
           "date_in_name_hint": "2026-11-11",
           "commit_date_utc": null,
@@ -3319,7 +3327,7 @@
         },
         {
           "name": "feature/evening-local-terminal-2026-11-10",
-          "head_sha": "11054b20d03a49b78ce3288368501fbcb7585a9b",
+          "head_sha": "451aa8e2b29f89528313c2d4d3b9808ecb49d369",
           "family_hint": "feature/evening",
           "date_in_name_hint": "2026-11-10",
           "commit_date_utc": null,
@@ -3379,6 +3387,15 @@
           "commit_date_utc": null,
           "full_history_read": false,
           "url": "https://github.com/martintommerstigen/Baton/tree/fix/baton-remote-b1-pause-ancestor-2026-11-10"
+        },
+        {
+          "name": "fix/model-context-snapshot-at-send-2026-11-11",
+          "head_sha": "42882237ea08519d26288355919a6bd5cff20159",
+          "family_hint": "fix",
+          "date_in_name_hint": "2026-11-11",
+          "commit_date_utc": null,
+          "full_history_read": false,
+          "url": "https://github.com/martintommerstigen/Baton/tree/fix/model-context-snapshot-at-send-2026-11-11"
         },
         {
           "name": "integration/baton-desktop-launcher-2026-11-10",
@@ -3644,15 +3661,19 @@
       ],
       "delta_since_previous_snapshot": {
         "new_branches": [
-          "fix/baton-direct-mcp-approval-prompt-2026-11-11",
-          "fix/baton-mcp-stdio-malformed-params-2026-11-11"
+          "fix/model-context-snapshot-at-send-2026-11-11"
         ],
         "removed_branches": [],
         "changed_head_sha": [
           {
             "name": "docs/eik-repository-onboarding-2026-11-11",
-            "previous_sha": "09ca65cc9374690773745da867adbbafa9f3ae2b",
-            "observed_sha": "ad5e222cccee35ad54702a06ffec12f2003b93d5"
+            "previous_sha": "ad5e222cccee35ad54702a06ffec12f2003b93d5",
+            "observed_sha": "f16ae5239f648f8d6363004fbd0d180920647b70"
+          },
+          {
+            "name": "feature/evening-local-terminal-2026-11-10",
+            "previous_sha": "11054b20d03a49b78ce3288368501fbcb7585a9b",
+            "observed_sha": "451aa8e2b29f89528313c2d4d3b9808ecb49d369"
           }
         ]
       }
@@ -3835,6 +3856,24 @@
       "source_url": "https://github.com/martintommerstigen/GTRCM/blob/research/vanja-r48-crossed-calibration-graph-2026-11-11/research/vanja/r48/2026-11-11_C68_NONLINEAR_CYCLE_FALSE_CERTIFICATE.md",
       "retrieval": "fetched_via_authorized_connector",
       "coverage": "selected original file; no full branch-history claim"
+    },
+    {
+      "repository": "martintommerstigen/GTRCM",
+      "ref": "research/vanja-r51-generated-repertoire-selection-priority-2026-11-11",
+      "path": "research/vanja/r51/2026-11-11_R51_SECOND_SOURCE_RETURN_PRE_18_OCT.md",
+      "blob_sha": "c107381063fb9a579da1362ba56404a9cd01eec2",
+      "source_url": "https://github.com/martintommerstigen/GTRCM/blob/research/vanja-r51-generated-repertoire-selection-priority-2026-11-11/research/vanja/r51/2026-11-11_R51_SECOND_SOURCE_RETURN_PRE_18_OCT.md",
+      "retrieval": "fetched_via_authorized_connector_2026-11-11",
+      "coverage": "selected original body read; no full branch history"
+    },
+    {
+      "repository": "martintommerstigen/Baton",
+      "ref": "fix/model-context-snapshot-at-send-2026-11-11",
+      "path": "baton_selected_context.py",
+      "blob_sha": "dbc710b9c1df97e6512c043815fc09b11cca960f",
+      "source_url": "https://github.com/martintommerstigen/Baton/blob/fix/model-context-snapshot-at-send-2026-11-11/baton_selected_context.py",
+      "retrieval": "fetched_via_authorized_connector_2026-11-11",
+      "coverage": "selected original body read; no full branch history"
     }
   ],
   "navigation_quality_controls": {
@@ -3876,6 +3915,16 @@
         "note": "Live GitHub fetch_file checks, distinct from offline fixture validator"
       }
     },
-    "newcomer_routing_card": "research/navigation/2026-11-11_LLM_ROUTING_CARD.md"
+    "newcomer_routing_card": "research/navigation/2026-11-11_LLM_ROUTING_CARD.md",
+    "new_route_originals_2026_11_11": {
+      "checked": 2,
+      "matched": 2,
+      "paths": [
+        "GTRCM R51 second source return",
+        "Baton selected-context send-snapshot fix"
+      ],
+      "contrast": "Baton feature branch same path has different blob and lacks snapshot_chatgpt_turn; wrong branch is a semantic error even when file exists",
+      "older_baton_blob_sha": "43ea64f67b40fa11035190b691fb74dd266fa439"
+    }
   }
 }
