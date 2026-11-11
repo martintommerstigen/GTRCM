@@ -14,7 +14,7 @@ import subprocess
 PROTOCOL = "rustworld-zero-observer-v1"
 MAX_OUTPUT = 2_000_000
 LABEL = re.compile(r"[a-z][a-z0-9_]{0,63}\Z")
-HEAD = re.compile(r"[0-9a-f]{64}\\Z")
+HEAD = re.compile(r"[0-9a-f]{64}\Z")
 
 
 class BridgeError(RuntimeError):
