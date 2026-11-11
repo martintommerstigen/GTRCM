@@ -211,7 +211,8 @@ class Observatory(tk.Tk):
             result = self.bridge.verify()
             self.status.set(result.strip()[:500])
         except BridgeError as exc:
-            # Failed journal verification must not coexist with auto mutation.
+            # Failed journal verification invalidates the displayed authority.
+            self.last_snapshot = None
             self.stop()
             self._error(exc)
 
