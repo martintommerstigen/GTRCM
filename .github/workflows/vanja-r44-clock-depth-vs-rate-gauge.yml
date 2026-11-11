@@ -1,0 +1,24 @@
+name: GTRCM R44 clock depth versus full-world rate gauge
+on:
+  push:
+    branches:
+      - research/vanja-r44-clock-depth-vs-rate-gauge-2026-11-11
+  pull_request:
+    paths:
+      - research/vanja/r44/**
+      - .github/workflows/vanja-r44-clock-depth-vs-rate-gauge.yml
+permissions:
+  contents: read
+jobs:
+  exact-historical-negative-controls:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify Svale two/three tick and Vega co-scaling controls
+        run: python research/vanja/r44/test_r44_clock_distinction.py
