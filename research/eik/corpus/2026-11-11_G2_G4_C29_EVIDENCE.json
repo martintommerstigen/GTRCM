@@ -148,5 +148,66 @@
     "falsifies_only": "same Core journal head implies same physical q across a prepared probe"
   },
   "next_question": "Find an independently sourced, preregistered q-continuity witness with shared-upstream negative control for RustWorld O/K/I; distinguish journal continuity from physical baseline invariance",
-  "status": "tested-simulated; no nature-law claim"
+  "status": "tested-simulated; no nature-law claim",
+  "reproduction_followup": {
+    "id": "C29c",
+    "date_utc": "2026-11-11",
+    "source_original": "https://github.com/martintommerstigen/GTRCM/blob/research/andreas-g30-dependency-identifiability-interventions-2026-11-04/research/gaia/2026-11-04_ANDREAS_G30_DEPENDENCY_IDENTIFIABILITY_INTERVENTIONS.md",
+    "source_earliest_commit": "c1663b617856efbeb60953b7398e3913b3f5cfa3",
+    "classification": "ALREADY_DONE_INDEPENDENTLY_CONFIRMED",
+    "status": "VERIFIED_FINITE_MODEL_REPRODUCTION",
+    "execution": "tested-simulated",
+    "tests": 3,
+    "passed": 3,
+    "enumerated_matrices": 74924,
+    "passive_support_vs_bruteforce": "MATCH_ALL",
+    "prepared_class_counts": {
+      "m3k3": [
+        5,
+        22,
+        112,
+        512
+      ],
+      "m4k3": [
+        16,
+        100,
+        704,
+        4096
+      ]
+    },
+    "largest_class_sizes": {
+      "m3k3": [
+        336,
+        48,
+        8,
+        1
+      ],
+      "m4k3": [
+        1344,
+        96,
+        8,
+        1
+      ]
+    },
+    "no_q_continuity_quotient_classes": "2^((m-1)k)",
+    "per_class_size": "2^k",
+    "script": "research/eik/corpus/2026-11-11_G2_G4_C29C_ANDREAS_G30_INDEPENDENT_ENUM.py",
+    "report": "research/eik/corpus/2026-11-11_G2_G4_C29C_INDEPENDENT_REPRODUCTION.md",
+    "nature_measurement": false,
+    "greg_live": false
+  },
+  "communication_followup": {
+    "id": "C29b",
+    "source_reports": [
+      "https://github.com/martintommerstigen/GTRCM/blob/research/som-s4-greg-core-continuity-2026-11-07/research/som/s4/README.md",
+      "https://github.com/martintommerstigen/GTRCM/blob/research/riss-r20-multichat-learning-2026-11-07/research/riss/2026-11-07_RISS_R20_FLERE_CHATTER_LAERER_HVERANDRE.md"
+    ],
+    "saved_receiver_decision": "https://github.com/martintommerstigen/GTRCM/blob/research/som-s4-greg-core-continuity-2026-11-07/research/som/s4/VEV_DECISION.md",
+    "status": "SOURCE_ARTIFACT_READ_CHAT_ORIGINAL_UNVERIFIED",
+    "reported_forward_publications": 2,
+    "reported_duration_seconds": 125.15063571929932,
+    "reported_prediction_gain": false,
+    "full_varde_som_spire_chain_verified": false,
+    "report": "research/eik/corpus/2026-11-11_G2_G4_C29B_SOM_RISS_VEV_COMMUNICATION_GATE.md"
+  }
 }
