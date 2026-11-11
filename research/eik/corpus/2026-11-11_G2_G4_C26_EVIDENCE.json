@@ -56,7 +56,17 @@
     "real_rust_core_tk_pass": 18,
     "rust_core_pass": 43
   },
-  "portable_bundle": "pending_final_head_check",
+  "portable_bundle": {
+    "run_id": 42952036549,
+    "job_id": 130298344400,
+    "conclusion": "success",
+    "head_sha": "33a553b2676c5d9dadcb7993c09ce12c9bedb16f",
+    "python_pass": 46,
+    "python_expected_skip": 19,
+    "rust_core_pass": 43,
+    "extracted_bundle_core_tk_smoke": "pass",
+    "greg_live": "not_run"
+  },
   "coverage": {
     "branch_tips_at_snapshot": 295,
     "complete_branch_histories_read": 0,
