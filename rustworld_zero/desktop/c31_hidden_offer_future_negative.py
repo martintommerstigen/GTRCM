@@ -39,8 +39,8 @@ def test(core: Path) -> dict:
         # The copied genesis is a controlled shared-start comparison, NOT an
         # identity/fork claim. Both worlds are disposable and unnetworked.
         assert invoke(core, "json", a) == invoke(core, "json", b)
-        invoke(core, "offer", a, "unverified", "spire_1", "geomagnetic", "17", "nonce-a")
-        invoke(core, "offer", b, "unverified", "spire_2", "geomagnetic", "17", "nonce-b")
+        invoke(core, "offer", a, "unverified", "spire_1", "geomagnetic", "17", "nonce_a")
+        invoke(core, "offer", b, "unverified", "spire_2", "geomagnetic", "17", "nonce_b")
         before_a = json.loads(invoke(core, "json", a))
         before_b = json.loads(invoke(core, "json", b))
         assert before_a == before_b, "Hidden pending offer leaked into reported O"
