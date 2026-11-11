@@ -1,0 +1,21 @@
+name: GTRCM R40 synthetic entropy partition negative control
+on:
+  push:
+    branches:
+      - research/vanja-r40-entropy-partition-gate-2026-11-11
+  pull_request:
+    paths:
+      - research/vanja/r40/**
+      - .github/workflows/vanja-r40-entropy-partition.yml
+permissions:
+  contents: read
+jobs:
+  synthetic-negative:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run synthetic estimator controls
+        run: python3 -m unittest discover -s research/vanja/r40 -p 'test_*.py' -v
+      - name: Run self-contained witness
+        run: python3 research/vanja/r40/entropy_partition_gate.py
