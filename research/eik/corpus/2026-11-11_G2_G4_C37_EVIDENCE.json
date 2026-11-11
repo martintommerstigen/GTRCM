@@ -70,6 +70,17 @@
       "classification": "DISTINCT_NOT_DUPLICATE",
       "claim": "This Oct 11 coarse Markov counterexample is not Sigrid's Oct 15 exact dynamic elimination or Inger Lise's Oct 27 infinite Fourier support.",
       "scope": "mechanism-level comparison of selected originals; cannot prove no older Fourier proof exists among other branches"
+    },
+    {
+      "id": "C37F",
+      "status": "REPORTED",
+      "classification": "POTENTIALLY_EARLIER_DISTINCT_ANTECEDENT",
+      "claim": "Eira E8-F is a candidate for an earlier finite-model failure of snapshot-equivalence under a future continuation; the specific 11 Oct B/C two-probe alias is not established as already present there.",
+      "public_secondary_source_url": "https://github.com/martintommerstigen/GTRCM/blob/GTRCM/GTRCM_HELHET/07_MINA_EIRA_SOM_HISTORISK_EKSEMPEL.md",
+      "private_primary_source_checked": "Eira.pdf pages 29-32,353-356,1080-1086; do not publish transcript",
+      "individual_message_timestamp_verified": false,
+      "original_generator_rerun": false,
+      "distinction": "E8-F future-complete equivalence vs 11 Oct reversible Markov coarse-return; semantic overlap but no identical theorem established"
     }
   ],
   "coverage": {
@@ -82,12 +93,27 @@
       0
     ],
     "branch_tip_inventory_path": "research/eik/corpus/2026-11-11_G2_G4_C37_BRANCH_TIPS_317.json",
-    "unique_gtrcm_file_bodies_read_this_execution": 15,
-    "distinct_gtrcm_branch_refs_with_file_bodies": 9,
+    "unique_gtrcm_file_bodies_read_this_execution": 20,
+    "distinct_gtrcm_branch_refs_with_file_bodies": 11,
     "complete_branch_histories": 0,
     "greg_mac_remote_calls_left_pct": 0,
     "verified_varde_som_spire_original_chat_chain": false,
-    "blind_natural_data_checked_this_execution": false
+    "blind_natural_data_checked_this_execution": false,
+    "private_eira_pdf_pages_read_this_execution": 17,
+    "private_eira_pdf_page_ranges": [
+      [
+        29,
+        32
+      ],
+      [
+        353,
+        356
+      ],
+      [
+        1080,
+        1086
+      ]
+    ]
   },
-  "next_question": "Find a pre-2026-10-11 source with matched first two coarse observations but later divergence under fixed microdynamics; independently assess Eira B129/B130 and earlier archived sources; do not infer global absence from checked scope."
+  "next_question": "Check Eira E8-F original generator and individual timestamps before assigning priority for future-response alias; separately check any pre-11 Oct two-probe B/C-equivalent original. Maintain no private transcript publication."
 }
