@@ -83,7 +83,7 @@ def git(*args: str) -> bytes:
 
 def blob_sha(data: bytes) -> str:
     return hashlib.sha1(b"blob " + str(len(data)).encode("ascii") +
-                        b"\\x00" + data).hexdigest()
+                        bytes([0]) + data).hexdigest()
 
 
 def verify(data: bytes, sha: str, anchors: tuple[str, ...]) -> None:
@@ -96,7 +96,7 @@ def verify(data: bytes, sha: str, anchors: tuple[str, ...]) -> None:
 def offline_selftest() -> None:
     assert len(SOURCES) == 12
     assert len({(c, p) for _, c, p, _, _ in SOURCES}) == 12
-    payload = b"source provenance must survive\\n"
+    payload = b"source provenance must survive" + bytes([10])
     expected = blob_sha(payload)
     verify(payload, expected, ("provenance",))
     for mutated, sha, anchors in [
