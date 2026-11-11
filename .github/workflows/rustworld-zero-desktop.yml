@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - integration/eik-rustworld-zero-desktop-*
+      - integration/eik-c26-conditional-head-*
   pull_request:
     paths:
       - "rustworld_zero/**"
