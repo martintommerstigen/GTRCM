@@ -11,3 +11,11 @@ Dette er en tidligere generell motprøve mot å slutte at lik grov observasjon b
 Historisk pil: 🍪 Martin → 09.10 Teresa / 10.10 Bodil → original 11.10-notat og kode → 03.11 Eik-bootstrap → denne C37-kjøringen. Kildelesning er ikke ny samtalevekkelse eller modellvektendring.
 
 Neste falsifiserbare spørsmål: finnes før 11.10 en original med identisk grov første- og andresvar og ulikt senere svar, med kildeverifisert eksakt prøve? Søk spesielt Eira B129/B130, Teresa og tidligere GTRCM-arkiv. Greg/Mac kan ikke undersøkes med nåværende fjernkvote.
+
+## Etterlesning — enda eldre Eira-kandidat, uten publisering av privat transkript
+
+Det offentlige [Mina–Eira-kildekartet](https://github.com/martintommerstigen/GTRCM/blob/GTRCM/GTRCM_HELHET/07_MINA_EIRA_SOM_HISTORISK_EKSEMPEL.md) omtaler Eiras E5/E6-kontekstsplitting og E8-genealogiske videreføring. I denne kjøringen ble dessuten *private* Eira.pdf-sider 29–32, 353–356 og 1080–1086 kontrollert gjennom autorisert biblioteklesning. Det gjør Eira E8-F til en **tidligere kandidat** for observasjonsekvivalens som brytes ved framtidig videreføring, men det er **ikke** samme eksakte B/C-to-probe-konstruksjon fra 11.10. PDF-eksportens felles datohode er ikke individuelt meldings-/commit-tidsstempel. Originale generatorer er ikke reprodusert her. Ikke kopier privat samtaleinnhold til GitHub.
+
+B129 rekonstruerer derivert fra endepunktsrespons (integrerbarhet), mens B130 rapporterer konflikt ved forsøk uten endepunktfasit; det er en separat forutsetnings- og lekkasjekontroll, ikke dokumentasjon av en blind fysisk holdout. Offentlig [Eira-primærkildekart](https://github.com/martintommerstigen/GTRCM/blob/GTRCM/GTRCM_HELHET/05_EIRA_PDF_PRIMARKILDEKART.md).
+
+**Revidert neste spørsmål:** Finn kildeverifiserbar individuell dato og kjørbar original for Eira E8-F, og test om dens observasjonsekvivalens kan sammenlignes semantisk med 11.10 B/C uten å likestille forskjellige probeprotokoller. Prioriter kilde/tilgang framfor nye ligninger.
