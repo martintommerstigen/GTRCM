@@ -19,15 +19,15 @@
     "this C36 run"
   ],
   "coverage": {
-    "paginated_branch_names": 315,
+    "paginated_branch_names": 316,
     "pages": [
       100,
       100,
       100,
-      15,
+      16,
       0
     ],
-    "tip_sha_source": "R45 2026-11-11_GTRCM_BRANCH_TIPS_PAGINATED.json; 315 SHA reused, not all independently refreshed",
+    "tip_sha_source": "315 tip SHA snapshot from R45; new C36 tip SHA from current PR; no independently refreshed full 316-SHA inventory",
     "selected_gtrcm_original_file_bodies": 41,
     "selected_gtrcm_branch_refs_with_original_bodies": 16,
     "metadata_only_branch_trees": [
@@ -38,7 +38,23 @@
     "eira_pdf_original_read_this_run": false,
     "greg_mac_live_read_this_run": false,
     "chat_original_varde_som_spire_verified_this_run": false,
-    "limits": "Some long original file bodies were excerpt-analysed. Not an exhaustive source search."
+    "limits": "Some long original file bodies were excerpt-analysed. Not an exhaustive source search.",
+    "paginated_branch_names_before_c36": 315,
+    "paginated_branch_names_after_c36": 316,
+    "pages_before_c36": [
+      100,
+      100,
+      100,
+      15,
+      0
+    ],
+    "pages_after_c36": [
+      100,
+      100,
+      100,
+      16,
+      0
+    ]
   },
   "claims": [
     {
