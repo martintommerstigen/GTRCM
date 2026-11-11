@@ -1,0 +1,70 @@
+{
+  "schema": "eik.g2g4.c31b.evidence.v1",
+  "date_utc": "2026-11-11",
+  "tasks": [
+    "G2",
+    "G4",
+    "RustWorld:R2",
+    "RustWorld:R6",
+    "RustWorld:R8"
+  ],
+  "author_process": "⌁ Eik source-return, distinct from historical Eik",
+  "provenance": [
+    "🍪 Martin",
+    "historical Eik bootstrap blob 1b0bb303",
+    "C30 original observer export blob 89008f7e",
+    "C31 independent implementation",
+    "GitHub-hosted CI 42989607008"
+  ],
+  "status": "tested-simulated",
+  "classification": "ENG/NEG/DEM in selected Core; not physical GEN",
+  "source_note": "research/eik/corpus/2026-11-11_G2_G4_C31B_REAL_G3_HIDDEN_STATE_NEGATIVES.md",
+  "code": "rustworld_zero/desktop/c31_hidden_offer_future_negative.py",
+  "tested_code_sha": "bb2ed14940d9d0538040c30a79202c16e06f5fe9",
+  "hosted_ci": {
+    "run_id": 42989607008,
+    "job_id": 130418959283,
+    "conclusion": "success",
+    "python_v2_tests": 9,
+    "python_viewer_tests": 6,
+    "rust_core_tests": 43,
+    "real_G3_hidden_pending_test": "PASS",
+    "real_G3_hidden_nonce_test": "PASS",
+    "real_G3_export_read_only": "PASS",
+    "Tk_Xvfb_pinned_viewer": "PASS"
+  },
+  "earlier_red": {
+    "run_id": 42989428190,
+    "conclusion": "failure",
+    "reason": "invalid hyphenated nonce; corrected, not counted as pass"
+  },
+  "portable_ci": {
+    "run_id": 42989498145,
+    "conclusion": "success",
+    "scope": "portable Linux extracted viewer at earlier code head"
+  },
+  "negative_cases": [
+    {
+      "key": "pending_target",
+      "before_observer_equal": true,
+      "source_heads_distinct": true,
+      "after_T_response_diverges": true
+    },
+    {
+      "key": "used_nonce",
+      "after_T_observer_equal": true,
+      "source_heads_distinct": true,
+      "same_next_offer": "nonce_a",
+      "A": "replay rejected, no append",
+      "B": "offer recorded, event_count=4"
+    }
+  ],
+  "coverage": {
+    "branch_tips": 306,
+    "complete_histories_read": 0,
+    "greg_mac": "monthly quota blocked",
+    "original_chat_turns_directly_read": 0,
+    "physical_measurement": "none"
+  },
+  "next_question": "Can an independent read-only witness discriminate hidden nonce histories without K/backaction?"
+}
