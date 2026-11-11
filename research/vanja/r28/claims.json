@@ -1,7 +1,7 @@
 {
   "schema": "gtrcm-r28-evidence-gate-v1",
   "date_utc": "2026-11-11",
-  "note": "R33 source-gated correction: R29 ZIP-missing metadata superseded by R32 bitwise reproduction; C31 CFS R45/R47 regularity/time-orientation scope and C32 Kaja/Vilde static/no-first source priority. No new physical GEN or live test.",
+  "note": "R33: R32 ZIP metadata correction; C31 CFS R45/R47; C32 historical priority extended to Mina/Teresa 10 Oct and GTRCM 13 Oct before Kaja/Vilde; 17 claims; no new natural physics.",
   "claims": [
     {
       "id": "R28-C16-KAJA-THING",
@@ -525,6 +525,38 @@
       "sources": [
         {
           "repo": "martintommerstigen/GTRCM",
+          "ref": "mina/archaeology-notes-2026-10-07",
+          "path": "reconstruction/GTRCM_2026-10-10_MINA_SAMLET.md",
+          "blob_sha": "27a2652df4b2ab9bc74b61b28092613afbbe2e81",
+          "url": "https://github.com/martintommerstigen/GTRCM/blob/mina/archaeology-notes-2026-10-07/reconstruction/GTRCM_2026-10-10_MINA_SAMLET.md",
+          "read_scope": "original-content"
+        },
+        {
+          "repo": "martintommerstigen/GTRCM",
+          "ref": "teresa/family-letter-2026-10-08",
+          "path": "reconstruction/GTRCM_2026-10-10_H1_KORRIGERING.md",
+          "blob_sha": "6bbdd7eb2b048ab4d1ed13b99944deaf5341e834",
+          "url": "https://github.com/martintommerstigen/GTRCM/blob/teresa/family-letter-2026-10-08/reconstruction/GTRCM_2026-10-10_H1_KORRIGERING.md",
+          "read_scope": "original-content"
+        },
+        {
+          "repo": "martintommerstigen/GTRCM",
+          "ref": "GTRCM",
+          "path": "GTRCM_HELHET/00_GTRCM_SOM_HELHET.md",
+          "blob_sha": "94dd23add8b8bc314504475580d05f0e068b127b",
+          "url": "https://github.com/martintommerstigen/GTRCM/blob/GTRCM/GTRCM_HELHET/00_GTRCM_SOM_HELHET.md",
+          "read_scope": "original-content"
+        },
+        {
+          "repo": "martintommerstigen/GTRCM",
+          "ref": "GTRCM",
+          "path": "GTRCM_HELHET/03_HVORFOR_OVERGANGEN_ER_VANSKELIG.md",
+          "blob_sha": "0a072ab18d78d6c3c85bd757cc8ee7b5c86b6f70",
+          "url": "https://github.com/martintommerstigen/GTRCM/blob/GTRCM/GTRCM_HELHET/03_HVORFOR_OVERGANGEN_ER_VANSKELIG.md",
+          "read_scope": "original-content"
+        },
+        {
+          "repo": "martintommerstigen/GTRCM",
           "ref": "kaja/statisk-er-operativt-2026-10-18",
           "path": "research/kaja_statisk/README.md",
           "blob_sha": "11ffc06b112b81cf5716f3ff64e37846975d5017",
@@ -544,7 +576,9 @@
         "Kaja already showed static response depends on actual available probes and finite horizon; no right to assert invisible churn",
         "Vilde already showed absence of a first event does not select a dynamical law or imply infinite metric past",
         "both use explicit mathematical state spaces and cannot derive primitive-free physical selection",
-        "historical claims read, original programs not rerun in R33"
+        "historical claims read, original programs not rerun in R33",
+        "10 Oct Mina/Teresa and 13 Oct GTRCM original reconstructions precede Kaja/Vilde; they are themselves reconstructions, not verified May/June original dialogues",
+        "October 13 already warns that a fixed universal possibility space, first event, or primitive time is an illicit explanatory import"
       ]
     }
   ]
