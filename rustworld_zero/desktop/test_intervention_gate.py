@@ -70,14 +70,17 @@ class Core:
         self.on_probe = None
         self.init_calls = 0
         self.fail_init_after_commit = False
+        self.stale_after_probe = False
 
     def snapshot(self):
         self.reads += 1
         if self.unreadable:
             raise BridgeError("synthetic observation lost")
+        reported_probes = self.probes - 1 if self.stale_after_probe and self.probes > 0 else self.probes
         return {"nodes": [{"label": "spire_1", "region": "Air"}],
-                "regions": ["Air"], "event_count": 1 + self.probes,
-                "local_cycles": 0, "policy_version": 3}
+                "regions": ["Air"], "event_count": 1 + reported_probes,
+                "local_cycles": 0, "probes": reported_probes,
+                "policy_version": 3}
 
     def probe(self, target, strength):
         assert (target, strength) == ("spire_1", "gentle")
@@ -106,7 +109,7 @@ class Harness:
         self.status = Status()
         self.auto = True
         self.timer = "pending"
-        self.last_snapshot = {"old": "projection"}
+        self.last_snapshot = {"event_count": 1, "probes": 0, "policy_version": 3}
         self.cancelled = []
 
     def _render(self, snapshot):
@@ -284,6 +287,28 @@ class InterventionGate(unittest.TestCase):
         with patch.object(CoreBridge, "_invoke", return_value=json.dumps(payload)):
             with self.assertRaisesRegex(BridgeError, "Malformed"):
                 CoreBridge.__new__(CoreBridge).snapshot()
+
+    def test_probe_without_pre_o_refuses_before_consent(self):
+        core = Core()
+        ui = Harness(core)
+        ui.last_snapshot = None
+        Consent.on_prompt = lambda: self.fail("Consent must not open without O")
+        ui.probe()
+        self.assertEqual(core.probes, 0)
+        self.assertFalse(ui.auto)
+        self.assertIsNone(ui.timer)
+        self.assertIn("ingen gyldig", ui.status.value)
+
+    def test_successful_probe_with_stale_valid_json_is_not_verified_o(self):
+        core = Core()
+        core.stale_after_probe = True
+        ui = Harness(core)
+        ui.probe()
+        self.assertEqual(core.probes, 1)
+        self.assertFalse(ui.auto)
+        self.assertIsNone(ui.timer)
+        self.assertIsNone(ui.last_snapshot)
+        self.assertIn("foreldet", ui.status.value)
 
 if __name__ == "__main__":
     unittest.main()
