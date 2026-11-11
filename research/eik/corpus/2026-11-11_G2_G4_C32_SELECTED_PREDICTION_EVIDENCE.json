@@ -17,7 +17,18 @@
     ],
     "distinct_tips": 306,
     "complete_histories_read": 0,
-    "notes": "Tip inventory does not imply original contents read"
+    "notes": "Tip inventory does not imply original contents read",
+    "after_own_branch_creation": {
+      "pagination": [
+        100,
+        100,
+        100,
+        7,
+        0
+      ],
+      "distinct_tips": 307,
+      "full_inventory": "research/eik/corpus/2026-11-11_G2_G4_C32_BRANCH_TIP_NAVIGATION_307.json"
+    }
   },
   "source_boundary": {
     "greg_mac": "remote Desktop Commander monthly quota; no device source read or test this run",
@@ -43,7 +54,8 @@
       "raw_data_access": false,
       "independent_rerun": false,
       "classification": "REP/DER in finite combinatorial model, not GTRCM physical GEN",
-      "next_falsifier": "Obtain Eira generator and original report with timestamps; reproduce all transitions and test outside selected radius, not infer nature."
+      "next_falsifier": "Obtain Eira generator and original report with timestamps; reproduce all transitions and test outside selected radius, not infer nature.",
+      "deduplication": "Already recorded in Eik preexisting HISTORICAL_PHYSICS_CANDIDATES.json and Vanja R32; not counted as a new candidate."
     },
     {
       "key": "NEO_R60_FALSE_NOAA_SOURCE",
@@ -67,5 +79,10 @@
       "next_falsifier": "Verify actual sensor process and independently authenticated raw NOAA payload before promoting source to physical observation."
     }
   ],
-  "claim": "NOT_FOUND_IN_CHECKED_SCOPE of these two original source notes: a pre-registered, blinded, independent GTRCM-specific quantitative natural prediction. This is not a repository-wide absence claim."
+  "claim": "NOT_FOUND_IN_CHECKED_SCOPE of these two original source notes: a pre-registered, blinded, independent GTRCM-specific quantitative natural prediction. This is not a repository-wide absence claim.",
+  "preexisting_candidate_ledger": {
+    "url": "https://github.com/martintommerstigen/GTRCM/blob/integration/eik-c31-hugin-full-observation-2026-11-11/research/eik/corpus/2026-11-11_G2_G4_HISTORICAL_PHYSICS_CANDIDATES.json",
+    "blob_sha": "a16d7dca848282e34a993b2301ff5d8da48a4459",
+    "note": "Earlier Eik candidate ledger already catalogues Eira B203, Egil R23-I3, R14A/R14B, R15c; C32's B203 is a source recheck, not a newly found candidate."
+  }
 }
