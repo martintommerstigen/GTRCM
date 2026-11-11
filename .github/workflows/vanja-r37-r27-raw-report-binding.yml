@@ -1,0 +1,30 @@
+name: Vanja R37 R27 raw/report source binding
+on:
+  push:
+    branches:
+      - research/vanja-r37-r27-raw-report-binding-2026-11-11
+    paths:
+      - 'research/vanja/r36/**'
+      - 'research/vanja/r37/**'
+      - '.github/workflows/vanja-r37-r27-raw-report-binding.yml'
+  pull_request:
+    paths:
+      - 'research/vanja/r36/**'
+      - 'research/vanja/r37/**'
+      - '.github/workflows/vanja-r37-r27-raw-report-binding.yml'
+permissions:
+  contents: read
+jobs:
+  source-binding-regression:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: R36 prior evidence gate regressions
+        run: python3 -m unittest discover -s research/vanja/r36 -p 'test_*.py' -v
+      - name: R37 report/raw binding and original R36 falsifier
+        run: python3 -m unittest discover -s research/vanja/r37 -p 'test_*.py' -v
+      - name: Compile independent validators
+        run: python3 -m py_compile research/vanja/r36/egil_r27_witness_gate.py research/vanja/r37/egil_r27_raw_report_binding.py
