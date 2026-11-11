@@ -245,10 +245,22 @@ class Observatory(tk.Tk):
         if not selected:
             self.status.set("Velg en node i Sefirot-fanen først")
             return
+        # The displayed node selection alone cannot authorize K if the
+        # observer has lost a coherent pre-intervention projection.
+        before = self.last_snapshot
+        if (
+            before is None
+            or type(before.get("event_count")) is not int
+            or type(before.get("probes")) is not int
+        ):
+            self.stop()
+            self.status.set("NEI: ingen gyldig Core-avlesning før K")
+            return
+        before_events = before["event_count"]
+        before_probes = before["probes"]
         target = str(self.nodes.item(selected[0], "values")[0])
         # Tk's modal messagebox can process nested after() events while the
-        # operator decides. Cancel auto BEFORE entering that event loop:
-        # otherwise a Core step could occur during the confirmation dialog.
+        # operator decides. Cancel auto BEFORE entering that event loop.
         was_auto = self.auto
         self.stop()
         if not messagebox.askyesno("Aktiv observasjon", f"Core-probe på {target}? Målingen kan endre Core."):
@@ -258,7 +270,14 @@ class Observatory(tk.Tk):
         # A confirmed K is a separate intervention, not an auto continuation.
         try:
             self.bridge.probe(target, "gentle")
-            self.refresh()
+            if not self.refresh():
+                return
+            if (
+                self.last_snapshot["event_count"] <= before_events
+                or self.last_snapshot["probes"] <= before_probes
+            ):
+                self.last_snapshot = None
+                self.status.set("NEI: foreldet Core-avlesning etter mulig K-hendelse")
         except BridgeError as exc:
             # CLI failure may occur after a committed journal event.
             self.last_snapshot = None
