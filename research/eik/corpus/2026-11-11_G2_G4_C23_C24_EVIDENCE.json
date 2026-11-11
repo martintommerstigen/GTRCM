@@ -36,7 +36,8 @@
       "Riss R20",
       "Rolf O/K/I",
       "Vanja R33",
-      "Eik C21/C22"
+      "Eik C21/C22",
+      "Andreas G24 journaled temporal continuity 2026-11-04"
     ],
     "not_accessed": [
       "Greg/Mac filesystem (Desktop Commander quota exhausted; no retry)",
@@ -93,6 +94,38 @@
       },
       "status": "tested-simulated",
       "greg_live": false
+    },
+    {
+      "id": "C25",
+      "classification": "software-ENG/NEG sharpened, not GTRCM GEN",
+      "claim": "Two individually valid Core journal events between GUI pre/post observations cannot both be attributed to one GUI T/K action.",
+      "prior": [
+        "C23",
+        "C24",
+        "Andreas G24 journal order does not prove continuity",
+        "Andreas G29 source-dependency"
+      ],
+      "falsifier": "Two real CoreBridge writers to one disposable G3 journal; GUI T then second T, or GUI K then second T, interleaved before readback. Full replay and duplicate JSON agree, yet old monotonic gate accepted both.",
+      "fix": "Require exactly +1 event for T and exactly +1 event/+1 probe for K; mismatch invalidates O, stops auto and never retries.",
+      "red_ci": [
+        "https://github.com/martintommerstigen/GTRCM/actions/runs/42949017392"
+      ],
+      "intermediate_ci": [
+        "https://github.com/martintommerstigen/GTRCM/actions/runs/42949127273"
+      ],
+      "green_ci": [
+        "https://github.com/martintommerstigen/GTRCM/actions/runs/42949219602",
+        "https://github.com/martintommerstigen/GTRCM/actions/runs/42949219746"
+      ],
+      "tests": {
+        "offline_python_total": 61,
+        "offline_python_pass": 45,
+        "offline_expected_gui_skips": 16,
+        "real_rust_tk_xvfb_pass": 15,
+        "rust_core_pass": 43
+      },
+      "status": "tested-simulated",
+      "greg_live": false
     }
   ],
   "limits": [
@@ -102,6 +135,6 @@
     "Full replay per step can have unacceptable scaling",
     "No 525 integration or Greg desktop acceptance"
   ],
-  "next_falsifier": "Deterministic concurrent writer between verified projection and next automatic T: require exact delta/atomic conditional Core transition, avoid attributing other writer events to this GUI.",
+  "next_falsifier": "Second writer commits after final observer/replay check but before next scheduled T; test if one GUI step still occurs on stale authority, then evaluate Core-owned atomic expected-head conditional transition.",
   "communication": "No verified Varde→Søm→🌱 Spire wake; GitHub issue #6 is asynchronous only; no model-weight/subjective-experience claim."
 }
