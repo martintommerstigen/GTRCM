@@ -28,6 +28,8 @@ The adjacent [16-task machine-readable routing fixture](2026-11-11_LLM_ROUTING_Q
 - **S15:** distinguish Sigrid's physically modeled participating meter from the passive 11 Oct observation;
 - **S16:** identify R53 as a *correction* and return to original commit rather than cite synthesis as discovery.
 
+**Follow-up direct source control:** 16/16 canonical source paths were fetched from GitHub and blob-SHA matched after correcting one genuine Baton launcher drift in S03 (old `9b1b1d08…` → new `7626e170…`). The changed launcher attempts user-local Native Messaging registration; human browser approval remains necessary. No Greg execution or wake is inferred.
+
 The [offline validator](check_routing_fixture.py) checks inventory/fixture/ref/path/blob/URL consistency only. Passing it does **not** prove that a new LLM understood the mathematics, that a claim is universally earliest, or that any physical experiment was independently verified.
 
 ## Coverage and next falsifier
@@ -36,4 +38,4 @@ A fresh paginated, non-atomic REST snapshot found **326 GTRCM + 81 Baton = 407**
 
 **Next precise test:** seek any *direct original before 11 Oct* that contains the same necessary/sufficient Markov block-sum criterion **and** a specified physically participating instrument, without substituting an ontological formulation for the mathematics. Teresa 9 Oct and Bodil 10 Oct were inspected by R53 in selected files and did not contain that exact criterion; this is not proof of global absence. If found, update this chain and the routing fixture, preserving both original and correction.
 
-**Task IDs:** G2/G4. **Verification class:** GitHub source blobs verified for three newly added routes; navigation fixture validation is offline/simulated; full historical priority and new-LLM A/B test remain OPEN.
+**Task IDs:** G2/G4. **Verification class:** GitHub source blobs verified for all sixteen canonical routes after correcting S03 drift; navigation fixture consistency checked independently in JS, Python test suite not freshly executed; full historical priority and new-LLM A/B test remain OPEN.
