@@ -22,9 +22,9 @@ These are **selected, falsifiable software paths**, not observations of a malici
 
 ## Delivered corrections and negatives
 
-- [Code change `7c3f393`](https://github.com/martintommerstigen/GTRCM/commit/7c3f393ad8f6aac766ceecc297734203833e6743): any failed `refresh()` stops auto; failed `verify()` stops auto; confirmed K cancels the timer *before* the Core probe; canceled K does not pause; failed probe invalidates the cached projection.
+- [Code change `7c3f393`](https://github.com/martintommerstigen/GTRCM/commit/7c3f393ad8f6aac766ceecc297734203833e6743): any failed `refresh()` stops auto; failed `verify()` stops auto; confirmed K cancels the timer *before* the Core probe; a canceled K performs no probe but now also leaves auto paused (see modal correction below); failed probe invalidates the cached projection.
 - [Schema guard `d8f9f96`](https://github.com/martintommerstigen/GTRCM/commit/d8f9f96b9cf72c207f2c97575a30cfe6b9e48009): a matching protocol tag cannot hide non-dictionary nodes or non-list region resources.
-- [Eight new negative/positive tests `1fd1994`](https://github.com/martintommerstigen/GTRCM/commit/1fd199418477821133732fbd1daf41a47502506d), using actual AST-compiled control methods without requiring Tk in the first CI phase. Covers manual O loss, confirmed K, canceled K, K readback loss, K CLI error after commit, verify failure, malformed nodes and resources.
+- [Eight new negative/positive tests `1fd1994`](https://github.com/martintommerstigen/GTRCM/commit/1fd199418477821133732fbd1daf41a47502506d), using actual AST-compiled control methods without requiring Tk in the first CI phase. Covers manual O loss, confirmed K, canceled K (updated to pause-before-dialog), K readback loss, K CLI error after commit, verify failure, malformed nodes and resources.
 - [Real Rust G3 Core + Tk test `abbbd5e`](https://github.com/martintommerstigen/GTRCM/commit/abbbd5ef888b8f42974e286bdeb85163830ab519): on a disposable real journal, a confirmed GUI K with injected *post-commit readback failure* adds exactly one probe event, leaves cycles unchanged, cancels auto, invalidates the last projection and passes journal replay.
 - [Verification invalidation `5ab17bb`](https://github.com/martintommerstigen/GTRCM/commit/5ab17bbb70923e401d8951f9e6070c9161b6e10d) and [assertion `63b82d7`](https://github.com/martintommerstigen/GTRCM/commit/63b82d73297dca1ebab4fd9e02d77a9ed5e9a10f) additionally ensure failed verification invalidates the last projection.
 
@@ -36,7 +36,15 @@ The first post-C19 question was whether a K event with failed observer readback 
 
 The second question was whether the **actual portable archive**, rather than only the checkout source, launches the UI against its bundled binary. [Portable workflow correction `ad12538`](https://github.com/martintommerstigen/GTRCM/commit/ad12538a799ce061f2b5ab8fd29f4449a12a06a3) now installs Xvfb/Tk on the hosted runner, imports `app.py` and `core_bridge.py` from the *extracted archive*, runs the *extracted Rust binary* on a disposable journal, checks GUI node projection, a Core step, journal verification and safe close. [Portable CI 42932564320](https://github.com/martintommerstigen/GTRCM/actions/runs/42932564320) **SUCCESS**, decoded job 130234652487 explicitly logs `PASS extracted portable Core -> Tk -> journal -> replay` and uploads the tarball/checksum. This is a genuinely stronger package-level software acceptance test, **not** Greg double-click, 525, nature-physics or I evidence.
 
-**Status:** C19 and the extracted package are `tested-simulated` on hosted Linux. A physical Greg desktop installation remains `blocked` by the remote usage quota.
+**Status:** C19's previously pinned code and extracted package were `tested-simulated` on hosted Linux. The later modal-reentrancy correction below needs its own exact-head CI before that code is upgraded. A physical Greg desktop installation remains `blocked` by the remote usage quota.
+
+## Modal reentrancy correction (same investigation, later source reread)
+
+A further reread of `probe()` exposed an important **counterexample to C19's first patch**: the first fix stopped auto *after* `messagebox.askyesno` returned. Tk's modal messagebox may process a nested event loop; a pending `after()` timer could therefore run Core steps **while the human was still deciding**. This is not prevented by stopping only after confirmation.
+
+[Patch `554f2f2`](https://github.com/martintommerstigen/GTRCM/commit/554f2f2cd85e9669d4476c3f3f611b82ac5e9796) now cancels auto **before entering** the confirmation dialog. A canceled probe remains a no-K, but does **not** automatically resume a potentially changed world; Start is explicit. [Headless test correction `afe2d01`](https://github.com/martintommerstigen/GTRCM/commit/afe2d01685104d06c5b0932f6d47e7aa7de026b2) checks auto is already false *inside* the consent callback. The first CI at `554f2f2` failed because the previous canceled-K test expected auto to remain true; this expectation was revised to the safer semantics, not silently dropped. [Real Tk negative `108f6a3`](https://github.com/martintommerstigen/GTRCM/commit/108f6a33db07414715e286eed6b6936e018e2f15) schedules a zero-delay Core step, then enters a patched modal that explicitly calls `ui.update()`; no step may occur during that nested event loop. The test also checks unchanged snapshot and replay head.
+
+The modal fix is a **newly exposed software safety condition in this adapter**, not a claim that nested Tk loops or event reentrancy are new computer science. Exact-head CI must pass before `tested-simulated` applies to `108f6a3`.
 
 ## Coverage and limits
 
