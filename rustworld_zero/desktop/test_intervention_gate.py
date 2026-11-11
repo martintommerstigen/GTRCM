@@ -29,7 +29,7 @@ class Consent:
 
 source = ast.parse((Path(__file__).parent / "app.py").read_text(encoding="utf-8"))
 cls = next(x for x in source.body if isinstance(x, ast.ClassDef) and x.name == "Observatory")
-names = {"refresh", "probe", "verify", "stop"}
+names = {"refresh", "probe", "verify", "stop", "initialize"}
 methods = [x for x in cls.body if isinstance(x, ast.FunctionDef) and x.name in names]
 assert {x.name for x in methods} == names
 namespace = {"BridgeError": BridgeError, "messagebox": Consent}
@@ -41,6 +41,7 @@ class ActualMethods:
     probe = namespace["probe"]
     verify = namespace["verify"]
     stop = namespace["stop"]
+    initialize = namespace["initialize"]
 
 class Status:
     def __init__(self):
@@ -67,6 +68,8 @@ class Core:
         self.fail_after_commit = False
         self.fail_verify = False
         self.on_probe = None
+        self.init_calls = 0
+        self.fail_init_after_commit = False
 
     def snapshot(self):
         self.reads += 1
@@ -90,6 +93,11 @@ class Core:
         if self.fail_verify:
             raise BridgeError("synthetic journal verify failed")
         return "PASS"
+
+    def initialize(self):
+        self.init_calls += 1
+        if self.fail_init_after_commit:
+            raise BridgeError("synthetic uncertain init after commit")
 
 class Harness:
     def __init__(self, core):
@@ -121,6 +129,9 @@ class Harness:
 
     def stop(self):
         return ActualMethods.stop(self)
+
+    def initialize(self):
+        return ActualMethods.initialize(self)
 
 class InterventionGate(unittest.TestCase):
     def setUp(self):
@@ -207,6 +218,61 @@ class InterventionGate(unittest.TestCase):
         with patch.object(CoreBridge, "_invoke", return_value=json.dumps(obj)):
             with self.assertRaisesRegex(BridgeError, "Malformed"):
                 CoreBridge.__new__(CoreBridge).snapshot()
+
+
+    def test_cancelled_initialize_pauses_auto_before_modal(self):
+        Consent.decision = False
+        core = Core()
+        ui = Harness(core)
+        Consent.on_prompt = lambda: (self.assertFalse(ui.auto), self.assertIsNone(ui.timer))
+        ui.initialize()
+        self.assertEqual(core.init_calls, 0)
+        self.assertEqual(ui.cancelled, ["pending"])
+        self.assertIn("forblir stoppet", ui.status.value)
+
+    def test_confirmed_initialize_does_not_run_auto_during_consent(self):
+        core = Core()
+        ui = Harness(core)
+        Consent.on_prompt = lambda: (self.assertFalse(ui.auto), self.assertIsNone(ui.timer))
+        ui.initialize()
+        self.assertEqual(core.init_calls, 1)
+        self.assertFalse(ui.auto)
+        self.assertEqual(ui.last_snapshot["policy_version"], 3)
+
+    def test_uncertain_initialize_invalidates_previous_projection(self):
+        core = Core()
+        core.fail_init_after_commit = True
+        ui = Harness(core)
+        ui.initialize()
+        self.assertEqual(core.init_calls, 1)
+        self.assertFalse(ui.auto)
+        self.assertIsNone(ui.last_snapshot)
+        self.assertIn("uncertain init after commit", ui.status.value)
+
+    def test_protocol_tag_cannot_hide_missing_or_forged_counters(self):
+        valid = {
+            "protocol": "rustworld-zero-observer-v1",
+            "policy_version": 3, "event_count": 1,
+            "local_cycles": 0, "probes": 0,
+            "regions": ["Air"], "region_resources": [4000],
+            "nodes": [{"label": "spire_1", "region": "Air"}],
+        }
+        for changes in (
+            {"event_count": None},
+            {"event_count": True},
+            {"local_cycles": "0"},
+            {"probes": -1},
+            {"region_resources": [4000, 5000]},
+            {"region_resources": ["4000"]},
+            {"nodes": [{"label": "spire_1", "region": "Unknown"}]},
+        ):
+            with self.subTest(changes=changes):
+                payload = dict(valid, **changes)
+                with patch.object(CoreBridge, "_invoke", return_value=json.dumps(payload)):
+                    with self.assertRaisesRegex(BridgeError, "Malformed"):
+                        CoreBridge.__new__(CoreBridge).snapshot()
+        with patch.object(CoreBridge, "_invoke", return_value=json.dumps(valid)):
+            self.assertEqual(CoreBridge.__new__(CoreBridge).snapshot(), valid)
 
 if __name__ == "__main__":
     unittest.main()
