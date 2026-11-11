@@ -222,11 +222,16 @@ class Observatory(tk.Tk):
             self.status.set("Velg en node i Sefirot-fanen først")
             return
         target = str(self.nodes.item(selected[0], "values")[0])
-        if not messagebox.askyesno("Aktiv observasjon", f"Core-probe på {target}? Målingen kan endre Core."):
-            return
-        # A confirmed K is a separate intervention, not a continuation of
-        # the previous automatic sequence. Cancel its timer before Core writes.
+        # Tk's modal messagebox can process nested after() events while the
+        # operator decides. Cancel auto BEFORE entering that event loop:
+        # otherwise a Core step could occur during the confirmation dialog.
+        was_auto = self.auto
         self.stop()
+        if not messagebox.askyesno("Aktiv observasjon", f"Core-probe på {target}? Målingen kan endre Core."):
+            if was_auto:
+                self.status.set("Måling avbrutt; automatisk kjøring forblir stoppet")
+            return
+        # A confirmed K is a separate intervention, not an auto continuation.
         try:
             self.bridge.probe(target, "gentle")
             self.refresh()
