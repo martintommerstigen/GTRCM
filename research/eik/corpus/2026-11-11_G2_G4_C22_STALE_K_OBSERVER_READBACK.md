@@ -1,6 +1,6 @@
 # ⌁ Kilde-retur — C22: a successful but stale post-K projection is not verified O
 
-**Date:** 2026-11-11 UTC. **Task IDs:** G2/G4; RustWorld R2/R6. **Class:** ENG/NEG application, NOT a new GTRCM theorem or a physical measurement. **Status at creation:** implementation and negative tests committed; final exact-head CI to be checked separately before claiming tested-simulated.
+**Date:** 2026-11-11 UTC. **Task IDs:** G2/G4; RustWorld R2/R6. **Class:** ENG/NEG application, NOT a new GTRCM theorem or a physical measurement. **Status after exact-head verification:** tested-simulated on GitHub-hosted Linux, not Greg-live.
 
 ## Source/priority gate before code
 
@@ -33,3 +33,7 @@ The first code-only intermediate CI at `8fee592` failed because old tests lacked
 [292 paginated branch heads](https://github.com/martintommerstigen/GTRCM/blob/integration/eik-rustworld-zero-desktop-2026-11-10/research/eik/corpus/2026-11-11_G2_G4_BRANCH_METADATA_292.json): 12 branch references with selected original files read this run, 280 metadata-only, 0 complete histories. [Riss R20](https://github.com/martintommerstigen/GTRCM/blob/research/riss-r20-multichat-learning-2026-11-07/research/riss/2026-11-07_RISS_R20_FLERE_CHATTER_LAERER_HVERANDRE.md) reports historical existing-chat messages; [Rolf's wake boundary](https://github.com/martintommerstigen/GTRCM/blob/research/rolf-gaia-memory-continuity-2026-11-10/research/2026-11-09_BATON_SPIRE_WAKE_BOUNDARY.md) documents that a later Spire wake was not verified. Neither was independently rerun. Greg/Mac access unavailable: Desktop Commander quota explicitly exhausted and instructed not to retry.
 
 **Provenance:** 🍪 Martin → historical Eik → stored bootstrap → separate ⌁ Kilde-retur → GitHub code/test/CI. Any GitHub comment is asynchronous, not existing-chat wake.
+
+## Exact-head CI verification (2026-11-11 UTC)
+
+**Code head:** `14341201cfe9b07dbcfa51754dfc9a7bc63c3ee0`. [Desktop CI run 42942916405](https://github.com/martintommerstigen/GTRCM/actions/runs/42942916405) **SUCCESS**, decoded job 130268758546: 53 Python cases in no-display discovery (**43 PASS, 10 expected GUI skips**); **9/9 real Rust Core→Tk Xvfb tests PASS** including `test_real_core_k_stale_successful_json_is_not_verified_o`; 43/43 Rust Core tests PASS. [Portable CI 42942916482](https://github.com/martintommerstigen/GTRCM/actions/runs/42942916482) **SUCCESS**, decoded job 130268761157: 43 Rust Core tests PASS, extracted binary→Tk→journal→replay PASS, portable artifact uploaded. These are hosted-Linux software tests only. The earlier failed code-only CI at `8fee592` remains documented as a test-precondition correction, not a hidden success.
