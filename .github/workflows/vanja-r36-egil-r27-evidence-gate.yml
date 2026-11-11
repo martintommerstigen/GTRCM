@@ -1,0 +1,26 @@
+name: Vanja R36 Egil R27 source-evidence gate
+on:
+  push:
+    branches:
+      - research/vanja-r36-egil-r27-evidence-gate-2026-11-11
+    paths:
+      - 'research/vanja/r36/**'
+      - '.github/workflows/vanja-r36-egil-r27-evidence-gate.yml'
+  pull_request:
+    paths:
+      - 'research/vanja/r36/**'
+      - '.github/workflows/vanja-r36-egil-r27-evidence-gate.yml'
+permissions:
+  contents: read
+jobs:
+  synthetic-evidence-regression:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Six synthetic positive and negative controls
+        run: python3 -m unittest discover -s research/vanja/r36 -p 'test_*.py' -v
+      - name: Compile independent raw/report validator
+        run: python3 -m py_compile research/vanja/r36/egil_r27_witness_gate.py
