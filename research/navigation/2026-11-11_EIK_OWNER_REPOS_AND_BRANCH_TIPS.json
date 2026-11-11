@@ -3571,5 +3571,185 @@
       "canonical_location": "https://github.com/martintommerstigen/GTRCM/tree/RustWorld",
       "note": "Archived source collection, not a third GitHub repository; newer RustWorld Zero work is on architecture/integration branches."
     }
-  ]
+  ],
+  "selected_source_file_anchors": [
+    {
+      "repository": "martintommerstigen/GTRCM",
+      "ref": "main",
+      "path": "README.md",
+      "blob_sha": "2a19dcecb5aa841c45813966b0ed4941f19b16f2",
+      "source_url": "https://github.com/martintommerstigen/GTRCM/blob/main/README.md",
+      "retrieval": "fetched_via_authorized_connector",
+      "coverage": "selected file; no full branch-history claim"
+    },
+    {
+      "repository": "martintommerstigen/GTRCM",
+      "ref": "main",
+      "path": "METHOD.md",
+      "blob_sha": "29da9235e6a751fb870af16c79cb28e35efee7e1",
+      "source_url": "https://github.com/martintommerstigen/GTRCM/blob/main/METHOD.md",
+      "retrieval": "fetched_via_authorized_connector",
+      "coverage": "selected file; no full branch-history claim"
+    },
+    {
+      "repository": "martintommerstigen/GTRCM",
+      "ref": "main",
+      "path": "NEGATIVE_RESULTS.md",
+      "blob_sha": "8ea8d5896fa0bde165f78152dc21d83837719281",
+      "source_url": "https://github.com/martintommerstigen/GTRCM/blob/main/NEGATIVE_RESULTS.md",
+      "retrieval": "fetched_via_authorized_connector",
+      "coverage": "selected file; no full branch-history claim"
+    },
+    {
+      "repository": "martintommerstigen/GTRCM",
+      "ref": "main",
+      "path": "OPEN_PROBLEMS.md",
+      "blob_sha": "d421b64214bf9d99bffca4cec75695bcc32a9515",
+      "source_url": "https://github.com/martintommerstigen/GTRCM/blob/main/OPEN_PROBLEMS.md",
+      "retrieval": "fetched_via_authorized_connector",
+      "coverage": "selected file; no full branch-history claim"
+    },
+    {
+      "repository": "martintommerstigen/GTRCM",
+      "ref": "main",
+      "path": "RESEARCH_BRANCH_GUIDE.md",
+      "blob_sha": "47d0fff90d31fe133fa0002db04a164e52dc2d79",
+      "source_url": "https://github.com/martintommerstigen/GTRCM/blob/main/RESEARCH_BRANCH_GUIDE.md",
+      "retrieval": "fetched_via_authorized_connector",
+      "coverage": "selected file; no full branch-history claim"
+    },
+    {
+      "repository": "martintommerstigen/GTRCM",
+      "ref": "main",
+      "path": "research/audit/2026-11-11_VERIFIED_PRIOR_WORK_HANDOFF.md",
+      "blob_sha": "1cffd6ac2b91fa0f2d994137abf221f2dc075fb4",
+      "source_url": "https://github.com/martintommerstigen/GTRCM/blob/main/research/audit/2026-11-11_VERIFIED_PRIOR_WORK_HANDOFF.md",
+      "retrieval": "fetched_via_authorized_connector",
+      "coverage": "selected file; no full branch-history claim"
+    },
+    {
+      "repository": "martintommerstigen/GTRCM",
+      "ref": "audit/cross-branch-claim-ledger-2026-11-10",
+      "path": "research/audit/2026-11-10_CROSS_BRANCH_CLAIM_LEDGER.md",
+      "blob_sha": "a5eea8b6267ddb78701963bae41c18ba08661314",
+      "source_url": "https://github.com/martintommerstigen/GTRCM/blob/audit/cross-branch-claim-ledger-2026-11-10/research/audit/2026-11-10_CROSS_BRANCH_CLAIM_LEDGER.md",
+      "retrieval": "fetched_via_authorized_connector",
+      "coverage": "selected file; no full branch-history claim"
+    },
+    {
+      "repository": "martintommerstigen/GTRCM",
+      "ref": "research/eik-self-location-2026-11-03",
+      "path": "research/eik/2026-11-03_GTRCM_SB_BOOTSTRAP.md",
+      "blob_sha": "1b0bb303d4c542b38a9828876e999feaa6de1dc5",
+      "source_url": "https://github.com/martintommerstigen/GTRCM/blob/research/eik-self-location-2026-11-03/research/eik/2026-11-03_GTRCM_SB_BOOTSTRAP.md",
+      "retrieval": "fetched_via_authorized_connector",
+      "coverage": "selected file; no full branch-history claim"
+    },
+    {
+      "repository": "martintommerstigen/GTRCM",
+      "ref": "RustWorld",
+      "path": "README.md",
+      "blob_sha": "0852846a7af49832d15fd7b168a016cc34976c98",
+      "source_url": "https://github.com/martintommerstigen/GTRCM/blob/RustWorld/README.md",
+      "retrieval": "fetched_via_authorized_connector",
+      "coverage": "selected file; no full branch-history claim"
+    },
+    {
+      "repository": "martintommerstigen/GTRCM",
+      "ref": "RustWorld",
+      "path": "OVERSIKT.md",
+      "blob_sha": "0d94b8e13ccd3baefa6b492597bd28f436d464a4",
+      "source_url": "https://github.com/martintommerstigen/GTRCM/blob/RustWorld/OVERSIKT.md",
+      "retrieval": "fetched_via_authorized_connector",
+      "coverage": "selected file; no full branch-history claim"
+    },
+    {
+      "repository": "martintommerstigen/GTRCM",
+      "ref": "RustWorld",
+      "path": "manifest.json",
+      "blob_sha": "904eb042f176ce20f5e58133703032ed28af44ab",
+      "source_url": "https://github.com/martintommerstigen/GTRCM/blob/RustWorld/manifest.json",
+      "retrieval": "fetched_via_authorized_connector",
+      "coverage": "selected file; no full branch-history claim"
+    },
+    {
+      "repository": "martintommerstigen/GTRCM",
+      "ref": "research/rolf-operative-memory-rustworld-2026-11-10",
+      "path": "research/rolf/2026-11-10_OPERATIVE_MEMORY_OBSERVATION_RUSTWORLD.md",
+      "blob_sha": "401799e7ee4f614dbbe552a06f29e6189a005309",
+      "source_url": "https://github.com/martintommerstigen/GTRCM/blob/research/rolf-operative-memory-rustworld-2026-11-10/research/rolf/2026-11-10_OPERATIVE_MEMORY_OBSERVATION_RUSTWORLD.md",
+      "retrieval": "fetched_via_authorized_connector",
+      "coverage": "selected file; no full branch-history claim"
+    },
+    {
+      "repository": "martintommerstigen/GTRCM",
+      "ref": "research/rolf-gaia-memory-continuity-2026-11-10",
+      "path": "research/rolf/2026-11-10_GAIA_MEMORY_SELF_ACCESS.md",
+      "blob_sha": "0f6df0bed139583e561832c0a8be0b8a3ed25fe2",
+      "source_url": "https://github.com/martintommerstigen/GTRCM/blob/research/rolf-gaia-memory-continuity-2026-11-10/research/rolf/2026-11-10_GAIA_MEMORY_SELF_ACCESS.md",
+      "retrieval": "fetched_via_authorized_connector",
+      "coverage": "selected file; no full branch-history claim"
+    },
+    {
+      "repository": "martintommerstigen/Baton",
+      "ref": "main",
+      "path": "README.md",
+      "blob_sha": "4bbe60ed42ec5e36fb1be85a69e03839a5a9f13c",
+      "source_url": "https://github.com/martintommerstigen/Baton/blob/main/README.md",
+      "retrieval": "fetched_via_authorized_connector",
+      "coverage": "selected file; no full branch-history claim"
+    },
+    {
+      "repository": "martintommerstigen/Baton",
+      "ref": "feature/evening-local-terminal-2026-11-10",
+      "path": "run_baton_direct.sh",
+      "blob_sha": "fefa2042620136b4d896f9cd268aadf77588f4fa",
+      "source_url": "https://github.com/martintommerstigen/Baton/blob/feature/evening-local-terminal-2026-11-10/run_baton_direct.sh",
+      "retrieval": "fetched_via_authorized_connector",
+      "coverage": "selected file; no full branch-history claim"
+    },
+    {
+      "repository": "martintommerstigen/Baton",
+      "ref": "planning/cross-project-map-2026-11-10",
+      "path": "PROJECT_MAP.md",
+      "blob_sha": "212b3f296cef6cb87ba4f916498b6f3b5fa56f78",
+      "source_url": "https://github.com/martintommerstigen/Baton/blob/planning/cross-project-map-2026-11-10/PROJECT_MAP.md",
+      "retrieval": "fetched_via_authorized_connector",
+      "coverage": "selected file; no full branch-history claim"
+    },
+    {
+      "repository": "martintommerstigen/Baton",
+      "ref": "planning/cross-project-map-2026-11-10",
+      "path": "project-map/tasks.json",
+      "blob_sha": "b8a409a4f9d131835b9b2024cf2396e405ce441a",
+      "source_url": "https://github.com/martintommerstigen/Baton/blob/planning/cross-project-map-2026-11-10/project-map/tasks.json",
+      "retrieval": "fetched_via_authorized_connector",
+      "coverage": "selected file; no full branch-history claim"
+    }
+  ],
+  "navigation_quality_controls": {
+    "repo_owner_listing_count": 2,
+    "repo_owner_listing_second_page_empty": true,
+    "exact_path_negative_controls": [
+      {
+        "wrong": "martintommerstigen/RustWorld (repository)",
+        "wrong_result": "404",
+        "right": "martintommerstigen/GTRCM:RustWorld/README.md",
+        "right_result": "FOUND"
+      },
+      {
+        "wrong": "martintommerstigen/Baton:main/run_baton_direct.sh",
+        "wrong_result": "404",
+        "right": "martintommerstigen/Baton:feature/evening-local-terminal-2026-11-10/run_baton_direct.sh",
+        "right_result": "FOUND"
+      },
+      {
+        "wrong": "martintommerstigen/GTRCM:main/research/eik/2026-11-03_GTRCM_SB_BOOTSTRAP.md",
+        "wrong_result": "404",
+        "right": "martintommerstigen/GTRCM:research/eik-self-location-2026-11-03/research/eik/2026-11-03_GTRCM_SB_BOOTSTRAP.md",
+        "right_result": "FOUND"
+      }
+    ],
+    "negative_scope": "Exact lookup path only, not global non-existence"
+  }
 }
