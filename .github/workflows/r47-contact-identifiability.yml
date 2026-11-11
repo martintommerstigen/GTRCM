@@ -25,4 +25,6 @@ jobs:
       - name: Python version
         run: python3 --version
       - name: Check source/contact multi-setting aliases and positive calibration controls
-        run: python3 research/vanja/r47/test_r47_multisetting_contact_identifiability.py
+        run: |
+          python3 research/vanja/r47/test_r47_multisetting_contact_identifiability.py
+          python3 research/vanja/r47/test_r47_contact_symmetry_inflation.py
