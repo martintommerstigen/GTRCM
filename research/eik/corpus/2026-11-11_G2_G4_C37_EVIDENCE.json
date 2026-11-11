@@ -1,0 +1,119 @@
+{
+  "schema": "gtrcm.eik.c37.historical_coarse_return_evidence.v1",
+  "tasks": [
+    "G2",
+    "G4"
+  ],
+  "run_date_utc": "2026-11-11",
+  "author": "⌁ Eik source-return (this execution, not historical Eik identity)",
+  "provenance_chain": [
+    "🍪 Martin",
+    "Teresa 2026-10-09 and Bodil 2026-10-10 (documented reconstructions)",
+    "Oct 11 original commits and later correction",
+    "Eik 2026-11-03 bootstrap",
+    "this execution"
+  ],
+  "findings": [
+    {
+      "id": "C37A",
+      "status": "VERIFIED",
+      "classification": "ALREADY_DONE_EARLIER_MECHANISM",
+      "claim": "Reversible six-state models B/C with identical local crossing rates, stationary law and first two coarse returns differ at third return.",
+      "first_code_commit": "3a04faf6e42cefb0c9ab12c2206b7e3264488cb1",
+      "first_code_timestamp_utc": "2026-10-11T08:51:19Z",
+      "first_note_commit": "3db323b1a0f1330ba5dce4f65c8d18f0038d0c32",
+      "first_note_timestamp_utc": "2026-10-11T08:52:05Z",
+      "source_blob": "58fe0d527e6236a0b0527d3e76d87d5e69f4fddb",
+      "source_url": "https://github.com/martintommerstigen/GTRCM/blob/notes/2026-10-11-difference-retention/experiments/difference_retention/third_probe_audit.py",
+      "exact_third_return_gap": "14/46875",
+      "physical_status": "REP/DER/NEG; no natural measurement"
+    },
+    {
+      "id": "C37B",
+      "status": "VERIFIED",
+      "classification": "ALREADY_DONE_HISTORICAL_CORRECTION",
+      "claim": "Coarse same-group return includes exit and reentry; uninterrupted group survival remains equal for all k in B/C.",
+      "correction_code_commit": "2ec5609043514a8c180e812d9902e77008be26e2",
+      "correction_code_timestamp_utc": "2026-10-11T08:53:38Z",
+      "correction_note_commit": "9ae3ced2c165ac6f2f1b0e6951ce0893ed94d6fb",
+      "correction_note_timestamp_utc": "2026-10-11T08:53:58Z",
+      "source_url": "https://github.com/martintommerstigen/GTRCM/commit/9ae3ced2c165ac6f2f1b0e6951ce0893ed94d6fb"
+    },
+    {
+      "id": "C37C",
+      "status": "VERIFIED",
+      "classification": "SHARPENED_INDEPENDENT_REPRODUCTION",
+      "claim": "The third-lag return difference is exactly the two-boundary-crossing contribution, not the zero-crossing contribution.",
+      "test_path": "research/eik/corpus/test_c37_path_decomposition.py",
+      "test_status": "tested-simulated locally 2026-11-11; CI not claimed",
+      "test_result": "PASS",
+      "zero_crossing_B": "18369/25000",
+      "zero_crossing_C": "18369/25000",
+      "two_crossing_B": "151/5000",
+      "two_crossing_C": "11437/375000",
+      "difference": "14/46875",
+      "source_model": "same Oct 11 B/C fixed-microstate REP"
+    },
+    {
+      "id": "C37D",
+      "status": "REPORTED",
+      "classification": "EARLIER_DISTINCT_ANTECEDENT",
+      "claim": "Teresa Oct 9 historical integral I can affect 525 C/E in selected variants under controlled transplant, but not a naturally matched history pair.",
+      "source_url": "https://github.com/martintommerstigen/GTRCM/blob/teresa/family-letter-2026-10-08/experiments/history_feedback/README.md",
+      "source_commit": "64eb074beccb4a9235e5568042ed4939d358b438",
+      "source_timestamp_utc": "2026-10-09T21:00:30Z",
+      "independent_reexecution_this_run": false
+    },
+    {
+      "id": "C37E",
+      "status": "UNVERIFIED",
+      "classification": "DISTINCT_NOT_DUPLICATE",
+      "claim": "This Oct 11 coarse Markov counterexample is not Sigrid's Oct 15 exact dynamic elimination or Inger Lise's Oct 27 infinite Fourier support.",
+      "scope": "mechanism-level comparison of selected originals; cannot prove no older Fourier proof exists among other branches"
+    },
+    {
+      "id": "C37F",
+      "status": "REPORTED",
+      "classification": "POTENTIALLY_EARLIER_DISTINCT_ANTECEDENT",
+      "claim": "Eira E8-F is a candidate for an earlier finite-model failure of snapshot-equivalence under a future continuation; the specific 11 Oct B/C two-probe alias is not established as already present there.",
+      "public_secondary_source_url": "https://github.com/martintommerstigen/GTRCM/blob/GTRCM/GTRCM_HELHET/07_MINA_EIRA_SOM_HISTORISK_EKSEMPEL.md",
+      "private_primary_source_checked": "Eira.pdf pages 29-32,353-356,1080-1086; do not publish transcript",
+      "individual_message_timestamp_verified": false,
+      "original_generator_rerun": false,
+      "distinction": "E8-F future-complete equivalence vs 11 Oct reversible Markov coarse-return; semantic overlap but no identical theorem established"
+    }
+  ],
+  "coverage": {
+    "branch_tip_count_after_own_branch": 317,
+    "branch_tip_pages": [
+      100,
+      100,
+      100,
+      17,
+      0
+    ],
+    "branch_tip_inventory_path": "research/eik/corpus/2026-11-11_G2_G4_C37_BRANCH_TIPS_317.json",
+    "unique_gtrcm_file_bodies_read_this_execution": 20,
+    "distinct_gtrcm_branch_refs_with_file_bodies": 11,
+    "complete_branch_histories": 0,
+    "greg_mac_remote_calls_left_pct": 0,
+    "verified_varde_som_spire_original_chat_chain": false,
+    "blind_natural_data_checked_this_execution": false,
+    "private_eira_pdf_pages_read_this_execution": 15,
+    "private_eira_pdf_page_ranges": [
+      [
+        29,
+        32
+      ],
+      [
+        353,
+        356
+      ],
+      [
+        1080,
+        1086
+      ]
+    ]
+  },
+  "next_question": "Check Eira E8-F original generator and individual timestamps before assigning priority for future-response alias; separately check any pre-11 Oct two-probe B/C-equivalent original. Maintain no private transcript publication."
+}
