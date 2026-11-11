@@ -488,5 +488,74 @@ class RealCoreGuiSmoke(unittest.TestCase):
             finally:
                 ui.close()
 
+    def test_real_core_interleaved_second_writer_t_cannot_be_attributed_to_ui(self):
+        """One GUI T plus another writer's T is not one GUI-owned event."""
+        from app import Observatory
+
+        binary = Path(os.environ["RUSTWORLD_BIN"])
+        with tempfile.TemporaryDirectory(dir=str(Path.home())) as root:
+            world = Path(root) / "interleaved-t-g3"
+            bridge = CoreBridge(binary, world)
+            other = CoreBridge(binary, world)
+            bridge.initialize()
+            before = bridge.snapshot()
+            ui = Observatory(bridge)
+            ui.withdraw()
+            actual_step = bridge.step
+
+            def interleaved_step(count):
+                actual_step(count)
+                other.step(1)
+
+            try:
+                with patch.object(bridge, "step", side_effect=interleaved_step):
+                    ui.start()
+                after = bridge.snapshot()
+                self.assertEqual(after["event_count"], before["event_count"] + 2)
+                self.assertEqual(after["local_cycles"], before["local_cycles"] + 2)
+                self.assertFalse(ui.auto)
+                self.assertIsNone(ui.timer)
+                self.assertIsNone(ui.last_snapshot)
+                self.assertIn("foreldet", ui.status.get())
+                self.assertIn("PASS", bridge.verify())
+            finally:
+                ui.close()
+
+    def test_real_core_interleaved_second_writer_k_cannot_be_attributed_to_ui(self):
+        """One GUI K plus another writer's T must not be a verified single K."""
+        from app import Observatory
+
+        binary = Path(os.environ["RUSTWORLD_BIN"])
+        with tempfile.TemporaryDirectory(dir=str(Path.home())) as root:
+            world = Path(root) / "interleaved-k-g3"
+            bridge = CoreBridge(binary, world)
+            other = CoreBridge(binary, world)
+            bridge.initialize()
+            before = bridge.snapshot()
+            ui = Observatory(bridge)
+            ui.withdraw()
+            actual_probe = bridge.probe
+
+            def interleaved_probe(target, strength):
+                actual_probe(target, strength)
+                other.step(1)
+
+            try:
+                selected = ui.nodes.get_children()[0]
+                ui.nodes.selection_set(selected)
+                with patch("app.messagebox.askyesno", return_value=True):
+                    with patch.object(bridge, "probe", side_effect=interleaved_probe):
+                        ui.probe()
+                after = bridge.snapshot()
+                self.assertEqual(after["event_count"], before["event_count"] + 2)
+                self.assertEqual(after["probes"], before["probes"] + 1)
+                self.assertFalse(ui.auto)
+                self.assertIsNone(ui.timer)
+                self.assertIsNone(ui.last_snapshot)
+                self.assertIn("foreldet", ui.status.get())
+                self.assertIn("PASS", bridge.verify())
+            finally:
+                ui.close()
+
 if __name__ == "__main__":
     unittest.main()
