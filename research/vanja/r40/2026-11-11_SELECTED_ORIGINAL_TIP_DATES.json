@@ -1,0 +1,68 @@
+{
+  "captured_utc": "2026-11-11T08:33:14.816Z",
+  "source": "GitHub git/commits tip SHA + directly fetched original file blobs",
+  "selected_count": 7,
+  "notes": [
+    "These are seven selected original branch refs, NOT all 305 branch tip dates.",
+    "A branch tip date is not necessarily the date of the earliest historical claim.",
+    "No complete branch history read."
+  ],
+  "selected": [
+    {
+      "name": "bodil/microfluctuations-vacuum-regimes-2026-10-11",
+      "tip_sha": "cee223cf0a1ce479ea171309ac3c00e13ba7d3af",
+      "tip_committer_date_utc": "2026-10-11T13:32:33Z",
+      "original_file_path": "notes/ontology/2026-10-11_microfluctuations_mass_vacuum_play.md",
+      "original_blob_sha": "24659a74b3d2fdc5c77602ce25196ef97a0edf55",
+      "original_file_read": true
+    },
+    {
+      "name": "kaja/klokkelokker-malehistorie-2026-10-17",
+      "tip_sha": "173e2de57a17bdd0d32f761536afe335211b07b0",
+      "tip_committer_date_utc": "2026-10-17T21:43:36Z",
+      "original_file_path": "notes/2026-10-17_kaja_klokkelokker_operativ_historie.md",
+      "original_blob_sha": "d90a44ce773f15278e535afba9ea7e515b4a2f83",
+      "original_file_read": true
+    },
+    {
+      "name": "research/egil-r27-relational-empirical-clock-2026-11-04",
+      "tip_sha": "d59639a42fec3738885b7429877505e9ee7c7538",
+      "tip_committer_date_utc": "2026-11-04T11:18:30Z",
+      "original_file_path": "experiments/egil/egil_r27_real_cold_atom_clock.py",
+      "original_blob_sha": "88e7abe0d6f8edefca8bc7bb3abe197e2febb276",
+      "original_file_read": true
+    },
+    {
+      "name": "research/vanja-r39-shared-image-clock-source-gate-2026-11-11",
+      "tip_sha": "4ae7dd7064397da044fbe83577793d8fe11b407c",
+      "tip_committer_date_utc": "2026-11-11T07:23:17Z",
+      "original_file_path": "research/vanja/2026-11-11_R39_C38_SHARED_IMAGE_CLOCK_PROVENANCE.md",
+      "original_blob_sha": "30f903be181d62ff6d28f05080ccc6607fdd9650",
+      "original_file_read": true
+    },
+    {
+      "name": "sigrid/probe-og-videreforing-2026-10-13",
+      "tip_sha": "40238babac5792548121b6813bf86ce5aa4f4ebd",
+      "tip_committer_date_utc": "2026-10-15T20:45:23Z",
+      "original_file_path": "experiments/quantum_record/GENERALIZATION.md",
+      "original_blob_sha": "f98d4701ae020a2f7719ab4645481393abc391bd",
+      "original_file_read": true
+    },
+    {
+      "name": "truls/full-physics-derivation-audit-2026-10-27",
+      "tip_sha": "237f0f30ccb206969427de62728610fcde07de3d",
+      "tip_committer_date_utc": "2026-10-28T18:57:29Z",
+      "original_file_path": "research/truls/2026-10-28_noe_blir_noe_for_noe_axiom_falsification.md",
+      "original_blob_sha": "f47363e00f17d262d45d8b0d49148479440850b0",
+      "original_file_read": true
+    },
+    {
+      "name": "yrsa/operational-probes-2026-10-29",
+      "tip_sha": "5c92d4e557e6aa3f238cd96604dc49299b018ff0",
+      "tip_committer_date_utc": "2026-10-30T23:14:59Z",
+      "original_file_path": "research/yrsa/ADAPTIVE_PROBES_2026-10-29.md",
+      "original_blob_sha": "92e26987a50bc0d573943e32d3cf7112ecdf3619",
+      "original_file_read": true
+    }
+  ]
+}
