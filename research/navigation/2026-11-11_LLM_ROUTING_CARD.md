@@ -25,6 +25,8 @@ This card is a **routing aid**, not a theory, instruction to deploy software, or
 
 [New LLM routing QA fixture (JSON)](2026-11-11_LLM_ROUTING_QA_FIXTURE.json) provides **nine** source-routing questions with exact repository, branch, file path, snapshot Git blob SHA, evidence gates and three previously checked wrong-route controls. A new LLM can be graded on *source selection and provenance* before attempting research. The fixture was structurally validated **9/9** against the 19 existing anchored source files and branch-name snapshot; four high-value source blobs were freshly re-read and matched. **This is not a blind evaluation of independent LLMs.**
 
+Run the [offline routing validator](check_routing_fixture.py) from the repository checkout with `python3 research/navigation/check_routing_fixture.py`. Run its [six regression tests](test_check_routing_fixture.py) with `cd research/navigation && python3 -m unittest -v test_check_routing_fixture.py`. The validator checks the dated inventory against the fixture, **not** live GitHub state or an independent LLM's performance. Six positive/negative unit tests passed in a local Python copy before committing; the GitHub source was read back separately.
+
 **Fresh branch-name-only check (2026-11-11):** 322 GTRCM + 65 Baton = 387 unique observed names, versus the earlier **321 + 64** SHA-bearing inventory. Newly observed names: `research/vanja-r49-attenuation-contact-gate-2026-11-11` and `fix/baton-mcp-stdio-malformed-params-2026-11-11`. This later check did **not** refresh tip SHAs or read those new branches' contents. Use the inventory as a dated snapshot, not a live claim about all current heads.
 
 ## Five source-routing self-checks
