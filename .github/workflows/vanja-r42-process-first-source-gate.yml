@@ -1,0 +1,21 @@
+name: GTRCM R42 process-first historical source gate
+on:
+  push:
+    branches:
+      - research/vanja-r42-process-first-priority-gate-2026-11-11
+  pull_request:
+    paths:
+      - research/vanja/r42/**
+      - .github/workflows/vanja-r42-process-first-source-gate.yml
+permissions:
+  contents: read
+jobs:
+  historical-originals:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - name: Replay four immutable earlier source programs
+        run: python3 research/vanja/r42/verify_process_first_originals.py
