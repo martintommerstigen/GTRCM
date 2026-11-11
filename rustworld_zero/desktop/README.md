@@ -77,3 +77,18 @@ python3 desktop/install.py --core "$PWD/bin/rustworld_zero"
 Use a trusted, user-owned extraction directory; do not run unknown bundles or install with sudo. The app menu/desktop entry points to the extracted binary and Python files, so **do not move or delete the extracted directory after installation**. There is no background service, port, Core auto-initialization or journal repair. The binary is built on Ubuntu GitHub Actions and may need rebuilding on Greg if its runtime/glibc differs.
 
 **Installer security correction (10 Nov):** This RustWorld-specific installer now pins every destination parent through no-follow directory descriptors, refuses group/other-writable final directories, symlinks, FIFOs, hardlinked or foreign-owned existing files, and preserves unrelated bytes. New files use exclusive no-follow creation and file/directory fsync; failed partial writes are removed. This is adapted in principle from the independently authored [Baton B1/B5 launcher hardening PR #24](https://github.com/martintommerstigen/Baton/pull/24), not claimed as new security theory. It does not protect against a malicious process sharing the same UID or compromised extracted source. The Core binary path and app source must remain accessible after install.
+
+## C26 — conditional Core journal head (11 Nov 2026)
+
+[Draft PR #88](https://github.com/martintommerstigen/GTRCM/pull/88) introduces two G3-only Core commands:
+
+```sh
+rustworld_zero step-if-head WORLD EXPECTED_64_HEX_HEAD
+rustworld_zero probe-if-head WORLD NODE gentle EXPECTED_64_HEX_HEAD
+```
+
+The GUI first verifies the complete existing Core journal and compares a second JSON projection to its cached observation. It then passes the verified journal head into a Core command that checks the head **under the exclusive writer lease**, before appending. A second Core writer between GUI preflight and mutation now makes the command refuse without writing or automatically retrying. This is a narrower consistency guarantee than exclusive access to the whole computer. It does not authenticate the author of an event or prevent a malicious same-UID actor from rewriting source files.
+
+Deterministic real G3 Core/Tk negative tests inject a second writer (a) between preflight and T, (b) between preflight and K, and (c) between automatic ticks. The previous C25 post-commit writer tests remain. See [C26 source gate](../../research/eik/corpus/2026-11-11_G2_G4_C26_CONDITIONAL_HEAD_SOURCE_GATE.md). GitHub Actions must be checked at the **exact final head**; this section does not claim Greg installation or a new physical law.
+
+The commands are deliberately G3-only and leave legacy `step`/`probe` CLI operations intact for historical compatibility. Other Core clients that use legacy commands can still append between GUI actions; the GUI will refuse stale conditional transitions. A trustworthy OS file-opening/lock-inode story and production-scale replay performance remain open.
