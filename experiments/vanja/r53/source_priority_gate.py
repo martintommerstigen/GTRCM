@@ -115,7 +115,7 @@ def verify_content(content: bytes, expected_sha: str, markers: tuple[str, ...]) 
 
 def offline_self_test() -> None:
     assert len(SOURCES) == 9
-    assert len({s[1] for s in SOURCES}) == 6
+    assert len({s[1] for s in SOURCES}) == len(SOURCES)
     dates = [dt.datetime.fromisoformat(s[4]) for s in SOURCES]
     assert dates == sorted(dates), "chronology out of order"
     assert all(d.tzinfo is not None for d in dates)
