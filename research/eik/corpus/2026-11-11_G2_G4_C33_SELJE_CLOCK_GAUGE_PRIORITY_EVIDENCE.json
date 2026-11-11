@@ -49,7 +49,7 @@
     ],
     "complete_branch_histories_read": 0,
     "branch_tip_metadata_only": true,
-    "original_file_bodies_read_in_this_run_at_least": 15,
+    "original_file_bodies_read_in_this_run_at_least": 18,
     "greg_access": "blocked_monthly_remote_quota",
     "mac_access": "not attempted after same service quota refusal",
     "live_physical_measurements": 0,
@@ -150,6 +150,31 @@
         "url": "https://github.com/martintommerstigen/GTRCM/blob/research/knut-r17-rate-scale-no-go-2026-11-06/research/knut/2026-11-06_KNUT_R17_RATE_SCALE_NO_GO_OG_FERDIG_FORM.md"
       },
       "novelty_class": "distinct_later_formulation"
+    },
+    {
+      "id": "C33-E",
+      "status": "REPORTED",
+      "verified_scope": "original GitHub research reports read, not underlying private ChatGPT turns or Greg local traces",
+      "category": "conversation_provenance_not_verified_wake",
+      "claim": "Riss R20 reports 12 actual sent messages and 11 received replies involving Lodd, Vev and Søm; Søm S5 reports a Lodd-Søm capacity correction; Rolf's 9 Nov Spire note reports no verified Spire reply from Baton queue. No Varde-Søm-Spire three-way original chat verification in this run.",
+      "sources": [
+        {
+          "author": "Riss",
+          "blob_sha": "a1c60348577f632cc16793bcb69c1147a5ce13dd",
+          "url": "https://github.com/martintommerstigen/GTRCM/blob/research/riss-r20-multichat-learning-2026-11-07/research/riss/2026-11-07_RISS_R20_FLERE_CHATTER_LAERER_HVERANDRE.md"
+        },
+        {
+          "author": "Søm",
+          "blob_sha": "d0812f47f29659224fe57d067d103caf7bed94c6",
+          "url": "https://github.com/martintommerstigen/GTRCM/blob/research/som-s5-admission-loss-2026-11-08/research/som/s5/ADMISSION_LOSS.md"
+        },
+        {
+          "author": "Rolf",
+          "blob_sha": "2a2b4da59ae08807e81994a1f36a214f4998e9ad",
+          "url": "https://github.com/martintommerstigen/GTRCM/blob/research/rolf-gaia-memory-continuity-2026-11-10/research/2026-11-09_BATON_SPIRE_WAKE_BOUNDARY.md"
+        }
+      ],
+      "next_falsifier": "Reopen original existing-chat source and recipient turn IDs through authorized read-only channel and match exact payload before declaring live wake."
     }
   ],
   "originals_read_selected": [
@@ -227,6 +252,21 @@
       "author": "Vanja",
       "file": "2026-11-10_R19_CAPTURE_UAVHENGIGHET_ER_IKKE_TESTBAR_FRA_TO_SYNLIGE_STROEMMER.md",
       "blob_sha": "db4c122c0f1a065f38b2b323d9dbc053eb1d3fbe"
+    },
+    {
+      "author": "Riss",
+      "file": "2026-11-07_RISS_R20_FLERE_CHATTER_LAERER_HVERANDRE.md",
+      "blob_sha": "a1c60348577f632cc16793bcb69c1147a5ce13dd"
+    },
+    {
+      "author": "Søm",
+      "file": "ADMISSION_LOSS.md",
+      "blob_sha": "d0812f47f29659224fe57d067d103caf7bed94c6"
+    },
+    {
+      "author": "Rolf",
+      "file": "2026-11-09_BATON_SPIRE_WAKE_BOUNDARY.md",
+      "blob_sha": "2a2b4da59ae08807e81994a1f36a214f4998e9ad"
     }
   ],
   "classification": {
