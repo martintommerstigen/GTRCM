@@ -31,6 +31,24 @@ class TestRouting(unittest.TestCase):
         x["tasks"][0]["canonical"]["ref"] = "missing"
         self.assertEqual(check(INV, x)["status"], "FAIL")
 
+    def test_same_path_existing_branch_is_not_same_source(self):
+        # Both refs and paths exist, but their blobs differ. A correct URL
+        # and valid branch name cannot substitute for the original blob.
+        inv = copy.deepcopy(INV)
+        inv["repositories"][0]["branch_count"] = 2
+        inv["repositories"][0]["branches"].append({"name": "other"})
+        inv["selected_source_file_anchors"].append({
+            "repository": A["repository"], "ref": "other",
+            "path": A["path"], "blob_sha": "b" * 40,
+        })
+        task = copy.deepcopy(FIX)
+        task["tasks"][0]["canonical"]["ref"] = "other"
+        task["tasks"][0]["canonical"]["url"] = (
+            "https://github.com/martintommerstigen/GTRCM/blob/other/README.md"
+        )
+        # Keep the original expected SHA, because this is the mistake to catch.
+        self.assertEqual(check(inv, task)["status"], "FAIL")
+
     def test_wrong_sha(self):
         x = copy.deepcopy(FIX)
         x["tasks"][0]["canonical"]["blob_sha_snapshot"] = "b" * 40
