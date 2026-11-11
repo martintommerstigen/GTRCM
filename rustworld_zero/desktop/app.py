@@ -179,6 +179,14 @@ class Observatory(tk.Tk):
         widget.insert("1.0", value)
 
     def step(self):
+        # A step needs a previously readable Core projection. A successful
+        # subprocess return plus a stale JSON response is not verified O.
+        before = self.last_snapshot
+        if before is None or type(before.get("event_count")) is not int:
+            self.stop()
+            self.status.set("NEI: ingen gyldig Core-avlesning før steg")
+            return False
+        before_count = before["event_count"]
         try:
             self.bridge.step(1)
             if not self.refresh():
@@ -186,7 +194,15 @@ class Observatory(tk.Tk):
                 # Do not silently continue making further irreversible steps.
                 self.stop()
                 return False
+            if self.last_snapshot["event_count"] <= before_count:
+                # A valid-looking but old projection cannot authorize a
+                # second Core step after the first one may have committed.
+                self.last_snapshot = None
+                self.stop()
+                self.status.set("NEI: foreldet Core-avlesning etter mulig journalendring")
+                return False
         except BridgeError as exc:
+            self.last_snapshot = None
             self.stop()
             self._error(exc)
             return False
