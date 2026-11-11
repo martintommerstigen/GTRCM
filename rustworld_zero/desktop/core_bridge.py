@@ -86,6 +86,21 @@ class CoreBridge:
             raise BridgeError("Unexpected Core observer protocol")
         if not isinstance(obj.get("nodes"), list) or not isinstance(obj.get("regions"), list):
             raise BridgeError("Malformed Core observer projection")
+        # A matching protocol tag alone is insufficient: the GUI iterates
+        # node dictionaries and region-resource lists after a Core mutation.
+        # Reject incompatible projections as loss of O, not as a successful
+        # readback that can authorize another automatic Core step.
+        if (
+            any(not isinstance(region, str) for region in obj["regions"])
+            or any(
+                not isinstance(node, dict)
+                or not isinstance(node.get("label"), str)
+                or not isinstance(node.get("region"), str)
+                for node in obj["nodes"]
+            )
+            or not isinstance(obj.get("region_resources", []), list)
+        ):
+            raise BridgeError("Malformed Core observer projection fields")
         return obj
 
     def step(self, count: int = 1) -> str:
