@@ -65,6 +65,10 @@ class FakeCore:
             "local_cycles": reported,
         }
 
+    def require_replay_count(self, snapshot):
+        if snapshot["event_count"] != self.steps:
+            raise BridgeError("Observer count disagrees with replayed Core journal")
+
     def step(self, count):
         assert count == 1
         self.steps += 1
