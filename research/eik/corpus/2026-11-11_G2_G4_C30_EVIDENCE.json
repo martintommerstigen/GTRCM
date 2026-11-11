@@ -72,11 +72,12 @@
   "empirical_status": {
     "prospective_gtrcm_specific_nature_prediction": "UNVERIFIED",
     "independent_physical_q_witness": "UNVERIFIED",
-    "native_hugin_renderer": "implemented-unverified (not implemented in C30)",
+    "native_hugin_renderer": "OPEN: not implemented in C30",
     "greg_desktop_installation": "blocked",
     "verified_existing_chat_wake": "UNVERIFIED",
     "global_model_weight_change": "UNVERIFIED",
-    "subjective_experience": "UNVERIFIED"
+    "subjective_experience": "UNVERIFIED",
+    "authenticated_525_adapter": "OPEN: not implemented in C30"
   },
   "next_falsifier": "Consume pinned read-only export in actual native Hugin; test full u128 IDs and deliberate concurrent Core writer; separately calibrate physical q-continuity with shared-upstream negative control."
 }
