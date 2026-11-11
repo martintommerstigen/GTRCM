@@ -1,0 +1,22 @@
+name: Vanja R54 cross-source physical bootstrap integrity
+on:
+  push:
+    branches:
+      - research/vanja-r54-physical-bootstrap-crosssource-gates-2026-11-12
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  source-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          persist-credentials: true
+      - name: Compile exact-source verifier
+        run: python3 -m py_compile experiments/vanja/r54/source_integrity_gate.py
+      - name: Offline integrity and negative controls
+        run: python3 experiments/vanja/r54/source_integrity_gate.py --offline-selftest
+      - name: Verify 17 original immutable Git blobs
+        run: python3 experiments/vanja/r54/source_integrity_gate.py
