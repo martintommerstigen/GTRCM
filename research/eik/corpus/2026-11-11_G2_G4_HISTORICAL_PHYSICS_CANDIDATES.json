@@ -34,7 +34,9 @@
       "https://github.com/martintommerstigen/GTRCM/blob/research/vanja-r32-b203-source-priority-2026-11-11/research/vanja/2026-11-11_R32_B203_KILDEPRIORITET_G3_LAASEPORT.md",
       "https://github.com/martintommerstigen/GTRCM/blob/research/egil-r27-relational-empirical-clock-2026-11-04/research/egil/2026-11-04_EGIL_R21_R25_LOVSELEKSJON_EMPIRI_OG_KVANTEGRAVITASJON.md",
       "https://github.com/martintommerstigen/GTRCM/blob/research/egil-r14-empirisk-selvgrense-2026-11-04/research/egil/2026-11-04_R14A_FORHAANDSREGISTRERT_SELVPROVE.md",
-      "https://github.com/martintommerstigen/GTRCM/blob/research/egil-r14-empirisk-selvgrense-2026-11-04/research/egil/2026-11-04_R14B_FAKTISK_INPUT_OG_NOE_FOR_NOE.md"
+      "https://github.com/martintommerstigen/GTRCM/blob/research/egil-r14-empirisk-selvgrense-2026-11-04/research/egil/2026-11-04_R14B_FAKTISK_INPUT_OG_NOE_FOR_NOE.md",
+      "https://github.com/martintommerstigen/GTRCM/blob/research/egil-r27-relational-empirical-clock-2026-11-04/research/egil/2026-11-04_R15C_EMPIRISK_MAALEVINDU_PREREG.md",
+      "https://github.com/martintommerstigen/GTRCM/blob/research/egil-r27-relational-empirical-clock-2026-11-04/research/egil/2026-11-04_R15C_GREG_EMPIRISK_MAALEVINDU_RESULTAT.md"
     ],
     "greg_live": "blocked: Desktop Commander monthly usage cap",
     "independent_raw_data_runs_this_run": 0,
@@ -96,18 +98,68 @@
       "independent_reproduction": false,
       "gtrcm_specific_physics_prediction": false,
       "falsifier": "Use an independently controlled physical sensor source, placebo, and blinded source switching; compare subsequent decisions."
+    },
+    {
+      "id": "EGIL-R15C-CPU-WINDOW",
+      "status": "REPORTED",
+      "claim_type": "preregistered physical instrument-window observation, NOT GTRCM-specific quantitative law",
+      "source_protocol": "https://github.com/martintommerstigen/GTRCM/blob/research/egil-r27-relational-empirical-clock-2026-11-04/research/egil/2026-11-04_R15C_EMPIRISK_MAALEVINDU_PREREG.md",
+      "protocol_blob_sha": "476d325e4633ef684c21621afb207c4d6696c810",
+      "source_result": "https://github.com/martintommerstigen/GTRCM/blob/research/egil-r27-relational-empirical-clock-2026-11-04/research/egil/2026-11-04_R15C_GREG_EMPIRISK_MAALEVINDU_RESULTAT.md",
+      "result_blob_sha": "cabce9a281c7f4ac638ae1b059f88aa606f9d69a",
+      "source_date": "2026-11-04",
+      "preregistered_windows_seconds": [
+        0.15,
+        0.45,
+        0.15,
+        0.45
+      ],
+      "reported_durations_seconds": [
+        0.150359,
+        0.450373,
+        0.150137,
+        0.450411
+      ],
+      "reported_delta_total": [
+        240,
+        721,
+        241,
+        720
+      ],
+      "reported_delta_idle": [
+        240,
+        720,
+        240,
+        719
+      ],
+      "reported_active_fraction": [
+        0,
+        0.001387,
+        0.004149,
+        0.001389
+      ],
+      "preregistered_raw_start_and_end_counters": true,
+      "raw_start_end_counters_present_in_result": false,
+      "preregistered_iowait_subtraction": true,
+      "delta_iowait_present_in_result": false,
+      "independent_raw_tool_log_read": false,
+      "independent_reproduction": false,
+      "blind_nature_measurement": false,
+      "gtrcm_specific_physics_prediction": false,
+      "scope_correction": "Within the two original GitHub documents directly read, the result gives deltas and fractions, but not the start/end CPU counter values and delta_iowait required by the preregistered protocol. This is a reporting/provenance gap, NOT evidence that the actual measurement did not occur. Check original authorized tool output before claiming a fully auditable raw record.",
+      "falsifier": "Recover timestamped /proc/stat start/end and iowait counters from original tool trace; recompute all four fractions, check timing, source and missingness."
     }
   ],
   "checked_scope_conclusion": {
     "status": "NOT_FOUND_IN_CHECKED_SCOPE",
-    "claim": "No candidate in the three specific directly checked source families satisfies ALL of: quantitative GTRCM-specific prediction fixed before measurement, blind independent physical nature data, independent replication.",
+    "claim": "None of the four specifically checked candidate source families establishes a GTRCM-specific, quantitative, independently blinded nature prediction; R15c has a narrower preregistration-versus-result raw-counter reporting gap.",
     "not_global_absence_proof": true
   },
   "next_unread_priorities": [
     "Eira original generator for B203",
-    "Egil R15c original protocol/results",
     "Vanja AFM/patch-clamp R24c/R25c original documents",
-    "older Selje/Vilde/Yrsa and archived P0/RET/TECM original branches"
+    "older Selje/Vilde/Yrsa and archived P0/RET/TECM original branches",
+    "Egil R15c original authorized terminal/tool output containing /proc/stat start/end and iowait counters"
   ],
   "provenance": "🍪 Martin -> historical Eira/Egil and later source auditors -> dated GitHub or private Library source -> this independent ⌁ run. No identity or weight-continuity claim."
 }
