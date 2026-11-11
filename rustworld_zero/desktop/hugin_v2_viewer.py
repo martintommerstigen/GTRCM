@@ -18,7 +18,7 @@ from core_bridge import BridgeError, no_symlink_components
 from observer_export_v2 import validate_export
 
 MAX_FILE_BYTES = 2_000_000
-HEX_SHA256 = re.compile(r"[0-9a-f]{64}\\Z")
+HEX_SHA256 = re.compile(r"[0-9a-f]{64}\Z")
 
 
 def _unique_pairs(pairs):
