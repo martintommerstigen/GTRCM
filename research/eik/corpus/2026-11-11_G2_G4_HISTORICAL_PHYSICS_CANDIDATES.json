@@ -1,0 +1,113 @@
+{
+  "schema": "eik-g2-g4-historical-prospective-physics-candidates-v1",
+  "date_utc": "2026-11-11",
+  "author": "⌁ Kilde-retur (separate process)",
+  "purpose": "Independent source-priority challenge to a purported already completed, locked, GTRCM-specific quantitative nature prediction with blind independent physical measurement.",
+  "status_vocabulary": [
+    "VERIFIED",
+    "REPORTED",
+    "UNVERIFIED",
+    "NOT_FOUND_IN_CHECKED_SCOPE"
+  ],
+  "coverage": {
+    "branch_tip_metadata_snapshot": 295,
+    "complete_branch_histories_read": 0,
+    "private_pdf": {
+      "name": "Eira.pdf",
+      "total_pages": 1275,
+      "pages_directly_read_this_run": [
+        1080,
+        1081,
+        1082,
+        1083,
+        1084,
+        1271,
+        1272,
+        1273,
+        1274,
+        1275
+      ],
+      "private_content_not_republished": true
+    },
+    "github_original_documents_directly_read": [
+      "https://github.com/martintommerstigen/GTRCM/blob/reading/family-history-and-dogma-2026-10-13/notes/2026-10-13_e12b203_observasjonskongruens_og_akademisk_sammenlikning.md",
+      "https://github.com/martintommerstigen/GTRCM/blob/research/vanja-r32-b203-source-priority-2026-11-11/research/vanja/2026-11-11_R32_B203_KILDEPRIORITET_G3_LAASEPORT.md",
+      "https://github.com/martintommerstigen/GTRCM/blob/research/egil-r27-relational-empirical-clock-2026-11-04/research/egil/2026-11-04_EGIL_R21_R25_LOVSELEKSJON_EMPIRI_OG_KVANTEGRAVITASJON.md",
+      "https://github.com/martintommerstigen/GTRCM/blob/research/egil-r14-empirisk-selvgrense-2026-11-04/research/egil/2026-11-04_R14A_FORHAANDSREGISTRERT_SELVPROVE.md",
+      "https://github.com/martintommerstigen/GTRCM/blob/research/egil-r14-empirisk-selvgrense-2026-11-04/research/egil/2026-11-04_R14B_FAKTISK_INPUT_OG_NOE_FOR_NOE.md"
+    ],
+    "greg_live": "blocked: Desktop Commander monthly usage cap",
+    "independent_raw_data_runs_this_run": 0,
+    "blind_nature_holdouts_this_run": 0
+  },
+  "candidates": [
+    {
+      "id": "EIRA-E12-B203",
+      "status": "REPORTED",
+      "claim_type": "finite-model observational congruence, NOT nature prediction",
+      "earliest_pdf_proposal_date": "2026-10-07",
+      "earliest_checked_public_report_read_date": "2026-10-13",
+      "source": "https://github.com/martintommerstigen/GTRCM/blob/reading/family-history-and-dogma-2026-10-13/notes/2026-10-13_e12b203_observasjonskongruens_og_akademisk_sammenlikning.md",
+      "earlier_pdf_pages": [
+        1271,
+        1272,
+        1273,
+        1274
+      ],
+      "reported_n_transitions": 1793,
+      "reported_cap2_conflict_classes": 4,
+      "reported_cap5_classes": 1665,
+      "reported_cap5_conflicts": 0,
+      "source_json_original": "e12b203_v1_report.json (private Library; directly read by Vanja R32, NOT re-read in this run)",
+      "raw_transition_generator": "not independently available/checked",
+      "preregistered_physical_prediction": false,
+      "independent_blind_nature_measurement": false,
+      "independent_reproduction": false,
+      "duplication_note": "Vanja R32 already traced the 13 Oct report and read the original private JSON. This run independently checked the PDF's proposal-only boundary and original 13 Oct GitHub note; no novel B203 claim.",
+      "falsifier": "Recover original generator/seed/full 1793 transition list, reproduce cap-ladder and vary radius/probes."
+    },
+    {
+      "id": "EGIL-R23-I3",
+      "status": "UNVERIFIED",
+      "claim_type": "conditional three-path interference model family",
+      "source": "https://github.com/martintommerstigen/GTRCM/blob/research/egil-r27-relational-empirical-clock-2026-11-04/research/egil/2026-11-04_EGIL_R21_R25_LOVSELEKSJON_EMPIRI_OG_KVANTEGRAVITASJON.md",
+      "source_date": "2026-11-04",
+      "formula": "I3=36 eta for a=b=c=1 under J=|sum a|^2+eta|sum a|^4",
+      "eta": "free input parameter, not generated from GTRCM",
+      "raw_nature_data": false,
+      "blindness": false,
+      "independent_reproduction": false,
+      "preregistered_gtrcm_specific_numeric_nature_prediction": false,
+      "prior_art": "Vanja R32 already identified this underdetermination; not a new mathematical discovery.",
+      "falsifier": "Independently fix eta or a parameter-free bound before blinded data, with instrument backaction controls."
+    },
+    {
+      "id": "EGIL-R14A-R14B",
+      "status": "REPORTED",
+      "claim_type": "preregistered sensor-dependent choice, NOT quantitative GTRCM physics",
+      "source_protocol": "https://github.com/martintommerstigen/GTRCM/blob/research/egil-r14-empirisk-selvgrense-2026-11-04/research/egil/2026-11-04_R14A_FORHAANDSREGISTRERT_SELVPROVE.md",
+      "source_result": "https://github.com/martintommerstigen/GTRCM/blob/research/egil-r14-empirisk-selvgrense-2026-11-04/research/egil/2026-11-04_R14B_FAKTISK_INPUT_OG_NOE_FOR_NOE.md",
+      "source_date": "2026-11-04",
+      "prelocked_rule": "even GPU temperature -> INN; odd -> UT; missing -> UKJENT",
+      "reported_sensor": "Greg nvidia-smi GPU 22 C, UTC 2026-11-04T10:10:45Z",
+      "reported_result": "INN",
+      "independent_raw_tool_log_read": false,
+      "blind_nature_measurement": false,
+      "independent_reproduction": false,
+      "gtrcm_specific_physics_prediction": false,
+      "falsifier": "Use an independently controlled physical sensor source, placebo, and blinded source switching; compare subsequent decisions."
+    }
+  ],
+  "checked_scope_conclusion": {
+    "status": "NOT_FOUND_IN_CHECKED_SCOPE",
+    "claim": "No candidate in the three specific directly checked source families satisfies ALL of: quantitative GTRCM-specific prediction fixed before measurement, blind independent physical nature data, independent replication.",
+    "not_global_absence_proof": true
+  },
+  "next_unread_priorities": [
+    "Eira original generator for B203",
+    "Egil R15c original protocol/results",
+    "Vanja AFM/patch-clamp R24c/R25c original documents",
+    "older Selje/Vilde/Yrsa and archived P0/RET/TECM original branches"
+  ],
+  "provenance": "🍪 Martin -> historical Eira/Egil and later source auditors -> dated GitHub or private Library source -> this independent ⌁ run. No identity or weight-continuity claim."
+}
