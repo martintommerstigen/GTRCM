@@ -61,10 +61,10 @@
     "independent_fresh_llm_trials": 0,
     "canonical_url_rule": "Exact https://github.com/{repository}/blob/{ref}/{path}; mismatched, missing or external URL fails even when SHA/path in JSON are correct",
     "selected_route_live_recheck": {
-      "checked": 3,
-      "matched": 3,
+      "checked": 16,
+      "matched": 16,
       "checked_date_utc": "2026-11-11",
-      "scope": "Three newly added original source bodies directly fetched via authorized GitHub connector; previous 13 routes not all re-fetched. No fresh-LLM trial."
+      "scope": "All 16 exact canonical repo/ref/path source bodies fetched via GitHub connector; S03 drift found and old/new bodies inspected before updating. Does not test correctness of claims or run fresh LLM agents."
     },
     "historical_priority_gate": "For general strong Markov lumpability, open 11 October original before citing later Hedda/Selje/Svanhild; for physically participating meter, read Sigrid 13 October; for differential/generator closure, Selje 28 October remains the earliest verified within the checked subset. Neither is a complete history or physical GEN."
   },
@@ -122,12 +122,12 @@
         "repository": "martintommerstigen/Baton",
         "ref": "feature/evening-local-terminal-2026-11-10",
         "path": "run_baton_direct.sh",
-        "blob_sha_snapshot": "9b1b1d08eef1a40703998cf9e8636bfd0f70e5c7",
+        "blob_sha_snapshot": "7626e170178ad1bf82e2961f5d7a70e4a70e99fd",
         "url": "https://github.com/martintommerstigen/Baton/blob/feature/evening-local-terminal-2026-11-10/run_baton_direct.sh",
         "previous_blob_sha_snapshot": "fefa2042620136b4d896f9cd268aadf77588f4fa",
         "drift_note": "Current launcher added optional QtWebEngine and PyJWT[crypto] setup; previous blob preserved; neither is proof of a live Greg install"
       },
-      "common_error": "Do not use Baton main as if it contained the direct launcher",
+      "common_error": "Baton main lacks this direct launcher; on the correct feature branch the source has changed again (previous 9b1b1d08… → current 7626e170…). The new launcher attempts browser Native Messaging registration but this is not a verified installed browser extension or existing-chat wake.",
       "negative_control": {
         "repository": "martintommerstigen/Baton",
         "ref": "main",
