@@ -132,5 +132,21 @@ class CoreBridge:
     def verify(self) -> str:
         return self._invoke("verify")
 
+    def require_replay_count(self, snapshot: dict) -> None:
+        """Cross-check O against a separate, fully replayed Core journal read.
+
+        This is same-Core software consistency, NOT independent source
+        attestation. Concurrent writers may cause a safe false rejection.
+        """
+        receipt = self.verify().strip()
+        match = re.fullmatch(
+            r"PASS event_replay=([0-9]+) head=([0-9a-f]{64}) learners=([0-9]+)",
+            receipt,
+        )
+        if match is None:
+            raise BridgeError("Unparseable Core replay receipt; observation unverified")
+        if int(match.group(1)) != snapshot.get("event_count"):
+            raise BridgeError("Observer count disagrees with replayed Core journal")
+
     def show(self) -> str:
         return self._invoke("show")
