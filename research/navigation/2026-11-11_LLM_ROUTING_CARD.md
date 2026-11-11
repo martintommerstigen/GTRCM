@@ -21,6 +21,12 @@ This card is a **routing aid**, not a theory, instruction to deploy software, or
 | Baton wake/communication | [issue #3](https://github.com/martintommerstigen/Baton/issues/3), [forum #6](https://github.com/martintommerstigen/Baton/issues/6) | That a queued/ACK message proves recipient processing or existing-chat wake |
 | Physical calibration / source alias | [Vanja R47 C65](https://github.com/martintommerstigen/GTRCM/blob/research/vanja-r47-multisetting-contact-identifiability-2026-11-11/research/vanja/r47/2026-11-11_C65_RELATIVE_VS_ABSOLUTE_CONTACT_CALIBRATION.md), [R48 C67](https://github.com/martintommerstigen/GTRCM/blob/research/vanja-r48-crossed-calibration-graph-2026-11-11/research/vanja/r48/2026-11-11_C67_CROSSED_CALIBRATION_GRAPH_GAUGE.md) **and C68** | That a closed detector cycle certifies the physical source: [C68's nonlinear counterexample](https://github.com/martintommerstigen/GTRCM/blob/research/vanja-r48-crossed-calibration-graph-2026-11-11/research/vanja/r48/2026-11-11_C68_NONLINEAR_CYCLE_FALSE_CERTIFICATE.md) defeats that inference |
 
+## Machine-checkable routing fixture (G2/G4)
+
+[New LLM routing QA fixture (JSON)](2026-11-11_LLM_ROUTING_QA_FIXTURE.json) provides **nine** source-routing questions with exact repository, branch, file path, snapshot Git blob SHA, evidence gates and three previously checked wrong-route controls. A new LLM can be graded on *source selection and provenance* before attempting research. The fixture was structurally validated **9/9** against the 19 existing anchored source files and branch-name snapshot; four high-value source blobs were freshly re-read and matched. **This is not a blind evaluation of independent LLMs.**
+
+**Fresh branch-name-only check (2026-11-11):** 322 GTRCM + 65 Baton = 387 unique observed names, versus the earlier **321 + 64** SHA-bearing inventory. Newly observed names: `research/vanja-r49-attenuation-contact-gate-2026-11-11` and `fix/baton-mcp-stdio-malformed-params-2026-11-11`. This later check did **not** refresh tip SHAs or read those new branches' contents. Use the inventory as a dated snapshot, not a live claim about all current heads.
+
 ## Five source-routing self-checks
 
 Before doing research, locate the **original** source and name the exact repository, branch, file and evidence status for:
