@@ -1,7 +1,7 @@
 {
   "schema": "gtrcm-r28-evidence-gate-v1",
-  "date_utc": "2026-11-10",
-  "note": "R30 C26-C30: Tuva/Vilde/Truls/Selje source-priority correction and G3 physical selection gate; 15 claims; no new natural-law test.",
+  "date_utc": "2026-11-11",
+  "note": "R33: R32 ZIP metadata correction; C31 CFS R45/R47; C32 historical priority extended to Mina/Teresa 10 Oct and GTRCM 13 Oct before Kaja/Vilde; 17 claims; no new natural physics.",
   "claims": [
     {
       "id": "R28-C16-KAJA-THING",
@@ -267,36 +267,45 @@
       ]
     },
     {
-      "id": "R29-C25-VILDE-ZIP-ARTIFACT-GAP",
-      "kind": "historical-math",
-      "state": "research",
+      "id": "R32-C25-VILDE-ZIP-REPRODUCED",
+      "kind": "simulated-model",
+      "state": "tested-simulated",
       "premises": [
-        "finite graph and binary edge parity",
-        "boundary entropy via GF(2) incidence rank and KL deficit",
-        "historical conversation artifact reported but not byte-retrieved"
+        "Vilde 24 Oct finite chosen graph/bit/edge-rule models",
+        "private Library ZIP was located and executed in isolated container in R32, not mirrored in GitHub",
+        "6 original Python programs and 6 archived CSV/JSON outputs compared byte-for-byte"
       ],
       "sources": [
         {
           "repo": "martintommerstigen/GTRCM",
-          "ref": "vilde/reversibel-geometri-lokalitet-2026-10-24",
-          "path": "notes/2026-10-24_vilde_mikrogenerator_grensekapasitet_og_negativer.md",
-          "blob_sha": "d32a15d84c4e005c2ad976dc22bed0fc7f0302ff",
-          "url": "https://github.com/martintommerstigen/GTRCM/blob/vilde/reversibel-geometri-lokalitet-2026-10-24/notes/2026-10-24_vilde_mikrogenerator_grensekapasitet_og_negativer.md",
-          "read_scope": "original-note-only-zip-not-retrieved"
+          "ref": "research/vanja-r32-b203-source-priority-2026-11-11",
+          "path": "research/vanja/2026-11-11_R32D_VILDE_ORIGINAL_ZIP_REPRODUKSJON.md",
+          "blob_sha": "c722a03d7fce3f3a89bb9fa858dd7c47b132330f",
+          "url": "https://github.com/martintommerstigen/GTRCM/blob/research/vanja-r32-b203-source-priority-2026-11-11/research/vanja/2026-11-11_R32D_VILDE_ORIGINAL_ZIP_REPRODUKSJON.md",
+          "read_scope": "source-gated-r32-reproduction-report-checked-r33; private-zip-not-retrieved-r33"
         },
         {
           "repo": "martintommerstigen/GTRCM",
-          "ref": "vilde/reversibel-geometri-lokalitet-2026-10-24",
+          "ref": "vilde/mikrogenerator-uavhengige-grenseprober-2026-10-24",
+          "path": "notes/2026-10-24_vilde_mikrogenerator_grensekapasitet_og_negativer.md",
+          "blob_sha": "d32a15d84c4e005c2ad976dc22bed0fc7f0302ff",
+          "url": "https://github.com/martintommerstigen/GTRCM/blob/vilde/mikrogenerator-uavhengige-grenseprober-2026-10-24/notes/2026-10-24_vilde_mikrogenerator_grensekapasitet_og_negativer.md",
+          "read_scope": "original-24-oct-note-verified-in-r32"
+        },
+        {
+          "repo": "martintommerstigen/GTRCM",
+          "ref": "vilde/mikrogenerator-uavhengige-grenseprober-2026-10-24",
           "path": "notes/2026-10-24_vilde_mikrobytte_bevaring_diffusjon_entropy_no_go.md",
           "blob_sha": "0f7c5d8648edf81cdabf91ffe2870466ab109880",
-          "url": "https://github.com/martintommerstigen/GTRCM/blob/vilde/reversibel-geometri-lokalitet-2026-10-24/notes/2026-10-24_vilde_mikrobytte_bevaring_diffusjon_entropy_no_go.md",
-          "read_scope": "original-note-only-code-not-retrieved"
+          "url": "https://github.com/martintommerstigen/GTRCM/blob/vilde/mikrogenerator-uavhengige-grenseprober-2026-10-24/notes/2026-10-24_vilde_mikrobytte_bevaring_diffusjon_entropy_no_go.md",
+          "read_scope": "original-24-oct-note-verified-in-r32"
         }
       ],
       "limitations": [
-        "vilde_microgenerator_20261024.zip not found in available Library title search or current container; prior chat path is not current mounted artifact",
-        "same_rule and swap_conservation original code and raw data not independently rerun",
-        "not Einstein horizon entropy or natural physical GEN"
+        "R32 reported 6/6 program exit 0 and 6/6 byte-identical output SHA256; this R33 run read the source-gated report but did not rerun the private ZIP",
+        "private ZIP bytes not uploaded to GitHub and unavailable to this run",
+        "chosen finite graph and event rules; not GEN or natural-physics measurement",
+        "R29's historical 'ZIP missing' status superseded by R32; preserve R29 note as historical"
       ]
     },
     {
@@ -460,6 +469,127 @@
         "fixed average source activity 3 and clock activity 3/4 do not select eta; blank source-first probability 4/(9+10 eta)",
         "physical observer is modeled internally, not an independently measured natural microphysical observer",
         "historical tests author-reported, not rerun R30"
+      ]
+    },
+    {
+      "id": "R33-C31-CFS-REGULARITY-NOT-TIME-SELECTOR",
+      "kind": "historical-math",
+      "state": "research",
+      "premises": [
+        "CFS spin n=1, H=C^3",
+        "two positive-weight atoms with local trace=1 and volume=1",
+        "regular (+,-) rank-two operators, boundedness T<=2"
+      ],
+      "sources": [
+        {
+          "repo": "martintommerstigen/GTRCM",
+          "ref": "analysis/r47-regular-cfs-infimum-2026-11-02",
+          "path": "research/soelve/2026-11-02_R47_REGULARITET_GIR_INFIMUM_UTEN_TIDSRETNING.md",
+          "blob_sha": "f35949e2ca362d1e8e1dda3a9798cfe782854043",
+          "url": "https://github.com/martintommerstigen/GTRCM/blob/analysis/r47-regular-cfs-infimum-2026-11-02/research/soelve/2026-11-02_R47_REGULARITET_GIR_INFIMUM_UTEN_TIDSRETNING.md",
+          "read_scope": "original-content"
+        },
+        {
+          "repo": "martintommerstigen/GTRCM",
+          "ref": "analysis/r47-regular-cfs-infimum-2026-11-02",
+          "path": "experiments/r47_regular_cfs_two_atom_infimum.py",
+          "blob_sha": "8cba7a1c976b516edf2b871fd0bd9cb969f0fbfa",
+          "url": "https://github.com/martintommerstigen/GTRCM/blob/analysis/r47-regular-cfs-infimum-2026-11-02/experiments/r47_regular_cfs_two_atom_infimum.py",
+          "read_scope": "original-code-inspected-not-rerun"
+        },
+        {
+          "repo": "martintommerstigen/GTRCM",
+          "ref": "analysis/r47-regular-cfs-infimum-2026-11-02",
+          "path": "experiments/soelve/soelve_r45_all_two_atom_trace_one_global.py",
+          "blob_sha": "9ff5c769f4a0c7612a37a44ae1fa50010440f456",
+          "url": "https://github.com/martintommerstigen/GTRCM/blob/analysis/r47-regular-cfs-infimum-2026-11-02/experiments/soelve/soelve_r45_all_two_atom_trace_one_global.py",
+          "read_scope": "earlier-original-code-inspected-not-rerun"
+        }
+      ],
+      "limitations": [
+        "Sølve R45/R47 already prove S infimum 1/4 not attained in regular 2-atom sector, and a regular timelike commuting pair has temporal C=0",
+        "not a no-go for full CFS, 3+ atoms, arbitrary trace, or physical clocks",
+        "no new mathematical calculation or model rerun in R33",
+        "does not derive any quantitative natural law",
+        "The general timelike-versus-time-order distinction is explicitly pre-existing CFS theory; R47 supplies only a restricted two-atom regular-sector example, not general mathematical priority"
+      ],
+      "external_prior_art": [
+        {
+          "url": "https://causal-fermion-system.com/theory/physics/causal-structure/",
+          "claim": "CFS official site explicitly distinguishes timelike separation from ordering; timelike or lightlike pair may have C(x,y)=0, including x=y"
+        },
+        {
+          "url": "https://causal-fermion-system.com/theory/math/cones/",
+          "claim": "Official time-direction functional C(x,y)=i tr(yx pi_y pi_x - xy pi_x pi_y)"
+        }
+      ]
+    },
+    {
+      "id": "R33-C32-STATIC-NO-FIRST-REPERTOIRE-BOUNDARY",
+      "kind": "historical-math",
+      "state": "research",
+      "premises": [
+        "Kaja's chosen finite transition and observation protocols",
+        "Vilde's chosen originless order and stochastic model representations",
+        "P0 treated as ontology candidate, not measured physical theorem"
+      ],
+      "sources": [
+        {
+          "repo": "martintommerstigen/GTRCM",
+          "ref": "mina/archaeology-notes-2026-10-07",
+          "path": "reconstruction/GTRCM_2026-10-10_MINA_SAMLET.md",
+          "blob_sha": "27a2652df4b2ab9bc74b61b28092613afbbe2e81",
+          "url": "https://github.com/martintommerstigen/GTRCM/blob/mina/archaeology-notes-2026-10-07/reconstruction/GTRCM_2026-10-10_MINA_SAMLET.md",
+          "read_scope": "original-content"
+        },
+        {
+          "repo": "martintommerstigen/GTRCM",
+          "ref": "teresa/family-letter-2026-10-08",
+          "path": "reconstruction/GTRCM_2026-10-10_H1_KORRIGERING.md",
+          "blob_sha": "6bbdd7eb2b048ab4d1ed13b99944deaf5341e834",
+          "url": "https://github.com/martintommerstigen/GTRCM/blob/teresa/family-letter-2026-10-08/reconstruction/GTRCM_2026-10-10_H1_KORRIGERING.md",
+          "read_scope": "original-content"
+        },
+        {
+          "repo": "martintommerstigen/GTRCM",
+          "ref": "GTRCM",
+          "path": "GTRCM_HELHET/00_GTRCM_SOM_HELHET.md",
+          "blob_sha": "94dd23add8b8bc314504475580d05f0e068b127b",
+          "url": "https://github.com/martintommerstigen/GTRCM/blob/GTRCM/GTRCM_HELHET/00_GTRCM_SOM_HELHET.md",
+          "read_scope": "original-content"
+        },
+        {
+          "repo": "martintommerstigen/GTRCM",
+          "ref": "GTRCM",
+          "path": "GTRCM_HELHET/03_HVORFOR_OVERGANGEN_ER_VANSKELIG.md",
+          "blob_sha": "0a072ab18d78d6c3c85bd757cc8ee7b5c86b6f70",
+          "url": "https://github.com/martintommerstigen/GTRCM/blob/GTRCM/GTRCM_HELHET/03_HVORFOR_OVERGANGEN_ER_VANSKELIG.md",
+          "read_scope": "original-content"
+        },
+        {
+          "repo": "martintommerstigen/GTRCM",
+          "ref": "kaja/statisk-er-operativt-2026-10-18",
+          "path": "research/kaja_statisk/README.md",
+          "blob_sha": "11ffc06b112b81cf5716f3ff64e37846975d5017",
+          "url": "https://github.com/martintommerstigen/GTRCM/blob/kaja/statisk-er-operativt-2026-10-18/research/kaja_statisk/README.md",
+          "read_scope": "original-content"
+        },
+        {
+          "repo": "martintommerstigen/GTRCM",
+          "ref": "vilde/p0-ingen-fundamental-begynnelse-2026-10-25",
+          "path": "research/2026-10-25_vilde_p0_ingen_fundamental_forst_og_lokale_begynnelser.md",
+          "blob_sha": "bd081c546010662729933e26f1a3869740d9c4a6",
+          "url": "https://github.com/martintommerstigen/GTRCM/blob/vilde/p0-ingen-fundamental-begynnelse-2026-10-25/research/2026-10-25_vilde_p0_ingen_fundamental_forst_og_lokale_begynnelser.md",
+          "read_scope": "original-content"
+        }
+      ],
+      "limitations": [
+        "Kaja already showed static response depends on actual available probes and finite horizon; no right to assert invisible churn",
+        "Vilde already showed absence of a first event does not select a dynamical law or imply infinite metric past",
+        "both use explicit mathematical state spaces and cannot derive primitive-free physical selection",
+        "historical claims read, original programs not rerun in R33",
+        "10 Oct Mina/Teresa and 13 Oct GTRCM original reconstructions precede Kaja/Vilde; they are themselves reconstructions, not verified May/June original dialogues",
+        "October 13 already warns that a fixed universal possibility space, first event, or primitive time is an illicit explanatory import"
       ]
     }
   ]
