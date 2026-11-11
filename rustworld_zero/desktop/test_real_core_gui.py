@@ -420,5 +420,73 @@ class RealCoreGuiSmoke(unittest.TestCase):
             finally:
                 ui.close()
 
+    def test_real_core_matching_count_but_forged_t_content_is_not_o(self):
+        """A correct count with fabricated node energy must not authorize auto."""
+        from app import Observatory
+
+        binary = Path(os.environ["RUSTWORLD_BIN"])
+        with tempfile.TemporaryDirectory(dir=str(Path.home())) as root:
+            bridge = CoreBridge(binary, Path(root) / "forged-t-content-g3")
+            bridge.initialize()
+            before = bridge.snapshot()
+            ui = Observatory(bridge)
+            ui.withdraw()
+            actual_snapshot = bridge.snapshot
+
+            def forged_snapshot():
+                obj = actual_snapshot()
+                obj["nodes"][0]["energy"] += 7
+                return obj
+
+            try:
+                with patch.object(bridge, "snapshot", side_effect=forged_snapshot):
+                    ui.start()
+                after = actual_snapshot()
+                self.assertEqual(after["event_count"], before["event_count"] + 1)
+                self.assertFalse(ui.auto)
+                self.assertIsNone(ui.timer)
+                self.assertIsNone(ui.last_snapshot)
+                self.assertIn("disagrees", ui.status.get())
+                self.assertIn("PASS", bridge.verify())
+                self.assertEqual(actual_snapshot(), after)
+            finally:
+                ui.close()
+
+    def test_real_core_matching_count_but_forged_k_content_is_not_o(self):
+        """A real single K with fabricated post-K energy is not verified O."""
+        from app import Observatory
+
+        binary = Path(os.environ["RUSTWORLD_BIN"])
+        with tempfile.TemporaryDirectory(dir=str(Path.home())) as root:
+            bridge = CoreBridge(binary, Path(root) / "forged-k-content-g3")
+            bridge.initialize()
+            before = bridge.snapshot()
+            ui = Observatory(bridge)
+            ui.withdraw()
+            actual_snapshot = bridge.snapshot
+
+            def forged_snapshot():
+                obj = actual_snapshot()
+                obj["nodes"][0]["energy"] += 7
+                return obj
+
+            try:
+                selected = ui.nodes.get_children()[0]
+                ui.nodes.selection_set(selected)
+                with patch("app.messagebox.askyesno", return_value=True):
+                    with patch.object(bridge, "snapshot", side_effect=forged_snapshot):
+                        ui.probe()
+                after = actual_snapshot()
+                self.assertEqual(after["event_count"], before["event_count"] + 1)
+                self.assertEqual(after["probes"], before["probes"] + 1)
+                self.assertFalse(ui.auto)
+                self.assertIsNone(ui.timer)
+                self.assertIsNone(ui.last_snapshot)
+                self.assertIn("disagrees", ui.status.get())
+                self.assertIn("PASS", bridge.verify())
+                self.assertEqual(actual_snapshot(), after)
+            finally:
+                ui.close()
+
 if __name__ == "__main__":
     unittest.main()
