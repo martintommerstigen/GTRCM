@@ -68,6 +68,12 @@ class FakeCore:
     def require_replay_count(self, snapshot):
         if snapshot["event_count"] != self.steps:
             raise BridgeError("Observer count disagrees with replayed Core journal")
+        return f"{self.steps:064x}"
+
+    def step_if_head(self, expected_head):
+        if expected_head != f"{self.steps:064x}":
+            raise BridgeError("stale expected journal head; no event appended")
+        self.step(1)
 
     def step(self, count):
         assert count == 1
