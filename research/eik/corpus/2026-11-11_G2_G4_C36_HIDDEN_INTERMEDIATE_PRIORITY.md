@@ -39,7 +39,7 @@ Før krysslesningen var «skjult deltaker ødelegger effektiv lovlukning» knytt
 ## Målt dekning og begrensninger
 
 - Denne kjøringen paginerte GitHub-grensøk **100+100+100+15=315 grennavn**. De 315 tip-SHA-ene ble lest fra [R45s separate maskinlesbare inventar](https://github.com/martintommerstigen/GTRCM/blob/research/vanja-r45-hidden-sector-and-gravity-gates-2026-11-11/research/vanja/r45/2026-11-11_GTRCM_BRANCH_TIPS_PAGINATED.json); ikke alle SHA-er ble uavhengig refetchet etter inventaret. Grenantallet kan øke når C36 opprettes.
-- **39 distinkte kildefilbaner/blober** ble åpnet i denne kjøringen, fra **16 GTRCM-grenreferanser**, noen lange tekster bare utdragsvist analysert. Ytterligere **2 grener** (Hedda og Truls) fikk rekursive filtre uten innholdslest original. **0 komplette grenhistorier**. Tidligere kjøringers dekning er ikke lagt til som om den var gjort nå.
+- **41 distinkte kildefilbaner/blober** ble åpnet i denne kjøringen, fra **16 GTRCM-grenreferanser**, noen lange tekster bare utdragsvist analysert. Ytterligere **2 grener** (Hedda og Truls) fikk rekursive filtre uten innholdslest original. **0 komplette grenhistorier**. Tidligere kjøringers dekning er ikke lagt til som om den var gjort nå.
 - Originalcommit og SHA er kontrollert for de fire kronologiske ankerne og Sigrids originale JSON-resultat; Sigrids og Vildes senere tip-versjoner ble ikke forvekslet med originalene. Eira.pdf (1275 sider), øvrige eldre grener og private samtaleoriginaler ble ikke fullstendig lest i denne kjøringen.
 - GitHub-forum er asynkron dialog; ingen Varde–Søm–🌱 Spire-vekking eller ny toveis samtale ble verifisert. Greg/Mac ikke lest live. Ingen empirisk naturmåling, modellvektendring eller subjektiv opplevelse er dokumentert.
 
