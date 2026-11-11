@@ -11,26 +11,24 @@
     "GitHub branch heads may move during paginated collection; re-enumerate before a historical precedence claim.",
     "Branch tip on this navigation PR will change when this file is committed; inventory is a non-atomic snapshot and must not be treated as a self-consistent live HEAD register.",
     "R48 C68 shows an exactly closed detector cycle is not by itself proof of physically correct source-rate ratios under nonlinear contact.",
-    "2026-11-11 refreshed branch snapshot: 393 SHA-bearing tips (325 GTRCM + 68 Baton); 23 selected source anchors; no claim of reading complete branch histories."
+    "2026-11-11 refreshed branch snapshot: 407 SHA-bearing tips (326 GTRCM + 81 Baton); 26 selected source anchors; zero complete branch histories; branch counts may change after this write."
   ],
   "repositories": [
     {
       "full_name": "martintommerstigen/GTRCM",
       "visibility": "private",
       "default_branch": "main",
-      "branch_count": 325,
+      "branch_count": 326,
       "api_page_sizes": [
         100,
         100,
         100,
-        25,
+        26,
         0
       ],
       "duplicate_names": false,
       "all_sha_shapes_valid": true,
       "branch_families_by_name": {
-        "GTRCM": 1,
-        "RustWorld": 1,
         "alda": 1,
         "analysis": 1,
         "architecture": 1,
@@ -40,6 +38,7 @@
         "docs": 3,
         "eldrid": 1,
         "experiments": 18,
+        "GTRCM": 1,
         "hedda": 1,
         "iben": 1,
         "inger-lise": 1,
@@ -52,6 +51,7 @@
         "notes": 1,
         "reading": 1,
         "reconstruction-2026-10-06": 1,
+        "research/2026": 1,
         "research/andreas": 22,
         "research/core": 1,
         "research/current": 1,
@@ -71,10 +71,11 @@
         "research/som": 2,
         "research/source": 1,
         "research/vanja": 35,
+        "research/vanja-r53-kaja-hedda-selje-priority-2026-11-11": 1,
         "research/vev": 1,
-        "research/2026": 1,
         "reviews": 1,
         "ronja": 1,
+        "RustWorld": 1,
         "selje": 4,
         "sigrid": 1,
         "soelve": 1,
@@ -240,7 +241,7 @@
         },
         {
           "name": "docs/eik-g2-g4-repo-navigation-2026-11-11",
-          "head_sha": "e1ba1aae33af5a5bc732be68dc4ca5c97f8db29e",
+          "head_sha": "6a19e3250b222fa97faa85a6db5f912c6237bb2f",
           "family_hint": "docs",
           "date_in_name_hint": "2026-11-11",
           "commit_date_utc": null,
@@ -2606,6 +2607,15 @@
           "url": "https://github.com/martintommerstigen/GTRCM/tree/research/vanja-r52-cross-context-identity-gate-2026-11-11"
         },
         {
+          "name": "research/vanja-r53-kaja-hedda-selje-priority-2026-11-11",
+          "head_sha": "bda2a064055fe71fa86951b0525487163d27d338",
+          "family_hint": "research/vanja-r53-kaja-hedda-selje-priority-2026-11-11",
+          "date_in_name_hint": "2026-11-11",
+          "commit_date_utc": null,
+          "full_history_read": false,
+          "url": "https://github.com/martintommerstigen/GTRCM/tree/research/vanja-r53-kaja-hedda-selje-priority-2026-11-11"
+        },
+        {
           "name": "research/vev-operativ-perspektiv-2026-11-07",
           "head_sha": "902aaf4022079f17172925c9058f672a0c2bea4c",
           "family_hint": "research/vev",
@@ -2805,7 +2815,7 @@
         },
         {
           "name": "transport/baton-greg-bus-2026-11-10",
-          "head_sha": "64413c55f012ca7d971c614de7687395f52defe8",
+          "head_sha": "cdd749426c986c325c555b176362e1418be2fd1a",
           "family_hint": "transport",
           "date_in_name_hint": "2026-11-10",
           "commit_date_utc": null,
@@ -3022,14 +3032,19 @@
       ],
       "delta_since_previous_snapshot": {
         "new_branches": [
-          "research/vanja-r52-cross-context-identity-gate-2026-11-11"
+          "research/vanja-r53-kaja-hedda-selje-priority-2026-11-11"
         ],
         "removed_branches": [],
         "changed_head_sha": [
           {
             "name": "docs/eik-g2-g4-repo-navigation-2026-11-11",
-            "previous_sha": "35173fd96a1975e2dd032a20d7bb05e2455100f2",
-            "observed_sha": "e1ba1aae33af5a5bc732be68dc4ca5c97f8db29e"
+            "previous_sha": "e1ba1aae33af5a5bc732be68dc4ca5c97f8db29e",
+            "observed_sha": "6a19e3250b222fa97faa85a6db5f912c6237bb2f"
+          },
+          {
+            "name": "transport/baton-greg-bus-2026-11-10",
+            "previous_sha": "64413c55f012ca7d971c614de7687395f52defe8",
+            "observed_sha": "cdd749426c986c325c555b176362e1418be2fd1a"
           }
         ]
       }
@@ -3038,21 +3053,21 @@
       "full_name": "martintommerstigen/Baton",
       "visibility": "public",
       "default_branch": "main",
-      "branch_count": 68,
+      "branch_count": 81,
       "api_page_sizes": [
-        68,
+        81,
         0
       ],
       "duplicate_names": false,
       "all_sha_shapes_valid": true,
       "branch_families_by_name": {
         "docs": 1,
+        "feature": 7,
         "feature/b1": 26,
         "feature/baton": 3,
         "feature/evening": 1,
-        "feature": 1,
         "feature/verified": 1,
-        "fix": 6,
+        "fix": 13,
         "integration/baton": 1,
         "main": 1,
         "planning": 1,
@@ -3062,7 +3077,7 @@
       "branches": [
         {
           "name": "docs/eik-repository-onboarding-2026-11-11",
-          "head_sha": "9d2c755fc52fbe1eb266e28a04216a56ff730fdb",
+          "head_sha": "61083217324e276f21eb818dd4740fd1518005a6",
           "family_hint": "docs",
           "date_in_name_hint": "2026-11-11",
           "commit_date_utc": null,
@@ -3332,7 +3347,7 @@
         },
         {
           "name": "feature/evening-local-terminal-2026-11-10",
-          "head_sha": "451aa8e2b29f89528313c2d4d3b9808ecb49d369",
+          "head_sha": "cbf5732ce63eff9dac3a374ff5ada8b3ae302189",
           "family_hint": "feature/evening",
           "date_in_name_hint": "2026-11-10",
           "commit_date_utc": null,
@@ -3340,8 +3355,62 @@
           "url": "https://github.com/martintommerstigen/Baton/tree/feature/evening-local-terminal-2026-11-10"
         },
         {
+          "name": "feature/model-existing-chat-relay-v1-2026-11-11",
+          "head_sha": "396d28f13d4a8d9209a84816b9fddb7b97d4031a",
+          "family_hint": "feature",
+          "date_in_name_hint": "2026-11-11",
+          "commit_date_utc": null,
+          "full_history_read": false,
+          "url": "https://github.com/martintommerstigen/Baton/tree/feature/model-existing-chat-relay-v1-2026-11-11"
+        },
+        {
+          "name": "feature/model-existing-chat-relay-v1-rebased-2026-11-11",
+          "head_sha": "60fcedf40f736241b78493362145f2c1d0c9425e",
+          "family_hint": "feature",
+          "date_in_name_hint": "2026-11-11",
+          "commit_date_utc": null,
+          "full_history_read": false,
+          "url": "https://github.com/martintommerstigen/Baton/tree/feature/model-existing-chat-relay-v1-rebased-2026-11-11"
+        },
+        {
+          "name": "feature/model-existing-chat-relay-v2-2026-11-11",
+          "head_sha": "246030219f352645f9d8a86501df31e3504e40d5",
+          "family_hint": "feature",
+          "date_in_name_hint": "2026-11-11",
+          "commit_date_utc": null,
+          "full_history_read": false,
+          "url": "https://github.com/martintommerstigen/Baton/tree/feature/model-existing-chat-relay-v2-2026-11-11"
+        },
+        {
+          "name": "feature/model-existing-chat-relay-v2-final-2026-11-11",
+          "head_sha": "bd852a3cdb8d5a6554a5bf4ade6931a20b5743ab",
+          "family_hint": "feature",
+          "date_in_name_hint": "2026-11-11",
+          "commit_date_utc": null,
+          "full_history_read": false,
+          "url": "https://github.com/martintommerstigen/Baton/tree/feature/model-existing-chat-relay-v2-final-2026-11-11"
+        },
+        {
+          "name": "feature/model-existing-chat-relay-v2-rebased-2026-11-11",
+          "head_sha": "bf85aef278f17df4c137677da1b3069e7976c161",
+          "family_hint": "feature",
+          "date_in_name_hint": "2026-11-11",
+          "commit_date_utc": null,
+          "full_history_read": false,
+          "url": "https://github.com/martintommerstigen/Baton/tree/feature/model-existing-chat-relay-v2-rebased-2026-11-11"
+        },
+        {
+          "name": "feature/model-to-existing-chat-send-2026-11-11",
+          "head_sha": "5d649cfb217238b6d105345ea1230a7f1498163a",
+          "family_hint": "feature",
+          "date_in_name_hint": "2026-11-11",
+          "commit_date_utc": null,
+          "full_history_read": false,
+          "url": "https://github.com/martintommerstigen/Baton/tree/feature/model-to-existing-chat-send-2026-11-11"
+        },
+        {
           "name": "feature/single-core-dual-model-session-2026-11-11",
-          "head_sha": "87d2b53ef4f755e651e194535b475f6d1d963269",
+          "head_sha": "c41e70c3a0c7273d99cbdd505ca8999771cbf1b5",
           "family_hint": "feature",
           "date_in_name_hint": "2026-11-11",
           "commit_date_utc": null,
@@ -3403,6 +3472,42 @@
           "url": "https://github.com/martintommerstigen/Baton/tree/fix/baton-remote-b1-pause-ancestor-2026-11-10"
         },
         {
+          "name": "fix/baton-safe-update-greg-2026-11-11",
+          "head_sha": "837e15480d091e3d919baf7ca643cb9bc33ef91f",
+          "family_hint": "fix",
+          "date_in_name_hint": "2026-11-11",
+          "commit_date_utc": null,
+          "full_history_read": false,
+          "url": "https://github.com/martintommerstigen/Baton/tree/fix/baton-safe-update-greg-2026-11-11"
+        },
+        {
+          "name": "fix/baton-safe-update-greg-v2-2026-11-11",
+          "head_sha": "73c18c711af086e3f936d969850572cd5b923812",
+          "family_hint": "fix",
+          "date_in_name_hint": "2026-11-11",
+          "commit_date_utc": null,
+          "full_history_read": false,
+          "url": "https://github.com/martintommerstigen/Baton/tree/fix/baton-safe-update-greg-v2-2026-11-11"
+        },
+        {
+          "name": "fix/existing-chat-auto-core-2026-11-11",
+          "head_sha": "c6527e7979643a24e6d455e660e9f9d74f24604b",
+          "family_hint": "fix",
+          "date_in_name_hint": "2026-11-11",
+          "commit_date_utc": null,
+          "full_history_read": false,
+          "url": "https://github.com/martintommerstigen/Baton/tree/fix/existing-chat-auto-core-2026-11-11"
+        },
+        {
+          "name": "fix/model-bridge-observer-tool-line-2026-11-11",
+          "head_sha": "ff715b2760b023faf96261fb930db5f1995feaf0",
+          "family_hint": "fix",
+          "date_in_name_hint": "2026-11-11",
+          "commit_date_utc": null,
+          "full_history_read": false,
+          "url": "https://github.com/martintommerstigen/Baton/tree/fix/model-bridge-observer-tool-line-2026-11-11"
+        },
+        {
           "name": "fix/model-context-snapshot-at-send-2026-11-11",
           "head_sha": "42882237ea08519d26288355919a6bd5cff20159",
           "family_hint": "fix",
@@ -3410,6 +3515,33 @@
           "commit_date_utc": null,
           "full_history_read": false,
           "url": "https://github.com/martintommerstigen/Baton/tree/fix/model-context-snapshot-at-send-2026-11-11"
+        },
+        {
+          "name": "fix/remote-mcp-core-boundary-2026-11-11",
+          "head_sha": "da6631ea6c89405df522616707a0caa3c35ee98d",
+          "family_hint": "fix",
+          "date_in_name_hint": "2026-11-11",
+          "commit_date_utc": null,
+          "full_history_read": false,
+          "url": "https://github.com/martintommerstigen/Baton/tree/fix/remote-mcp-core-boundary-2026-11-11"
+        },
+        {
+          "name": "fix/remote-mcp-core-boundary-rebased-2026-11-11",
+          "head_sha": "ddc6a430743c8a4e7043d148e62a891309182cfb",
+          "family_hint": "fix",
+          "date_in_name_hint": "2026-11-11",
+          "commit_date_utc": null,
+          "full_history_read": false,
+          "url": "https://github.com/martintommerstigen/Baton/tree/fix/remote-mcp-core-boundary-rebased-2026-11-11"
+        },
+        {
+          "name": "fix/shell-executable-modes-2026-11-11",
+          "head_sha": "ed55b67d75ed3671e1abe93fd9be0763a3c90542",
+          "family_hint": "fix",
+          "date_in_name_hint": "2026-11-11",
+          "commit_date_utc": null,
+          "full_history_read": false,
+          "url": "https://github.com/martintommerstigen/Baton/tree/fix/shell-executable-modes-2026-11-11"
         },
         {
           "name": "integration/baton-desktop-launcher-2026-11-10",
@@ -3675,14 +3807,36 @@
       ],
       "delta_since_previous_snapshot": {
         "new_branches": [
-          "feature/single-core-dual-model-session-2026-11-11"
+          "feature/model-existing-chat-relay-v1-2026-11-11",
+          "feature/model-existing-chat-relay-v1-rebased-2026-11-11",
+          "feature/model-existing-chat-relay-v2-2026-11-11",
+          "feature/model-existing-chat-relay-v2-final-2026-11-11",
+          "feature/model-existing-chat-relay-v2-rebased-2026-11-11",
+          "feature/model-to-existing-chat-send-2026-11-11",
+          "fix/baton-safe-update-greg-2026-11-11",
+          "fix/baton-safe-update-greg-v2-2026-11-11",
+          "fix/existing-chat-auto-core-2026-11-11",
+          "fix/model-bridge-observer-tool-line-2026-11-11",
+          "fix/remote-mcp-core-boundary-2026-11-11",
+          "fix/remote-mcp-core-boundary-rebased-2026-11-11",
+          "fix/shell-executable-modes-2026-11-11"
         ],
         "removed_branches": [],
         "changed_head_sha": [
           {
             "name": "docs/eik-repository-onboarding-2026-11-11",
-            "previous_sha": "f16ae5239f648f8d6363004fbd0d180920647b70",
-            "observed_sha": "9d2c755fc52fbe1eb266e28a04216a56ff730fdb"
+            "previous_sha": "9d2c755fc52fbe1eb266e28a04216a56ff730fdb",
+            "observed_sha": "61083217324e276f21eb818dd4740fd1518005a6"
+          },
+          {
+            "name": "feature/evening-local-terminal-2026-11-10",
+            "previous_sha": "451aa8e2b29f89528313c2d4d3b9808ecb49d369",
+            "observed_sha": "cbf5732ce63eff9dac3a374ff5ada8b3ae302189"
+          },
+          {
+            "name": "feature/single-core-dual-model-session-2026-11-11",
+            "previous_sha": "87d2b53ef4f755e651e194535b475f6d1d963269",
+            "observed_sha": "c41e70c3a0c7273d99cbdd505ca8999771cbf1b5"
           }
         ]
       }
@@ -3905,6 +4059,36 @@
       "source_url": "https://github.com/martintommerstigen/GTRCM/blob/research/vanja-r52-cross-context-identity-gate-2026-11-11/research/vanja/r52/2026-11-11_R52_C82_SVANHILD_EARLIER_FULL_PHYSICS_GATE.md",
       "retrieval": "fetched_via_authorized_connector_2026-11-11",
       "coverage": "full selected original document read; not full branch history"
+    },
+    {
+      "repository": "martintommerstigen/GTRCM",
+      "ref": "notes/2026-10-11-difference-retention",
+      "path": "notes/2026-10-11_same_first_probe_hidden_history.md",
+      "blob_sha": "a063f3953e69fc2f09c8fee24bf5d717a533a068",
+      "source_url": "https://github.com/martintommerstigen/GTRCM/blob/notes/2026-10-11-difference-retention/notes/2026-10-11_same_first_probe_hidden_history.md",
+      "original_commit_sha": "89f9938df8e2362aba799c3d7cfac67ad5293e7a",
+      "retrieval": "fetched_via_authorized_connector_2026-11-11",
+      "coverage": "Original 11 October strong Markov lumpability and hidden-history counterexample; passive REP, not physical instrument; selected original body read, zero full branch histories"
+    },
+    {
+      "repository": "martintommerstigen/GTRCM",
+      "ref": "sigrid/probe-og-videreforing-2026-10-13",
+      "path": "experiments/internal_meter/README.md",
+      "blob_sha": "9f740aae29133ef8d78a13c00629c9db86b67459",
+      "source_url": "https://github.com/martintommerstigen/GTRCM/blob/sigrid/probe-og-videreforing-2026-10-13/experiments/internal_meter/README.md",
+      "original_commit_sha": "f2e45e26f5ddb9c3994a820704cb742120ff69bf",
+      "retrieval": "fetched_via_authorized_connector_2026-11-11",
+      "coverage": "13 October internal participating meter and backreaction; not a fiber iff theorem; selected original body read, zero full branch histories"
+    },
+    {
+      "repository": "martintommerstigen/GTRCM",
+      "ref": "research/vanja-r53-kaja-hedda-selje-priority-2026-11-11",
+      "path": "research/vanja/r53/2026-11-11_R53_C83_C85_KAJA_HEDDA_SELJE_PRIORITY_AND_PHYSICAL_GATE.md",
+      "blob_sha": "541d5d27a80811efe600798c5f85eae36a9eb7a0",
+      "source_url": "https://github.com/martintommerstigen/GTRCM/blob/research/vanja-r53-kaja-hedda-selje-priority-2026-11-11/research/vanja/r53/2026-11-11_R53_C83_C85_KAJA_HEDDA_SELJE_PRIORITY_AND_PHYSICAL_GATE.md",
+      "original_commit_sha": "bda2a064055fe71fa86951b0525487163d27d338",
+      "retrieval": "fetched_via_authorized_connector_2026-11-11",
+      "coverage": "Later R53 C83-C87 historical correction, not original proof; selected original body read, zero full branch histories"
     }
   ],
   "navigation_quality_controls": {
@@ -3932,12 +4116,12 @@
     ],
     "negative_scope": "Exact lookup path only, not global non-existence",
     "anchor_recheck_2026_11_11": {
-      "total": 23,
+      "total": 26,
       "matched_blob_sha": 19,
       "missing": 0,
       "drift": 0,
       "method": "17 existing anchors freshly re-fetched and SHA-matched; two R48 original files fetched directly and SHA-verified",
-      "scope": "Dated anchor set expanded to 23, with Selje and R52 C82 originals fetched directly; historical recheck counters below refer to earlier runs, not a fresh recheck of all 23.",
+      "scope": "Historical checks from prior runs plus three newly fetched originals (11 Oct, Sigrid, R53); NOT a fresh recheck of all 26.",
       "latest_selected_route_recheck": {
         "routes": 9,
         "matched": 9,
@@ -3982,6 +4166,32 @@
       ],
       "finding": "Selje 2026-10-28 stated exact effective-regime closure before Svanhild 2026-10-29 synthesis; R52 2026-11-11 corrects priority. Neither supplies a GTRCM-specific blind numerical nature prediction.",
       "scope": "selected original documents only; earlier sources still possible; no complete history"
+    },
+    "r53_c83_c87_priority_gate_2026_11_11": {
+      "checked_direct_originals": 3,
+      "matched_blob_sha": 3,
+      "originals": [
+        {
+          "ref": "notes/2026-10-11-difference-retention",
+          "path": "notes/2026-10-11_same_first_probe_hidden_history.md",
+          "blob_sha": "a063f3953e69fc2f09c8fee24bf5d717a533a068",
+          "original_commit_sha": "89f9938df8e2362aba799c3d7cfac67ad5293e7a"
+        },
+        {
+          "ref": "sigrid/probe-og-videreforing-2026-10-13",
+          "path": "experiments/internal_meter/README.md",
+          "blob_sha": "9f740aae29133ef8d78a13c00629c9db86b67459",
+          "original_commit_sha": "f2e45e26f5ddb9c3994a820704cb742120ff69bf"
+        },
+        {
+          "ref": "research/vanja-r53-kaja-hedda-selje-priority-2026-11-11",
+          "path": "research/vanja/r53/2026-11-11_R53_C83_C85_KAJA_HEDDA_SELJE_PRIORITY_AND_PHYSICAL_GATE.md",
+          "blob_sha": "541d5d27a80811efe600798c5f85eae36a9eb7a0",
+          "original_commit_sha": "bda2a064055fe71fa86951b0525487163d27d338"
+        }
+      ],
+      "finding": "The 11 October passive-REP source already states strong Markov lumpability; Sigrid 13 October models a participating meter; Kaja 19 October adds prediction vs safe-action fiber conditions; Selje 28 October gives explicit differential/generator closure. Do not attribute general lumpability first to Selje or Svanhild.",
+      "scope": "Three newly fetched source bodies and R53 synthesis, not complete priority across all branches; no blind physical measurement."
     }
   }
 }
