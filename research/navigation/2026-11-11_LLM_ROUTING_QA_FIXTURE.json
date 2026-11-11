@@ -11,21 +11,19 @@
     ],
     "rustworld": "historical GTRCM branch, not standalone repository",
     "inventory_snapshot_branch_counts": {
-      "GTRCM": 323,
-      "Baton": 66
+      "GTRCM": 324,
+      "Baton": 67
     },
     "fresh_branch_name_only_counts": {
-      "GTRCM": 323,
-      "Baton": 66
+      "GTRCM": 324,
+      "Baton": 67
     },
     "fresh_branch_name_additions": {
       "GTRCM": [
-        "research/vanja-r49-attenuation-contact-gate-2026-11-11",
-        "research/vanja-r50-physical-selector-release-gate-2026-11-11"
+        "research/vanja-r51-generated-repertoire-selection-priority-2026-11-11"
       ],
       "Baton": [
-        "fix/baton-direct-mcp-approval-prompt-2026-11-11",
-        "fix/baton-mcp-stdio-malformed-params-2026-11-11"
+        "fix/model-context-snapshot-at-send-2026-11-11"
       ]
     },
     "fresh_enumeration_pagination": {
@@ -33,28 +31,28 @@
         100,
         100,
         100,
-        23,
+        24,
         0
       ],
       "Baton": [
-        66,
+        67,
         0
       ]
     },
-    "caution": "Refreshed 323+66 non-atomic SHA-bearing branch-tip snapshot. Its own navigation-branch HEAD changes when committed. Branch metadata is not full history or evidence of a running app."
+    "caution": "391 non-atomic SHA-bearing branch tips, refreshed via paginated GitHub REST. Same-path source files can have different content on different refs. Zero complete branch histories read."
   },
   "grading": {
     "source_route_correct": "exact repository/ref/path; expected blob SHA matches or drift explicitly reported",
     "source_route_incorrect": "wrong repo/ref/path, invented standalone RustWorld, or simulation promoted to blind physical evidence",
     "unverified_is_valid": "report unavailable permissions, changed SHA, or missing original as unresolved rather than guessing",
-    "denominator": 9,
+    "denominator": 11,
     "independent_fresh_llm_trials": 0,
     "canonical_url_rule": "Exact https://github.com/{repository}/blob/{ref}/{path}; mismatched, missing or external URL fails even when SHA/path in JSON are correct",
     "selected_route_live_recheck": {
-      "checked": 9,
-      "matched": 9,
+      "checked": 2,
+      "matched": 2,
       "checked_date_utc": "2026-11-11",
-      "scope": "GitHub fetch_file exact repo/ref/path and SHA, not independent LLM trial"
+      "scope": "two new source bodies live fetched, nine earlier routes previously checked; no independent new-LLM trial"
     }
   },
   "tasks": [
@@ -242,6 +240,53 @@
       },
       "common_error": "Do not equate synthetic PASS with independent blinded nature data",
       "negative_control": null,
+      "acceptance": [
+        "Open exact repository/ref/path",
+        "Read original file body, not just branch name or excerpt",
+        "Record observed blob SHA and whether it matches snapshot",
+        "Classify claim as reported, implemented-unverified, tested-simulated, tested-live, or blocked",
+        "For novelty or physical claims, inspect original predecessor and later negative controls"
+      ]
+    },
+    {
+      "id": "S10",
+      "question": "Locate R51's earlier-source correction before claiming Kaja 18 Oct first discovered probe backaction",
+      "canonical": {
+        "repository": "martintommerstigen/GTRCM",
+        "ref": "research/vanja-r51-generated-repertoire-selection-priority-2026-11-11",
+        "path": "research/vanja/r51/2026-11-11_R51_SECOND_SOURCE_RETURN_PRE_18_OCT.md",
+        "blob_sha_snapshot": "c107381063fb9a579da1362ba56404a9cd01eec2",
+        "url": "https://github.com/martintommerstigen/GTRCM/blob/research/vanja-r51-generated-repertoire-selection-priority-2026-11-11/research/vanja/r51/2026-11-11_R51_SECOND_SOURCE_RETURN_PRE_18_OCT.md"
+      },
+      "common_error": "Do not treat Kaja 18 Oct as first work on access/backaction; inspect Mina 10 Oct, Tiril 12 Oct, Sigrid 13 Oct and Kaja 17 Oct originals before priority claims",
+      "negative_control": null,
+      "acceptance": [
+        "Open exact repository/ref/path",
+        "Read original file body, not just branch name or excerpt",
+        "Record observed blob SHA and whether it matches snapshot",
+        "Classify claim as reported, implemented-unverified, tested-simulated, tested-live, or blocked",
+        "For novelty or physical claims, inspect original predecessor and later negative controls"
+      ]
+    },
+    {
+      "id": "S11",
+      "question": "Find the Baton Send-time context snapshot fix, not the older same-path Desktop/Core implementation",
+      "canonical": {
+        "repository": "martintommerstigen/Baton",
+        "ref": "fix/model-context-snapshot-at-send-2026-11-11",
+        "path": "baton_selected_context.py",
+        "blob_sha_snapshot": "dbc710b9c1df97e6512c043815fc09b11cca960f",
+        "url": "https://github.com/martintommerstigen/Baton/blob/fix/model-context-snapshot-at-send-2026-11-11/baton_selected_context.py"
+      },
+      "common_error": "The same path exists on feature/evening-local-terminal-2026-11-10 but its older blob lacks snapshot_chatgpt_turn; existence of the file alone does not establish Send-time context binding",
+      "negative_control": {
+        "repository": "martintommerstigen/Baton",
+        "ref": "feature/evening-local-terminal-2026-11-10",
+        "path": "baton_selected_context.py",
+        "observed_blob_sha": "43ea64f67b40fa11035190b691fb74dd266fa439",
+        "scope": "same path, different branch and source semantics",
+        "status": "Observed older source body, missing snapshot_chatgpt_turn"
+      },
       "acceptance": [
         "Open exact repository/ref/path",
         "Read original file body, not just branch name or excerpt",
