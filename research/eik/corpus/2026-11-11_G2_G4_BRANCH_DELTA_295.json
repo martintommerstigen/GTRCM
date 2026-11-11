@@ -1,0 +1,78 @@
+{
+  "schema": "eik-gtrcm-branch-delta-v1",
+  "captured_utc": "2026-11-11T03:20Z (approximate; REST calls not clock-instrumented)",
+  "source": "https://api.github.com/repos/martintommerstigen/GTRCM/branches?per_page=100&page=N",
+  "baseline_inventory": "https://github.com/martintommerstigen/GTRCM/blob/research/vanja-r33-rc0-provenance-cfs-2026-11-11/research/vanja/r33/2026-11-11_GTRCM_BRANCH_INVENTORY_293.json",
+  "baseline_blob_sha": "790023afd61c4814f84aa11855f4edd9355db8d4",
+  "baseline_count": 293,
+  "pages": [
+    {
+      "page": 1,
+      "count": 100
+    },
+    {
+      "page": 2,
+      "count": 100
+    },
+    {
+      "page": 3,
+      "count": 95
+    },
+    {
+      "page": 4,
+      "count": 0
+    }
+  ],
+  "current_count": 295,
+  "all_current_tip_names_and_shas_covered_by_baseline_plus_delta": true,
+  "delta": [
+    {
+      "name": "integration/eik-c26-conditional-head-2026-11-11",
+      "sha": "870bbacfaec33fbe0abf29211e54c145b303d9fc",
+      "previous_sha": null,
+      "commit_date": "2026-11-11T03:18:59Z",
+      "subject": "C26: adapt existing headless O/K fake Core to conditional-head API",
+      "source_url": "https://github.com/martintommerstigen/GTRCM/tree/integration%2Feik-c26-conditional-head-2026-11-11",
+      "content_read_in_this_run": true,
+      "complete_branch_history_read": false
+    },
+    {
+      "name": "integration/eik-rustworld-zero-desktop-2026-11-10",
+      "sha": "51ab188500e1aebb7cd2a25db8417be58b3d686f",
+      "previous_sha": "9ee57da6ef3411c19c31f3db491d003b95170a33",
+      "commit_date": "2026-11-11T02:55:54Z",
+      "subject": "data(eik): C25 red-green writer-attribution evidence and next falsifier",
+      "source_url": "https://github.com/martintommerstigen/GTRCM/tree/integration%2Feik-rustworld-zero-desktop-2026-11-10",
+      "content_read_in_this_run": false,
+      "complete_branch_history_read": false
+    },
+    {
+      "name": "research/vanja-r33-rc0-provenance-cfs-2026-11-11",
+      "sha": "ab27357325f8d5cdd1661563ee6e667a04719c2f",
+      "previous_sha": "3d973cc91e4a6f773e78839a90604df0dedd53ef",
+      "commit_date": "2026-11-11T02:11:56Z",
+      "subject": "test(g3): require official CFS prior-art link for temporal ordering claim",
+      "source_url": "https://github.com/martintommerstigen/GTRCM/tree/research%2Fvanja-r33-rc0-provenance-cfs-2026-11-11",
+      "content_read_in_this_run": false,
+      "complete_branch_history_read": false
+    },
+    {
+      "name": "research/vanja-r34-nullcone-clock-physical-selection-2026-11-11",
+      "sha": "2c4e48e2c760bb8989d2d7baf3689bdad85b5a11",
+      "previous_sha": null,
+      "commit_date": "2026-11-11T02:56:59Z",
+      "subject": "G4 R34: record verified 294-tip delta reconstruction and exact scope",
+      "source_url": "https://github.com/martintommerstigen/GTRCM/tree/research%2Fvanja-r34-nullcone-clock-physical-selection-2026-11-11",
+      "content_read_in_this_run": false,
+      "complete_branch_history_read": false
+    }
+  ],
+  "unchanged_branch_count": 291,
+  "coverage": {
+    "complete_branch_histories_read_this_run": 0,
+    "selected_original_files_read": true,
+    "unread_tip_content_not_equivalent_to_absence": true,
+    "greg_live": "blocked_monthly_remote_quota"
+  },
+  "warning": "Filtered relevant_paths in baseline are NOT all file paths; 293 baseline branch bodies are NOT comprehensively read. Do not infer absence of predictions from this metadata."
+}
