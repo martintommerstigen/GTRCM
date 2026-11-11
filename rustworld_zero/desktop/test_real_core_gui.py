@@ -317,5 +317,39 @@ class RealCoreGuiSmoke(unittest.TestCase):
             finally:
                 ui.close()
 
+    def test_real_core_k_stale_successful_json_is_not_verified_o(self):
+        """One actual K may commit while an old valid JSON is returned."""
+        from app import Observatory
+
+        binary = Path(os.environ["RUSTWORLD_BIN"])
+        with tempfile.TemporaryDirectory(dir=str(Path.home())) as root:
+            bridge = CoreBridge(binary, Path(root) / "stale-k-g3-world")
+            bridge.initialize()
+            before = bridge.snapshot()
+            ui = Observatory(bridge)
+            ui.withdraw()
+            original_snapshot = bridge.snapshot
+            try:
+                selected = ui.nodes.get_children()[0]
+                ui.nodes.selection_set(selected)
+                ui.auto = True
+                ui.timer = ui.after(60000, lambda: None)
+                with patch("app.messagebox.askyesno", return_value=True):
+                    with patch.object(bridge, "snapshot", return_value=before):
+                        ui.probe()
+                after = original_snapshot()
+                self.assertEqual(after["event_count"], before["event_count"] + 1)
+                self.assertEqual(after["probes"], before["probes"] + 1)
+                self.assertEqual(after["local_cycles"], before["local_cycles"])
+                self.assertFalse(ui.auto)
+                self.assertIsNone(ui.timer)
+                self.assertIsNone(ui.last_snapshot)
+                self.assertIn("foreldet", ui.status.get())
+                self.assertIn("PASS", bridge.verify())
+                ui.update_idletasks()
+                self.assertEqual(original_snapshot(), after)
+            finally:
+                ui.close()
+
 if __name__ == "__main__":
     unittest.main()
