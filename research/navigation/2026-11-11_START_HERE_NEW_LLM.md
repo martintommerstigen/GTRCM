@@ -52,6 +52,18 @@ gh api --paginate 'repos/martintommerstigen/Baton/branches?per_page=100' --jq '.
 
 Verify pagination completion, SHA format, branch uniqueness, tree content and historical commits separately. For dates, query the **actual commit**; the date embedded in a branch name is not enough. The JSON is a dated snapshot, not a live registry.
 
+## Negative source-location controls (2026-11-11, connector GET; **not** a live runtime test)
+
+Three tempting newcomer shortcuts were actually checked against their correct counterparts:
+
+| Mistaken lookup | Result | Correct lookup | Result |
+|---|---|---|---|
+| `martintommerstigen/RustWorld` as a separate repository | 404 in connected scope | `GTRCM` branch `RustWorld`, `README.md` | FOUND, blob `0852846a7af49832d15fd7b168a016cc34976c98` |
+| `Baton:main/run_baton_direct.sh` | 404 | `Baton:feature/evening-local-terminal-2026-11-10/run_baton_direct.sh` | FOUND, blob `fefa2042620136b4d896f9cd268aadf77588f4fa` |
+| `GTRCM:main/research/eik/2026-11-03_GTRCM_SB_BOOTSTRAP.md` | 404 | `GTRCM:research/eik-self-location-2026-11-03` same path | FOUND, blob `1b0bb303d4c542b38a9828876e999feaa6de1dc5` |
+
+The negative results prove **these exact paths were unavailable in the connected lookup**, not global non-existence or future absence. The positive counterparts were fetched and read. This is a concrete reason a newcomer must select repository **and branch** before searching files.
+
 ## Source coverage and what remains unknown
 
 **Actually read in this navigation pass:** both repository root listings, GTRCM `main` README/method/negative results/open problems/research guide/prior-work handoff; the C01–C06 ledger; Eik bootstrap; RustWorld README/OVERSIKT/manifest sample; Baton main README, feature branch root, direct startup script and installation discussion; project map/tasks; Rolf O/K/I and memory notes; recent Baton issue #6 comments. Branch-tip metadata was enumerated for all **319 + 64** observed tips, but this does **not** mean their source files or histories were read. **Complete branch histories read: 0.** Greg/Mac live filesystem, installation, and private ChatGPT conversations were not inspected here. No new physical measurement or software build was executed.
