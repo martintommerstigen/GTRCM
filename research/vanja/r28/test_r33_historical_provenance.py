@@ -45,13 +45,19 @@ class R33HistoricalProvenance(unittest.TestCase):
             self.assertRegex(b["sha"], r"^[0-9a-f]{40}$")
         self.assertEqual(data["baseline_inventory"]["branch_count"], 291)
 
-    def test_changed_tips_not_presented_as_refreshed_trees(self):
+    def test_changed_tips_have_sha_pinned_tree_metadata(self):
         data = self.inventory
         self.assertEqual(len(data["deltas"]), 3)
+        self.assertEqual(data["delta_tree_refreshed_count"], 3)
         changed = {x["name"] for x in data["deltas"]}
         by_name = {x["name"]: x for x in data["branches"]}
         for name in changed:
-            self.assertFalse(by_name[name]["tree_indexed"])
+            entry = by_name[name]
+            self.assertTrue(entry["tree_indexed"])
+            self.assertFalse(entry["tree_truncated"])
+            self.assertGreater(entry["files_total"], 0)
+            self.assertRegex(entry["tree_sha"], r"^[0-9a-f]{40}$")
+            self.assertTrue(entry["relevant_paths"])
         self.assertIn("integration/eik-rustworld-zero-desktop-2026-11-10", changed)
 
 
