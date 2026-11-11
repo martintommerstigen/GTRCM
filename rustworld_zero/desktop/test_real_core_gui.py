@@ -352,7 +352,7 @@ class RealCoreGuiSmoke(unittest.TestCase):
                 ui.close()
 
     def test_real_core_inflated_t_counter_rejected_by_replay(self):
-        """A forged *increased* T counter passes monotonicity but not replay."""
+        """Forged preflight T count must fail before any new Core event."""
         from app import Observatory
 
         binary = Path(os.environ["RUSTWORLD_BIN"])
@@ -373,7 +373,7 @@ class RealCoreGuiSmoke(unittest.TestCase):
                 with patch.object(bridge, "snapshot", side_effect=forged_snapshot):
                     ui.start()
                 after = actual_snapshot()
-                self.assertEqual(after["event_count"], before["event_count"] + 1)
+                self.assertEqual(after["event_count"], before["event_count"])
                 self.assertFalse(ui.auto)
                 self.assertIsNone(ui.timer)
                 self.assertIsNone(ui.last_snapshot)
@@ -421,7 +421,7 @@ class RealCoreGuiSmoke(unittest.TestCase):
                 ui.close()
 
     def test_real_core_matching_count_but_forged_t_content_is_not_o(self):
-        """A correct count with fabricated node energy must not authorize auto."""
+        """Forged preflight node energy must fail before any Core event."""
         from app import Observatory
 
         binary = Path(os.environ["RUSTWORLD_BIN"])
@@ -442,7 +442,7 @@ class RealCoreGuiSmoke(unittest.TestCase):
                 with patch.object(bridge, "snapshot", side_effect=forged_snapshot):
                     ui.start()
                 after = actual_snapshot()
-                self.assertEqual(after["event_count"], before["event_count"] + 1)
+                self.assertEqual(after["event_count"], before["event_count"])
                 self.assertFalse(ui.auto)
                 self.assertIsNone(ui.timer)
                 self.assertIsNone(ui.last_snapshot)
@@ -501,14 +501,14 @@ class RealCoreGuiSmoke(unittest.TestCase):
             before = bridge.snapshot()
             ui = Observatory(bridge)
             ui.withdraw()
-            actual_step = bridge.step
+            actual_step = bridge.step_if_head
 
-            def interleaved_step(count):
-                actual_step(count)
+            def interleaved_step(expected_head):
+                actual_step(expected_head)
                 other.step(1)
 
             try:
-                with patch.object(bridge, "step", side_effect=interleaved_step):
+                with patch.object(bridge, "step_if_head", side_effect=interleaved_step):
                     ui.start()
                 after = bridge.snapshot()
                 self.assertEqual(after["event_count"], before["event_count"] + 2)
@@ -534,17 +534,17 @@ class RealCoreGuiSmoke(unittest.TestCase):
             before = bridge.snapshot()
             ui = Observatory(bridge)
             ui.withdraw()
-            actual_probe = bridge.probe
+            actual_probe = bridge.probe_if_head
 
-            def interleaved_probe(target, strength):
-                actual_probe(target, strength)
+            def interleaved_probe(target, strength, expected_head):
+                actual_probe(target, strength, expected_head)
                 other.step(1)
 
             try:
                 selected = ui.nodes.get_children()[0]
                 ui.nodes.selection_set(selected)
                 with patch("app.messagebox.askyesno", return_value=True):
-                    with patch.object(bridge, "probe", side_effect=interleaved_probe):
+                    with patch.object(bridge, "probe_if_head", side_effect=interleaved_probe):
                         ui.probe()
                 after = bridge.snapshot()
                 self.assertEqual(after["event_count"], before["event_count"] + 2)
@@ -553,6 +553,96 @@ class RealCoreGuiSmoke(unittest.TestCase):
                 self.assertIsNone(ui.timer)
                 self.assertIsNone(ui.last_snapshot)
                 self.assertIn("foreldet", ui.status.get())
+                self.assertIn("PASS", bridge.verify())
+            finally:
+                ui.close()
+
+    def test_c26_other_writer_after_preflight_before_t_is_rejected_by_core(self):
+        """A second writer wins after preflight; GUI must commit zero T."""
+        from app import Observatory
+
+        binary = Path(os.environ["RUSTWORLD_BIN"])
+        with tempfile.TemporaryDirectory(dir=str(Path.home())) as root:
+            world = Path(root) / "c26-preflight-t"
+            bridge, other = CoreBridge(binary, world), CoreBridge(binary, world)
+            bridge.initialize()
+            before = bridge.snapshot()
+            ui = Observatory(bridge)
+            ui.withdraw()
+            actual = bridge.step_if_head
+
+            def raced(expected_head):
+                other.step(1)  # deterministic barrier after GUI preflight
+                return actual(expected_head)
+
+            try:
+                with patch.object(bridge, "step_if_head", side_effect=raced):
+                    ui.start()
+                after = bridge.snapshot()
+                self.assertEqual(after["event_count"], before["event_count"] + 1)
+                self.assertEqual(after["local_cycles"], before["local_cycles"] + 1)
+                self.assertFalse(ui.auto)
+                self.assertIsNone(ui.last_snapshot)
+                self.assertIn("stale expected journal head", ui.status.get())
+                self.assertIn("PASS", bridge.verify())
+            finally:
+                ui.close()
+
+    def test_c26_other_writer_after_preflight_before_k_is_rejected_by_core(self):
+        """K consent and preflight do not permit a stale conditional probe."""
+        from app import Observatory
+
+        binary = Path(os.environ["RUSTWORLD_BIN"])
+        with tempfile.TemporaryDirectory(dir=str(Path.home())) as root:
+            world = Path(root) / "c26-preflight-k"
+            bridge, other = CoreBridge(binary, world), CoreBridge(binary, world)
+            bridge.initialize()
+            before = bridge.snapshot()
+            ui = Observatory(bridge)
+            ui.withdraw()
+            actual = bridge.probe_if_head
+
+            def raced(target, strength, expected_head):
+                other.step(1)
+                return actual(target, strength, expected_head)
+
+            try:
+                selected = ui.nodes.get_children()[0]
+                ui.nodes.selection_set(selected)
+                with patch("app.messagebox.askyesno", return_value=True):
+                    with patch.object(bridge, "probe_if_head", side_effect=raced):
+                        ui.probe()
+                after = bridge.snapshot()
+                self.assertEqual(after["event_count"], before["event_count"] + 1)
+                self.assertEqual(after["probes"], before["probes"])
+                self.assertIsNone(ui.last_snapshot)
+                self.assertIn("stale expected journal head", ui.status.get())
+                self.assertIn("PASS", bridge.verify())
+            finally:
+                ui.close()
+
+    def test_c26_other_writer_between_auto_ticks_cannot_trigger_extra_gui_t(self):
+        """Previously verified O becomes stale while an auto timer is pending."""
+        from app import Observatory
+
+        binary = Path(os.environ["RUSTWORLD_BIN"])
+        with tempfile.TemporaryDirectory(dir=str(Path.home())) as root:
+            world = Path(root) / "c26-auto-gap"
+            bridge, other = CoreBridge(binary, world), CoreBridge(binary, world)
+            bridge.initialize()
+            ui = Observatory(bridge)
+            ui.withdraw()
+            try:
+                ui.start()
+                self.assertTrue(ui.auto)
+                after_first = bridge.snapshot()
+                other.step(1)
+                ui._tick()  # emulate pending scheduled timer deterministically
+                after = bridge.snapshot()
+                self.assertEqual(after["event_count"], after_first["event_count"] + 1)
+                self.assertFalse(ui.auto)
+                self.assertIsNone(ui.last_snapshot)
+                self.assertIn("disagrees", ui.status.get())
                 self.assertIn("PASS", bridge.verify())
             finally:
                 ui.close()
