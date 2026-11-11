@@ -32,6 +32,8 @@ class R33HistoricalProvenance(unittest.TestCase):
         self.assertTrue(any("R47_REGULARITET" in s["path"] for s in entry["sources"]))
         self.assertTrue(any("not a no-go for full cfs" in s.lower()
                             for s in entry["limitations"]))
+        self.assertTrue(any("causal-structure" in s["url"]
+                            for s in entry["external_prior_art"]))
 
     def test_no_first_claim_preserves_october_10_and_13_priority(self):
         entry = self.by_id["R33-C32-STATIC-NO-FIRST-REPERTOIRE-BOUNDARY"]
