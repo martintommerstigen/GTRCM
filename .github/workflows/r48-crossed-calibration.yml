@@ -1,0 +1,26 @@
+name: GTRCM R48 crossed-calibration negative controls
+
+on:
+  push:
+    paths:
+      - "research/vanja/r48/**"
+      - ".github/workflows/r48-crossed-calibration.yml"
+  pull_request:
+    paths:
+      - "research/vanja/r48/**"
+      - ".github/workflows/r48-crossed-calibration.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  exact-conditional-controls:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Python version
+        run: python3 --version
+      - name: Compile source
+        run: python3 -m py_compile research/vanja/r48/test_r48_calibration_network.py
+      - name: Exact Fraction unittest
+        run: python3 -m unittest discover -s research/vanja/r48 -p 'test_r48_*.py' -v
