@@ -45,7 +45,8 @@ elif action == "json":
         "probes": 0, "region_resources": [0], "policy_version": 3
     }))
 elif action == "verify":
-    print("PASS event_replay=1")
+    x = json.loads(state.read_text())
+    print(f"PASS event_replay={x['count']} head={'a'*64} learners=2")
 elif action == "show":
     print("Core state")
 else:
@@ -71,6 +72,24 @@ class BridgeTests(unittest.TestCase):
         self.bridge.step()
         self.assertEqual(self.bridge.snapshot()["event_count"], 2)
         self.assertIn("PASS", self.bridge.verify())
+
+    def test_forged_increased_counter_disagrees_with_replay(self):
+        self.bridge.initialize()
+        original = self.bridge._invoke
+
+        def forged(action, *args):
+            result = original(action, *args)
+            if action == "json":
+                obj = json.loads(result)
+                obj["event_count"] += 3
+                return json.dumps(obj)
+            return result
+
+        with patch.object(self.bridge, "_invoke", side_effect=forged):
+            report = self.bridge.snapshot()
+            with self.assertRaisesRegex(BridgeError, "disagrees"):
+                self.bridge.require_replay_count(report)
+        self.assertEqual(self.bridge.snapshot()["event_count"], 1)
 
     def test_read_only_projection_does_not_change_core(self):
         self.bridge.initialize()
