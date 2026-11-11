@@ -1,0 +1,67 @@
+{
+  "schema": "eik-g2-g4-incremental-tip-delta-v10",
+  "snapshot_date_utc": "2026-11-11",
+  "base_inventory": "research/eik/corpus/2026-11-10_G2_G4_ALL_BRANCH_TIP_INVENTORY_286.json",
+  "prior_deltas": [
+    "research/eik/corpus/2026-11-10_G2_G4_BRANCH_DELTA_289.json",
+    "research/eik/corpus/2026-11-11_G2_G4_BRANCH_DELTA_290.json"
+  ],
+  "pagination": [
+    100,
+    100,
+    91,
+    0
+  ],
+  "current_count": 291,
+  "new_branches": [
+    {
+      "name": "research/vanja-r31-capture-alias-truls-2026-11-11",
+      "head_sha": "1bdab596d67e912acc251f2958fc18476536684f",
+      "original_path": "research/vanja/2026-11-11_R31_TRULS_CAPTURE_ALIAS_SOURCE_GATE.md",
+      "original_blob_sha": "381e70c1b0124a09338693ab5a58c9279c5f0e48",
+      "source_url": "https://github.com/martintommerstigen/GTRCM/blob/research/vanja-r31-capture-alias-truls-2026-11-11/research/vanja/2026-11-11_R31_TRULS_CAPTURE_ALIAS_SOURCE_GATE.md"
+    }
+  ],
+  "removed_branches": [],
+  "source_body_read_this_run": [
+    {
+      "branch": "research/egil-r14-empirisk-selvgrense-2026-11-04",
+      "path": "research/egil/2026-11-04_R14A_FORHAANDSREGISTRERT_SELVPROVE.md",
+      "blob_sha": "24f9ad0155fa7b8dc349109c41f445e4939a7e72"
+    },
+    {
+      "branch": "research/egil-r14-empirisk-selvgrense-2026-11-04",
+      "path": "research/egil/2026-11-04_R14B_FAKTISK_INPUT_OG_NOE_FOR_NOE.md",
+      "blob_sha": "4e13cc2ae5197437e82c49f3d853e87eda9b2ddd"
+    },
+    {
+      "branch": "hedda/full-fysisk-utledningsrevisjon-2026-10-25",
+      "path": "research/hedda/2026-10-26_h8_observatoren_inne_i_dynamikken.md",
+      "blob_sha": "0765a187ba36b665c3fb6fa01a438bd08ae71239"
+    },
+    {
+      "branch": "hedda/full-fysisk-utledningsrevisjon-2026-10-25",
+      "path": "research/hedda/2026-10-26_p0_d0_mass_no_primitive_thing_revision.md",
+      "blob_sha": "e08668ef06dec9d00f0ae1f0bdae90cc9445ccd2"
+    },
+    {
+      "branch": "selje/physical-law-selection-embedded-observer-2026-10-28",
+      "path": "research/selje/2026-10-28_law_selection/CONDITIONAL_LAW_SELECTION_WITHOUT_LABEL_ORACLE.md",
+      "blob_sha": "9601e432be396ab58fd9da130970508e3e4cfc8c"
+    },
+    {
+      "branch": "selje/physical-law-selection-embedded-observer-2026-10-28",
+      "path": "research/selje/2026-10-28_law_selection/2026_10_28_hidden_cycle_active_probe.py",
+      "blob_sha": "244bc7d368b098855ce2e25c40dd24dc661a81a6"
+    }
+  ],
+  "new_original_content_branch_refs": 3,
+  "new_original_content_bodies": 6,
+  "complete_branch_histories_read_this_run": 0,
+  "other_sources_read": "Eik bootstrap/C16/C18, provisional C01-C06, Rolf O/K/I, Kaja C01, Roger R35, Neo RustWorld Zero Core/bridge/UI/tests, Vanja R31, Baton #6 and project map. Source re-reads are not additional new branches.",
+  "source_gate": "research/eik/corpus/2026-11-11_G2_G4_C19_OBSERVER_INTERVENTION_FAIL_CLOSED.md",
+  "own_branch_head_at_inventory": "63b82d73297dca1ebab4fd9e02d77a9ed5e9a10f",
+  "greg": "blocked_monthly_desktop_commander_quota",
+  "mac": "not_read",
+  "note": "291 paginated names and head SHAs; six new historical source bodies read across three branches; zero full histories. No universal novelty/absence claim. New branch delta checked against 286 base plus 289 and 290 deltas, not inferred from name count alone."
+}
