@@ -188,7 +188,11 @@ class Observatory(tk.Tk):
             return False
         before_count = before["event_count"]
         try:
-            self.bridge.step(1)
+            # Check the cached O against a full Core replay before T.
+            # The writer can still move afterward, so Core must compare the
+            # expected head INSIDE its exclusive writer lease.
+            expected_head = self.bridge.require_replay_count(before)
+            self.bridge.step_if_head(expected_head)
             if not self.refresh():
                 # The Core step may have committed, but observation failed.
                 # Do not silently continue making further irreversible steps.
@@ -275,7 +279,10 @@ class Observatory(tk.Tk):
             return
         # A confirmed K is a separate intervention, not an auto continuation.
         try:
-            self.bridge.probe(target, "gentle")
+            # Modal consent is not a freshness guarantee. A concurrent Core
+            # writer between consent, preflight and commit must be refused.
+            expected_head = self.bridge.require_replay_count(before)
+            self.bridge.probe_if_head(target, "gentle", expected_head)
             if not self.refresh():
                 return
             # A confirmed G3 probe appends one W; another writer is not K.
