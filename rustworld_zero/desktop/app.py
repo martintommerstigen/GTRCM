@@ -103,6 +103,9 @@ class Observatory(tk.Tk):
         except BridgeError as exc:
             # A stale projection must not authorize further automatic Core steps.
             self.last_snapshot = None
+            # Every loss of O/readback invalidates automatic permission to K.
+            # This also covers a manual Les/O during a pending auto timer.
+            self.stop()
             self._error(exc)
             return False
         self.last_snapshot = snapshot
@@ -208,6 +211,8 @@ class Observatory(tk.Tk):
             result = self.bridge.verify()
             self.status.set(result.strip()[:500])
         except BridgeError as exc:
+            # Failed journal verification must not coexist with auto mutation.
+            self.stop()
             self._error(exc)
 
     def probe(self):
@@ -218,10 +223,15 @@ class Observatory(tk.Tk):
         target = str(self.nodes.item(selected[0], "values")[0])
         if not messagebox.askyesno("Aktiv observasjon", f"Core-probe på {target}? Målingen kan endre Core."):
             return
+        # A confirmed K is a separate intervention, not a continuation of
+        # the previous automatic sequence. Cancel its timer before Core writes.
+        self.stop()
         try:
             self.bridge.probe(target, "gentle")
             self.refresh()
         except BridgeError as exc:
+            # CLI failure may occur after a committed journal event.
+            self.last_snapshot = None
             self._error(exc)
 
     def capture(self):
