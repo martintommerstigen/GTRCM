@@ -21,3 +21,9 @@ GTRCM er et **korrigerbart forskningsprogram**, ikke etablert fysikk. Skill `ONT
 Les også [metoden](METHOD.md), [negative resultater](NEGATIVE_RESULTS.md) og [åpne problemer](OPEN_PROBLEMS.md).
 
 `CORE.md` holdes bevisst tom til uavhengig etterprøving begrunner noe sterkere.
+
+## Start for nye undersøkere
+
+**[Forskningsgrener, eksisterende revisjoner og kildeprotokoll →](RESEARCH_BRANCH_GUIDE.md)**
+
+GTRCMs forskning ligger på mange separate grener, ikke bare `main`. Les grenoversikten og tidligere kryssrevisjoner før du foreslår nye undersøkelser. Ikke anta at et åpent problem aldri er undersøkt.
