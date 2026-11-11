@@ -8,22 +8,25 @@
   "author": "separate ⌁ source-return process",
   "historical_person_continuity_claim": false,
   "coverage": {
-    "branch_tip_names_paginated": 298,
+    "branch_tip_names_paginated": 299,
     "pages": [
       100,
       100,
-      98,
+      99,
       0
     ],
     "sha_inventory_reused": "https://github.com/martintommerstigen/Baton/blob/research/ronja-r18-readonly-host-manifest-2026-11-11/docs/ronja/2026-11-11-r18-gtrcm-branch-inventory-298.json",
-    "gtrcm_file_bodies_fetched": 21,
-    "branch_refs_with_selected_content": 13,
+    "gtrcm_file_bodies_fetched": 25,
+    "branch_refs_with_selected_content": 15,
     "complete_branch_histories_read": 0,
     "private_eira_pdf_pages_read": 48,
     "private_eira_pdf_total_pages": 1275,
     "greg": "BLOCKED_DESKTOP_COMMANDER_MONTHLY_QUOTA",
     "mac": "NOT_ACCESSED",
-    "verified_existing_chat_wake": false
+    "verified_existing_chat_wake": false,
+    "branch_tip_names_paginated_at_initial_check": 298,
+    "external_github_original_file_bodies_fetched": 2,
+    "sha_inventory_reused_is_prior_298_only": true
   },
   "claims": [
     {
@@ -151,10 +154,49 @@
       "security_tests_in_source": 11,
       "security_tests_rerun_this_session": false,
       "greg_installation_verified": false
+    },
+    {
+      "id": "C28e-VANJA-R24c",
+      "status": "REPORTED",
+      "classification": "external dual-channel cPCF case simulated; no independent GTRCM nature holdout",
+      "source": {
+        "url": "https://github.com/martintommerstigen/GTRCM/blob/research/vanja-r24-latent-contact-anchor-2026-11-10/research/vanja/2026-11-10_R24C_IONEKANAL_HOLDOUT_KILDESCREEN.md",
+        "blob_sha": "bc30a353996b2b22821ba198e1d41bf14c0597aa"
+      },
+      "blind_nature_holdout_verified": false
+    },
+    {
+      "id": "C28e-VANJA-R25c-AFM",
+      "status": "UNVERIFIED",
+      "metadata_status": "REPORTED",
+      "classification": "actual paired nature archive metadata, but no raw sweep read and no pre-data GTRCM numerical prediction",
+      "source": {
+        "url": "https://github.com/martintommerstigen/GTRCM/blob/research/vanja-r25-selection-amplification-2026-11-10/research/vanja/2026-11-10_R25C_AFMEPHYS_NATURDATA_KANDIDAT.md",
+        "blob_sha": "936a0026dd9512ebaaa0415e84be3df86f85e280"
+      },
+      "external_sources": [
+        {
+          "url": "https://datadryad.org/dataset/doi:10.5061/dryad.gtht76hq5",
+          "status": "public landing page and inline README methods checked, 30.80 GB zip raw not downloaded"
+        },
+        {
+          "url": "https://github.com/GrandlLab/EphysAFM/blob/main/src/loadFile.py",
+          "blob_sha": "80449a9b52bc14078010c8d499e0641e85c6338d",
+          "status": "VERIFIED source code dropna before sweep labeling"
+        },
+        {
+          "url": "https://github.com/GrandlLab/EphysAFM/blob/main/src/preprocess.py",
+          "blob_sha": "380e4e9257ec7aec85071a6c82f1ee0e92cd0e7e",
+          "status": "VERIFIED source code downstream sweep grouping"
+        }
+      ],
+      "raw_sweep_count_verified": false,
+      "blind_nature_holdout_verified": false,
+      "actual_missing_rows_verified": false
     }
   ],
   "next_unchecked": [
-    "Vanja original AFM/patch-clamp R24c/R25c",
+    "Dryad 2022_pnas.zip raw sweeps + complete stimulus attempts (30.80 GB; not downloaded), or smaller paired raw dataset",
     "Eira B203 generator and raw panel",
     "earlier P0/RET/TECM first-person Martin original formulations",
     "complete branch histories and private Varde-Søm-Spire original turns"
