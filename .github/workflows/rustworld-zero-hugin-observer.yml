@@ -1,0 +1,55 @@
+name: RustWorld Zero read-only Hugin observer contract
+
+on:
+  push:
+    branches:
+      - integration/eik-c30-hugin-observer-contract-2026-11-11
+  pull_request:
+    paths:
+      - "rustworld_zero/desktop/observer_export_v1.py"
+      - "rustworld_zero/desktop/test_observer_export_v1.py"
+      - ".github/workflows/rustworld-zero-hugin-observer.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  observer-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Independent pure-projection negatives
+        run: python3 -m unittest discover -s rustworld_zero/desktop -p 'test_observer_export_v1.py' -v
+      - name: Compile read-only adapter
+        run: python3 -m py_compile rustworld_zero/desktop/observer_export_v1.py
+      - name: Rust Core existing tests and release
+        run: |
+          cargo test --offline --manifest-path rustworld_zero/Cargo.toml
+          cargo build --release --offline --manifest-path rustworld_zero/Cargo.toml
+      - name: Real Core journal -> replay -> Hugin JSON -> unchanged journal
+        shell: bash
+        run: |
+          set -euo pipefail
+          BIN="$PWD/rustworld_zero/target/release/rustworld_zero"
+          ROOT="$(mktemp -d "$HOME/.rw0-hugin-observer-XXXXXX")"
+          WORLD="$ROOT/world"
+          "$BIN" init-v3 "$WORLD"
+          "$BIN" step "$WORLD" 1
+          BEFORE="$("$BIN" verify "$WORLD")"
+          python3 rustworld_zero/desktop/observer_export_v1.py --core "$BIN" --world "$WORLD" > "$ROOT/export.json"
+          AFTER="$("$BIN" verify "$WORLD")"
+          test "$BEFORE" = "$AFTER"
+          python3 - "$ROOT/export.json" <<'PY'
+          import json,sys
+          d=json.load(open(sys.argv[1],encoding="utf-8"))
+          assert d["protocol"]=="rw0-hugin-observer-v1"
+          assert d["source"]["evidence_scope"]=="same-core-replay-and-second-read-only"
+          assert d["source"]["event_count"]==2
+          assert len(d["regions"])==6
+          assert len(d["nodes"])>=4
+          assert all(isinstance(n["node_id"],str) and 0<int(n["node_id"])<2**128 for n in d["nodes"])
+          assert len({n["node_id"] for n in d["nodes"]})==len(d["nodes"])
+          assert d["links_status"]=="not-observed" and "edges" not in d
+          print("PASS real Core->read-only adapter and no journal change")
+          PY
