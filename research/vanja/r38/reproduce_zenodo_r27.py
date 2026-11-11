@@ -75,12 +75,26 @@ def check_report(report, binding):
     return {"status": "PASS", "scope": "retrospective original-byte R27/R37 replay, not prospective physical law", "row_counts": {label: conditions[label]["n_samples"] for label in FILES}, "V06_max": {k: pair[k] for k in ("tau", "t_a", "t_b", "heuristic_z_5percent")}}
 
 
+def load_pinned_r27(repo_root):
+    """Read exact original Git object using checkout credentials, never public raw URL."""
+    git = ["git", "-C", str(repo_root)]
+    show = git + ["show", f"{R27_COMMIT}:{R27_PATH}"]
+    found = subprocess.run(show, capture_output=True, timeout=30)
+    if found.returncode != 0:
+        fetched = subprocess.run(git + ["fetch", "--no-tags", "--depth=1", "origin", R27_COMMIT], capture_output=True, timeout=60)
+        if fetched.returncode != 0:
+            raise RuntimeError("pinned original R27 commit unavailable through authorized git checkout")
+        found = subprocess.run(show, capture_output=True, timeout=30)
+    if found.returncode != 0:
+        raise RuntimeError("pinned original R27 file unavailable at verified commit")
+    return found.stdout
+
+
 def reproduce(repo_root, fetch=fetch_limited):
     with TemporaryDirectory(prefix="gtrcm_r38_") as tmp:
         directory = Path(tmp)
         verified = download_sources(directory, fetch)
-        url = f"https://raw.githubusercontent.com/martintommerstigen/GTRCM/{R27_COMMIT}/{R27_PATH}"
-        source = fetch(url)
+        source = load_pinned_r27(repo_root)
         if git_blob_sha1(source) != R27_BLOB:
             raise ValueError("pinned Egil R27 original code Git blob mismatch")
         script = directory / "egil_r27_original.py"
