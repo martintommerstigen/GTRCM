@@ -65,23 +65,18 @@ SOURCES = [
 
 
 def git(*args: str, input_bytes: bytes | None = None) -> bytes:
-    return subprocess.run(
+    result = subprocess.run(
         ["git", *args],
         input=input_bytes,
         stdout=subprocess.PIPE,
         stderr=subprocess.PIPE,
         check=True,
-    ).stdout.strip() if input_bytes is None else subprocess.run(
-        ["git", *args],
-        input=input_bytes,
-        stdout=subprocess.PIPE,
-        stderr=subprocess.PIPE,
-        check=True,
-    ).stdout.strip()
+    )
+    return result.stdout
 
 
 def blob_sha(content: bytes) -> str:
-    return git("hash-object", "--stdin", input_bytes=content).decode("ascii")
+    return git("hash-object", "--stdin", input_bytes=content).decode("ascii").strip()
 
 
 def verify_content(content: bytes, expected_sha: str, markers: tuple[str, ...]) -> None:
@@ -122,7 +117,7 @@ def verify_originals() -> None:
             git("fetch", "--no-tags", "--depth=1", "origin", commit)
         content = git("show", f"{commit}:{path}")
         verify_content(content, expected_sha, markers)
-        observed_date = git("show", "-s", "--format=%cI", commit).decode("ascii")
+        observed_date = git("show", "-s", "--format=%cI", commit).decode("ascii").strip()
         parsed = dt.datetime.fromisoformat(observed_date)
         if parsed != dt.datetime.fromisoformat(date):
             raise AssertionError(f"{label}: unexpected commit date {observed_date}")
