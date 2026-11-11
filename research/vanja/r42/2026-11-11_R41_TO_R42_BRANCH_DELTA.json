@@ -1,0 +1,37 @@
+{
+  "date_utc": "2026-11-11",
+  "task_ids": [
+    "G1",
+    "G4",
+    "G5"
+  ],
+  "comparison": "R41 308-tip immutable snapshot versus R42 309-tip pre-branch immutable snapshot",
+  "old_snapshot": "research/vanja/r41/2026-11-11_BRANCH_TIPS_FULL_PAGINATION.json",
+  "new_snapshot": "research/vanja/r42/2026-11-11_BRANCH_TIPS_PRE_R42_FULL_PAGINATION.json",
+  "old_count": 308,
+  "new_count": 309,
+  "added": [
+    {
+      "name": "research/eik-c33-selje-clock-gauge-priority-2026-11-11",
+      "sha": "fdc8eed8499485be7642b7a25c28e09ea6f06682"
+    }
+  ],
+  "removed": [],
+  "changed_tips": [
+    {
+      "name": "research/vanja-r41-constraint-source-gen-gate-2026-11-11",
+      "old": "f2c2154028a432ae50a9ebc08bfeeb1cc24fea72",
+      "new": "2af0aa6b19379efca11b62c4758c75d7a729b9c6"
+    }
+  ],
+  "after_own_branch_creation": {
+    "page4_count": 10,
+    "estimated_total": 310,
+    "full_repagination_after_creation": false
+  },
+  "limits": [
+    "No claim all branch histories read",
+    "Branch tip dates not fetched",
+    "This is an inventory diff, not a theory result"
+  ]
+}
