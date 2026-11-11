@@ -1,0 +1,1 @@
+{"id":"52daa38232dd23566f2b9f9daec72aae","operation":"exec","created_at":"2026-11-11T15:25:45.069Z","argv":["/usr/bin/systemctl","--user","is-active","baton-local-api.service"],"cwd":"/home/olliver","timeout":10}
