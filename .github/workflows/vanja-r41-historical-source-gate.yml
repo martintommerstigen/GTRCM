@@ -1,0 +1,23 @@
+name: GTRCM R41 historical source and GEN-boundary audit
+on:
+  push:
+    branches:
+      - research/vanja-r41-constraint-source-gen-gate-2026-11-11
+  pull_request:
+    paths:
+      - research/vanja/r41/**
+      - .github/workflows/vanja-r41-historical-source-gate.yml
+permissions:
+  contents: read
+jobs:
+  pinned-original-replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - name: Verify immutable original blobs and replay prior stdlib models
+        run: python3 research/vanja/r41/verify_original_source_gate.py
+      - name: Verify inherited R40 synthetic estimator controls
+        run: python3 -m unittest discover -s research/vanja/r40 -p 'test_*.py' -v

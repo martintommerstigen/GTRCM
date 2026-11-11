@@ -1,0 +1,49 @@
+{
+  "schema": "gtrcm-r41-followup-original-blob-list-v1",
+  "date_utc": "2026-11-11",
+  "reason": "Post-initial-gate targeted return to Kaja history-conditioned operation algebra and Egil antibygge residuals; source text inspected directly before test modification.",
+  "additional_source_bodies": [
+    {
+      "branch": "research/egil-r0-residual-individuation-2026-11-04",
+      "tip_sha": "53165fb01ef012b699796dc832d15b44a5e925a6",
+      "path": "research/egil/2026-11-04_EGIL_R0_ANTIBYGGING_RESTKLASSER_OG_SELVPOSISJON.md",
+      "blob_sha": "9b718db8ad7fecd42d83e400074ecd6ac46b3699"
+    },
+    {
+      "branch": "research/egil-r0-residual-individuation-2026-11-04",
+      "tip_sha": "53165fb01ef012b699796dc832d15b44a5e925a6",
+      "path": "experiments/egil/egil_r0_response_residual_antibygge_2026_11_04.py",
+      "blob_sha": "9f98aa52ef6da51460fa55b5ea90201e491211aa"
+    },
+    {
+      "branch": "research/egil-r1-antibygge-consequence-2026-11-04",
+      "tip_sha": "a99578168b3e0704a0e6746a31f2055bc6fef16c",
+      "path": "research/egil/2026-11-04_EGIL_R1A_REVERSIBEL_SYNLIGHET_UTEN_SLETTING.md",
+      "blob_sha": "06616b56cb033bb3ab231749689e121e00805384"
+    },
+    {
+      "branch": "research/egil-r7-actualization-and-born-2026-11-04",
+      "tip_sha": "043df5771ada6b6d9ce1851ab10ade40f0d8a26f",
+      "path": "research/egil/2026-11-04_EGIL_R13_JA_UTEN_EGEN_VELGER.md",
+      "blob_sha": "5f40ed9c315635819da02f60a8f0e0d744f9d4f9"
+    },
+    {
+      "branch": "kaja/historisk-orden-probe-og-arkiv-2026-10-18",
+      "tip_sha": "2a4d2b82670b43ad05de7c361945c4adfd3d8b7e",
+      "path": "research/kaja_operativ_orden/README.md",
+      "blob_sha": "0896ae82a01f6c31da319a169333e57136ade566"
+    },
+    {
+      "branch": "kaja/historisk-orden-probe-og-arkiv-2026-10-18",
+      "tip_sha": "2a4d2b82670b43ad05de7c361945c4adfd3d8b7e",
+      "path": "research/kaja_operativ_orden/git_core.py",
+      "blob_sha": "1c09d0ce2869f7dca3907e411fe51fc8738bf04c"
+    }
+  ],
+  "complete_branch_histories_read": 0,
+  "limitations": [
+    "Tip SHA is immutable source anchor, not full historical chronology.",
+    "Egil R0 derives residual state classes only given alphabet, oracle, ordered probing and response coding.",
+    "Kaja order's state-dependent commutator does not change the global algebra or generate new elementary operations."
+  ]
+}
