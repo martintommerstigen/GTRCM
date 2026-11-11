@@ -92,6 +92,10 @@ class Core:
         if self.fail_after_commit:
             raise BridgeError("synthetic CLI error after commit")
 
+    def require_replay_count(self, snapshot):
+        if snapshot["event_count"] != 1 + self.probes:
+            raise BridgeError("Observer count disagrees with replayed Core journal")
+
     def verify(self):
         if self.fail_verify:
             raise BridgeError("synthetic journal verify failed")
