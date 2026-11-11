@@ -11,19 +11,19 @@
     "GitHub branch heads may move during paginated collection; re-enumerate before a historical precedence claim.",
     "Branch tip on this navigation PR will change when this file is committed; inventory is a non-atomic snapshot and must not be treated as a self-consistent live HEAD register.",
     "R48 C68 shows an exactly closed detector cycle is not by itself proof of physically correct source-rate ratios under nonlinear contact.",
-    "2026-11-11 refreshed branch snapshot: 324 GTRCM + 67 Baton SHA-bearing tips; 11 selected routing anchors include two newly read originals; no claim of reading complete branch histories."
+    "2026-11-11 refreshed branch snapshot: 393 SHA-bearing tips (325 GTRCM + 68 Baton); 23 selected source anchors; no claim of reading complete branch histories."
   ],
   "repositories": [
     {
       "full_name": "martintommerstigen/GTRCM",
       "visibility": "private",
       "default_branch": "main",
-      "branch_count": 324,
+      "branch_count": 325,
       "api_page_sizes": [
         100,
         100,
         100,
-        24,
+        25,
         0
       ],
       "duplicate_names": false,
@@ -70,7 +70,7 @@
         "research/self": 1,
         "research/som": 2,
         "research/source": 1,
-        "research/vanja": 34,
+        "research/vanja": 35,
         "research/vev": 1,
         "research/2026": 1,
         "reviews": 1,
@@ -240,7 +240,7 @@
         },
         {
           "name": "docs/eik-g2-g4-repo-navigation-2026-11-11",
-          "head_sha": "35173fd96a1975e2dd032a20d7bb05e2455100f2",
+          "head_sha": "e1ba1aae33af5a5bc732be68dc4ca5c97f8db29e",
           "family_hint": "docs",
           "date_in_name_hint": "2026-11-11",
           "commit_date_utc": null,
@@ -2597,6 +2597,15 @@
           "url": "https://github.com/martintommerstigen/GTRCM/tree/research/vanja-r51-generated-repertoire-selection-priority-2026-11-11"
         },
         {
+          "name": "research/vanja-r52-cross-context-identity-gate-2026-11-11",
+          "head_sha": "6731ad8689a5eece73d643a934df7e04be2108c6",
+          "family_hint": "research/vanja",
+          "date_in_name_hint": "2026-11-11",
+          "commit_date_utc": null,
+          "full_history_read": false,
+          "url": "https://github.com/martintommerstigen/GTRCM/tree/research/vanja-r52-cross-context-identity-gate-2026-11-11"
+        },
+        {
           "name": "research/vev-operativ-perspektiv-2026-11-07",
           "head_sha": "902aaf4022079f17172925c9058f672a0c2bea4c",
           "family_hint": "research/vev",
@@ -3013,19 +3022,14 @@
       ],
       "delta_since_previous_snapshot": {
         "new_branches": [
-          "research/vanja-r51-generated-repertoire-selection-priority-2026-11-11"
+          "research/vanja-r52-cross-context-identity-gate-2026-11-11"
         ],
         "removed_branches": [],
         "changed_head_sha": [
           {
             "name": "docs/eik-g2-g4-repo-navigation-2026-11-11",
-            "previous_sha": "ddb90828003e472e247d5db3b4333f0f5ec567dc",
-            "observed_sha": "35173fd96a1975e2dd032a20d7bb05e2455100f2"
-          },
-          {
-            "name": "transport/baton-greg-bus-2026-11-10",
-            "previous_sha": "92ab794471e4368ff9fbf5a9e6a26c1a74108057",
-            "observed_sha": "64413c55f012ca7d971c614de7687395f52defe8"
+            "previous_sha": "35173fd96a1975e2dd032a20d7bb05e2455100f2",
+            "observed_sha": "e1ba1aae33af5a5bc732be68dc4ca5c97f8db29e"
           }
         ]
       }
@@ -3034,9 +3038,9 @@
       "full_name": "martintommerstigen/Baton",
       "visibility": "public",
       "default_branch": "main",
-      "branch_count": 67,
+      "branch_count": 68,
       "api_page_sizes": [
-        67,
+        68,
         0
       ],
       "duplicate_names": false,
@@ -3046,6 +3050,7 @@
         "feature/b1": 26,
         "feature/baton": 3,
         "feature/evening": 1,
+        "feature": 1,
         "feature/verified": 1,
         "fix": 6,
         "integration/baton": 1,
@@ -3057,7 +3062,7 @@
       "branches": [
         {
           "name": "docs/eik-repository-onboarding-2026-11-11",
-          "head_sha": "f16ae5239f648f8d6363004fbd0d180920647b70",
+          "head_sha": "9d2c755fc52fbe1eb266e28a04216a56ff730fdb",
           "family_hint": "docs",
           "date_in_name_hint": "2026-11-11",
           "commit_date_utc": null,
@@ -3333,6 +3338,15 @@
           "commit_date_utc": null,
           "full_history_read": false,
           "url": "https://github.com/martintommerstigen/Baton/tree/feature/evening-local-terminal-2026-11-10"
+        },
+        {
+          "name": "feature/single-core-dual-model-session-2026-11-11",
+          "head_sha": "87d2b53ef4f755e651e194535b475f6d1d963269",
+          "family_hint": "feature",
+          "date_in_name_hint": "2026-11-11",
+          "commit_date_utc": null,
+          "full_history_read": false,
+          "url": "https://github.com/martintommerstigen/Baton/tree/feature/single-core-dual-model-session-2026-11-11"
         },
         {
           "name": "feature/verified-wake-ledger",
@@ -3661,19 +3675,14 @@
       ],
       "delta_since_previous_snapshot": {
         "new_branches": [
-          "fix/model-context-snapshot-at-send-2026-11-11"
+          "feature/single-core-dual-model-session-2026-11-11"
         ],
         "removed_branches": [],
         "changed_head_sha": [
           {
             "name": "docs/eik-repository-onboarding-2026-11-11",
-            "previous_sha": "ad5e222cccee35ad54702a06ffec12f2003b93d5",
-            "observed_sha": "f16ae5239f648f8d6363004fbd0d180920647b70"
-          },
-          {
-            "name": "feature/evening-local-terminal-2026-11-10",
-            "previous_sha": "11054b20d03a49b78ce3288368501fbcb7585a9b",
-            "observed_sha": "451aa8e2b29f89528313c2d4d3b9808ecb49d369"
+            "previous_sha": "f16ae5239f648f8d6363004fbd0d180920647b70",
+            "observed_sha": "9d2c755fc52fbe1eb266e28a04216a56ff730fdb"
           }
         ]
       }
@@ -3878,6 +3887,24 @@
       "source_url": "https://github.com/martintommerstigen/Baton/blob/fix/model-context-snapshot-at-send-2026-11-11/baton_selected_context.py",
       "retrieval": "fetched_via_authorized_connector_2026-11-11",
       "coverage": "selected original body read; no full branch history"
+    },
+    {
+      "repository": "martintommerstigen/GTRCM",
+      "ref": "selje/physical-law-selection-embedded-observer-2026-10-28",
+      "path": "research/selje/2026-10-28_law_selection/REGIME_CLOSURE_HORSEHEAD_BRIDGE.md",
+      "blob_sha": "554594b43ad4c7077b4e6845bb16efbfbea69847",
+      "source_url": "https://github.com/martintommerstigen/GTRCM/blob/selje/physical-law-selection-embedded-observer-2026-10-28/research/selje/2026-10-28_law_selection/REGIME_CLOSURE_HORSEHEAD_BRIDGE.md",
+      "retrieval": "fetched_via_authorized_connector_2026-11-11",
+      "coverage": "full selected original document read; not full branch history"
+    },
+    {
+      "repository": "martintommerstigen/GTRCM",
+      "ref": "research/vanja-r52-cross-context-identity-gate-2026-11-11",
+      "path": "research/vanja/r52/2026-11-11_R52_C82_SVANHILD_EARLIER_FULL_PHYSICS_GATE.md",
+      "blob_sha": "d9f2163c36f478db8cd47763351c48b2f776e04b",
+      "source_url": "https://github.com/martintommerstigen/GTRCM/blob/research/vanja-r52-cross-context-identity-gate-2026-11-11/research/vanja/r52/2026-11-11_R52_C82_SVANHILD_EARLIER_FULL_PHYSICS_GATE.md",
+      "retrieval": "fetched_via_authorized_connector_2026-11-11",
+      "coverage": "full selected original document read; not full branch history"
     }
   ],
   "navigation_quality_controls": {
@@ -3905,12 +3932,12 @@
     ],
     "negative_scope": "Exact lookup path only, not global non-existence",
     "anchor_recheck_2026_11_11": {
-      "total": 19,
+      "total": 23,
       "matched_blob_sha": 19,
       "missing": 0,
       "drift": 0,
       "method": "17 existing anchors freshly re-fetched and SHA-matched; two R48 original files fetched directly and SHA-verified",
-      "scope": "19 selected historical anchors; nine route anchors rechecked in this run; no complete branch histories",
+      "scope": "Dated anchor set expanded to 23, with Selje and R52 C82 originals fetched directly; historical recheck counters below refer to earlier runs, not a fresh recheck of all 23.",
       "latest_selected_route_recheck": {
         "routes": 9,
         "matched": 9,
@@ -3939,6 +3966,22 @@
       "new_blob_sha": "9b1b1d08eef1a40703998cf9e8636bfd0f70e5c7",
       "old_and_new_bodies_read": true,
       "interpretation": "source version changed; canonical route still valid; optional QtWebEngine and OAuth dependency setup added; no runtime assertion"
+    },
+    "source_lineage_selje_r52_2026_11_11": {
+      "checked_originals": [
+        {
+          "ref": "selje/physical-law-selection-embedded-observer-2026-10-28",
+          "path": "research/selje/2026-10-28_law_selection/REGIME_CLOSURE_HORSEHEAD_BRIDGE.md",
+          "blob_sha": "554594b43ad4c7077b4e6845bb16efbfbea69847"
+        },
+        {
+          "ref": "research/vanja-r52-cross-context-identity-gate-2026-11-11",
+          "path": "research/vanja/r52/2026-11-11_R52_C82_SVANHILD_EARLIER_FULL_PHYSICS_GATE.md",
+          "blob_sha": "d9f2163c36f478db8cd47763351c48b2f776e04b"
+        }
+      ],
+      "finding": "Selje 2026-10-28 stated exact effective-regime closure before Svanhild 2026-10-29 synthesis; R52 2026-11-11 corrects priority. Neither supplies a GTRCM-specific blind numerical nature prediction.",
+      "scope": "selected original documents only; earlier sources still possible; no complete history"
     }
   }
 }
