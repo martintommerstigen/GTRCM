@@ -98,7 +98,7 @@ class CoreBridge:
                 or not isinstance(node.get("region"), str)
                 for node in obj["nodes"]
             )
-            or not isinstance(obj.get("region_resources", []), list)
+            or not isinstance(obj.get("region_resources"), list)
         ):
             raise BridgeError("Malformed Core observer projection fields")
         # An apparently successful readback must contain the counters used
