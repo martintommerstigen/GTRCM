@@ -42,6 +42,45 @@ jobs:
           python3 "$APP" --core "$BIN" --home "$RUNNER_TEMP/rw0-bundle-home" --no-shortcut
           test -s "$RUNNER_TEMP/rw0-bundle-home/.local/share/applications/rustworld-zero.desktop"
           echo 'PASS extracted portable binary, Core journal and isolated launcher'
+      - name: Install GUI dependencies for extracted-bundle acceptance
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y xvfb python3-tk
+      - name: Extracted bundle real Core to Tk GUI smoke
+        shell: bash
+        run: |
+          set -euo pipefail
+          export BUNDLE="$RUNNER_TEMP/rw0-bundle-extracted/rustworld-zero-linux-x86_64"
+          export BIN="$BUNDLE/bin/rustworld_zero"
+          export WORLD="$RUNNER_TEMP/rw0-bundle-extracted/disposable-world"
+          test -f "$BUNDLE/desktop/app.py"
+          test -f "$BUNDLE/desktop/core_bridge.py"
+          xvfb-run -a python3 - <<'PY'
+          import os
+          from pathlib import Path
+          import sys
+          bundle = Path(os.environ["BUNDLE"])
+          sys.path.insert(0, str(bundle / "desktop"))
+          from app import Observatory
+          from core_bridge import CoreBridge
+          bridge = CoreBridge(Path(os.environ["BIN"]), Path(os.environ["WORLD"]))
+          before = bridge.snapshot()
+          ui = Observatory(bridge)
+          ui.withdraw()
+          try:
+              assert len(ui.nodes.get_children()) == len(before["nodes"])
+              ui.capture()
+              assert ui.step() is True
+              after = bridge.snapshot()
+              assert after["event_count"] == before["event_count"] + 1
+              ui.verify()
+              assert "PASS" in ui.status.get()
+              ui.stop()
+          finally:
+              ui.close()
+          assert "PASS" in bridge.verify()
+          print("PASS extracted portable Core -> Tk -> journal -> replay")
+          PY
       - name: Upload portable Linux bundle and checksum
         uses: actions/upload-artifact@v4
         with:
