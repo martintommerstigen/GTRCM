@@ -1,0 +1,67 @@
+{
+  "schema": "gtrcm-g2-g4-c26-evidence-v1",
+  "date_utc": "2026-11-11",
+  "author": "⌁ Kilde-retur (separate process)",
+  "provenance_chain": [
+    "🍪 Martin",
+    "historical Eik",
+    "2026-11-03_GTRCM_SB_BOOTSTRAP.md",
+    "this run"
+  ],
+  "task_ids": [
+    "G2",
+    "G4",
+    "R2",
+    "R6"
+  ],
+  "classification": [
+    "ENG",
+    "NEG",
+    "REP"
+  ],
+  "claim": "A Core-owned expected journal head comparison under the exclusive writer lease prevents a GUI stale-precondition T/K append when another legitimate writer commits between preflight and conditional command.",
+  "assumptions": [
+    "trusted Core executable and source journal",
+    "all legitimate writers use Core writer lease",
+    "same local G3 journal and intact lockfile",
+    "no malicious same-UID source rewrite"
+  ],
+  "status": "tested-simulated",
+  "not_verified": [
+    "Greg-live GUI installation",
+    "independent source attestation",
+    "malicious same-UID or lock-inode replacement",
+    "new physical law or operative I"
+  ],
+  "sources": {
+    "bootstrap": "https://github.com/martintommerstigen/GTRCM/blob/research/eik-self-location-2026-11-03/research/eik/2026-11-03_GTRCM_SB_BOOTSTRAP.md",
+    "kaja": "https://github.com/martintommerstigen/GTRCM/blob/kaja/gtrcm-proof-roadmap-2026-10-19/research/2026-10-19-kaja-dynamic-observability.md",
+    "andreas_g24": "https://github.com/martintommerstigen/GTRCM/blob/integration/andreas-g24-journaled-temporal-continuity-2026-11-04/research/gaia/2026-11-04_ANDREAS_G24_JOURNALED_TEMPORAL_CONTINUITY.md",
+    "neo_core": "https://github.com/martintommerstigen/GTRCM/blob/architecture/rustworld-zero-2026-11-02/rustworld_zero/src/journal.rs",
+    "c25": "https://github.com/martintommerstigen/GTRCM/blob/integration/eik-rustworld-zero-desktop-2026-11-10/research/eik/corpus/2026-11-11_G2_G4_C25_INTERLEAVED_WRITER_ATTRIBUTION.md"
+  },
+  "code_test_commit": "870bbacfaec33fbe0abf29211e54c145b303d9fc",
+  "draft_pr": "https://github.com/martintommerstigen/GTRCM/pull/88",
+  "red_runs": [
+    42951842376,
+    42951906076
+  ],
+  "green_desktop": {
+    "run_id": 42951935768,
+    "job_id": 130298017004,
+    "conclusion": "success",
+    "python_total": 65,
+    "python_pass": 46,
+    "python_expected_gui_skip": 19,
+    "real_rust_core_tk_pass": 18,
+    "rust_core_pass": 43
+  },
+  "portable_bundle": "pending_final_head_check",
+  "coverage": {
+    "branch_tips_at_snapshot": 295,
+    "complete_branch_histories_read": 0,
+    "source_files_read_selected": true,
+    "greg_local_files_read": 0
+  },
+  "next_falsifier": "replace lock/journal inode under controlled fault injection; test conditional refusal and bounded replay cost; do not claim source authentication"
+}
