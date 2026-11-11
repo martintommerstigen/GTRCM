@@ -3,7 +3,7 @@ import unittest
 from check_routing_fixture import check
 
 A = {"repository": "martintommerstigen/GTRCM", "ref": "main", "path": "README.md", "blob_sha": "a" * 40}
-INV = {"repositories": [{"full_name": A["repository"], "branch_count": 1, "branches": [{"name": "main"}]}], "selected_source_file_anchors": [A]}
+INV = {"repositories": [{"full_name": A["repository"], "branch_count": 1, "branches": [{"name": "main", "head_sha": "c" * 40}]}], "selected_source_file_anchors": [A]}
 FIX = {"tasks": [{"id": "S01", "canonical": {"repository": A["repository"], "ref": "main", "path": "README.md", "blob_sha_snapshot": "a" * 40, "url": "https://github.com/martintommerstigen/GTRCM/blob/main/README.md"}}], "grading": {"denominator": 1}}
 
 
@@ -32,21 +32,13 @@ class TestRouting(unittest.TestCase):
         self.assertEqual(check(INV, x)["status"], "FAIL")
 
     def test_same_path_existing_branch_is_not_same_source(self):
-        # Both refs and paths exist, but their blobs differ. A correct URL
-        # and valid branch name cannot substitute for the original blob.
         inv = copy.deepcopy(INV)
         inv["repositories"][0]["branch_count"] = 2
-        inv["repositories"][0]["branches"].append({"name": "other"})
-        inv["selected_source_file_anchors"].append({
-            "repository": A["repository"], "ref": "other",
-            "path": A["path"], "blob_sha": "b" * 40,
-        })
+        inv["repositories"][0]["branches"].append({"name": "other", "head_sha": "d" * 40})
+        inv["selected_source_file_anchors"].append({"repository": A["repository"], "ref": "other", "path": A["path"], "blob_sha": "b" * 40})
         task = copy.deepcopy(FIX)
         task["tasks"][0]["canonical"]["ref"] = "other"
-        task["tasks"][0]["canonical"]["url"] = (
-            "https://github.com/martintommerstigen/GTRCM/blob/other/README.md"
-        )
-        # Keep the original expected SHA, because this is the mistake to catch.
+        task["tasks"][0]["canonical"]["url"] = "https://github.com/martintommerstigen/GTRCM/blob/other/README.md"
         self.assertEqual(check(inv, task)["status"], "FAIL")
 
     def test_wrong_sha(self):
@@ -68,6 +60,16 @@ class TestRouting(unittest.TestCase):
     def test_branch_count_mismatch(self):
         x = copy.deepcopy(INV)
         x["repositories"][0]["branch_count"] = 2
+        self.assertEqual(check(x, FIX)["status"], "FAIL")
+
+    def test_malformed_tip_sha(self):
+        x = copy.deepcopy(INV)
+        x["repositories"][0]["branches"][0]["head_sha"] = "not-a-sha"
+        self.assertEqual(check(x, FIX)["status"], "FAIL")
+
+    def test_malformed_anchor_sha(self):
+        x = copy.deepcopy(INV)
+        x["selected_source_file_anchors"][0]["blob_sha"] = "not-a-sha"
         self.assertEqual(check(x, FIX)["status"], "FAIL")
 
 
