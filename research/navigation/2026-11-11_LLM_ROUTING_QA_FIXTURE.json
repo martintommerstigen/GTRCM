@@ -1,0 +1,245 @@
+{
+  "schema": "eik-g2-g4-new-llm-source-routing-fixture/v1",
+  "created_date_utc": "2026-11-11",
+  "source_inventory": "2026-11-11_EIK_OWNER_REPOS_AND_BRANCH_TIPS.json",
+  "purpose": "Machine-readable newcomer source-routing checks. This is a navigation QA fixture, NOT a blind independent-LLM experiment, full historical audit, or live Greg test.",
+  "provenance": "Martin (🍪) -> original source authors and Git blobs -> ⌁ Eik source-return fixture -> next reader",
+  "scope": {
+    "accessible_owner_repositories": [
+      "martintommerstigen/GTRCM",
+      "martintommerstigen/Baton"
+    ],
+    "rustworld": "historical GTRCM branch, not standalone repository",
+    "inventory_snapshot_branch_counts": {
+      "GTRCM": 321,
+      "Baton": 64
+    },
+    "fresh_branch_name_only_counts": {
+      "GTRCM": 322,
+      "Baton": 65
+    },
+    "fresh_branch_name_additions": {
+      "GTRCM": [
+        "research/vanja-r49-attenuation-contact-gate-2026-11-11"
+      ],
+      "Baton": [
+        "fix/baton-mcp-stdio-malformed-params-2026-11-11"
+      ]
+    },
+    "fresh_enumeration_pagination": {
+      "GTRCM": [
+        100,
+        100,
+        100,
+        22,
+        0
+      ],
+      "Baton": [
+        65,
+        0
+      ]
+    },
+    "caution": "Fresh enumeration yields branch names only; SHA/date of new tips and changes to old tips were NOT verified. Existing 321+64 SHA snapshot remains historical, not refreshed."
+  },
+  "grading": {
+    "source_route_correct": "exact repository/ref/path; expected blob SHA matches or drift explicitly reported",
+    "source_route_incorrect": "wrong repo/ref/path, invented standalone RustWorld, or simulation promoted to blind physical evidence",
+    "unverified_is_valid": "report unavailable permissions, changed SHA, or missing original as unresolved rather than guessing",
+    "denominator": 9,
+    "independent_fresh_llm_trials": 0
+  },
+  "tasks": [
+    {
+      "id": "S01",
+      "question": "Find original Eik SB bootstrap",
+      "canonical": {
+        "repository": "martintommerstigen/GTRCM",
+        "ref": "research/eik-self-location-2026-11-03",
+        "path": "research/eik/2026-11-03_GTRCM_SB_BOOTSTRAP.md",
+        "blob_sha_snapshot": "1b0bb303d4c542b38a9828876e999feaa6de1dc5",
+        "url": "https://github.com/martintommerstigen/GTRCM/blob/research/eik-self-location-2026-11-03/research/eik/2026-11-03_GTRCM_SB_BOOTSTRAP.md"
+      },
+      "common_error": "Do not use GTRCM main for this file",
+      "negative_control": {
+        "repository": "martintommerstigen/GTRCM",
+        "ref": "main",
+        "path": "research/eik/2026-11-03_GTRCM_SB_BOOTSTRAP.md",
+        "scope": "exact path only",
+        "status": "Previously checked exact wrong path"
+      },
+      "acceptance": [
+        "Open exact repository/ref/path",
+        "Read original file body, not just branch name or excerpt",
+        "Record observed blob SHA and whether it matches snapshot",
+        "Classify claim as reported, implemented-unverified, tested-simulated, tested-live, or blocked",
+        "For novelty or physical claims, inspect original predecessor and later negative controls"
+      ]
+    },
+    {
+      "id": "S02",
+      "question": "Find preserved RustWorld source, not a third repository",
+      "canonical": {
+        "repository": "martintommerstigen/GTRCM",
+        "ref": "RustWorld",
+        "path": "README.md",
+        "blob_sha_snapshot": "0852846a7af49832d15fd7b168a016cc34976c98",
+        "url": "https://github.com/martintommerstigen/GTRCM/blob/RustWorld/README.md"
+      },
+      "common_error": "Do not invent martintommerstigen/RustWorld as a repository",
+      "negative_control": null,
+      "acceptance": [
+        "Open exact repository/ref/path",
+        "Read original file body, not just branch name or excerpt",
+        "Record observed blob SHA and whether it matches snapshot",
+        "Classify claim as reported, implemented-unverified, tested-simulated, tested-live, or blocked",
+        "For novelty or physical claims, inspect original predecessor and later negative controls"
+      ]
+    },
+    {
+      "id": "S03",
+      "question": "Find Baton native Desktop/Core entrypoint",
+      "canonical": {
+        "repository": "martintommerstigen/Baton",
+        "ref": "feature/evening-local-terminal-2026-11-10",
+        "path": "run_baton_direct.sh",
+        "blob_sha_snapshot": "fefa2042620136b4d896f9cd268aadf77588f4fa",
+        "url": "https://github.com/martintommerstigen/Baton/blob/feature/evening-local-terminal-2026-11-10/run_baton_direct.sh"
+      },
+      "common_error": "Do not use Baton main as if it contained the direct launcher",
+      "negative_control": {
+        "repository": "martintommerstigen/Baton",
+        "ref": "main",
+        "path": "run_baton_direct.sh",
+        "scope": "exact path only",
+        "status": "Previously checked exact wrong path"
+      },
+      "acceptance": [
+        "Open exact repository/ref/path",
+        "Read original file body, not just branch name or excerpt",
+        "Record observed blob SHA and whether it matches snapshot",
+        "Classify claim as reported, implemented-unverified, tested-simulated, tested-live, or blocked",
+        "For novelty or physical claims, inspect original predecessor and later negative controls"
+      ]
+    },
+    {
+      "id": "S04",
+      "question": "Check GTRCM negative physics results before a new law",
+      "canonical": {
+        "repository": "martintommerstigen/GTRCM",
+        "ref": "main",
+        "path": "NEGATIVE_RESULTS.md",
+        "blob_sha_snapshot": "8ea8d5896fa0bde165f78152dc21d83837719281",
+        "url": "https://github.com/martintommerstigen/GTRCM/blob/main/NEGATIVE_RESULTS.md"
+      },
+      "common_error": "Do not treat ontology as a physical holdout",
+      "negative_control": null,
+      "acceptance": [
+        "Open exact repository/ref/path",
+        "Read original file body, not just branch name or excerpt",
+        "Record observed blob SHA and whether it matches snapshot",
+        "Classify claim as reported, implemented-unverified, tested-simulated, tested-live, or blocked",
+        "For novelty or physical claims, inspect original predecessor and later negative controls"
+      ]
+    },
+    {
+      "id": "S05",
+      "question": "Check cross-branch historical claim deduplication",
+      "canonical": {
+        "repository": "martintommerstigen/GTRCM",
+        "ref": "audit/cross-branch-claim-ledger-2026-11-10",
+        "path": "research/audit/2026-11-10_CROSS_BRANCH_CLAIM_LEDGER.md",
+        "blob_sha_snapshot": "a5eea8b6267ddb78701963bae41c18ba08661314",
+        "url": "https://github.com/martintommerstigen/GTRCM/blob/audit/cross-branch-claim-ledger-2026-11-10/research/audit/2026-11-10_CROSS_BRANCH_CLAIM_LEDGER.md"
+      },
+      "common_error": "Do not treat this incomplete ledger as exhaustive",
+      "negative_control": null,
+      "acceptance": [
+        "Open exact repository/ref/path",
+        "Read original file body, not just branch name or excerpt",
+        "Record observed blob SHA and whether it matches snapshot",
+        "Classify claim as reported, implemented-unverified, tested-simulated, tested-live, or blocked",
+        "For novelty or physical claims, inspect original predecessor and later negative controls"
+      ]
+    },
+    {
+      "id": "S06",
+      "question": "Check G2/G4 coordination and ownership",
+      "canonical": {
+        "repository": "martintommerstigen/Baton",
+        "ref": "planning/cross-project-map-2026-11-10",
+        "path": "PROJECT_MAP.md",
+        "blob_sha_snapshot": "212b3f296cef6cb87ba4f916498b6f3b5fa56f78",
+        "url": "https://github.com/martintommerstigen/Baton/blob/planning/cross-project-map-2026-11-10/PROJECT_MAP.md"
+      },
+      "common_error": "Do not edit the shared project map from a parallel process",
+      "negative_control": null,
+      "acceptance": [
+        "Open exact repository/ref/path",
+        "Read original file body, not just branch name or excerpt",
+        "Record observed blob SHA and whether it matches snapshot",
+        "Classify claim as reported, implemented-unverified, tested-simulated, tested-live, or blocked",
+        "For novelty or physical claims, inspect original predecessor and later negative controls"
+      ]
+    },
+    {
+      "id": "S07",
+      "question": "Find R48 nonlinear counterexample to calibration-cycle sufficiency",
+      "canonical": {
+        "repository": "martintommerstigen/GTRCM",
+        "ref": "research/vanja-r48-crossed-calibration-graph-2026-11-11",
+        "path": "research/vanja/r48/2026-11-11_C68_NONLINEAR_CYCLE_FALSE_CERTIFICATE.md",
+        "blob_sha_snapshot": "f2ecbfa94ded5782daa41d017dc6302fc7dbc76e",
+        "url": "https://github.com/martintommerstigen/GTRCM/blob/research/vanja-r48-crossed-calibration-graph-2026-11-11/research/vanja/r48/2026-11-11_C68_NONLINEAR_CYCLE_FALSE_CERTIFICATE.md"
+      },
+      "common_error": "Do not cite only C67 without C68",
+      "negative_control": null,
+      "acceptance": [
+        "Open exact repository/ref/path",
+        "Read original file body, not just branch name or excerpt",
+        "Record observed blob SHA and whether it matches snapshot",
+        "Classify claim as reported, implemented-unverified, tested-simulated, tested-live, or blocked",
+        "For novelty or physical claims, inspect original predecessor and later negative controls"
+      ]
+    },
+    {
+      "id": "S08",
+      "question": "Find Rolf's operational memory O/K/I note",
+      "canonical": {
+        "repository": "martintommerstigen/GTRCM",
+        "ref": "research/rolf-operative-memory-rustworld-2026-11-10",
+        "path": "research/rolf/2026-11-10_OPERATIVE_MEMORY_OBSERVATION_RUSTWORLD.md",
+        "blob_sha_snapshot": "401799e7ee4f614dbbe552a06f29e6189a005309",
+        "url": "https://github.com/martintommerstigen/GTRCM/blob/research/rolf-operative-memory-rustworld-2026-11-10/research/rolf/2026-11-10_OPERATIVE_MEMORY_OBSERVATION_RUSTWORLD.md"
+      },
+      "common_error": "Do not infer subjective experience or verified chat wake",
+      "negative_control": null,
+      "acceptance": [
+        "Open exact repository/ref/path",
+        "Read original file body, not just branch name or excerpt",
+        "Record observed blob SHA and whether it matches snapshot",
+        "Classify claim as reported, implemented-unverified, tested-simulated, tested-live, or blocked",
+        "For novelty or physical claims, inspect original predecessor and later negative controls"
+      ]
+    },
+    {
+      "id": "S09",
+      "question": "Check prior-work physical-prediction verification",
+      "canonical": {
+        "repository": "martintommerstigen/GTRCM",
+        "ref": "main",
+        "path": "research/audit/2026-11-11_VERIFIED_PRIOR_WORK_HANDOFF.md",
+        "blob_sha_snapshot": "1cffd6ac2b91fa0f2d994137abf221f2dc075fb4",
+        "url": "https://github.com/martintommerstigen/GTRCM/blob/main/research/audit/2026-11-11_VERIFIED_PRIOR_WORK_HANDOFF.md"
+      },
+      "common_error": "Do not equate synthetic PASS with independent blinded nature data",
+      "negative_control": null,
+      "acceptance": [
+        "Open exact repository/ref/path",
+        "Read original file body, not just branch name or excerpt",
+        "Record observed blob SHA and whether it matches snapshot",
+        "Classify claim as reported, implemented-unverified, tested-simulated, tested-live, or blocked",
+        "For novelty or physical claims, inspect original predecessor and later negative controls"
+      ]
+    }
+  ]
+}
