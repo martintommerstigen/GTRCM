@@ -13,8 +13,8 @@
   "non_atomic_pagination": true,
   "branch_tip_date_fetched": false,
   "complete_branch_histories_read": 0,
-  "selected_original_body_branch_refs": 19,
-  "scope_note": "Every branch name and tip SHA was enumerated; only listed selected bodies read. No full thematic/path/date audit of all branches; no negative claim about uninspected contents. Same-run reread added Kaja 17 Oct, Sigrid 13 Oct and Tiril 11 Oct selected bodies; not complete branch histories.",
+  "selected_original_body_branch_refs": 22,
+  "scope_note": "Every branch name and tip SHA was enumerated; only listed selected bodies read. No full thematic/path/date audit of all branches; no negative claim about uninspected contents. Same-run reread added Kaja 17 Oct, Sigrid 13 Oct and Tiril 11 Oct selected bodies; not complete branch histories. R43/Svale/Vega primary bodies subsequently inspected; no new physical test.",
   "branches": [
     {
       "branch": "GTRCM",
@@ -2244,7 +2244,20 @@
       "tip_sha": "8342a440fd321489241516094697c9a087beb2fd",
       "tip_commit_date": null,
       "topic_classification": "NOT_VERIFIED",
-      "selected_originals_read": [],
+      "selected_originals_read": [
+        {
+          "path": "research/vanja/2026-11-11_R43_C51_C54_CLOCK_PROBE_GRAVITY_SOURCE_GATE.md",
+          "blob_sha": "182cccd04ce8e4c635da0518e6f558700afa67b2"
+        },
+        {
+          "path": "research/vanja/r43/2026-11-11_C55_VEGA_FULL_WORLD_THIRD_CLOCK_CORRECTION.md",
+          "blob_sha": "84256365a9bbbe980678a19c06ec94f484f7a87b"
+        },
+        {
+          "path": "research/vanja/r43/2026-11-11_C56_SVALE_SELJE_VEGA_IDENTIFIABILITY_LADDER.md",
+          "blob_sha": "ded9976b353c57e2caa712da771ff2cdcd2b5941"
+        }
+      ],
       "complete_branch_history_read": false
     },
     {
@@ -2350,7 +2363,12 @@
       "tip_sha": "d72c9cd49744ad09fbb42da78d995ebf635971ab",
       "tip_commit_date": null,
       "topic_classification": "NOT_VERIFIED",
-      "selected_originals_read": [],
+      "selected_originals_read": [
+        {
+          "path": "research/svale/2026-10-28_physical_witness_clock_joint_access.md",
+          "blob_sha": "18b82c4d9dac5b53a888b04d64fcfeae7df605c0"
+        }
+      ],
       "complete_branch_history_read": false
     },
     {
@@ -2496,7 +2514,16 @@
       "tip_sha": "ab0efff2dfe2a80e8fff4667cf9a76cd55aebfad",
       "tip_commit_date": null,
       "topic_classification": "NOT_VERIFIED",
-      "selected_originals_read": [],
+      "selected_originals_read": [
+        {
+          "path": "research/vega/2026-10-29_full_world_endogenous_gauge_no_go.md",
+          "blob_sha": "231eefba34c090a01a047e362cb4dc82c391ff4a"
+        },
+        {
+          "path": "experiments/vega/2026_10_29_full_world_endogenous_probe_gauge.py",
+          "blob_sha": "260f69b2cb8c9bb2fe57d8c086908fc9c5663685"
+        }
+      ],
       "complete_branch_history_read": false
     },
     {
