@@ -3979,10 +3979,10 @@
       "repository": "martintommerstigen/Baton",
       "ref": "feature/evening-local-terminal-2026-11-10",
       "path": "run_baton_direct.sh",
-      "blob_sha": "9b1b1d08eef1a40703998cf9e8636bfd0f70e5c7",
+      "blob_sha": "7626e170178ad1bf82e2961f5d7a70e4a70e99fd",
       "source_url": "https://github.com/martintommerstigen/Baton/blob/feature/evening-local-terminal-2026-11-10/run_baton_direct.sh",
-      "retrieval": "fetched_via_authorized_connector",
-      "coverage": "selected file; no full branch-history claim",
+      "retrieval": "fetched_via_authorized_connector_2026-11-11",
+      "coverage": "Current launcher body re-read after SHA drift; adds user-local browser Native Messaging registration with explicit browser opt-in; no Greg-live claim.",
       "prior_blob_sha": "fefa2042620136b4d896f9cd268aadf77588f4fa",
       "last_rechecked_date_utc": "2026-11-11",
       "drift_class": "verified-source-content-drift",
@@ -4192,6 +4192,17 @@
       ],
       "finding": "The 11 October passive-REP source already states strong Markov lumpability; Sigrid 13 October models a participating meter; Kaja 19 October adds prediction vs safe-action fiber conditions; Selje 28 October gives explicit differential/generator closure. Do not attribute general lumpability first to Selje or Svanhild.",
       "scope": "Three newly fetched source bodies and R53 synthesis, not complete priority across all branches; no blind physical measurement."
+    },
+    "latest_routing_source_drift_2_2026_11_11": {
+      "task": "S03",
+      "repository": "martintommerstigen/Baton",
+      "ref": "feature/evening-local-terminal-2026-11-10",
+      "path": "run_baton_direct.sh",
+      "previous_blob_sha": "9b1b1d08eef1a40703998cf9e8636bfd0f70e5c7",
+      "observed_blob_sha": "7626e170178ad1bf82e2961f5d7a70e4a70e99fd",
+      "previous_and_new_bodies_read": true,
+      "change": "Launcher now attempts user-local browser Native Messaging registration if installer file exists, warning rather than aborting on failure; extension still needs human approval.",
+      "evidence": "GitHub source only, no local install, no existing-chat wake"
     }
   }
 }
