@@ -78,11 +78,53 @@ def test(core: Path) -> dict:
         }
 
 
+
+def test_hidden_nonce_admissibility(core: Path) -> dict:
+    """Same reported O after T, different future replay admission via hidden nonce."""
+    with tempfile.TemporaryDirectory(prefix=".eik-c31-nonce-", dir=Path.home()) as folder:
+        root = Path(folder)
+        a, b = root / "a", root / "b"
+        invoke(core, "init-v3", a)
+        b.mkdir(mode=0o700)
+        shutil.copyfile(a / "events.rw0", b / "events.rw0")
+        invoke(core, "offer", a, "unverified", "spire_1", "geomagnetic", "17", "nonce_a")
+        invoke(core, "offer", b, "unverified", "spire_1", "geomagnetic", "17", "nonce_b")
+        invoke(core, "step", a, "1")
+        invoke(core, "step", b, "1")
+        observed_a = json.loads(invoke(core, "json", a))
+        observed_b = json.loads(invoke(core, "json", b))
+        assert observed_a == observed_b
+        assert observed_a["event_count"] == 3 and observed_a["local_cycles"] == 1
+        before_a = head(invoke(core, "verify", a))
+        before_b = head(invoke(core, "verify", b))
+        assert before_a != before_b
+        # The exact same subsequent offer must be refused in A (nonce used)
+        # but recorded in B (nonce not used), with no external sensor authority.
+        replay = subprocess.run(
+            [str(core), "offer", str(a), "unverified", "spire_1",
+             "geomagnetic", "17", "nonce_a"],
+            text=True, capture_output=True, timeout=20, check=False,
+        )
+        assert replay.returncode != 0 and "replayed offer" in replay.stderr
+        assert head(invoke(core, "verify", a)) == before_a
+        invoke(core, "offer", b, "unverified", "spire_1", "geomagnetic", "17", "nonce_a")
+        assert head(invoke(core, "verify", b)) != before_b
+        assert json.loads(invoke(core, "json", b))["event_count"] == 4
+        return {
+            "classification": "NEG/DEM chosen G3 Core; not physical GEN",
+            "post_T_reported_observations_equal": True,
+            "post_T_source_heads_distinct": True,
+            "same_next_offer": "nonce_a to spire_1",
+            "A": "replay refused, journal unchanged",
+            "B": "unverified offer recorded, journal advanced",
+            "independent_physical_q": False,
+        }
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--core", type=Path, required=True)
     args = p.parse_args()
-    print(json.dumps(test(args.core.resolve()), sort_keys=True))
+    print(json.dumps({"pending_target": test(args.core.resolve()), "used_nonce": test_hidden_nonce_admissibility(args.core.resolve())}, sort_keys=True))
 
 
 if __name__ == "__main__":
