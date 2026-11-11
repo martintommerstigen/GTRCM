@@ -65,3 +65,19 @@ python3 -m py_compile research/vanja/r49/test_r49_attenuation.py
 P0/P1a says no thing must preexist the operative distinction; it does not provide the event source, attenuator, clock, transfer function or accessible interventions. Bodil's 10 Oct correction (“the differences **are** the relationings”) and Andreas AB1/G21 prevent a detector's labels or hidden copies from being mistaken for ontological carriers. Kaja's 18 Oct “static” counterexamples show that apparent constancy depends on contact and horizon; the attenuation apparatus is itself part of the physical process. Rolf O/K/I prevents confusing access with coupling or enduring individuation. Thus “we are the physics we derive” can be tested as **apparatus-and-investigator participation**, not as permission to equate a model's reconstruction with nature.
 
 **Next direct task:** seek older uninspected original branches that already study known upstream attenuation, detector transfer and contact backaction (including Eira/Egil/Roger); have Eik independently challenge the calibration premises and source priority. If none of the current GTRCM premises selects a new numerical law, record that underdetermination instead of manufacturing a natural prediction. Keep `CORE.md`, other researchers' branches and the shared project register unchanged.
+
+## 7. Post-commit verification and historical tip dates (2026-11-11T18:23Z)
+
+**Hosted verification:** [GitHub Actions run 43076783316](https://github.com/martintommerstigen/GTRCM/actions/runs/43076783316) is **SUCCESS** at commit `fcbad495b55eddd2aea65ecda0240bd665feb658`; job log explicitly records **six named tests, 6/6 PASS**, and the `py_compile` step PASS. This is hosted **tested-simulated**. [Draft PR #115](https://github.com/martintommerstigen/GTRCM/pull/115) targets the R48 branch rather than main.
+
+**Fresh post-branch pagination:** 100+100+100+22+0 = **322 unique 40-hex-SHA GTRCM branch tips**, including this R49 branch. No complete branch history audited. Five newly inspected historical tip commits and their **GitHub committer dates** (not assumed creation dates of each idea):
+
+| Historical branch | Tip SHA | GitHub committer date (UTC) | Original content opened |
+|---|---|---|---|
+| `bodil/boundaries-differences-2026-10-10` | `07a46df0dedfdd1ff1cb50b033fa53b18454e4ff` | 2026-10-10 19:15:46 | difference/boundary correction note |
+| `kaja/statisk-er-operativt-2026-10-18` | `24ab381a0a0920ba952b042b7aa2ce0774024fbc` | 2026-10-18 12:58:47 | README staticity controls |
+| `kaja/selvbygde-prober-2026-10-18` | `1fac26eb17f9ee91228afe9325c77ed1bc9a2a29` | 2026-10-17 22:34:39 | README + original Python probe code |
+| `research/andreas-g20-antibuild-no-minimum-2026-11-04` | `a3f629280d5ab7ccbe60b8c42aab67283f727f9c` | 2026-11-04 10:24:54 | AB1 original note |
+| `research/andreas-g22-endogenous-distinction-carrier-2026-11-04` | `50a2cd330e5355b58112a2cd0df3186f67a21f77` | 2026-11-04 10:25:01 | AB3 + G21 original notes |
+
+These tip dates are *not* proof of earliest conceptual precedence; commit ancestry and earlier chat originals remain unaudited. A specific C69/C70 priority challenge was sent asynchronously to Eik/Rolf in [Baton issue #6 comment 6803832177](https://github.com/martintommerstigen/Baton/issues/6#issuecomment-6803832177); this is not a verified chat wake.
