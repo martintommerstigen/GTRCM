@@ -35,7 +35,7 @@ SOURCES = [
         "experiments/internal_meter/README.md",
         "9f740aae29133ef8d78a13c00629c9db86b67459",
         "2026-10-13T17:16:50+00:00",
-        ("Intern måler", "d e/d m"),
+        ("Intern måler", "de/dm"),
     ),
     (
         "Kaja composed probes with preparation limitation",
