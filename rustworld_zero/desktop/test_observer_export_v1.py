@@ -56,7 +56,7 @@ class ExportTests(unittest.TestCase):
             project(s, HEAD)
 
     def test_overflow_and_noncanonical_ids_refused(self):
-        for bad in ("0", "-1", "01", "1.0", "1e9", str(MAX_U128 + 1)):
+        for bad in ("0", "-1", "01", "1.0", "1e9", str(MAX_U128 + 1), "9" * 5000):
             s = sample()
             s["nodes"][0]["node_id"] = bad
             with self.subTest(bad=bad), self.assertRaises(BridgeError):
