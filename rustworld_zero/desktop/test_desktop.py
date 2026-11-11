@@ -41,7 +41,8 @@ elif action == "json":
     print(json.dumps({
         "protocol": "rustworld-zero-observer-v1",
         "nodes": x["nodes"], "regions": ["Air"],
-        "event_count": x["count"], "policy_version": 3
+        "event_count": x["count"], "local_cycles": x["count"] - 1,
+        "probes": 0, "region_resources": [0], "policy_version": 3
     }))
 elif action == "verify":
     print("PASS event_replay=1")
