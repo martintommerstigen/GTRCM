@@ -91,7 +91,7 @@ class CoreBridge:
         # Reject incompatible projections as loss of O, not as a successful
         # readback that can authorize another automatic Core step.
         if (
-            any(not isinstance(region, str) for region in obj["regions"])
+            any(not isinstance(region, str) or not region for region in obj["regions"])
             or any(
                 not isinstance(node, dict)
                 or not isinstance(node.get("label"), str)
@@ -101,6 +101,22 @@ class CoreBridge:
             or not isinstance(obj.get("region_resources", []), list)
         ):
             raise BridgeError("Malformed Core observer projection fields")
+        # An apparently successful readback must contain the counters used
+        # to authorize the next automatic mutation. A protocol tag alone is
+        # not proof that the projection is complete or internally coherent.
+        if (
+            type(obj.get("policy_version")) is not int
+            or obj["policy_version"] not in (1, 2, 3)
+            or any(
+                type(obj.get(key)) is not int or obj[key] < 0
+                for key in ("event_count", "local_cycles", "probes")
+            )
+            or not obj["regions"]
+            or len(obj["region_resources"]) != len(obj["regions"])
+            or any(type(value) is not int or value < 0 for value in obj["region_resources"])
+            or any(node["region"] not in obj["regions"] for node in obj["nodes"])
+        ):
+            raise BridgeError("Malformed Core observer counters or region mapping")
         return obj
 
     def step(self, count: int = 1) -> str:
