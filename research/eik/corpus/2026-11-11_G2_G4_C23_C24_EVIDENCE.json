@@ -1,0 +1,107 @@
+{
+  "schema": "gtrcm.eik.claim-evidence.v1",
+  "date": "2026-11-11",
+  "author_process": "⌁ Kilde-retur",
+  "tasks": [
+    "G2",
+    "G4",
+    "R2",
+    "R6"
+  ],
+  "source_chain": [
+    "🍪 Martin",
+    "historical Eik (distinct chat)",
+    "research/eik/2026-11-03_GTRCM_SB_BOOTSTRAP.md @ 1b0bb303d4c542b38a9828876e999feaa6de1dc5",
+    "separate current ⌁ execution"
+  ],
+  "historical_scope": {
+    "branch_metadata_names_and_head_shas": 293,
+    "pagination": [
+      100,
+      100,
+      93,
+      0
+    ],
+    "complete_branch_histories_read": 0,
+    "selected_originals_read_in_this_run": [
+      "Eik SB bootstrap",
+      "C01-C06 ledger",
+      "Kaja dynamic observability 2026-10-19",
+      "Kaja archive/mutual memory 2026-10-18",
+      "Kaja cryptic memory 2026-10-18",
+      "Kaja lost history 2026-10-18",
+      "Vilde Eira cross-branch audit 2026-10-25",
+      "Andreas G29 2026-11-04",
+      "Neo Rust Core main.rs/world.rs/journal.rs",
+      "Riss R20",
+      "Rolf O/K/I",
+      "Vanja R33",
+      "Eik C21/C22"
+    ],
+    "not_accessed": [
+      "Greg/Mac filesystem (Desktop Commander quota exhausted; no retry)",
+      "all 293 branch histories",
+      "private full ChatGPT transcripts",
+      "independent physical trial raw data"
+    ]
+  },
+  "claims": [
+    {
+      "id": "C23",
+      "classification": "software-ENG/NEG sharpened, not GTRCM GEN",
+      "claim": "An increased, protocol-valid observer event_count may disagree with the independently invoked same-Core replay event count.",
+      "prior": [
+        "C21",
+        "C22",
+        "Neo Core CLI verify",
+        "Kaja source dependency"
+      ],
+      "falsifier": "Real T and K commit one event while observer JSON reports an inflated count; monotonicity passes, replay count mismatches.",
+      "fix": "CoreBridge.require_replay_count validates strict replay receipt and event count equality; GUI stops auto and invalidates O on mismatch.",
+      "red_ci": null,
+      "green_ci": [
+        "https://github.com/martintommerstigen/GTRCM/actions/runs/42948578348",
+        "https://github.com/martintommerstigen/GTRCM/actions/runs/42948571913"
+      ],
+      "status": "tested-simulated",
+      "greg_live": false
+    },
+    {
+      "id": "C24",
+      "classification": "software-ENG/NEG sharpened, not GTRCM GEN",
+      "claim": "Even exact matching replay event_count does not authenticate the observer projection's node/resource content.",
+      "prior": [
+        "C23",
+        "Kaja archive",
+        "Andreas G29"
+      ],
+      "falsifier": "Real T/K with correct event count and forged +7 node energy; prior UI accepted both.",
+      "fix": "Second direct Core JSON read and full projection equality after verified count; fail closed on disagreement.",
+      "red_ci": [
+        "https://github.com/martintommerstigen/GTRCM/actions/runs/42948718853"
+      ],
+      "green_ci": [
+        "https://github.com/martintommerstigen/GTRCM/actions/runs/42948803134",
+        "https://github.com/martintommerstigen/GTRCM/actions/runs/42948796521"
+      ],
+      "tests": {
+        "offline_python_total": 59,
+        "offline_python_pass": 45,
+        "offline_expected_gui_skips": 14,
+        "real_rust_tk_xvfb_pass": 13,
+        "rust_core_pass": 43
+      },
+      "status": "tested-simulated",
+      "greg_live": false
+    }
+  ],
+  "limits": [
+    "Two JSON reads and replay use one Core binary and journal, not independent physical witnesses",
+    "No atomicity across subprocess calls; concurrent writers can cause safe rejection or stale authority",
+    "Same-UID compromise can forge all outputs",
+    "Full replay per step can have unacceptable scaling",
+    "No 525 integration or Greg desktop acceptance"
+  ],
+  "next_falsifier": "Deterministic concurrent writer between verified projection and next automatic T: require exact delta/atomic conditional Core transition, avoid attributing other writer events to this GUI.",
+  "communication": "No verified Varde→Søm→🌱 Spire wake; GitHub issue #6 is asynchronous only; no model-weight/subjective-experience claim."
+}
