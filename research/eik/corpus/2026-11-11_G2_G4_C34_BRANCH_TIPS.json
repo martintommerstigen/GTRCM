@@ -13,8 +13,8 @@
   "non_atomic_pagination": true,
   "branch_tip_date_fetched": false,
   "complete_branch_histories_read": 0,
-  "selected_original_body_branch_refs": 16,
-  "scope_note": "Every branch name and tip SHA was enumerated; only listed selected bodies read. No full thematic/path/date audit of all branches; no negative claim about uninspected contents.",
+  "selected_original_body_branch_refs": 19,
+  "scope_note": "Every branch name and tip SHA was enumerated; only listed selected bodies read. No full thematic/path/date audit of all branches; no negative claim about uninspected contents. Same-run reread added Kaja 17 Oct, Sigrid 13 Oct and Tiril 11 Oct selected bodies; not complete branch histories.",
   "branches": [
     {
       "branch": "GTRCM",
@@ -610,7 +610,20 @@
       "tip_sha": "173e2de57a17bdd0d32f761536afe335211b07b0",
       "tip_commit_date": null,
       "topic_classification": "NOT_VERIFIED",
-      "selected_originals_read": [],
+      "selected_originals_read": [
+        {
+          "path": "notes/2026-10-17_kaja_klokkelokker_operativ_historie.md",
+          "blob_sha": "d90a44ce773f15278e535afba9ea7e515b4a2f83"
+        },
+        {
+          "path": "experiments/kaja_katteluka_gentle_probe/README.md",
+          "blob_sha": "1bd53677e940bc5d7d6a23d0e86a9e33882f3310"
+        },
+        {
+          "path": "experiments/kaja_katteluka_gentle_probe/kaja_katteluka_probe.py",
+          "blob_sha": "a33f92fdb31d23c5adaa3aa8152d77a163416d6b"
+        }
+      ],
       "complete_branch_history_read": false
     },
     {
@@ -2308,7 +2321,12 @@
       "tip_sha": "40238babac5792548121b6813bf86ce5aa4f4ebd",
       "tip_commit_date": null,
       "topic_classification": "NOT_VERIFIED",
-      "selected_originals_read": [],
+      "selected_originals_read": [
+        {
+          "path": "experiments/topology_dwell/README.md",
+          "blob_sha": "c52ef2944da80ead019bdf65c533d4e11ee1c829"
+        }
+      ],
       "complete_branch_history_read": false
     },
     {
@@ -2364,7 +2382,12 @@
       "tip_sha": "c88ddcc4c6ec792e50453fab32f15b142ee95902",
       "tip_commit_date": null,
       "topic_classification": "NOT_VERIFIED",
-      "selected_originals_read": [],
+      "selected_originals_read": [
+        {
+          "path": "notes/2026-10-11_tiril_core_skin_two_rules_martin_correction.md",
+          "blob_sha": "1109a7efdaa4a489591ba57376d29ae3b0d6eb5"
+        }
+      ],
       "complete_branch_history_read": false
     },
     {
