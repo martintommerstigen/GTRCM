@@ -10,25 +10,31 @@
     "G5"
   ],
   "branch_snapshot_count": 328,
-  "coverage": "5 selected branch trees and some original files, zero complete histories",
+  "coverage": "6 selected branch trees and some original files, zero complete histories",
   "g3_status": "OPEN",
   "nature_data_tested": false,
   "claims": [
     {
       "id": "C94",
       "label": "JA does not require separate hidden actualizer",
-      "classification": "historical_correction",
+      "classification": "earlier_narrow_Eik_quantum_then_Egil_generalization",
       "empirical_status": "not_a_nature_test",
       "assumed": [
         "chosen physical dynamical law K for quantitative predictions"
       ],
-      "derived": "P9 does not entail an additional deterministic event-selector",
+      "derived": "Eik R7 already rejects mandatory global quantum branch selector; Egil R13 later rejects mandatory extra hidden actualizer beyond a complete stochastic law; distinct scopes",
       "not_derived": [
         "K",
         "fundamental stochasticity"
       ],
       "falsifier": "Produce a GTRCM-derived quantitative constraint that excludes one of Egil R4's physically distinguishable K_p alternatives before inspecting nature data",
       "sources": [
+        {
+          "branch": "research/eik-full-physics-2026-11-03",
+          "commit": "2c627cd5f0a4a48bceec2f15dd8a4487fef1bad2",
+          "path": "research/eik/2026-11-03_EIK_R7_RELATIV_KVANTEAKTUALISERING.md",
+          "blob": "726220e86c10dc335bb810b313876afe5d3e0aea"
+        },
         {
           "branch": "research/egil-r7-actualization-and-born-2026-11-04",
           "commit": "043df5771ada6b6d9ce1851ab10ade40f0d8a26f",
