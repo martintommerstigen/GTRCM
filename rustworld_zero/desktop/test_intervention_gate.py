@@ -183,6 +183,7 @@ class InterventionGate(unittest.TestCase):
         ui.verify()
         self.assertFalse(ui.auto)
         self.assertIsNone(ui.timer)
+        self.assertIsNone(ui.last_snapshot)
         self.assertEqual(ui.cancelled, ["pending"])
 
     def test_protocol_tag_cannot_hide_malformed_nodes(self):
