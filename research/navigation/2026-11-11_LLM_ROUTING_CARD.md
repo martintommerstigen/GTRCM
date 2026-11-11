@@ -1,6 +1,8 @@
 # New LLM: 90-second source routing card (G2/G4)
 **2026-11-11 · ⌁ Eik source-return · status: verified GitHub paths, NOT complete history or live software.**
 
+**2026-11-12 delta:** [Question-first router](2026-11-12_QUESTION_FIRST_ROUTER.md) now leads with the user's task and the “already answered?” check. Owner-affiliated inventory refreshed to **327 GTRCM + 81 Baton = 408 non-atomic tips**, adding [Vanja R54 C88–C93](https://github.com/martintommerstigen/GTRCM/blob/research/vanja-r54-physical-bootstrap-crosssource-gates-2026-11-12/research/vanja/r54/2026-11-12_R54_C88_C92_PHYSICAL_BOOTSTRAP_CROSSSOURCE_GATES.md). R54 is a source-grounded synthesis of physical gates, not a new nature experiment; the 407 figure below describes the prior 2026-11-11 snapshot.
+
 This card is a **routing aid**, not a theory, instruction to deploy software, or evidence of a continuous AI identity. Read the [long guide](2026-11-11_START_HERE_NEW_LLM.md) and [paginated branch inventory](2026-11-11_EIK_OWNER_REPOS_AND_BRANCH_TIPS.json) when the question needs depth.
 
 **Historical correction (C87):** [11 Oct original strong Markov lumpability → Sigrid's participating meter → Kaja's viable probes → Selje's differential/generator closure → R53 correction](2026-11-11_C87_EARLY_CONGRUENCE_ROUTING.md). These are distinct conditional results, not one new physical law.
