@@ -384,7 +384,7 @@ class RealCoreGuiSmoke(unittest.TestCase):
             finally:
                 ui.close()
 
-    def test_real_core_inflated_k_counter_rejected_by_replay(self):
+    def test_real_core_inflated_k_counter_rejected_by_exact_delta(self):
         """A real K commits once, but an inflated observer count is refused."""
         from app import Observatory
 
@@ -414,7 +414,7 @@ class RealCoreGuiSmoke(unittest.TestCase):
                 self.assertFalse(ui.auto)
                 self.assertIsNone(ui.timer)
                 self.assertIsNone(ui.last_snapshot)
-                self.assertIn("disagrees", ui.status.get())
+                self.assertIn("foreldet", ui.status.get())
                 self.assertIn("PASS", bridge.verify())
                 self.assertEqual(actual_snapshot(), after)
             finally:
