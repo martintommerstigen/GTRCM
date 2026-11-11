@@ -50,17 +50,19 @@ class FakeCore:
         self.reads = 0
         self.unreadable = False
         self.fail_after_step = False
+        self.stale_after_step = False
 
     def snapshot(self):
         self.reads += 1
         if self.unreadable:
             raise BridgeError("synthetic observer channel lost")
+        reported = self.steps - 1 if self.stale_after_step and self.steps > 0 else self.steps
         return {
             "nodes": [],
             "regions": [],
             "policy_version": 3,
-            "event_count": self.steps,
-            "local_cycles": self.steps,
+            "event_count": reported,
+            "local_cycles": reported,
         }
 
     def step(self, count):
@@ -145,6 +147,7 @@ class ObservationFailureGate(unittest.TestCase):
         ui = HeadlessHarness(core)
         ui.auto = True
         ui.timer = "pending"
+        ui.last_snapshot = core.snapshot()
         self.assertFalse(ui.step())
         self.assertEqual(core.steps, 1)
         self.assertFalse(ui.auto)
@@ -164,6 +167,31 @@ class ObservationFailureGate(unittest.TestCase):
         self.assertFalse(ui.auto)
         self.assertEqual(ui.cancelled, ["pending"])
 
+
+    def test_manual_step_requires_prior_observation(self):
+        core = FakeCore()
+        ui = HeadlessHarness(core)
+        ui.auto = True
+        ui.timer = "pending"
+        self.assertFalse(ui.step())
+        self.assertEqual(core.steps, 0)
+        self.assertFalse(ui.auto)
+        self.assertEqual(ui.cancelled, ["pending"])
+        self.assertIn("ingen gyldig", ui.status.value)
+
+    def test_valid_but_stale_readback_after_commit_stops_auto(self):
+        core = FakeCore()
+        core.stale_after_step = True
+        ui = HeadlessHarness(core)
+        ui.start()
+        self.assertEqual(core.steps, 1)
+        self.assertFalse(ui.auto)
+        self.assertIsNone(ui.timer)
+        self.assertIsNone(ui.last_snapshot)
+        self.assertEqual(ui.scheduled, [])
+        self.assertIn("foreldet", ui.status.value)
+        ui._tick()
+        self.assertEqual(core.steps, 1)
 
 if __name__ == "__main__":
     unittest.main()
