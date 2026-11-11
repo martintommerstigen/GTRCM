@@ -4123,11 +4123,11 @@
       "method": "17 existing anchors freshly re-fetched and SHA-matched; two R48 original files fetched directly and SHA-verified",
       "scope": "Historical checks from prior runs plus three newly fetched originals (11 Oct, Sigrid, R53); NOT a fresh recheck of all 26.",
       "latest_selected_route_recheck": {
-        "routes": 9,
-        "matched": 9,
-        "negative_exact_path_controls_rechecked": 2,
+        "routes": 16,
+        "matched": 16,
+        "negative_exact_path_controls_rechecked": 0,
         "checked_date_utc": "2026-11-11",
-        "note": "Live GitHub fetch_file checks, distinct from offline fixture validator"
+        "note": "All sixteen exact repo/ref/path canonical source blobs freshly fetched via authorized GitHub connector after S03 drift correction; no new negative exact-path HTTP checks this run; no independent new-LLM or Greg-live trial."
       }
     },
     "newcomer_routing_card": "research/navigation/2026-11-11_LLM_ROUTING_CARD.md",
@@ -4203,6 +4203,18 @@
       "previous_and_new_bodies_read": true,
       "change": "Launcher now attempts user-local browser Native Messaging registration if installer file exists, warning rather than aborting on failure; extension still needs human approval.",
       "evidence": "GitHub source only, no local install, no existing-chat wake"
+    },
+    "python_regression_2026_11_11": {
+      "passed": 12,
+      "total": 12,
+      "environment": "local container Python unittest; not GitHub Actions or Greg",
+      "tested_source_blob_sha": "343dcc2ff95dc14c2cb2568485275d548ea800a2",
+      "tested_test_blob_sha": "a9b33920e5a5c4602d1741673694589b4a3dd801",
+      "negative_tests_added": [
+        "malformed branch head SHA",
+        "malformed source anchor blob SHA"
+      ],
+      "scope": "offline inventory/fixture validation only"
     }
   }
 }
