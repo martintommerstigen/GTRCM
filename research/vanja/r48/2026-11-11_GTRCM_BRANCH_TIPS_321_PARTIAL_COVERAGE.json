@@ -5,17 +5,19 @@
   "sha_valid": true,
   "unique_names": 321,
   "complete_branch_histories_read": 0,
-  "commit_dates_verified": 19,
-  "limitations": "Git ref collection yielded all 321 refs without conventional page parameter; dates and per-branch full file trees not exhaustively audited. Branch tips are not content review. Selected tip dates were read from GitHub commit metadata; they are not earliest-original discovery dates. Additional Roger R42–R46 source files were inspected after the first inventory snapshot.",
+  "commit_dates_verified": 21,
+  "limitations": "Git ref collection yielded all 321 refs without conventional page parameter; dates and per-branch full file trees not exhaustively audited. Branch tips are not content review. Selected tip dates were read from GitHub commit metadata; they are not earliest-original discovery dates. Additional Roger R42–R46 source files were inspected after the first inventory snapshot. Eira PDF original was not accessed; only its 13 Oct source map and B203 follow-up report were read directly from GitHub.",
   "branches": [
     {
       "branch": "GTRCM",
       "sha": "f8b32322024b14f9485b6fe688031a5c3bbc73f4",
-      "commit_date": null,
+      "commit_date": "2026-10-13T15:30:12Z",
       "theme_hint": "GTRCM",
-      "original_files_read_in_this_run": [],
+      "original_files_read_in_this_run": [
+        "GTRCM_HELHET/05_EIRA_PDF_PRIMARKILDEKART.md"
+      ],
       "source_url": "https://github.com/martintommerstigen/GTRCM/tree/GTRCM",
-      "coverage": "tip_only_unread"
+      "coverage": "selected_file_bodies_only"
     },
     {
       "branch": "RustWorld",
@@ -796,11 +798,13 @@
     {
       "branch": "reading/family-history-and-dogma-2026-10-13",
       "sha": "f2a993041f5399ba8fb9197612b0b8dbaa096e38",
-      "commit_date": null,
+      "commit_date": "2026-10-13T19:31:42Z",
       "theme_hint": "reading",
-      "original_files_read_in_this_run": [],
+      "original_files_read_in_this_run": [
+        "notes/2026-10-13_e12b203_observasjonskongruens_og_akademisk_sammenlikning.md"
+      ],
       "source_url": "https://github.com/martintommerstigen/GTRCM/tree/reading%2Ffamily-history-and-dogma-2026-10-13",
-      "coverage": "tip_only_unread"
+      "coverage": "selected_file_bodies_only"
     },
     {
       "branch": "reconstruction-2026-10-06",
