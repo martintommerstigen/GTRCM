@@ -28,7 +28,7 @@
       0
     ],
     "tip_sha_source": "R45 2026-11-11_GTRCM_BRANCH_TIPS_PAGINATED.json; 315 SHA reused, not all independently refreshed",
-    "selected_gtrcm_original_file_bodies": 31,
+    "selected_gtrcm_original_file_bodies": 32,
     "selected_gtrcm_branch_refs_with_original_bodies": 15,
     "metadata_only_branch_trees": [
       "hedda/full-fysisk-utledningsrevisjon-2026-10-25",
@@ -55,9 +55,33 @@
       "reported_cq_with_bound_intermediate": 12.9234,
       "reported_overestimate_factor": 95.8,
       "status": "VERIFIED",
-      "numeric_execution_status": "REPORTED_NOT_INDEPENDENTLY_REEXECUTED",
+      "numeric_execution_status": "ORIGINAL_FOUR_ROWS_VERIFIED_AND_RATIOS_INDEPENDENTLY_RECOMPUTED; ORIGINAL_SIMULATION_NOT_RERUN",
       "classification": "ALREADY_DONE_OLDER_MECHANISTIC_PRECURSOR",
-      "non_equivalence": "Not a proof of infinite Fourier support from finite primitive event budget; direct-only is incomplete truncation, not complete rival model."
+      "non_equivalence": "Not a proof of infinite Fourier support from finite primitive event budget; direct-only is incomplete truncation, not complete rival model.",
+      "original_results_blob": "5f9da946e55c372f8b27a23f53767ac254e415a1",
+      "original_results_url": "https://github.com/martintommerstigen/GTRCM/blob/3e71b7d4a5fc9b4dcd699a6164365aeae28925b8/experiments/qball_self_field/third_harmonic_results.json",
+      "ratio_recheck": [
+        {
+          "dr": 0.15,
+          "L": 30,
+          "overestimate": 95.72764224543354
+        },
+        {
+          "dr": 0.1,
+          "L": 30,
+          "overestimate": 95.77179811487206
+        },
+        {
+          "dr": 0.075,
+          "L": 30,
+          "overestimate": 95.78895048894398
+        },
+        {
+          "dr": 0.1,
+          "L": 40,
+          "overestimate": 95.77209098338795
+        }
+      ]
     },
     {
       "id": "C36B",
@@ -107,7 +131,7 @@
     "Test hidden-relaxation time against probe time in any real physical candidate, with an independently calibrated contact."
   ],
   "nature_status": "UNVERIFIED",
-  "tests_this_run": "SOURCE_SHA_AND_COMMIT_VERIFIED; NO_NEW_NUMERICAL_TEST",
+  "tests_this_run": "SOURCE_SHA_AND_COMMIT_VERIFIED; FOUR_ORIGINAL_JSON_ROWS_ARITHMETICALLY_RECHECKED; NO_NEW_SIMULATION",
   "greg_live": "NOT_TESTED",
   "model_weight_change": "NOT_INFERRED",
   "subjective_experience": "NOT_INFERRED"
