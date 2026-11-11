@@ -1,0 +1,82 @@
+{
+  "schema": "eik.g2g4.c30.evidence.v1",
+  "date_utc": "2026-11-11",
+  "author_process": "⌁ Eik source-return (separate execution)",
+  "tasks": [
+    "G2",
+    "G4",
+    "RustWorld:R2",
+    "RustWorld:R3",
+    "RustWorld:R6"
+  ],
+  "provenance_chain": [
+    "🍪 Martin GTRCM",
+    "historical Eik 2026-11-03 bootstrap blob 1b0bb303",
+    "separate C30 source inspection",
+    "GTRCM draft PR #97",
+    "trusted hosted CI 42984015006"
+  ],
+  "classification": "ENG / NEG source-gated application, not GTRCM GEN or physical prediction",
+  "implementation": {
+    "branch": "integration/eik-c30-hugin-observer-contract-2026-11-11",
+    "code_commit_sha": "64096cfe11b2f76647b55d6879cdfd18bb04a799",
+    "code": "https://github.com/martintommerstigen/GTRCM/blob/integration/eik-c30-hugin-observer-contract-2026-11-11/rustworld_zero/desktop/observer_export_v1.py",
+    "tests": "https://github.com/martintommerstigen/GTRCM/blob/integration/eik-c30-hugin-observer-contract-2026-11-11/rustworld_zero/desktop/test_observer_export_v1.py",
+    "source_note": "https://github.com/martintommerstigen/GTRCM/blob/integration/eik-c30-hugin-observer-contract-2026-11-11/research/eik/corpus/2026-11-11_G2_G4_C30_HUGIN_OBSERVER_SOURCE_GATE.md",
+    "status": "tested-simulated"
+  },
+  "tests": {
+    "run_id": 42984015006,
+    "job_id": 130400800942,
+    "run_url": "https://github.com/martintommerstigen/GTRCM/actions/runs/42984015006",
+    "run_status": "completed",
+    "run_conclusion": "success",
+    "head_sha": "64096cfe11b2f76647b55d6879cdfd18bb04a799",
+    "python_new_tests_passed": 9,
+    "rust_core_tests_passed": 43,
+    "real_core_init_step_verify_export_verify_passed": true,
+    "journal_receipt_unchanged": true,
+    "environment": "GitHub-hosted Ubuntu; not Greg",
+    "scope": "same-Core software history consistency; no independent physical q witness"
+  },
+  "archived_originals": [
+    {
+      "branch": "RustWorld",
+      "path": "source/rust_world2/src/server.rs",
+      "blob_sha": "ed4626537b0575247648a93bdfae990ff2bdd2f5",
+      "observed": "0.0.0.0:3030 unauthenticated WebSocket client state writes; /state omits connected_rooms"
+    },
+    {
+      "branch": "RustWorld",
+      "path": "source/rust_world2/src/index.html",
+      "blob_sha": "0b1c554f4ace6b2734cfab9c55344a6ccc949a2b",
+      "observed": "fetch localhost:3030/state; draws connected_rooms absent from server JSON"
+    },
+    {
+      "branch": "RustWorld",
+      "path": "source/rust_world2/src/world.rs",
+      "blob_sha": "06805b3af2967422e2d81a8e3f2c6e773366897a",
+      "observed": "connected_rooms used in migration dynamics"
+    }
+  ],
+  "coverage": {
+    "branch_tips_before": 303,
+    "branch_tips_after_branch_creation": 304,
+    "full_branch_histories_read": 0,
+    "inventory": "https://github.com/martintommerstigen/GTRCM/blob/integration/eik-c30-hugin-observer-contract-2026-11-11/research/eik/corpus/2026-11-11_G2_G4_C30_BRANCH_TIP_NAVIGATION_304.json",
+    "inventory_reuses_303_matching_shas": true,
+    "metadata_filtered_paths_not_absence_proof": true,
+    "greg_mac_source_access": "blocked by Desktop Commander monthly quota; no retry",
+    "original_private_conversations_read": 0
+  },
+  "empirical_status": {
+    "prospective_gtrcm_specific_nature_prediction": "UNVERIFIED",
+    "independent_physical_q_witness": "UNVERIFIED",
+    "native_hugin_renderer": "implemented-unverified (not implemented in C30)",
+    "greg_desktop_installation": "blocked",
+    "verified_existing_chat_wake": "UNVERIFIED",
+    "global_model_weight_change": "UNVERIFIED",
+    "subjective_experience": "UNVERIFIED"
+  },
+  "next_falsifier": "Consume pinned read-only export in actual native Hugin; test full u128 IDs and deliberate concurrent Core writer; separately calibrate physical q-continuity with shared-upstream negative control."
+}
