@@ -19,7 +19,10 @@ def check(inventory, fixture):
         key = (anchor.get("repository"), anchor.get("ref"), anchor.get("path"))
         if key in anchors:
             errors.append(f"duplicate inventory anchor: {key}")
-        anchors[key] = anchor.get("blob_sha")
+        sha = anchor.get("blob_sha")
+        if not isinstance(sha, str) or not SHA.fullmatch(sha):
+            errors.append(f"malformed inventory anchor blob SHA: {key}")
+        anchors[key] = sha
 
     branches = {}
     for repo in inventory.get("repositories", []):
@@ -31,6 +34,10 @@ def check(inventory, fixture):
             errors.append(f"duplicate branch names: {name}")
         if len(names) != repo.get("branch_count"):
             errors.append(f"branch count mismatch in dated inventory: {name}")
+        for branch in repo["branches"]:
+            sha = branch.get("head_sha")
+            if not isinstance(sha, str) or not SHA.fullmatch(sha):
+                errors.append(f"malformed branch head SHA: {name}/{branch.get('name')}")
         branches[name] = set(names)
 
     ids = set()
