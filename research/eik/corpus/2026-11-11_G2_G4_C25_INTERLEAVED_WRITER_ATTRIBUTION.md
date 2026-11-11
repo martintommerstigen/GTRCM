@@ -1,6 +1,6 @@
 # ⌁ Kilde-retur — C25: journal consistency does not identify the author of a Core event
 
-**Date:** 2026-11-11 UTC. **Task:** G2/G4; RustWorld R2/R6. **Status:** RED verified, GREEN pending exact-head CI. **Classification:** ENG/NEG application, not new GTRCM law, not independent physical evidence, not a demonstration of I.
+**Date:** 2026-11-11 UTC. **Task:** G2/G4; RustWorld R2/R6. **Status:** RED and GREEN verified at exact code/test head; tested-simulated on hosted Linux, NOT Greg-live. **Classification:** ENG/NEG application, not new GTRCM law, not independent physical evidence, not a demonstration of I.
 
 ## Historical priority and assumption gate
 
@@ -23,6 +23,8 @@ Using a disposable real G3 journal and two real `CoreBridge` instances, determin
 [Fix `48bff98`](https://github.com/martintommerstigen/GTRCM/commit/48bff98800b7107bc189970c20790ee3ea2af648) replaces monotonic `>` with **exactly one event delta** after T, and exactly one event plus one probe delta after K. On any excess or missing event, invalidate projection and stop automatic continuation; never automatically retry a possibly committed operation. No Core policy or journal schema changes.
 
 **Important:** exact event delta only detects extra events **between pre/post GUI observations**. It does NOT make two subprocess calls atomic, identify a source, prevent another writer immediately after verification, or prove that the GUI's event was the only causally relevant change. An adversary able to replace the Core binary or journal can fabricate both read paths. A Core-owned atomic conditional transition with an expected prior head and explicit receipt is a possible future design, requiring separate source review and authorization.
+
+**GREEN verification and corrected test precondition:** The initial exact-delta fix [`48bff98`](https://github.com/martintommerstigen/GTRCM/commit/48bff98800b7107bc189970c20790ee3ea2af648) correctly rejected both interleaved-writer cases, but one earlier C23 K test still expected the later replay error rather than the new *earlier* exact-delta error. [Intermediate CI 42949127273](https://github.com/martintommerstigen/GTRCM/actions/runs/42949127273) failed that obsolete message expectation (not the safety invariant). [Test correction `34573b1`](https://github.com/martintommerstigen/GTRCM/commit/34573b107888cf4fd3f43d7acf4ca407b0a47b2b) preserves the rejection and checks the earlier `foreldet` result. [GREEN desktop CI 42949219602](https://github.com/martintommerstigen/GTRCM/actions/runs/42949219602), decoded job `130289305109`: **61 Python cases, 45 PASS / 16 expected headless GUI skips; 15/15 actual Rust G3 Core→Tk Xvfb tests PASS; 43/43 Rust Core tests PASS.** [GREEN portable CI 42949219746](https://github.com/martintommerstigen/GTRCM/actions/runs/42949219746) includes extracted-bundle Core→Tk→journal→replay. No Greg test.
 
 **Next falsifier:** interleave a second writer **after** the final replay/JSON consistency read but **before** the next scheduled automatic step. Does the UI perform an extra step on an outdated snapshot before noticing the discrepancy? Compare with prior Andreas temporal rights and Baton B5 provenance; do not silently infer authorship from order.
 
