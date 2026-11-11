@@ -1,0 +1,71 @@
+{
+  "schema": "eik-g2-g4-incremental-tip-delta-v8",
+  "snapshot_date_utc": "2026-11-10",
+  "base_inventory": "research/eik/corpus/2026-11-10_G2_G4_ALL_BRANCH_TIP_INVENTORY_286.json",
+  "base_count": 286,
+  "pagination": [
+    100,
+    100,
+    89,
+    0
+  ],
+  "current_count": 289,
+  "new_branches": [
+    {
+      "name": "research/vanja-r28-oki-release-gate-2026-11-10",
+      "head_sha": "e13e464671cd0a416ce9bb6c9564f5693f656101",
+      "source_url": "https://github.com/martintommerstigen/GTRCM/tree/research%2Fvanja-r28-oki-release-gate-2026-11-10",
+      "full_branch_history_read": false
+    },
+    {
+      "name": "research/vanja-r29-vilde-micro-source-reconciliation-2026-11-10",
+      "head_sha": "881fd0e81dbc030c5a19330ed4ccd56e34106b55",
+      "source_url": "https://github.com/martintommerstigen/GTRCM/tree/research%2Fvanja-r29-vilde-micro-source-reconciliation-2026-11-10",
+      "full_branch_history_read": false
+    },
+    {
+      "name": "transport/baton-greg-bus-2026-11-10",
+      "head_sha": "b53d93e7ce307b95c931eeb07e97c08d35b64d5c",
+      "source_url": "https://github.com/martintommerstigen/GTRCM/tree/transport%2Fbaton-greg-bus-2026-11-10",
+      "full_branch_history_read": false
+    }
+  ],
+  "changed_heads": [
+    {
+      "name": "integration/eik-rustworld-zero-desktop-2026-11-10",
+      "head_sha": "a414eda2bffc6166023c5e9f79ee320ba4aad349",
+      "previous_head_sha": "1f81d2d63a01ca2aea9abd5703927842d76c8eed"
+    }
+  ],
+  "removed_branches": [],
+  "content_read_this_run": [
+    {
+      "branch": "kaja/arkiv-hukommelse-gjensidighet-2026-10-18",
+      "paths": [
+        "research/kaja_arkiv_hukommelse/README.md",
+        "research/kaja_arkivbegrep/arkivgrenser.py"
+      ]
+    },
+    {
+      "branch": "integration/andreas-g24-journaled-temporal-continuity-2026-11-04",
+      "paths": [
+        "research/gaia/2026-11-04_ANDREAS_G24_JOURNALED_TEMPORAL_CONTINUITY.md"
+      ]
+    },
+    {
+      "branch": "research/vanja-r29-vilde-micro-source-reconciliation-2026-11-10",
+      "paths": [
+        "research/vanja/2026-11-10_R29_VILDE_MIKROGENERATOR_KILDE_REKONCILIERING.md"
+      ]
+    },
+    {
+      "branch": "architecture/rustworld-zero-2026-11-02",
+      "paths": [
+        "rustworld_zero/src/main.rs",
+        "research/gaia/2026-11-02_NEO_RUSTWORLD_ZERO_GRUNNLEGGELSE.md"
+      ]
+    }
+  ],
+  "complete_branch_histories_read_this_run": 0,
+  "note": "Branch tip metadata snapshot, not full branch reading; same-run own head may advance after this file commit. No claim of global novelty or full historical coverage."
+}

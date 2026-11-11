@@ -1,0 +1,92 @@
+name: RustWorld Zero portable Linux bundle
+
+on:
+  push:
+    branches:
+      - integration/eik-rustworld-zero-desktop-*
+  workflow_dispatch:
+
+jobs:
+  portable-x86_64:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify source and build Core
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(uname -m)" = "x86_64"
+          python3 -m unittest discover -s rustworld_zero/desktop -p 'test_*.py' -v
+          cargo test --offline --manifest-path rustworld_zero/Cargo.toml
+          cargo build --release --offline --manifest-path rustworld_zero/Cargo.toml
+      - name: Bundle and independently smoke extracted files
+        shell: bash
+        run: |
+          set -euo pipefail
+          BUNDLE="$RUNNER_TEMP/rustworld-zero-linux-x86_64"
+          mkdir -p "$BUNDLE/bin" "$BUNDLE/desktop"
+          install -m 755 rustworld_zero/target/release/rustworld_zero "$BUNDLE/bin/rustworld_zero"
+          install -m 644 rustworld_zero/desktop/app.py rustworld_zero/desktop/core_bridge.py rustworld_zero/desktop/install.py rustworld_zero/desktop/README.md "$BUNDLE/desktop/"
+          tar -C "$RUNNER_TEMP" -czf rustworld-zero-linux-x86_64.tar.gz rustworld-zero-linux-x86_64
+          sha256sum rustworld-zero-linux-x86_64.tar.gz > rustworld-zero-linux-x86_64.tar.gz.sha256
+          mkdir -p "$RUNNER_TEMP/rw0-bundle-extracted" "$RUNNER_TEMP/rw0-bundle-home"
+          tar -C "$RUNNER_TEMP/rw0-bundle-extracted" -xzf rustworld-zero-linux-x86_64.tar.gz
+          BIN="$RUNNER_TEMP/rw0-bundle-extracted/rustworld-zero-linux-x86_64/bin/rustworld_zero"
+          APP="$RUNNER_TEMP/rw0-bundle-extracted/rustworld-zero-linux-x86_64/desktop/install.py"
+          WORLD="$RUNNER_TEMP/rw0-bundle-extracted/disposable-world"
+          "$BIN" init-v3 "$WORLD"
+          "$BIN" step "$WORLD" 1
+          "$BIN" verify "$WORLD"
+          python3 "$APP" --core "$BIN" --home "$RUNNER_TEMP/rw0-bundle-home" --no-shortcut
+          test -s "$RUNNER_TEMP/rw0-bundle-home/.local/share/applications/rustworld-zero.desktop"
+          echo 'PASS extracted portable binary, Core journal and isolated launcher'
+      - name: Install GUI dependencies for extracted-bundle acceptance
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y xvfb python3-tk
+      - name: Extracted bundle real Core to Tk GUI smoke
+        shell: bash
+        run: |
+          set -euo pipefail
+          export BUNDLE="$RUNNER_TEMP/rw0-bundle-extracted/rustworld-zero-linux-x86_64"
+          export BIN="$BUNDLE/bin/rustworld_zero"
+          export WORLD="$RUNNER_TEMP/rw0-bundle-extracted/disposable-world"
+          test -f "$BUNDLE/desktop/app.py"
+          test -f "$BUNDLE/desktop/core_bridge.py"
+          xvfb-run -a python3 - <<'PY'
+          import os
+          from pathlib import Path
+          import sys
+          bundle = Path(os.environ["BUNDLE"])
+          sys.path.insert(0, str(bundle / "desktop"))
+          from app import Observatory
+          from core_bridge import CoreBridge
+          bridge = CoreBridge(Path(os.environ["BIN"]), Path(os.environ["WORLD"]))
+          before = bridge.snapshot()
+          ui = Observatory(bridge)
+          ui.withdraw()
+          try:
+              assert len(ui.nodes.get_children()) == len(before["nodes"])
+              ui.capture()
+              assert ui.step() is True
+              after = bridge.snapshot()
+              assert after["event_count"] == before["event_count"] + 1
+              ui.verify()
+              assert "PASS" in ui.status.get()
+              ui.stop()
+          finally:
+              ui.close()
+          assert "PASS" in bridge.verify()
+          print("PASS extracted portable Core -> Tk -> journal -> replay")
+          PY
+      - name: Upload portable Linux bundle and checksum
+        uses: actions/upload-artifact@v4
+        with:
+          name: rustworld-zero-linux-x86_64
+          path: |
+            rustworld-zero-linux-x86_64.tar.gz
+            rustworld-zero-linux-x86_64.tar.gz.sha256
+          if-no-files-found: error
+          retention-days: 7

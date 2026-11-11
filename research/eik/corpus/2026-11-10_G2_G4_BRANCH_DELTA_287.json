@@ -1,0 +1,36 @@
+{
+  "schema": "eik-g2-g4-incremental-tip-delta-v7",
+  "snapshot_date_utc": "2026-11-10",
+  "previous_full_inventory": "research/eik/corpus/2026-11-10_G2_G4_ALL_BRANCH_TIP_INVENTORY_286.json",
+  "previous_inventory_branch_count": 286,
+  "current_pagination": [
+    100,
+    100,
+    87,
+    0
+  ],
+  "current_branch_count": 287,
+  "new_branches": [
+    {
+      "name": "research/vanja-r28-oki-release-gate-2026-11-10",
+      "head_sha": "e13e464671cd0a416ce9bb6c9564f5693f656101",
+      "source_url": "https://github.com/martintommerstigen/GTRCM/tree/research/vanja-r28-oki-release-gate-2026-11-10",
+      "directly_read_paths": [
+        "research/vanja/2026-11-10_R28_ONT_OG_OKI_RELEASE_PORT.md",
+        "research/vanja/2026-11-10_R28B_ROGER_ELDRID_VILDE_PRIORITET.md"
+      ],
+      "full_branch_history_read": false
+    }
+  ],
+  "changed_heads_at_snapshot": [
+    {
+      "name": "integration/eik-rustworld-zero-desktop-2026-11-10",
+      "previous_head_sha": "1f81d2d63a01ca2aea9abd5703927842d76c8eed",
+      "current_head_sha": "fadcfb398abc0cf968f2a6269ab7d8d784aa09c5",
+      "note": "Snapshot taken before later changes to this same branch; see live GitHub head for latest."
+    }
+  ],
+  "removed_branches": [],
+  "full_branch_histories_read_this_run": 0,
+  "note": "Incremental correction to v6. 287 tip names/SHAs paginated, not 287 branch contents. Prior 286 metadata reused only where unchanged. Branch heads can change during this run."
+}
