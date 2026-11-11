@@ -14,8 +14,8 @@ import sys
 from core_bridge import BridgeError, CoreBridge
 
 OUTPUT_PROTOCOL = "rw0-hugin-observer-v1"
-DECIMAL_ID = re.compile(r"[1-9][0-9]*\\Z")
-SHA256 = re.compile(r"[0-9a-f]{64}\\Z")
+DECIMAL_ID = re.compile(r"[1-9][0-9]*\Z")
+SHA256 = re.compile(r"[0-9a-f]{64}\Z")
 MAX_U128 = (1 << 128) - 1
 
 
