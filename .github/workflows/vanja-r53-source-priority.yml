@@ -1,0 +1,22 @@
+name: Vanja R53 historical priority source gate
+on:
+  push:
+    branches:
+      - research/vanja-r53-kaja-hedda-selje-priority-2026-11-11
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify-originals:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          persist-credentials: true
+      - name: Compile source-priority verifier
+        run: python3 -m py_compile experiments/vanja/r53/source_priority_gate.py
+      - name: Run negative integrity and chronology selftest
+        run: python3 experiments/vanja/r53/source_priority_gate.py --offline-selftest
+      - name: Verify exact original Git blobs and dates
+        run: python3 experiments/vanja/r53/source_priority_gate.py
