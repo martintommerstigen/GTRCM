@@ -92,3 +92,42 @@ The GUI first verifies the complete existing Core journal and compares a second 
 Deterministic real G3 Core/Tk negative tests inject a second writer (a) between preflight and T, (b) between preflight and K, and (c) between automatic ticks. The previous C25 post-commit writer tests remain. See [C26 source gate](../../research/eik/corpus/2026-11-11_G2_G4_C26_CONDITIONAL_HEAD_SOURCE_GATE.md). GitHub Actions must be checked at the **exact final head**; this section does not claim Greg installation or a new physical law.
 
 The commands are deliberately G3-only and leave legacy `step`/`probe` CLI operations intact for historical compatibility. Other Core clients that use legacy commands can still append between GUI actions; the GUI will refuse stale conditional transitions. A trustworthy OS file-opening/lock-inode story and production-scale replay performance remain open.
+
+
+## Hugin v2 pinned observer (C31, hosted-tested; not Greg-installed)
+
+The portable bundle from the C31 branch also contains
+observer_export_v2.py and hugin_v2_viewer.py in its desktop directory.
+They are an **offline, read-only** export and file viewer; the desktop
+launcher still opens the existing RustWorld Zero Tk observatory. This
+is not the archived native Rust/wgpu Hugin renderer and never opens
+the old Hugin UDP listener.
+
+With an existing G3 world, an absolute Core binary and a private output
+directory under your own home:
+
+~~~sh
+python3 desktop/observer_export_v2.py --core "$PWD/bin/rustworld_zero" --world "$HOME/.local/share/rustworld-zero/worlds/default" > "$HOME/rustworld-hugin-v2.json"
+python3 desktop/hugin_v2_viewer.py --input "$HOME/rustworld-hugin-v2.json"
+~~~
+
+For a source checkout, replace desktop/ with rustworld_zero/desktop/
+and use the source-built binary under rustworld_zero/target/release/.
+The export fails closed if the journal replay, second Core read,
+reported schema or node IDs do not agree. The viewer pins the imported
+file bytes and rejects symlinks, FIFOs, duplicate JSON keys, unexpected
+fields and forged digest claims. It does not auto-refresh; repeat the
+export explicitly to obtain a later report. Never treat the export as
+a signed sensor record or an authorization token.
+
+**Known epistemic limit:** The adapter preserves all fields the
+current Core observer *reports*, not all Core internals. In real G3
+tests, different pending offers or used nonces can have identical
+reported JSON but different future responses. Distinct journal SHA
+heads identify different histories, not which physical law applies.
+See the C31/C31b source notes in research/eik/corpus/ and draft PR #99.
+
+Verified on GitHub-hosted Ubuntu with 43 Rust Core tests, 9 adapter
+tests, 6 viewer negatives, a real disposable G3 Core replay and Xvfb
+Tk rendering. Portable bundle extraction and launcher smoke also
+passed. **No Greg double-click acceptance has been performed.**
