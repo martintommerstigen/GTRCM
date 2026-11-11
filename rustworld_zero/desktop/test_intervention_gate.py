@@ -19,9 +19,12 @@ from core_bridge import BridgeError, CoreBridge
 
 class Consent:
     decision = True
+    on_prompt = None
 
     @classmethod
     def askyesno(cls, *_args):
+        if cls.on_prompt:
+            cls.on_prompt()
         return cls.decision
 
 source = ast.parse((Path(__file__).parent / "app.py").read_text(encoding="utf-8"))
@@ -122,6 +125,7 @@ class Harness:
 class InterventionGate(unittest.TestCase):
     def setUp(self):
         Consent.decision = True
+        Consent.on_prompt = None
 
     def test_manual_o_failure_cancels_pending_auto(self):
         core = Core()
@@ -138,6 +142,7 @@ class InterventionGate(unittest.TestCase):
         core = Core()
         ui = Harness(core)
         core.on_probe = lambda: self.assertFalse(ui.auto)
+        Consent.on_prompt = lambda: (self.assertFalse(ui.auto), self.assertIsNone(ui.timer))
         ui.probe()
         self.assertEqual(core.probes, 1)
         self.assertFalse(ui.auto)
@@ -145,15 +150,17 @@ class InterventionGate(unittest.TestCase):
         self.assertEqual(ui.cancelled, ["pending"])
         self.assertEqual(ui.last_snapshot["event_count"], 2)
 
-    def test_cancelled_k_does_not_pause_or_mutate(self):
+    def test_cancelled_k_pauses_before_modal_without_mutation(self):
         Consent.decision = False
         core = Core()
         ui = Harness(core)
+        Consent.on_prompt = lambda: (self.assertFalse(ui.auto), self.assertIsNone(ui.timer))
         ui.probe()
         self.assertEqual(core.probes, 0)
-        self.assertTrue(ui.auto)
-        self.assertEqual(ui.timer, "pending")
-        self.assertEqual(ui.cancelled, [])
+        self.assertFalse(ui.auto)
+        self.assertIsNone(ui.timer)
+        self.assertEqual(ui.cancelled, ["pending"])
+        self.assertIn("forblir stoppet", ui.status.value)
 
     def test_k_readback_loss_stops_and_invalidates(self):
         core = Core()
