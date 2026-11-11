@@ -33,6 +33,14 @@ class R33HistoricalProvenance(unittest.TestCase):
         self.assertTrue(any("not a no-go for full cfs" in s.lower()
                             for s in entry["limitations"]))
 
+    def test_no_first_claim_preserves_october_10_and_13_priority(self):
+        entry = self.by_id["R33-C32-STATIC-NO-FIRST-REPERTOIRE-BOUNDARY"]
+        paths = [s["path"] for s in entry["sources"]]
+        self.assertIn("reconstruction/GTRCM_2026-10-10_MINA_SAMLET.md", paths)
+        self.assertIn("reconstruction/GTRCM_2026-10-10_H1_KORRIGERING.md", paths)
+        self.assertIn("GTRCM_HELHET/00_GTRCM_SOM_HELHET.md", paths)
+        self.assertTrue(any("not verified May/June" in s for s in entry["limitations"]))
+
     def test_branch_inventory_is_paged_and_not_misreported_as_read(self):
         data = self.inventory
         self.assertEqual(data["branch_count"], 293)
