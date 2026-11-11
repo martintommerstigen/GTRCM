@@ -1,0 +1,22 @@
+name: Vanja R50 G3 source and release gate
+on:
+  push:
+    branches:
+      - research/vanja-r50-physical-selector-release-gate-2026-11-11
+  pull_request:
+    paths:
+      - 'research/vanja/r50/**'
+      - '.github/workflows/vanja-r50-g3-release-gate.yml'
+  workflow_dispatch:
+jobs:
+  exact-source-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Verify source catalog and negative controls
+        run: python3 -m unittest discover -s research/vanja/r50 -p 'test_r50_*.py' -v
+      - name: Compile tests
+        run: python3 -m py_compile research/vanja/r50/test_r50_g3_release_gate.py

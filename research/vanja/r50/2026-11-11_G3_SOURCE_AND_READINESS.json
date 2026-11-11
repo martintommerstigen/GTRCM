@@ -1,0 +1,220 @@
+{
+  "schema": "gtrcm-g3-readiness-v1",
+  "created": "2026-11-11",
+  "tasks": [
+    "G1",
+    "G2",
+    "G3",
+    "G4",
+    "G5"
+  ],
+  "branch_inventory": {
+    "count": 322,
+    "page_sizes": [
+      100,
+      100,
+      100,
+      22,
+      0
+    ],
+    "complete_histories_read": 0,
+    "description": "GitHub REST branch-tip snapshot, NOT 322 read branches; SHA-bearing names verified during this run."
+  },
+  "sources": [
+    {
+      "id": "knut-r17",
+      "date": "2026-11-06",
+      "kind": "mathematical-counterexample",
+      "ref": "research/knut-r17-rate-scale-no-go-2026-11-06",
+      "path": "research/knut/2026-11-06_KNUT_R17_RATE_SCALE_NO_GO_OG_FERDIG_FORM.md",
+      "sha": "5533833ceea86381520a0a13318c3c3b880c2586",
+      "url": "https://github.com/martintommerstigen/GTRCM/blob/research/knut-r17-rate-scale-no-go-2026-11-06/research/knut/2026-11-06_KNUT_R17_RATE_SCALE_NO_GO_OG_FERDIG_FORM.md",
+      "obstacle": "Composition does not select calibrated rates.",
+      "empirical_status": "not-independent-natural-test",
+      "g3_stage": "blocked",
+      "blockers": [
+        "no_GTRCM_selected_quantitative_source_law",
+        "no_prelocked_independent_natural_discriminator"
+      ]
+    },
+    {
+      "id": "kaja-clock-gravity",
+      "date": "2026-10-17",
+      "kind": "conditional-derivation",
+      "ref": "kaja/tid-gravitasjon-2026-10-17",
+      "path": "notes/2026-10-17_kaja_tid_gravitasjon_lokale_prosesser_og_skjult_transport.md",
+      "sha": "bcefc5acb2b6c46d39d5f4b224478f363f79fa93",
+      "url": "https://github.com/martintommerstigen/GTRCM/blob/kaja/tid-gravitasjon-2026-10-17/notes/2026-10-17_kaja_tid_gravitasjon_lokale_prosesser_og_skjult_transport.md",
+      "obstacle": "Optical gamma and universal coupling remain extra assumptions.",
+      "empirical_status": "not-independent-natural-test",
+      "g3_stage": "blocked",
+      "blockers": [
+        "no_GTRCM_selected_quantitative_source_law",
+        "no_prelocked_independent_natural_discriminator"
+      ]
+    },
+    {
+      "id": "hedda-full-audit",
+      "date": "2026-10-25",
+      "kind": "historical-synthesis",
+      "ref": "hedda/full-fysisk-utledningsrevisjon-2026-10-25",
+      "path": "research/hedda/2026-10-25_full_fysisk_utledning_status.md",
+      "sha": "d6c81f1e96d8cb8e6cc64544ee584d1addaec815",
+      "url": "https://github.com/martintommerstigen/GTRCM/blob/hedda/full-fysisk-utledningsrevisjon-2026-10-25/research/hedda/2026-10-25_full_fysisk_utledning_status.md",
+      "obstacle": "Full derivation explicitly not achieved; source/inertia/Born/metric remain open.",
+      "empirical_status": "not-independent-natural-test",
+      "g3_stage": "blocked",
+      "blockers": [
+        "no_GTRCM_selected_quantitative_source_law",
+        "no_prelocked_independent_natural_discriminator"
+      ]
+    },
+    {
+      "id": "truls-reference",
+      "date": "2026-10-28",
+      "kind": "mathematical-counterexample",
+      "ref": "truls/full-physics-derivation-audit-2026-10-27",
+      "path": "research/truls/2026-10-28_physically_transportable_reference_and_indistinguishable_microcontacts.md",
+      "sha": "c0ec0fb51c5d05a561fb0d53491c72834aac6b80",
+      "url": "https://github.com/martintommerstigen/GTRCM/blob/truls/full-physics-derivation-audit-2026-10-27/research/truls/2026-10-28_physically_transportable_reference_and_indistinguishable_microcontacts.md",
+      "obstacle": "Chosen reversible microcontacts show transport cost and inaccessible law distinctions.",
+      "empirical_status": "not-independent-natural-test",
+      "g3_stage": "blocked",
+      "blockers": [
+        "no_GTRCM_selected_quantitative_source_law",
+        "no_prelocked_independent_natural_discriminator"
+      ]
+    },
+    {
+      "id": "egil-born",
+      "date": "2026-11-04",
+      "kind": "conditional-derivation",
+      "ref": "research/egil-r7-actualization-and-born-2026-11-04",
+      "path": "research/egil/2026-11-04_EGIL_R7_R11_HEL_GRUNNUTLEDNING_OG_FYSIKKSELEKSJON.md",
+      "sha": "e43c19f70889936412a7fc50f50f42f4df3220b5",
+      "url": "https://github.com/martintommerstigen/GTRCM/blob/research/egil-r7-actualization-and-born-2026-11-04/research/egil/2026-11-04_EGIL_R7_R11_HEL_GRUNNUTLEDNING_OG_FYSIKKSELEKSJON.md",
+      "obstacle": "Born recovered only with Hilbert, affine mixing and physical preparation equivalence assumed.",
+      "empirical_status": "not-independent-natural-test",
+      "g3_stage": "blocked",
+      "blockers": [
+        "no_GTRCM_selected_quantitative_source_law",
+        "no_prelocked_independent_natural_discriminator"
+      ]
+    },
+    {
+      "id": "andreas-dependency",
+      "date": "2026-11-04",
+      "kind": "mathematical-counterexample",
+      "ref": "research/andreas-g30-dependency-identifiability-interventions-2026-11-04",
+      "path": "research/gaia/2026-11-04_ANDREAS_G30_DEPENDENCY_IDENTIFIABILITY_INTERVENTIONS.md",
+      "sha": "8f481fdd9de335acfc3cd2b2460711b1667eca0a",
+      "url": "https://github.com/martintommerstigen/GTRCM/blob/research/andreas-g30-dependency-identifiability-interventions-2026-11-04/research/gaia/2026-11-04_ANDREAS_G30_DEPENDENCY_IDENTIFIABILITY_INTERVENTIONS.md",
+      "obstacle": "Source dependency needs prepared intervention and independently supported baseline continuity.",
+      "empirical_status": "not-independent-natural-test",
+      "g3_stage": "blocked",
+      "blockers": [
+        "no_GTRCM_selected_quantitative_source_law",
+        "no_prelocked_independent_natural_discriminator"
+      ]
+    },
+    {
+      "id": "vanja-r18b",
+      "date": "2026-11-10",
+      "kind": "conditional-derivation",
+      "ref": "research/vanja-r18-physical-rate-common-gate-2026-11-10",
+      "path": "research/vanja/2026-11-10_R18B_KRYSSKONTAKT_UTEN_ABSOLUTT_KALIBRERING.md",
+      "sha": "97977801f70971f4f9daa6e11564bd7a3ab81314",
+      "url": "https://github.com/martintommerstigen/GTRCM/blob/research/vanja-r18-physical-rate-common-gate-2026-11-10/research/vanja/2026-11-10_R18B_KRYSSKONTAKT_UTEN_ABSOLUTT_KALIBRERING.md",
+      "obstacle": "Coincidence identification depends on physical independence; shared blind gate defeats it.",
+      "empirical_status": "not-independent-natural-test",
+      "g3_stage": "blocked",
+      "blockers": [
+        "no_GTRCM_selected_quantitative_source_law",
+        "no_prelocked_independent_natural_discriminator"
+      ]
+    },
+    {
+      "id": "vanja-r49",
+      "date": "2026-11-11",
+      "kind": "instrument-protocol",
+      "ref": "research/vanja-r49-attenuation-contact-gate-2026-11-11",
+      "path": "research/vanja/r49/2026-11-11_C69_C70_ATTENUATION_CONTACT_CALIBRATION_GATES.md",
+      "sha": "e0cdfb7e05f48ce34a79639e2eb8ad636bc9145c",
+      "url": "https://github.com/martintommerstigen/GTRCM/blob/research/vanja-r49-attenuation-contact-gate-2026-11-11/research/vanja/r49/2026-11-11_C69_C70_ATTENUATION_CONTACT_CALIBRATION_GATES.md",
+      "obstacle": "Attenuation inversion assumes a detector law and stable source, not GTRCM-selected source dynamics.",
+      "empirical_status": "not-independent-natural-test",
+      "g3_stage": "blocked",
+      "blockers": [
+        "no_GTRCM_selected_quantitative_source_law",
+        "no_prelocked_independent_natural_discriminator"
+      ]
+    },
+    {
+      "id": "eira-b129-b130-map",
+      "date": "2026-10-13",
+      "kind": "historical-synthesis",
+      "ref": "GTRCM",
+      "path": "GTRCM_HELHET/05_EIRA_PDF_PRIMARKILDEKART.md",
+      "sha": "d626eb810f40a5a31ea18714c00ae2013ce18dd2",
+      "url": "https://github.com/martintommerstigen/GTRCM/blob/GTRCM/GTRCM_HELHET/05_EIRA_PDF_PRIMARKILDEKART.md",
+      "obstacle": "Secondary source map to private original PDF; B130 prospective endpoint generator failed, raw PDF not re-read this run.",
+      "empirical_status": "not-independent-natural-test",
+      "g3_stage": "blocked",
+      "blockers": [
+        "no_GTRCM_selected_quantitative_source_law",
+        "no_prelocked_independent_natural_discriminator"
+      ]
+    },
+    {
+      "id": "egil-r15c",
+      "date": "2026-11-04",
+      "kind": "prospective-measurement-protocol",
+      "ref": "research/egil-r36-quantum-geometry-phase-information-2026-11-04",
+      "path": "research/egil/2026-11-04_R15C_EMPIRISK_MAALEVINDU_PREREG.md",
+      "sha": "476d325e4633ef684c21621afb207c4d6696c810",
+      "url": "https://github.com/martintommerstigen/GTRCM/blob/research/egil-r36-quantum-geometry-phase-information-2026-11-04/research/egil/2026-11-04_R15C_EMPIRISK_MAALEVINDU_PREREG.md",
+      "obstacle": "Precommitted /proc/stat reading protocol, not a precommitted numerical natural-law prediction.",
+      "empirical_status": "not-independent-natural-test",
+      "g3_stage": "blocked",
+      "blockers": [
+        "no_GTRCM_selected_quantitative_source_law",
+        "no_prelocked_independent_natural_discriminator"
+      ]
+    },
+    {
+      "id": "egil-r31",
+      "date": "2026-11-04",
+      "kind": "retrospective-holdout",
+      "ref": "research/egil-r36-quantum-geometry-phase-information-2026-11-04",
+      "path": "research/egil/2026-11-04_EGIL_R31_LOKALT_KLOKKEBYTTE_HOLDOUT_OG_MOTPROEVER.md",
+      "sha": "a44d3eb7a8e2064ce3aa21dc2babf7677f74fb68",
+      "url": "https://github.com/martintommerstigen/GTRCM/blob/research/egil-r36-quantum-geometry-phase-information-2026-11-04/research/egil/2026-11-04_EGIL_R31_LOKALT_KLOKKEBYTTE_HOLDOUT_OG_MOTPROEVER.md",
+      "obstacle": "Retrospectively chosen local clock interpolation, midpoint known to analyst.",
+      "empirical_status": "not-independent-natural-test",
+      "g3_stage": "blocked",
+      "blockers": [
+        "no_GTRCM_selected_quantitative_source_law",
+        "no_prelocked_independent_natural_discriminator"
+      ]
+    },
+    {
+      "id": "egil-r33",
+      "date": "2026-11-04",
+      "kind": "empirical-reanalysis",
+      "ref": "research/egil-r36-quantum-geometry-phase-information-2026-11-04",
+      "path": "experiments/egil/egil_r33_real_interferometer_aux_fringe.py",
+      "sha": "20c07d32eac5d8699948481a2a82fac4029b4450",
+      "url": "https://github.com/martintommerstigen/GTRCM/blob/research/egil-r36-quantum-geometry-phase-information-2026-11-04/experiments/egil/egil_r33_real_interferometer_aux_fringe.py",
+      "obstacle": "Source MD5 checked by historical author; auxiliary fringe 815/815 split, not gravitational signal nor prospectively locked GTRCM law.",
+      "empirical_status": "not-independent-natural-test",
+      "g3_stage": "blocked",
+      "blockers": [
+        "no_GTRCM_selected_quantitative_source_law",
+        "no_prelocked_independent_natural_discriminator"
+      ]
+    }
+  ],
+  "prospective_prediction": null,
+  "holdout_opened": false,
+  "notes": "12 source-pinned historical candidate entries, including actual reanalysis and preregistered measurement protocol; all blocked for a GTRCM-selected natural law. Eira original PDF not opened in this run."
+}
