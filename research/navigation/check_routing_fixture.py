@@ -43,6 +43,9 @@ def check(inventory, fixture):
         source = task.get("canonical", {})
         key = (source.get("repository"), source.get("ref"), source.get("path"))
         sha = source.get("blob_sha_snapshot")
+        expected_url = f"https://github.com/{key[0]}/blob/{key[1]}/{key[2]}"
+        if source.get("url") != expected_url:
+            errors.append(f"{task_id}: canonical URL disagrees with repository/ref/path")
         if not isinstance(sha, str) or not SHA.fullmatch(sha):
             errors.append(f"{task_id}: malformed snapshot blob SHA")
         if key not in anchors:
