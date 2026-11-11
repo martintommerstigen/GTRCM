@@ -91,6 +91,29 @@ class BridgeTests(unittest.TestCase):
                 self.bridge.require_replay_count(report)
         self.assertEqual(self.bridge.snapshot()["event_count"], 1)
 
+    def test_count_matching_but_forged_projection_disagrees(self):
+        self.bridge.initialize()
+        original = self.bridge._invoke
+        reads = 0
+
+        def forged_first_json(action, *args):
+            nonlocal reads
+            result = original(action, *args)
+            if action == "json":
+                reads += 1
+                if reads == 1:
+                    obj = json.loads(result)
+                    obj["nodes"][0]["energy"] = 999
+                    return json.dumps(obj)
+            return result
+
+        with patch.object(self.bridge, "_invoke", side_effect=forged_first_json):
+            report = self.bridge.snapshot()
+            self.assertEqual(report["event_count"], 1)
+            with self.assertRaisesRegex(BridgeError, "projection disagrees"):
+                self.bridge.require_replay_count(report)
+        self.assertEqual(self.bridge.snapshot()["event_count"], 1)
+
     def test_read_only_projection_does_not_change_core(self):
         self.bridge.initialize()
         before = (self.world / "state.json").read_bytes()
