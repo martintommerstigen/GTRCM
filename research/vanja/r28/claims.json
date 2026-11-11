@@ -510,7 +510,18 @@
         "Sølve R45/R47 already prove S infimum 1/4 not attained in regular 2-atom sector, and a regular timelike commuting pair has temporal C=0",
         "not a no-go for full CFS, 3+ atoms, arbitrary trace, or physical clocks",
         "no new mathematical calculation or model rerun in R33",
-        "does not derive any quantitative natural law"
+        "does not derive any quantitative natural law",
+        "The general timelike-versus-time-order distinction is explicitly pre-existing CFS theory; R47 supplies only a restricted two-atom regular-sector example, not general mathematical priority"
+      ],
+      "external_prior_art": [
+        {
+          "url": "https://causal-fermion-system.com/theory/physics/causal-structure/",
+          "claim": "CFS official site explicitly distinguishes timelike separation from ordering; timelike or lightlike pair may have C(x,y)=0, including x=y"
+        },
+        {
+          "url": "https://causal-fermion-system.com/theory/math/cones/",
+          "claim": "Official time-direction functional C(x,y)=i tr(yx pi_y pi_x - xy pi_x pi_y)"
+        }
       ]
     },
     {
