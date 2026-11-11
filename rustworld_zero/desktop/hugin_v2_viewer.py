@@ -6,16 +6,19 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import hmac
 import json
 import os
 from pathlib import Path
 import stat
 import sys
+import re
 
 from core_bridge import BridgeError, no_symlink_components
 from observer_export_v2 import validate_export
 
 MAX_FILE_BYTES = 2_000_000
+HEX_SHA256 = re.compile(r"[0-9a-f]{64}\\Z")
 
 
 def _unique_pairs(pairs):
@@ -31,8 +34,17 @@ def _invalid_constant(value):
     raise BridgeError("Non-finite JSON constant: " + value)
 
 
-def load_pinned(path: Path) -> tuple[dict, str]:
-    """Reject symlinks, non-regular files, size changes and ambiguous JSON."""
+def load_pinned(path: Path, expected_sha256: str | None = None) -> tuple[dict, str]:
+    """Read pinned file bytes. An independent expected digest binds those bytes.
+
+    Without an externally obtained digest, this is an untrusted, self-consistent
+    file, NOT an authenticated Core observation. A digest alone is not authorship.
+    """
+    if expected_sha256 is not None and (
+        type(expected_sha256) is not str or
+        HEX_SHA256.fullmatch(expected_sha256) is None
+    ):
+        raise BridgeError("Invalid independent SHA-256 pin")
     path = Path(path).expanduser()
     if not path.is_absolute() or ".." in path.parts:
         raise BridgeError("Absolute traversal-free snapshot path required")
@@ -55,26 +67,36 @@ def load_pinned(path: Path) -> tuple[dict, str]:
             os.close(fd)
     except OSError as exc:
         raise BridgeError("Cannot read pinned snapshot: " + str(exc)) from exc
+    digest = hashlib.sha256(raw).hexdigest()
+    if expected_sha256 is not None and not hmac.compare_digest(
+        digest, expected_sha256
+    ):
+        raise BridgeError("Snapshot differs from independent SHA-256 pin")
     try:
         obj = json.loads(raw.decode("utf-8"), object_pairs_hook=_unique_pairs,
                          parse_constant=_invalid_constant)
     except (UnicodeError, ValueError, TypeError, OverflowError) as exc:
         raise BridgeError("Invalid snapshot JSON") from exc
     validate_export(obj)
-    return obj, hashlib.sha256(raw).hexdigest()
+    return obj, digest
 
 
-def build_window(value: dict, raw_sha256: str):
+def build_window(value: dict, raw_sha256: str, pinned: bool = False):
     """Render exactly reported fields; labels and circles are not causal edges."""
     import tkinter as tk
     from tkinter import ttk
 
     observation = validate_export(value)
     root = tk.Tk()
-    root.title("Hugin · kildefestet RustWorld Zero v2 (kun lesing)")
+    root.title("Hugin · RustWorld Zero v2 (frakoblet fil, kun lesing)")
     root.geometry("1050x690")
+    trust_note = (
+        "EKSTERN SHA-256 PIN MATCHET: bare filbytes er bundet; ingen Core-/forfatterattest. "
+        if pinned else
+        "UBEKREFTET KILDE: filens egen hash og Core-head kan være selvkonsistent forfalsket. "
+    )
     ttk.Label(
-        root, text="O: kildefestet, skrivebeskyttet projeksjon. "
+        root, text=trust_note + "O: frakoblet skrivebeskyttet projeksjon. "
                    "Ingen observerte kausale lenker. K/I og fysisk q er IKKE bevist.",
         padding=8, wraplength=1000,
     ).pack(fill="x")
@@ -134,13 +156,17 @@ def build_window(value: dict, raw_sha256: str):
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description="Read-only offline Hugin v2 snapshot viewer")
     parser.add_argument("--input", required=True, type=Path)
+    parser.add_argument(
+        "--expected-sha256",
+        help="Digest obtained independently of the snapshot file; binds bytes only",
+    )
     args = parser.parse_args(argv)
     try:
-        value, digest = load_pinned(args.input)
+        value, digest = load_pinned(args.input, args.expected_sha256)
     except BridgeError as exc:
         print("NEI: " + str(exc), file=sys.stderr)
         return 2
-    root = build_window(value, digest)
+    root = build_window(value, digest, pinned=args.expected_sha256 is not None)
     root.mainloop()
     return 0
 
