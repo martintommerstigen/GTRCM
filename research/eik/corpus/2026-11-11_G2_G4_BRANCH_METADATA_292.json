@@ -8,8 +8,8 @@
     0
   ],
   "count": 292,
-  "metadata_only": 282,
-  "selected_file_read_branch_count": 10,
+  "metadata_only": 280,
+  "selected_file_read_branch_count": 12,
   "complete_branch_histories_read": 0,
   "date_coverage": "Head dates only verified for listed commit SHAs; null means not checked, not absent.",
   "source": "https://api.github.com/repos/martintommerstigen/GTRCM/branches?per_page=100&page=N",
@@ -421,8 +421,10 @@
       "head_sha": "4305687198a387c5ff7df09c3f189d129b756e50",
       "topic_group": "integration",
       "head_date_utc": null,
-      "read_files_this_run": [],
-      "read_scope": "metadata_only"
+      "read_files_this_run": [
+        "research/gaia/2026-11-04_ANDREAS_G29_RUSTWORLD_CHANNEL_DEPENDENCY.md"
+      ],
+      "read_scope": "selected_original_files"
     },
     {
       "name": "integration/eik-rustworld-zero-desktop-2026-11-10",
@@ -1664,8 +1666,10 @@
       "head_sha": "61c7b9c0a0eb189d7cd5b025eaf8d732f5c0c738",
       "topic_group": "research",
       "head_date_utc": null,
-      "read_files_this_run": [],
-      "read_scope": "metadata_only"
+      "read_files_this_run": [
+        "research/riss/2026-11-07_RISS_R20_FLERE_CHATTER_LAERER_HVERANDRE.md"
+      ],
+      "read_scope": "selected_original_files"
     },
     {
       "name": "research/riss-r21-free-continuity-2026-11-07",
@@ -1841,7 +1845,8 @@
       "topic_group": "research",
       "head_date_utc": null,
       "read_files_this_run": [
-        "research/rolf/2026-11-10_GAIA_MEMORY_SELF_ACCESS.md"
+        "research/rolf/2026-11-10_GAIA_MEMORY_SELF_ACCESS.md",
+        "research/2026-11-09_BATON_SPIRE_WAKE_BOUNDARY.md"
       ],
       "read_scope": "selected_original_files"
     },
