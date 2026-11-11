@@ -22,7 +22,8 @@ jobs:
       - name: C31 pure schema and field-loss negatives
         run: |
           python3 -m unittest discover -s rustworld_zero/desktop -p 'test_observer_export_v2.py' -v
-          python3 -m py_compile rustworld_zero/desktop/observer_export_v2.py
+          python3 -m unittest discover -s rustworld_zero/desktop -p 'test_hugin_v2_viewer.py' -v
+          python3 -m py_compile rustworld_zero/desktop/observer_export_v2.py rustworld_zero/desktop/hugin_v2_viewer.py
       - name: Existing Core regression and offline release
         run: |
           cargo test --offline --manifest-path rustworld_zero/Cargo.toml
@@ -55,3 +56,37 @@ jobs:
           assert "edges" not in v and v["links_status"] == "not-observed"
           print("PASS G3 Core -> full-reported Hugin v2 -> unchanged journal")
           PY
+      - name: Pinned offline Hugin Tk consumer smoke under Xvfb
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y xvfb python3-tk
+          BIN="$PWD/rustworld_zero/target/release/rustworld_zero"
+          ROOT="$(mktemp -d "$HOME/.rw0-hugin-v2-ui-XXXXXX")"
+          WORLD="$ROOT/world"
+          "$BIN" init-v3 "$WORLD"
+          BEFORE="$("$BIN" verify "$WORLD")"
+          python3 rustworld_zero/desktop/observer_export_v2.py --core "$BIN" --world "$WORLD" > "$ROOT/export.json"
+          xvfb-run -a python3 - "$ROOT/export.json" <<'PY'
+          from pathlib import Path
+          import sys
+          sys.path.insert(0, "rustworld_zero/desktop")
+          from hugin_v2_viewer import build_window, load_pinned
+          value, digest = load_pinned(Path(sys.argv[1]))
+          root = build_window(value, digest)
+          root.withdraw()
+          try:
+              root.update_idletasks()
+              tree = root.hugin_node_table
+              ids = [tree.item(item)["values"][0] for item in tree.get_children()]
+              expected = [n["node_id"] for n in value["observation"]["nodes"]]
+              # Tk may convert short decimal IDs to integers in the widget API.
+              assert [str(i) for i in ids] == expected
+              print("PASS pinned offline Hugin Tk projection, exact decimal u128")
+          finally:
+              root.destroy()
+          PY
+          AFTER="$("$BIN" verify "$WORLD")"
+          test "$BEFORE" = "$AFTER"
+          echo 'PASS Hugin viewer made no Core journal change'
