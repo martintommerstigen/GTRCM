@@ -201,6 +201,11 @@ class Observatory(tk.Tk):
                 self.stop()
                 self.status.set("NEI: foreldet Core-avlesning etter mulig journalendring")
                 return False
+            # A forged *increased* counter passes monotonicity. Compare the
+            # reported count with a separately replayed Core journal receipt.
+            # Both paths still share the Core binary and are not independent
+            # physical witnesses; mismatch fails closed, never retries T.
+            self.bridge.require_replay_count(self.last_snapshot)
         except BridgeError as exc:
             self.last_snapshot = None
             self.stop()
@@ -278,6 +283,9 @@ class Observatory(tk.Tk):
             ):
                 self.last_snapshot = None
                 self.status.set("NEI: foreldet Core-avlesning etter mulig K-hendelse")
+            else:
+                # An inflated post-K counter is not evidence of a committed K.
+                self.bridge.require_replay_count(self.last_snapshot)
         except BridgeError as exc:
             # CLI failure may occur after a committed journal event.
             self.last_snapshot = None
