@@ -5,7 +5,7 @@
   "sha_valid": true,
   "unique_names": 321,
   "complete_branch_histories_read": 0,
-  "commit_dates_verified": 0,
+  "commit_dates_verified": 18,
   "limitations": "Git ref collection yielded all 321 refs without conventional page parameter; dates and per-branch full file trees not exhaustively audited. Branch tips are not content review. Selected tip dates were read from GitHub commit metadata; they are not earliest-original discovery dates.",
   "branches": [
     {
@@ -20,7 +20,7 @@
     {
       "branch": "RustWorld",
       "sha": "94bed1f667179c6b9501a10ab34d2cca883f8760",
-      "commit_date": null,
+      "commit_date": "2026-10-06T20:32:25Z",
       "theme_hint": "RustWorld",
       "original_files_read_in_this_run": [
         "OVERSIKT.md"
@@ -94,7 +94,7 @@
     {
       "branch": "audit/cross-branch-claim-ledger-2026-11-10",
       "sha": "03c73f5120cc1ec3760eeb94097ec984ac168bb7",
-      "commit_date": null,
+      "commit_date": "2026-11-10T16:23:59Z",
       "theme_hint": "audit",
       "original_files_read_in_this_run": [
         "research/audit/2026-11-10_CROSS_BRANCH_CLAIM_LEDGER.md"
@@ -573,7 +573,7 @@
     {
       "branch": "kaja/gtrcm-proof-roadmap-2026-10-19",
       "sha": "a0a2e4d19079180ec9e52f07bb6545a272c94a92",
-      "commit_date": null,
+      "commit_date": "2026-10-20T06:09:51Z",
       "theme_hint": "kaja",
       "original_files_read_in_this_run": [
         "research/2026-10-19-kaja-dynamic-observability.md"
@@ -764,7 +764,7 @@
     {
       "branch": "main",
       "sha": "e714a59ea490698143503ed387543517d7a18803",
-      "commit_date": null,
+      "commit_date": "2026-11-11T11:58:43Z",
       "theme_hint": "main",
       "original_files_read_in_this_run": [
         "GTRCM_KANONISK_GRUNNPROGRAM.md",
@@ -832,7 +832,7 @@
     {
       "branch": "research/andreas-ab6-endogenous-repertoire-2026-11-04",
       "sha": "9499b18a95f2f70d86a25666de184afd352c9c48",
-      "commit_date": null,
+      "commit_date": "2026-11-04T10:25:55Z",
       "theme_hint": "research",
       "original_files_read_in_this_run": [
         "research/andreas/2026-11-04_ANDREAS_AB6_ENDOGENOUS_REPERTOIRE.md",
@@ -1331,7 +1331,7 @@
     {
       "branch": "research/egil-r77-gtrcm-coinductive-individuation-2026-11-05",
       "sha": "e36b22acd6b4c1e06d0a8b197ada71d90e5078ca",
-      "commit_date": null,
+      "commit_date": "2026-11-05T09:30:13Z",
       "theme_hint": "research",
       "original_files_read_in_this_run": [
         "research/egil/2026-11-05_EGIL_R76_KONTAKTFLATE_FYSISK_OVERSETTELSE.md"
@@ -1666,7 +1666,7 @@
     {
       "branch": "research/knut-r17-rate-scale-no-go-2026-11-06",
       "sha": "fa55e2418885d4f6d94e796a6d9d735fa47e87dd",
-      "commit_date": null,
+      "commit_date": "2026-11-06T20:35:18Z",
       "theme_hint": "research",
       "original_files_read_in_this_run": [
         "research/knut/2026-11-06_KNUT_R17_RATE_SCALE_NO_GO_OG_FERDIG_FORM.md"
@@ -2037,7 +2037,7 @@
     {
       "branch": "research/riss-r7-streng-lovseleksjon-2026-11-06",
       "sha": "b389eccfa1de99589c158fb91422bcb7b4f40493",
-      "commit_date": null,
+      "commit_date": "2026-11-06T06:57:34Z",
       "theme_hint": "research",
       "original_files_read_in_this_run": [
         "research/riss/2026-11-06_RISS_R7_STRENG_LOVSELEKSJON.md",
@@ -2148,7 +2148,7 @@
     {
       "branch": "research/roger-r47-r48-individuation-physics-2026-11-04",
       "sha": "f11f31d2106b1f576a99dc8c73ef7162c9af56ee",
-      "commit_date": null,
+      "commit_date": "2026-11-04T07:20:59Z",
       "theme_hint": "research",
       "original_files_read_in_this_run": [
         "research/roger/2026-11-04_R47_R49_HEL_GTRCM_FYSIKK_INDIVIDUASJON_LOVVALG_OG_BROER.md",
@@ -2187,7 +2187,7 @@
     {
       "branch": "research/rolf-gaia-memory-continuity-2026-11-10",
       "sha": "d9e9e33522be66fd9baace7c0b09ce5bb8f29501",
-      "commit_date": null,
+      "commit_date": "2026-11-10T18:56:26Z",
       "theme_hint": "research",
       "original_files_read_in_this_run": [
         "research/rolf/2026-11-10_GAIA_MEMORY_SELF_ACCESS.md"
@@ -2198,7 +2198,7 @@
     {
       "branch": "research/rolf-operative-memory-rustworld-2026-11-10",
       "sha": "7d172b4afa476643f9e3ae6033ca2409276cf45e",
-      "commit_date": null,
+      "commit_date": "2026-11-10T19:54:57Z",
       "theme_hint": "research",
       "original_files_read_in_this_run": [
         "research/rolf/2026-11-10_OPERATIVE_MEMORY_OBSERVATION_RUSTWORLD.md"
@@ -2245,7 +2245,7 @@
     {
       "branch": "research/vanja-r18-physical-rate-common-gate-2026-11-10",
       "sha": "4201d39b8c955726ffc9de70b54019a466e42c58",
-      "commit_date": null,
+      "commit_date": "2026-11-10T08:55:48Z",
       "theme_hint": "research",
       "original_files_read_in_this_run": [
         "research/vanja/2026-11-10_R18B_KRYSSKONTAKT_UTEN_ABSOLUTT_KALIBRERING.md"
@@ -2265,7 +2265,7 @@
     {
       "branch": "research/vanja-r20-two-ledger-audit-backaction-2026-11-10",
       "sha": "7e3f172d21e657fe65a2bcb1448a193f7a8bf2d3",
-      "commit_date": null,
+      "commit_date": "2026-11-10T11:13:48Z",
       "theme_hint": "research",
       "original_files_read_in_this_run": [
         "research/vanja/2026-11-10_R19_CAPTURE_UAVHENGIGHET_ER_IKKE_TESTBAR_FRA_TO_SYNLIGE_STROEMMER.md"
@@ -2294,7 +2294,7 @@
     {
       "branch": "research/vanja-r23-witness-calibration-transport-2026-11-10",
       "sha": "1054f56d1b7c1870f0e26a298bf71ce4f7a920d4",
-      "commit_date": null,
+      "commit_date": "2026-11-10T13:41:40Z",
       "theme_hint": "research",
       "original_files_read_in_this_run": [
         "research/vanja/2026-11-10_R23D_TVERRREGIME_KALIBRERING_FYSIKK.md",
@@ -2306,7 +2306,7 @@
     {
       "branch": "research/vanja-r24-latent-contact-anchor-2026-11-10",
       "sha": "aefedd86f221cbf9495c7c55d7625391018e4310",
-      "commit_date": null,
+      "commit_date": "2026-11-10T15:09:13Z",
       "theme_hint": "research",
       "original_files_read_in_this_run": [
         "research/vanja/2026-11-10_R24B_TRE_VITNER_AKKURAT_IDENTIFISERT.md",
@@ -2507,7 +2507,7 @@
     {
       "branch": "research/vanja-r46-third-probe-contact-gate-2026-11-11",
       "sha": "29dac829e26f1bb9e19ebe74a33db2ee289537f0",
-      "commit_date": null,
+      "commit_date": "2026-11-11T14:43:51Z",
       "theme_hint": "research",
       "original_files_read_in_this_run": [
         "research/vanja/r46/2026-11-11_C64_CONTACT_REGIME_THIRD_PROBE_NEG.md"
@@ -2518,7 +2518,7 @@
     {
       "branch": "research/vanja-r47-multisetting-contact-identifiability-2026-11-11",
       "sha": "42b741ebbdb294407c84fcdb2353ef56f1b72b90",
-      "commit_date": null,
+      "commit_date": "2026-11-11T15:52:58Z",
       "theme_hint": "research",
       "original_files_read_in_this_run": [
         "research/vanja/r47/2026-11-11_C65_RELATIVE_VS_ABSOLUTE_CONTACT_CALIBRATION.md",
@@ -2782,7 +2782,7 @@
     {
       "branch": "vega/embedded-clock-loss-rate-gauge-2026-10-28",
       "sha": "ab0efff2dfe2a80e8fff4667cf9a76cd55aebfad",
-      "commit_date": null,
+      "commit_date": "2026-10-30T18:17:04Z",
       "theme_hint": "vega",
       "original_files_read_in_this_run": [
         "research/vega/2026-10-29_full_world_endogenous_gauge_no_go.md"
