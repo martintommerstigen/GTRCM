@@ -1,0 +1,66 @@
+{
+  "id": "C34",
+  "date": "2026-11-11",
+  "task_ids": [
+    "G2",
+    "G4"
+  ],
+  "classification": "already done / independent finite reproduction / sharpened application",
+  "source_chain": "Martin -> historical Eik 2026-11-03 bootstrap -> C33 saved GitHub -> independent C34",
+  "physical_nature_measurement": "UNVERIFIED",
+  "status": "tested-simulated",
+  "tests": {
+    "python3_isolated": "PASS",
+    "states": 8,
+    "partitions": [
+      4,
+      6,
+      8,
+      8
+    ],
+    "restored_states": 8,
+    "external_archive_bit_U": 1,
+    "external_archive_bit_T": 0,
+    "cut_archive_write_U_T": [
+      0,
+      0
+    ],
+    "source_state_restored_not_equal_journal_hash": true
+  },
+  "candidates": [
+    {
+      "claim": "active live/tape discrimination",
+      "earliest_checked": "2026-10-12T11:20:02Z",
+      "source_commit": "7954c932f9f36f1e650f410feb6ad6bb98a29608",
+      "status": "REPORTED",
+      "physical_contact": "simulated motor block; not natural measurement"
+    },
+    {
+      "claim": "archive role labels and independent historical contrast",
+      "earliest_checked": "2026-10-18T09:54:32Z",
+      "source_commit": "99ec05f64f538e8f8efea1d7866b2c16a60e7ee2",
+      "status": "REPORTED",
+      "physical_contact": "selected finite information model"
+    },
+    {
+      "claim": "source restored after archive-writing probe",
+      "earliest_checked": "2026-10-18T14:49:01Z",
+      "source_commit": "b7d2609088873f93d51a3f9ff0558080c2aacdc9",
+      "code_commit": "4f882ff54b35085ec2f84d75a646eeee0abf198e",
+      "correction_commit": "2a4d2b82670b43ad05de7c361945c4adfd3d8b7e",
+      "status": "VERIFIED",
+      "verification_scope": "independent finite model only; original assumptions copied; no physical calibration"
+    },
+    {
+      "claim": "single physical natural contact breaking Tiril and Selje alias without imported probe alphabet",
+      "status": "NOT_FOUND_IN_CHECKED_SCOPE",
+      "scope": "16 selected GTRCM branch refs, 0 complete histories, no Greg/Mac raw natural run"
+    }
+  ],
+  "next_unread_branches": [
+    "kaja/klokkelokker-malehistorie-2026-10-17",
+    "sigrid/probe-og-videreforing-2026-10-13",
+    "tiril/memory-play-and-difference-2026-10-11"
+  ],
+  "unverified": "No original Varde–Søm–Spire chat chain; Riss/Søm reports only; no global model weight or subjective experience evidence."
+}
