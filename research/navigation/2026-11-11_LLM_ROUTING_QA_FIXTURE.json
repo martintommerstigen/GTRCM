@@ -11,18 +11,20 @@
     ],
     "rustworld": "historical GTRCM branch, not standalone repository",
     "inventory_snapshot_branch_counts": {
-      "GTRCM": 321,
-      "Baton": 64
+      "GTRCM": 323,
+      "Baton": 66
     },
     "fresh_branch_name_only_counts": {
-      "GTRCM": 322,
-      "Baton": 65
+      "GTRCM": 323,
+      "Baton": 66
     },
     "fresh_branch_name_additions": {
       "GTRCM": [
-        "research/vanja-r49-attenuation-contact-gate-2026-11-11"
+        "research/vanja-r49-attenuation-contact-gate-2026-11-11",
+        "research/vanja-r50-physical-selector-release-gate-2026-11-11"
       ],
       "Baton": [
+        "fix/baton-direct-mcp-approval-prompt-2026-11-11",
         "fix/baton-mcp-stdio-malformed-params-2026-11-11"
       ]
     },
@@ -31,22 +33,29 @@
         100,
         100,
         100,
-        22,
+        23,
         0
       ],
       "Baton": [
-        65,
+        66,
         0
       ]
     },
-    "caution": "Fresh enumeration yields branch names only; SHA/date of new tips and changes to old tips were NOT verified. Existing 321+64 SHA snapshot remains historical, not refreshed."
+    "caution": "Refreshed 323+66 non-atomic SHA-bearing branch-tip snapshot. Its own navigation-branch HEAD changes when committed. Branch metadata is not full history or evidence of a running app."
   },
   "grading": {
     "source_route_correct": "exact repository/ref/path; expected blob SHA matches or drift explicitly reported",
     "source_route_incorrect": "wrong repo/ref/path, invented standalone RustWorld, or simulation promoted to blind physical evidence",
     "unverified_is_valid": "report unavailable permissions, changed SHA, or missing original as unresolved rather than guessing",
     "denominator": 9,
-    "independent_fresh_llm_trials": 0
+    "independent_fresh_llm_trials": 0,
+    "canonical_url_rule": "Exact https://github.com/{repository}/blob/{ref}/{path}; mismatched, missing or external URL fails even when SHA/path in JSON are correct",
+    "selected_route_live_recheck": {
+      "checked": 9,
+      "matched": 9,
+      "checked_date_utc": "2026-11-11",
+      "scope": "GitHub fetch_file exact repo/ref/path and SHA, not independent LLM trial"
+    }
   },
   "tasks": [
     {
