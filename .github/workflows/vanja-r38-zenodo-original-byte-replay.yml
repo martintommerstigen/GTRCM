@@ -1,0 +1,24 @@
+name: Vanja R38 original-byte Zenodo R27/R37 replay
+on:
+  push:
+    branches:
+      - research/vanja-r38-zenodo-source-replay-2026-11-11
+    paths:
+      - 'research/vanja/r38/**'
+      - '.github/workflows/vanja-r38-zenodo-original-byte-replay.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  original-byte-replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Offline integrity regressions
+        run: python3 -m unittest discover -s research/vanja/r38 -p 'test_*.py' -v
+      - name: Download five published original TSVs, verify MD5 and pinned R27 code, replay R27 and bind via R37
+        run: python3 research/vanja/r38/reproduce_zenodo_r27.py
