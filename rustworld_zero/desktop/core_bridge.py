@@ -14,6 +14,7 @@ import subprocess
 PROTOCOL = "rustworld-zero-observer-v1"
 MAX_OUTPUT = 2_000_000
 LABEL = re.compile(r"[a-z][a-z0-9_]{0,63}\Z")
+HEAD = re.compile(r"[0-9a-f]{64}\\Z")
 
 
 class BridgeError(RuntimeError):
@@ -48,7 +49,7 @@ class CoreBridge:
         no_symlink_components(self.world)
 
     def _invoke(self, action: str, *args: str) -> str:
-        if action not in {"init-v3", "json", "show", "verify", "step", "probe"}:
+        if action not in {"init-v3", "json", "show", "verify", "step", "probe", "step-if-head", "probe-if-head"}:
             raise BridgeError("Unsupported Core action")
         no_symlink_components(self.core)
         no_symlink_components(self.world)
@@ -129,10 +130,23 @@ class CoreBridge:
             raise BridgeError("Invalid probe request")
         return self._invoke("probe", target, strength)
 
+    def step_if_head(self, expected_head: str) -> str:
+        """One T only if the verified predecessor is still current under Core lock."""
+        if not isinstance(expected_head, str) or not HEAD.fullmatch(expected_head):
+            raise BridgeError("Invalid expected journal head")
+        return self._invoke("step-if-head", expected_head)
+
+    def probe_if_head(self, target: str, strength: str, expected_head: str) -> str:
+        if not LABEL.fullmatch(target) or strength not in {"gentle", "strong"}:
+            raise BridgeError("Invalid probe request")
+        if not isinstance(expected_head, str) or not HEAD.fullmatch(expected_head):
+            raise BridgeError("Invalid expected journal head")
+        return self._invoke("probe-if-head", target, strength, expected_head)
+
     def verify(self) -> str:
         return self._invoke("verify")
 
-    def require_replay_count(self, snapshot: dict) -> None:
+    def require_replay_count(self, snapshot: dict) -> str:
         """Cross-check O against a separate, fully replayed Core journal read.
 
         This is same-Core software consistency, NOT independent source
@@ -156,6 +170,7 @@ class CoreBridge:
             raise BridgeError("Second Core observation unreadable") from exc
         if second != snapshot:
             raise BridgeError("Observer projection disagrees with second Core read")
+        return match.group(2)
 
     def show(self) -> str:
         return self._invoke("show")
