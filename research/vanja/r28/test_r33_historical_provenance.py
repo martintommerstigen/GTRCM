@@ -30,7 +30,7 @@ class R33HistoricalProvenance(unittest.TestCase):
         self.assertEqual(entry["kind"], "historical-math")
         self.assertEqual(entry["state"], "research")
         self.assertTrue(any("R47_REGULARITET" in s["path"] for s in entry["sources"]))
-        self.assertTrue(any("not a no-go for full CFS" in s.lower()
+        self.assertTrue(any("not a no-go for full cfs" in s.lower()
                             for s in entry["limitations"]))
 
     def test_branch_inventory_is_paged_and_not_misreported_as_read(self):
