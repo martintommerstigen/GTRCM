@@ -14,6 +14,37 @@ from test_desktop import FAKE_CORE
 
 @unittest.skipUnless(os.environ.get("DISPLAY"), "GUI display unavailable")
 class GuiSmoke(unittest.TestCase):
+    def test_offline_hugin_banner_separates_unverified_and_byte_pinned(self):
+        from hugin_v2_viewer import build_window
+        from observer_export_v2 import project
+        from test_observer_export_v2 import sample
+
+        report = project(sample(), "a" * 64)
+        for pinned, expected in (
+            (False, "UBEKREFTET KILDE"),
+            (True, "EKSTERN SHA-256 PIN MATCHET"),
+        ):
+            with self.subTest(pinned=pinned):
+                root = build_window(report, "b" * 64, pinned=pinned)
+                root.withdraw()
+                try:
+                    root.update_idletasks()
+                    labels = [
+                        widget.cget("text") for widget in root.winfo_children()
+                        if widget.winfo_class() == "TLabel"
+                    ]
+                    self.assertTrue(
+                        any(expected in label for label in labels),
+                        f"Missing trust-boundary banner: {expected}",
+                    )
+                    self.assertTrue(
+                        any("ingen Core-/forfatterattest" in label for label in labels)
+                        if pinned else
+                        any("selvkonsistent forfalsket" in label for label in labels)
+                    )
+                finally:
+                    root.destroy()
+
     def test_core_to_hugin_to_munin_start_stop(self):
         from app import Observatory
         with tempfile.TemporaryDirectory(dir=str(Path.home())) as root:
