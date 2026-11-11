@@ -28,8 +28,8 @@
       0
     ],
     "tip_sha_source": "R45 2026-11-11_GTRCM_BRANCH_TIPS_PAGINATED.json; 315 SHA reused, not all independently refreshed",
-    "selected_gtrcm_original_file_bodies": 32,
-    "selected_gtrcm_branch_refs_with_original_bodies": 15,
+    "selected_gtrcm_original_file_bodies": 41,
+    "selected_gtrcm_branch_refs_with_original_bodies": 16,
     "metadata_only_branch_trees": [
       "hedda/full-fysisk-utledningsrevisjon-2026-10-25",
       "truls/full-physics-derivation-audit-2026-10-27"
@@ -123,10 +123,48 @@
       "numeric_execution_status": "REPORTED_NOT_INDEPENDENTLY_REEXECUTED",
       "classification": "EARLIEST_DIRECTLY_CHECKED_EXACT_FOURIER_THEOREM_IN_SCOPE",
       "non_equivalence": "Assumed binary relaxation and representation, not a generated physical law."
+    },
+    {
+      "id": "C36E",
+      "author": "Vera",
+      "date_utc": "2026-10-14T20:33:26Z",
+      "source_commit": "4a04ce57868bf8507f3350e93202f9cbdd0df34f",
+      "source_blob": "64c3af656cc37ef04f9fdd438871e1d8167649db",
+      "source_url": "https://github.com/martintommerstigen/GTRCM/commit/4a04ce57868bf8507f3350e93202f9cbdd0df34f",
+      "claim": "A free additional f(k) in an assumed effective wave action can preserve leading clock/ray speed while changing amplitude transport.",
+      "status": "VERIFIED",
+      "classification": "ALREADY_DONE_EARLIER_UNDERDETERMINATION_PRECURSOR",
+      "non_equivalence": "Not an elimination of a physically active hidden dynamical degree of freedom; no infinite Fourier support."
+    },
+    {
+      "id": "C36F",
+      "author": "Vera",
+      "date_utc": "2026-10-15T05:49:58Z",
+      "source_commit": "6b069122382c75a1f7247232858122e9aec59d20",
+      "source_blob": "4cdd4c8b2fb3ccf83a0ca11c981ac8906d6a802f",
+      "source_url": "https://github.com/martintommerstigen/GTRCM/commit/6b069122382c75a1f7247232858122e9aec59d20",
+      "claim": "An added local dynamic reference m coupled to q yields, after static minimization, a screened effective Green response rather than unscreened behavior.",
+      "status": "VERIFIED",
+      "numeric_execution_status": "REPORTED_NOT_INDEPENDENTLY_REEXECUTED",
+      "classification": "ALREADY_DONE_EARLIER_STATIC_MEDIATOR_RESPONSE",
+      "non_equivalence": "Static screening and extra local reference, not dynamic memory kernel or infinite effective harmonics."
+    },
+    {
+      "id": "C36G",
+      "author": "Sigrid",
+      "date_utc": "2026-10-15T07:04:13Z",
+      "source_commit": "6c3686cb0a099159603ce41377914103fe8088af",
+      "source_blob": "585fb6f13f438417e8109dcf106d9decf28a5e06",
+      "source_url": "https://github.com/martintommerstigen/GTRCM/commit/6c3686cb0a099159603ce41377914103fe8088af",
+      "claim": "Exact elimination of coupled edge variable z yields convolution memory kernel in node dynamics and frequency-dependent effective stiffness kappa-g²/(K-m omega²); static kappa_eff cannot describe all frequencies.",
+      "status": "VERIFIED",
+      "numeric_execution_status": "ALGEBRA_IN_ORIGINAL_NOT_REEXECUTED",
+      "classification": "ALREADY_DONE_EARLIER_EXACT_DYNAMIC_HIDDEN_SECTOR_ELIMINATION",
+      "non_equivalence": "Nonlocal memory kernel, not the infinite Fourier-harmonic support of Inger Lise's relaxed binary h."
     }
   ],
   "next_falsifiers": [
-    "Find any pre-2026-10-15 original with bound/non-propagating intermediate changing outgoing response, source/date-pin earliest original.",
+    "Find any pre-2026-10-15T05:49:58Z original with static/dynamic physically active hidden-sector elimination altering an accessible effective response, source/date-pin earliest original.",
     "Find pre-2026-10-27 original demonstrating infinite effective Fourier support from finite primitive event budget under physically justified hidden-state elimination.",
     "Test hidden-relaxation time against probe time in any real physical candidate, with an independently calibrated contact."
   ],
