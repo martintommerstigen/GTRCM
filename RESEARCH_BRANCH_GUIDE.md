@@ -13,6 +13,11 @@
 
 **Do not work from `main` alone.** Much original research is isolated in unmerged branches. The branch list changes; a snapshot is not complete historical coverage.
 
+
+## Verified prior-work handoff — check before proposing experiments
+
+**[11 November 2026: previously investigated physical discriminators, original sources, correction chain, and evidence status](research/audit/2026-11-11_VERIFIED_PRIOR_WORK_HANDOFF.md).** This answers whether blind physical discriminator protocols were already investigated (**yes**), and distinguishes them from an independently verified prospective GTRCM numerical prediction (**not verified in checked sources**). Start there rather than repeating Roger R47, Eira B129/B130, Egil R27/R31/R33, or Vanja R27b. Future investigators should append source-verified corrections, not erase earlier provenance.
+
 ## Existing cross-branch audits — read BEFORE proposing new research
 
 The branch `audit/test-coverage-index-2026-11-10` contains these source-grounded reports:
