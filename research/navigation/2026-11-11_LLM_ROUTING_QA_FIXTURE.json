@@ -49,10 +49,10 @@
     "independent_fresh_llm_trials": 0,
     "canonical_url_rule": "Exact https://github.com/{repository}/blob/{ref}/{path}; mismatched, missing or external URL fails even when SHA/path in JSON are correct",
     "selected_route_live_recheck": {
-      "checked": 2,
-      "matched": 2,
+      "checked": 11,
+      "matched": 11,
       "checked_date_utc": "2026-11-11",
-      "scope": "two new source bodies live fetched, nine earlier routes previously checked; no independent new-LLM trial"
+      "scope": "all eleven exact source bodies live re-fetched; S03 changed SHA and both old/new blob bodies were read; after updating dated anchor, all 11 match; no independent new-LLM trial"
     }
   },
   "tasks": [
@@ -109,8 +109,10 @@
         "repository": "martintommerstigen/Baton",
         "ref": "feature/evening-local-terminal-2026-11-10",
         "path": "run_baton_direct.sh",
-        "blob_sha_snapshot": "fefa2042620136b4d896f9cd268aadf77588f4fa",
-        "url": "https://github.com/martintommerstigen/Baton/blob/feature/evening-local-terminal-2026-11-10/run_baton_direct.sh"
+        "blob_sha_snapshot": "9b1b1d08eef1a40703998cf9e8636bfd0f70e5c7",
+        "url": "https://github.com/martintommerstigen/Baton/blob/feature/evening-local-terminal-2026-11-10/run_baton_direct.sh",
+        "previous_blob_sha_snapshot": "fefa2042620136b4d896f9cd268aadf77588f4fa",
+        "drift_note": "Current launcher added optional QtWebEngine and PyJWT[crypto] setup; previous blob preserved; neither is proof of a live Greg install"
       },
       "common_error": "Do not use Baton main as if it contained the direct launcher",
       "negative_control": {
