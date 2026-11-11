@@ -137,5 +137,47 @@ class RealCoreGuiSmoke(unittest.TestCase):
                 ui.close()
 
 
+    def test_real_core_probe_readback_loss_cancels_pending_auto(self):
+        """A committed K must not leave an automatic Core step scheduled.
+
+        This uses a real Rust G3 journal and Tk widgets; only the readback
+        failure is injected. It does not simulate the Core mutation.
+        """
+        from app import Observatory
+        from core_bridge import BridgeError
+
+        binary = Path(os.environ["RUSTWORLD_BIN"])
+        with tempfile.TemporaryDirectory(dir=str(Path.home())) as root:
+            bridge = CoreBridge(binary, Path(root) / "probe-readback-g3-world")
+            bridge.initialize()
+            before = bridge.snapshot()
+            ui = Observatory(bridge)
+            ui.withdraw()
+            try:
+                selected = ui.nodes.get_children()[0]
+                ui.nodes.selection_set(selected)
+                ui.auto = True
+                ui.timer = ui.after(60000, lambda: None)
+                with patch("app.messagebox.askyesno", return_value=True):
+                    with patch.object(
+                        bridge, "snapshot",
+                        side_effect=BridgeError("synthetic probe readback lost"),
+                    ):
+                        ui.probe()
+                after = bridge.snapshot()
+                self.assertEqual(after["event_count"], before["event_count"] + 1)
+                self.assertEqual(after["probes"], before["probes"] + 1)
+                self.assertEqual(after["local_cycles"], before["local_cycles"])
+                self.assertFalse(ui.auto)
+                self.assertIsNone(ui.timer)
+                self.assertIsNone(ui.last_snapshot)
+                self.assertIn("probe readback lost", ui.status.get())
+                ui.update_idletasks()
+                self.assertEqual(bridge.snapshot(), after)
+                self.assertIn("PASS", bridge.verify())
+            finally:
+                ui.close()
+
+
 if __name__ == "__main__":
     unittest.main()
