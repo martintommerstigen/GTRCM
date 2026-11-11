@@ -147,6 +147,15 @@ class CoreBridge:
             raise BridgeError("Unparseable Core replay receipt; observation unverified")
         if int(match.group(1)) != snapshot.get("event_count"):
             raise BridgeError("Observer count disagrees with replayed Core journal")
+        # A matching count does not authenticate the reported state. Make a
+        # separate Core JSON read and require the *entire* projection to match.
+        # The read is not atomic with replay; concurrent writers fail closed.
+        try:
+            second = json.loads(self._invoke("json"))
+        except (ValueError, TypeError) as exc:
+            raise BridgeError("Second Core observation unreadable") from exc
+        if second != snapshot:
+            raise BridgeError("Observer projection disagrees with second Core read")
 
     def show(self) -> str:
         return self._invoke("show")
