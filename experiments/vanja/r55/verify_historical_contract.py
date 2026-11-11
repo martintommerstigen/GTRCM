@@ -14,7 +14,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[3] / "research" / "vanja" / "r55"
 CSV = ROOT / "2026-11-12_R55_ALL_BRANCH_TIPS_SNAPSHOT.csv"
 JSON = ROOT / "2026-11-12_R55_C94_C97_CLAIMS.json"
-SHA = re.compile(r"[0-9a-f]{40}\\Z")
+SHA = re.compile(r"[0-9a-f]{40}\Z")
 OWN = "research/vanja-r55-actualization-chirality-clock-gates-2026-11-12"
 
 
