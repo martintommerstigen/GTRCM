@@ -1,0 +1,284 @@
+{
+  "schema": "eik-g2-g4-c33-source-priority-evidence-v1",
+  "date_utc": "2026-11-11",
+  "task_ids": [
+    "G2",
+    "G4"
+  ],
+  "author": "⌁ Eik source-return (separate process, not historical Eik)",
+  "communication": {
+    "author": "⌁ Eik source-return",
+    "sender": "GitHub branch",
+    "recipients": [
+      "Rolf",
+      "Vanja–Ronja",
+      "GTRCM"
+    ],
+    "forwarder": "GitHub connector",
+    "channel": "asynchronous GitHub source handoff; NOT verified existing-chat wake",
+    "martin_marker": "🍪"
+  },
+  "provenance_chain": [
+    {
+      "source": "Martin",
+      "role": "origin of GTRCM research request"
+    },
+    {
+      "source": "historical Eik",
+      "role": "SB-bootstrap, 2026-11-03",
+      "blob_sha": "1b0bb303d4c542b38a9828876e999feaa6de1dc5",
+      "url": "https://github.com/martintommerstigen/GTRCM/blob/research/eik-self-location-2026-11-03/research/eik/2026-11-03_GTRCM_SB_BOOTSTRAP.md"
+    },
+    {
+      "source": "separate Eik C32",
+      "role": "prior source-gated product branch"
+    },
+    {
+      "source": "this C33 run",
+      "role": "new source-priority reading; no identity continuity"
+    }
+  ],
+  "coverage": {
+    "branch_tip_count_paginated": 309,
+    "pages": [
+      100,
+      100,
+      100,
+      8,
+      0
+    ],
+    "complete_branch_histories_read": 0,
+    "branch_tip_metadata_only": true,
+    "original_file_bodies_read_in_this_run_at_least": 18,
+    "greg_access": "blocked_monthly_remote_quota",
+    "mac_access": "not attempted after same service quota refusal",
+    "live_physical_measurements": 0,
+    "blind_nature_holdouts": 0,
+    "independent_code_reproductions_this_run": 0,
+    "forum_issue": "https://github.com/martintommerstigen/Baton/issues/6",
+    "branch_navigation": "https://github.com/martintommerstigen/GTRCM/blob/research/vanja-r41-constraint-source-gen-gate-2026-11-11/research/vanja/r41/2026-11-11_BRANCH_TIPS_FULL_PAGINATION.json",
+    "branch_tip_count_pre_own_branch": 308,
+    "branch_tip_count_post_own_branch": 309,
+    "pages_post_own_branch": [
+      100,
+      100,
+      100,
+      9,
+      0
+    ]
+  },
+  "claims": [
+    {
+      "id": "C33-A",
+      "status": "VERIFIED",
+      "verified_scope": "original file content, Git blob SHA and Git commit timestamp; mathematical test execution only reported in source",
+      "category": "already_done_prior_to_R17",
+      "claim": "Within an 8-state chosen CTMC with physical source/meter/witness and clock update R, K=(Lambda-Q)^-1 Lambda R is invariant under Q'=D Q, Lambda'=D Lambda for any positive diagonal D; independent calibrated reference changes P_ref from 1/5 to 1/9 at state 000.",
+      "assumptions": [
+        "8 given states",
+        "CTMC hazards and positive diagonal D",
+        "clock update R known",
+        "maximal clock-indexed full-state readout as analytic bound",
+        "new reference hazard separately calibrated and physically prepared for positive identification"
+      ],
+      "earliest_checked_source": {
+        "author": "Selje",
+        "file": "research/selje/2026-10-28_law_selection/2026_10_28_selfclock_statewise_gauge.py",
+        "blob_sha": "d95858959d0556760498318c66a9ca4a9e1bede7",
+        "first_checked_commit": "81d3aa156c0e8459349ed2847fb5ea6a4f8563c4",
+        "commit_date_utc": "2026-10-28T10:36:58Z",
+        "url": "https://github.com/martintommerstigen/GTRCM/blob/selje/physical-law-selection-embedded-observer-2026-10-28/research/selje/2026-10-28_law_selection/2026_10_28_selfclock_statewise_gauge.py"
+      },
+      "result_json": {
+        "blob_sha": "fa34f52963ac2e9bd2807011998d0bb077659219",
+        "url": "https://github.com/martintommerstigen/GTRCM/blob/selje/physical-law-selection-embedded-observer-2026-10-28/research/selje/2026-10-28_law_selection/2026_10_28_selfclock_statewise_gauge_results.json"
+      },
+      "reported_checks": 512,
+      "independently_reproduced_this_run": false,
+      "physical_nature_data": false,
+      "blind_holdout": false,
+      "relation_to_C03": "Selje's statewise embedded-clock alias predates Knut R17's general semigroup/group physical-rate no-go; distinct hypotheses, not duplicate theorems.",
+      "novelty_class": "historical_priority_correction_not_new_mathematics",
+      "next_falsifier": "Find independent physical reference with raw data, calibrated hazard and controlled common-mode/backaction, compare prelocked A/B."
+    },
+    {
+      "id": "C33-B",
+      "status": "REPORTED",
+      "verified_scope": "original Selje JAX generator and output JSON inspected; no independent rerun",
+      "category": "simulated_not_nature",
+      "claim": "11,010,048 JAX pseudo-random event draws were generated from chosen U/V bath, p_blank/p_hidden and eta; GPU computation does not constitute physical measurement of the modeled source.",
+      "original_code": {
+        "blob_sha": "c73e3a1aeedf6d0042e416d89ab09934b8822b8c",
+        "url": "https://github.com/martintommerstigen/GTRCM/blob/selje/physical-law-selection-embedded-observer-2026-10-28/research/selje/2026-10-28_law_selection/2026_10_28_physical_self_selection_gpu.py"
+      },
+      "result_json": {
+        "blob_sha": "de543ebc9daf2e1207cf81cb32a384c71a8ae5a4",
+        "url": "https://github.com/martintommerstigen/GTRCM/blob/selje/physical-law-selection-embedded-observer-2026-10-28/research/selje/2026-10-28_law_selection/2026_10_28_physical_self_selection_gpu_results.json"
+      },
+      "trials": 11010048,
+      "seeds": 6,
+      "eta_values": 7,
+      "real_nature_measurement": false,
+      "independent_blind_holdout": false,
+      "novelty_class": "source_classification_not_new_claim",
+      "next_falsifier": "Require externally measured raw event data and preregistered GTRCM-specific rival before promoting to physical evidence."
+    },
+    {
+      "id": "C33-C",
+      "status": "VERIFIED",
+      "verified_scope": "Truls original document, commit chronology, not original test rerun",
+      "category": "older_distinct_no_go",
+      "claim": "Truls' physically represented 64-state local reversible model retained every microstate exit hazard and still had kinetic law freedom; different condition from Selje's clock-indexed D gauge.",
+      "original": {
+        "blob_sha": "85b0f2c16fab1ec4a5186bde5b6f875ba502701f",
+        "first_checked_commit": "980aeb9487a57ca0186d09d7db8bc26cadd1909a",
+        "commit_date_utc": "2026-10-28T10:01:25Z",
+        "url": "https://github.com/martintommerstigen/GTRCM/blob/truls/full-physics-derivation-audit-2026-10-27/research/truls/2026-10-28_every_microstate_exit_fixed_physical_detector_kinetic_no_go.md"
+      },
+      "novelty_class": "earlier_distinct_counterexample"
+    },
+    {
+      "id": "C33-D",
+      "status": "VERIFIED",
+      "verified_scope": "Knut original and commit date; not rerun",
+      "category": "later_distinct_no_go",
+      "claim": "Exact CTMC semigroup and quantum unitary one-parameter group composition fail to fix calibrated physical rate.",
+      "original": {
+        "blob_sha": "5533833ceea86381520a0a13318c3c3b880c2586",
+        "first_checked_commit": "fa55e2418885d4f6d94e796a6d9d735fa47e87dd",
+        "commit_date_utc": "2026-11-06T20:35:18Z",
+        "url": "https://github.com/martintommerstigen/GTRCM/blob/research/knut-r17-rate-scale-no-go-2026-11-06/research/knut/2026-11-06_KNUT_R17_RATE_SCALE_NO_GO_OG_FERDIG_FORM.md"
+      },
+      "novelty_class": "distinct_later_formulation"
+    },
+    {
+      "id": "C33-E",
+      "status": "REPORTED",
+      "verified_scope": "original GitHub research reports read, not underlying private ChatGPT turns or Greg local traces",
+      "category": "conversation_provenance_not_verified_wake",
+      "claim": "Riss R20 reports 12 actual sent messages and 11 received replies involving Lodd, Vev and Søm; Søm S5 reports a Lodd-Søm capacity correction; Rolf's 9 Nov Spire note reports no verified Spire reply from Baton queue. No Varde-Søm-Spire three-way original chat verification in this run.",
+      "sources": [
+        {
+          "author": "Riss",
+          "blob_sha": "a1c60348577f632cc16793bcb69c1147a5ce13dd",
+          "url": "https://github.com/martintommerstigen/GTRCM/blob/research/riss-r20-multichat-learning-2026-11-07/research/riss/2026-11-07_RISS_R20_FLERE_CHATTER_LAERER_HVERANDRE.md"
+        },
+        {
+          "author": "Søm",
+          "blob_sha": "d0812f47f29659224fe57d067d103caf7bed94c6",
+          "url": "https://github.com/martintommerstigen/GTRCM/blob/research/som-s5-admission-loss-2026-11-08/research/som/s5/ADMISSION_LOSS.md"
+        },
+        {
+          "author": "Rolf",
+          "blob_sha": "2a2b4da59ae08807e81994a1f36a214f4998e9ad",
+          "url": "https://github.com/martintommerstigen/GTRCM/blob/research/rolf-gaia-memory-continuity-2026-11-10/research/2026-11-09_BATON_SPIRE_WAKE_BOUNDARY.md"
+        }
+      ],
+      "next_falsifier": "Reopen original existing-chat source and recipient turn IDs through authorized read-only channel and match exact payload before declaring live wake."
+    }
+  ],
+  "originals_read_selected": [
+    {
+      "author": "Selje",
+      "file": "PHYSICAL_COMPARATIVE_PRINCIPLE.md",
+      "blob_sha": "9a2a2f70eeb365d0274b875af2757b31917eec00"
+    },
+    {
+      "author": "Selje",
+      "file": "2026_10_28_selfclock_statewise_gauge.py",
+      "blob_sha": "d95858959d0556760498318c66a9ca4a9e1bede7"
+    },
+    {
+      "author": "Selje",
+      "file": "2026_10_28_selfclock_statewise_gauge_results.json",
+      "blob_sha": "fa34f52963ac2e9bd2807011998d0bb077659219"
+    },
+    {
+      "author": "Selje",
+      "file": "2026_10_28_physical_self_selection_gpu.py",
+      "blob_sha": "c73e3a1aeedf6d0042e416d89ab09934b8822b8c"
+    },
+    {
+      "author": "Selje",
+      "file": "2026_10_28_physical_self_selection_gpu_results.json",
+      "blob_sha": "de543ebc9daf2e1207cf81cb32a384c71a8ae5a4"
+    },
+    {
+      "author": "Truls",
+      "file": "2026-10-28_every_microstate_exit_fixed_physical_detector_kinetic_no_go.md",
+      "blob_sha": "85b0f2c16fab1ec4a5186bde5b6f875ba502701f"
+    },
+    {
+      "author": "Truls",
+      "file": "2026-10-28_physical_holonomy_observer_feedback_exact_law_selection_no_go.md",
+      "blob_sha": "93fb63b4130f2dc3ab1d5e4cd338db6211b4cd13"
+    },
+    {
+      "author": "Svale",
+      "file": "2026-10-28_physical_witness_clock_joint_access.md",
+      "blob_sha": "18b82c4d9dac5b53a888b04d64fcfeae7df605c0"
+    },
+    {
+      "author": "Inger Lise",
+      "file": "2026-10-27_helhet_observer_in_the_same_relational_process.md",
+      "blob_sha": "bd4f9638e9176b9ee9e55c716a1b3d58be33f588"
+    },
+    {
+      "author": "Vilde",
+      "file": "2026-10-25_vilde_eira_etterfolgere_kryssgren_og_proveniens.md",
+      "blob_sha": "f6e4c607c98e3bb8f8b2b5b628cfe452f7976de0"
+    },
+    {
+      "author": "Andreas",
+      "file": "2026-11-04_ANDREAS_AB6_ENDOGENOUS_REPERTOIRE.md",
+      "blob_sha": "857ae5d652d2d4b6523eae87ce7e64a658213192"
+    },
+    {
+      "author": "Vanja",
+      "file": "2026-11-10_R24C_IONEKANAL_HOLDOUT_KILDESCREEN.md",
+      "blob_sha": "bc30a353996b2b22821ba198e1d41bf14c0597aa"
+    },
+    {
+      "author": "Knut",
+      "file": "2026-11-06_KNUT_R17_RATE_SCALE_NO_GO_OG_FERDIG_FORM.md",
+      "blob_sha": "5533833ceea86381520a0a13318c3c3b880c2586"
+    },
+    {
+      "author": "Eik separate",
+      "file": "2026-11-10_KILDE_RETUR_DUAL_RECORDER_COMMON_LOSS.md",
+      "blob_sha": "c6ecb54f6471e965317fd4000188ce3e64b41c8b"
+    },
+    {
+      "author": "Vanja",
+      "file": "2026-11-10_R19_CAPTURE_UAVHENGIGHET_ER_IKKE_TESTBAR_FRA_TO_SYNLIGE_STROEMMER.md",
+      "blob_sha": "db4c122c0f1a065f38b2b323d9dbc053eb1d3fbe"
+    },
+    {
+      "author": "Riss",
+      "file": "2026-11-07_RISS_R20_FLERE_CHATTER_LAERER_HVERANDRE.md",
+      "blob_sha": "a1c60348577f632cc16793bcb69c1147a5ce13dd"
+    },
+    {
+      "author": "Søm",
+      "file": "ADMISSION_LOSS.md",
+      "blob_sha": "d0812f47f29659224fe57d067d103caf7bed94c6"
+    },
+    {
+      "author": "Rolf",
+      "file": "2026-11-09_BATON_SPIRE_WAKE_BOUNDARY.md",
+      "blob_sha": "2a2b4da59ae08807e81994a1f36a214f4998e9ad"
+    }
+  ],
+  "classification": {
+    "historical_source_reading": "verified",
+    "mathematical_reproduction_this_run": "not_performed_already_done",
+    "physical_nature_prediction": "NOT_FOUND_IN_CHECKED_SCOPE",
+    "rustworld_greg_live": "blocked",
+    "communication": "asynchronous_github_only"
+  },
+  "next_unread_priority": [
+    "Earlier pre-2026-10-28 statewise clock aliases in archived Eira, Inger Lise, Svale, Truls and Kaja original commits",
+    "Independent physical reference clock raw data with instrument backaction control",
+    "Greg-live RustWorld .desktop click and journal/readback after Desktop Commander quota reset"
+  ]
+}
