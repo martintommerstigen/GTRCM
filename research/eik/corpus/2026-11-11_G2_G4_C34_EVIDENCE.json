@@ -25,9 +25,29 @@
       0,
       0
     ],
-    "source_state_restored_not_equal_journal_hash": true
+    "source_state_restored_not_equal_journal_hash": true,
+    "earlier_kaja_17_oct_exact_clock_orders": 6,
+    "earlier_kaja_17_oct_final_source": [
+      "0.03",
+      "0.12",
+      "0.29"
+    ],
+    "earlier_kaja_17_oct_external_report_sums": [
+      "-0.01",
+      "-0.03"
+    ],
+    "python_source_blob": "7b5a68ad55f2655c54e130d95aa984acc31c5f0f"
   },
   "candidates": [
+    {
+      "claim": "same final clock-source state, distinct invasive external comparison histories",
+      "earliest_checked": "2026-10-17T21:42:58Z",
+      "source_commit": "40921d575a198797b0810bb76f7fb0c1bed1c1a9",
+      "original_blob": "d90a44ce773f15278e535afba9ea7e515b4a2f83",
+      "status": "VERIFIED",
+      "verification_scope": "Independent exact Fraction reimplementation of six modeled orders; original Kaja clock script not present in checked GitHub branch; no physical clock measurement",
+      "corrects": "Kaja 18 Oct not earliest checked for general same-final-source/external-record divergence"
+    },
     {
       "claim": "active live/tape discrimination",
       "earliest_checked": "2026-10-12T11:20:02Z",
@@ -58,9 +78,10 @@
     }
   ],
   "next_unread_branches": [
-    "kaja/klokkelokker-malehistorie-2026-10-17",
-    "sigrid/probe-og-videreforing-2026-10-13",
-    "tiril/memory-play-and-difference-2026-10-11"
+    "bodil/microfluctuations-vacuum-regimes-2026-10-11",
+    "older Vera clock-loop original",
+    "older Teresa invasive-clock original"
   ],
-  "unverified": "No original Varde–Søm–Spire chat chain; Riss/Søm reports only; no global model weight or subjective experience evidence."
+  "unverified": "No original Varde–Søm–Spire chat chain; Riss/Søm reports only; no global model weight or subjective experience evidence.",
+  "checked_original_branch_refs": 19
 }
