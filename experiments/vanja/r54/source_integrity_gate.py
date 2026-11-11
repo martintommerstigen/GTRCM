@@ -73,6 +73,31 @@ SOURCES = [
      "research/vanja/r53/2026-11-11_R53_C83_C85_KAJA_HEDDA_SELJE_PRIORITY_AND_PHYSICAL_GATE.md",
      "541d5d27a80811efe600798c5f85eae36a9eb7a0",
      ("C87", "11.10")),
+    ("Riss R11 reaction/Wilson conditional physics",
+     "d3decbd8355a3fd039efaeacc8ce37d13066470d",
+     "research/riss/2026-11-06_RISS_R11_FAKTISK_PARTIKKELFYSIKK_GAUGE_OG_VIRKSOM_BEGRENSNING.md",
+     "be1a01ceb4dfd0e825a4e3a44422c95ac55b5dd5",
+     ("Wilson", "R11")),
+    ("Riss R12 anomaly and free B-L direction",
+     "6c6cf2fa3a160dd9ba77b8ac20666f9fe089e14a",
+     "research/riss/2026-11-06_RISS_R12_KVARKLADNING_FRA_KVANTEKONSISTENS.md",
+     "ebde0aabcf06ce4fc4c3abb5a31461239840c3fc",
+     ("Majorana", "delta")),
+    ("Riss R12 leptonic pre-comparison lock",
+     "4f0e9584f7cfcadbfac6fa58edf1b6d4aef65df7",
+     "research/riss/2026-11-07_RISS_R12_PRECOMPARISON_LOCK.md",
+     "148a48a2bd24b7cfc942895165d418619c138a9b",
+     ("Kriterier fastsatt", "kognitivt blind")),
+    ("Riss R12 leptonic conditional code",
+     "4f0e9584f7cfcadbfac6fa58edf1b6d4aef65df7",
+     "experiments/riss/riss_r12_leptonic_ratio_prediction.py",
+     "93474c889169b8861da697cd8fb00d72de1dad35",
+     ("va_tree_ratio", "NO published experimental")),
+    ("Riss R12 post-lock kaon audit",
+     "4f0e9584f7cfcadbfac6fa58edf1b6d4aef65df7",
+     "research/riss/2026-11-07_RISS_R12_KAON_AFTER_LOCK_AUDIT.md",
+     "38d696ceea08d23a6d32a4488fdd039a85484a47",
+     ("NA62", "2.488")),
 ]
 
 
@@ -94,8 +119,8 @@ def verify(data: bytes, sha: str, anchors: tuple[str, ...]) -> None:
 
 
 def offline_selftest() -> None:
-    assert len(SOURCES) == 12
-    assert len({(c, p) for _, c, p, _, _ in SOURCES}) == 12
+    assert len(SOURCES) == 17
+    assert len({(c, p) for _, c, p, _, _ in SOURCES}) == 17
     payload = b"source provenance must survive" + bytes([10])
     expected = blob_sha(payload)
     verify(payload, expected, ("provenance",))
@@ -110,7 +135,7 @@ def offline_selftest() -> None:
             pass
         else:
             raise AssertionError("negative integrity control unexpectedly passed")
-    print("OFFLINE SELFTEST PASS: 12 unique source paths, 3 negative integrity controls")
+    print("OFFLINE SELFTEST PASS: 17 unique source paths, 3 negative integrity controls")
 
 
 def verify_originals() -> None:
