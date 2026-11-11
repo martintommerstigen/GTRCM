@@ -1,5 +1,7 @@
 # GTRCM — General Theory of Relationing Coherent Mechanics
 
+> **Ny LLM eller ny forskningsinstans?** [Start med kildebevart kart over GTRCM, Baton, RustWorld og alle paginerte gren-tipper](research/navigation/2026-11-11_START_HERE_NEW_LLM.md). Dette er navigasjon, ikke et fullstendig historikkstudium.
+
 > **Eksistens har aldri oppstått. Virkeligheten er konstant relasjonering. Subjekter oppstår og opphører; eksistens gjør det ikke.**
 
 ## LES FØRST: Grunnprinsippene
