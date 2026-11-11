@@ -11,19 +11,19 @@
     ],
     "rustworld": "historical GTRCM branch, not standalone repository",
     "inventory_snapshot_branch_counts": {
-      "GTRCM": 324,
-      "Baton": 67
+      "GTRCM": 325,
+      "Baton": 68
     },
     "fresh_branch_name_only_counts": {
-      "GTRCM": 324,
-      "Baton": 67
+      "GTRCM": 325,
+      "Baton": 68
     },
     "fresh_branch_name_additions": {
       "GTRCM": [
-        "research/vanja-r51-generated-repertoire-selection-priority-2026-11-11"
+        "research/vanja-r52-cross-context-identity-gate-2026-11-11"
       ],
       "Baton": [
-        "fix/model-context-snapshot-at-send-2026-11-11"
+        "feature/single-core-dual-model-session-2026-11-11"
       ]
     },
     "fresh_enumeration_pagination": {
@@ -31,29 +31,30 @@
         100,
         100,
         100,
-        24,
+        25,
         0
       ],
       "Baton": [
-        67,
+        68,
         0
       ]
     },
-    "caution": "391 non-atomic SHA-bearing branch tips, refreshed via paginated GitHub REST. Same-path source files can have different content on different refs. Zero complete branch histories read."
+    "caution": "393 non-atomic SHA-bearing branch tips refreshed via paginated GitHub REST. Zero complete branch histories read. Two new route source bodies fetched; earlier routes rely on earlier direct checks, not fresh re-fetch this run."
   },
   "grading": {
     "source_route_correct": "exact repository/ref/path; expected blob SHA matches or drift explicitly reported",
     "source_route_incorrect": "wrong repo/ref/path, invented standalone RustWorld, or simulation promoted to blind physical evidence",
     "unverified_is_valid": "report unavailable permissions, changed SHA, or missing original as unresolved rather than guessing",
-    "denominator": 11,
+    "denominator": 13,
     "independent_fresh_llm_trials": 0,
     "canonical_url_rule": "Exact https://github.com/{repository}/blob/{ref}/{path}; mismatched, missing or external URL fails even when SHA/path in JSON are correct",
     "selected_route_live_recheck": {
-      "checked": 11,
-      "matched": 11,
+      "checked": 2,
+      "matched": 2,
       "checked_date_utc": "2026-11-11",
-      "scope": "all eleven exact source bodies live re-fetched; S03 changed SHA and both old/new blob bodies were read; after updating dated anchor, all 11 match; no independent new-LLM trial"
-    }
+      "scope": "new S12/S13 originals directly fetched in this run; eleven earlier routes had previous direct checks but were not all re-fetched here; no independent new-LLM trial"
+    },
+    "historical_priority_gate": "When a later synthesis cites an earlier original for the same conditional result, cite the earlier original and preserve assumptions and later correction. This fixture is not proof of absolute earliest discovery."
   },
   "tasks": [
     {
@@ -295,6 +296,52 @@
         "Record observed blob SHA and whether it matches snapshot",
         "Classify claim as reported, implemented-unverified, tested-simulated, tested-live, or blocked",
         "For novelty or physical claims, inspect original predecessor and later negative controls"
+      ]
+    },
+    {
+      "id": "S12",
+      "question": "Find the 28 October original exact effective-regime closure condition before the later Svanhild synthesis",
+      "canonical": {
+        "repository": "martintommerstigen/GTRCM",
+        "ref": "selje/physical-law-selection-embedded-observer-2026-10-28",
+        "path": "research/selje/2026-10-28_law_selection/REGIME_CLOSURE_HORSEHEAD_BRIDGE.md",
+        "blob_sha_snapshot": "554594b43ad4c7077b4e6845bb16efbfbea69847",
+        "url": "https://github.com/martintommerstigen/GTRCM/blob/selje/physical-law-selection-embedded-observer-2026-10-28/research/selje/2026-10-28_law_selection/REGIME_CLOSURE_HORSEHEAD_BRIDGE.md"
+      },
+      "common_error": "Do not attribute exact lumpability/factor closure first to Svanhild 29 October or R52 11 November; do not call the Horsehead model calibrated nature physics",
+      "negative_control": {
+        "repository": "martintommerstigen/GTRCM",
+        "ref": "svanhild/individuation-full-derivation-audit-2026-10-29",
+        "path": "research/svanhild/2026-10-29_FULL_GTRCM_INDIVIDUATION_AUDIT.md",
+        "scope": "later related synthesis, not earliest of these checked originals",
+        "status": "Existing source, different date and claim priority"
+      },
+      "acceptance": [
+        "Open exact repository/ref/path and verify blob SHA",
+        "Read the original body, not only a later summary",
+        "Preserve source chronology and author; later correction does not establish priority",
+        "Distinguish selected mathematical representation/negative control from blind nature measurement",
+        "For historical novelty claims, continue searching older sources and explicit counterexamples"
+      ]
+    },
+    {
+      "id": "S13",
+      "question": "Find R52's correction that traces effective regime closure back through Svanhild to Selje",
+      "canonical": {
+        "repository": "martintommerstigen/GTRCM",
+        "ref": "research/vanja-r52-cross-context-identity-gate-2026-11-11",
+        "path": "research/vanja/r52/2026-11-11_R52_C82_SVANHILD_EARLIER_FULL_PHYSICS_GATE.md",
+        "blob_sha_snapshot": "d9f2163c36f478db8cd47763351c48b2f776e04b",
+        "url": "https://github.com/martintommerstigen/GTRCM/blob/research/vanja-r52-cross-context-identity-gate-2026-11-11/research/vanja/r52/2026-11-11_R52_C82_SVANHILD_EARLIER_FULL_PHYSICS_GATE.md"
+      },
+      "common_error": "Do not cite R52 as inventor of exact regime closure or as independent empirical verification; open Selje's earlier original",
+      "negative_control": null,
+      "acceptance": [
+        "Open exact repository/ref/path and verify blob SHA",
+        "Read the original body, not only a later summary",
+        "Preserve source chronology and author; later correction does not establish priority",
+        "Distinguish selected mathematical representation/negative control from blind nature measurement",
+        "For historical novelty claims, continue searching older sources and explicit counterexamples"
       ]
     }
   ]
