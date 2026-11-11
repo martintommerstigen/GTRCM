@@ -14,12 +14,36 @@ from pathlib import Path
 # (label, original commit, path, expected Git blob, UTC committer date, text anchors)
 SOURCES = [
     (
+        "11 Oct direct Markov strong lumpability",
+        "89f9938df8e2362aba799c3d7cfac67ad5293e7a",
+        "notes/2026-10-11_same_first_probe_hidden_history.md",
+        "a063f3953e69fc2f09c8fee24bf5d717a533a068",
+        "2026-10-11T08:46:33+00:00",
+        ("sterk lumpabilitet", "passiv"),
+    ),
+    (
         "Eira E7 secondary summary",
         "1d1988e79c0b5074d3438d9b4f2fd29b4235e45d",
         "GTRCM_HELHET/01_UTLEDNINGER_OG_NEGATIVE_RESULTATER.md",
         "54cd0c3e921a511b270c9dfb1931a2d039e8ae98",
         "2026-10-13T12:58:42+00:00",
         ("E7", "kongruens"),
+    ),
+    (
+        "Sigrid physical internal meter",
+        "f2e45e26f5ddb9c3994a820704cb742120ff69bf",
+        "experiments/internal_meter/README.md",
+        "9f740aae29133ef8d78a13c00629c9db86b67459",
+        "2026-10-13T17:16:50+00:00",
+        ("Intern måler", "d e/d m"),
+    ),
+    (
+        "Kaja composed probes with preparation limitation",
+        "679ffd090cf49de937d5cb0f4c2e460fdab03fbc",
+        "experiments/kaja_probevekst/README.md",
+        "340685f00a3652d2a94930b9b87e7a0823ed96dc",
+        "2026-10-17T22:33:23+00:00",
+        ("operativ ekvivalens", "forberedelser"),
     ),
     (
         "Kaja prediction/control fibers and physical probe",
@@ -90,7 +114,7 @@ def verify_content(content: bytes, expected_sha: str, markers: tuple[str, ...]) 
 
 
 def offline_self_test() -> None:
-    assert len(SOURCES) == 6
+    assert len(SOURCES) == 9
     assert len({s[1] for s in SOURCES}) == 6
     dates = [dt.datetime.fromisoformat(s[4]) for s in SOURCES]
     assert dates == sorted(dates), "chronology out of order"
