@@ -56,6 +56,11 @@ jobs:
           assert "edges" not in v and v["links_status"] == "not-observed"
           print("PASS G3 Core -> full-reported Hugin v2 -> unchanged journal")
           PY
+      - name: Real G3 hidden-pending future-response negative
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 rustworld_zero/desktop/c31_hidden_offer_future_negative.py --core "$PWD/rustworld_zero/target/release/rustworld_zero"
       - name: Pinned offline Hugin Tk consumer smoke under Xvfb
         shell: bash
         run: |
