@@ -1,0 +1,1 @@
+{"id": "a63f29b14d8e4e0cbb7a0a6fd2a11491", "operation": "identity", "result": {"exit_code": 0, "ok": true, "output": "uid=1000(olliver) gid=1000(olliver) groups=1000(olliver),4(adm),24(cdrom),27(sudo),30(dip),46(plugdev),115(lpadmin),122(libvirt),986(sambashare)\n", "truncated": false}, "status": "executed"}
