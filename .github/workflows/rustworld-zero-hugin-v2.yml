@@ -1,0 +1,57 @@
+name: RustWorld Zero Hugin v2 full-reported-observation gate
+
+on:
+  push:
+    branches:
+      - integration/eik-c31-hugin-full-observation-2026-11-11
+  pull_request:
+    paths:
+      - "rustworld_zero/desktop/observer_export_v2.py"
+      - "rustworld_zero/desktop/test_observer_export_v2.py"
+      - ".github/workflows/rustworld-zero-hugin-v2.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  hugin-v2:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: C31 pure schema and field-loss negatives
+        run: |
+          python3 -m unittest discover -s rustworld_zero/desktop -p 'test_observer_export_v2.py' -v
+          python3 -m py_compile rustworld_zero/desktop/observer_export_v2.py
+      - name: Existing Core regression and offline release
+        run: |
+          cargo test --offline --manifest-path rustworld_zero/Cargo.toml
+          cargo build --release --offline --manifest-path rustworld_zero/Cargo.toml
+      - name: Real disposable G3 journal to v2 export, unchanged receipt
+        shell: bash
+        run: |
+          set -euo pipefail
+          BIN="$PWD/rustworld_zero/target/release/rustworld_zero"
+          ROOT="$(mktemp -d "$HOME/.rw0-hugin-v2-XXXXXX")"
+          WORLD="$ROOT/world"
+          "$BIN" init-v3 "$WORLD"
+          "$BIN" step "$WORLD" 1
+          BEFORE="$("$BIN" verify "$WORLD")"
+          python3 rustworld_zero/desktop/observer_export_v2.py --core "$BIN" --world "$WORLD" > "$ROOT/export.json"
+          AFTER="$("$BIN" verify "$WORLD")"
+          test "$BEFORE" = "$AFTER"
+          python3 - "$ROOT/export.json" <<'PY'
+          import json, sys
+          sys.path.insert(0, "rustworld_zero/desktop")
+          from observer_export_v2 import validate_export, TOP, NODE
+          with open(sys.argv[1], encoding="utf-8") as f:
+              v = json.load(f)
+          o = validate_export(v)
+          assert set(o) == TOP
+          assert o["policy_version"] == 3 and o["event_count"] == 2
+          assert len(o["regions"]) == 6 and len(o["nodes"]) >= 4
+          assert all(set(n) == NODE for n in o["nodes"])
+          assert all(n["memory"] and n["visits"] for n in o["nodes"])
+          assert "edges" not in v and v["links_status"] == "not-observed"
+          print("PASS G3 Core -> full-reported Hugin v2 -> unchanged journal")
+          PY
