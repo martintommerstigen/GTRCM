@@ -1,0 +1,25 @@
+name: Vanja R32 B203 source audit (synthetic only)
+on:
+  push:
+    branches:
+      - research/vanja-r32-b203-source-priority-2026-11-11
+    paths:
+      - "research/vanja/r32/**"
+      - ".github/workflows/vanja-r32-b203-source-audit.yml"
+  pull_request:
+    paths:
+      - "research/vanja/r32/**"
+      - ".github/workflows/vanja-r32-b203-source-audit.yml"
+permissions:
+  contents: read
+jobs:
+  report-validator-synthetic:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Python version
+        run: python3 --version
+      - name: Synthetic positive/negative validator tests
+        run: python3 -m unittest discover -s research/vanja/r32 -p 'test_*.py' -v
+      - name: Compile validator
+        run: python3 -m py_compile research/vanja/r32/audit_b203_report.py
