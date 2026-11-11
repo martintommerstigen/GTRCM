@@ -16,9 +16,15 @@ fn usize_param(s:&str,max:usize)->Result<usize,String>{
     let n=s.parse::<usize>().map_err(|_|"invalid positive integer")?;
     if n==0||n>max{Err(format!("must be in 1..={max}"))}else{Ok(n)}
 }
+fn checked_head(s:&str)->Result<&str,String>{
+    if s.len()!=64 || !s.bytes().all(|b|b.is_ascii_digit()||(b'a'..=b'f').contains(&b)){
+        return Err("expected head must be 64 lowercase hex digits".into())
+    }
+    Ok(s)
+}
 fn real_main()->Result<(),String>{
     let argv:Vec<String>=env::args().skip(1).collect();
-    if argv.len()<2{return Err("Usage: rustworld_zero init|init-v3|identity|branch|step|offer|probe|show|verify|repair-tail|queue|ingest|run HOME [args]".into())}
+    if argv.len()<2{return Err("Usage: rustworld_zero init|init-v3|identity|branch|step|step-if-head|offer|probe|probe-if-head|show|verify|repair-tail|queue|ingest|run HOME [args]".into())}
     let home=PathBuf::from(&argv[1]);
     match argv[0].as_str(){
         "init"=>{
@@ -74,6 +80,31 @@ fn real_main()->Result<(),String>{
             let j=Journal::open(&home)?;j.checked_replay()?;
             println!("PASS event_replay={} head={} learners={}",
                 j.count,j.head,j.world.nodes.iter().filter(|x|!x.mature).count());
+        }
+        "step-if-head"=>{
+            if argv.len()!=3{return Err("step-if-head HOME EXPECTED_HEAD".into())}
+            let expected=checked_head(&argv[2])?;
+            // The comparison and append share ONE exclusive kernel writer lease.
+            // A separate preflight read is not an atomic authorization.
+            let _writer=writer(&home)?;
+            let mut j=Journal::open(&home)?;
+            if j.world.policy_version!=3{return Err("conditional step requires G3".into())}
+            if j.head!=expected{return Err("stale expected journal head; no event appended".into())}
+            j.append("T")?;
+            j.checked_replay()?;
+            println!("PASS conditional_step event={} head={}",j.count,j.head);
+        }
+        "probe-if-head"=>{
+            if argv.len()!=5{return Err("probe-if-head HOME TARGET gentle|strong EXPECTED_HEAD".into())}
+            let expected=checked_head(&argv[4])?;
+            let event=World::witness_record(&argv[2],&argv[3])?;
+            let _writer=writer(&home)?;
+            let mut j=Journal::open(&home)?;
+            if j.world.policy_version!=3{return Err("conditional probe requires G3".into())}
+            if j.head!=expected{return Err("stale expected journal head; no event appended".into())}
+            j.append(&event)?;
+            j.checked_replay()?;
+            println!("PASS conditional_probe event={} head={}",j.count,j.head);
         }
         "step"=>{
             let count=if argv.len()>2{usize_param(&argv[2],250)?}else{1};
