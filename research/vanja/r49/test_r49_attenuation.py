@@ -48,6 +48,25 @@ class ConditionalAttenuationGate(unittest.TestCase):
             self.assertEqual(response(q, rate, tau), response(q / 2, 2 * rate, tau))
         # q scaled by 1/2, lambda scaled by 2: absolute source rate unidentifiable.
 
+    def test_common_unknown_transmission_scale_preserves_relative_contrast(self):
+        rates = {"A": (F(1, 2), F(2)), "B": (F(3, 4), F(3, 2))}
+        tau = F(1, 5)
+        q1, q2 = F(1), F(1, 2)
+        def inferred(source, event, physical_scale):
+            rate = rates[source][event]
+            y1 = response(q1 * physical_scale, rate, tau)
+            y2 = response(q2 * physical_scale, rate, tau)
+            return invert_two(q1, y1, q2, y2)[0]
+        common = {(s, k): inferred(s, k, F(1, 2)) for s in rates for k in (0, 1)}
+        contrast = (common['A', 1] / common['A', 0]) / (common['B', 1] / common['B', 0])
+        self.assertEqual(contrast, F(2))
+        # A source/type-specific unknown transmission breaks that cancellation.
+        scales = {('A', 0): F(1, 2), ('A', 1): F(1, 3),
+                  ('B', 0): F(1, 2), ('B', 1): F(1, 2)}
+        mixed = {(s, k): inferred(s, k, scales[s, k]) for s in rates for k in (0, 1)}
+        biased = (mixed['A', 1] / mixed['A', 0]) / (mixed['B', 1] / mixed['B', 0])
+        self.assertEqual(biased, F(4, 3))
+
     def test_source_backaction_mimics_deadtime_even_with_three_levels(self):
         rate, tau = F(2), F(1, 5)
         transmissions = (F(1), F(1, 2), F(1, 4))
