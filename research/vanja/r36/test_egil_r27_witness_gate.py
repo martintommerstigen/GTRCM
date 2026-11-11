@@ -59,7 +59,7 @@ class R27WitnessGate(unittest.TestCase):
 
     def test_raw_bytes_reject_forged_md5(self):
         with tempfile.TemporaryDirectory() as d:
-            (Path(d) / EXPECTED["V0"][0]).write_text("t\\ttau\\tphi\\tsigma\\n0\\t1\\t0\\t1\\n")
+            (Path(d) / EXPECTED["V0"][0]).write_text("t\ttau\tphi\tsigma\n0\t1\t0\t1\n")
             with self.assertRaisesRegex(ValueError, "source MD5 mismatch"):
                 check_raw(d)
 
