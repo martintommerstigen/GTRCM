@@ -35,6 +35,13 @@ SOURCES = (
         "dfee795109bec582006b70fe4b6d1592ba7c9e1d",
         "PASS behavior-preserving carrier blow-ups = 1536",
     ),
+    (
+        "Svanhild C82 coupled-law and clock no-go",
+        "33d2b376d23937926e7c70e4ab9517b197a40411",
+        "experiments/svanhild/2026_10_29_conditional_full_derivation_checks.py",
+        "f94d22b2d6794f6b5bdf2d140e4e2f4ce3891baa",
+        "ALL PASS (mathematical model only; no fundamental law derived)",
+    ),
 )
 
 
@@ -71,8 +78,8 @@ def run() -> None:
                     f"{label}: original failed (exit={proc.returncode})\n"
                     f"stdout={proc.stdout[-1200:]}\nstderr={proc.stderr[-1200:]}"
                 )
-            print(f"PASS {i}/3: {label}; original commit={commit}; blob={blob}")
-    print("PASS: 3/3 pinned original historical programs; 3/3 altered-byte negatives")
+            print(f"PASS {i}/{len(SOURCES)}: {label}; original commit={commit}; blob={blob}")
+    print(f"PASS: {len(SOURCES)}/{len(SOURCES)} pinned original historical programs; {len(SOURCES)}/{len(SOURCES)} altered-byte negatives")
     print("STATUS: tested-simulated / historical reproduction; NO nature-data test")
 
 
