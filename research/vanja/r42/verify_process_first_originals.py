@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 """R42 historical priority gate: replay original programs, never a new GEN claim.
 
-This verifies four exact Git object identities at their original dated commits
+This verifies five exact Git object identities at their original dated commits
 and executes those historical programs in isolated temporary directories.
 No data fitting, physical holdout, private source, or new physics is involved.
 """
 from pathlib import Path
 import os
+import json
 import subprocess
 import sys
 import tempfile
@@ -21,6 +22,10 @@ SOURCES = (
     ("selje_roles_27oct", "3062fc8d1db22a15da138e859176f88bdd66faf2",
      "research/selje/2026-10-27_full_physics_observer_in_reality/process_idempotent_roles.py",
      "b3277f1fda28e5b33fa59030d2147b11bc424994", "PASS"),
+    ("tiril_closed_loop_12oct", "238ca9b848d93886ff714d7f9d1735d58740420d",
+     "prototypes/525-minimal-brain-senses-v1/experiments/katteluka_reproduce.py",
+     "33076ff3be152f8f83ed99022b2b11de3757203b",
+     '"unperturbed_replay_exact": true'),
     ("andreas_carrier_4nov", "6ad3ddf024d5d1ecabb18ff8e885bc35af3e9945",
      "experiments/andreas/2026_11_04/g22_endogenous_distinction_carrier.py",
      "78aa16822668ad119c566ecbd5dda2d127431f5f", "PASS"),
@@ -59,9 +64,14 @@ def main():
                 raise AssertionError(f"{label} failed: exit={run.returncode}\n"
                                      f"stdout={run.stdout[-3000:]}\n"
                                      f"stderr={run.stderr[-3000:]}")
+            if label == "tiril_closed_loop_12oct":
+                metrics = json.loads(run.stdout)
+                assert metrics["unperturbed_replay_exact"] is True
+                assert metrics["closed_loop_motor_block_next_core_max_difference"] > 0
+                assert metrics["replay_motor_block_next_core_max_difference"] == 0
             print(f"HISTORICAL_MODEL_PASS {label} {marker}", flush=True)
-    assert len(originals) == 4
-    print("R42_PASS 4/4 original commit/blob identities; 4/4 original stdlib scripts")
+    assert len(originals) == 5
+    print("R42_PASS 5/5 original commit/blob identities; 5/5 original stdlib scripts")
     print("STATUS=historical REP/DER/DEM replay; NOT physical measurement, GEN, or holdout")
 
 if __name__ == "__main__":
