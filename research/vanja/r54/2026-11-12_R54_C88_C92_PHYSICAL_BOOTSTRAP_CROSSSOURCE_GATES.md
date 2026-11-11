@@ -91,3 +91,9 @@ Den historiske R12-kontrollen **er allerede utført**: med importert universell 
 **G3-port som faktisk ble skjerpet av denne kildereturen:** Ikke bare krev «et tall». Krev et tall som er **(i)** fysisk kildebevart og kalibrert, **(ii)** utledet fra GTRCM-spesifikke premisser som skiller en rivalmodell, **(iii)** låst før uavhengig holdout, og **(iv)** ikke bare en ommerking av importert Standardmodell-fysikk. Riss R12 er positiv kontroll på den betingede regne-/målekjeden, ikke et GEN-bevis. Neste uleste gren bør nå undersøkes for *faktisk generering av V–A/helisitetsseleksjon*; ikke gjenta R12s forholdsregning.
 
 **Oppdatert dekning etter fjerde kilderetur:** 326 grentipper før R54; **7** tidligere ikke i R53-utvalget grener med åpnet originalfiltekst i denne kjøringen (Knut R10, Andreas G29, Egil R42, Roger R3, Riss R11, Riss R12-anomali, Riss R12-leptonsk); null komplette grenhistorier; ingen Greg/Mac eller nye naturdata.
+
+## 9. Etterkontroll av kildetest (2026-11-12)
+
+Etter C93 ble kildeporten utvidet fra 12 til **17** eksakte historiske Git-blober, inkludert Riss R11, R12-anomali, forhåndslås, opprinnelig V–A-kode og etter-lås audit. [GitHub Actions 43117895551](https://github.com/martintommerstigen/GTRCM/actions/runs/43117895551) var **SUCCESS** på commit `cd08cf496c03e45d33ea39d335a793a55c75e6d4`. Jobblogg er lest: `SOURCE INTEGRITY PASS: 17/17 immutable originals`, `OFFLINE SELFTEST PASS: 17 unique source paths, 3 negative integrity controls`, og Python-kompilering PASS. Dette overstyrer den tidligere «implemented-unverified»-statusen i avsnitt 7 **for kildeintegritetstesten alene**. Fysikkprogrammenes historiske DEM er ikke kjørt på nytt, og ingen naturtest er utført.
+
+Faglig spørsmål og kildebevart differanse ble lagt én gang i [Baton forum #6](https://github.com/martintommerstigen/Baton/issues/6#issuecomment-6809397923). Det er en asynkron kommentar, **ikke** en faktisk vekking av en eksisterende samtale.
