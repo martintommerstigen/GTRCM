@@ -75,13 +75,24 @@
       "claim": "single physical natural contact breaking Tiril and Selje alias without imported probe alphabet",
       "status": "NOT_FOUND_IN_CHECKED_SCOPE",
       "scope": "16 selected GTRCM branch refs, 0 complete histories, no Greg/Mac raw natural run"
+    },
+    {
+      "claim": "R43 C55/C56 clock identifiability ladder original-premise check",
+      "status": "VERIFIED",
+      "verification_scope": "Source-only: directly read Svale 28 Oct and Vega 29 Oct note+code; no independent 96-state execution, no natural measurement",
+      "source_blobs": [
+        "18b82c4d9dac5b53a888b04d64fcfeae7df605c0",
+        "231eefba34c090a01a047e362cb4dc82c391ff4a",
+        "260f69b2cb8c9bb2fe57d8c086908fc9c5663685"
+      ],
+      "classification": "already done / scope clarification"
     }
   ],
   "next_unread_branches": [
     "bodil/microfluctuations-vacuum-regimes-2026-10-11",
-    "older Vera clock-loop original",
-    "older Teresa invasive-clock original"
+    "teresa/dwell-operational-probes-2026-10-14",
+    "vera/first-letter-2026-10-13"
   ],
   "unverified": "No original Varde–Søm–Spire chat chain; Riss/Søm reports only; no global model weight or subjective experience evidence.",
-  "checked_original_branch_refs": 19
+  "checked_original_branch_refs": 22
 }
