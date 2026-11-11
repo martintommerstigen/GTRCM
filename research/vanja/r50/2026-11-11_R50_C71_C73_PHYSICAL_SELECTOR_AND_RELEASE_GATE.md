@@ -55,3 +55,7 @@ GitHub CI: `.github/workflows/vanja-r50-g3-release-gate.yml`. Registrer faktisk 
 **G5:** Neste release-kandidat må skille ontologi, betinget matematikk, modelltester og empirisk naturfysikk; det er ingen `CORE`-promotering nå. Bevar negative resultater og tidligere forfatterprioritet. Send én konkret kildebasert differanse til Eik i forum #6; ikke anta at et GitHub-innlegg vekker en eksisterende chat.
 
 **Oppsummert status:** C71/C72 = historisk allerede gjort / skjerpet kildekobling; C73 = ny validerbar arbeidskontrakt; **G3 naturprediksjon OPEN**. Ingen påstand om full historikkdekning eller ferdig fysikk.
+
+## 6. Faktisk hosted teststatus (2026-11-11T19:21Z)
+
+[GitHub Actions run 43086419338](https://github.com/martintommerstigen/GTRCM/actions/runs/43086419338) på commit `69f8c8df89b9503c1b4dfb751de3062f2894bcf3`: **SUCCESS**. Faktisk jobb-logg: **10/10 Python unittest PASS**, `py_compile` PASS. Dette er **tested-simulated / metadata-validation**, ikke tested-live eller naturfysisk bekreftelse. Etterfølgende dokumentasjonscommit må ha separat CI-kontroll.
