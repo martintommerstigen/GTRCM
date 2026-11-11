@@ -82,6 +82,11 @@ class Core:
                 "local_cycles": 0, "probes": reported_probes,
                 "policy_version": 3}
 
+    def probe_if_head(self, target, strength, expected_head):
+        if expected_head != f"{1 + self.probes:064x}":
+            raise BridgeError("stale expected journal head; no event appended")
+        self.probe(target, strength)
+
     def probe(self, target, strength):
         assert (target, strength) == ("spire_1", "gentle")
         if self.on_probe:
@@ -95,6 +100,7 @@ class Core:
     def require_replay_count(self, snapshot):
         if snapshot["event_count"] != 1 + self.probes:
             raise BridgeError("Observer count disagrees with replayed Core journal")
+        return f"{1 + self.probes:064x}"
 
     def verify(self):
         if self.fail_verify:
