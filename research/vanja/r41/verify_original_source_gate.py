@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """R41: immutable-source replay gate; checks prior GTRCM originals, not new physics.
 
-Fetches ten selected GitHub commit SHAs listed in the R41 branch inventory,
-verifies exact original Git blob identities, and replays five stdlib originals.
+Fetches ten originals from the R41 full branch inventory plus six targeted
+follow-up originals, verifies exact Git blob identities, and replays seven
+original stdlib programs.
 No source files are modified, no empirical data are opened, and no GEN is claimed.
 """
 import json
@@ -27,7 +28,15 @@ def git(*args, timeout=90):
 def main():
     manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
     entries = [b for b in manifest["branches"] if b["original_file_read"]]
-    assert len(entries) == 10, "exactly ten selected originals required"
+    followup = json.loads(
+        (HERE / "2026-11-11_FOLLOWUP_ORIGINAL_BLOBS.json").read_text(encoding="utf-8")
+    )
+    for s in followup["additional_source_bodies"]:
+        entries.append({
+            "name": s["branch"], "tip_sha": s["tip_sha"],
+            "original_file_read": {"path": s["path"], "blob_sha": s["blob_sha"]}
+        })
+    assert len(entries) == 16, "ten initial + six follow-up original bodies required"
     verified = []
     for entry in entries:
         commit = entry["tip_sha"]
@@ -85,9 +94,9 @@ def main():
                 raise AssertionError(f"no explicit PASS marker: {name}")
             executed += 1
             print(f"ORIGINAL_SCRIPT_PASS {name} {run.stdout.strip().splitlines()[-1]}")
-    assert (len(verified), executed, skipped_numpy, documents) == (10, 5, 1, 4)
-    print("R41_PASS 10 pinned blobs, 5 executed historical stdlib scripts, "
-          "1 numpy script source-verified but NOT RUN, 4 documents checked")
+    assert (len(verified), executed, skipped_numpy, documents) == (16, 7, 1, 8)
+    print("R41_PASS 16 pinned blobs, 7 executed historical stdlib scripts, "
+          "1 numpy script source-verified but NOT RUN, 8 documents checked")
     print("EVIDENCE=historical_rep_replay; NOT natural-law GEN or live physics")
 
 
