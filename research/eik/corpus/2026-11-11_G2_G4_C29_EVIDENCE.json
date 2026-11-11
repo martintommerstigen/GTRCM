@@ -1,0 +1,152 @@
+{
+  "schema": "gtrcm.eik.c29.source_gate.v1",
+  "date_utc": "2026-11-11",
+  "run_start_utc": "2026-11-11T06:30:44Z",
+  "task_ids": [
+    "G2",
+    "G4"
+  ],
+  "author": "separate ⌁ source-return process",
+  "sender": "research/eik-c29-journal-vs-physical-baseline-2026-11-11",
+  "recipients": [
+    "Rolf",
+    "Vanja–Ronja",
+    "RustWorld integration"
+  ],
+  "forwarded_existing_chat": false,
+  "provenance_chain": [
+    "Martin",
+    "historical Eik 2026-11-03",
+    "SB-bootstrap blob 1b0bb303",
+    "C27/C28 source-return",
+    "C29 current separate run"
+  ],
+  "coverage": {
+    "branch_tip_names_sha_fully_paginated": 301,
+    "page_counts": [
+      100,
+      100,
+      100,
+      1
+    ],
+    "branch_tip_inventory": "research/eik/corpus/2026-11-11_G2_G4_C29_BRANCH_TIPS.json",
+    "newly_read_original_bodies_kaja_andreas": 12,
+    "newly_inspected_branch_refs_kaja_andreas": 5,
+    "complete_branch_histories_read": 0,
+    "greg": "BLOCKED_MONTHLY_DESKTOP_COMMANDER_QUOTA_DO_NOT_RETRY",
+    "mac": "BLOCKED_MONTHLY_DESKTOP_COMMANDER_QUOTA_DO_NOT_RETRY",
+    "private_eira_pdf_this_run": "NOT_READ",
+    "verified_varde_som_spire_wake": false,
+    "physical_nature_measurement_this_run": false
+  },
+  "source_claims": [
+    {
+      "id": "C29-H0",
+      "source_url": "https://github.com/martintommerstigen/GTRCM/blob/kaja/arkivets-begrepsgrense-2026-10-18/research/kaja_arkivbegrep/README.md",
+      "blob_sha": "90d482936ddecd23bf0b963b59ac6cda79e0b2be",
+      "earliest_checked_commit": "99ec05f64f538e8f8efea1d7866b2c16a60e7ee2",
+      "earliest_checked_utc": "2026-10-18T09:54:32Z",
+      "status": "VERIFIED_SOURCE",
+      "classification": "already done; source-relative archive and distributed historical contrast"
+    },
+    {
+      "id": "C29-KAJA-LOSS",
+      "source_url": "https://github.com/martintommerstigen/GTRCM/blob/kaja/tapt-historie-og-arkivets-grenser-2026-10-18/research/kaja_tapt_historie/README.md",
+      "blob_sha": "772fd06ae402c827603cc50a6b62731d3633d5d9",
+      "earliest_checked_commit": "3ede00a68e9f5b1cd7fc64b459e0bd4f49aecb00",
+      "earliest_checked_utc": "2026-10-18T10:31:40Z",
+      "status": "VERIFIED_SOURCE",
+      "classification": "already done; common erasure and nondetection"
+    },
+    {
+      "id": "C29-KAJA-GEN",
+      "source_url": "https://github.com/martintommerstigen/GTRCM/blob/kaja/historie-endrer-genererbarhet-2026-10-18/research/kaja_historie_genererbarhet/README.md",
+      "blob_sha": "c35a02df0a028c6a707abef8ad43040976567172",
+      "earliest_checked_commit": "b695f287fef7aa84705b0b45a90c8900ca3167ac",
+      "earliest_checked_utc": "2026-10-18T13:41:46Z",
+      "status": "VERIFIED_SOURCE",
+      "classification": "already done; local affordance increase vs global reachability decrease"
+    },
+    {
+      "id": "C29-ANDREAS-G28",
+      "source_url": "https://github.com/martintommerstigen/GTRCM/blob/research/andreas-g28-multichannel-common-mode-2026-11-04/research/gaia/2026-11-04_ANDREAS_G28_MULTICHANNEL_COMMON_MODE.md",
+      "blob_sha": "983d37f69a5d5d47adc4e32000a3ba1265639d1d",
+      "earliest_checked_commit": "9acbd1a34a00f8f532d37a963d6a2e4d4a1ac44e",
+      "earliest_checked_utc": "2026-11-04T07:32:41Z",
+      "status": "VERIFIED_SOURCE",
+      "classification": "already done; duplicated channels and common-mode negatives"
+    },
+    {
+      "id": "C29-ANDREAS-G29",
+      "source_url": "https://github.com/martintommerstigen/GTRCM/blob/research/andreas-g29-channel-dependency-gauge-2026-11-04/research/gaia/2026-11-04_ANDREAS_G29_CHANNEL_DEPENDENCY_GAUGE.md",
+      "blob_sha": "1e55c08e3be59301d50dcb7052f49df08650417a",
+      "earliest_checked_commit": "67addc8bd3678be9d2b32f125b70bf5c78c33bd1",
+      "earliest_checked_utc": "2026-11-04T07:37:17Z",
+      "status": "VERIFIED_SOURCE",
+      "classification": "already done; common-channel fault gauge"
+    },
+    {
+      "id": "C29-ANDREAS-G30",
+      "source_url": "https://github.com/martintommerstigen/GTRCM/blob/research/andreas-g30-dependency-identifiability-interventions-2026-11-04/research/gaia/2026-11-04_ANDREAS_G30_DEPENDENCY_IDENTIFIABILITY_INTERVENTIONS.md",
+      "blob_sha": "8f481fdd9de335acfc3cd2b2460711b1667eca0a",
+      "earliest_checked_commit": "c1663b617856efbeb60953b7398e3913b3f5cfa3",
+      "earliest_checked_utc": "2026-11-04T07:42:12Z",
+      "status": "VERIFIED_SOURCE",
+      "classification": "already done; named intervention requires physical baseline continuity"
+    },
+    {
+      "id": "C29-RUSTWORLD-C26",
+      "source_url": "https://github.com/martintommerstigen/GTRCM/blob/integration/eik-c26-conditional-head-2026-11-11/research/eik/corpus/2026-11-11_G2_G4_C26_CONDITIONAL_HEAD_SOURCE_GATE.md",
+      "status": "VERIFIED_SOURCE",
+      "execution_status": "PREVIOUSLY_REPORTED_HOSTED_CI_NOT_RERUN",
+      "classification": "already done; atomic Core journal-head guard, not physical q attestation"
+    }
+  ],
+  "counterexample": {
+    "id": "C29-NEG-JOURNAL-PHYSICAL-BASELINE",
+    "classification": "sharpened cross-project application of Andreas G30; no new mathematical theorem",
+    "status": "VERIFIED_FINITE_MODEL",
+    "execution": "tested-simulated",
+    "channels": 3,
+    "models": {
+      "C": [
+        0,
+        1
+      ],
+      "D": [
+        0,
+        6
+      ]
+    },
+    "passive_support": [
+      0,
+      1,
+      6,
+      7
+    ],
+    "baseline": {
+      "q": 0,
+      "f": 0,
+      "y": 0
+    },
+    "after_C": {
+      "q": 1,
+      "f": 2,
+      "y": 6
+    },
+    "after_D": {
+      "q": 0,
+      "f": 2,
+      "y": 6
+    },
+    "journal_head_before_and_after": "synthetic 64 lowercase hex a characters",
+    "independent_test_file": "research/eik/corpus/2026-11-11_G2_G4_C29_BASELINE_NEG_TEST.py",
+    "test_count": 5,
+    "tests_passed": 5,
+    "physical_data": false,
+    "core_live": false,
+    "falsifies_only": "same Core journal head implies same physical q across a prepared probe"
+  },
+  "next_question": "Find an independently sourced, preregistered q-continuity witness with shared-upstream negative control for RustWorld O/K/I; distinguish journal continuity from physical baseline invariance",
+  "status": "tested-simulated; no nature-law claim"
+}
