@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""R43: exact-source replay of five historical, *chosen* model programs.
+"""R43: exact-source replay of six historical, *chosen* model programs.
 
 The test checks immutable original Git commit/blob identity and executes
 unmodified programs in an isolated temp directory. This is NOT a new physical
@@ -40,6 +40,12 @@ SOURCES = (
      "1242ce47a1327cafa70b3c1d8908034c1cef967e",
      ("PASS: independent third clock breaks gauge: 1/6 vs 2/17",
       "PASS: source-only scaling fails negative control")),
+    ("vega_full_world_29oct",
+     "a19bc26aec417a4ea7285bc04921a7a1aaf16c40",
+     "experiments/vega/2026_10_29_full_world_endogenous_probe_gauge.py",
+     "260f69b2cb8c9bb2fe57d8c086908fc9c5663685",
+     ("PASS: all 96 full-world states",
+      "PASS: full law scaling reference 1/3 -> 1/3; physical *partial* law scaling reference 1/3 -> 1/10")),
 )
 
 
@@ -81,8 +87,8 @@ def main():
                     f"stdout={result.stdout[-3000:]} stderr={result.stderr[-3000:]}"
                 )
             print(f"R43_MODEL_PASS {name}", flush=True)
-    assert len(pinned) == 5
-    print("R43_PASS 5/5 immutable original source pins; 5/5 unchanged model replays")
+    assert len(pinned) == 6
+    print("R43_PASS 6/6 immutable original source pins; 6/6 unchanged model replays")
     print("STATUS=tested-simulated only; NOT empirical nature, prospective holdout, or GEN")
 
 
