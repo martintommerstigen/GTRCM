@@ -9,26 +9,25 @@
     "No full branch history was read for any branch in this inventory.",
     "Commit timestamps were not queried for all tips; name_date_hint is not a commit timestamp.",
     "GitHub branch heads may move during paginated collection; re-enumerate before a historical precedence claim.",
-    "Branch tip on this navigation PR will change when this file is committed; inventory is a non-atomic snapshot and must not be treated as a self-consistent live HEAD register."
+    "Branch tip on this navigation PR will change when this file is committed; inventory is a non-atomic snapshot and must not be treated as a self-consistent live HEAD register.",
+    "R48 C68 shows an exactly closed detector cycle is not by itself proof of physically correct source-rate ratios under nonlinear contact."
   ],
   "repositories": [
     {
       "full_name": "martintommerstigen/GTRCM",
       "visibility": "private",
       "default_branch": "main",
-      "branch_count": 320,
+      "branch_count": 321,
       "api_page_sizes": [
         100,
         100,
         100,
-        20,
+        21,
         0
       ],
       "duplicate_names": 0,
       "all_sha_shapes_valid": true,
       "branch_families_by_name": {
-        "GTRCM": 1,
-        "RustWorld": 1,
         "alda": 1,
         "analysis": 1,
         "architecture": 1,
@@ -38,6 +37,7 @@
         "docs": 3,
         "eldrid": 1,
         "experiments": 18,
+        "GTRCM": 1,
         "hedda": 1,
         "iben": 1,
         "inger-lise": 1,
@@ -50,6 +50,7 @@
         "notes": 1,
         "reading": 1,
         "reconstruction-2026-10-06": 1,
+        "research/2026": 1,
         "research/andreas": 22,
         "research/core": 1,
         "research/current": 1,
@@ -68,11 +69,11 @@
         "research/self": 1,
         "research/som": 2,
         "research/source": 1,
-        "research/vanja": 30,
+        "research/vanja": 31,
         "research/vev": 1,
-        "research/2026": 1,
         "reviews": 1,
         "ronja": 1,
+        "RustWorld": 1,
         "selje": 4,
         "sigrid": 1,
         "soelve": 1,
@@ -238,7 +239,7 @@
         },
         {
           "name": "docs/eik-g2-g4-repo-navigation-2026-11-11",
-          "head_sha": "c1c4f7b21dc434f373d79e7e1ebb1808e0f78113",
+          "head_sha": "53c03201d7dcedbac2919729cf619de46ec59fb3",
           "family_hint": "docs",
           "date_in_name_hint": "2026-11-11",
           "commit_date_utc": null,
@@ -2559,6 +2560,15 @@
           "url": "https://github.com/martintommerstigen/GTRCM/tree/research/vanja-r47-multisetting-contact-identifiability-2026-11-11"
         },
         {
+          "name": "research/vanja-r48-crossed-calibration-graph-2026-11-11",
+          "head_sha": "36e653644f9c28516e1967d095bc0e50c347f0cf",
+          "family_hint": "research/vanja",
+          "date_in_name_hint": "2026-11-11",
+          "commit_date_utc": null,
+          "full_history_read": false,
+          "url": "https://github.com/martintommerstigen/GTRCM/tree/research/vanja-r48-crossed-calibration-graph-2026-11-11"
+        },
+        {
           "name": "research/vev-operativ-perspektiv-2026-11-07",
           "head_sha": "902aaf4022079f17172925c9058f672a0c2bea4c",
           "family_hint": "research/vev",
@@ -2758,7 +2768,7 @@
         },
         {
           "name": "transport/baton-greg-bus-2026-11-10",
-          "head_sha": "ec4d82ccc882ce03b85b34bc876a9f95d2ed5d36",
+          "head_sha": "e9b13b6595d5530a97fa124114256ed17dea74bc",
           "family_hint": "transport",
           "date_in_name_hint": "2026-11-10",
           "commit_date_utc": null,
@@ -2975,19 +2985,19 @@
       ],
       "delta_since_previous_snapshot": {
         "new_branches": [
-          "research/vanja-r47-multisetting-contact-identifiability-2026-11-11"
+          "research/vanja-r48-crossed-calibration-graph-2026-11-11"
         ],
         "removed_branches": [],
         "changed_head_sha": [
           {
             "name": "docs/eik-g2-g4-repo-navigation-2026-11-11",
-            "previous_sha": "e714a59ea490698143503ed387543517d7a18803",
-            "observed_sha": "c1c4f7b21dc434f373d79e7e1ebb1808e0f78113"
+            "previous_sha": "c1c4f7b21dc434f373d79e7e1ebb1808e0f78113",
+            "observed_sha": "53c03201d7dcedbac2919729cf619de46ec59fb3"
           },
           {
             "name": "transport/baton-greg-bus-2026-11-10",
-            "previous_sha": "6deffae132b3ed5b7a56062127d46c117d09e1e7",
-            "observed_sha": "ec4d82ccc882ce03b85b34bc876a9f95d2ed5d36"
+            "previous_sha": "ec4d82ccc882ce03b85b34bc876a9f95d2ed5d36",
+            "observed_sha": "e9b13b6595d5530a97fa124114256ed17dea74bc"
           }
         ]
       }
@@ -3019,7 +3029,7 @@
       "branches": [
         {
           "name": "docs/eik-repository-onboarding-2026-11-11",
-          "head_sha": "6c823fe8cc14d063288c792b24b8a908ed74409a",
+          "head_sha": "09ca65cc9374690773745da867adbbafa9f3ae2b",
           "family_hint": "docs",
           "date_in_name_hint": "2026-11-11",
           "commit_date_utc": null,
@@ -3271,7 +3281,7 @@
         },
         {
           "name": "feature/baton-readonly-install-status-bus-2026-11-11",
-          "head_sha": "9dccbbdd60928f75baca33166fe488a2cffaffd6",
+          "head_sha": "a97c49aed44841ad729b3c28c556ed01208fb70e",
           "family_hint": "feature/baton",
           "date_in_name_hint": "2026-11-11",
           "commit_date_utc": null,
@@ -3600,13 +3610,13 @@
         "changed_head_sha": [
           {
             "name": "docs/eik-repository-onboarding-2026-11-11",
-            "previous_sha": "9c14934287d30ad8ae36ef52424c937ed3633798",
-            "observed_sha": "6c823fe8cc14d063288c792b24b8a908ed74409a"
+            "previous_sha": "6c823fe8cc14d063288c792b24b8a908ed74409a",
+            "observed_sha": "09ca65cc9374690773745da867adbbafa9f3ae2b"
           },
           {
             "name": "feature/baton-readonly-install-status-bus-2026-11-11",
-            "previous_sha": "ea61798f29d4f8c95d7473d19f7a9612d5dd3d26",
-            "observed_sha": "9dccbbdd60928f75baca33166fe488a2cffaffd6"
+            "previous_sha": "9dccbbdd60928f75baca33166fe488a2cffaffd6",
+            "observed_sha": "a97c49aed44841ad729b3c28c556ed01208fb70e"
           }
         ]
       }
@@ -3771,6 +3781,24 @@
       "source_url": "https://github.com/martintommerstigen/Baton/blob/planning/cross-project-map-2026-11-10/project-map/tasks.json",
       "retrieval": "fetched_via_authorized_connector",
       "coverage": "selected file; no full branch-history claim"
+    },
+    {
+      "repository": "martintommerstigen/GTRCM",
+      "ref": "research/vanja-r48-crossed-calibration-graph-2026-11-11",
+      "path": "research/vanja/r48/2026-11-11_C67_CROSSED_CALIBRATION_GRAPH_GAUGE.md",
+      "blob_sha": "43e87eba9b7d2ccb0888f894847cf2e226493077",
+      "source_url": "https://github.com/martintommerstigen/GTRCM/blob/research/vanja-r48-crossed-calibration-graph-2026-11-11/research/vanja/r48/2026-11-11_C67_CROSSED_CALIBRATION_GRAPH_GAUGE.md",
+      "retrieval": "fetched_via_authorized_connector",
+      "coverage": "selected original file; no full branch-history claim"
+    },
+    {
+      "repository": "martintommerstigen/GTRCM",
+      "ref": "research/vanja-r48-crossed-calibration-graph-2026-11-11",
+      "path": "research/vanja/r48/2026-11-11_C68_NONLINEAR_CYCLE_FALSE_CERTIFICATE.md",
+      "blob_sha": "f2ecbfa94ded5782daa41d017dc6302fc7dbc76e",
+      "source_url": "https://github.com/martintommerstigen/GTRCM/blob/research/vanja-r48-crossed-calibration-graph-2026-11-11/research/vanja/r48/2026-11-11_C68_NONLINEAR_CYCLE_FALSE_CERTIFICATE.md",
+      "retrieval": "fetched_via_authorized_connector",
+      "coverage": "selected original file; no full branch-history claim"
     }
   ],
   "navigation_quality_controls": {
@@ -3798,12 +3826,13 @@
     ],
     "negative_scope": "Exact lookup path only, not global non-existence",
     "anchor_recheck_2026_11_11": {
-      "total": 17,
-      "matched_blob_sha": 17,
+      "total": 19,
+      "matched_blob_sha": 19,
       "missing": 0,
       "drift": 0,
-      "method": "fresh GitHub fetch_file for each anchored ref/path; SHA compared to prior index",
-      "scope": "17 selected anchors only; not 384 branch histories"
-    }
+      "method": "17 existing anchors freshly re-fetched and SHA-matched; two R48 original files fetched directly and SHA-verified",
+      "scope": "19 selected anchors only; not 385 branch histories"
+    },
+    "newcomer_routing_card": "research/navigation/2026-11-11_LLM_ROUTING_CARD.md"
   }
 }
