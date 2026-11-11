@@ -274,5 +274,16 @@ class InterventionGate(unittest.TestCase):
         with patch.object(CoreBridge, "_invoke", return_value=json.dumps(valid)):
             self.assertEqual(CoreBridge.__new__(CoreBridge).snapshot(), valid)
 
+    def test_protocol_tag_cannot_hide_absent_resource_list(self):
+        payload = {
+            "protocol": "rustworld-zero-observer-v1",
+            "policy_version": 3, "event_count": 1,
+            "local_cycles": 0, "probes": 0,
+            "regions": ["Air"], "nodes": [],
+        }
+        with patch.object(CoreBridge, "_invoke", return_value=json.dumps(payload)):
+            with self.assertRaisesRegex(BridgeError, "Malformed"):
+                CoreBridge.__new__(CoreBridge).snapshot()
+
 if __name__ == "__main__":
     unittest.main()
