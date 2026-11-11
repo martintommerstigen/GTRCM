@@ -3816,10 +3816,14 @@
       "repository": "martintommerstigen/Baton",
       "ref": "feature/evening-local-terminal-2026-11-10",
       "path": "run_baton_direct.sh",
-      "blob_sha": "fefa2042620136b4d896f9cd268aadf77588f4fa",
+      "blob_sha": "9b1b1d08eef1a40703998cf9e8636bfd0f70e5c7",
       "source_url": "https://github.com/martintommerstigen/Baton/blob/feature/evening-local-terminal-2026-11-10/run_baton_direct.sh",
       "retrieval": "fetched_via_authorized_connector",
-      "coverage": "selected file; no full branch-history claim"
+      "coverage": "selected file; no full branch-history claim",
+      "prior_blob_sha": "fefa2042620136b4d896f9cd268aadf77588f4fa",
+      "last_rechecked_date_utc": "2026-11-11",
+      "drift_class": "verified-source-content-drift",
+      "drift_note": "Current launcher adds optional QtWebEngine and PyJWT[crypto] dependency checks before starting Core; prior blob retained for provenance. Not a live Greg install."
     },
     {
       "repository": "martintommerstigen/Baton",
@@ -3925,6 +3929,16 @@
       ],
       "contrast": "Baton feature branch same path has different blob and lacks snapshot_chatgpt_turn; wrong branch is a semantic error even when file exists",
       "older_baton_blob_sha": "43ea64f67b40fa11035190b691fb74dd266fa439"
+    },
+    "latest_routing_source_drift_2026_11_11": {
+      "task": "S03",
+      "repo": "martintommerstigen/Baton",
+      "ref": "feature/evening-local-terminal-2026-11-10",
+      "path": "run_baton_direct.sh",
+      "old_blob_sha": "fefa2042620136b4d896f9cd268aadf77588f4fa",
+      "new_blob_sha": "9b1b1d08eef1a40703998cf9e8636bfd0f70e5c7",
+      "old_and_new_bodies_read": true,
+      "interpretation": "source version changed; canonical route still valid; optional QtWebEngine and OAuth dependency setup added; no runtime assertion"
     }
   }
 }
