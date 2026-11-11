@@ -39,7 +39,7 @@
     }
   ],
   "coverage": {
-    "branch_tip_count_paginated": 308,
+    "branch_tip_count_paginated": 309,
     "pages": [
       100,
       100,
@@ -56,7 +56,16 @@
     "blind_nature_holdouts": 0,
     "independent_code_reproductions_this_run": 0,
     "forum_issue": "https://github.com/martintommerstigen/Baton/issues/6",
-    "branch_navigation": "https://github.com/martintommerstigen/GTRCM/blob/research/vanja-r41-constraint-source-gen-gate-2026-11-11/research/vanja/r41/2026-11-11_BRANCH_TIPS_FULL_PAGINATION.json"
+    "branch_navigation": "https://github.com/martintommerstigen/GTRCM/blob/research/vanja-r41-constraint-source-gen-gate-2026-11-11/research/vanja/r41/2026-11-11_BRANCH_TIPS_FULL_PAGINATION.json",
+    "branch_tip_count_pre_own_branch": 308,
+    "branch_tip_count_post_own_branch": 309,
+    "pages_post_own_branch": [
+      100,
+      100,
+      100,
+      9,
+      0
+    ]
   },
   "claims": [
     {
