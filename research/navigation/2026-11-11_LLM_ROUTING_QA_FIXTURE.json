@@ -11,38 +11,41 @@
     ],
     "rustworld": "historical GTRCM branch, not standalone repository",
     "inventory_snapshot_branch_counts": {
-      "GTRCM": 344,
-      "Baton": 81
+      "GTRCM": 347,
+      "Baton": 82
     },
     "fresh_branch_name_only_counts": {
-      "GTRCM": 344,
-      "Baton": 81
+      "GTRCM": 347,
+      "Baton": 82
     },
     "fresh_branch_name_additions": {
       "GTRCM": [
-        "research/vanja-r71v-equal-mean-retention-clock-2026-11-12"
+        "research/gaia-scale-contact-synthesis-2026-11-12",
+        "research/vanja-r72v-coupled-clock-reversal-2026-11-12",
+        "research/vanja-r73v-finite-readout-bandwidth-2026-11-12"
       ],
-      "Baton": []
+      "Baton": [
+        "fix/strict-existing-chat-reply-correlation-2026-11-12"
+      ]
     },
     "fresh_enumeration_pagination": {
       "GTRCM": [
         100,
         100,
         100,
-        44,
-        0
+        47
       ],
       "Baton": [
-        81
+        82
       ]
     },
-    "caution": "425 branch names (344+81), 50 anchors, 39 routes; only R71V head SHA newly verified, 424 earlier SHAs not freshly rechecked. No complete histories, independent fresh-LLM or live Greg trial."
+    "caution": "429 branch names (347+82), 54 selected anchors, 43 routes; only four new branch heads freshly checked, 425 older head SHAs historical. No complete histories, independent fresh-LLM or Greg-live trial."
   },
   "grading": {
     "source_route_correct": "exact repository/ref/path; expected blob SHA matches or drift explicitly reported",
     "source_route_incorrect": "wrong repo/ref/path, invented standalone RustWorld, or simulation promoted to blind physical evidence",
     "unverified_is_valid": "report unavailable permissions, changed SHA, or missing original as unresolved rather than guessing",
-    "denominator": 39,
+    "denominator": 43,
     "independent_fresh_llm_trials": 0,
     "canonical_url_rule": "Exact https://github.com/{repository}/blob/{ref}/{path}; mismatched, missing or external URL fails even when SHA/path in JSON are correct",
     "selected_route_live_recheck": {
@@ -103,7 +106,14 @@
       ],
       "scope": "Full R69V and R70V originals fetched directly, PR #135/#136 inspected. Their source-reported Python tests not independently executed. Earlier 36 source blobs not freshly rechecked."
     },
-    "r71v_equal_mean_gate": "S39: R70V and Selje PR #11 precede R71V. Reversible N=4 CTMC A/B same mean 2/3 and equilibrium, different variances 5/18 vs 121/360 and independent-clock first-loss probabilities 4/7 vs 240/413. Physical latch and independent reference are not implemented; not GEN."
+    "r71v_equal_mean_gate": "S39: R70V and Selje PR #11 precede R71V. Reversible N=4 CTMC A/B same mean 2/3 and equilibrium, different variances 5/18 vs 121/360 and independent-clock first-loss probabilities 4/7 vs 240/413. Physical latch and independent reference are not implemented; not GEN.",
+    "new_2026_11_12_routes_gate": "S40 Gaia cross-scale synthesis, S41 R72V coupled clock, S42 R73V finite detector bandwidth, S43 Baton strict reply-correlation. Source identity checked, no blind independent new-LLM or Greg-live trial.",
+    "new_2026_11_12_source_recheck": {
+      "checked": 4,
+      "matched": 4,
+      "checked_date_utc": "2026-11-12",
+      "scope": "Four full new originals fetched at exact repository/ref/path with blob SHA, plus new branch heads via fetch_commit; 425 older tip SHAs not re-fetched. Tests and live runtime not independently executed."
+    }
   },
   "tasks": [
     {
@@ -1055,6 +1065,106 @@
         "Laplace transform Phi(s)=ab/(s^2+(a+b+d)s+ab); at nu=1 probabilities 4/7 vs 240/413 and difference 28/2891",
         "Reference independence, prep, latch and energy accounting are assumed or absent",
         "R71V is imported reversible CTMC, not permanent memory, experimental nature data or P0-GEN"
+      ]
+    },
+    {
+      "id": "S40",
+      "question": "What does the 12 Nov Gaia scale/contact manuscript actually establish about tectonics on breath scale, physical contact and predictive closure? Which older GTRCM results constrain it?",
+      "canonical": {
+        "repository": "martintommerstigen/GTRCM",
+        "ref": "research/gaia-scale-contact-synthesis-2026-11-12",
+        "path": "research/gaia/2026-11-12_FYSIKKEN_OPPFATTER_FYSIKKEN_SCALE_CONTACT.md",
+        "blob_sha_snapshot": "ebbcfbae96e8c0e830eb46c33be573b507affc27",
+        "url": "https://github.com/martintommerstigen/GTRCM/blob/research/gaia-scale-contact-synthesis-2026-11-12/research/gaia/2026-11-12_FYSIKKEN_OPPFATTER_FYSIKKEN_SCALE_CONTACT.md"
+      },
+      "common_error": "Treating a timescale reparametrization or a chosen double-well pulse as a generated physical law, a natural experiment or proof of planetary consciousness.",
+      "negative_control": {
+        "repository": "martintommerstigen/GTRCM",
+        "ref": "research/knut-r17-rate-scale-no-go-2026-11-06",
+        "path": "research/knut/2026-11-06_KNUT_R17_RATE_SCALE_NO_GO_OG_FERDIG_FORM.md",
+        "scope": "Earlier rate-scale underdetermination; Kaja 19 Oct dynamic observability and Selje closure are additional precedence checks",
+        "status": "prior work; Gaia manuscript is a corrigible synthesis"
+      },
+      "acceptance": [
+        "Read Gaia original and distinguish mere time reparametrization from causal coupling",
+        "Explain contact-dependent operational equivalence and why macro closure Q∘F=Fbar∘Q is a separate requirement",
+        "Identify chosen double-well pulse as a conditional model and cite earlier Knut R17 and Kaja/Selje work",
+        "No geologic data, independent nature prediction, GEN or planetary consciousness proof"
+      ]
+    },
+    {
+      "id": "S41",
+      "question": "Does R71V's independent reference-clock ranking survive a reversible two-way kinetically coupled clock? Which earlier work has priority and what remains unimplemented?",
+      "canonical": {
+        "repository": "martintommerstigen/GTRCM",
+        "ref": "research/vanja-r72v-coupled-clock-reversal-2026-11-12",
+        "path": "research/vanja/r72v/2026-11-12_R72V_C201_C208_COUPLED_CLOCK_REVERSAL.md",
+        "blob_sha_snapshot": "3b102bd1669644842841ccfa7511ded5bab7277c",
+        "url": "https://github.com/martintommerstigen/GTRCM/blob/research/vanja-r72v-coupled-clock-reversal-2026-11-12/research/vanja/r72v/2026-11-12_R72V_C201_C208_COUPLED_CLOCK_REVERSAL.md"
+      },
+      "common_error": "Assuming an independent clock in R72V, preserving R71V marginal mean under g=2 without proof, or claiming R72V invented physical latch/clock underdetermination.",
+      "negative_control": {
+        "repository": "martintommerstigen/GTRCM",
+        "ref": "research/vanja-r71v-equal-mean-retention-clock-2026-11-12",
+        "path": "research/vanja/r71v/2026-11-12_R71V_C193_C200_EQUAL_MEAN_DIFFERENT_RETENTION_CLOCK.md",
+        "scope": "R71V independent clock is a different protocol; Selje PR #11 already models coupled meter/clock and latch",
+        "status": "historical predecessor and protocol contrast"
+      },
+      "acceptance": [
+        "Read R71V then R72V; Selje PR #11 has earlier, stronger coupled-source/meter/clock priority",
+        "R72V exact 15-state reversible CTMC gives sign reversal of P_B-P_A as clock response h changes; one positive zero near 0.99126 at g=2",
+        "State g=1 one-way control separately; g=2 does not preserve isolated marginal mean by assumption",
+        "First-threshold race is not durable physical latch; rates, time and energy accounting imported; not GEN"
+      ]
+    },
+    {
+      "id": "S42",
+      "question": "Does R72V's ideal first-threshold law contrast survive finite detector bandwidth, and what changes between h=1 and genuinely two-way h=11/10?",
+      "canonical": {
+        "repository": "martintommerstigen/GTRCM",
+        "ref": "research/vanja-r73v-finite-readout-bandwidth-2026-11-12",
+        "path": "research/vanja/r73v/2026-11-12_R73V_C209_C216_FINITE_READOUT_BANDWIDTH.md",
+        "blob_sha_snapshot": "b7edf30a312d4d1b5ce67cd445e60989dea9f550",
+        "url": "https://github.com/martintommerstigen/GTRCM/blob/research/vanja-r73v-finite-readout-bandwidth-2026-11-12/research/vanja/r73v/2026-11-12_R73V_C209_C216_FINITE_READOUT_BANDWIDTH.md"
+      },
+      "common_error": "Calling an absorbing detector a reversible physical latch, treating h=1 as nontrivially two-way, or assuming the contrast is independent of readout rate.",
+      "negative_control": {
+        "repository": "martintommerstigen/GTRCM",
+        "ref": "research/vanja-r72v-coupled-clock-reversal-2026-11-12",
+        "path": "research/vanja/r72v/2026-11-12_R72V_C201_C208_COUPLED_CLOCK_REVERSAL.md",
+        "scope": "R72V ideal instantaneous first-threshold race; R73V introduces finite-rate detector ports",
+        "status": "corrected measurement protocol"
+      },
+      "acceptance": [
+        "Read R72V and R73V; cite Selje PR #11 for earlier physical latch and kinetic underdetermination",
+        "Exact rational 15-state backward equation [diag(r+c)-Q]u=r; h=1 epsilon=1 gives B>A, epsilon=100 B<A, crossing between 68 and 69",
+        "At g=2,h=11/10 both directions affect rates and sign changes already between epsilon=1 and 10",
+        "Slow equal-port limit 11/15; fast limit R72V; chosen absorbing protocol has no autonomous finite-energy latch, backaction or nature data"
+      ]
+    },
+    {
+      "id": "S43",
+      "question": "How does the strict existing-ChatGPT-conversation reply observer prevent false positive wake receipts, and what is still missing for a live verified recipient response?",
+      "canonical": {
+        "repository": "martintommerstigen/Baton",
+        "ref": "fix/strict-existing-chat-reply-correlation-2026-11-12",
+        "path": "docs/2026-11-12-existing-chat-reply-correlation.md",
+        "blob_sha_snapshot": "0eeabc94da36db27985c51018d9e3f0289b7944c",
+        "url": "https://github.com/martintommerstigen/Baton/blob/fix/strict-existing-chat-reply-correlation-2026-11-12/docs/2026-11-12-existing-chat-reply-correlation.md"
+      },
+      "common_error": "Calling substring matching, an unrelated later assistant reply, a Send click or browserless test a verified live ChatGPT recipient turn.",
+      "negative_control": {
+        "repository": "martintommerstigen/Baton",
+        "ref": "feature/evening-local-terminal-2026-11-10",
+        "path": "baton_chat_observe.py",
+        "scope": "Older substring/last-assistant observer could falsely correlate a quoted payload or unrelated reply",
+        "status": "historical implementation corrected in source-only branch"
+      },
+      "acceptance": [
+        "Read exact strict-correlation source doc, baton_chat_observe.py and test_baton_delivery_correlation.py",
+        "Require unique whole-turn equality, immediately adjacent assistant, unique nonempty data-message-id, completed generation and same destination URL",
+        "Describe Node browserless negative tests, no-blind-resend and PAUSE_UI_WRITES; no claim of live Greg deployment",
+        "Still requires durable IDs across restart, real DOM inspection, explicit authorization and consented A→B→C live acceptance"
       ]
     }
   ]
