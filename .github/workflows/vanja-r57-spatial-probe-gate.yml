@@ -1,0 +1,20 @@
+name: Vanja R57 spatial probe source identifiability
+on:
+  push:
+    branches:
+      - research/vanja-r57-spatial-probe-source-2026-11-12
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  probe-form-factors:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Compile conditional model
+        run: python -m py_compile experiments/vanja/r57/probe_form_factors.py
+      - name: Test source coupling and finite-wavelength negative controls
+        run: python experiments/vanja/r57/probe_form_factors.py
