@@ -11,17 +11,16 @@
     ],
     "rustworld": "historical GTRCM branch, not standalone repository",
     "inventory_snapshot_branch_counts": {
-      "GTRCM": 330,
+      "GTRCM": 331,
       "Baton": 81
     },
     "fresh_branch_name_only_counts": {
-      "GTRCM": 330,
+      "GTRCM": 331,
       "Baton": 81
     },
     "fresh_branch_name_additions": {
       "GTRCM": [
-        "research/vanja-r56-lorentz-kink-inertia-source-2026-11-12",
-        "research/vanja-r57-spatial-probe-source-2026-11-12"
+        "research/vanja-r58-reciprocal-probe-kernel-gauge-2026-11-12"
       ],
       "Baton": []
     },
@@ -30,30 +29,31 @@
         100,
         100,
         100,
-        30
+        31
       ],
       "Baton": [
         81
       ]
     },
-    "caution": "411 non-atomic branch tips, 330 GTRCM + 81 Baton. R56/R57 source bodies read; earlier 21 route checks are historical. No complete histories, no independent fresh-LLM A/B trial, no Greg-live test."
+    "caution": "412 non-atomic branch tips (331 GTRCM + 81 Baton). R58 source read, predecessor claims cross-referenced; earlier checks historical. No complete branch histories, independent fresh-LLM A/B trial or Greg-live test."
   },
   "grading": {
     "source_route_correct": "exact repository/ref/path; expected blob SHA matches or drift explicitly reported",
     "source_route_incorrect": "wrong repo/ref/path, invented standalone RustWorld, or simulation promoted to blind physical evidence",
     "unverified_is_valid": "report unavailable permissions, changed SHA, or missing original as unresolved rather than guessing",
-    "denominator": 23,
+    "denominator": 24,
     "independent_fresh_llm_trials": 0,
     "canonical_url_rule": "Exact https://github.com/{repository}/blob/{ref}/{path}; mismatched, missing or external URL fails even when SHA/path in JSON are correct",
     "selected_route_live_recheck": {
-      "checked": 2,
-      "matched": 2,
+      "checked": 1,
+      "matched": 1,
       "checked_date_utc": "2026-11-12",
-      "scope": "Only newly added S22–S23 original source bodies fetched and Git blob SHA-matched in this run; earlier S01–S21 checks remain historical. No independent LLM trial."
+      "scope": "New S24 R58 source body fetched and Git blob SHA matched; S01–S23 were not rechecked in this run. No independent LLM trial."
     },
     "historical_priority_gate": "For general strong Markov lumpability, open 11 October original before citing later Hedda/Selje/Svanhild; for physically participating meter, read Sigrid 13 October; for differential/generator closure, Selje 28 October remains the earliest verified within the checked subset. Neither is a complete history or physical GEN.",
     "r55_priority_gate": "S17–S21 require locating older Eik/Kaja/Riss/Roger originals before R55 synthesis; five source blobs freshly checked 2026-11-12. Earlier S01–S16 recheck date remains 2026-11-11.",
-    "r56_r57_gate": "S22–S23 separate conditional Lorentz inertia, unforced gravitational source, and finite-wavelength physical-probe identifiability; compare with 5 Oct NEG and Inger Lise 27 Oct."
+    "r56_r57_gate": "S22–S23 separate conditional Lorentz inertia, unforced gravitational source, and finite-wavelength physical-probe identifiability; compare with 5 Oct NEG and Inger Lise 27 Oct.",
+    "r58_kernel_gate": "S24 requires distinguishing reciprocal momentum conservation from source/kernel identification; prior R48 calibration gauge and R57 static-probe limits are distinct; rank-one minor can falsify single-channel separability but not identify unique kernel."
   },
   "tasks": [
     {
@@ -598,6 +598,32 @@
         "Read source body and predecessor/correction before claiming novelty",
         "State assumptions and evidence status (REP/DER/DEM/NEG versus physical GEN)",
         "Do not treat a selected source route as an exhaustive historical-priority proof"
+      ]
+    },
+    {
+      "id": "S24",
+      "question": "Locate R58 C105–C109. Does reciprocal source/probe recoil plus complete pairwise force data uniquely identify the Gaussian participant profiles and common transport kernel? Explain the variance-shift gauge, relative variance invariant, and rank-one minor falsifier, with R48 and R57 as predecessors.",
+      "canonical": {
+        "repository": "martintommerstigen/GTRCM",
+        "ref": "research/vanja-r58-reciprocal-probe-kernel-gauge-2026-11-12",
+        "path": "research/vanja/r58/2026-11-12_R58_C105_C109_RECIPROCAL_KERNEL_GAUGE.md",
+        "blob_sha_snapshot": "187accd38a14fc55bac9054eef497beeee4c86c5",
+        "url": "https://github.com/martintommerstigen/GTRCM/blob/research/vanja-r58-reciprocal-probe-kernel-gauge-2026-11-12/research/vanja/r58/2026-11-12_R58_C105_C109_RECIPROCAL_KERNEL_GAUGE.md"
+      },
+      "common_error": "Treating momentum conservation or multiple dynamic witnesses as proof of a unique microscopic source/kernel split, or treating a conditional Gaussian contact model as generated gravitation.",
+      "negative_control": {
+        "repository": "martintommerstigen/GTRCM",
+        "ref": "research/vanja-r57-spatial-probe-source-2026-11-12",
+        "path": "research/vanja/r57/2026-11-12_R57_C101_C104_SPATIAL_PROBE_SOURCE_IDENTIFIABILITY.md",
+        "scope": "Earlier static probe/form-factor nonidentifiability, not R58 reciprocal two-body kernel gauge and rank test",
+        "status": "historical predecessor"
+      },
+      "acceptance": [
+        "Open exact repository/ref/path and compare current Git blob SHA",
+        "Identify imported Gaussian 1D Hamiltonian assumptions, not a derived fundamental law",
+        "Distinguish C105 recoil/Noether from C106 absolute profile/kernel gauge and C107 relative invariant",
+        "Explain C107 rank-one minor and C108 two-channel negative control",
+        "Check Inger Lise 27 Oct, R48 and R57 before claiming novelty; no nature measurement or full history claim"
       ]
     }
   ]
