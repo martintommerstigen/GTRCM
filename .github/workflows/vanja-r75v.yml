@@ -1,0 +1,24 @@
+name: Vanja R75V exact internal clock event
+on:
+  push:
+    branches:
+      - research/vanja-r75v-internal-clock-event-2026-11-12
+  pull_request:
+    paths:
+      - 'experiments/vanja/r74v/**'
+      - 'experiments/vanja/r75v/**'
+      - '.github/workflows/vanja-r75v.yml'
+jobs:
+  exact-clock:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Compile both programs
+        run: python -m py_compile experiments/vanja/r74v/reversible_flag.py experiments/vanja/r75v/clock_event_readout.py
+      - name: R74V regression
+        run: python experiments/vanja/r74v/reversible_flag.py
+      - name: R75V exact rational tests
+        run: python experiments/vanja/r75v/clock_event_readout.py
