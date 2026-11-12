@@ -15,19 +15,20 @@
     "2026-11-12 source return: 327 GTRCM + 81 Baton = 408 non-atomic tips. One new R54 branch; navigation branch SHAs moved. This inventory commit changes its own branch tip after collection.",
     "2026-11-12 R55 source return: 328 GTRCM + 81 Baton = 409 non-atomic branch tips. Eik R7 3 Nov is earlier for the narrower quantum actualization question than Egil R13 4 Nov; R55 is a later source-priority correction, not new GEN.",
     "2026-11-12 414-tip snapshot: 333 GTRCM + 81 Baton; R59/R60 original source anchors added. Historical previous counts are not current; self-branch HEAD moves after inventory write.",
-    "2026-11-12 416-tip snapshot: 335 GTRCM + 81 Baton. R61 corrects the interpretation of R60's holdout; R62 adds a conditional same-shot cross-witness positive and a common-latent negative. Both are model results, not natural measurements."
+    "2026-11-12 416-tip snapshot: 335 GTRCM + 81 Baton. R61 corrects the interpretation of R60's holdout; R62 adds a conditional same-shot cross-witness positive and a common-latent negative. Both are model results, not natural measurements.",
+    "2026-11-12 R63/R64 refresh: 337 GTRCM + 81 Baton = 418 SHA-bearing non-atomic branch tips; 41 selected anchors. R63/R64 are later conditional model work after Kaja's 19 Oct dynamic-observability source. No independent fresh-LLM A/B trials or full branch histories."
   ],
   "repositories": [
     {
       "full_name": "martintommerstigen/GTRCM",
       "visibility": "private",
       "default_branch": "main",
-      "branch_count": 335,
+      "branch_count": 337,
       "api_page_sizes": [
         100,
         100,
         100,
-        35
+        37
       ],
       "duplicate_names": [],
       "all_sha_shapes_valid": true,
@@ -53,7 +54,7 @@
         "notes": 1,
         "reading": 1,
         "reconstruction-2026-10-06": 1,
-        "research": 203,
+        "research": 205,
         "reviews": 1,
         "ronja": 1,
         "selje": 4,
@@ -221,7 +222,7 @@
         },
         {
           "name": "docs/eik-g2-g4-repo-navigation-2026-11-11",
-          "head_sha": "e5436962b6668f4ff8a1d492232ac4f91c594de6",
+          "head_sha": "965ecefa8f25fa47ef7ce10d3263560e99c15cd8",
           "family_hint": "docs",
           "date_in_name_hint": "2026-11-11",
           "commit_date_utc": null,
@@ -824,7 +825,7 @@
         },
         {
           "name": "main",
-          "head_sha": "701489ecc993dd53e76b897e73a70588ecad89a0",
+          "head_sha": "0418f33320a45d08bcb296d2ef30762a6753e020",
           "family_hint": "main",
           "date_in_name_hint": null,
           "commit_date_utc": null,
@@ -2677,6 +2678,24 @@
           "url": "https://github.com/martintommerstigen/GTRCM/tree/research/vanja-r62-crossed-witness-same-shot-2026-11-12"
         },
         {
+          "name": "research/vanja-r63-endogenous-relative-dynamics-2026-11-12",
+          "head_sha": "f62b67368d73c77110bbd9323701dd1a493abba1",
+          "family_hint": "research",
+          "date_in_name_hint": "2026-11-12",
+          "commit_date_utc": null,
+          "full_history_read": false,
+          "url": "https://github.com/martintommerstigen/GTRCM/tree/research/vanja-r63-endogenous-relative-dynamics-2026-11-12"
+        },
+        {
+          "name": "research/vanja-r64-mediated-contact-memory-2026-11-12",
+          "head_sha": "25bca8d845c865bbcd20a3db54b23358cc21d936",
+          "family_hint": "research",
+          "date_in_name_hint": "2026-11-12",
+          "commit_date_utc": null,
+          "full_history_read": false,
+          "url": "https://github.com/martintommerstigen/GTRCM/tree/research/vanja-r64-mediated-contact-memory-2026-11-12"
+        },
+        {
           "name": "research/vev-operativ-perspektiv-2026-11-07",
           "head_sha": "902aaf4022079f17172925c9058f672a0c2bea4c",
           "family_hint": "research",
@@ -3092,23 +3111,18 @@
         }
       ],
       "delta_since_previous_snapshot": {
-        "new_branches": [
-          "research/vanja-r61-relative-covariance-alias-2026-11-12",
-          "research/vanja-r62-crossed-witness-same-shot-2026-11-12"
+        "previous_count": 335,
+        "added": [
+          "research/vanja-r63-endogenous-relative-dynamics-2026-11-12",
+          "research/vanja-r64-mediated-contact-memory-2026-11-12"
         ],
-        "removed_branches": [],
-        "changed_head_sha": [
-          {
-            "name": "docs/eik-g2-g4-repo-navigation-2026-11-11",
-            "previous_sha": "6b4d1ca6a77590836060ca43106180bac0e4b094",
-            "observed_sha": "e5436962b6668f4ff8a1d492232ac4f91c594de6"
-          },
-          {
-            "name": "main",
-            "previous_sha": "7ff03cdc2736f51be04d14798c21120f5f70bf5c",
-            "observed_sha": "701489ecc993dd53e76b897e73a70588ecad89a0"
-          }
-        ]
+        "removed": [],
+        "moved_tip_count": 2,
+        "moved_tip_names": [
+          "docs/eik-g2-g4-repo-navigation-2026-11-11",
+          "main"
+        ],
+        "note": "Non-atomic REST branch pages; documentation branch tip changes when this file is committed."
       }
     },
     {
@@ -3134,7 +3148,7 @@
       "branches": [
         {
           "name": "docs/eik-repository-onboarding-2026-11-11",
-          "head_sha": "e71005fbcad11051285feceb454fc1e06b3eb564",
+          "head_sha": "90b51cf875f4217ab0af787bb0266bf0982ae454",
           "family_hint": "docs",
           "date_in_name_hint": "2026-11-11",
           "commit_date_utc": null,
@@ -3611,7 +3625,7 @@
         },
         {
           "name": "main",
-          "head_sha": "267e7e6bdb4a848807feb83d1c2375afa3e00c4f",
+          "head_sha": "062b0418bd293b309eb4c2a976e437de47cc4553",
           "family_hint": "main",
           "date_in_name_hint": null,
           "commit_date_utc": null,
@@ -3863,15 +3877,15 @@
         }
       ],
       "delta_since_previous_snapshot": {
-        "new_branches": [],
-        "removed_branches": [],
-        "changed_head_sha": [
-          {
-            "name": "docs/eik-repository-onboarding-2026-11-11",
-            "previous_sha": "c4f6294beb6fc9f6aca176ef6df4a578f9134855",
-            "observed_sha": "e71005fbcad11051285feceb454fc1e06b3eb564"
-          }
-        ]
+        "previous_count": 81,
+        "added": [],
+        "removed": [],
+        "moved_tip_count": 2,
+        "moved_tip_names": [
+          "docs/eik-repository-onboarding-2026-11-11",
+          "main"
+        ],
+        "note": "Non-atomic REST branch pages; documentation branch tip changes when this file is committed."
       }
     },
     {
@@ -4243,6 +4257,24 @@
       "source_url": "https://github.com/martintommerstigen/GTRCM/blob/research/vanja-r62-crossed-witness-same-shot-2026-11-12/research/vanja/r62/2026-11-12_R62_C127_C133_CROSSED_SAME_SHOT_WITNESS.md",
       "retrieval": "fetched_via_authorized_connector_2026-11-12",
       "coverage": "Full original body read; conditional mathematical model, no complete history, nature measurement or independent new-LLM trial"
+    },
+    {
+      "repository": "martintommerstigen/GTRCM",
+      "ref": "research/vanja-r63-endogenous-relative-dynamics-2026-11-12",
+      "path": "research/vanja/r63/2026-11-12_R63_C134_C139_ENDOGENOUS_GAUGE_DYNAMICS.md",
+      "blob_sha": "cfd35db902cb519cd900e292d23027c98867efe5",
+      "source_url": "https://github.com/martintommerstigen/GTRCM/blob/research/vanja-r63-endogenous-relative-dynamics-2026-11-12/research/vanja/r63/2026-11-12_R63_C134_C139_ENDOGENOUS_GAUGE_DYNAMICS.md",
+      "retrieval": "fetched_via_authorized_connector_2026-11-12",
+      "coverage": "R63 full original read; Kaja 19 Oct predecessor read; conditional dynamics, not physical data"
+    },
+    {
+      "repository": "martintommerstigen/GTRCM",
+      "ref": "research/vanja-r64-mediated-contact-memory-2026-11-12",
+      "path": "research/vanja/r64/2026-11-12_R64_C140_C146_DYNAMIC_MEDIATED_CONTACT.md",
+      "blob_sha": "2efd7a8efff73db2bd58654b66f5a4cf90863b68",
+      "source_url": "https://github.com/martintommerstigen/GTRCM/blob/research/vanja-r64-mediated-contact-memory-2026-11-12/research/vanja/r64/2026-11-12_R64_C140_C146_DYNAMIC_MEDIATED_CONTACT.md",
+      "retrieval": "fetched_via_authorized_connector_2026-11-12",
+      "coverage": "R64 full original read; R63 and Kaja predecessors checked; conditional mediator model, not physical data"
     }
   ],
   "navigation_quality_controls": {
@@ -4371,13 +4403,13 @@
       "scope": "offline inventory/fixture validation only"
     },
     "latest_refresh_2026_11_12": {
-      "branch_tips": 416,
+      "branch_tips": 418,
       "owner_repos": 2,
-      "selected_anchors": 39,
-      "fixture_tasks": "28 after separate fixture update",
+      "selected_anchors": 41,
+      "fixture_tasks": "28 before companion fixture update; 30 planned",
       "full_histories_read": 0,
       "independent_llm_trials": 0,
-      "scope": "Paginated GitHub REST SHA-bearing non-atomic snapshot; navigation branch tip moves after this commit."
+      "scope": "REST SHA-bearing paginated non-atomic snapshot; documentation branch moves on write; existing heads may move concurrently."
     },
     "r55_source_priority_gate_2026_11_12": {
       "checked_direct_sources": 5,
@@ -4452,6 +4484,16 @@
       "checked_date_utc": "2026-11-12",
       "method": "All 28 exact repository/ref/path GitHub files fetched via authenticated connector with first three lines and full Git blob SHA, compared with updated fixture. JS structural validator checked 416 branch tips, 39 anchors, 28 routes, unique IDs and exact URL construction.",
       "scope": "Source existence and blob identity, not 28 full text readings, no complete histories, independent LLM A/B trial, Greg-live test or natural experiment."
+    },
+    "r63_r64_source_gate_2026_11_12": {
+      "new_direct_originals": 2,
+      "blob_sha_matched": 2,
+      "prior_originals": [
+        "Kaja 19 Oct dynamic observability",
+        "R62 relative witness"
+      ],
+      "finding": "R63 adaptive equivariant dynamics preserves global translation blind mode but dynamic third-body contact exposes subsystem mode; R64 mediator elimination yields retarded memory and full cross-response alias, separable self-response can distinguish chosen models.",
+      "scope": "Chosen Newtonian models; no natural measurements or GTRCM-generated physics; reported tests not rerun."
     }
   }
 }
