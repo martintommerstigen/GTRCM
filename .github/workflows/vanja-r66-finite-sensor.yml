@@ -1,0 +1,25 @@
+name: Vanja R66 finite sensor and reciprocal backaction
+on:
+  push:
+    branches:
+      - research/vanja-r66-finite-sensor-2026-11-12
+  pull_request:
+    paths:
+      - 'experiments/vanja/r66/**'
+      - 'research/vanja/r66/**'
+      - '.github/workflows/vanja-r66-finite-sensor.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  finite-sensor:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Compile and run eighteen exact rational controls
+        run: |
+          python -m py_compile experiments/vanja/r66/finite_sensor.py
+          python experiments/vanja/r66/finite_sensor.py
