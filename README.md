@@ -1,5 +1,7 @@
 # GTRCM — General Theory of Relationing Coherent Mechanics
 
+**New researcher or LLM? [Start here: source-first navigation](START_HERE.md).** Read originals and corrections before repeating earlier work.
+
 > **Eksistens har aldri oppstått. Virkeligheten er konstant relasjonering. Subjekter oppstår og opphører; eksistens gjør det ikke.**
 
 ## LES FØRST: Grunnprinsippene
