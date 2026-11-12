@@ -4446,7 +4446,7 @@
       "full_histories_read": 0,
       "independent_llm_trials": 0,
       "scope": "REST SHA-bearing paginated non-atomic snapshot; documentation branch and main heads may move; inventory branch changes after commit.",
-      "source_recheck": "S31/S32 full original bodies read and 2/2 GitHub SHA matched; S01–S30 verification historical, not rerun."
+      "source_recheck": "S01–S32 32/32 exact GitHub source blob SHAs freshly matched in this run. R65/R66 full originals read; others mostly 1–2 lines fetched for identity only."
     },
     "r55_source_priority_gate_2026_11_12": {
       "checked_direct_sources": 5,
@@ -4541,6 +4541,14 @@
       ],
       "finding": "R65 collocated passivity survives free actuator recoil, but does not apply to noncollocated response. R66 finite sensor causes static backaction and dynamic discrimination but no durable record from reversible signal.",
       "scope": "Imported classical spring-mass model, no natural measurement, no independently executed Python tests, no fresh-LLM A/B trial."
+    },
+    "canonical_32_route_recheck_2026_11_12": {
+      "routes": 32,
+      "matched_blob_sha": 32,
+      "drift": 0,
+      "checked_date_utc": "2026-11-12",
+      "method": "32 GitHub fetch_file exact repo/ref/path calls with first two lines and full blob SHA, compared with fixture; R65/R66 full bodies also read.",
+      "scope": "All 32 canonical source files fetched via authorized GitHub connector using exact repo/ref/path; each connector-returned blob SHA matched fixture. First two lines were returned for older sources; R65/R66 full originals read. This is identity/existence, not 32 full-body readings, physical validation, complete histories, or independent LLM trials."
     }
   }
 }
