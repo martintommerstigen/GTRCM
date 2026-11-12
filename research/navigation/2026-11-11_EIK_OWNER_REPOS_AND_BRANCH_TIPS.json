@@ -22,20 +22,20 @@
     "2026-11-12 R68V incremental refresh: 341 GTRCM + 81 Baton = 422 re-enumerated branch names. Only R68V head SHA newly verified; earlier 421 SHAs are historical snapshots. 45 selected anchors and 34 route tasks. R68V physically integrates R66/R67 in a seven-body imported Hamiltonian model; numerical crossings can recross and do not prove irreversible memory or generated physics.",
     "2026-11-12 Baton route extension: 2 exact Baton source files read and SHA-matched (existing-chat v2-final and remote MCP Core-boundary); 47 selected anchors / 36 routing tasks. The 422 branch-tip snapshot is unchanged, and neither source proves a running Greg installation or ChatGPT wake.",
     "2026-11-12 R69V/R70V refresh: 343 GTRCM + 81 Baton = 424 non-atomic REST branch tips; 49 selected source anchors and 38 source-routing tasks. Two new original bodies read; recurrence theorem and reversible metastable Markov model are conditional imported physics, not permanent memory or P0-GEN.",
-    "2026-11-12 R71V: 344 GTRCM + 81 Baton = 425 re-enumerated names; only new R71V tip and original blob freshly checked, 424 older SHAs historical. 50 anchors, 39 routes; no blind new-LLM trial or complete branch histories."
+    "2026-11-12 R71V: 344 GTRCM + 81 Baton = 425 re-enumerated names; only new R71V tip and original blob freshly checked, 424 older SHAs historical. 50 anchors, 39 routes; no blind new-LLM trial or complete branch histories.",
+    "2026-11-12 429-tip snapshot: 347 GTRCM + 82 Baton, four new branches (Gaia, R72V, R73V, strict Baton reply correlation), 54 selected anchors and 43 source routes. Only four new heads verified; older 425 head SHAs historical. No full histories or independent fresh-LLM trials."
   ],
   "repositories": [
     {
       "full_name": "martintommerstigen/GTRCM",
       "visibility": "private",
       "default_branch": "main",
-      "branch_count": 344,
+      "branch_count": 347,
       "api_page_sizes": [
         100,
         100,
         100,
-        44,
-        0
+        47
       ],
       "duplicate_names": [],
       "all_sha_shapes_valid": true,
@@ -60,7 +60,7 @@
         "notes": 1,
         "reading": 1,
         "reconstruction-2026-10-06": 1,
-        "research": 212,
+        "research": 215,
         "reviews": 1,
         "ronja": 1,
         "RustWorld": 1,
@@ -83,24 +83,6 @@
         "yrsa": 1
       },
       "branches": [
-        {
-          "name": "GTRCM",
-          "head_sha": "f8b32322024b14f9485b6fe688031a5c3bbc73f4",
-          "family_hint": "GTRCM",
-          "date_in_name_hint": null,
-          "commit_date_utc": null,
-          "full_history_read": false,
-          "url": "https://github.com/martintommerstigen/GTRCM/tree/GTRCM"
-        },
-        {
-          "name": "RustWorld",
-          "head_sha": "94bed1f667179c6b9501a10ab34d2cca883f8760",
-          "family_hint": "RustWorld",
-          "date_in_name_hint": null,
-          "commit_date_utc": null,
-          "full_history_read": false,
-          "url": "https://github.com/martintommerstigen/GTRCM/tree/RustWorld"
-        },
         {
           "name": "alda/kildekorrigerbarhet-2026-10-30",
           "head_sha": "820c5500d87d7112310993aaf3a87217426baa81",
@@ -424,6 +406,15 @@
           "commit_date_utc": null,
           "full_history_read": false,
           "url": "https://github.com/martintommerstigen/GTRCM/tree/experiments/neo_operational_boundary_os_2026-11-02"
+        },
+        {
+          "name": "GTRCM",
+          "head_sha": "f8b32322024b14f9485b6fe688031a5c3bbc73f4",
+          "family_hint": "GTRCM",
+          "date_in_name_hint": null,
+          "commit_date_utc": null,
+          "full_history_read": false,
+          "url": "https://github.com/martintommerstigen/GTRCM/tree/GTRCM"
         },
         {
           "name": "hedda/full-fysisk-utledningsrevisjon-2026-10-25",
@@ -1623,6 +1614,15 @@
           "url": "https://github.com/martintommerstigen/GTRCM/tree/research/eik-self-location-2026-11-03"
         },
         {
+          "name": "research/gaia-scale-contact-synthesis-2026-11-12",
+          "head_sha": "04bfcffcac54bc31ce9daa1dc2d8455d066db62c",
+          "family_hint": "research",
+          "date_in_name_hint": "2026-11-12",
+          "commit_date_utc": null,
+          "full_history_read": false,
+          "url": "https://github.com/martintommerstigen/GTRCM/tree/research/gaia-scale-contact-synthesis-2026-11-12"
+        },
+        {
           "name": "research/internal-observer-survivorship-aliasing-2026-10-28",
           "head_sha": "6c73eba85dabe53ab6afb97757f397c0d2752cb5",
           "family_hint": "research",
@@ -2775,6 +2775,24 @@
           "url": "https://github.com/martintommerstigen/GTRCM/tree/research/vanja-r71v-equal-mean-retention-clock-2026-11-12"
         },
         {
+          "name": "research/vanja-r72v-coupled-clock-reversal-2026-11-12",
+          "head_sha": "30f85cc7cc363558c10cf3f39969ae83d7f49d79",
+          "family_hint": "research",
+          "date_in_name_hint": "2026-11-12",
+          "commit_date_utc": null,
+          "full_history_read": false,
+          "url": "https://github.com/martintommerstigen/GTRCM/tree/research/vanja-r72v-coupled-clock-reversal-2026-11-12"
+        },
+        {
+          "name": "research/vanja-r73v-finite-readout-bandwidth-2026-11-12",
+          "head_sha": "456af4d7f5de12dcee899fd9330bb9593e381686",
+          "family_hint": "research",
+          "date_in_name_hint": "2026-11-12",
+          "commit_date_utc": null,
+          "full_history_read": false,
+          "url": "https://github.com/martintommerstigen/GTRCM/tree/research/vanja-r73v-finite-readout-bandwidth-2026-11-12"
+        },
+        {
           "name": "research/vev-operativ-perspektiv-2026-11-07",
           "head_sha": "902aaf4022079f17172925c9058f672a0c2bea4c",
           "family_hint": "research",
@@ -2800,6 +2818,15 @@
           "commit_date_utc": null,
           "full_history_read": false,
           "url": "https://github.com/martintommerstigen/GTRCM/tree/ronja/omverden-agentkontakt-2026-10-26"
+        },
+        {
+          "name": "RustWorld",
+          "head_sha": "94bed1f667179c6b9501a10ab34d2cca883f8760",
+          "family_hint": "RustWorld",
+          "date_in_name_hint": null,
+          "commit_date_utc": null,
+          "full_history_read": false,
+          "url": "https://github.com/martintommerstigen/GTRCM/tree/RustWorld"
         },
         {
           "name": "selje/gtrcm-observer-inside-full-physics-audit-2026-10-27",
@@ -3181,30 +3208,32 @@
         }
       ],
       "delta_since_previous_snapshot": {
-        "previous_count": 343,
+        "previous_count": 344,
         "added": [
-          "research/vanja-r71v-equal-mean-retention-clock-2026-11-12"
+          "research/gaia-scale-contact-synthesis-2026-11-12",
+          "research/vanja-r72v-coupled-clock-reversal-2026-11-12",
+          "research/vanja-r73v-finite-readout-bandwidth-2026-11-12"
         ],
         "removed": [],
         "moved_tip_count": null,
         "moved_tip_names": [],
-        "note": "Names re-enumerated; only R71V new head SHA checked. Prior 424 tip SHAs retained, not freshly rechecked."
+        "note": "Branch names re-enumerated on 12 Nov; only four new branch heads checked via fetch_commit; 425 older head SHAs are historical snapshots, not revalidated."
       }
     },
     {
       "full_name": "martintommerstigen/Baton",
       "visibility": "public",
       "default_branch": "main",
-      "branch_count": 81,
+      "branch_count": 82,
       "api_page_sizes": [
-        81
+        82
       ],
       "duplicate_names": [],
       "all_sha_shapes_valid": true,
       "branch_families_by_name": {
         "docs": 1,
         "feature": 38,
-        "fix": 13,
+        "fix": 14,
         "integration": 1,
         "main": 1,
         "planning": 1,
@@ -3681,6 +3710,15 @@
           "url": "https://github.com/martintommerstigen/Baton/tree/fix/shell-executable-modes-2026-11-11"
         },
         {
+          "name": "fix/strict-existing-chat-reply-correlation-2026-11-12",
+          "head_sha": "61a35f68050d62d3433f1a4e969f660e9f40838e",
+          "family_hint": "fix",
+          "date_in_name_hint": "2026-11-12",
+          "commit_date_utc": null,
+          "full_history_read": false,
+          "url": "https://github.com/martintommerstigen/Baton/tree/fix/strict-existing-chat-reply-correlation-2026-11-12"
+        },
+        {
           "name": "integration/baton-desktop-launcher-2026-11-10",
           "head_sha": "bda1839cc57d552dee185daef432b5b7c9746eb4",
           "family_hint": "integration",
@@ -3706,15 +3744,6 @@
           "commit_date_utc": null,
           "full_history_read": false,
           "url": "https://github.com/martintommerstigen/Baton/tree/planning/cross-project-map-2026-11-10"
-        },
-        {
-          "name": "research/ronja-r9-rustworld-pinned-source-2026-11-10",
-          "head_sha": "f5f71585768efb04e55bc437d3639306fec48876",
-          "family_hint": "research",
-          "date_in_name_hint": "2026-11-10",
-          "commit_date_utc": null,
-          "full_history_read": false,
-          "url": "https://github.com/martintommerstigen/Baton/tree/research/ronja-r9-rustworld-pinned-source-2026-11-10"
         },
         {
           "name": "research/ronja-r10-rustworld-source-cli-2026-11-10",
@@ -3879,6 +3908,15 @@
           "url": "https://github.com/martintommerstigen/Baton/tree/research/ronja-r27-four-session-seal-2026-11-11"
         },
         {
+          "name": "research/ronja-r9-rustworld-pinned-source-2026-11-10",
+          "head_sha": "f5f71585768efb04e55bc437d3639306fec48876",
+          "family_hint": "research",
+          "date_in_name_hint": "2026-11-10",
+          "commit_date_utc": null,
+          "full_history_read": false,
+          "url": "https://github.com/martintommerstigen/Baton/tree/research/ronja-r9-rustworld-pinned-source-2026-11-10"
+        },
+        {
           "name": "research/ronja-remote-security-2026-11-10",
           "head_sha": "f3c7d1729f9bb7b6d138e0f4242549f6fca4abbe",
           "family_hint": "research",
@@ -3944,13 +3982,13 @@
       ],
       "delta_since_previous_snapshot": {
         "previous_count": 81,
-        "added": [],
-        "removed": [],
-        "moved_tip_count": 1,
-        "moved_tip_names": [
-          "docs/eik-repository-onboarding-2026-11-11"
+        "added": [
+          "fix/strict-existing-chat-reply-correlation-2026-11-12"
         ],
-        "note": "Fresh non-atomic REST pagination. Navigation branch tip moves again when this file is committed."
+        "removed": [],
+        "moved_tip_count": null,
+        "moved_tip_names": [],
+        "note": "Branch names re-enumerated on 12 Nov; only four new branch heads checked via fetch_commit; 425 older head SHAs are historical snapshots, not revalidated."
       }
     },
     {
@@ -4421,6 +4459,42 @@
       "source_url": "https://github.com/martintommerstigen/GTRCM/blob/research/vanja-r71v-equal-mean-retention-clock-2026-11-12/research/vanja/r71v/2026-11-12_R71V_C193_C200_EQUAL_MEAN_DIFFERENT_RETENTION_CLOCK.md",
       "retrieval": "full_original_and_code_fetched_via_authorized_connector_2026-11-12",
       "coverage": "Exact N=4 equal mean 2/3, different variance and assumed independent-clock race; Selje priority; no autonomous latch, nature measurement or independently executed tests."
+    },
+    {
+      "repository": "martintommerstigen/GTRCM",
+      "ref": "research/gaia-scale-contact-synthesis-2026-11-12",
+      "path": "research/gaia/2026-11-12_FYSIKKEN_OPPFATTER_FYSIKKEN_SCALE_CONTACT.md",
+      "blob_sha": "ebbcfbae96e8c0e830eb46c33be573b507affc27",
+      "source_url": "https://github.com/martintommerstigen/GTRCM/blob/research/gaia-scale-contact-synthesis-2026-11-12/research/gaia/2026-11-12_FYSIKKEN_OPPFATTER_FYSIKKEN_SCALE_CONTACT.md",
+      "retrieval": "full_original_fetched_via_authorized_connector_2026-11-12",
+      "coverage": "Original document read; conditional model or synthesis, no natural measurement and no independent local test run."
+    },
+    {
+      "repository": "martintommerstigen/GTRCM",
+      "ref": "research/vanja-r72v-coupled-clock-reversal-2026-11-12",
+      "path": "research/vanja/r72v/2026-11-12_R72V_C201_C208_COUPLED_CLOCK_REVERSAL.md",
+      "blob_sha": "3b102bd1669644842841ccfa7511ded5bab7277c",
+      "source_url": "https://github.com/martintommerstigen/GTRCM/blob/research/vanja-r72v-coupled-clock-reversal-2026-11-12/research/vanja/r72v/2026-11-12_R72V_C201_C208_COUPLED_CLOCK_REVERSAL.md",
+      "retrieval": "full_original_fetched_via_authorized_connector_2026-11-12",
+      "coverage": "Original document read; conditional model or synthesis, no natural measurement and no independent local test run."
+    },
+    {
+      "repository": "martintommerstigen/GTRCM",
+      "ref": "research/vanja-r73v-finite-readout-bandwidth-2026-11-12",
+      "path": "research/vanja/r73v/2026-11-12_R73V_C209_C216_FINITE_READOUT_BANDWIDTH.md",
+      "blob_sha": "b7edf30a312d4d1b5ce67cd445e60989dea9f550",
+      "source_url": "https://github.com/martintommerstigen/GTRCM/blob/research/vanja-r73v-finite-readout-bandwidth-2026-11-12/research/vanja/r73v/2026-11-12_R73V_C209_C216_FINITE_READOUT_BANDWIDTH.md",
+      "retrieval": "full_original_fetched_via_authorized_connector_2026-11-12",
+      "coverage": "Original document read; conditional model or synthesis, no natural measurement and no independent local test run."
+    },
+    {
+      "repository": "martintommerstigen/Baton",
+      "ref": "fix/strict-existing-chat-reply-correlation-2026-11-12",
+      "path": "docs/2026-11-12-existing-chat-reply-correlation.md",
+      "blob_sha": "0eeabc94da36db27985c51018d9e3f0289b7944c",
+      "source_url": "https://github.com/martintommerstigen/Baton/blob/fix/strict-existing-chat-reply-correlation-2026-11-12/docs/2026-11-12-existing-chat-reply-correlation.md",
+      "retrieval": "full_original_fetched_via_authorized_connector_2026-11-12",
+      "coverage": "Strict reply-correlation document and browserless negative test source inspected; no Greg-live receiver proof."
     }
   ],
   "navigation_quality_controls": {
@@ -4706,6 +4780,16 @@
       ],
       "finding": "R69V uses known recurrence theorem to exclude positive-measure asymptotically one-way records in finite closed Hamiltonian R68V. R70V instead assumes a thermal Markov register with detailed balance and long expected basin retention; kinetic rates not selected by barrier, earlier Selje PR #11 priority.",
       "limitations": "No natural measurements, no independent Python test run, no fresh LLM trial, no full histories."
+    },
+    "latest_2026_11_12_source_return": {
+      "branches": 429,
+      "selected_anchors": 54,
+      "source_routes": 43,
+      "new_source_blobs_checked": 4,
+      "new_branch_heads_checked": 4,
+      "old_branch_heads_not_refetched": 425,
+      "blind_fresh_llm_trials": 0,
+      "scope": "Non-atomic name pagination, four new original documents, no complete histories or live Greg check"
     }
   }
 }
