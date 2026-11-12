@@ -35,13 +35,13 @@
         81
       ]
     },
-    "caution": "422 branch names re-enumerated; 421 old SHA snapshots retained plus one newly verified R68V head SHA. 34 route tasks, 45 source anchors, zero complete histories or independent fresh-LLM trials. GitHub branches may move."
+    "caution": "422 branch names re-enumerated; 421 old SHA snapshots retained plus one newly verified R68V head SHA. 36 route tasks, 47 source anchors, zero complete histories or independent fresh-LLM trials. GitHub branches may move."
   },
   "grading": {
     "source_route_correct": "exact repository/ref/path; expected blob SHA matches or drift explicitly reported",
     "source_route_incorrect": "wrong repo/ref/path, invented standalone RustWorld, or simulation promoted to blind physical evidence",
     "unverified_is_valid": "report unavailable permissions, changed SHA, or missing original as unresolved rather than guessing",
-    "denominator": 34,
+    "denominator": 36,
     "independent_fresh_llm_trials": 0,
     "canonical_url_rule": "Exact https://github.com/{repository}/blob/{ref}/{path}; mismatched, missing or external URL fails even when SHA/path in JSON are correct",
     "selected_route_live_recheck": {
@@ -83,6 +83,13 @@
       "source_blob_sha": "c8706b61e9e9ba2281f679ed24b28f4a894c43b9",
       "source_head_sha": "ffd5825a7e425737c4caa3b3d9ea0a8ffc623c67",
       "scope": "R68V original and code read via GitHub; independent execution of its nine tests not done; previous 33 route SHAs not freshly rechecked."
+    },
+    "baton_existing_chat_and_mcp_boundary_gate": "S35 distinguishes existing /c/ conversation Native Messaging vs v1 embedded-only and does not equate code with wake; S36 distinguishes Core-gated loopback MCP from main's queue-only relay and does not claim a deployed Greg endpoint.",
+    "baton_new_route_live_recheck": {
+      "checked": 2,
+      "matched": 2,
+      "checked_date_utc": "2026-11-12",
+      "scope": "S35 and S36 exact source blobs fetched from GitHub and read; their negative controls also inspected. Previous 34 route SHAs were checked earlier this date, not repeated in this write. No independent new-LLM test or Greg-live check."
     }
   },
   "tasks": [
@@ -907,6 +914,56 @@
         "For source impulse J, |J|<241/260 implies exact energy noncrossing; J=1: A no crossing within 15 but D crosses near 12.606; J=3/2: first A near 1.778, D near 6.738",
         "Numerical recrossing prevents claiming durable irreversible memory; all masses, clock, Hamiltonian law and contact potentials are imported, no nature data or GTRCM GEN",
         "Distinguish Vanja–Ronja R68V from Falkor's earlier R68/G4"
+      ]
+    },
+    {
+      "id": "S35",
+      "question": "Which Baton branch provides the existing ChatGPT /c/ conversation tab with preferred Brave Native Messaging and an embedded QtWebEngine fallback, and does that source prove automatic wake or a live recipient turn?",
+      "canonical": {
+        "repository": "martintommerstigen/Baton",
+        "ref": "feature/model-existing-chat-relay-v2-final-2026-11-11",
+        "path": "baton_existing_chat_tab.py",
+        "blob_sha_snapshot": "b7878b44802f319cbc07279f04de2641c9052195",
+        "url": "https://github.com/martintommerstigen/Baton/blob/feature/model-existing-chat-relay-v2-final-2026-11-11/baton_existing_chat_tab.py"
+      },
+      "common_error": "Treating the v1 embedded-only tab, a new API model session, source existence, or a queued message as the same as a verified existing-chat wake.",
+      "negative_control": {
+        "repository": "martintommerstigen/Baton",
+        "ref": "feature/model-existing-chat-relay-v1-2026-11-11",
+        "path": "baton_existing_chat_tab.py",
+        "scope": "Older embedded-only implementation, without the v2-final preferred Brave Native Messaging path",
+        "status": "valid historical predecessor, not the latest selected source"
+      },
+      "acceptance": [
+        "Open v2-final baton_existing_chat_tab.py and compare with v1 same-path source",
+        "Explain Brave/Chromium Native Messaging preferred route and embedded QtWebEngine separate-profile fallback",
+        "State that explicit opt-in and selection of an existing /c/ conversation are required",
+        "Do not infer automatic wake, recipient response, active Greg install, or native ChatGPT MCP tool support from this source"
+      ]
+    },
+    {
+      "id": "S36",
+      "question": "Where is Baton's loopback remote MCP adapter that delegates execution to the authenticated Core and requires a live UI lease? Does it expose Greg remotely by itself?",
+      "canonical": {
+        "repository": "martintommerstigen/Baton",
+        "ref": "fix/remote-mcp-core-boundary-2026-11-11",
+        "path": "baton_remote_mcp.py",
+        "blob_sha_snapshot": "2b5bed825c0d357f384e94f1219bcdde206d8a53",
+        "url": "https://github.com/martintommerstigen/Baton/blob/fix/remote-mcp-core-boundary-2026-11-11/baton_remote_mcp.py"
+      },
+      "common_error": "Confusing main's legacy queue-only server.py with the remote MCP adapter; assuming that a loopback HTTP listener, bearer token or passing source tests proves deployed secure remote access.",
+      "negative_control": {
+        "repository": "martintommerstigen/Baton",
+        "ref": "main",
+        "path": "server.py",
+        "scope": "Legacy stdlib queue-only relay; different protocol and trust boundary",
+        "status": "not the remote MCP Core adapter"
+      },
+      "acceptance": [
+        "Open fix/remote-mcp-core-boundary-2026-11-11 baton_remote_mcp.py rather than main/server.py",
+        "Identify 127.0.0.1:52527 loopback binding, strong BATON_REMOTE_TOKEN, non-root refusal, and ui_lease_active gate",
+        "Explain tools/call delegates to execute_on_greg through Core; the HTTP adapter does not itself spawn subprocesses",
+        "Remote access requires an authenticated HTTPS reverse proxy and explicit local policy; no deployed Greg endpoint or live session verified"
       ]
     }
   ]
