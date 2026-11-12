@@ -1,0 +1,19 @@
+name: Vanja R68V integrated physical register
+on:
+  push:
+    branches:
+      - research/vanja-r68v-integrated-source-register-2026-11-12
+  pull_request:
+    paths:
+      - 'experiments/vanja/r68v/**'
+      - '.github/workflows/vanja-r68v-integrated-register.yml'
+jobs:
+  integrated-register:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python3 -m py_compile experiments/vanja/r68v/integrated_register.py
+      - run: python3 experiments/vanja/r68v/integrated_register.py
