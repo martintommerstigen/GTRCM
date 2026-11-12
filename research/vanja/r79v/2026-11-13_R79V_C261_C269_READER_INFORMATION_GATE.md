@@ -90,7 +90,7 @@ For the **same two laws** (`a=1,2; b=d=1`), the difference `p_1^{(2)}(t)-p_1^{(1
 p_1^{(1)}(t_*)=p_1^{(2)}(t_*)\approx0.476531889751.}
 \]
 
-Therefore the *entire Bernoulli outcome distribution* is identical for the two source laws at this selected probe time/preparation. Repeating this exact readout cannot distinguish them, no matter how many ideal IID trials. At the same `t_*`, `m_0=0` retains a probability contrast exceeding 0.018. **This is a model-specific blind time, not a claim that the source laws are physically identical.** Numerical root bracketing is not a symbolic closed-form uniqueness proof.
+Therefore the *entire Bernoulli outcome distribution* is identical for the two source laws at this selected probe time/preparation. Repeating this exact readout cannot distinguish them, no matter how many ideal IID trials. At the same `t_*`, `m_0=0` retains a probability contrast exceeding 0.018. **This is a model-specific blind time, not a claim that the source laws are physically identical.** **Rigorous existence check:** a separate exact-rational uniformization certificate bounds each Bernoulli probability from above and below using positive stochastic terms, alternating Taylor bounds for exp(-z), and a geometric Poisson-tail bound. At rational t=47/10 the entire contrast interval is negative (about -0.00005075260818); at t=24/5 it is positive (about +0.00003528562704). Analyticity and the intermediate-value theorem therefore prove at least one exact blind time. A 35-step rational sign-certified bisection brackets one such root to width <1e-10. Since the m0=0 contrast at the left bracket endpoint exceeds 0.018 and its time derivative has absolute bound 2, it remains >0.018 throughout the bracket. This proves that the other preparation still distinguishes the laws at the exact blind time. **Uniqueness is not claimed.**
 
 ## C267. Controls
 
@@ -104,7 +104,7 @@ Therefore the *entire Bernoulli outcome distribution* is identical for the two s
 
 `python3 -m unittest discover -s experiments/vanja/r79v -p 'readout_information_gate.py' -v`
 
-The standalone stdlib test file constructs the full 16-state generator, calculates exact Fraction derivatives and independent forward uniformization, numerically minimizes Bernoulli Chernoff affinity and brackets the blind time. **12/12 tests passed locally** in the preparation run. GitHub CI must be verified separately after publishing; no hosted pass is asserted here.
+The standalone stdlib test file constructs the full 16-state generator, calculates exact Fraction derivatives and independent forward uniformization, numerically minimizes Bernoulli Chernoff affinity and brackets the blind time. **12/12 primary tests and 2/2 independent rational-certificate tests passed locally.** The certificate is in `experiments/vanja/r79v/certify_blind_time.py` and can be run with `python3 experiments/vanja/r79v/certify_blind_time.py`. Hosted CI must be verified separately after the final commit.
 
 ## C269. Consequence for GTRCM
 
