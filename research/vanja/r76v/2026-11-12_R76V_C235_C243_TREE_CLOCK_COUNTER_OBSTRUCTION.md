@@ -56,7 +56,14 @@ This **constructive DER/DEM** shows that reversible physical transport can prese
 - `experiments/vanja/r76v/reversible_clock_counter.py`: exhausts all 24²=576 pairs of four-state edge permutations, all walks from 0 of length at most six, and every initial counter state; verifies endpoint-only dependence. Negative controls check invalid paths, naive four-state incrementer breaking detailed balance, parity, and reciprocal reversible lifts.
 - `experiments/vanja/r76v/cycle_holonomy_control.py`: constructive nontrivial winding, reverse winding cancellation, reciprocal edges, and exact detailed balance on a 12-state cycle lift.
 
-**Local isolated Python execution on 12 Nov 2026: 6/6 + 3/3 tests PASS.** Enumeration verifies small instances, not the general theorem; C237 supplies the mathematical proof. Hosted CI is a separate status and must not be inferred from local tests.
+**Local isolated Python execution on 12 Nov 2026: 6/6 + 3/3 + 2/2 tests PASS.** Enumeration verifies small instances, not the general theorem; C237 supplies the mathematical proof. Hosted CI is a separate status and must not be inferred from local tests.
+
+
+### Exact R74V lift, not merely a symmetric clock toy
+
+`experiments/vanja/r76v/lift_r74_counter_control.py` imports the **unchanged R74V rates and stationary distribution**, and lifts all 90 original states to 360 states by adding a four-state edge counter. Every non-clock transition leaves m fixed; every clock transition uses the corresponding invertible edge map. For both A and B, the lifted chain satisfies detailed balance with stationary weights `pi_R74(k,c,d,w)/4`.
+
+More strongly, the label `q=G_c^{-1}(m)` is conserved on **every** lifted transition, including changes in k,d,w. The lift therefore decomposes into four disconnected 90-state sectors, each isomorphic to the original R74V chain. This counter introduces no independent event-history degree of freedom at all: it is a clock-dependent relabeling plus a conserved preparation label. The exact 360-state checks pass 2/2 locally. No claim that a real counter has this passive structure.
 
 ## C241 — what the physical observer must now supply
 
