@@ -106,7 +106,7 @@ D_{\rm KL}(p_{\rm prep}\Vert\pi)=\ln2
 
 Run: python3 -m unittest discover -s experiments/vanja/r78v -p 'reversible_swap_reader.py' -v
 
-The standalone Python stdlib-only program has **12/12 local tests passing** on 12 November 2026: exact reverse rates and connectivity, 16-state derivatives for three rational parameter choices, conditional rate inversion, reader disturbance, finite-time uniformization, short-time Taylor comparison, source-blind/no-reader negative controls, common-rate clock gauge, exact projection to inherited graph, preparation relative entropy and invalid-input checks. Tests do **not** prove a new fundamental physical law. Hosted CI, if any, must be separately verified before claiming it.
+The standalone Python stdlib-only program has **12/12 local tests passing** on 12 November 2026: exact reverse rates and connectivity, 16-state derivatives for three rational parameter choices, conditional rate inversion, reader disturbance, finite-time uniformization, short-time Taylor comparison, source-blind/no-reader negative controls, common-rate clock gauge, exact projection to inherited graph, preparation relative entropy and invalid-input checks. Tests do **not** prove a new fundamental physical law. Hosted CI **verified SUCCESS**: [GitHub Actions run 43320620381](https://github.com/martintommerstigen/GTRCM/actions/runs/43320620381), with all R78V, R77V and PR #144 test steps successful. The workflow's job and step conclusions were independently checked.
 
 ## C260. What this changes and what it cannot yet do
 
