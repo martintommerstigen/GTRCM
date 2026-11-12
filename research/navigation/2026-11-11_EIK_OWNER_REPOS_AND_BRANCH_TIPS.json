@@ -4444,6 +4444,14 @@
       ],
       "finding": "R61 proves R60's heldout identity holds for arbitrary correlated Sigma and cannot certify independence; relative probes identify P Sigma P, not full Sigma. R62 can recover full Sigma with same-shot two independent references, but relative observations cannot certify the independence assumptions due to common latent H gauge.",
       "scope": "Full original texts and blobs read, not exhaustive historical priority, physical data or independent LLM trial."
+    },
+    "canonical_28_route_recheck_2026_11_12": {
+      "routes": 28,
+      "matched_blob_sha": 28,
+      "drift": 0,
+      "checked_date_utc": "2026-11-12",
+      "method": "All 28 exact repository/ref/path GitHub files fetched via authenticated connector with first three lines and full Git blob SHA, compared with updated fixture. JS structural validator checked 416 branch tips, 39 anchors, 28 routes, unique IDs and exact URL construction.",
+      "scope": "Source existence and blob identity, not 28 full text readings, no complete histories, independent LLM A/B trial, Greg-live test or natural experiment."
     }
   }
 }
