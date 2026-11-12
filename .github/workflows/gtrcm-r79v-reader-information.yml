@@ -1,0 +1,30 @@
+name: GTRCM R79V reader information gate
+
+on:
+  push:
+    branches:
+      - research/vanja-r79v-reader-information-gate-2026-11-13
+  pull_request:
+    paths:
+      - 'experiments/vanja/r79v/**'
+      - 'research/vanja/r79v/**'
+      - '.github/workflows/gtrcm-r79v-reader-information.yml'
+  workflow_dispatch:
+
+jobs:
+  exact-and-numerical:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Compile R79V
+        run: python -m py_compile experiments/vanja/r79v/readout_information_gate.py
+      - name: R79V full 16-state derivatives and readout tests
+        run: python -m unittest discover -s experiments/vanja/r79v -p 'readout_information_gate.py' -v
+      - name: R79V exact rational blind-time certificate
+        run: python experiments/vanja/r79v/certify_blind_time.py
+      - name: R78V inherited SWAP reader regression
+        run: python -m unittest discover -s experiments/vanja/r78v -p 'reversible_swap_reader.py' -v
