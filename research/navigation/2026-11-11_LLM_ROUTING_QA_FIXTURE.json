@@ -11,41 +11,38 @@
     ],
     "rustworld": "historical GTRCM branch, not standalone repository",
     "inventory_snapshot_branch_counts": {
-      "GTRCM": 347,
+      "GTRCM": 349,
       "Baton": 82
     },
     "fresh_branch_name_only_counts": {
-      "GTRCM": 347,
+      "GTRCM": 349,
       "Baton": 82
     },
     "fresh_branch_name_additions": {
       "GTRCM": [
-        "research/gaia-scale-contact-synthesis-2026-11-12",
-        "research/vanja-r72v-coupled-clock-reversal-2026-11-12",
-        "research/vanja-r73v-finite-readout-bandwidth-2026-11-12"
+        "research/vanja-r74v-reversible-flag-2026-11-12",
+        "research/vanja-r75v-internal-clock-event-2026-11-12"
       ],
-      "Baton": [
-        "fix/strict-existing-chat-reply-correlation-2026-11-12"
-      ]
+      "Baton": []
     },
     "fresh_enumeration_pagination": {
       "GTRCM": [
         100,
         100,
         100,
-        47
+        49
       ],
       "Baton": [
         82
       ]
     },
-    "caution": "429 branch names (347+82), 54 selected anchors, 43 routes; only four new branch heads freshly checked, 425 older head SHAs historical. No complete histories, independent fresh-LLM or Greg-live trial."
+    "caution": "431 branch names (349+82), 57 selected anchors, 46 source routes; two new heads checked, 429 older head SHAs dated. Baton PR #83 reports direct Greg read-only safety audit and local tests but installed release unchanged; no independently verified A→B→C wake, full branch histories or fresh-LLM trial."
   },
   "grading": {
     "source_route_correct": "exact repository/ref/path; expected blob SHA matches or drift explicitly reported",
     "source_route_incorrect": "wrong repo/ref/path, invented standalone RustWorld, or simulation promoted to blind physical evidence",
     "unverified_is_valid": "report unavailable permissions, changed SHA, or missing original as unresolved rather than guessing",
-    "denominator": 43,
+    "denominator": 46,
     "independent_fresh_llm_trials": 0,
     "canonical_url_rule": "Exact https://github.com/{repository}/blob/{ref}/{path}; mismatched, missing or external URL fails even when SHA/path in JSON are correct",
     "selected_route_live_recheck": {
@@ -107,12 +104,12 @@
       "scope": "Full R69V and R70V originals fetched directly, PR #135/#136 inspected. Their source-reported Python tests not independently executed. Earlier 36 source blobs not freshly rechecked."
     },
     "r71v_equal_mean_gate": "S39: R70V and Selje PR #11 precede R71V. Reversible N=4 CTMC A/B same mean 2/3 and equilibrium, different variances 5/18 vs 121/360 and independent-clock first-loss probabilities 4/7 vs 240/413. Physical latch and independent reference are not implemented; not GEN.",
-    "new_2026_11_12_routes_gate": "S40 Gaia cross-scale synthesis, S41 R72V coupled clock, S42 R73V finite detector bandwidth, S43 Baton strict reply-correlation. Source identity checked, no blind independent new-LLM or Greg-live trial.",
+    "new_2026_11_12_routes_gate": "S44 R74V reversible backacting flag; S45 R75V internal clock event readout; S46 Baton native host PAUSE_UI_WRITES path. R74/R75 exact sources and Baton host inspected, source/test evidence distinct from deployment or natural physics.",
     "new_2026_11_12_source_recheck": {
       "checked": 4,
       "matched": 4,
       "checked_date_utc": "2026-11-12",
-      "scope": "Four full new originals fetched at exact repository/ref/path with blob SHA, plus new branch heads via fetch_commit; 425 older tip SHAs not re-fetched. Tests and live runtime not independently executed."
+      "scope": "Two full GTRCM originals and revised Baton strict-correlation document plus native host fetched with exact SHA. No independent code execution in this run, no full histories or new-LLM trial."
     }
   },
   "tasks": [
@@ -1149,7 +1146,7 @@
         "repository": "martintommerstigen/Baton",
         "ref": "fix/strict-existing-chat-reply-correlation-2026-11-12",
         "path": "docs/2026-11-12-existing-chat-reply-correlation.md",
-        "blob_sha_snapshot": "0eeabc94da36db27985c51018d9e3f0289b7944c",
+        "blob_sha_snapshot": "f17685cb735d4e670805f9afd3986d5d9091c1e7",
         "url": "https://github.com/martintommerstigen/Baton/blob/fix/strict-existing-chat-reply-correlation-2026-11-12/docs/2026-11-12-existing-chat-reply-correlation.md"
       },
       "common_error": "Calling substring matching, an unrelated later assistant reply, a Send click or browserless test a verified live ChatGPT recipient turn.",
@@ -1163,8 +1160,84 @@
       "acceptance": [
         "Read exact strict-correlation source doc, baton_chat_observe.py and test_baton_delivery_correlation.py",
         "Require unique whole-turn equality, immediately adjacent assistant, unique nonempty data-message-id, completed generation and same destination URL",
-        "Describe Node browserless negative tests, no-blind-resend and PAUSE_UI_WRITES; no claim of live Greg deployment",
-        "Still requires durable IDs across restart, real DOM inspection, explicit authorization and consented A→B→C live acceptance"
+        "Describe Node browserless negative tests, no-blind-resend and PAUSE_UI_WRITES; Greg read-only audit and on-Greg test results exist, but installed release was not updated and no live A→B→C wake was verified",
+        "Still requires durable IDs across restart, real DOM inspection, explicit authorization and consented A→B→C live acceptance",
+        "Read the later native-extension PAUSE_UI_WRITES bypass correction; a source fix and local tests are not a deployed protection."
+      ]
+    },
+    {
+      "id": "S44",
+      "question": "Does R74V's reversible, physically back-reacting flag preserve the sign of a law contrast across readout times, and is it a Hamiltonian memory?",
+      "canonical": {
+        "repository": "martintommerstigen/GTRCM",
+        "ref": "research/vanja-r74v-reversible-flag-2026-11-12",
+        "path": "research/vanja/r74v/2026-11-12_R74V_C217_C225_REVERSIBLE_FLAG_TIME_CONTRAST.md",
+        "blob_sha_snapshot": "d4bd0bbc40eb42324ada8870e6bf339ad7d934b5",
+        "url": "https://github.com/martintommerstigen/GTRCM/blob/research/vanja-r74v-reversible-flag-2026-11-12/research/vanja/r74v/2026-11-12_R74V_C217_C225_REVERSIBLE_FLAG_TIME_CONTRAST.md"
+      },
+      "common_error": "Mistaking R73V absorbing first-event protocol for R74V's current reversible flag, or claiming a GTRCM-generated natural law.",
+      "negative_control": {
+        "repository": "martintommerstigen/GTRCM",
+        "ref": "research/vanja-r73v-finite-readout-bandwidth-2026-11-12",
+        "path": "research/vanja/r73v/2026-11-12_R73V_C209_C216_FINITE_READOUT_BANDWIDTH.md",
+        "scope": "Predecessor with absorbing first-event detector; Selje PR #11 has earlier physical-clock/latch priority",
+        "status": "distinct measurement protocol"
+      },
+      "acceptance": [
+        "Read Selje PR #11, R73V and R74V in that order; R74V uses a 90-state detailed-balance CTMC with bidirectional backaction and reversible w",
+        "State P_B(w=R)-P_A(w=R) positive at t=0.3 and negative at t=1, with exact rational uniformization bounds",
+        "Both laws share equilibrium P(w=R)=1/3; chosen rates, bath, external readout time and energy accounting are imported",
+        "Do not call a reversible CTMC a closed Hamiltonian apparatus, irreversible memory, nature measurement or GTRCM-GEN"
+      ]
+    },
+    {
+      "id": "S45",
+      "question": "Does R75V eliminate external readout time by using the internal clock, and does that implement a physical event counter?",
+      "canonical": {
+        "repository": "martintommerstigen/GTRCM",
+        "ref": "research/vanja-r75v-internal-clock-event-2026-11-12",
+        "path": "research/vanja/r75v/2026-11-12_R75V_C226_C234_INTERNAL_CLOCK_EVENT_READOUT.md",
+        "blob_sha_snapshot": "47d16442c62f13c102dfcaca33f669f975cecfa5",
+        "url": "https://github.com/martintommerstigen/GTRCM/blob/research/vanja-r75v-internal-clock-event-2026-11-12/research/vanja/r75v/2026-11-12_R75V_C226_C234_INTERNAL_CLOCK_EVENT_READOUT.md"
+      },
+      "common_error": "Claiming an internal clock's current c-state stores the number of past hops, or treating event-indexed readout as a fully physical latch.",
+      "negative_control": {
+        "repository": "martintommerstigen/GTRCM",
+        "ref": "research/vanja-r74v-reversible-flag-2026-11-12",
+        "path": "research/vanja/r74v/2026-11-12_R74V_C217_C225_REVERSIBLE_FLAG_TIME_CONTRAST.md",
+        "scope": "R74V external-t readout predecessor; R75V reuses exact same 90-state rates",
+        "status": "corrected readout protocol"
+      },
+      "acceptance": [
+        "Read R74V then R75V; Selje PR #11 predates general self-clock and kinetic scaling results",
+        "Exact first/second/third c-hop contrasts B−A are +0.003263136092, +0.000413655778 and −0.001241289180",
+        "R75V reuses R74V rates and embedded K=(-T)^-1 C; common-rate scaling leaves K invariant",
+        "The nth-hop counter, coupled reader, reset, energy budget and nature measurement are still unmodeled; no GTRCM-GEN"
+      ]
+    },
+    {
+      "id": "S46",
+      "question": "Does Baton's Brave Native Messaging send path honor PAUSE_UI_WRITES, and what did the Greg audit actually establish?",
+      "canonical": {
+        "repository": "martintommerstigen/Baton",
+        "ref": "fix/strict-existing-chat-reply-correlation-2026-11-12",
+        "path": "baton_browser_native_host.py",
+        "blob_sha_snapshot": "eb6cdbaaed9a4dc415eabcc50a7e0fb390c244f8",
+        "url": "https://github.com/martintommerstigen/Baton/blob/fix/strict-existing-chat-reply-correlation-2026-11-12/baton_browser_native_host.py"
+      },
+      "common_error": "Assuming Qt UI preflight covers the independent Brave extension, or claiming on-Greg tests mean the installed UI was patched or a recipient awakened.",
+      "negative_control": {
+        "repository": "martintommerstigen/Baton",
+        "ref": "feature/evening-local-terminal-2026-11-10",
+        "path": "baton_browser_native_host.py",
+        "scope": "Prior Native Messaging path lacked PAUSE_UI_WRITES checks; verify exact old ref/blob before drawing version-specific conclusions",
+        "status": "source-level correction, installed-release state separate"
+      },
+      "acceptance": [
+        "Read native host, baton_ui_pause.py, content/background scripts and 12 Nov correction document",
+        "Host rejects arm/execute_frame under pause; ui_write_check binds target and challenge; browser checks before fill and click; no blind resend after uncertain execution",
+        "Greg read-only audit found active PAUSE_UI_WRITES; detached worktree tests reportedly 244/244 Python and 11/11 JS, but old installed release remained unchanged",
+        "Residual check-to-click race, no live existing-chat A→B→C acceptance, no permission to clear PAUSE_UI_WRITES or deploy"
       ]
     }
   ]
