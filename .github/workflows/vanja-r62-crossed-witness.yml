@@ -1,0 +1,25 @@
+name: Vanja R62 crossed same-shot witness
+on:
+  push:
+    branches:
+      - research/vanja-r62-crossed-witness-same-shot-2026-11-12
+  pull_request:
+    paths:
+      - 'experiments/vanja/r62/**'
+      - 'research/vanja/r62/**'
+      - '.github/workflows/vanja-r62-crossed-witness.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  crossed-witness:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Compile and run nineteen exact controls
+        run: |
+          python -m py_compile experiments/vanja/r62/crossed_witness_covariance.py
+          python experiments/vanja/r62/crossed_witness_covariance.py
