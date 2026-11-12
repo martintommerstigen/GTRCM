@@ -1,0 +1,25 @@
+name: Vanja R76V reversible clock counter
+
+on:
+  push:
+    branches:
+      - research/vanja-r76v-tree-clock-counter-2026-11-12
+  pull_request:
+    paths:
+      - 'experiments/vanja/r76v/**'
+      - 'research/vanja/r76v/**'
+      - '.github/workflows/vanja-r76v-counter.yml'
+  workflow_dispatch:
+
+jobs:
+  exact-counter-controls:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile both R76V programs
+        run: python3 -m py_compile experiments/vanja/r76v/reversible_clock_counter.py experiments/vanja/r76v/cycle_holonomy_control.py
+      - name: Exhaustive reversible tree counter checks
+        run: python3 experiments/vanja/r76v/reversible_clock_counter.py
+      - name: Reversible cycle holonomy positive control
+        run: python3 experiments/vanja/r76v/cycle_holonomy_control.py
