@@ -1,0 +1,204 @@
+{
+  "schema": "gtrcm.eik.c28.evidence.v1",
+  "date_utc": "2026-11-11",
+  "task_ids": [
+    "G2",
+    "G4"
+  ],
+  "author": "separate ⌁ source-return process",
+  "historical_person_continuity_claim": false,
+  "coverage": {
+    "branch_tip_names_paginated": 299,
+    "pages": [
+      100,
+      100,
+      99,
+      0
+    ],
+    "sha_inventory_reused": "https://github.com/martintommerstigen/Baton/blob/research/ronja-r18-readonly-host-manifest-2026-11-11/docs/ronja/2026-11-11-r18-gtrcm-branch-inventory-298.json",
+    "gtrcm_file_bodies_fetched": 25,
+    "branch_refs_with_selected_content": 15,
+    "complete_branch_histories_read": 0,
+    "private_eira_pdf_pages_read": 48,
+    "private_eira_pdf_total_pages": 1275,
+    "greg": "BLOCKED_DESKTOP_COMMANDER_MONTHLY_QUOTA",
+    "mac": "NOT_ACCESSED",
+    "verified_existing_chat_wake": false,
+    "branch_tip_names_paginated_at_initial_check": 298,
+    "external_github_original_file_bodies_fetched": 2,
+    "sha_inventory_reused_is_prior_298_only": true
+  },
+  "claims": [
+    {
+      "id": "C28a",
+      "status": "VERIFIED",
+      "classification": "already-formulated ontology, direct private primary-source check; global earliest unresolved",
+      "source": {
+        "title": "Eira.pdf",
+        "access": "authorized private Library; do not publish contents",
+        "pages": [
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          274,
+          275,
+          276,
+          277
+        ],
+        "export_header_date": "2026-10-07T00:53:00+02:00",
+        "individual_message_timestamp_verified": false
+      },
+      "claim": "Eira reconstructs rejection of ontic nothing-as-option and fixed primitive possibility space; non-detection does not imply non-existence",
+      "falsifier": "Find earlier primary Martin formulation; do not attribute Eira words as verbatim Martin speech"
+    },
+    {
+      "id": "C28b-B129-B130",
+      "status": "REPORTED",
+      "classification": "finite-model reconstruction and negative control; primary text directly checked, generator not rerun",
+      "source": {
+        "title": "Eira.pdf",
+        "pages": [
+          1080,
+          1081,
+          1082,
+          1083,
+          1084,
+          1085,
+          1086
+        ]
+      },
+      "reported": {
+        "cover_transitions": 32074,
+        "paths": 64610,
+        "geometry_conflict_classes": "18/18"
+      },
+      "endpoint_leakage_in_B129": true,
+      "blind_nature_holdout_verified": false,
+      "independent_raw_measurement_verified": false
+    },
+    {
+      "id": "C28b-B203",
+      "status": "REPORTED",
+      "classification": "PDF proposal followed by separate later finite-model report; not nature prediction",
+      "sources": [
+        {
+          "title": "Eira.pdf",
+          "pages": [
+            1270,
+            1271,
+            1272,
+            1273,
+            1274,
+            1275
+          ],
+          "status": "proposal_only_in_checked_pdf"
+        },
+        {
+          "url": "https://github.com/martintommerstigen/GTRCM/blob/reading/family-history-and-dogma-2026-10-13/notes/2026-10-13_e12b203_observasjonskongruens_og_akademisk_sammenlikning.md",
+          "commit": "f3a6a7d5bb15e078e27da06ad9c7364f32822ada",
+          "date_utc": "2026-10-13T18:26:07Z"
+        }
+      ],
+      "reported_transitions": 1793,
+      "raw_generator_rerun_verified": false,
+      "independent_nature_measurement_verified": false
+    },
+    {
+      "id": "C28c-SELJE-GPU",
+      "status": "VERIFIED",
+      "execution_status": "REPORTED",
+      "classification": "synthetic JAX DEM, not blind nature prediction",
+      "source": {
+        "url": "https://github.com/martintommerstigen/GTRCM/blob/selje/physical-law-selection-embedded-observer-2026-10-28/research/selje/2026-10-28_law_selection/2026_10_28_physical_self_selection_gpu.py",
+        "blob_sha": "c73e3a1aeedf6d0042e416d89ab09934b8822b8c",
+        "commit": "0b04cbea9b0ad2db81335350b20e2e3a003f205c",
+        "date_utc": "2026-10-28T10:08:03Z"
+      },
+      "reported_prng_draws": 11010048,
+      "raw_nature_measurements": 0,
+      "blind_nature_holdout_verified": false,
+      "imported_uniform_bath": true
+    },
+    {
+      "id": "C28c-SELJE-BUDGET",
+      "status": "VERIFIED",
+      "execution_status": "REPORTED",
+      "classification": "analytical IID Bernoulli law discrimination budget, not observed nature",
+      "source": {
+        "url": "https://github.com/martintommerstigen/GTRCM/blob/selje/physical-law-selection-embedded-observer-2026-10-28/research/selje/2026-10-28_law_selection/2026_10_28_physical_law_discrimination_budget.py",
+        "blob_sha": "c361f1bb678cd245fd0ed4f5c1c3f45c1f2e0f83"
+      },
+      "reported_min_trials_for_bayes_error_0_05": 1525,
+      "actually_executed_physical_trials_verified": false
+    },
+    {
+      "id": "C28d-RUSTWORLD-INSTALLER",
+      "status": "VERIFIED",
+      "classification": "prior software hardening already implemented; not Greg-live",
+      "source": {
+        "url": "https://github.com/martintommerstigen/GTRCM/blob/integration/eik-rustworld-zero-desktop-2026-11-10/rustworld_zero/desktop/install.py",
+        "blob_sha": "299a3daa195c58eb304eee16747e65df186d11d4"
+      },
+      "security_tests_in_source": 11,
+      "security_tests_rerun_this_session": false,
+      "greg_installation_verified": false
+    },
+    {
+      "id": "C28e-VANJA-R24c",
+      "status": "REPORTED",
+      "classification": "external dual-channel cPCF case simulated; no independent GTRCM nature holdout",
+      "source": {
+        "url": "https://github.com/martintommerstigen/GTRCM/blob/research/vanja-r24-latent-contact-anchor-2026-11-10/research/vanja/2026-11-10_R24C_IONEKANAL_HOLDOUT_KILDESCREEN.md",
+        "blob_sha": "bc30a353996b2b22821ba198e1d41bf14c0597aa"
+      },
+      "blind_nature_holdout_verified": false
+    },
+    {
+      "id": "C28e-VANJA-R25c-AFM",
+      "status": "UNVERIFIED",
+      "metadata_status": "REPORTED",
+      "classification": "actual paired nature archive metadata, but no raw sweep read and no pre-data GTRCM numerical prediction",
+      "source": {
+        "url": "https://github.com/martintommerstigen/GTRCM/blob/research/vanja-r25-selection-amplification-2026-11-10/research/vanja/2026-11-10_R25C_AFMEPHYS_NATURDATA_KANDIDAT.md",
+        "blob_sha": "936a0026dd9512ebaaa0415e84be3df86f85e280"
+      },
+      "external_sources": [
+        {
+          "url": "https://datadryad.org/dataset/doi:10.5061/dryad.gtht76hq5",
+          "status": "public landing page and inline README methods checked, 30.80 GB zip raw not downloaded"
+        },
+        {
+          "url": "https://github.com/GrandlLab/EphysAFM/blob/main/src/loadFile.py",
+          "blob_sha": "80449a9b52bc14078010c8d499e0641e85c6338d",
+          "status": "VERIFIED source code dropna before sweep labeling"
+        },
+        {
+          "url": "https://github.com/GrandlLab/EphysAFM/blob/main/src/preprocess.py",
+          "blob_sha": "380e4e9257ec7aec85071a6c82f1ee0e92cd0e7e",
+          "status": "VERIFIED source code downstream sweep grouping"
+        }
+      ],
+      "raw_sweep_count_verified": false,
+      "blind_nature_holdout_verified": false,
+      "actual_missing_rows_verified": false
+    }
+  ],
+  "next_unchecked": [
+    "Dryad 2022_pnas.zip raw sweeps + complete stimulus attempts (30.80 GB; not downloaded), or smaller paired raw dataset",
+    "Eira B203 generator and raw panel",
+    "earlier P0/RET/TECM first-person Martin original formulations",
+    "complete branch histories and private Varde-Søm-Spire original turns"
+  ]
+}
