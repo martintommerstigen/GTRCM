@@ -1,7 +1,7 @@
 {
   "schema": "eik-github-pr-lifecycle-index/v1",
   "snapshot_date_utc": "2026-11-12",
-  "collection": "GitHub REST /pulls?state=all sorted updated desc, 100 per page; /branches?per_page=100; paginated, non-atomic; 20:45 CET incremental refresh: two newly observed GTRCM PRs (#141,#142), updated Baton #83 head, other PR metadata remains dated; late 12 Nov incremental PR additions #143-145 and Baton #84 (other PR metadata/head SHAs remain dated; no global re-fetch).",
+  "collection": "GitHub REST /pulls?state=all sorted updated desc, 100 per page; /branches?per_page=100; paginated, non-atomic; 20:45 CET incremental refresh: two newly observed GTRCM PRs (#141,#142), updated Baton #83 head, other PR metadata remains dated; late 12 Nov incremental PR additions #143-145 and Baton #84 (other PR metadata/head SHAs remain dated; no global re-fetch). 2026-11-12 23:35 CET incremental addition: GTRCM PR #146/#147, Baton PR #85; older PR head metadata remains dated, not all re-fetched.",
   "scope": "Owner-affiliated repositories visible through authenticated GitHub connector",
   "interpretation": [
     "This is PR lifecycle metadata, not a full code review or complete commit history.",
@@ -17,19 +17,53 @@
     {
       "summary": {
         "repository": "martintommerstigen/GTRCM",
-        "branch_count": 352,
-        "pr_count": 142,
-        "open": 142,
-        "open_draft": 141,
+        "branch_count": 354,
+        "pr_count": 144,
+        "open": 144,
+        "open_draft": 143,
         "open_ready": 1,
         "merged": 0,
         "closed_unmerged": 0,
         "head_sha_differs_from_current_branch": [
-          79,
-          78
+          78,
+          79
         ]
       },
       "pull_requests": [
+        {
+          "number": 147,
+          "title": "Vanja–Ronja R78V / C252–C260: reversible SWAP reader, fourth-order source gate and first-order backaction",
+          "url": "https://github.com/martintommerstigen/GTRCM/pull/147",
+          "state": "open",
+          "draft": true,
+          "merged": false,
+          "created_at": "2026-11-12T22:31:08Z",
+          "updated_at": "2026-11-12T22:31:29Z",
+          "closed_at": null,
+          "merged_at": null,
+          "base_ref": "research/vanja-r77v-memory-correlation-2026-11-12",
+          "head_ref": "research/vanja-r78v-reversible-swap-reader-2026-11-12",
+          "pr_head_sha": "149928930ad385601fccf77332870f1223587e46",
+          "branch_tip_sha": "149928930ad385601fccf77332870f1223587e46",
+          "pr_head_matches_branch_tip": true
+        },
+        {
+          "number": 146,
+          "title": "Finite-lag R77V: ratio recovery requires a witnessed equal-spacing clock",
+          "url": "https://github.com/martintommerstigen/GTRCM/pull/146",
+          "state": "open",
+          "draft": true,
+          "merged": false,
+          "created_at": "2026-11-12T22:30:23Z",
+          "updated_at": "2026-11-12T22:30:36Z",
+          "closed_at": null,
+          "merged_at": null,
+          "base_ref": "research/vanja-r77v-memory-correlation-2026-11-12",
+          "head_ref": "research/finite-lag-joint-memory-gate-2026-11-12",
+          "pr_head_sha": "4a4bcfe0c77dfc11e5b55ca746103bb3be710c22",
+          "branch_tip_sha": "4a4bcfe0c77dfc11e5b55ca746103bb3be710c22",
+          "pr_head_matches_branch_tip": true
+        },
         {
           "number": 145,
           "title": "Vanja–Ronja R77V / C244–C251: exact joint-memory decay and third-order source visibility",
@@ -2449,19 +2483,36 @@
     {
       "summary": {
         "repository": "martintommerstigen/Baton",
-        "branch_count": 83,
-        "pr_count": 80,
-        "open": 67,
-        "open_draft": 67,
+        "branch_count": 84,
+        "pr_count": 81,
+        "open": 68,
+        "open_draft": 68,
         "open_ready": 0,
         "merged": 5,
         "closed_unmerged": 8,
         "head_sha_differs_from_current_branch": [
-          77,
-          76
+          76,
+          77
         ]
       },
       "pull_requests": [
+        {
+          "number": 85,
+          "title": "Draft: independent topic forum with source-bound replies and cross-thread corrections",
+          "url": "https://github.com/martintommerstigen/Baton/pull/85",
+          "state": "open",
+          "draft": true,
+          "merged": false,
+          "created_at": "2026-11-12T22:26:18Z",
+          "updated_at": "2026-11-12T22:36:56Z",
+          "closed_at": null,
+          "merged_at": null,
+          "base_ref": "feature/action-authorization-fence-2026-11-12",
+          "head_ref": "feature/topic-forum-reference-2026-11-12",
+          "pr_head_sha": "98fe868c39303957bd8f78a1a49489721ddc3894",
+          "branch_tip_sha": "98fe868c39303957bd8f78a1a49489721ddc3894",
+          "pr_head_matches_branch_tip": true
+        },
         {
           "number": 84,
           "title": "Baton: cross-conversation action/grant fencing and anti-resurrection tests (reference only)",
