@@ -11,16 +11,17 @@
     ],
     "rustworld": "historical GTRCM branch, not standalone repository",
     "inventory_snapshot_branch_counts": {
-      "GTRCM": 331,
+      "GTRCM": 333,
       "Baton": 81
     },
     "fresh_branch_name_only_counts": {
-      "GTRCM": 331,
+      "GTRCM": 333,
       "Baton": 81
     },
     "fresh_branch_name_additions": {
       "GTRCM": [
-        "research/vanja-r58-reciprocal-probe-kernel-gauge-2026-11-12"
+        "research/vanja-r59-cross-arity-contact-2026-11-12",
+        "research/vanja-r60-within-arity-geometry-contrast-2026-11-12"
       ],
       "Baton": []
     },
@@ -29,31 +30,32 @@
         100,
         100,
         100,
-        31
+        33
       ],
       "Baton": [
         81
       ]
     },
-    "caution": "412 non-atomic branch tips (331 GTRCM + 81 Baton). R58 source read, predecessor claims cross-referenced; earlier checks historical. No complete branch histories, independent fresh-LLM A/B trial or Greg-live test."
+    "caution": "414 non-atomic SHA-bearing branch tips (333 GTRCM + 81 Baton). R59/R60 and Tuva original bodies read and SHA-matched; earlier route checks are historical. No complete histories, blind independent-LLM A/B trial or Greg-live test."
   },
   "grading": {
     "source_route_correct": "exact repository/ref/path; expected blob SHA matches or drift explicitly reported",
     "source_route_incorrect": "wrong repo/ref/path, invented standalone RustWorld, or simulation promoted to blind physical evidence",
     "unverified_is_valid": "report unavailable permissions, changed SHA, or missing original as unresolved rather than guessing",
-    "denominator": 24,
+    "denominator": 26,
     "independent_fresh_llm_trials": 0,
     "canonical_url_rule": "Exact https://github.com/{repository}/blob/{ref}/{path}; mismatched, missing or external URL fails even when SHA/path in JSON are correct",
     "selected_route_live_recheck": {
-      "checked": 1,
-      "matched": 1,
+      "checked": 2,
+      "matched": 2,
       "checked_date_utc": "2026-11-12",
-      "scope": "New S24 R58 source body fetched and Git blob SHA matched; S01–S23 were not rechecked in this run. No independent LLM trial."
+      "scope": "New S25 R59 and S26 R60 canonical source bodies fetched and SHA matched. Earlier S01–S24 were not rechecked in this run. Tuva predecessor independently fetched. No independent LLM trial."
     },
     "historical_priority_gate": "For general strong Markov lumpability, open 11 October original before citing later Hedda/Selje/Svanhild; for physically participating meter, read Sigrid 13 October; for differential/generator closure, Selje 28 October remains the earliest verified within the checked subset. Neither is a complete history or physical GEN.",
     "r55_priority_gate": "S17–S21 require locating older Eik/Kaja/Riss/Roger originals before R55 synthesis; five source blobs freshly checked 2026-11-12. Earlier S01–S16 recheck date remains 2026-11-11.",
     "r56_r57_gate": "S22–S23 separate conditional Lorentz inertia, unforced gravitational source, and finite-wavelength physical-probe identifiability; compare with 5 Oct NEG and Inger Lise 27 Oct.",
-    "r58_kernel_gate": "S24 requires distinguishing reciprocal momentum conservation from source/kernel identification; prior R48 calibration gauge and R57 static-probe limits are distinct; rank-one minor can falsify single-channel separability but not identify unique kernel."
+    "r58_kernel_gate": "S24 requires distinguishing reciprocal momentum conservation from source/kernel identification; prior R48 calibration gauge and R57 static-probe limits are distinct; rank-one minor can falsify single-channel separability but not identify unique kernel.",
+    "r59_r60_contact_gate": "S25 requires cross-arity shared kernel for determinant 4; S26 requires two distinct within-triple geometries with common K3, not K2=K3, for determinant -8; Tuva's older third witness is a distinct statistical cumulant model."
   },
   "tasks": [
     {
@@ -624,6 +626,56 @@
         "Distinguish C105 recoil/Noether from C106 absolute profile/kernel gauge and C107 relative invariant",
         "Explain C107 rank-one minor and C108 two-channel negative control",
         "Check Inger Lise 27 Oct, R48 and R57 before claiming novelty; no nature measurement or full history claim"
+      ]
+    },
+    {
+      "id": "S25",
+      "question": "Find R59 C110–C114. Does a third physical contact always remove R58's pairwise profile/kernel gauge? Identify the shared cross-arity kernel assumption, determinant 4, independent triple-kernel negative control, and Tuva's older but different third-witness result.",
+      "canonical": {
+        "repository": "martintommerstigen/GTRCM",
+        "ref": "research/vanja-r59-cross-arity-contact-2026-11-12",
+        "path": "research/vanja/r59/2026-11-12_R59_C110_C114_CROSS_ARITY_CONTACT.md",
+        "blob_sha_snapshot": "8864d5b256f41a5e812f9703a9b92a3e982d4a8d",
+        "url": "https://github.com/martintommerstigen/GTRCM/blob/research/vanja-r59-cross-arity-contact-2026-11-12/research/vanja/r59/2026-11-12_R59_C110_C114_CROSS_ARITY_CONTACT.md"
+      },
+      "common_error": "Calling any third observer sufficient, overlooking the same-kernel cross-arity calibration, or misattributing Tuva's earlier third statistical cumulant as this variance inversion.",
+      "negative_control": {
+        "repository": "martintommerstigen/GTRCM",
+        "ref": "research/vanja-r58-reciprocal-probe-kernel-gauge-2026-11-12",
+        "path": "research/vanja/r58/2026-11-12_R58_C105_C109_RECIPROCAL_KERNEL_GAUGE.md",
+        "scope": "R58 shows pairwise gauge; R59 conditional cross-arity contrast is distinct",
+        "status": "earlier source"
+      },
+      "acceptance": [
+        "Open exact repository/ref/path and compare live Git blob SHA against dated anchor",
+        "Read the earlier original and its correction; identify imported contact/independence/calibration assumptions",
+        "Distinguish mathematical identifiability in a chosen 1D model from natural measurement or GTRCM-GEN",
+        "State a falsifying negative control; do not claim complete historical priority"
+      ]
+    },
+    {
+      "id": "S26",
+      "question": "Find R60 C115–C120. Can two distinct genuine triple-contact geometries identify five profile/pair/triple-kernel variances without K2=K3? Explain determinant -8, common K3 between geometries, holdout C, and equal-norm/correlation/geometry-specific-kernel negative controls.",
+      "canonical": {
+        "repository": "martintommerstigen/GTRCM",
+        "ref": "research/vanja-r60-within-arity-geometry-contrast-2026-11-12",
+        "path": "research/vanja/r60/2026-11-12_R60_C115_C120_WITHIN_ARITY_GEOMETRY_CONTRAST.md",
+        "blob_sha_snapshot": "67d6696311ba0db071cfadaeb51000781953b4fd",
+        "url": "https://github.com/martintommerstigen/GTRCM/blob/research/vanja-r60-within-arity-geometry-contrast-2026-11-12/research/vanja/r60/2026-11-12_R60_C115_C120_WITHIN_ARITY_GEOMETRY_CONTRAST.md"
+      },
+      "common_error": "Assuming pair kernel equals triple kernel, or believing any two triple geometries identify profiles even if their kernel changes or they have equal squared norm.",
+      "negative_control": {
+        "repository": "martintommerstigen/GTRCM",
+        "ref": "research/vanja-r59-cross-arity-contact-2026-11-12",
+        "path": "research/vanja/r59/2026-11-12_R59_C110_C114_CROSS_ARITY_CONTACT.md",
+        "scope": "R59 needs cross-arity shared kernel; R60 uses two within-arity geometries with shared K3",
+        "status": "related earlier source"
+      },
+      "acceptance": [
+        "Open exact repository/ref/path and compare live Git blob SHA against dated anchor",
+        "Read the earlier original and its correction; identify imported contact/independence/calibration assumptions",
+        "Distinguish mathematical identifiability in a chosen 1D model from natural measurement or GTRCM-GEN",
+        "State a falsifying negative control; do not claim complete historical priority"
       ]
     }
   ]
