@@ -17,19 +17,20 @@
     "2026-11-12 414-tip snapshot: 333 GTRCM + 81 Baton; R59/R60 original source anchors added. Historical previous counts are not current; self-branch HEAD moves after inventory write.",
     "2026-11-12 416-tip snapshot: 335 GTRCM + 81 Baton. R61 corrects the interpretation of R60's holdout; R62 adds a conditional same-shot cross-witness positive and a common-latent negative. Both are model results, not natural measurements.",
     "2026-11-12 R63/R64 refresh: 337 GTRCM + 81 Baton = 418 SHA-bearing non-atomic branch tips; 41 selected anchors. R63/R64 are later conditional model work after Kaja's 19 Oct dynamic-observability source. No independent fresh-LLM A/B trials or full branch histories.",
-    "2026-11-12 R65/R66 refresh: 339 GTRCM + 81 Baton = 420 non-atomic SHA-bearing branch tips; 43 selected source anchors; 32 source routes. R65 free recoil is not R64 clamped response; R66 physical sensor backaction does not create durable memory. No independent LLM trials."
+    "2026-11-12 R65/R66 refresh: 339 GTRCM + 81 Baton = 420 non-atomic SHA-bearing branch tips; 43 selected source anchors; 32 source routes. R65 free recoil is not R64 clamped response; R66 physical sensor backaction does not create durable memory. No independent LLM trials.",
+    "2026-11-12 R67 incremental refresh: 340 GTRCM + 81 Baton = 421 re-enumerated names. Only R67 new head SHA and original blob freshly verified; previous 420 head SHAs remain historical snapshots. 44 selected anchors, 33 routes, zero independent fresh-LLM trials or full histories."
   ],
   "repositories": [
     {
       "full_name": "martintommerstigen/GTRCM",
       "visibility": "private",
       "default_branch": "main",
-      "branch_count": 339,
+      "branch_count": 340,
       "api_page_sizes": [
         100,
         100,
         100,
-        39
+        40
       ],
       "duplicate_names": [],
       "all_sha_shapes_valid": true,
@@ -55,7 +56,7 @@
         "notes": 1,
         "reading": 1,
         "reconstruction-2026-10-06": 1,
-        "research": 207,
+        "research": 208,
         "reviews": 1,
         "ronja": 1,
         "selje": 4,
@@ -2715,6 +2716,15 @@
           "url": "https://github.com/martintommerstigen/GTRCM/tree/research/vanja-r66-finite-sensor-2026-11-12"
         },
         {
+          "name": "research/vanja-r67-finite-register-2026-11-12",
+          "head_sha": "7164c4bb58cd8ddbc6b580c36d2a86e49b59a6cd",
+          "family_hint": "research",
+          "date_in_name_hint": "2026-11-12",
+          "commit_date_utc": null,
+          "full_history_read": false,
+          "url": "https://github.com/martintommerstigen/GTRCM/tree/research/vanja-r67-finite-register-2026-11-12"
+        },
+        {
           "name": "research/vev-operativ-perspektiv-2026-11-07",
           "head_sha": "902aaf4022079f17172925c9058f672a0c2bea4c",
           "family_hint": "research",
@@ -3130,18 +3140,14 @@
         }
       ],
       "delta_since_previous_snapshot": {
-        "previous_count": 337,
+        "previous_count": 339,
         "added": [
-          "research/vanja-r65-recoil-passivity-2026-11-12",
-          "research/vanja-r66-finite-sensor-2026-11-12"
+          "research/vanja-r67-finite-register-2026-11-12"
         ],
         "removed": [],
-        "moved_tip_count": 2,
-        "moved_tip_names": [
-          "docs/eik-g2-g4-repo-navigation-2026-11-11",
-          "main"
-        ],
-        "note": "Non-atomic REST pages; documentation branch tip changes when committed; check live ref before interpreting SHA."
+        "moved_tip_count": null,
+        "moved_tip_names": [],
+        "note": "421 branch names re-enumerated (340 GTRCM + 81 Baton). R67 head SHA verified from PR #133; remaining 420 historical head SHAs retained from prior snapshot, NOT rechecked this run. Documentation branch head moves after this write."
       }
     },
     {
@@ -4311,6 +4317,15 @@
       "source_url": "https://github.com/martintommerstigen/GTRCM/blob/research/vanja-r66-finite-sensor-2026-11-12/research/vanja/r66/2026-11-12_R66_C154_C161_FINITE_SENSOR_BACKACTION.md",
       "retrieval": "fetched_via_authorized_connector_2026-11-12",
       "coverage": "Full R66 original read; R65/R64 predecessors read; 18 local exact tests are source-reported, not independently executed. Reversible physical sensor model, no durable record or nature data."
+    },
+    {
+      "repository": "martintommerstigen/GTRCM",
+      "ref": "research/vanja-r67-finite-register-2026-11-12",
+      "path": "research/vanja/r67/2026-11-12_R67_C162_C169_FINITE_REGISTER_READER.md",
+      "blob_sha": "13607506e5c5dc1743c597cb5bdc0046762e1b2b",
+      "source_url": "https://github.com/martintommerstigen/GTRCM/blob/research/vanja-r67-finite-register-2026-11-12/research/vanja/r67/2026-11-12_R67_C162_C169_FINITE_REGISTER_READER.md",
+      "retrieval": "fetched_via_authorized_connector_2026-11-12",
+      "coverage": "R67 complete original and test source read; PR #133 and hosted CI run 43215197235 verified success incl. py_compile and Python tests. Four-body register is not yet integrated with R66 five-body sensor; no natural data or GTRCM-GEN."
     }
   ],
   "navigation_quality_controls": {
@@ -4549,6 +4564,15 @@
       "checked_date_utc": "2026-11-12",
       "method": "32 GitHub fetch_file exact repo/ref/path calls with first two lines and full blob SHA, compared with fixture; R65/R66 full bodies also read.",
       "scope": "All 32 canonical source files fetched via authorized GitHub connector using exact repo/ref/path; each connector-returned blob SHA matched fixture. First two lines were returned for older sources; R65/R66 full originals read. This is identity/existence, not 32 full-body readings, physical validation, complete histories, or independent LLM trials."
+    },
+    "r67_register_2026_11_12": {
+      "canonical_ref": "research/vanja-r67-finite-register-2026-11-12",
+      "canonical_blob_sha": "13607506e5c5dc1743c597cb5bdc0046762e1b2b",
+      "head_commit_sha": "7164c4bb58cd8ddbc6b580c36d2a86e49b59a6cd",
+      "github_actions_run_id": 43215197235,
+      "github_actions_result": "success: compile + python test steps",
+      "interpretation": "Physical reader can load or destroy double-well; H<E_saddle prohibits switching, H>E_saddle does not ensure writing; exact dark mode and numerical recrossing; not a durable irreversible memory or integrated R66 sensor",
+      "limitation": "Only new R67 SHA checked this run; earlier inventory SHA snapshots retained"
     }
   }
 }
