@@ -1,0 +1,33 @@
+name: Gaia cross-scale witness controls
+
+on:
+  push:
+    branches:
+      - research/gaia-scale-contact-synthesis-2026-11-12
+    paths:
+      - 'experiments/gaia/**'
+      - '.github/workflows/gaia-cross-scale-witness.yml'
+  pull_request:
+    paths:
+      - 'experiments/gaia/**'
+      - '.github/workflows/gaia-cross-scale-witness.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  model-controls:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Version
+        run: python3 --version
+      - name: Compile
+        run: python3 -m compileall -q experiments/gaia/
+      - name: Positive and negative controls
+        run: python3 -m unittest -v experiments.gaia.test_cross_scale_contact_witness
+      - name: Display transparent simulation outputs
+        run: python3 experiments/gaia/cross_scale_contact_witness.py
