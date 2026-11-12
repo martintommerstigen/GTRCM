@@ -1,0 +1,28 @@
+name: R71V equal-mean retention and clock-race
+on:
+  push:
+    paths:
+      - 'experiments/vanja/r70v/**'
+      - 'experiments/vanja/r71v/**'
+      - '.github/workflows/vanja-r71v.yml'
+  pull_request:
+    paths:
+      - 'experiments/vanja/r70v/**'
+      - 'experiments/vanja/r71v/**'
+      - '.github/workflows/vanja-r71v.yml'
+permissions:
+  contents: read
+jobs:
+  stdlib:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Compile R70V and R71V
+        run: python -m py_compile experiments/vanja/r70v/metastable_record.py experiments/vanja/r71v/retention_clock_race.py
+      - name: Test R70V (assumed Markov bath)
+        run: python experiments/vanja/r70v/metastable_record.py
+      - name: Test R71V (assumed independent reference clock)
+        run: python experiments/vanja/r71v/retention_clock_race.py
