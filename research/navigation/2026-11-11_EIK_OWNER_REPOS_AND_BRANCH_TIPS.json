@@ -30,12 +30,12 @@
       "full_name": "martintommerstigen/GTRCM",
       "visibility": "private",
       "default_branch": "main",
-      "branch_count": 347,
+      "branch_count": 349,
       "api_page_sizes": [
         100,
         100,
         100,
-        47
+        49
       ],
       "duplicate_names": [],
       "all_sha_shapes_valid": true,
@@ -60,7 +60,7 @@
         "notes": 1,
         "reading": 1,
         "reconstruction-2026-10-06": 1,
-        "research": 215,
+        "research": 217,
         "reviews": 1,
         "ronja": 1,
         "RustWorld": 1,
@@ -2793,6 +2793,24 @@
           "url": "https://github.com/martintommerstigen/GTRCM/tree/research/vanja-r73v-finite-readout-bandwidth-2026-11-12"
         },
         {
+          "name": "research/vanja-r74v-reversible-flag-2026-11-12",
+          "head_sha": "cd0771c034cd4f03bb81824f73327abb341d82fb",
+          "family_hint": "research",
+          "date_in_name_hint": "2026-11-12",
+          "commit_date_utc": null,
+          "full_history_read": false,
+          "url": "https://github.com/martintommerstigen/GTRCM/tree/research/vanja-r74v-reversible-flag-2026-11-12"
+        },
+        {
+          "name": "research/vanja-r75v-internal-clock-event-2026-11-12",
+          "head_sha": "db6d46182eebe93594f7be01985a9c908a2e22a4",
+          "family_hint": "research",
+          "date_in_name_hint": "2026-11-12",
+          "commit_date_utc": null,
+          "full_history_read": false,
+          "url": "https://github.com/martintommerstigen/GTRCM/tree/research/vanja-r75v-internal-clock-event-2026-11-12"
+        },
+        {
           "name": "research/vev-operativ-perspektiv-2026-11-07",
           "head_sha": "902aaf4022079f17172925c9058f672a0c2bea4c",
           "family_hint": "research",
@@ -3208,16 +3226,15 @@
         }
       ],
       "delta_since_previous_snapshot": {
-        "previous_count": 344,
+        "previous_count": 347,
         "added": [
-          "research/gaia-scale-contact-synthesis-2026-11-12",
-          "research/vanja-r72v-coupled-clock-reversal-2026-11-12",
-          "research/vanja-r73v-finite-readout-bandwidth-2026-11-12"
+          "research/vanja-r74v-reversible-flag-2026-11-12",
+          "research/vanja-r75v-internal-clock-event-2026-11-12"
         ],
         "removed": [],
         "moved_tip_count": null,
         "moved_tip_names": [],
-        "note": "Branch names re-enumerated on 12 Nov; only four new branch heads checked via fetch_commit; 425 older head SHAs are historical snapshots, not revalidated."
+        "note": "Fresh branch-name pagination; only the two new research heads were checked. Existing 429 head SHAs retained as dated values, including mutable documentation branches."
       }
     },
     {
@@ -3981,14 +3998,12 @@
         }
       ],
       "delta_since_previous_snapshot": {
-        "previous_count": 81,
-        "added": [
-          "fix/strict-existing-chat-reply-correlation-2026-11-12"
-        ],
+        "previous_count": 82,
+        "added": [],
         "removed": [],
         "moved_tip_count": null,
         "moved_tip_names": [],
-        "note": "Branch names re-enumerated on 12 Nov; only four new branch heads checked via fetch_commit; 425 older head SHAs are historical snapshots, not revalidated."
+        "note": "Fresh branch-name pagination; unchanged branch names. PR #83 branch content moved, and its original source SHA was rechecked; other head SHAs not refreshed."
       }
     },
     {
@@ -4491,10 +4506,37 @@
       "repository": "martintommerstigen/Baton",
       "ref": "fix/strict-existing-chat-reply-correlation-2026-11-12",
       "path": "docs/2026-11-12-existing-chat-reply-correlation.md",
-      "blob_sha": "0eeabc94da36db27985c51018d9e3f0289b7944c",
+      "blob_sha": "f17685cb735d4e670805f9afd3986d5d9091c1e7",
       "source_url": "https://github.com/martintommerstigen/Baton/blob/fix/strict-existing-chat-reply-correlation-2026-11-12/docs/2026-11-12-existing-chat-reply-correlation.md",
       "retrieval": "full_original_fetched_via_authorized_connector_2026-11-12",
-      "coverage": "Strict reply-correlation document and browserless negative test source inspected; no Greg-live receiver proof."
+      "coverage": "Revised original now includes Greg read-only safety audit, PAUSE_UI_WRITES source repair, native extension send-path controls and on-Greg tests; installed Baton release unchanged, no live recipient wake."
+    },
+    {
+      "repository": "martintommerstigen/GTRCM",
+      "ref": "research/vanja-r74v-reversible-flag-2026-11-12",
+      "path": "research/vanja/r74v/2026-11-12_R74V_C217_C225_REVERSIBLE_FLAG_TIME_CONTRAST.md",
+      "blob_sha": "d4bd0bbc40eb42324ada8870e6bf339ad7d934b5",
+      "source_url": "https://github.com/martintommerstigen/GTRCM/blob/research/vanja-r74v-reversible-flag-2026-11-12/research/vanja/r74v/2026-11-12_R74V_C217_C225_REVERSIBLE_FLAG_TIME_CONTRAST.md",
+      "retrieval": "full_original_fetched_via_authorized_connector_2026-11-12",
+      "coverage": "Original source inspected; GitHub CI and source checks do not establish physical theory or deployed existing-chat wake."
+    },
+    {
+      "repository": "martintommerstigen/GTRCM",
+      "ref": "research/vanja-r75v-internal-clock-event-2026-11-12",
+      "path": "research/vanja/r75v/2026-11-12_R75V_C226_C234_INTERNAL_CLOCK_EVENT_READOUT.md",
+      "blob_sha": "47d16442c62f13c102dfcaca33f669f975cecfa5",
+      "source_url": "https://github.com/martintommerstigen/GTRCM/blob/research/vanja-r75v-internal-clock-event-2026-11-12/research/vanja/r75v/2026-11-12_R75V_C226_C234_INTERNAL_CLOCK_EVENT_READOUT.md",
+      "retrieval": "full_original_fetched_via_authorized_connector_2026-11-12",
+      "coverage": "Original source inspected; GitHub CI and source checks do not establish physical theory or deployed existing-chat wake."
+    },
+    {
+      "repository": "martintommerstigen/Baton",
+      "ref": "fix/strict-existing-chat-reply-correlation-2026-11-12",
+      "path": "baton_browser_native_host.py",
+      "blob_sha": "eb6cdbaaed9a4dc415eabcc50a7e0fb390c244f8",
+      "source_url": "https://github.com/martintommerstigen/Baton/blob/fix/strict-existing-chat-reply-correlation-2026-11-12/baton_browser_native_host.py",
+      "retrieval": "full_original_fetched_via_authorized_connector_2026-11-12",
+      "coverage": "Original source inspected; GitHub CI and source checks do not establish physical theory or deployed existing-chat wake."
     }
   ],
   "navigation_quality_controls": {
@@ -4782,14 +4824,14 @@
       "limitations": "No natural measurements, no independent Python test run, no fresh LLM trial, no full histories."
     },
     "latest_2026_11_12_source_return": {
-      "branches": 429,
-      "selected_anchors": 54,
-      "source_routes": 43,
+      "branches": 431,
+      "selected_anchors": 57,
+      "source_routes": 46,
       "new_source_blobs_checked": 4,
-      "new_branch_heads_checked": 4,
-      "old_branch_heads_not_refetched": 425,
+      "new_branch_heads_checked": 2,
+      "old_branch_heads_not_refetched": 429,
       "blind_fresh_llm_trials": 0,
-      "scope": "Non-atomic name pagination, four new original documents, no complete histories or live Greg check"
+      "scope": "Freshly paginated branch names; two new GTRCM branch heads and three new original sources plus revised Baton S43 original SHA; older head SHAs retained. Greg read-only audit and source tests reported by Baton PR #83, no installed fix or verified live wake."
     }
   }
 }
