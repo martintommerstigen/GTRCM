@@ -1,0 +1,24 @@
+name: Vanja R59 cross-arity contact
+on:
+  push:
+    branches:
+      - research/vanja-r59-cross-arity-contact-2026-11-12
+  pull_request:
+    paths:
+      - 'experiments/vanja/r59/**'
+      - 'research/vanja/r59/**'
+      - '.github/workflows/vanja-r59-cross-arity.yml'
+jobs:
+  test-r59:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Compile and run 12 cross-arity controls
+        run: |
+          python3 -m py_compile experiments/vanja/r59/cross_arity_contact.py
+          python3 experiments/vanja/r59/cross_arity_contact.py
