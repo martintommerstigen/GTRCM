@@ -8,7 +8,7 @@
 3. **What is verified?** Record repository, exact ref/commit, path, observed blob SHA, source author, negative controls and evidence class: `reported / implemented-unverified / tested-simulated / tested-live / blocked`. GitHub source/CI does not prove a Greg installation, ChatGPT wake or natural physics.
 4. **What changed since the previous answer?** State the exact new correction or result. If none, do not manufacture another branch-count report.
 
-## Six high-value routes
+## Seven high-value routes
 
 | Question | Open first | Critical limit |
 |---|---|---|
@@ -17,13 +17,14 @@
 | RustWorld/Hugin/525 | [RustWorld README](https://github.com/martintommerstigen/GTRCM/blob/RustWorld/README.md) | Preserved source ≠ installed software |
 | Baton Desktop/Core and existing-chat wake | [Baton AGENTS.md](https://github.com/martintommerstigen/Baton/blob/main/AGENTS.md), [Desktop source](https://github.com/martintommerstigen/Baton/tree/feature/evening-local-terminal-2026-11-10), [wake issue #3](https://github.com/martintommerstigen/Baton/issues/3) | ACK/queued/comment ≠ recipient ChatGPT turn; respect `PAUSE_UI_WRITES` |
 | Does R60's triple-geometry holdout prove independence? | [R60](https://github.com/martintommerstigen/GTRCM/blob/research/vanja-r60-within-arity-geometry-contrast-2026-11-12/research/vanja/r60/2026-11-12_R60_C115_C120_WITHIN_ARITY_GEOMETRY_CONTRAST.md) → [R61](https://github.com/martintommerstigen/GTRCM/blob/research/vanja-r61-relative-covariance-alias-2026-11-12/research/vanja/r61/2026-11-12_R61_C121_C126_RELATIVE_COVARIANCE_ALIAS.md) → [R62](https://github.com/martintommerstigen/GTRCM/blob/research/vanja-r62-crossed-witness-same-shot-2026-11-12/research/vanja/r62/2026-11-12_R62_C127_C133_CROSSED_SAME_SHOT_WITNESS.md) | **No.** R61 shows the holdout holds for correlated profiles; R62 identifies full covariance only with extra same-shot independent references that relative data cannot certify |
-
 | Can a dynamic third body reveal hidden differences, or uniquely identify its mediator? | [Kaja 19 Oct](https://github.com/martintommerstigen/GTRCM/blob/kaja/gtrcm-proof-roadmap-2026-10-19/research/2026-10-19-kaja-dynamic-observability.md) → [R63](https://github.com/martintommerstigen/GTRCM/blob/research/vanja-r63-endogenous-relative-dynamics-2026-11-12/research/vanja/r63/2026-11-12_R63_C134_C139_ENDOGENOUS_GAUGE_DYNAMICS.md) → [R64](https://github.com/martintommerstigen/GTRCM/blob/research/vanja-r64-mediated-contact-memory-2026-11-12/research/vanja/r64/2026-11-12_R64_C140_C146_DYNAMIC_MEDIATED_CONTACT.md) | R63 preserves global translation blind mode; R64's complete cross-response still aliases mediators. Conditional imported mechanics, not nature data. |
+
+| Does the apparatus recoil, and does a physical sensor leave a record? | [R64](https://github.com/martintommerstigen/GTRCM/blob/research/vanja-r64-mediated-contact-memory-2026-11-12/research/vanja/r64/2026-11-12_R64_C140_C146_DYNAMIC_MEDIATED_CONTACT.md) → [R65](https://github.com/martintommerstigen/GTRCM/blob/research/vanja-r65-recoil-passivity-2026-11-12/research/vanja/r65/2026-11-12_R65_C147_C153_FINITE_RECOIL_PASSIVITY.md) → [R66](https://github.com/martintommerstigen/GTRCM/blob/research/vanja-r66-finite-sensor-2026-11-12/research/vanja/r66/2026-11-12_R66_C154_C161_FINITE_SENSOR_BACKACTION.md) | R65's collocated positivity does not apply to noncollocated response. R66's sensor changes the system; reversible displacement is not a durable record. |
 
 ## Check the source, not just the filename
 
-- [Dated full branch-tip inventory](2026-11-11_EIK_OWNER_REPOS_AND_BRANCH_TIPS.json): **337 GTRCM + 81 Baton = 418** observed non-atomic tips; **41** selected source anchors; **zero complete branch histories** certified.
-- [30-case routing fixture](2026-11-11_LLM_ROUTING_QA_FIXTURE.json) and [offline validator](check_routing_fixture.py). Cases **S26→S27→S28** test R60's assumption, R61's counterexample, R62's conditional remedy and its remaining hidden-common-source problem. **S29/S30** check Kaja's precedence, dynamic third-body contact and R64's mediator alias.
+- [Dated full branch-tip inventory](2026-11-11_EIK_OWNER_REPOS_AND_BRANCH_TIPS.json): **339 GTRCM + 81 Baton = 420** observed non-atomic tips; **43** selected source anchors; **zero complete branch histories** certified.
+- [32-case routing fixture](2026-11-11_LLM_ROUTING_QA_FIXTURE.json) and [offline validator](check_routing_fixture.py). Cases **S26→S27→S28** test R60's assumption, R61's counterexample, R62's conditional remedy and its remaining hidden-common-source problem. **S29/S30** check Kaja's precedence and R63/R64's mediator alias; **S31/S32** check finite actuator recoil, physical sensor backaction and why reversible signal is not a durable record.
 - [Blind A/B protocol](2026-11-12_BLIND_AB_PROTOCOL.md): eight frozen prompts; **no independent fresh-LLM trial has been executed**. Do not use the answer fixture as a model's task prompt.
 
 Historical detail remains accessible at the [prior card commit](https://github.com/martintommerstigen/GTRCM/blob/e5436962b6668f4ff8a1d492232ac4f91c594de6/research/navigation/2026-11-11_LLM_ROUTING_CARD.md). Preserve author → exact original → test → correction → current claim. No inherited agent identity, terminal authorization or model-weight learning follows from this document.
