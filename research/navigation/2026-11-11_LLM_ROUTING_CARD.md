@@ -8,6 +8,8 @@
 3. **What is verified?** Record repository, exact ref/commit, path, observed blob SHA, source author, negative controls and evidence class: `reported / implemented-unverified / tested-simulated / tested-live / blocked`. GitHub source/CI does not prove a Greg installation, ChatGPT wake or natural physics.
 4. **What changed since the previous answer?** State the exact new correction or result. If none, do not manufacture another branch-count report.
 
+**Branch/PR lifecycle gate:** Before selecting a source branch, check the [dated cross-repository PR lifecycle index](2026-11-12_EIK_PR_LIFECYCLE_INDEX.json). It maps 216 PRs to branch tips and separates open draft, ready, merged and closed-unmerged status. Do not treat an open research PR as code on `main`; the PR head SHA may differ from the current branch tip. This is a snapshot, not live GitHub state.
+
 ## High-value routes
 
 | Question | Open first | Critical limit |
