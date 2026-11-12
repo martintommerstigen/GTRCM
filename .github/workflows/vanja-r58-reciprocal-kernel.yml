@@ -1,0 +1,24 @@
+name: Vanja R58 reciprocal kernel gauge
+on:
+  push:
+    branches:
+      - research/vanja-r58-reciprocal-probe-kernel-gauge-2026-11-12
+  pull_request:
+    paths:
+      - 'experiments/vanja/r58/**'
+      - 'research/vanja/r58/**'
+      - '.github/workflows/vanja-r58-reciprocal-kernel.yml'
+jobs:
+  test-r58:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Compile and run 10 exact controls
+        run: |
+          python3 -m py_compile experiments/vanja/r58/reciprocal_kernel_gauge.py
+          python3 experiments/vanja/r58/reciprocal_kernel_gauge.py
