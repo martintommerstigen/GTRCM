@@ -68,6 +68,8 @@ Kryssresponsen avhenger bare av k_eff og tau²=mu/K:
 
     chi12(omega)=k_eff/(1-tau²*omega²).
 
+Det finnes faktisk en **kontinuerlig** familie: sett c=k_eff og r=mu/K. For ethvert valgt p>c, velg k1'=p, k2'=c*p/(p-c) og mu'=r*(k1'+k2'). Da forblir hele chi12(omega) identisk. Dette er en analytisk ikke-identifiserbarhetsfamilie, ikke bare et isolert tallpar.
+
 To distinkte parametertripler
 
     A: (k1,k2,mu)=(2,3,1)
