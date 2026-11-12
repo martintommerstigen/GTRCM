@@ -40,6 +40,14 @@ def check(inventory, fixture):
                 errors.append(f"malformed branch head SHA: {name}/{branch.get('name')}")
         branches[name] = set(names)
 
+    # Catch stale summary counts even when every individual source route is valid.
+    snapshot_counts = fixture.get("scope", {}).get("inventory_snapshot_branch_counts", {})
+    for short_name, expected_count in snapshot_counts.items():
+        full_name = f"martintommerstigen/{short_name}"
+        actual_count = len(branches[full_name]) if full_name in branches else None
+        if actual_count != expected_count:
+            errors.append(f"fixture scope branch count stale: {full_name} {expected_count} != {actual_count}")
+
     ids = set()
     checked = 0
     for task in fixture.get("tasks", []):
