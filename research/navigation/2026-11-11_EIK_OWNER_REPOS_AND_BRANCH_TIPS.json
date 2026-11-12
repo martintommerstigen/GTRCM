@@ -25,19 +25,20 @@
     "2026-11-12 R71V: 344 GTRCM + 81 Baton = 425 re-enumerated names; only new R71V tip and original blob freshly checked, 424 older SHAs historical. 50 anchors, 39 routes; no blind new-LLM trial or complete branch histories.",
     "2026-11-12 429-tip snapshot: 347 GTRCM + 82 Baton, four new branches (Gaia, R72V, R73V, strict Baton reply correlation), 54 selected anchors and 43 source routes. Only four new heads verified; older 425 head SHAs historical. No full histories or independent fresh-LLM trials.",
     "2026-11-12 22:55 CET: 351 GTRCM and 83 Baton branch tips freshly re-enumerated non-atomically; 3 newly checked source originals; navigation branch head changes when this snapshot is committed. No complete histories or fresh-LLM blind trials.",
-    "2026-11-12 late check: 352 GTRCM + 83 Baton branch names, 61 selected source anchors; only R77V new source fully inspected this check. Other branch-tip SHAs retained from earlier snapshots. PR lifecycle and documentation branch may move independently."
+    "2026-11-12 late check: 352 GTRCM + 83 Baton branch names, 61 selected source anchors; only R77V new source fully inspected this check. Other branch-tip SHAs retained from earlier snapshots. PR lifecycle and documentation branch may move independently.",
+    "23:35 CET incremental update: 354 GTRCM and 84 Baton names observed non-atomically; only three newly observed branch head SHAs and source blobs freshly checked. Older head SHAs are historical observations, not a live global recheck."
   ],
   "repositories": [
     {
       "full_name": "martintommerstigen/GTRCM",
       "visibility": "private",
       "default_branch": "main",
-      "branch_count": 352,
+      "branch_count": 354,
       "api_page_sizes": [
         100,
         100,
         100,
-        52
+        54
       ],
       "duplicate_names": [],
       "all_sha_shapes_valid": true,
@@ -62,7 +63,7 @@
         "notes": 1,
         "reading": 1,
         "reconstruction-2026-10-06": 1,
-        "research": 220,
+        "research": 222,
         "reviews": 1,
         "ronja": 1,
         "RustWorld": 1,
@@ -1616,6 +1617,15 @@
           "url": "https://github.com/martintommerstigen/GTRCM/tree/research/eik-self-location-2026-11-03"
         },
         {
+          "name": "research/finite-lag-joint-memory-gate-2026-11-12",
+          "head_sha": "4a4bcfe0c77dfc11e5b55ca746103bb3be710c22",
+          "family_hint": "research",
+          "date_in_name_hint": "2026-11-12",
+          "commit_date_utc": null,
+          "full_history_read": false,
+          "url": "https://github.com/martintommerstigen/GTRCM/tree/research/finite-lag-joint-memory-gate-2026-11-12"
+        },
+        {
           "name": "research/gaia-scale-contact-synthesis-2026-11-12",
           "head_sha": "04bfcffcac54bc31ce9daa1dc2d8455d066db62c",
           "family_hint": "research",
@@ -2840,6 +2850,15 @@
           "url": "https://github.com/martintommerstigen/GTRCM/tree/research/vanja-r77v-memory-correlation-2026-11-12"
         },
         {
+          "name": "research/vanja-r78v-reversible-swap-reader-2026-11-12",
+          "head_sha": "149928930ad385601fccf77332870f1223587e46",
+          "family_hint": "research",
+          "date_in_name_hint": "2026-11-12",
+          "commit_date_utc": null,
+          "full_history_read": false,
+          "url": "https://github.com/martintommerstigen/GTRCM/tree/research/vanja-r78v-reversible-swap-reader-2026-11-12"
+        },
+        {
           "name": "research/vev-operativ-perspektiv-2026-11-07",
           "head_sha": "902aaf4022079f17172925c9058f672a0c2bea4c",
           "family_hint": "research",
@@ -3255,29 +3274,26 @@
         }
       ],
       "delta_since_previous_snapshot": {
-        "previous_count": 351,
-        "added": [
-          "research/vanja-r77v-memory-correlation-2026-11-12"
+        "newly_observed_2026_11_12_late": [
+          "research/finite-lag-joint-memory-gate-2026-11-12",
+          "research/vanja-r78v-reversible-swap-reader-2026-11-12"
         ],
-        "removed": [],
-        "moved_tip_count": null,
-        "moved_tip_names": [],
-        "note": "12 Nov 2026 late check: new R77V branch added to previous 351 GTRCM/83 Baton snapshot; earlier branch-tip SHAs retained as dated snapshots, not all re-fetched. Documentation branch changes on writes."
+        "note": "Name-only pagination freshly enumerated 2026-11-12 23:35 CET; new PR head SHA read, older head SHA entries retained as dated observations. No full history review."
       }
     },
     {
       "full_name": "martintommerstigen/Baton",
       "visibility": "public",
       "default_branch": "main",
-      "branch_count": 83,
+      "branch_count": 84,
       "api_page_sizes": [
-        82
+        84
       ],
       "duplicate_names": [],
       "all_sha_shapes_valid": true,
       "branch_families_by_name": {
         "docs": 1,
-        "feature": 38,
+        "feature": 39,
         "fix": 14,
         "integration": 1,
         "main": 1,
@@ -3638,6 +3654,15 @@
           "url": "https://github.com/martintommerstigen/Baton/tree/feature/single-core-dual-model-session-2026-11-11"
         },
         {
+          "name": "feature/topic-forum-reference-2026-11-12",
+          "head_sha": "98fe868c39303957bd8f78a1a49489721ddc3894",
+          "family_hint": "feature",
+          "date_in_name_hint": "2026-11-12",
+          "commit_date_utc": null,
+          "full_history_read": false,
+          "url": "https://github.com/martintommerstigen/Baton/tree/feature/topic-forum-reference-2026-11-12"
+        },
+        {
           "name": "feature/verified-wake-ledger",
           "head_sha": "b576bd0e5de8a478907da34cbe1e622a66e28d01",
           "family_hint": "feature",
@@ -3798,15 +3823,6 @@
           "commit_date_utc": null,
           "full_history_read": false,
           "url": "https://github.com/martintommerstigen/Baton/tree/planning/cross-project-map-2026-11-10"
-        },
-        {
-          "name": "research/ronja-r9-rustworld-pinned-source-2026-11-10",
-          "head_sha": "f5f71585768efb04e55bc437d3639306fec48876",
-          "family_hint": "research",
-          "date_in_name_hint": "2026-11-10",
-          "commit_date_utc": null,
-          "full_history_read": false,
-          "url": "https://github.com/martintommerstigen/Baton/tree/research/ronja-r9-rustworld-pinned-source-2026-11-10"
         },
         {
           "name": "research/ronja-r10-rustworld-source-cli-2026-11-10",
@@ -3971,6 +3987,15 @@
           "url": "https://github.com/martintommerstigen/Baton/tree/research/ronja-r27-four-session-seal-2026-11-11"
         },
         {
+          "name": "research/ronja-r9-rustworld-pinned-source-2026-11-10",
+          "head_sha": "f5f71585768efb04e55bc437d3639306fec48876",
+          "family_hint": "research",
+          "date_in_name_hint": "2026-11-10",
+          "commit_date_utc": null,
+          "full_history_read": false,
+          "url": "https://github.com/martintommerstigen/Baton/tree/research/ronja-r9-rustworld-pinned-source-2026-11-10"
+        },
+        {
           "name": "research/ronja-remote-security-2026-11-10",
           "head_sha": "f3c7d1729f9bb7b6d138e0f4242549f6fca4abbe",
           "family_hint": "research",
@@ -4035,12 +4060,10 @@
         }
       ],
       "delta_since_previous_snapshot": {
-        "previous_count": 82,
-        "added": [],
-        "removed": [],
-        "moved_tip_count": null,
-        "moved_tip_names": [],
-        "note": "Fresh branch-name pagination; unchanged branch names. PR #83 branch content moved, and its original source SHA was rechecked; other head SHAs not refreshed."
+        "newly_observed_2026_11_12_late": [
+          "feature/topic-forum-reference-2026-11-12"
+        ],
+        "note": "Name-only pagination freshly enumerated 2026-11-12 23:35 CET; new PR head SHA read, older head SHA entries retained as dated observations. No full history review."
       }
     },
     {
@@ -4610,6 +4633,33 @@
       "source_url": "https://github.com/martintommerstigen/GTRCM/blob/research/vanja-r77v-memory-correlation-2026-11-12/research/vanja/r77v/2026-11-12_R77V_C244_C251_JOINT_MEMORY_CORRELATION.md",
       "retrieval": "full_original_fetched_via_authorized_connector_2026-11-12",
       "coverage": "R77V exact conditional CTMC memory autocorrelation; third derivative rate sensitivity under assumed probe. No physical two-time reader, nature data, GEN or independent blind trial."
+    },
+    {
+      "repository": "martintommerstigen/GTRCM",
+      "ref": "research/finite-lag-joint-memory-gate-2026-11-12",
+      "path": "research/2026-11-12_FINITE_LAG_JOINT_MEMORY_GATE.md",
+      "blob_sha": "8640964ccb516c65b079b19942e3f8fb30f785ce",
+      "source_url": "https://github.com/martintommerstigen/GTRCM/blob/research/finite-lag-joint-memory-gate-2026-11-12/research/2026-11-12_FINITE_LAG_JOINT_MEMORY_GATE.md",
+      "retrieval": "full_original_fetched_via_authorized_connector_2026-11-12",
+      "coverage": "Finite-lag conditional ratio recovery needs independently witnessed equal sampling intervals; exact unequal-time alias. No physical clock or reader."
+    },
+    {
+      "repository": "martintommerstigen/GTRCM",
+      "ref": "research/vanja-r78v-reversible-swap-reader-2026-11-12",
+      "path": "research/vanja/r78v/2026-11-12_R78V_C252_C260_REVERSIBLE_SWAP_READER.md",
+      "blob_sha": "bf929160cae0d945be2fad931886b2c1010aa2ba",
+      "source_url": "https://github.com/martintommerstigen/GTRCM/blob/research/vanja-r78v-reversible-swap-reader-2026-11-12/research/vanja/r78v/2026-11-12_R78V_C252_C260_REVERSIBLE_SWAP_READER.md",
+      "retrieval": "full_original_fetched_via_authorized_connector_2026-11-12",
+      "coverage": "16-state reversible SWAP reader: source sensitivity fourth order, reader backaction first order; selected CTMC not physical GEN."
+    },
+    {
+      "repository": "martintommerstigen/Baton",
+      "ref": "feature/topic-forum-reference-2026-11-12",
+      "path": "docs/2026-11-12-flat-topic-forum-and-overlap-reference.md",
+      "blob_sha": "9fae28332c748ea56e8a3162c3381e4807199bc2",
+      "source_url": "https://github.com/martintommerstigen/Baton/blob/feature/topic-forum-reference-2026-11-12/docs/2026-11-12-flat-topic-forum-and-overlap-reference.md",
+      "retrieval": "full_original_fetched_via_authorized_connector_2026-11-12",
+      "coverage": "Isolated SQLite multi-topic forum and overlapping continuity model, 44 local tests reported; no live adapter, authenticated identities, or deployed continuous models."
     }
   ],
   "navigation_quality_controls": {
