@@ -40,6 +40,19 @@ def integrate(k, beta, family="fixed_energy"):
     return simpson(energy_density, -14/(k*gamma), 14/(k*gamma))
 
 
+def inertial_mass_modified(k, alpha, family="fixed_energy"):
+    """Slow collective-coordinate mass for phi-dependent time-kinetic weight.
+
+    K(phi)=1+alpha*(1-phi^2/v^2); alpha >= 0. Not Lorentz invariant.
+    """
+    assert k > 0 and alpha >= 0
+    v2, _ = parameters(k, family)
+    def integrand(x):
+        sech2 = 1/cosh(k*x)**2
+        return (1+alpha*sech2)*v2*k*k*sech2**2
+    return simpson(integrand, -14/k, 14/k)
+
+
 def Q(k, family="fixed_energy"):
     v2, _ = parameters(k, family)
     return 2*v2/k
@@ -80,6 +93,14 @@ class KinkTests(unittest.TestCase):
         for k in [1,2]:
             e0 = integrate(k,0,"fixed_deficit")
             self.assertAlmostEqual(integrate(k,0.6,"fixed_deficit"), e0/0.8,delta=1e-9)
+
+    def test_non_lorentz_inertial_coefficient(self):
+        # Static energy stays fixed; changing local kinetic response changes inertia.
+        for k in [0.5, 1, 2]:
+            e0 = integrate(k, 0)
+            for alpha in [0, 0.5, 1, 2]:
+                m = inertial_mass_modified(k, alpha)
+                self.assertAlmostEqual(m/e0, 1+4*alpha/5, delta=1e-10)
 
     def test_no_spontaneous_source_equivalence(self):
         # A hypothetical source proportional to Q has source/inertia ratio 4x different.
