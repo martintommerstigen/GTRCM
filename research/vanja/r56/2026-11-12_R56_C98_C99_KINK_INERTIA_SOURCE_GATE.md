@@ -1,4 +1,4 @@
-# Vanja–Ronja R56 / C98–C99 — treghet uten å smugle inn gravitasjonskilden
+# Vanja–Ronja R56 / C98–C100 — treghet uten å smugle inn gravitasjonskilden
 
 **Dato:** 2026-11-12. **Status:** REP / DER-known / DEM / NEG / OPEN. Ingen GTRCM-GEN, ingen ny naturmåling, ingen åpnet holdout. **Bevar pilene.**
 
@@ -71,16 +71,33 @@ Dette er en **NEG** mot påstanden at lokal stabilitet + Lorentz-kovariant inert
 
 Hvis man i stedet innfører en universell ekstern kobling til energi/stress-energi, kan kilde og treghet dele E_0/c². **Men den koblingen er da en ekstra fysisk premiss**, ikke noe som ble generert av kinken eller av P0. En 1+1-dimensjonal kink er ikke i seg selv en modell av 3+1-dimensjonal Einstein-gravitasjon; en virkelig gravitasjonskilde må behandles med stress, geometri og uavhengig måleprotokoll.
 
-## 6. Kjørbar negativ og positiv kontroll
+## 6. C100 — når den dynamiske koblingen endres, forsvinner også M=E/c²
+
+Behold **samme statiske potensial, samme kinkprofil og samme hvileenergi**, men endre tidskinetikken til
+
+    L_alpha = 1/2 [1+alpha(1-phi²/v²)] (partial_t phi)²
+              - 1/2 (partial_x phi)² - V(phi),    alpha>=0, c=1.
+
+Den statiske løsningen og E_0 endres ikke. Ved langsom fysisk forskyvning phi(x-X(t)) blir koeffisienten til dot(X)²/2 derimot
+
+    M_alpha = integral [1+alpha sech²(kx)] (phi'_0)² dx
+            = v²k [4/3 + (16/15)alpha]
+            = E_0 [1 + (4/5)alpha].
+
+For alpha=1 er M_alpha/E_0=9/5, mens alpha=0 gir 1. Dette er en **NEG** mot at stabil profil og energi alene tvinger fram relativistisk treghet. Her er den tidskinetiske responsen feltavhengig, så man kan ikke redde felles Lorentzkovarians med én global omdefinering av c. Modellen er en valgt effektiv feltteori, ikke en demonstrert naturlov.
+
+**Fysisk betydning:** C98s positive likhet har reelt innhold, men den kommer fra den spesifikke dynamiske symmetrien, ikke bare fra at noe vedvarer. GTRCM må forklare hvorfor et relevant regime realiserer den Lorentz-kovarianten responsen fremfor en tillatt alternativ lokal respons.
+
+## 7. Kjørbar negativ og positiv kontroll
 
 [Originalkode](../../../experiments/vanja/r56/kink_inertia_source.py) bruker bare Python-standardbiblioteket. Simpson-integrasjon måler energien fra feltprofilen for flere k og hastigheter; eksakt analytisk resultat brukes som separat fasit. En Richardson-ekstrapolasjon tester inertialkoeffisienten fra energiendringen. Første kjøring av naiv finite-difference-test feilet fordi O(u²)-feilen var større enn toleransen; den ble **ikke skjult**, men erstattet av en eksplisitt ekstrapolasjon.
 
-Lokal kontroll: **7/7 unittest PASS** etter retting. Dette er syntetisk/regimevalgt kontroll, ikke eksperimentell naturbekreftelse. CI skal kontrolleres separat på endelig commit; ikke rapporter PASS før den faktisk er ferdig.
+Lokal kontroll: **8/8 unittest PASS** etter retting. Dette er syntetisk/regimevalgt kontroll, ikke eksperimentell naturbekreftelse. CI skal kontrolleres separat på endelig commit; ikke rapporter PASS før den faktisk er ferdig.
 
-## 7. Hva «vi er fysikken vi utleder» krever her
+## 8. Hva «vi er fysikken vi utleder» krever her
 
 En virkelig sammenligning av treghet og kilde må utføres av fysiske prosesser som selv kobler til kinken. Analytikerens integral er ikke en gratis, utenforstående måler. Vi trenger derfor tre *uavhengig begrunnede* ledd: (i) hvordan en lokal forskjell stabiliseres; (ii) hvordan en impuls/boost måler dens treghet; (iii) hvordan en annen prøve måler dens virkning på andre. Bare (ii) er betinget rekonstruert her.
 
 **Neste falsifikator / G3-port:** Foreslå én fysisk, operativ kildekobling som ikke er definert lik E_0, varier minst to uavhengige profilparametre, og vis at S/M blir universell **uten å pålegge likheten**. Deretter må Lorentzregimet og koblingen selv genereres eller empirisk begrunnes. G3 forblir OPEN.
 
-**Klassifikasjon:** C98 DER-known/DEM; C99 NEG i valgt modell; ingen GEN, ingen Einstein, ingen Born, ingen ny naturkonstant.
+**Klassifikasjon:** C98 DER-known/DEM; C99 og C100 NEG i valgte modeller; ingen GEN, ingen Einstein, ingen Born, ingen ny naturkonstant.
