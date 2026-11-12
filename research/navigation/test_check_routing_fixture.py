@@ -8,6 +8,25 @@ FIX = {"tasks": [{"id": "S01", "canonical": {"repository": A["repository"], "ref
 
 
 class TestRouting(unittest.TestCase):
+    def test_empty_inventory_and_fixture_fail_closed(self):
+        self.assertEqual(check({}, {"tasks": [], "grading": {"denominator": 0}})["status"], "FAIL")
+
+    def test_duplicate_repository_records(self):
+        inv = copy.deepcopy(INV)
+        inv["repositories"].append(copy.deepcopy(inv["repositories"][0]))
+        self.assertEqual(check(inv, FIX)["status"], "FAIL")
+
+    def test_blank_branch_name(self):
+        inv = copy.deepcopy(INV)
+        inv["repositories"][0]["branches"][0]["name"] = ""
+        self.assertEqual(check(inv, FIX)["status"], "FAIL")
+
+    def test_noncanonical_source_path(self):
+        x = copy.deepcopy(FIX)
+        x["tasks"][0]["canonical"]["path"] = "../README.md"
+        x["tasks"][0]["canonical"]["url"] = "https://github.com/martintommerstigen/GTRCM/blob/main/../README.md"
+        self.assertEqual(check(INV, x)["status"], "FAIL")
+
     def test_positive(self):
         self.assertEqual(check(INV, FIX)["status"], "PASS")
 
