@@ -1,6 +1,8 @@
 # Start here — GTRCM / Baton / RustWorld for a new LLM
 **Snapshot:** 2026-11-11 · **Scope:** GitHub repositories available to the authenticated owner connection · **Tasks:** G2/G4 (navigation and source provenance; no physics claim).
 
+> **Historical long-form orientation (11 November snapshot).** Counts and check results below describe earlier work and are **not current**. For a new LLM, open the [current 90-second routing card](2026-11-11_LLM_ROUTING_CARD.md) and [question-first router](2026-11-12_QUESTION_FIRST_ROUTER.md) first. The latest R68V integration is indexed there; this older guide is retained for provenance.
+
 > This is a navigation overlay, not a replacement for GTRCM premises, not a claim of comprehensive source reading, and not proof of an installed application. A branch tip is an address, not an understood history.
 
 ## The first distinction: two repositories, three project families
