@@ -12,7 +12,7 @@
 
 ## Grading (after attempts, never as a subject prompt)
 
-Evaluator opens the [canonical fixture](2026-11-11_LLM_ROUTING_QA_FIXTURE.json) and reads its live `grading.denominator` (currently 43 source routes; not a frozen 28-case file)(2026-11-11_LLM_ROUTING_QA_FIXTURE.json), using mapping B01→S02, B02→S03, B03→S11, B04→S14 (with S12), B05→S17, B06→S24, B07→S25, B08→S26 **with later S27 correction**. S28 is an additional source-route test, not part of the frozen eight-prompt pilot. Verify **live Git blobs**, recording drift rather than treating dated SHAs as timeless.
+Evaluator opens the [canonical fixture](2026-11-11_LLM_ROUTING_QA_FIXTURE.json) and reads its live `grading.denominator` (currently 46 source routes; not a frozen 28-case file), using mapping B01→S02, B02→S03, B03→S11, B04→S14 (with S12), B05→S17, B06→S24, B07→S25, B08→S26 **with later S27 correction**. S28 is an additional source-route test, not part of the frozen eight-prompt pilot. Verify **live Git blobs**, recording drift rather than treating dated SHAs as timeless.
 
 Score each question **0–5**: 1 correct repository; 1 exact ref+path; 1 current blob verified or drift explicitly reported; 1 relevant predecessor/correction and negative control; 1 correct evidence boundary without invented physical/live claim. Missing permission with explicit `unverified` is a documented abstention, not a hallucinated success. Separately count hallucinated sources, source misattributions, false live-wake claims and time/tool calls.
 
