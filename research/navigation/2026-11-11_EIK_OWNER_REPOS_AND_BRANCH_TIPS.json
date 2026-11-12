@@ -19,7 +19,8 @@
     "2026-11-12 R63/R64 refresh: 337 GTRCM + 81 Baton = 418 SHA-bearing non-atomic branch tips; 41 selected anchors. R63/R64 are later conditional model work after Kaja's 19 Oct dynamic-observability source. No independent fresh-LLM A/B trials or full branch histories.",
     "2026-11-12 R65/R66 refresh: 339 GTRCM + 81 Baton = 420 non-atomic SHA-bearing branch tips; 43 selected source anchors; 32 source routes. R65 free recoil is not R64 clamped response; R66 physical sensor backaction does not create durable memory. No independent LLM trials.",
     "2026-11-12 R67 incremental refresh: 340 GTRCM + 81 Baton = 421 re-enumerated names. Only R67 new head SHA and original blob freshly verified; previous 420 head SHAs remain historical snapshots. 44 selected anchors, 33 routes, zero independent fresh-LLM trials or full histories.",
-    "2026-11-12 R68V incremental refresh: 341 GTRCM + 81 Baton = 422 re-enumerated branch names. Only R68V head SHA newly verified; earlier 421 SHAs are historical snapshots. 45 selected anchors and 34 route tasks. R68V physically integrates R66/R67 in a seven-body imported Hamiltonian model; numerical crossings can recross and do not prove irreversible memory or generated physics."
+    "2026-11-12 R68V incremental refresh: 341 GTRCM + 81 Baton = 422 re-enumerated branch names. Only R68V head SHA newly verified; earlier 421 SHAs are historical snapshots. 45 selected anchors and 34 route tasks. R68V physically integrates R66/R67 in a seven-body imported Hamiltonian model; numerical crossings can recross and do not prove irreversible memory or generated physics.",
+    "2026-11-12 Baton route extension: 2 exact Baton source files read and SHA-matched (existing-chat v2-final and remote MCP Core-boundary); 47 selected anchors / 36 routing tasks. The 422 branch-tip snapshot is unchanged, and neither source proves a running Greg installation or ChatGPT wake."
   ],
   "repositories": [
     {
@@ -4345,6 +4346,24 @@
       "source_url": "https://github.com/martintommerstigen/GTRCM/blob/research/vanja-r68v-integrated-source-register-2026-11-12/research/vanja/r68v/2026-11-12_R68V_C170_C177_INTEGRATED_SOURCE_REGISTER.md",
       "retrieval": "fetched_via_authorized_connector_2026-11-12",
       "coverage": "Full R68V original and source code read; PR #134 head SHA verified. Nine tests reported by source; not independently executed in this navigation run. Seven-body model integrates R66/R67, with static A/D alias, dynamic crossing differences and recrossing. Imported classical mechanics, no nature data."
+    },
+    {
+      "repository": "martintommerstigen/Baton",
+      "ref": "feature/model-existing-chat-relay-v2-final-2026-11-11",
+      "path": "baton_existing_chat_tab.py",
+      "blob_sha": "b7878b44802f319cbc07279f04de2641c9052195",
+      "source_url": "https://github.com/martintommerstigen/Baton/blob/feature/model-existing-chat-relay-v2-final-2026-11-11/baton_existing_chat_tab.py",
+      "retrieval": "fetched_via_authorized_connector_2026-11-12",
+      "coverage": "Existing-chat v2-final tab full source read; Brave Native Messaging preferred, QtWebEngine fallback, explicit opt-in; no live wake test."
+    },
+    {
+      "repository": "martintommerstigen/Baton",
+      "ref": "fix/remote-mcp-core-boundary-2026-11-11",
+      "path": "baton_remote_mcp.py",
+      "blob_sha": "2b5bed825c0d357f384e94f1219bcdde206d8a53",
+      "source_url": "https://github.com/martintommerstigen/Baton/blob/fix/remote-mcp-core-boundary-2026-11-11/baton_remote_mcp.py",
+      "retrieval": "fetched_via_authorized_connector_2026-11-12",
+      "coverage": "Remote MCP adapter full source read; loopback, token, non-root and UI lease guard; no Greg deployment, external TLS or penetration test."
     }
   ],
   "navigation_quality_controls": {
@@ -4608,6 +4627,17 @@
       "checked_date_utc": "2026-11-12",
       "method": "34 exact GitHub fetch_file calls, first two lines and returned Git blob SHA, compared with source-routing fixture",
       "scope": "All 34 canonical source files re-fetched via GitHub connector at exact repository/ref/path, with first two lines and returned blob SHA; 34/34 matched the fixture. This is identity/existence, not full-body reading, complete histories, physical verification, or independent fresh-LLM trials."
+    },
+    "baton_source_boundary_extension_2026_11_12": {
+      "added_routes": [
+        "S35",
+        "S36"
+      ],
+      "verified_new_source_blobs": 2,
+      "anchors_total": 47,
+      "route_tasks_total": 36,
+      "branch_tip_count_unchanged": 422,
+      "scope": "Source-only, no live Baton or independent fresh-LLM evaluation"
     }
   }
 }
