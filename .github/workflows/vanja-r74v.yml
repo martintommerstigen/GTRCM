@@ -1,0 +1,25 @@
+name: Vanja R74V reversible flag
+
+on:
+  push:
+    branches:
+      - research/vanja-r74v-reversible-flag-2026-11-12
+  pull_request:
+    paths:
+      - "experiments/vanja/r74v/**"
+      - "research/vanja/r74v/**"
+      - ".github/workflows/vanja-r74v.yml"
+
+jobs:
+  exact-reversible-flag:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compile and test exact 90-state reversible flag
+        run: |
+          python3 -m py_compile experiments/vanja/r74v/reversible_flag.py
+          python3 experiments/vanja/r74v/reversible_flag.py
