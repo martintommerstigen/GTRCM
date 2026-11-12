@@ -3,6 +3,8 @@
 
 **2026-11-12 delta:** [Question-first router](2026-11-12_QUESTION_FIRST_ROUTER.md) now leads with the user's task and the “already answered?” check. Owner-affiliated inventory refreshed to **327 GTRCM + 81 Baton = 408 non-atomic tips**, adding [Vanja R54 C88–C93](https://github.com/martintommerstigen/GTRCM/blob/research/vanja-r54-physical-bootstrap-crosssource-gates-2026-11-12/research/vanja/r54/2026-11-12_R54_C88_C92_PHYSICAL_BOOTSTRAP_CROSSSOURCE_GATES.md). R54 is a source-grounded synthesis of physical gates, not a new nature experiment; the 407 figure below describes the prior 2026-11-11 snapshot.
 
+**2026-11-12 R55 delta:** 328 GTRCM + 81 Baton = **409** observed branch tips; 32 selected source anchors and **21** routing questions. [R55 source-priority gate](2026-11-12_QUESTION_FIRST_ROUTER.md#r55-c94c97-priority-gate--do-not-rediscover-these-as-new-physics-2026-11-12) routes first to Eik R7 (3 Nov) before Egil R13 (4 Nov), Kaja H1's correction of H0, and distinct Riss/Roger chirality results. Five new original-source routes were checked directly; the earlier 16-case check is historical, not re-run here. No complete branch histories or independent new-LLM trial.
+
 This card is a **routing aid**, not a theory, instruction to deploy software, or evidence of a continuous AI identity. Read the [long guide](2026-11-11_START_HERE_NEW_LLM.md) and [paginated branch inventory](2026-11-11_EIK_OWNER_REPOS_AND_BRANCH_TIPS.json) when the question needs depth.
 
 **Historical correction (C87):** [11 Oct original strong Markov lumpability → Sigrid's participating meter → Kaja's viable probes → Selje's differential/generator closure → R53 correction](2026-11-11_C87_EARLY_CONGRUENCE_ROUTING.md). These are distinct conditional results, not one new physical law.
