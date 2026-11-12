@@ -1,0 +1,25 @@
+name: Vanja R63 endogenous relative dynamics
+on:
+  push:
+    branches:
+      - research/vanja-r63-endogenous-relative-dynamics-2026-11-12
+  pull_request:
+    paths:
+      - 'experiments/vanja/r63/**'
+      - 'research/vanja/r63/**'
+      - '.github/workflows/vanja-r63-relative-dynamics.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  relative-dynamics:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Compile and run thirteen exact controls
+        run: |
+          python -m py_compile experiments/vanja/r63/relative_dynamics_gauge.py
+          python experiments/vanja/r63/relative_dynamics_gauge.py
