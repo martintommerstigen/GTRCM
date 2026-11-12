@@ -20,12 +20,12 @@
       "full_name": "martintommerstigen/GTRCM",
       "visibility": "private",
       "default_branch": "main",
-      "branch_count": 328,
+      "branch_count": 330,
       "api_page_sizes": [
         100,
         100,
         100,
-        28
+        30
       ],
       "duplicate_names": false,
       "all_sha_shapes_valid": true,
@@ -71,7 +71,7 @@
         "research/self": 1,
         "research/som": 2,
         "research/source": 1,
-        "research/vanja": 35,
+        "research/vanja": 38,
         "research/vanja-r53-kaja-hedda-selje-priority-2026-11-11": 1,
         "research/vanja-r54-physical-bootstrap-crosssource-gates-2026-11-12": 1,
         "research/vev": 1,
@@ -243,7 +243,7 @@
         },
         {
           "name": "docs/eik-g2-g4-repo-navigation-2026-11-11",
-          "head_sha": "6e2ea8edf81e8b672c04606892fecd2fdd74fd79",
+          "head_sha": "c414944795e0a021fb963884b0d0d87e8f6ee6af",
           "family_hint": "docs",
           "date_in_name_hint": "2026-11-11",
           "commit_date_utc": null,
@@ -2636,6 +2636,24 @@
           "url": "https://github.com/martintommerstigen/GTRCM/tree/research/vanja-r55-actualization-chirality-clock-gates-2026-11-12"
         },
         {
+          "name": "research/vanja-r56-lorentz-kink-inertia-source-2026-11-12",
+          "head_sha": "5ebe97310cc71ae18d41fed309b48e87ff52528e",
+          "family_hint": "research/vanja",
+          "date_in_name_hint": "2026-11-12",
+          "commit_date_utc": null,
+          "full_history_read": false,
+          "url": "https://github.com/martintommerstigen/GTRCM/tree/research/vanja-r56-lorentz-kink-inertia-source-2026-11-12"
+        },
+        {
+          "name": "research/vanja-r57-spatial-probe-source-2026-11-12",
+          "head_sha": "4d5e8b055efaf0fe5d2311a24c344b3da0f43d24",
+          "family_hint": "research/vanja",
+          "date_in_name_hint": "2026-11-12",
+          "commit_date_utc": null,
+          "full_history_read": false,
+          "url": "https://github.com/martintommerstigen/GTRCM/tree/research/vanja-r57-spatial-probe-source-2026-11-12"
+        },
+        {
           "name": "research/vev-operativ-perspektiv-2026-11-07",
           "head_sha": "902aaf4022079f17172925c9058f672a0c2bea4c",
           "family_hint": "research/vev",
@@ -3052,14 +3070,15 @@
       ],
       "delta_since_previous_snapshot": {
         "new_branches": [
-          "research/vanja-r55-actualization-chirality-clock-gates-2026-11-12"
+          "research/vanja-r56-lorentz-kink-inertia-source-2026-11-12",
+          "research/vanja-r57-spatial-probe-source-2026-11-12"
         ],
         "removed_branches": [],
         "changed_head_sha": [
           {
             "name": "docs/eik-g2-g4-repo-navigation-2026-11-11",
-            "previous_sha": "bc345bfb4955d2e513a2c4a4e0355a815b1a4429",
-            "observed_sha": "6e2ea8edf81e8b672c04606892fecd2fdd74fd79"
+            "previous_sha": "6e2ea8edf81e8b672c04606892fecd2fdd74fd79",
+            "observed_sha": "c414944795e0a021fb963884b0d0d87e8f6ee6af"
           }
         ]
       }
@@ -3091,7 +3110,7 @@
       "branches": [
         {
           "name": "docs/eik-repository-onboarding-2026-11-11",
-          "head_sha": "382230d72802d0877d4c3da288c53891f5931d04",
+          "head_sha": "e96cbf530732e8846011419a8037a78f7da7b9dc",
           "family_hint": "docs",
           "date_in_name_hint": "2026-11-11",
           "commit_date_utc": null,
@@ -3825,8 +3844,8 @@
         "changed_head_sha": [
           {
             "name": "docs/eik-repository-onboarding-2026-11-11",
-            "previous_sha": "8e3beaec86e0f54ab44e87b8c2d5cd71a78d0c84",
-            "observed_sha": "382230d72802d0877d4c3da288c53891f5931d04"
+            "previous_sha": "382230d72802d0877d4c3da288c53891f5931d04",
+            "observed_sha": "e96cbf530732e8846011419a8037a78f7da7b9dc"
           }
         ]
       }
@@ -4137,6 +4156,24 @@
       "source_url": "https://github.com/martintommerstigen/GTRCM/blob/research/vanja-r55-actualization-chirality-clock-gates-2026-11-12/research/vanja/r55/2026-11-12_R55_C94_C97_JA_CLOCK_CHIRALITY_SOURCE_RETURN.md",
       "retrieval": "fetched_via_authorized_connector_2026-11-12",
       "coverage": "Direct source body checked for S21; no complete branch history or independent nature measurement"
+    },
+    {
+      "repository": "martintommerstigen/GTRCM",
+      "ref": "research/vanja-r56-lorentz-kink-inertia-source-2026-11-12",
+      "path": "research/vanja/r56/2026-11-12_R56_C98_C99_KINK_INERTIA_SOURCE_GATE.md",
+      "blob_sha": "041dc8f874a4755f23bd7344a8cc9aafaf9ef40d",
+      "source_url": "https://github.com/martintommerstigen/GTRCM/blob/research/vanja-r56-lorentz-kink-inertia-source-2026-11-12/research/vanja/r56/2026-11-12_R56_C98_C99_KINK_INERTIA_SOURCE_GATE.md",
+      "retrieval": "fetched_via_authorized_connector_2026-11-12",
+      "coverage": "Direct source body read; conditional field-model results only; no full history or nature measurement"
+    },
+    {
+      "repository": "martintommerstigen/GTRCM",
+      "ref": "research/vanja-r57-spatial-probe-source-2026-11-12",
+      "path": "research/vanja/r57/2026-11-12_R57_C101_C104_SPATIAL_PROBE_SOURCE_IDENTIFIABILITY.md",
+      "blob_sha": "b9393a273bbd30c1a4c9911786bb1f584a23cc09",
+      "source_url": "https://github.com/martintommerstigen/GTRCM/blob/research/vanja-r57-spatial-probe-source-2026-11-12/research/vanja/r57/2026-11-12_R57_C101_C104_SPATIAL_PROBE_SOURCE_IDENTIFIABILITY.md",
+      "retrieval": "fetched_via_authorized_connector_2026-11-12",
+      "coverage": "Direct source body read; conditional field-model results only; no full history or nature measurement"
     }
   ],
   "navigation_quality_controls": {
@@ -4265,14 +4302,21 @@
       "scope": "offline inventory/fixture validation only"
     },
     "latest_refresh_2026_11_12": {
-      "branch_tips": 409,
+      "branch_tips": 411,
       "repo_counts": {
-        "GTRCM": 328,
+        "GTRCM": 330,
         "Baton": 81
       },
-      "new_source_anchor": "R55 C94-C97",
-      "new_source_sha": "0500e3e53117c0f6f0f65e36e68fc646cbafe6c6",
-      "newly_rechecked_originals": 5,
+      "new_source_anchors": [
+        "R56",
+        "R57"
+      ],
+      "new_source_shas": [
+        "041dc8f874a4755f23bd7344a8cc9aafaf9ef40d",
+        "b9393a273bbd30c1a4c9911786bb1f584a23cc09"
+      ],
+      "newly_rechecked_originals": 3,
+      "previous_source_route_checks": "21/21 from prior run; two new sources directly fetched in this run",
       "no_complete_branch_histories": true,
       "live_Greg_checked": false,
       "independent_new_LLM_trials": 0
@@ -4295,6 +4339,15 @@
       "drift": 0,
       "checked_date_utc": "2026-11-12",
       "scope": "All 21 selected canonical routes directly fetched and SHA-matched against dated fixture; 32 anchors total; not 409 histories or independent LLM performance."
+    },
+    "r56_r57_source_gate_2026_11_12": {
+      "checked_direct_sources": 3,
+      "ids": [
+        "S22",
+        "S23"
+      ],
+      "finding": "R56 C98 derives M=E/c² only under imported Lorentz field dynamics; C99/C100 reject universal source and symmetry-free inertia. R57 C101–C104 compares two physical probe couplings and shows uniform acceleration does not identify finite-wavelength source response. Inger Lise 27 Oct already had independent dynamic inertia and source counterexample.",
+      "scope": "Selected model sources, not exhaustive historical priority, natural gravitation, or independent LLM trial."
     }
   }
 }
