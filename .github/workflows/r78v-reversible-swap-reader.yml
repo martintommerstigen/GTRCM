@@ -1,0 +1,35 @@
+name: R78V reversible SWAP reader exact controls
+
+on:
+  push:
+    branches:
+      - research/vanja-r78v-reversible-swap-reader-2026-11-12
+    paths:
+      - 'experiments/vanja/r78v/reversible_swap_reader.py'
+      - '.github/workflows/r78v-reversible-swap-reader.yml'
+  pull_request:
+    paths:
+      - 'experiments/vanja/r78v/reversible_swap_reader.py'
+      - '.github/workflows/r78v-reversible-swap-reader.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  exact-reader-backaction:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Compile source and inherited model
+        run: |
+          python3 -m py_compile experiments/vanja/r78v/reversible_swap_reader.py experiments/vanja/r77v/joint_memory_correlation.py experiments/gaia/joint_source_clock_counter_2026_11_12.py
+      - name: Exact finite-rate reader and backaction controls
+        run: python3 -m unittest -v experiments.vanja.r78v.reversible_swap_reader
+      - name: Prior memory correlation regression
+        run: python3 -m unittest -v experiments.vanja.r77v.joint_memory_correlation
+      - name: Prior joint source-clock path-memory regression
+        run: python3 -m unittest -v experiments.gaia.joint_source_clock_counter_2026_11_12
