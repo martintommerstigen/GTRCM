@@ -13,19 +13,20 @@
     "R48 C68 shows an exactly closed detector cycle is not by itself proof of physically correct source-rate ratios under nonlinear contact.",
     "2026-11-11 refreshed branch snapshot: 407 SHA-bearing tips (326 GTRCM + 81 Baton); 26 selected source anchors; zero complete branch histories; branch counts may change after this write.",
     "2026-11-12 source return: 327 GTRCM + 81 Baton = 408 non-atomic tips. One new R54 branch; navigation branch SHAs moved. This inventory commit changes its own branch tip after collection.",
-    "2026-11-12 R55 source return: 328 GTRCM + 81 Baton = 409 non-atomic branch tips. Eik R7 3 Nov is earlier for the narrower quantum actualization question than Egil R13 4 Nov; R55 is a later source-priority correction, not new GEN."
+    "2026-11-12 R55 source return: 328 GTRCM + 81 Baton = 409 non-atomic branch tips. Eik R7 3 Nov is earlier for the narrower quantum actualization question than Egil R13 4 Nov; R55 is a later source-priority correction, not new GEN.",
+    "2026-11-12 414-tip snapshot: 333 GTRCM + 81 Baton; R59/R60 original source anchors added. Historical previous counts are not current; self-branch HEAD moves after inventory write."
   ],
   "repositories": [
     {
       "full_name": "martintommerstigen/GTRCM",
       "visibility": "private",
       "default_branch": "main",
-      "branch_count": 331,
+      "branch_count": 333,
       "api_page_sizes": [
         100,
         100,
         100,
-        31
+        33
       ],
       "duplicate_names": [],
       "all_sha_shapes_valid": true,
@@ -51,7 +52,7 @@
         "notes": 1,
         "reading": 1,
         "reconstruction-2026-10-06": 1,
-        "research": 199,
+        "research": 201,
         "reviews": 1,
         "ronja": 1,
         "selje": 4,
@@ -219,7 +220,7 @@
         },
         {
           "name": "docs/eik-g2-g4-repo-navigation-2026-11-11",
-          "head_sha": "d7f57998326b4e063f024fbd6e9d8b361a1fe876",
+          "head_sha": "6b4d1ca6a77590836060ca43106180bac0e4b094",
           "family_hint": "docs",
           "date_in_name_hint": "2026-11-11",
           "commit_date_utc": null,
@@ -822,7 +823,7 @@
         },
         {
           "name": "main",
-          "head_sha": "e714a59ea490698143503ed387543517d7a18803",
+          "head_sha": "7ff03cdc2736f51be04d14798c21120f5f70bf5c",
           "family_hint": "main",
           "date_in_name_hint": null,
           "commit_date_utc": null,
@@ -2639,6 +2640,24 @@
           "url": "https://github.com/martintommerstigen/GTRCM/tree/research/vanja-r58-reciprocal-probe-kernel-gauge-2026-11-12"
         },
         {
+          "name": "research/vanja-r59-cross-arity-contact-2026-11-12",
+          "head_sha": "de77470b8ebb7109dbc2f3dca5594c6461009f7e",
+          "family_hint": "research",
+          "date_in_name_hint": "2026-11-12",
+          "commit_date_utc": null,
+          "full_history_read": false,
+          "url": "https://github.com/martintommerstigen/GTRCM/tree/research/vanja-r59-cross-arity-contact-2026-11-12"
+        },
+        {
+          "name": "research/vanja-r60-within-arity-geometry-contrast-2026-11-12",
+          "head_sha": "76aea1b49f4525f7f7a4255ed99a432b69798601",
+          "family_hint": "research",
+          "date_in_name_hint": "2026-11-12",
+          "commit_date_utc": null,
+          "full_history_read": false,
+          "url": "https://github.com/martintommerstigen/GTRCM/tree/research/vanja-r60-within-arity-geometry-contrast-2026-11-12"
+        },
+        {
           "name": "research/vev-operativ-perspektiv-2026-11-07",
           "head_sha": "902aaf4022079f17172925c9058f672a0c2bea4c",
           "family_hint": "research",
@@ -3055,14 +3074,20 @@
       ],
       "delta_since_previous_snapshot": {
         "new_branches": [
-          "research/vanja-r58-reciprocal-probe-kernel-gauge-2026-11-12"
+          "research/vanja-r59-cross-arity-contact-2026-11-12",
+          "research/vanja-r60-within-arity-geometry-contrast-2026-11-12"
         ],
         "removed_branches": [],
         "changed_head_sha": [
           {
             "name": "docs/eik-g2-g4-repo-navigation-2026-11-11",
-            "previous_sha": "c414944795e0a021fb963884b0d0d87e8f6ee6af",
-            "observed_sha": "d7f57998326b4e063f024fbd6e9d8b361a1fe876"
+            "previous_sha": "d7f57998326b4e063f024fbd6e9d8b361a1fe876",
+            "observed_sha": "6b4d1ca6a77590836060ca43106180bac0e4b094"
+          },
+          {
+            "name": "main",
+            "previous_sha": "e714a59ea490698143503ed387543517d7a18803",
+            "observed_sha": "7ff03cdc2736f51be04d14798c21120f5f70bf5c"
           }
         ]
       }
@@ -3090,7 +3115,7 @@
       "branches": [
         {
           "name": "docs/eik-repository-onboarding-2026-11-11",
-          "head_sha": "9a72ecd03dea1c3df849485a234a0339810ec9ae",
+          "head_sha": "c4f6294beb6fc9f6aca176ef6df4a578f9134855",
           "family_hint": "docs",
           "date_in_name_hint": "2026-11-11",
           "commit_date_utc": null,
@@ -3567,7 +3592,7 @@
         },
         {
           "name": "main",
-          "head_sha": "9c14934287d30ad8ae36ef52424c937ed3633798",
+          "head_sha": "267e7e6bdb4a848807feb83d1c2375afa3e00c4f",
           "family_hint": "main",
           "date_in_name_hint": null,
           "commit_date_utc": null,
@@ -3824,8 +3849,13 @@
         "changed_head_sha": [
           {
             "name": "docs/eik-repository-onboarding-2026-11-11",
-            "previous_sha": "e96cbf530732e8846011419a8037a78f7da7b9dc",
-            "observed_sha": "9a72ecd03dea1c3df849485a234a0339810ec9ae"
+            "previous_sha": "9a72ecd03dea1c3df849485a234a0339810ec9ae",
+            "observed_sha": "c4f6294beb6fc9f6aca176ef6df4a578f9134855"
+          },
+          {
+            "name": "main",
+            "previous_sha": "9c14934287d30ad8ae36ef52424c937ed3633798",
+            "observed_sha": "267e7e6bdb4a848807feb83d1c2375afa3e00c4f"
           }
         ]
       }
@@ -4163,6 +4193,24 @@
       "source_url": "https://github.com/martintommerstigen/GTRCM/blob/research/vanja-r58-reciprocal-probe-kernel-gauge-2026-11-12/research/vanja/r58/2026-11-12_R58_C105_C109_RECIPROCAL_KERNEL_GAUGE.md",
       "retrieval": "fetched_via_authorized_connector_2026-11-12",
       "coverage": "Original body read; conditional two-body Gaussian convolution/kernel-gauge; no full branch history or nature measurement"
+    },
+    {
+      "repository": "martintommerstigen/GTRCM",
+      "ref": "research/vanja-r59-cross-arity-contact-2026-11-12",
+      "path": "research/vanja/r59/2026-11-12_R59_C110_C114_CROSS_ARITY_CONTACT.md",
+      "blob_sha": "8864d5b256f41a5e812f9703a9b92a3e982d4a8d",
+      "source_url": "https://github.com/martintommerstigen/GTRCM/blob/research/vanja-r59-cross-arity-contact-2026-11-12/research/vanja/r59/2026-11-12_R59_C110_C114_CROSS_ARITY_CONTACT.md",
+      "retrieval": "fetched_via_authorized_connector_2026-11-12",
+      "coverage": "Direct R59 source body read; conditional model only; no complete branch history, physical data or independent LLM trial"
+    },
+    {
+      "repository": "martintommerstigen/GTRCM",
+      "ref": "research/vanja-r60-within-arity-geometry-contrast-2026-11-12",
+      "path": "research/vanja/r60/2026-11-12_R60_C115_C120_WITHIN_ARITY_GEOMETRY_CONTRAST.md",
+      "blob_sha": "67d6696311ba0db071cfadaeb51000781953b4fd",
+      "source_url": "https://github.com/martintommerstigen/GTRCM/blob/research/vanja-r60-within-arity-geometry-contrast-2026-11-12/research/vanja/r60/2026-11-12_R60_C115_C120_WITHIN_ARITY_GEOMETRY_CONTRAST.md",
+      "retrieval": "fetched_via_authorized_connector_2026-11-12",
+      "coverage": "Direct R60 source body read; conditional model only; no complete branch history, physical data or independent LLM trial"
     }
   ],
   "navigation_quality_controls": {
@@ -4291,13 +4339,13 @@
       "scope": "offline inventory/fixture validation only"
     },
     "latest_refresh_2026_11_12": {
-      "branch_tips": 412,
+      "branch_tips": 414,
       "owner_repos": 2,
-      "selected_anchors": 35,
-      "fixture_tasks": 24,
+      "selected_anchors": 37,
+      "fixture_tasks": "26 after separate fixture update",
       "full_histories_read": 0,
       "independent_llm_trials": 0,
-      "scope": "Non-atomic paginated snapshot; navigation branch self-head may change after this commit"
+      "scope": "Paginated GitHub REST SHA-bearing non-atomic snapshot; branch tip on navigation PR changes after this commit."
     },
     "r55_source_priority_gate_2026_11_12": {
       "checked_direct_sources": 5,
@@ -4338,6 +4386,15 @@
       "finding": "Dynamic source+probe recoil and momentum conservation do not identify spatial profile/kernel factorization; relative variance differences and rank-one minors provide conditional tests.",
       "evidence": "source-read, source-reported 10/10 tests and CI success; not independently re-executed; no natural-law GEN",
       "navigation_case": "S24"
+    },
+    "r59_r60_source_gate_2026_11_12": {
+      "checked_direct_sources": 3,
+      "ids": [
+        "S25",
+        "S26"
+      ],
+      "finding": "R59 cross-arity identification requires same kernel across pair/triple contacts; R60 within-triple geometry contrast permits distinct pair/triple kernels but assumes common K3 between geometries; Tuva 22 Oct earlier common third witness is a different cumulant construction.",
+      "scope": "R59/R60/Tuva original source bodies read and blob checked, not 414 histories or physical measurements."
     }
   }
 }
