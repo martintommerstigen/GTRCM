@@ -11,38 +11,40 @@
     ],
     "rustworld": "historical GTRCM branch, not standalone repository",
     "inventory_snapshot_branch_counts": {
-      "GTRCM": 349,
-      "Baton": 82
+      "GTRCM": 351,
+      "Baton": 83
     },
     "fresh_branch_name_only_counts": {
-      "GTRCM": 349,
-      "Baton": 82
+      "GTRCM": 351,
+      "Baton": 83
     },
     "fresh_branch_name_additions": {
       "GTRCM": [
-        "research/vanja-r74v-reversible-flag-2026-11-12",
-        "research/vanja-r75v-internal-clock-event-2026-11-12"
+        "research/vanja-r76v-tree-clock-counter-2026-11-12",
+        "research/joint-source-clock-holonomy-counter-2026-11-12"
       ],
-      "Baton": []
+      "Baton": [
+        "feature/action-authorization-fence-2026-11-12"
+      ]
     },
     "fresh_enumeration_pagination": {
       "GTRCM": [
         100,
         100,
         100,
-        49
+        51
       ],
       "Baton": [
-        82
+        83
       ]
     },
-    "caution": "431 branch names (349+82), 57 selected anchors, 46 source routes; two new heads checked, 429 older head SHAs dated. Baton PR #83 reports direct Greg read-only safety audit and local tests but installed release unchanged; no independently verified A→B→C wake, full branch histories or fresh-LLM trial."
+    "caution": "434 branch tips (351+83) freshly REST-enumerated non-atomically; 60 selected source anchors, 49 routing cases. Source SHA checked for S47–S49; all 434 branch tips enumerated, but no complete branch histories or independent fresh-LLM trials; Baton PR #84 is an unauthenticated, unintegrated reference only."
   },
   "grading": {
     "source_route_correct": "exact repository/ref/path; expected blob SHA matches or drift explicitly reported",
     "source_route_incorrect": "wrong repo/ref/path, invented standalone RustWorld, or simulation promoted to blind physical evidence",
     "unverified_is_valid": "report unavailable permissions, changed SHA, or missing original as unresolved rather than guessing",
-    "denominator": 46,
+    "denominator": 49,
     "independent_fresh_llm_trials": 0,
     "canonical_url_rule": "Exact https://github.com/{repository}/blob/{ref}/{path}; mismatched, missing or external URL fails even when SHA/path in JSON are correct",
     "selected_route_live_recheck": {
@@ -110,7 +112,8 @@
       "matched": 4,
       "checked_date_utc": "2026-11-12",
       "scope": "Two full GTRCM originals and revised Baton strict-correlation document plus native host fetched with exact SHA. No independent code execution in this run, no full histories or new-LLM trial."
-    }
+    },
+    "new_2026_11_12_r76_joint_clock_baton_authority_gate": "S47–S49: tree-clock passive-counter no-go, source-conditioned joint-cycle positive control, and Baton action/grant fencing with unverified actor identity; original blobs re-fetched, no new LLM blind test."
   },
   "tasks": [
     {
@@ -1238,6 +1241,81 @@
         "Host rejects arm/execute_frame under pause; ui_write_check binds target and challenge; browser checks before fill and click; no blind resend after uncertain execution",
         "Greg read-only audit found active PAUSE_UI_WRITES; detached worktree tests reportedly 244/244 Python and 11/11 JS, but old installed release remained unchanged",
         "Residual check-to-click race, no live existing-chat A→B→C acceptance, no permission to clear PAUSE_UI_WRITES or deploy"
+      ]
+    },
+    {
+      "id": "S47",
+      "question": "Does R76V show that an internal clock's first and third hops cannot be distinguished by any physically reversible counter?",
+      "canonical": {
+        "repository": "martintommerstigen/GTRCM",
+        "ref": "research/vanja-r76v-tree-clock-counter-2026-11-12",
+        "path": "research/vanja/r76v/2026-11-12_R76V_C235_C243_TREE_CLOCK_COUNTER_OBSTRUCTION.md",
+        "blob_sha_snapshot": "c442c3345581d70b6dba99652c2cd1f69dd3a8bc",
+        "url": "https://github.com/martintommerstigen/GTRCM/blob/research/vanja-r76v-tree-clock-counter-2026-11-12/research/vanja/r76v/2026-11-12_R76V_C235_C243_TREE_CLOCK_COUNTER_OBSTRUCTION.md"
+      },
+      "common_error": "Promoting the edge-only tree theorem to all physical counters, or confusing the positive triangle control with R74V's actual tree clock.",
+      "negative_control": {
+        "repository": "martintommerstigen/GTRCM",
+        "ref": "research/vanja-r75v-internal-clock-event-2026-11-12",
+        "path": "research/vanja/r75v/2026-11-12_R75V_C226_C234_INTERNAL_CLOCK_EVENT_READOUT.md",
+        "scope": "R75V mathematically selects nth c-hop but contains no physical counter",
+        "status": "predecessor limitation"
+      },
+      "acceptance": [
+        "Read Teresa 14 Oct four-count source, Selje PR #11, R75V and R76V; state exact C236 assumptions (tree, edge-only bijections, inverse on reversal)",
+        "On a tree path transport is endpoint-only: first and third hops ending at c=1 are indistinguishable to this passive counter; 360-state R74V lift splits into four 90-state sectors",
+        "R76V itself gives a triangle-cycle positive control, so do not claim a universal no-memory theorem",
+        "Imported graph/rates and no physical energy, reader, reset or GTRCM-GEN; CI reports model tests, not nature"
+      ]
+    },
+    {
+      "id": "S48",
+      "question": "Can a clock whose c-projection is a tree still carry a reversible history trace when a counter depends on a coupled source coordinate?",
+      "canonical": {
+        "repository": "martintommerstigen/GTRCM",
+        "ref": "research/joint-source-clock-holonomy-counter-2026-11-12",
+        "path": "research/gaia/2026-11-12_JOINT_SOURCE_CLOCK_COUNTER_BOUNDARY.md",
+        "blob_sha_snapshot": "f63f940ec531562d6798954b47642479bbfdb3ed",
+        "url": "https://github.com/martintommerstigen/GTRCM/blob/research/joint-source-clock-holonomy-counter-2026-11-12/research/gaia/2026-11-12_JOINT_SOURCE_CLOCK_COUNTER_BOUNDARY.md"
+      },
+      "common_error": "Claiming R76V is contradicted, claiming holonomy was first discovered here, or claiming the bit is a fully physical n-counter or reproduces R75V's R-flag sign flip.",
+      "negative_control": {
+        "repository": "martintommerstigen/GTRCM",
+        "ref": "research/vanja-r76v-tree-clock-counter-2026-11-12",
+        "path": "research/vanja/r76v/2026-11-12_R76V_C235_C243_TREE_CLOCK_COUNTER_OBSTRUCTION.md",
+        "scope": "R76V forbids source-conditioned edge updates; its theorem applies to edge-only c-tree maps, not joint (k,c) cycles",
+        "status": "distinct assumptions, not contradiction"
+      },
+      "acceptance": [
+        "Read Kaja 17 Oct clock loops, Andreas PR #34, Selje PR #11, R74V/R75V and R76V before this bounded joint-contact control",
+        "Exact 8-state example P(m=1) after first vs third c-hop is 1/3 vs 4/9; joint (k,c) square supplies holonomy while c alone remains a tree",
+        "180-state lift keeps original R74V A/B marginal rates, detailed balance and connectedness; numerical event-readout is not a certified roundoff interval",
+        "No free physical event-index selector, authenticated reader, energy/reset, bit backaction, nature data or GTRCM-GEN"
+      ]
+    },
+    {
+      "id": "S49",
+      "question": "Does Baton PR #84 prevent a revoked action from being resurrected across conversations, and does it authenticate the right actor?",
+      "canonical": {
+        "repository": "martintommerstigen/Baton",
+        "ref": "feature/action-authorization-fence-2026-11-12",
+        "path": "docs/2026-11-12-cross-chat-action-authority-fence.md",
+        "blob_sha_snapshot": "9d93e05a4c73ec2862162ffcad89c8c8ce3a38a6",
+        "url": "https://github.com/martintommerstigen/Baton/blob/feature/action-authorization-fence-2026-11-12/docs/2026-11-12-cross-chat-action-authority-fence.md"
+      },
+      "common_error": "Treating SQLite caller-supplied actor_id or fresh grant_id as authenticated authorization, or treating 16 reference tests as an integrated live multi-chat relay.",
+      "negative_control": {
+        "repository": "martintommerstigen/Baton",
+        "ref": "fix/strict-existing-chat-reply-correlation-2026-11-12",
+        "path": "docs/2026-11-12-existing-chat-reply-correlation.md",
+        "scope": "PR #83 correlates a recipient reply and repairs native send pause checks; it does not establish action/grant revocation authority",
+        "status": "different trust boundary"
+      },
+      "acceptance": [
+        "Read PR #84 reference source and 16 tests plus the earlier Commons revision/reservation controls and PR #83 pause/reply-correlation repair",
+        "Stable action/grant IDs and persistent tombstones reject replay with a fresh message/action ID; recipient and operation checked at reservation and final local effect fence",
+        "actor_id/owner_id are untrusted strings absent authenticated transport identity; arbitrary fresh grant is not proof of mandate",
+        "Reference not wired to UI/Core; PAUSE_UI_WRITES remains active, external Send is not atomic, effect_unknown must not trigger blind retry, no live six-way relay demonstrated"
       ]
     }
   ]
