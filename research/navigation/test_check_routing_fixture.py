@@ -62,6 +62,16 @@ class TestRouting(unittest.TestCase):
         x["repositories"][0]["branch_count"] = 2
         self.assertEqual(check(x, FIX)["status"], "FAIL")
 
+    def test_stale_fixture_summary_branch_count(self):
+        x = copy.deepcopy(FIX)
+        x["scope"] = {"inventory_snapshot_branch_counts": {"GTRCM": 2}}
+        self.assertEqual(check(INV, x)["status"], "FAIL")
+
+    def test_correct_fixture_summary_branch_count(self):
+        x = copy.deepcopy(FIX)
+        x["scope"] = {"inventory_snapshot_branch_counts": {"GTRCM": 1}}
+        self.assertEqual(check(INV, x)["status"], "PASS")
+
     def test_malformed_tip_sha(self):
         x = copy.deepcopy(INV)
         x["repositories"][0]["branches"][0]["head_sha"] = "not-a-sha"
