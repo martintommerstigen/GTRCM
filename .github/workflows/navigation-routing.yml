@@ -22,5 +22,7 @@ jobs:
           python-version: '3.12'
       - name: Check JSON source-routing consistency
         run: python3 research/navigation/check_routing_fixture.py
+      - name: Check newcomer card and router freshness against the dated inventory
+        run: python3 research/navigation/check_navigation_docs.py
       - name: Run negative routing regression tests
-        run: python3 -m unittest discover -s research/navigation -p 'test_check_routing_fixture.py' -v
+        run: python3 -m unittest discover -s research/navigation -p 'test_check_*.py' -v
