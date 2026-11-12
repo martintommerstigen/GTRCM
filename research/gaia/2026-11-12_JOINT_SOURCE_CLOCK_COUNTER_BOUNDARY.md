@@ -62,6 +62,19 @@ For an explicit positive-rate path, fix \`d=w=0\`. Start at \`(k,c)=(0,0)\`. A d
 
 ends at the **same R74V base state after three c-hops** but has \`m=1\`. This is a concrete counterexample to the **overgeneralized** statement “a tree-clock can never be part of a reversible history recorder.” It does **not** contradict the actual R76V theorem, which disallows k-conditioned updates.
 
+## 4b. Additional source-specific readout on the *unchanged* original R74V A/B rates
+
+The first/third hop marginal distinction is not limited to the symmetric eight-state toy. A separately coded sparse next-clock-event absorbing-jump propagation on the **180-state lift** of the original R74V generators gives the following **numerical DEM**:
+
+| Original R74V variant | After c-hop #1: \`P(m=1)\` | After c-hop #2 | After c-hop #3 | #3 − #1 |
+|---|---:|---:|---:|---:|
+| A | 0.34085854510033 | 0.38981241077594 | 0.42806701750117 | +0.08720847240084 |
+| B | 0.42683818305538 | 0.41108659304635 | 0.45286215716767 | +0.02602397411229 |
+
+Code: \`experiments/gaia/joint_r74_clock_marginals_2026_11_12.py\`. It imports the **same exact rational R74V generator** and uses its rate ratios to propagate only until the next internal clock transition, with no externally chosen continuous time threshold. For each step the remaining unabsorbed probability was below \`1e-13\`, and total probability was within \`1e-10\` of one. The convergence bound is on *unabsorbed mass* only; the reported decimals are **not rigorous interval certificates for floating-point roundoff**. The test makes no appeal to physical n-counting, natural data or an independently realized reader.
+
+These two distinct source laws produce different auxiliary memory distributions, but **neither produces a unique decoded clock-event number**. Both signs of the difference (#3 minus #1) are positive here; this auxiliary bit does NOT reproduce R75V's separate R-flag sign inversion. No calibrated natural law is selected.
+
 ## 5. Strict limitations and next falsifier
 
 This construction makes no claim that the universe uses these rates, that the memory bit is free to initialize or reset, that energy accounting is closed, that an observer can select the third event without another clock/counter, or that a single memory reading identifies how many hops occurred. The bit changes on selected transitions but **does not feed back into R74V**, so the observer–system boundary P6 remains only partly represented. \`Q_A/Q_B\` remain chosen REP laws, not GTRCM consequences.
@@ -72,6 +85,6 @@ The meaningful next falsifier is **not another bare cycle or counter**: introduc
 
 \`python3 -m unittest -v experiments.gaia.joint_source_clock_counter_2026_11_12\`
 
-The self-contained eight-state exact controls and the R74V 180-state lifts use only Python's standard library. A separate CI workflow checks compilation and all controls. Preserve full test and CI outcome, rather than claiming success from code presence.
+The self-contained eight-state exact controls and the R74V 180-state lifts use only Python's standard library. The separate numerical next-clock-event readout also uses only Python's standard library. A separate CI workflow checks compilation and all controls. Preserve full test and CI outcome, rather than claiming success from code presence.
 
 **Status: question newly isolated against nearest cited originals, model-level answer if tests pass; not a first discovery of holonomy, not a derived physical law. Bevar pilene.**
