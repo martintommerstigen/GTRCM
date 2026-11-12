@@ -11,7 +11,7 @@ from urllib.parse import unquote, urlsplit
 
 REF = "refs/remotes/origin/RustWorld"
 PREFIX = "/martintommerstigen/GTRCM/blob/RustWorld/"
-ROW = re.compile(r"^\\| [^|]+ \\| \\[source\\]\\(([^)]+)\\) \\| \\x60([0-9a-f]{40})\\x60 \\| [^|]* \\|$")
+ROW = re.compile(r"^\| [^|]+ \| \[source\]\(([^)]+)\) \| \x60([0-9a-f]{40})\x60 \| [^|]* \|$")
 
 
 def check_map(document, resolve, expected_count=12):
@@ -35,7 +35,7 @@ def check_map(document, resolve, expected_count=12):
         path = unquote(parsed.path[len(PREFIX):])
         parts = path.split("/")
         if (not path or any(p in ("", ".", "..") for p in parts)
-                or "\\\\" in path or any(ord(c) < 32 for c in path)):
+                or "\\" in path or any(ord(c) < 32 for c in path)):
             errors.append(f"row {number}: unsafe path")
             continue
         if path in seen:
