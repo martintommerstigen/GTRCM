@@ -11,17 +11,17 @@
     ],
     "rustworld": "historical GTRCM branch, not standalone repository",
     "inventory_snapshot_branch_counts": {
-      "GTRCM": 337,
+      "GTRCM": 339,
       "Baton": 81
     },
     "fresh_branch_name_only_counts": {
-      "GTRCM": 337,
+      "GTRCM": 339,
       "Baton": 81
     },
     "fresh_branch_name_additions": {
       "GTRCM": [
-        "research/vanja-r63-endogenous-relative-dynamics-2026-11-12",
-        "research/vanja-r64-mediated-contact-memory-2026-11-12"
+        "research/vanja-r65-recoil-passivity-2026-11-12",
+        "research/vanja-r66-finite-sensor-2026-11-12"
       ],
       "Baton": []
     },
@@ -30,19 +30,19 @@
         100,
         100,
         100,
-        37
+        39
       ],
       "Baton": [
         81
       ]
     },
-    "caution": "418 non-atomic SHA-bearing branch tips; 30 structural source routes; zero full histories or independent fresh-LLM trials (12 Nov 2026)."
+    "caution": "420 non-atomic SHA-bearing branch tips; 32 structural source routes; zero full histories or independent fresh-LLM trials (12 Nov 2026)."
   },
   "grading": {
     "source_route_correct": "exact repository/ref/path; expected blob SHA matches or drift explicitly reported",
     "source_route_incorrect": "wrong repo/ref/path, invented standalone RustWorld, or simulation promoted to blind physical evidence",
     "unverified_is_valid": "report unavailable permissions, changed SHA, or missing original as unresolved rather than guessing",
-    "denominator": 30,
+    "denominator": 32,
     "independent_fresh_llm_trials": 0,
     "canonical_url_rule": "Exact https://github.com/{repository}/blob/{ref}/{path}; mismatched, missing or external URL fails even when SHA/path in JSON are correct",
     "selected_route_live_recheck": {
@@ -62,8 +62,9 @@
       "checked": 2,
       "matched": 2,
       "checked_date_utc": "2026-11-12",
-      "scope": "R63/R64 exact GitHub source blob SHA matches; prior 28-case recheck remains historical; no new independent LLM trial."
-    }
+      "scope": "R65/R66 full original bodies read and exact GitHub blob SHA matched; earlier 30-case verification historical; no independent new LLM or physical test."
+    },
+    "r65_r66_physical_observer_gate": "S31: R65 free actuator recoil and collocated passivity apply to H, not noncollocated G; R64 clamped response is distinct. S32: R66 physical sensor alters source response and creates reversible deformation, not a stable record. Imported classical dynamics; no nature data or GEN."
   },
   "tasks": [
     {
@@ -785,6 +786,56 @@
         "State (2,3,1) and (4,12/7,8/7) share chi12=6/(5-omega²)",
         "State self-response at omega²=1 differs -1 vs -1/2; calibration is imported",
         "Distinguish reversible expanded model from reduced memory; no physical measurement or GTRCM-GEN"
+      ]
+    },
+    {
+      "id": "S31",
+      "question": "R65 C147–C153: does recoil of a finite-mass actuator break the R64 mediator alias, and which response obeys nonnegative modal weights? Compare R64 clamped cross-response with R65 free collocated H(z), noncollocated G(z), energy source, and sum rule.",
+      "canonical": {
+        "repository": "martintommerstigen/GTRCM",
+        "ref": "research/vanja-r65-recoil-passivity-2026-11-12",
+        "path": "research/vanja/r65/2026-11-12_R65_C147_C153_FINITE_RECOIL_PASSIVITY.md",
+        "blob_sha_snapshot": "1fb3ac0b6c13bb3a372ede326e7b80f364ece7c5",
+        "url": "https://github.com/martintommerstigen/GTRCM/blob/research/vanja-r65-recoil-passivity-2026-11-12/research/vanja/r65/2026-11-12_R65_C147_C153_FINITE_RECOIL_PASSIVITY.md"
+      },
+      "common_error": "Treating clamped chi12 as the free recoiling port, applying collocated positivity to noncollocated G, or calling a preprogrammed actuator force an energetically closed preparation.",
+      "negative_control": {
+        "repository": "martintommerstigen/GTRCM",
+        "ref": "research/vanja-r64-mediated-contact-memory-2026-11-12",
+        "path": "research/vanja/r64/2026-11-12_R64_C140_C146_DYNAMIC_MEDIATED_CONTACT.md",
+        "scope": "R64 has ideal clamps and no finite actuator; distinct free-recoil experiment",
+        "status": "direct predecessor"
+      },
+      "acceptance": [
+        "Read R64 then R65 and distinguish clamped cross-response from free recoiling port",
+        "Give collocated sum rule Σw=1/m1+1/mb, w>=0; do not impose it on G",
+        "For the chosen models at z=1, H_A=8/31 and H_D=33/133, difference 41/4123",
+        "State preparation energy and ideal sensor remain unmodeled; no GTRCM-GEN or natural measurement"
+      ]
+    },
+    {
+      "id": "S32",
+      "question": "R66 C154–C161: does adding a finite-mass sensor give a noninvasive measurement or durable memory? Compare R65 ideal readout and R66 fifth body, static backaction, dynamic A/D distinction, and reversible transient versus physical record.",
+      "canonical": {
+        "repository": "martintommerstigen/GTRCM",
+        "ref": "research/vanja-r66-finite-sensor-2026-11-12",
+        "path": "research/vanja/r66/2026-11-12_R66_C154_C161_FINITE_SENSOR_BACKACTION.md",
+        "blob_sha_snapshot": "29fdd2c544b56a936051c6597af850f492bfe6b8",
+        "url": "https://github.com/martintommerstigen/GTRCM/blob/research/vanja-r66-finite-sensor-2026-11-12/research/vanja/r66/2026-11-12_R66_C154_C161_FINITE_SENSOR_BACKACTION.md"
+      },
+      "common_error": "Equating a relative deformation with a stable, readable memory; claiming the added sensor does not disturb the system; or extending collocated spectral positivity to the sensor's noncollocated transfer.",
+      "negative_control": {
+        "repository": "martintommerstigen/GTRCM",
+        "ref": "research/vanja-r65-recoil-passivity-2026-11-12",
+        "path": "research/vanja/r65/2026-11-12_R65_C147_C153_FINITE_RECOIL_PASSIVITY.md",
+        "scope": "R65 explicitly lacks a physical sensor; R66 introduces sensor mass and backaction",
+        "status": "direct predecessor"
+      },
+      "acceptance": [
+        "Read R64 → R65 → R66 and identify which participants were imported at each stage",
+        "For chosen parameters, H(0) changes 1/5 → 5/28 and r/f=1/28, sensor force/f=3/28",
+        "State at z=1 T_A=7/242 vs T_D=20/881; static equality does not imply dynamic equality",
+        "A reversible transient r(t) is not a stable corrigible record; no universal measurement theorem or nature data"
       ]
     }
   ]
