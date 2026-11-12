@@ -11,17 +11,17 @@
     ],
     "rustworld": "historical GTRCM branch, not standalone repository",
     "inventory_snapshot_branch_counts": {
-      "GTRCM": 333,
+      "GTRCM": 335,
       "Baton": 81
     },
     "fresh_branch_name_only_counts": {
-      "GTRCM": 333,
+      "GTRCM": 335,
       "Baton": 81
     },
     "fresh_branch_name_additions": {
       "GTRCM": [
-        "research/vanja-r59-cross-arity-contact-2026-11-12",
-        "research/vanja-r60-within-arity-geometry-contrast-2026-11-12"
+        "research/vanja-r61-relative-covariance-alias-2026-11-12",
+        "research/vanja-r62-crossed-witness-same-shot-2026-11-12"
       ],
       "Baton": []
     },
@@ -30,19 +30,19 @@
         100,
         100,
         100,
-        33
+        35
       ],
       "Baton": [
         81
       ]
     },
-    "caution": "414 non-atomic SHA-bearing branch tips (333 GTRCM + 81 Baton). R59/R60 and Tuva original bodies read and SHA-matched; earlier route checks are historical. No complete histories, blind independent-LLM A/B trial or Greg-live test."
+    "caution": "416 non-atomic branch tips; 28 structural routes, latest R61/R62 bodies read. No full histories, independent blind LLM trial, nature measurement or Greg-live test."
   },
   "grading": {
     "source_route_correct": "exact repository/ref/path; expected blob SHA matches or drift explicitly reported",
     "source_route_incorrect": "wrong repo/ref/path, invented standalone RustWorld, or simulation promoted to blind physical evidence",
     "unverified_is_valid": "report unavailable permissions, changed SHA, or missing original as unresolved rather than guessing",
-    "denominator": 26,
+    "denominator": 28,
     "independent_fresh_llm_trials": 0,
     "canonical_url_rule": "Exact https://github.com/{repository}/blob/{ref}/{path}; mismatched, missing or external URL fails even when SHA/path in JSON are correct",
     "selected_route_live_recheck": {
@@ -55,7 +55,8 @@
     "r55_priority_gate": "S17–S21 require locating older Eik/Kaja/Riss/Roger originals before R55 synthesis; five source blobs freshly checked 2026-11-12. Earlier S01–S16 recheck date remains 2026-11-11.",
     "r56_r57_gate": "S22–S23 separate conditional Lorentz inertia, unforced gravitational source, and finite-wavelength physical-probe identifiability; compare with 5 Oct NEG and Inger Lise 27 Oct.",
     "r58_kernel_gate": "S24 requires distinguishing reciprocal momentum conservation from source/kernel identification; prior R48 calibration gauge and R57 static-probe limits are distinct; rank-one minor can falsify single-channel separability but not identify unique kernel.",
-    "r59_r60_contact_gate": "S25 requires cross-arity shared kernel for determinant 4; S26 requires two distinct within-triple geometries with common K3, not K2=K3, for determinant -8; Tuva's older third witness is a distinct statistical cumulant model."
+    "r59_r60_contact_gate": "S25 requires cross-arity shared kernel for determinant 4; S26 requires two distinct within-triple geometries with common K3, not K2=K3, for determinant -8; Tuva's older third witness is a distinct statistical cumulant model.",
+    "r61_r62_correction_gate": "S26 must be read with S27: R60 heldout cannot establish independence; S28 gives conditional full-Sigma identification but its reference independence cannot be proved by the same relative observations."
   },
   "tasks": [
     {
@@ -675,7 +676,58 @@
         "Open exact repository/ref/path and compare live Git blob SHA against dated anchor",
         "Read the earlier original and its correction; identify imported contact/independence/calibration assumptions",
         "Distinguish mathematical identifiability in a chosen 1D model from natural measurement or GTRCM-GEN",
-        "State a falsifying negative control; do not claim complete historical priority"
+        "State a falsifying negative control; do not claim complete historical priority",
+        "Read later R61 correction: R60 holdout passes even for correlated Sigma and cannot establish profile independence"
+      ]
+    },
+    {
+      "id": "S27",
+      "question": "Find R61 C121–C126 and explain why R60's held-out triple geometry does NOT test independence. State the exact relative covariance quotient P Sigma P, a positive-definite correlated/diagonal alias, and the four-participant additive contrast that can reject some but not all correlations.",
+      "canonical": {
+        "repository": "martintommerstigen/GTRCM",
+        "ref": "research/vanja-r61-relative-covariance-alias-2026-11-12",
+        "path": "research/vanja/r61/2026-11-12_R61_C121_C126_RELATIVE_COVARIANCE_ALIAS.md",
+        "blob_sha_snapshot": "41b568cd4774480c8c6bb20702df940c8ca7a9b5",
+        "url": "https://github.com/martintommerstigen/GTRCM/blob/research/vanja-r61-relative-covariance-alias-2026-11-12/research/vanja/r61/2026-11-12_R61_C121_C126_RELATIVE_COVARIANCE_ALIAS.md"
+      },
+      "common_error": "Treating R60's holdout T_C-T_B=3(S13-S23) as independent evidence that profiles are uncorrelated. It holds for every symmetric Sigma; passing it cannot establish independence.",
+      "negative_control": {
+        "repository": "martintommerstigen/GTRCM",
+        "ref": "research/vanja-r60-within-arity-geometry-contrast-2026-11-12",
+        "path": "research/vanja/r60/2026-11-12_R60_C115_C120_WITHIN_ARITY_GEOMETRY_CONTRAST.md",
+        "scope": "Earlier conditional inverse with independence assumed; later R61 corrects what its holdout can establish",
+        "status": "prior model corrected by R61"
+      },
+      "acceptance": [
+        "Read R60 then R61 full source bodies and compare observed Git blobs",
+        "Show P Sigma P identifiable but full Sigma underdetermined by all relative linear probes",
+        "State R61's correlated Sigma and diagonal alias and why the holdout passes both",
+        "Distinguish four-point falsifier from proof of independence; no nature data or GTRCM-GEN"
+      ]
+    },
+    {
+      "id": "S28",
+      "question": "Find R62 C127–C133. Under which extra same-shot and independent-reference assumptions does Cov(Z_i-W_A,Z_j-W_B) recover full Sigma? Explain the global hidden H transformation that leaves every relative observation unchanged, and a measurement backaction negative control.",
+      "canonical": {
+        "repository": "martintommerstigen/GTRCM",
+        "ref": "research/vanja-r62-crossed-witness-same-shot-2026-11-12",
+        "path": "research/vanja/r62/2026-11-12_R62_C127_C133_CROSSED_SAME_SHOT_WITNESS.md",
+        "blob_sha_snapshot": "f0d7eca0b8dc97b50e6d7f591c8124cb46d05dd9",
+        "url": "https://github.com/martintommerstigen/GTRCM/blob/research/vanja-r62-crossed-witness-same-shot-2026-11-12/research/vanja/r62/2026-11-12_R62_C127_C133_CROSSED_SAME_SHOT_WITNESS.md"
+      },
+      "common_error": "Calling two named witnesses or a symmetric cross-covariance proof of physically independent references; or assuming independently prepared copies Z and Z' are the same event.",
+      "negative_control": {
+        "repository": "martintommerstigen/GTRCM",
+        "ref": "research/vanja-r61-relative-covariance-alias-2026-11-12",
+        "path": "research/vanja/r61/2026-11-12_R61_C121_C126_RELATIVE_COVARIANCE_ALIAS.md",
+        "scope": "R61 relative-only gauge remains until additional physically justified same-shot independent references are supplied",
+        "status": "predecessor and remaining alias"
+      },
+      "acceptance": [
+        "Read R61 then R62 and verify exact source blobs",
+        "State same-shot and reference/noise independence as imported physical assumptions",
+        "Explain global H transformation leaves A,B identical while changing Sigma and introducing dependence",
+        "Give failed-shot-pairing, shared-reference, or backaction falsifier; no claim of physical verification"
       ]
     }
   ]
