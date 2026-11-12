@@ -16,19 +16,20 @@
     "2026-11-12 R55 source return: 328 GTRCM + 81 Baton = 409 non-atomic branch tips. Eik R7 3 Nov is earlier for the narrower quantum actualization question than Egil R13 4 Nov; R55 is a later source-priority correction, not new GEN.",
     "2026-11-12 414-tip snapshot: 333 GTRCM + 81 Baton; R59/R60 original source anchors added. Historical previous counts are not current; self-branch HEAD moves after inventory write.",
     "2026-11-12 416-tip snapshot: 335 GTRCM + 81 Baton. R61 corrects the interpretation of R60's holdout; R62 adds a conditional same-shot cross-witness positive and a common-latent negative. Both are model results, not natural measurements.",
-    "2026-11-12 R63/R64 refresh: 337 GTRCM + 81 Baton = 418 SHA-bearing non-atomic branch tips; 41 selected anchors. R63/R64 are later conditional model work after Kaja's 19 Oct dynamic-observability source. No independent fresh-LLM A/B trials or full branch histories."
+    "2026-11-12 R63/R64 refresh: 337 GTRCM + 81 Baton = 418 SHA-bearing non-atomic branch tips; 41 selected anchors. R63/R64 are later conditional model work after Kaja's 19 Oct dynamic-observability source. No independent fresh-LLM A/B trials or full branch histories.",
+    "2026-11-12 R65/R66 refresh: 339 GTRCM + 81 Baton = 420 non-atomic SHA-bearing branch tips; 43 selected source anchors; 32 source routes. R65 free recoil is not R64 clamped response; R66 physical sensor backaction does not create durable memory. No independent LLM trials."
   ],
   "repositories": [
     {
       "full_name": "martintommerstigen/GTRCM",
       "visibility": "private",
       "default_branch": "main",
-      "branch_count": 337,
+      "branch_count": 339,
       "api_page_sizes": [
         100,
         100,
         100,
-        37
+        39
       ],
       "duplicate_names": [],
       "all_sha_shapes_valid": true,
@@ -54,7 +55,7 @@
         "notes": 1,
         "reading": 1,
         "reconstruction-2026-10-06": 1,
-        "research": 205,
+        "research": 207,
         "reviews": 1,
         "ronja": 1,
         "selje": 4,
@@ -222,7 +223,7 @@
         },
         {
           "name": "docs/eik-g2-g4-repo-navigation-2026-11-11",
-          "head_sha": "965ecefa8f25fa47ef7ce10d3263560e99c15cd8",
+          "head_sha": "bde0f8c87f056eef6b42e10655611a02eaa67af7",
           "family_hint": "docs",
           "date_in_name_hint": "2026-11-11",
           "commit_date_utc": null,
@@ -825,7 +826,7 @@
         },
         {
           "name": "main",
-          "head_sha": "0418f33320a45d08bcb296d2ef30762a6753e020",
+          "head_sha": "6f3ab291ea4896869a6254e6346e19b7e9e4de5a",
           "family_hint": "main",
           "date_in_name_hint": null,
           "commit_date_utc": null,
@@ -2696,6 +2697,24 @@
           "url": "https://github.com/martintommerstigen/GTRCM/tree/research/vanja-r64-mediated-contact-memory-2026-11-12"
         },
         {
+          "name": "research/vanja-r65-recoil-passivity-2026-11-12",
+          "head_sha": "862b2a36839fa1c9c0e40bf5cc2f676cf31c4288",
+          "family_hint": "research",
+          "date_in_name_hint": "2026-11-12",
+          "commit_date_utc": null,
+          "full_history_read": false,
+          "url": "https://github.com/martintommerstigen/GTRCM/tree/research/vanja-r65-recoil-passivity-2026-11-12"
+        },
+        {
+          "name": "research/vanja-r66-finite-sensor-2026-11-12",
+          "head_sha": "0caf94b0283a5db062350f05effefa554771a8a9",
+          "family_hint": "research",
+          "date_in_name_hint": "2026-11-12",
+          "commit_date_utc": null,
+          "full_history_read": false,
+          "url": "https://github.com/martintommerstigen/GTRCM/tree/research/vanja-r66-finite-sensor-2026-11-12"
+        },
+        {
           "name": "research/vev-operativ-perspektiv-2026-11-07",
           "head_sha": "902aaf4022079f17172925c9058f672a0c2bea4c",
           "family_hint": "research",
@@ -3111,10 +3130,10 @@
         }
       ],
       "delta_since_previous_snapshot": {
-        "previous_count": 335,
+        "previous_count": 337,
         "added": [
-          "research/vanja-r63-endogenous-relative-dynamics-2026-11-12",
-          "research/vanja-r64-mediated-contact-memory-2026-11-12"
+          "research/vanja-r65-recoil-passivity-2026-11-12",
+          "research/vanja-r66-finite-sensor-2026-11-12"
         ],
         "removed": [],
         "moved_tip_count": 2,
@@ -3122,7 +3141,7 @@
           "docs/eik-g2-g4-repo-navigation-2026-11-11",
           "main"
         ],
-        "note": "Non-atomic REST branch pages; documentation branch tip changes when this file is committed."
+        "note": "Non-atomic REST pages; documentation branch tip changes when committed; check live ref before interpreting SHA."
       }
     },
     {
@@ -3148,7 +3167,7 @@
       "branches": [
         {
           "name": "docs/eik-repository-onboarding-2026-11-11",
-          "head_sha": "90b51cf875f4217ab0af787bb0266bf0982ae454",
+          "head_sha": "179880ba55a6e002c73cd15162217e486df0f671",
           "family_hint": "docs",
           "date_in_name_hint": "2026-11-11",
           "commit_date_utc": null,
@@ -3880,12 +3899,11 @@
         "previous_count": 81,
         "added": [],
         "removed": [],
-        "moved_tip_count": 2,
+        "moved_tip_count": 1,
         "moved_tip_names": [
-          "docs/eik-repository-onboarding-2026-11-11",
-          "main"
+          "docs/eik-repository-onboarding-2026-11-11"
         ],
-        "note": "Non-atomic REST branch pages; documentation branch tip changes when this file is committed."
+        "note": "Non-atomic REST pages; documentation branch tip changes when committed; check live ref before interpreting SHA."
       }
     },
     {
@@ -4275,6 +4293,24 @@
       "source_url": "https://github.com/martintommerstigen/GTRCM/blob/research/vanja-r64-mediated-contact-memory-2026-11-12/research/vanja/r64/2026-11-12_R64_C140_C146_DYNAMIC_MEDIATED_CONTACT.md",
       "retrieval": "fetched_via_authorized_connector_2026-11-12",
       "coverage": "R64 full original read; R63 and Kaja predecessors checked; conditional mediator model, not physical data"
+    },
+    {
+      "repository": "martintommerstigen/GTRCM",
+      "ref": "research/vanja-r65-recoil-passivity-2026-11-12",
+      "path": "research/vanja/r65/2026-11-12_R65_C147_C153_FINITE_RECOIL_PASSIVITY.md",
+      "blob_sha": "1fb3ac0b6c13bb3a372ede326e7b80f364ece7c5",
+      "source_url": "https://github.com/martintommerstigen/GTRCM/blob/research/vanja-r65-recoil-passivity-2026-11-12/research/vanja/r65/2026-11-12_R65_C147_C153_FINITE_RECOIL_PASSIVITY.md",
+      "retrieval": "fetched_via_authorized_connector_2026-11-12",
+      "coverage": "Full R65 original read; R64 predecessor read; 20 local exact tests are source-reported, not independently executed. Chosen passive linear model, no nature data."
+    },
+    {
+      "repository": "martintommerstigen/GTRCM",
+      "ref": "research/vanja-r66-finite-sensor-2026-11-12",
+      "path": "research/vanja/r66/2026-11-12_R66_C154_C161_FINITE_SENSOR_BACKACTION.md",
+      "blob_sha": "29fdd2c544b56a936051c6597af850f492bfe6b8",
+      "source_url": "https://github.com/martintommerstigen/GTRCM/blob/research/vanja-r66-finite-sensor-2026-11-12/research/vanja/r66/2026-11-12_R66_C154_C161_FINITE_SENSOR_BACKACTION.md",
+      "retrieval": "fetched_via_authorized_connector_2026-11-12",
+      "coverage": "Full R66 original read; R65/R64 predecessors read; 18 local exact tests are source-reported, not independently executed. Reversible physical sensor model, no durable record or nature data."
     }
   ],
   "navigation_quality_controls": {
@@ -4403,14 +4439,14 @@
       "scope": "offline inventory/fixture validation only"
     },
     "latest_refresh_2026_11_12": {
-      "branch_tips": 418,
+      "branch_tips": 420,
       "owner_repos": 2,
-      "selected_anchors": 41,
-      "fixture_tasks": 30,
+      "selected_anchors": 43,
+      "fixture_tasks": 32,
       "full_histories_read": 0,
       "independent_llm_trials": 0,
-      "scope": "REST SHA-bearing paginated non-atomic snapshot; documentation branch moves on write; existing heads may move concurrently.",
-      "source_recheck": "S29/S30 2/2 GitHub blob SHA matched in current run; earlier S01–S28 verification is historical, not rerun."
+      "scope": "REST SHA-bearing paginated non-atomic snapshot; documentation branch and main heads may move; inventory branch changes after commit.",
+      "source_recheck": "S31/S32 full original bodies read and 2/2 GitHub SHA matched; S01–S30 verification historical, not rerun."
     },
     "r55_source_priority_gate_2026_11_12": {
       "checked_direct_sources": 5,
@@ -4495,6 +4531,16 @@
       ],
       "finding": "R63 adaptive equivariant dynamics preserves global translation blind mode but dynamic third-body contact exposes subsystem mode; R64 mediator elimination yields retarded memory and full cross-response alias, separable self-response can distinguish chosen models.",
       "scope": "Chosen Newtonian models; no natural measurements or GTRCM-generated physics; reported tests not rerun."
+    },
+    "r65_r66_source_gate_2026_11_12": {
+      "new_direct_originals": 2,
+      "blob_sha_matched": 2,
+      "predecessors": [
+        "R64 mediated contact",
+        "R65 finite actuator recoil"
+      ],
+      "finding": "R65 collocated passivity survives free actuator recoil, but does not apply to noncollocated response. R66 finite sensor causes static backaction and dynamic discrimination but no durable record from reversible signal.",
+      "scope": "Imported classical spring-mass model, no natural measurement, no independently executed Python tests, no fresh-LLM A/B trial."
     }
   }
 }
