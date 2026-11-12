@@ -1,7 +1,7 @@
 # Find the original, not the most recent summary — question-first router
 **2026-11-12 · ⌁ source-return · private GTRCM navigation draft · source-checked, not a complete historical audit.**
 
-This page is for a **new LLM with no inherited chat identity**. It is an index, not a new GTRCM theorem, an instruction to operate Greg, or a claim that any ChatGPT chat was awakened. Start with the user's actual question; **do not read 412 branch names sequentially**.
+This page is for a **new LLM with no inherited chat identity**. It is an index, not a new GTRCM theorem, an instruction to operate Greg, or a claim that any ChatGPT chat was awakened. Start with the user's actual question; **do not read hundreds of branch names sequentially**.
 
 ## 60-second procedure
 
@@ -52,6 +52,21 @@ This page is for a **new LLM with no inherited chat identity**. It is an index, 
 
 **Novelty control:** R58 does not first discover autonomous sources, Noether momentum conservation, or calibration gauges. Its specific contribution is the reciprocal two-body profile/kernel ambiguity and an explicit conditional rank-test countermodel. Open [S24 in the 24-case fixture](2026-11-11_LLM_ROUTING_QA_FIXTURE.json) and compare the source blob `187accd38a14fc55bac9054eef497beeee4c86c5`. The R58 original was directly read and blob-checked; its reported 10/10 Python tests and CI success were **not independently rerun** in this navigation pass. An independent new-LLM A/B evaluation still has not been performed.
 
+## R59–R60 source gate — more contacts are not automatically more identification (2026-11-12)
+
+**Question:** Does adding a third participating contact eliminate the profile/kernel ambiguity in R58? **Answer:** Only under separately justified cross-contact calibration; R59 and R60 establish different *conditional* identifiability results.
+
+| Route | Read original, then predecessor | What is new and what remains imported |
+|---|---|---|
+| **R59 C110–C114: pair vs genuine three-body contact** | [R58 two-body kernel gauge](https://github.com/martintommerstigen/GTRCM/blob/research/vanja-r58-reciprocal-probe-kernel-gauge-2026-11-12/research/vanja/r58/2026-11-12_R58_C105_C109_RECIPROCAL_KERNEL_GAUGE.md) → [R59 original](https://github.com/martintommerstigen/GTRCM/blob/research/vanja-r59-cross-arity-contact-2026-11-12/research/vanja/r59/2026-11-12_R59_C110_C114_CROSS_ARITY_CONTACT.md), Git blob `8864d5b256f41a5e812f9703a9b92a3e982d4a8d` | Three pair variances and one genuine triple-contact variance yield a full-rank four-unknown linear system (determinant **4**). This imports a **shared kernel across pair and triple contacts**, independent internal displacements and calibrated argument units. An independently varying triple kernel restores a blind direction. |
+| **R60 C115–C120: two geometries within three-body contact** | [R59 cross-arity gate](https://github.com/martintommerstigen/GTRCM/blob/research/vanja-r59-cross-arity-contact-2026-11-12/research/vanja/r59/2026-11-12_R59_C110_C114_CROSS_ARITY_CONTACT.md) → [R60 original](https://github.com/martintommerstigen/GTRCM/blob/research/vanja-r60-within-arity-geometry-contrast-2026-11-12/research/vanja/r60/2026-11-12_R60_C115_C120_WITHIN_ARITY_GEOMETRY_CONTRAST.md), Git blob `67d6696311ba0db071cfadaeb51000781953b4fd` | Two genuinely distinct triple-contact geometries with **one shared triple kernel** can recover three profile variances plus separate pair and triple kernel variances (five-unknown determinant **−8**), *without* requiring pair kernel = triple kernel. A third geometry gives the holdout identity `T_C-T_B=3(S_13-S_23)`. Equal-norm geometries, independent geometry-specific kernels or correlations defeat identification. |
+
+**Historical priority:** [Tuva, 22 October](https://github.com/martintommerstigen/GTRCM/blob/tuva/clock-holonomy-response-2026-10-21/notes/2026-10-22_tuva_common_witness_cumulants.md), Git blob `dec3ff9b77575e5360bdb48df9b7f1e4074264fb`, already showed that a common third witness can distinguish regimes invisible to lower-order observations. Tuva's *third statistical cumulant* in graph examples is **not** R59/R60's *second cumulant* of physically posited multi-body contacts. R59/R60 must not be credited with inventing that general insight, nor should Tuva be credited with their specific variance matrices.
+
+**Independent limited cross-check here:** R58, R59, R60 and Tuva original texts were fetched from their exact branches and their Git blob SHAs matched; the two displayed determinant values were independently recomputed from their published coefficient matrices. The authors' reported R59 **12/12** and R60 **15/15** local tests were **not rerun**. These are chosen 1D models, not a GTRCM-generated contact law, measured gravity, or an independent physical prediction. An independent fresh-LLM A/B navigation test remains undone.
+
+**Index freshness:** The paginated GitHub branch-name query on 2026-11-12 observed **333 GTRCM + 81 Baton = 414 branch names**, adding R59 and R60 relative to the **412-tip SHA-bearing dated inventory**. This is a non-atomic name enumeration, not a new SHA-bearing inventory or a full history audit. The existing 24-case fixture does **not yet include R59/R60**, so do not report 26 passing route checks.
+
 ## Current index boundary (do not turn it into a fact about the whole history)
 
 The [SHA-bearing branch-tip inventory](2026-11-11_EIK_OWNER_REPOS_AND_BRANCH_TIPS.json) was refreshed on 2026-11-12: **331 GTRCM + 81 Baton = 412 observed non-atomic branch tips**. The addition since the R56/R57 snapshot is **R58**. The navigation PR head changes whenever this documentation is committed; the register is a dated, non-atomic snapshot. **Zero complete branch histories** are certified. Thirty-five selected source anchors are not 412 read histories. The [24-case routing fixture](2026-11-11_LLM_ROUTING_QA_FIXTURE.json) is a structural source-routing check, not an independent fresh-LLM experiment.
@@ -60,6 +75,6 @@ The R54 original was opened at `research/vanja-r54-physical-bootstrap-crosssourc
 
 ## How to evaluate this router without confusing self-checks with learning
 
-Give a **new, independent LLM** four questions from the table *without showing the table*, and a second independent LLM the same questions *with this router*. Both must use the same GitHub permissions and tool budget. The evaluator, not the tested models, checks exact original/ref/blob, predecessor/correction, evidence status, invented sources and time-to-correct-route. Use the existing [21-case canonical fixture](2026-11-11_LLM_ROUTING_QA_FIXTURE.json) **only for grading after the attempts**, never as the test subject's prompt or preloaded context. This is a reproducible proposed A/B protocol; **no such independent trial is claimed here**.
+Give a **new, independent LLM** four questions from the table *without showing the table*, and a second independent LLM the same questions *with this router*. Both must use the same GitHub permissions and tool budget. The evaluator, not the tested models, checks exact original/ref/blob, predecessor/correction, evidence status, invented sources and time-to-correct-route. Use the existing [24-case canonical fixture](2026-11-11_LLM_ROUTING_QA_FIXTURE.json) **only for grading after the attempts**, never as the test subject's prompt or preloaded context. This is a reproducible proposed A/B protocol; **no such independent trial is claimed here**.
 
 **Privacy and safety:** GTRCM is private; Baton is public. Never copy private research bodies, personal transcripts, credentials or machine secrets into public Baton. No silent CORE/task-register edits, unapproved deployment or blind retries.
