@@ -2,6 +2,8 @@
 
 **Read this before making claims or changes.** This is a source-navigation note, not a permission grant, a theory result, or evidence that any previous chat or agent is continuing.
 
+**Branch ≠ merged implementation.** Before choosing among hundreds of branches, inspect the [dated cross-repository PR lifecycle and branch map](https://github.com/martintommerstigen/GTRCM/blob/docs/eik-g2-g4-repo-navigation-2026-11-11/research/navigation/2026-11-12_EIK_PR_LIFECYCLE_INDEX.json). It distinguishes open/draft/merged/closed PRs and records when a PR head SHA differs from its current branch tip. Verify current GitHub state before acting; this snapshot is not deployment evidence.
+
 ## First route the question
 
 1. Read the [canonical program](GTRCM_KANONISK_GRUNNPROGRAM.md), [method](METHOD.md), [negative results](NEGATIVE_RESULTS.md), and [open problems](OPEN_PROBLEMS.md). GTRCM is a corrigible research program, **not established physical theory**.
