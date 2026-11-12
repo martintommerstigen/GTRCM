@@ -24,5 +24,7 @@ jobs:
         run: python3 research/navigation/check_routing_fixture.py
       - name: Check newcomer card and router freshness against the dated inventory
         run: python3 research/navigation/check_navigation_docs.py
+      - name: Validate dated PR lifecycle and branch map
+        run: python3 research/navigation/check_pr_lifecycle_index.py
       - name: Run negative routing regression tests
         run: python3 -m unittest discover -s research/navigation -p 'test_check_*.py' -v
