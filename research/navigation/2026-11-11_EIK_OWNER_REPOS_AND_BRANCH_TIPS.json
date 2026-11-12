@@ -4406,10 +4406,11 @@
       "branch_tips": 418,
       "owner_repos": 2,
       "selected_anchors": 41,
-      "fixture_tasks": "28 before companion fixture update; 30 planned",
+      "fixture_tasks": 30,
       "full_histories_read": 0,
       "independent_llm_trials": 0,
-      "scope": "REST SHA-bearing paginated non-atomic snapshot; documentation branch moves on write; existing heads may move concurrently."
+      "scope": "REST SHA-bearing paginated non-atomic snapshot; documentation branch moves on write; existing heads may move concurrently.",
+      "source_recheck": "S29/S30 2/2 GitHub blob SHA matched in current run; earlier S01–S28 verification is historical, not rerun."
     },
     "r55_source_priority_gate_2026_11_12": {
       "checked_direct_sources": 5,
