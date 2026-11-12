@@ -26,5 +26,9 @@ jobs:
         run: python3 research/navigation/check_navigation_docs.py
       - name: Validate dated PR lifecycle and branch map
         run: python3 research/navigation/check_pr_lifecycle_index.py
+      - name: Fetch preserved RustWorld branch (read-only)
+        run: git fetch --no-tags --depth=1 origin +refs/heads/RustWorld:refs/remotes/origin/RustWorld
+      - name: Verify RustWorld code-map blobs against the fetched ref
+        run: python3 research/navigation/check_rustworld_code_map.py
       - name: Run negative routing regression tests
         run: python3 -m unittest discover -s research/navigation -p 'test_check_*.py' -v
