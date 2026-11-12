@@ -1,0 +1,25 @@
+name: Vanja R65 finite actuator recoil and modal constraint
+on:
+  push:
+    branches:
+      - research/vanja-r65-recoil-passivity-2026-11-12
+  pull_request:
+    paths:
+      - 'experiments/vanja/r65/**'
+      - 'research/vanja/r65/**'
+      - '.github/workflows/vanja-r65-recoil-passivity.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  recoil-contact:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Compile and run twenty exact rational controls
+        run: |
+          python -m py_compile experiments/vanja/r65/recoil_contact.py
+          python experiments/vanja/r65/recoil_contact.py
