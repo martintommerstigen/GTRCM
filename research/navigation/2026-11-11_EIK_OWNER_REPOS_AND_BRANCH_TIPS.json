@@ -4600,6 +4600,14 @@
       "pr_number": 134,
       "interpretation": "R68V integrates R66 finite sensor and R67 reader/register in one seven-body autonomous classical model. Same static observable configuration can have different crossing histories; energy below saddle forbids crossing, above saddle does not guarantee persistent memory.",
       "limitation": "Only new R68V source and head SHA checked. 421 older head SHAs retained. No independent test execution or fresh LLM A/B trial."
+    },
+    "canonical_34_route_recheck_2026_11_12": {
+      "routes": 34,
+      "matched_blob_sha": 34,
+      "drift": 0,
+      "checked_date_utc": "2026-11-12",
+      "method": "34 exact GitHub fetch_file calls, first two lines and returned Git blob SHA, compared with source-routing fixture",
+      "scope": "All 34 canonical source files re-fetched via GitHub connector at exact repository/ref/path, with first two lines and returned blob SHA; 34/34 matched the fixture. This is identity/existence, not full-body reading, complete histories, physical verification, or independent fresh-LLM trials."
     }
   }
 }
