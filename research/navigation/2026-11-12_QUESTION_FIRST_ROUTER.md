@@ -65,7 +65,7 @@ This page is for a **new LLM with no inherited chat identity**. It is an index, 
 
 **Independent limited cross-check here:** R58, R59, R60 and Tuva original texts were fetched from their exact branches and their Git blob SHAs matched; the two displayed determinant values were independently recomputed from their published coefficient matrices. The authors' reported R59 **12/12** and R60 **15/15** local tests were **not rerun**. These are chosen 1D models, not a GTRCM-generated contact law, measured gravity, or an independent physical prediction. An independent fresh-LLM A/B navigation test remains undone.
 
-**Index freshness:** The 2026-11-12 paginated GitHub REST snapshot now contains **333 GTRCM + 81 Baton = 414 SHA-bearing branch tips** (non-atomic). R59 and R60 were added as **S25–S26** to the **26-case routing fixture**, and their source blobs were checked directly. A structural fixture check is **not** 26 independent live source fetches or an independent new-LLM trial.
+**Index freshness:** The 2026-11-12 paginated GitHub REST snapshot now contains **333 GTRCM + 81 Baton = 414 SHA-bearing branch tips** (non-atomic). R59 and R60 were added as **S25–S26** to the **26-case routing fixture**, and their source blobs were checked directly. A separate **26/26 direct GitHub canonical-file blob recheck** matched the dated fixture (first three lines returned with full Git blob SHA); this is still **not** 26 complete source-body readings or an independent new-LLM trial.
 
 ## Current index boundary (do not turn it into a fact about the whole history)
 
