@@ -1,0 +1,19 @@
+name: Vanja R67 finite physical register
+on:
+  push:
+    branches:
+      - research/vanja-r67-finite-register-2026-11-12
+  pull_request:
+    paths:
+      - 'experiments/vanja/r67/**'
+      - '.github/workflows/vanja-r67-finite-register.yml'
+jobs:
+  finite-register:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python3 -m py_compile experiments/vanja/r67/finite_register.py
+      - run: python3 experiments/vanja/r67/finite_register.py
