@@ -52,7 +52,7 @@ def r60_recover(sigma, k2, k3):
     return (v1, v2, v3, s12-v1-v2, ta-v1-v2-4*v3)
 
 
-def tetrads_four(sigma, k2=0):
+def four_point_contrasts(sigma, k2=0):
     s = lambda i, j: pair_width(sigma, i, j, k2)
     return (s(0,1)+s(2,3)-s(0,2)-s(1,3),
             s(0,1)+s(2,3)-s(0,3)-s(1,2))
@@ -116,23 +116,23 @@ class RelativeCovarianceTests(unittest.TestCase):
                 y=math.exp(-0.5*p*p*float(quadratic(self.diag,g)))
                 self.assertEqual(x,y)
 
-    def test_fourth_participant_tetrads_reject_generic_correlation(self):
+    def test_fourth_participant_four_point_contrasts_reject_generic_correlation(self):
         sig4=((F(1),F(1,5),F(0),F(0)),
               (F(1,5),F(2),F(0),F(0)),
               (F(0),F(0),F(3),F(0)),
               (F(0),F(0),F(0),F(4)))
-        self.assertEqual(tetrads_four(sig4,F(5)), (F(-2,5),F(-2,5)))
+        self.assertEqual(four_point_contrasts(sig4,F(5)), (F(-2,5),F(-2,5)))
 
     def test_fourth_participant_independent_control(self):
         sig4=tuple(tuple(F(i+1) if i==j else F(0) for j in range(4)) for i in range(4))
-        self.assertEqual(tetrads_four(sig4,F(5)), (0,0))
+        self.assertEqual(four_point_contrasts(sig4,F(5)), (0,0))
 
     def test_fourth_participant_does_not_detect_every_correlation(self):
         v=(F(1),F(2),F(3),F(4))
         a=(F(1,100),F(1,100),F(1,100),F(1,100))
         sig=invisible_shift(v,a)
         self.assertNotEqual(sig[0][1],0)
-        self.assertEqual(tetrads_four(sig,F(5)), (0,0))
+        self.assertEqual(four_point_contrasts(sig,F(5)), (0,0))
         for x,y,z in itertools.product(range(-2,3),repeat=3):
             g=(x,y,z,-x-y-z)
             self.assertEqual(quadratic(sig,g),sum(v[i]*g[i]**2 for i in range(4)))
