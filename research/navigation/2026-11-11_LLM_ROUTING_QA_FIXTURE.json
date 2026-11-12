@@ -11,21 +11,24 @@
     ],
     "rustworld": "historical GTRCM branch, not standalone repository",
     "inventory_snapshot_branch_counts": {
-      "GTRCM": 352,
-      "Baton": 83
+      "GTRCM": 354,
+      "Baton": 84
     },
     "fresh_branch_name_only_counts": {
-      "GTRCM": 352,
-      "Baton": 83
+      "GTRCM": 354,
+      "Baton": 84
     },
     "fresh_branch_name_additions": {
       "GTRCM": [
         "research/vanja-r76v-tree-clock-counter-2026-11-12",
         "research/joint-source-clock-holonomy-counter-2026-11-12",
-        "research/vanja-r77v-memory-correlation-2026-11-12"
+        "research/vanja-r77v-memory-correlation-2026-11-12",
+        "research/finite-lag-joint-memory-gate-2026-11-12",
+        "research/vanja-r78v-reversible-swap-reader-2026-11-12"
       ],
       "Baton": [
-        "feature/action-authorization-fence-2026-11-12"
+        "feature/action-authorization-fence-2026-11-12",
+        "feature/topic-forum-reference-2026-11-12"
       ]
     },
     "fresh_enumeration_pagination": {
@@ -33,19 +36,19 @@
         100,
         100,
         100,
-        52
+        54
       ],
       "Baton": [
-        83
+        84
       ]
     },
-    "caution": "435 branch names (352 GTRCM + 83 Baton) in a non-atomic dated REST snapshot; 61 selected source anchors and 50 routing cases. R77V exact original and blob SHA checked; other branch-tip SHA values are dated, not all re-fetched. No complete branch histories, independent fresh-LLM trials, physical nature validation or live Baton deployment; PR #84 remains an unauthenticated, unintegrated reference."
+    "caution": "438 non-atomic branch names (354 GTRCM + 84 Baton), 64 selected anchors, 53 source-routing cases. Three new originals freshly fetched with blob SHAs; older branch-tip SHA records remain dated. No complete histories, independent fresh-LLM blind trial, natural physics validation or live Baton multi-chat deployment."
   },
   "grading": {
     "source_route_correct": "exact repository/ref/path; expected blob SHA matches or drift explicitly reported",
     "source_route_incorrect": "wrong repo/ref/path, invented standalone RustWorld, or simulation promoted to blind physical evidence",
     "unverified_is_valid": "report unavailable permissions, changed SHA, or missing original as unresolved rather than guessing",
-    "denominator": 50,
+    "denominator": 53,
     "independent_fresh_llm_trials": 0,
     "canonical_url_rule": "Exact https://github.com/{repository}/blob/{ref}/{path}; mismatched, missing or external URL fails even when SHA/path in JSON are correct",
     "selected_route_live_recheck": {
@@ -115,7 +118,8 @@
       "scope": "Two full GTRCM originals and revised Baton strict-correlation document plus native host fetched with exact SHA. No independent code execution in this run, no full histories or new-LLM trial."
     },
     "new_2026_11_12_r76_joint_clock_baton_authority_gate": "S47–S49: tree-clock passive-counter no-go, source-conditioned joint-cycle positive control, and Baton action/grant fencing with unverified actor identity; original blobs re-fetched, no new LLM blind test.",
-    "new_2026_11_12_r77v_gate": "S50: exact R77V two-time correlation on PR #144's pre-existing eight-state reversible bit. Source-rate sensitivity first at third derivative; physical two-time reader and calibration unbuilt. Hosted CI 43316888607 tests code, not nature."
+    "new_2026_11_12_r77v_gate": "S50: exact R77V two-time correlation on PR #144's pre-existing eight-state reversible bit. Source-rate sensitivity first at third derivative; physical two-time reader and calibration unbuilt. Hosted CI 43316888607 tests code, not nature.",
+    "s51_s53_new_gate": "S51 exact unequal-clock alias prevents inferred ratio without witnessed equal spacing; S52 finite SWAP reader changes source visibility to fourth order with first-order backaction; S53 Baton isolated forum/continuity reference is not live authenticated multi-chat execution."
   },
   "tasks": [
     {
@@ -1343,6 +1347,81 @@
         "Under imported eight-state reversible CTMC with source rate a and clock rate b, C(t)=exp[-(a+b)t](cosh(sqrt(a²+b²)t)+(a/sqrt(a²+b²))sinh(sqrt(a²+b²)t)); C'(0)=-b, C''(0)=2b², C'''(0)=-2ab²-4b³.",
         "The source rate appears at third derivative for this chosen observable; identifying a/b requires assumed continuous-time two-point probing and calibration. Cite hosted CI 43316888607 as code tests only.",
         "No autonomous physical reader, reset, backaction, energy accounting, nature data or GTRCM-GEN. Do not confuse Markov decorrelation with R69V finite Hamiltonian recurrence."
+      ]
+    },
+    {
+      "id": "S51",
+      "question": "Do three stationary correlation values identify the source/clock rate ratio without a physically witnessed equal-interval sampling schedule?",
+      "canonical": {
+        "repository": "martintommerstigen/GTRCM",
+        "ref": "research/finite-lag-joint-memory-gate-2026-11-12",
+        "path": "research/2026-11-12_FINITE_LAG_JOINT_MEMORY_GATE.md",
+        "blob_sha_snapshot": "8640964ccb516c65b079b19942e3f8fb30f785ce",
+        "url": "https://github.com/martintommerstigen/GTRCM/blob/research/finite-lag-joint-memory-gate-2026-11-12/research/2026-11-12_FINITE_LAG_JOINT_MEMORY_GATE.md"
+      },
+      "common_error": "Treating a mathematically assumed equally spaced probe as a witnessed physical clock, or claiming the three-point ratio is identifiable from unlabelled correlations alone.",
+      "negative_control": {
+        "repository": "martintommerstigen/GTRCM",
+        "ref": "research/vanja-r77v-memory-correlation-2026-11-12",
+        "path": "research/vanja/r77v/2026-11-12_R77V_C244_C251_JOINT_MEMORY_CORRELATION.md",
+        "scope": "R77V's continuous-time ideal correlation assumes a calibrated probe; finite-lag work adds an exact unequal-time alias and a conditional equal-lag reconstruction.",
+        "status": "earlier conditional ideal correlation, not a physical clock"
+      },
+      "acceptance": [
+        "Read PR #144 → R77V PR #145 → finite-lag PR #146; compare with R75V and Selje clock-gauge work before novelty claims.",
+        "Three equal-interval correlation samples can conditionally recover a/b in the selected two-exponential model; the same three values admit a'/b'=1 at unequal unobserved times when the equal-lag construction has a/b=2.",
+        "The exact alternative-time alias survives any finite sequence without an independently constrained sampling schedule; a shifted timestamp may be rejected but cannot certify clock equality.",
+        "Five local stdlib tests reported; hosted CI and live physical clock/reader are separate questions. No nature data, autonomous reader or GTRCM-GEN."
+      ]
+    },
+    {
+      "id": "S52",
+      "question": "Does a finite-rate reversible reader preserve the R77V third-order source signature without disturbing the register?",
+      "canonical": {
+        "repository": "martintommerstigen/GTRCM",
+        "ref": "research/vanja-r78v-reversible-swap-reader-2026-11-12",
+        "path": "research/vanja/r78v/2026-11-12_R78V_C252_C260_REVERSIBLE_SWAP_READER.md",
+        "blob_sha_snapshot": "bf929160cae0d945be2fad931886b2c1010aa2ba",
+        "url": "https://github.com/martintommerstigen/GTRCM/blob/research/vanja-r78v-reversible-swap-reader-2026-11-12/research/vanja/r78v/2026-11-12_R78V_C252_C260_REVERSIBLE_SWAP_READER.md"
+      },
+      "common_error": "Equating ideal two-time correlation with a physically coupled reader, or treating modeled detailed balance and a prepared reader as a cost-free autonomous measurement.",
+      "negative_control": {
+        "repository": "martintommerstigen/GTRCM",
+        "ref": "research/vanja-r77v-memory-correlation-2026-11-12",
+        "path": "research/vanja/r77v/2026-11-12_R77V_C244_C251_JOINT_MEMORY_CORRELATION.md",
+        "scope": "R77V's ideal readout source rate enters at third derivative; R78V adds a 16-state reversible SWAP reader with first-order backaction and source sensitivity first at fourth order.",
+        "status": "prior ideal readout must not be promoted to physical reader"
+      },
+      "acceptance": [
+        "Read Selje PR #11, R74V, PR #144, R77V and R78V before claiming novelty.",
+        "R78V preserves the inherited source/clock/register rates, adds a reversible SWAP reader at rate d; D'(0)=d and D''''(0) contains -2 d a b², so the source appears first at fourth order in this chosen observable.",
+        "Reader backaction changes the original register marginal at derivative -d/2; preparation has KL ln2 relative to equilibrium, not a computed thermodynamic work cost.",
+        "Hosted CI run 43320620381 reported successful code tests; no natural data, final physical witness, energy/reset completion or GTRCM-GEN."
+      ]
+    },
+    {
+      "id": "S53",
+      "question": "Does Baton's multi-topic forum and overlapping handoff reference establish live parallel ChatGPT continuity or authenticated per-profile writing?",
+      "canonical": {
+        "repository": "martintommerstigen/Baton",
+        "ref": "feature/topic-forum-reference-2026-11-12",
+        "path": "docs/2026-11-12-flat-topic-forum-and-overlap-reference.md",
+        "blob_sha_snapshot": "9fae28332c748ea56e8a3162c3381e4807199bc2",
+        "url": "https://github.com/martintommerstigen/Baton/blob/feature/topic-forum-reference-2026-11-12/docs/2026-11-12-flat-topic-forum-and-overlap-reference.md"
+      },
+      "common_error": "Treating a SQLite heartbeat, stored reply receipt, topic draft or writer lease as proof of active model generation, authenticated authority, deployed UI fencing, or permission to clear PAUSE_UI_WRITES.",
+      "negative_control": {
+        "repository": "martintommerstigen/Baton",
+        "ref": "feature/action-authorization-fence-2026-11-12",
+        "path": "docs/2026-11-12-cross-chat-action-authority-fence.md",
+        "scope": "PR #84 action-grant revocation is a separate unauthenticated reference; PR #85 adds topic-specific provenance and overlapping writer-turn coordination but not live identity, sending or execution.",
+        "status": "separate source-bound authority and continuity limitations"
+      },
+      "acceptance": [
+        "Read Baton PR #83 reply/pause boundary, PR #84 action authority, then stacked PR #85 forum and continuity reference.",
+        "Three topics and seven independently reload-verified replies are reported in isolated Greg DB; 44 focused tests passed. No native browser sender, installed Core/UI integration or authenticated model run follows.",
+        "A chat URL is a locator, not identity. An observed heartbeat is not model generation; join→offer→accept→release cannot guarantee uninterrupted execution after all trusted runners stop.",
+        "PAUSE_UI_WRITES remains active; final-effect per-profile fencing and authenticated adapters are missing. No blind resend or automatic authority from forum posts."
       ]
     }
   ]
