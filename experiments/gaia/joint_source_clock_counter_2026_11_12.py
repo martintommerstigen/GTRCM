@@ -211,7 +211,8 @@ class JointClockContactTests(unittest.TestCase):
         self.assertEqual(sum(a[1]!=b[1] for a,b in zip(detour,detour[1:])),3)
         self.assertEqual(direct[0],detour[0])
         self.assertEqual(direct[-1],detour[-1])
-        self.assertIn((1,1),q[(0,0)])  # k==0 c hop does not flip memory
+        from experiments.vanja.r74v.reversible_flag import IX
+        self.assertIn((IX[y],0),q[(IX[x],0)])  # c hop at k==0 keeps memory
 
     def test_invalid_probes(self):
         for n in (-1,1.5,True):
