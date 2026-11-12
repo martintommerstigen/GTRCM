@@ -11,53 +11,37 @@
     ],
     "rustworld": "historical GTRCM branch, not standalone repository",
     "inventory_snapshot_branch_counts": {
-      "GTRCM": 326,
+      "GTRCM": 328,
       "Baton": 81
     },
     "fresh_branch_name_only_counts": {
-      "GTRCM": 326,
+      "GTRCM": 328,
       "Baton": 81
     },
     "fresh_branch_name_additions": {
       "GTRCM": [
-        "research/vanja-r53-kaja-hedda-selje-priority-2026-11-11"
+        "research/vanja-r55-actualization-chirality-clock-gates-2026-11-12"
       ],
-      "Baton": [
-        "feature/model-existing-chat-relay-v1-2026-11-11",
-        "feature/model-existing-chat-relay-v1-rebased-2026-11-11",
-        "feature/model-existing-chat-relay-v2-2026-11-11",
-        "feature/model-existing-chat-relay-v2-final-2026-11-11",
-        "feature/model-existing-chat-relay-v2-rebased-2026-11-11",
-        "feature/model-to-existing-chat-send-2026-11-11",
-        "fix/baton-safe-update-greg-2026-11-11",
-        "fix/baton-safe-update-greg-v2-2026-11-11",
-        "fix/existing-chat-auto-core-2026-11-11",
-        "fix/model-bridge-observer-tool-line-2026-11-11",
-        "fix/remote-mcp-core-boundary-2026-11-11",
-        "fix/remote-mcp-core-boundary-rebased-2026-11-11",
-        "fix/shell-executable-modes-2026-11-11"
-      ]
+      "Baton": []
     },
     "fresh_enumeration_pagination": {
       "GTRCM": [
         100,
         100,
         100,
-        26,
-        0
+        28
       ],
       "Baton": [
-        81,
-        0
+        81
       ]
     },
-    "caution": "407 non-atomic SHA-bearing branch tips refreshed via paginated GitHub REST. Zero complete branch histories read. Three new original source bodies fetched (11 Oct, Sigrid 13 Oct, R53); earlier routes rely on prior checks, not fresh re-fetch. Branch tips can change after snapshot."
+    "caution": "409 non-atomic SHA-bearing branch tips, 328 GTRCM + 81 Baton. 5 new R55-priority source routes directly fetched; earlier 16 route checks are historical. No complete branch histories, no independent new-LLM trial, no Greg-live test."
   },
   "grading": {
     "source_route_correct": "exact repository/ref/path; expected blob SHA matches or drift explicitly reported",
     "source_route_incorrect": "wrong repo/ref/path, invented standalone RustWorld, or simulation promoted to blind physical evidence",
     "unverified_is_valid": "report unavailable permissions, changed SHA, or missing original as unresolved rather than guessing",
-    "denominator": 16,
+    "denominator": 21,
     "independent_fresh_llm_trials": 0,
     "canonical_url_rule": "Exact https://github.com/{repository}/blob/{ref}/{path}; mismatched, missing or external URL fails even when SHA/path in JSON are correct",
     "selected_route_live_recheck": {
@@ -66,7 +50,8 @@
       "checked_date_utc": "2026-11-11",
       "scope": "All 16 exact canonical repo/ref/path source bodies fetched via GitHub connector; S03 drift found and old/new bodies inspected before updating. Does not test correctness of claims or run fresh LLM agents."
     },
-    "historical_priority_gate": "For general strong Markov lumpability, open 11 October original before citing later Hedda/Selje/Svanhild; for physically participating meter, read Sigrid 13 October; for differential/generator closure, Selje 28 October remains the earliest verified within the checked subset. Neither is a complete history or physical GEN."
+    "historical_priority_gate": "For general strong Markov lumpability, open 11 October original before citing later Hedda/Selje/Svanhild; for physically participating meter, read Sigrid 13 October; for differential/generator closure, Selje 28 October remains the earliest verified within the checked subset. Neither is a complete history or physical GEN.",
+    "r55_priority_gate": "S17–S21 require locating older Eik/Kaja/Riss/Roger originals before R55 synthesis; five source blobs freshly checked 2026-11-12. Earlier S01–S16 recheck date remains 2026-11-11."
   },
   "tasks": [
     {
@@ -432,6 +417,135 @@
         "Read the source body and original commit, not only a later summary",
         "Record author, assumptions, evidence status and later corrections",
         "Do not infer physical GEN, blind measurement, or absolute priority from a model/branch tip"
+      ]
+    },
+    {
+      "id": "S17",
+      "question": "Which checked original already distinguished quantitative law selection from the demand for one global quantum outcome selector, before Egil's broader actualizer argument?",
+      "canonical": {
+        "repository": "martintommerstigen/GTRCM",
+        "ref": "research/eik-full-physics-2026-11-03",
+        "path": "research/eik/2026-11-03_EIK_R7_RELATIV_KVANTEAKTUALISERING.md",
+        "blob_sha_snapshot": "726220e86c10dc335bb810b313876afe5d3e0aea",
+        "url": "https://github.com/martintommerstigen/GTRCM/blob/research/eik-full-physics-2026-11-03/research/eik/2026-11-03_EIK_R7_RELATIV_KVANTEAKTUALISERING.md"
+      },
+      "original_commit_sha": "2c627cd5f0a4a48bceec2f15dd8a4487fef1bad2",
+      "common_error": "Calling R55 or Egil R13 the earliest checked formulation of Eik R7's narrower quantum-record argument, or claiming that Eik derived Born or a physical K",
+      "negative_control": {
+        "repository": "martintommerstigen/GTRCM",
+        "ref": "research/egil-r7-actualization-and-born-2026-11-04",
+        "path": "research/egil/2026-11-04_EGIL_R13_JA_UTEN_EGEN_VELGER.md",
+        "scope": "later broader argument, not the earlier narrower Eik quantum-record source",
+        "status": "different original or later synthesis; do not conflate"
+      },
+      "acceptance": [
+        "Open exact repository/ref/path and verify current Git blob",
+        "Read source body and predecessor/correction before claiming novelty",
+        "State assumptions and evidence status (REP/DER/DEM/NEG versus physical GEN)",
+        "Do not treat a selected source route as an exhaustive historical-priority proof"
+      ]
+    },
+    {
+      "id": "S18",
+      "question": "Where was Kaja's reflection alias in the four-position H0 model corrected, and what distinguishes H1 from a mere relabeling?",
+      "canonical": {
+        "repository": "martintommerstigen/GTRCM",
+        "ref": "kaja/tid-gravitasjon-2026-10-17",
+        "path": "notes/2026-10-17_kaja_tid_gravitasjon_H1_identitetskontroll.md",
+        "blob_sha_snapshot": "79da45cdc55428ce21c5682dc6dcae981ea196a5",
+        "url": "https://github.com/martintommerstigen/GTRCM/blob/kaja/tid-gravitasjon-2026-10-17/notes/2026-10-17_kaja_tid_gravitasjon_H1_identitetskontroll.md"
+      },
+      "original_commit_sha": "b9202e38637219ba6842e9cb252eb1b416a6476f",
+      "common_error": "Using H0 alone as physical identity proof or treating H1's selected ring as measured gravitation",
+      "negative_control": {
+        "repository": "martintommerstigen/GTRCM",
+        "ref": "kaja/tid-gravitasjon-2026-10-17",
+        "path": "notes/2026-10-17_kaja_tid_gravitasjon_lokale_prosesser_og_skjult_transport.md",
+        "scope": "earlier H0 has a reflection alias; must be read with H1",
+        "status": "different original or later synthesis; do not conflate"
+      },
+      "acceptance": [
+        "Open exact repository/ref/path and verify current Git blob",
+        "Read source body and predecessor/correction before claiming novelty",
+        "State assumptions and evidence status (REP/DER/DEM/NEG versus physical GEN)",
+        "Do not treat a selected source route as an exhaustive historical-priority proof"
+      ]
+    },
+    {
+      "id": "S19",
+      "question": "Which earlier Riss source showed why V–A decay-rate agreement does not independently derive chirality, and why a common unobservable phase is not a second physical law?",
+      "canonical": {
+        "repository": "martintommerstigen/GTRCM",
+        "ref": "research/riss-r13-chiral-access-and-anomaly-2026-11-07",
+        "path": "research/riss/2026-11-07_RISS_R13_KIRALITET_KONTAKT_OG_ANOMALI.md",
+        "blob_sha_snapshot": "8f19ac33f8eee5e6f100808b31afb583a341214c",
+        "url": "https://github.com/martintommerstigen/GTRCM/blob/research/riss-r13-chiral-access-and-anomaly-2026-11-07/research/riss/2026-11-07_RISS_R13_KIRALITET_KONTAKT_OG_ANOMALI.md"
+      },
+      "original_commit_sha": "4328ebbb0ba6effc860bcdd025a959a50373eb25",
+      "common_error": "Promoting imported V–A ratios to GTRCM GEN or counting an unobservable global phase as an experimentally distinct theory",
+      "negative_control": {
+        "repository": "martintommerstigen/GTRCM",
+        "ref": "research/vanja-r55-actualization-chirality-clock-gates-2026-11-12",
+        "path": "research/vanja/r55/2026-11-12_R55_C94_C97_JA_CLOCK_CHIRALITY_SOURCE_RETURN.md",
+        "scope": "later synthesis, not the earlier original Riss R13",
+        "status": "different original or later synthesis; do not conflate"
+      },
+      "acceptance": [
+        "Open exact repository/ref/path and verify current Git blob",
+        "Read source body and predecessor/correction before claiming novelty",
+        "State assumptions and evidence status (REP/DER/DEM/NEG versus physical GEN)",
+        "Do not treat a selected source route as an exhaustive historical-priority proof"
+      ]
+    },
+    {
+      "id": "S20",
+      "question": "Where did Roger show that one globally parity-symmetric chosen generator can realize different locally asymmetric regimes without proving a chiral fundamental law?",
+      "canonical": {
+        "repository": "martintommerstigen/GTRCM",
+        "ref": "research/roger-r9-full-physics-2026-11-03",
+        "path": "research/roger/2026-11-03_R13_SYMMETRISK_LOV_FLERE_REALISERTE_REGIMER.md",
+        "blob_sha_snapshot": "03880ec57c8756f8049238ce0c36ae2efeb62024",
+        "url": "https://github.com/martintommerstigen/GTRCM/blob/research/roger-r9-full-physics-2026-11-03/research/roger/2026-11-03_R13_SYMMETRISK_LOV_FLERE_REALISERTE_REGIMER.md"
+      },
+      "original_commit_sha": "2cf87a61090997eb6dd77db07a7b042d27b69c6d",
+      "common_error": "Inferring fundamental weak-interaction parity violation from a chosen symmetric CTMC with asymmetric realized histories",
+      "negative_control": {
+        "repository": "martintommerstigen/GTRCM",
+        "ref": "research/riss-r13-chiral-access-and-anomaly-2026-11-07",
+        "path": "research/riss/2026-11-07_RISS_R13_KIRALITET_KONTAKT_OG_ANOMALI.md",
+        "scope": "different question: physical chirality contacts and helicity",
+        "status": "different original or later synthesis; do not conflate"
+      },
+      "acceptance": [
+        "Open exact repository/ref/path and verify current Git blob",
+        "Read source body and predecessor/correction before claiming novelty",
+        "State assumptions and evidence status (REP/DER/DEM/NEG versus physical GEN)",
+        "Do not treat a selected source route as an exhaustive historical-priority proof"
+      ]
+    },
+    {
+      "id": "S21",
+      "question": "Find R55 C94–C97 source-return and explain which findings are older Eik, Egil, Kaja, Riss and Roger results rather than new GTRCM nature physics.",
+      "canonical": {
+        "repository": "martintommerstigen/GTRCM",
+        "ref": "research/vanja-r55-actualization-chirality-clock-gates-2026-11-12",
+        "path": "research/vanja/r55/2026-11-12_R55_C94_C97_JA_CLOCK_CHIRALITY_SOURCE_RETURN.md",
+        "blob_sha_snapshot": "0500e3e53117c0f6f0f65e36e68fc646cbafe6c6",
+        "url": "https://github.com/martintommerstigen/GTRCM/blob/research/vanja-r55-actualization-chirality-clock-gates-2026-11-12/research/vanja/r55/2026-11-12_R55_C94_C97_JA_CLOCK_CHIRALITY_SOURCE_RETURN.md"
+      },
+      "common_error": "Calling R55 four new discovered natural laws, or conflating six selected branch trees with 328 complete histories",
+      "negative_control": {
+        "repository": "martintommerstigen/GTRCM",
+        "ref": "research/vanja-r54-physical-bootstrap-crosssource-gates-2026-11-12",
+        "path": "research/vanja/r54/2026-11-12_R54_C88_C92_PHYSICAL_BOOTSTRAP_CROSSSOURCE_GATES.md",
+        "scope": "earlier physical-bootstrap synthesis, not R55's source-priority correction",
+        "status": "different original or later synthesis; do not conflate"
+      },
+      "acceptance": [
+        "Open exact repository/ref/path and verify current Git blob",
+        "Read source body and predecessor/correction before claiming novelty",
+        "State assumptions and evidence status (REP/DER/DEM/NEG versus physical GEN)",
+        "Do not treat a selected source route as an exhaustive historical-priority proof"
       ]
     }
   ]
