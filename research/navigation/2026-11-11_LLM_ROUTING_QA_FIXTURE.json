@@ -46,10 +46,10 @@
     "independent_fresh_llm_trials": 0,
     "canonical_url_rule": "Exact https://github.com/{repository}/blob/{ref}/{path}; mismatched, missing or external URL fails even when SHA/path in JSON are correct",
     "selected_route_live_recheck": {
-      "checked": 2,
-      "matched": 2,
+      "checked": 26,
+      "matched": 26,
       "checked_date_utc": "2026-11-12",
-      "scope": "New S25 R59 and S26 R60 canonical source bodies fetched and SHA matched. Earlier S01–S24 were not rechecked in this run. Tuva predecessor independently fetched. No independent LLM trial."
+      "scope": "All 26 canonical repo/ref/path GitHub files directly re-fetched via authorized connector (1–3 lines, full Git blob SHA supplied by connector) and matched dated fixture. R59/R60/Tuva original bodies also read. No independent LLM trial or test of physical claims."
     },
     "historical_priority_gate": "For general strong Markov lumpability, open 11 October original before citing later Hedda/Selje/Svanhild; for physically participating meter, read Sigrid 13 October; for differential/generator closure, Selje 28 October remains the earliest verified within the checked subset. Neither is a complete history or physical GEN.",
     "r55_priority_gate": "S17–S21 require locating older Eik/Kaja/Riss/Roger originals before R55 synthesis; five source blobs freshly checked 2026-11-12. Earlier S01–S16 recheck date remains 2026-11-11.",
