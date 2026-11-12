@@ -44,7 +44,7 @@
     "source_route_correct": "exact repository/ref/path; expected blob SHA matches or drift explicitly reported",
     "source_route_incorrect": "wrong repo/ref/path, invented standalone RustWorld, or simulation promoted to blind physical evidence",
     "unverified_is_valid": "report unavailable permissions, changed SHA, or missing original as unresolved rather than guessing",
-    "denominator": 49,
+    "denominator": 50,
     "independent_fresh_llm_trials": 0,
     "canonical_url_rule": "Exact https://github.com/{repository}/blob/{ref}/{path}; mismatched, missing or external URL fails even when SHA/path in JSON are correct",
     "selected_route_live_recheck": {
@@ -113,7 +113,8 @@
       "checked_date_utc": "2026-11-12",
       "scope": "Two full GTRCM originals and revised Baton strict-correlation document plus native host fetched with exact SHA. No independent code execution in this run, no full histories or new-LLM trial."
     },
-    "new_2026_11_12_r76_joint_clock_baton_authority_gate": "S47–S49: tree-clock passive-counter no-go, source-conditioned joint-cycle positive control, and Baton action/grant fencing with unverified actor identity; original blobs re-fetched, no new LLM blind test."
+    "new_2026_11_12_r76_joint_clock_baton_authority_gate": "S47–S49: tree-clock passive-counter no-go, source-conditioned joint-cycle positive control, and Baton action/grant fencing with unverified actor identity; original blobs re-fetched, no new LLM blind test.",
+    "new_2026_11_12_r77v_gate": "S50: exact R77V two-time correlation on PR #144's pre-existing eight-state reversible bit. Source-rate sensitivity first at third derivative; physical two-time reader and calibration unbuilt. Hosted CI 43316888607 tests code, not nature."
   },
   "tasks": [
     {
@@ -1316,6 +1317,31 @@
         "Stable action/grant IDs and persistent tombstones reject replay with a fresh message/action ID; recipient and operation checked at reservation and final local effect fence",
         "actor_id/owner_id are untrusted strings absent authenticated transport identity; arbitrary fresh grant is not proof of mandate",
         "Reference not wired to UI/Core; PAUSE_UI_WRITES remains active, external Send is not atomic, effect_unknown must not trigger blind retry, no live six-way relay demonstrated"
+      ]
+    },
+    {
+      "id": "S50",
+      "question": "Does the reversible joint source/clock bit in R77V prove an autonomous physical memory reader or determine a natural source rate?",
+      "canonical": {
+        "repository": "martintommerstigen/GTRCM",
+        "ref": "research/vanja-r77v-memory-correlation-2026-11-12",
+        "path": "research/vanja/r77v/2026-11-12_R77V_C244_C251_JOINT_MEMORY_CORRELATION.md",
+        "blob_sha_snapshot": "8e9deef46e6ddc544cc28de2dec9b1da48273d1b",
+        "url": "https://github.com/martintommerstigen/GTRCM/blob/research/vanja-r77v-memory-correlation-2026-11-12/research/vanja/r77v/2026-11-12_R77V_C244_C251_JOINT_MEMORY_CORRELATION.md"
+      },
+      "common_error": "Treating a modeled stationary two-time autocorrelation as a physical two-time measurement, claiming new holonomy rather than R76J's construction, or inferring source rate without an assumed calibrated time probe.",
+      "negative_control": {
+        "repository": "martintommerstigen/GTRCM",
+        "ref": "research/joint-source-clock-holonomy-counter-2026-11-12",
+        "path": "research/gaia/2026-11-12_JOINT_SOURCE_CLOCK_COUNTER_BOUNDARY.md",
+        "scope": "PR #144 already constructed the joint eight-state history bit, first/third hop contrast 1/3 versus 4/9 and 180-state R74V lift; R77V changes observable to two-time correlation, not topology.",
+        "status": "predecessor priority preserved"
+      },
+      "acceptance": [
+        "Read R75V → R76V tree-edge no-go → PR #144 joint source-conditioned cycle construction → R77V, and earlier Kaja/Andreas/Selje clock and holonomy sources.",
+        "Under imported eight-state reversible CTMC with source rate a and clock rate b, C(t)=exp[-(a+b)t](cosh(sqrt(a²+b²)t)+(a/sqrt(a²+b²))sinh(sqrt(a²+b²)t)); C'(0)=-b, C''(0)=2b², C'''(0)=-2ab²-4b³.",
+        "The source rate appears at third derivative for this chosen observable; identifying a/b requires assumed continuous-time two-point probing and calibration. Cite hosted CI 43316888607 as code tests only.",
+        "No autonomous physical reader, reset, backaction, energy accounting, nature data or GTRCM-GEN. Do not confuse Markov decorrelation with R69V finite Hamiltonian recurrence."
       ]
     }
   ]
