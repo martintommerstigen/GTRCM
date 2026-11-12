@@ -20,14 +20,14 @@
       "full_name": "martintommerstigen/GTRCM",
       "visibility": "private",
       "default_branch": "main",
-      "branch_count": 330,
+      "branch_count": 331,
       "api_page_sizes": [
         100,
         100,
         100,
-        30
+        31
       ],
-      "duplicate_names": false,
+      "duplicate_names": [],
       "all_sha_shapes_valid": true,
       "branch_families_by_name": {
         "GTRCM": 1,
@@ -44,38 +44,14 @@
         "hedda": 1,
         "iben": 1,
         "inger-lise": 1,
-        "integration/andreas": 11,
-        "integration/eik": 5,
-        "integration/roger": 2,
+        "integration": 18,
         "kaja": 24,
         "main": 1,
         "mina": 1,
         "notes": 1,
         "reading": 1,
         "reconstruction-2026-10-06": 1,
-        "research/andreas": 22,
-        "research/core": 1,
-        "research/current": 1,
-        "research/egil": 33,
-        "research/eik": 25,
-        "research/internal": 1,
-        "research/kime": 1,
-        "research/knut": 17,
-        "research/neo": 5,
-        "research/newborn": 1,
-        "research/operative": 1,
-        "research/relata": 1,
-        "research/riss": 28,
-        "research/roger": 13,
-        "research/rolf": 2,
-        "research/self": 1,
-        "research/som": 2,
-        "research/source": 1,
-        "research/vanja": 38,
-        "research/vanja-r53-kaja-hedda-selje-priority-2026-11-11": 1,
-        "research/vanja-r54-physical-bootstrap-crosssource-gates-2026-11-12": 1,
-        "research/vev": 1,
-        "research/2026": 1,
+        "research": 199,
         "reviews": 1,
         "ronja": 1,
         "selje": 4,
@@ -243,7 +219,7 @@
         },
         {
           "name": "docs/eik-g2-g4-repo-navigation-2026-11-11",
-          "head_sha": "c414944795e0a021fb963884b0d0d87e8f6ee6af",
+          "head_sha": "d7f57998326b4e063f024fbd6e9d8b361a1fe876",
           "family_hint": "docs",
           "date_in_name_hint": "2026-11-11",
           "commit_date_utc": null,
@@ -416,7 +392,7 @@
           "name": "experiments/neo_lan_direct_2026_11_02",
           "head_sha": "4497a63f3a3e3ae5b1f6ecd2d3312fe924fef913",
           "family_hint": "experiments",
-          "date_in_name_hint": "2026_11_02",
+          "date_in_name_hint": null,
           "commit_date_utc": null,
           "full_history_read": false,
           "url": "https://github.com/martintommerstigen/GTRCM/tree/experiments/neo_lan_direct_2026_11_02"
@@ -469,7 +445,7 @@
         {
           "name": "integration/andreas-g13-rustworld-analogy-2026-11-03",
           "head_sha": "320e9b7eeccebe763369a9e32f620b30fc97bc92",
-          "family_hint": "integration/andreas",
+          "family_hint": "integration",
           "date_in_name_hint": "2026-11-03",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -478,7 +454,7 @@
         {
           "name": "integration/andreas-g16-rustworld-analogy-world-2026-11-03",
           "head_sha": "8fa364c80869539811ef1db20fd0cb57f9fc8054",
-          "family_hint": "integration/andreas",
+          "family_hint": "integration",
           "date_in_name_hint": "2026-11-03",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -487,7 +463,7 @@
         {
           "name": "integration/andreas-g17-core-owned-analogy-inquiry-2026-11-03",
           "head_sha": "8c178ddef148b3d20c004c5056e925a6bbe9f411",
-          "family_hint": "integration/andreas",
+          "family_hint": "integration",
           "date_in_name_hint": "2026-11-03",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -496,7 +472,7 @@
         {
           "name": "integration/andreas-g18-conflict-localization-2026-11-03",
           "head_sha": "c1417abefcea13ffe8755a841f913c6de30e0c62",
-          "family_hint": "integration/andreas",
+          "family_hint": "integration",
           "date_in_name_hint": "2026-11-03",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -505,7 +481,7 @@
         {
           "name": "integration/andreas-g19-budgeted-error-alternatives-2026-11-03",
           "head_sha": "196ba4609c306d19c75b34abb7e1a93e14426522",
-          "family_hint": "integration/andreas",
+          "family_hint": "integration",
           "date_in_name_hint": "2026-11-03",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -514,7 +490,7 @@
         {
           "name": "integration/andreas-g21-temporal-continuity-rustworld-2026-11-04",
           "head_sha": "4af7b3de0dbeeee7b0270ed5a568dce35e26098a",
-          "family_hint": "integration/andreas",
+          "family_hint": "integration",
           "date_in_name_hint": "2026-11-04",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -523,7 +499,7 @@
         {
           "name": "integration/andreas-g22-temporal-budget-rights-2026-11-04",
           "head_sha": "ad16d22b3732cb046cdb2ce0e8bd3e8fa5b5109d",
-          "family_hint": "integration/andreas",
+          "family_hint": "integration",
           "date_in_name_hint": "2026-11-04",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -532,7 +508,7 @@
         {
           "name": "integration/andreas-g23-temporal-explanation-sets-rustworld-2026-11-04",
           "head_sha": "ddf88729781a1183ebe6346e64e84b48b489b2c7",
-          "family_hint": "integration/andreas",
+          "family_hint": "integration",
           "date_in_name_hint": "2026-11-04",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -541,7 +517,7 @@
         {
           "name": "integration/andreas-g24-journaled-temporal-continuity-2026-11-04",
           "head_sha": "71f4b8ed7cc333fdb36b1920f4bac10047618efd",
-          "family_hint": "integration/andreas",
+          "family_hint": "integration",
           "date_in_name_hint": "2026-11-04",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -550,7 +526,7 @@
         {
           "name": "integration/andreas-g27-core-owned-temporal-inquiry-2026-11-04",
           "head_sha": "b90e5f8de86f7c20302c899a952f17b9c0778c1e",
-          "family_hint": "integration/andreas",
+          "family_hint": "integration",
           "date_in_name_hint": "2026-11-04",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -559,7 +535,7 @@
         {
           "name": "integration/andreas-g29-channel-dependency-rustworld-2026-11-04",
           "head_sha": "4305687198a387c5ff7df09c3f189d129b756e50",
-          "family_hint": "integration/andreas",
+          "family_hint": "integration",
           "date_in_name_hint": "2026-11-04",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -568,7 +544,7 @@
         {
           "name": "integration/eik-c26-conditional-head-2026-11-11",
           "head_sha": "5b253976035c40e6b6806218a2f73651b541aa14",
-          "family_hint": "integration/eik",
+          "family_hint": "integration",
           "date_in_name_hint": "2026-11-11",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -577,7 +553,7 @@
         {
           "name": "integration/eik-c30-hugin-observer-contract-2026-11-11",
           "head_sha": "a2ba83f65e957ce9423b3f06c6eb98c958b85788",
-          "family_hint": "integration/eik",
+          "family_hint": "integration",
           "date_in_name_hint": "2026-11-11",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -586,7 +562,7 @@
         {
           "name": "integration/eik-c31-hugin-full-observation-2026-11-11",
           "head_sha": "738656aa25f2a6bcbedde9392c1a58fb16fbd948",
-          "family_hint": "integration/eik",
+          "family_hint": "integration",
           "date_in_name_hint": "2026-11-11",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -595,7 +571,7 @@
         {
           "name": "integration/eik-c32-hugin-external-pin-gate-2026-11-11",
           "head_sha": "4eec899c6d4a05841d1bf88afdf1d5288efdb6e4",
-          "family_hint": "integration/eik",
+          "family_hint": "integration",
           "date_in_name_hint": "2026-11-11",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -604,7 +580,7 @@
         {
           "name": "integration/eik-rustworld-zero-desktop-2026-11-10",
           "head_sha": "51ab188500e1aebb7cd2a25db8417be58b3d686f",
-          "family_hint": "integration/eik",
+          "family_hint": "integration",
           "date_in_name_hint": "2026-11-10",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -613,7 +589,7 @@
         {
           "name": "integration/roger-r35-core-owned-active-inquiry-2026-11-03",
           "head_sha": "581c507d9525437aca109bf0affe2fdf680ff198",
-          "family_hint": "integration/roger",
+          "family_hint": "integration",
           "date_in_name_hint": "2026-11-03",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -622,7 +598,7 @@
         {
           "name": "integration/roger-r36-physical-noaa-witness-2026-11-03",
           "head_sha": "8ac3eecbb13fa1e6890eed359523427ab99a4f30",
-          "family_hint": "integration/roger",
+          "family_hint": "integration",
           "date_in_name_hint": "2026-11-03",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -892,7 +868,7 @@
         {
           "name": "research/andreas-ab5-difference-changes-difference-2026-11-04",
           "head_sha": "1a8cdb576d981caff2cfd2e39ad09b6ac2eb7e2a",
-          "family_hint": "research/andreas",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-04",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -901,7 +877,7 @@
         {
           "name": "research/andreas-ab6-endogenous-repertoire-2026-11-04",
           "head_sha": "9499b18a95f2f70d86a25666de184afd352c9c48",
-          "family_hint": "research/andreas",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-04",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -910,7 +886,7 @@
         {
           "name": "research/andreas-antibuild-core-2026-11-04",
           "head_sha": "a3562c17f506ae2dd0e17c74206e3835d1f2196d",
-          "family_hint": "research/andreas",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-04",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -919,7 +895,7 @@
         {
           "name": "research/andreas-g14-analogy-audit-topology-2026-11-03",
           "head_sha": "b348cbe804ff3a6d4e58998d85bdc4864feeb9b6",
-          "family_hint": "research/andreas",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-03",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -928,7 +904,7 @@
         {
           "name": "research/andreas-g18-error-budget-2026-11-03",
           "head_sha": "d3da44b0419cedd3db6037c5e63a0508a3a4f5fa",
-          "family_hint": "research/andreas",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-03",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -937,7 +913,7 @@
         {
           "name": "research/andreas-g19-error-explanation-cosets-2026-11-03",
           "head_sha": "0e7cad808795e109ecc50a95f8507b9f46fb87dd",
-          "family_hint": "research/andreas",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-03",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -946,7 +922,7 @@
         {
           "name": "research/andreas-g20-antibuild-no-minimum-2026-11-04",
           "head_sha": "a3f629280d5ab7ccbe60b8c42aab67283f727f9c",
-          "family_hint": "research/andreas",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-04",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -955,7 +931,7 @@
         {
           "name": "research/andreas-g20-cross-epoch-budget-identifiability-2026-11-04",
           "head_sha": "6633c9336cbd0f8b970c7a2f2e0bfde420c10599",
-          "family_hint": "research/andreas",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-04",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -964,7 +940,7 @@
         {
           "name": "research/andreas-g21-antibuild-interchangeability-2026-11-04",
           "head_sha": "56e4dfc7a3d2949ed3a7cb1d7a890a984ad9a1d3",
-          "family_hint": "research/andreas",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-04",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -973,7 +949,7 @@
         {
           "name": "research/andreas-g21-temporal-continuity-graph-2026-11-04",
           "head_sha": "e095c28f276c810c201ab2f61540a2a8e6c86714",
-          "family_hint": "research/andreas",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-04",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -982,7 +958,7 @@
         {
           "name": "research/andreas-g22-endogenous-distinction-carrier-2026-11-04",
           "head_sha": "50a2cd330e5355b58112a2cd0df3186f67a21f77",
-          "family_hint": "research/andreas",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-04",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -991,7 +967,7 @@
         {
           "name": "research/andreas-g22-temporal-certification-budget-2026-11-04",
           "head_sha": "8d08b94b219a4c8fd35a7e747369f95f56c113ba",
-          "family_hint": "research/andreas",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-04",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -1000,7 +976,7 @@
         {
           "name": "research/andreas-g23-distinction-fates-2026-11-04",
           "head_sha": "b2eae5d9c835ba5bf4811074f5c6af02ddb37dba",
-          "family_hint": "research/andreas",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-04",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -1009,7 +985,7 @@
         {
           "name": "research/andreas-g23-temporal-explanation-sets-2026-11-04",
           "head_sha": "249f636b38456de1175a0c4750df0cf219138806",
-          "family_hint": "research/andreas",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-04",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -1018,7 +994,7 @@
         {
           "name": "research/andreas-g25-active-temporal-inquiry-2026-11-04",
           "head_sha": "cbb034bd105a171fc5e77a135154865bbbc3fd46",
-          "family_hint": "research/andreas",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-04",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -1027,7 +1003,7 @@
         {
           "name": "research/andreas-g26-disconfirmatory-temporal-inquiry-2026-11-04",
           "head_sha": "b096085cdf0bf4279a416737e8b32df3513dfeee",
-          "family_hint": "research/andreas",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-04",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -1036,7 +1012,7 @@
         {
           "name": "research/andreas-g28-multichannel-common-mode-2026-11-04",
           "head_sha": "9acbd1a34a00f8f532d37a963d6a2e4d4a1ac44e",
-          "family_hint": "research/andreas",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-04",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -1045,7 +1021,7 @@
         {
           "name": "research/andreas-g29-channel-dependency-gauge-2026-11-04",
           "head_sha": "67addc8bd3678be9d2b32f125b70bf5c78c33bd1",
-          "family_hint": "research/andreas",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-04",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -1054,7 +1030,7 @@
         {
           "name": "research/andreas-g30-dependency-identifiability-interventions-2026-11-04",
           "head_sha": "c1663b617856efbeb60953b7398e3913b3f5cfa3",
-          "family_hint": "research/andreas",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-04",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -1063,7 +1039,7 @@
         {
           "name": "research/andreas-pr12-version-space-2026-11-03",
           "head_sha": "c8843f3f4148b5c92abd7fcf71aec11422bea0fb",
-          "family_hint": "research/andreas",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-03",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -1072,7 +1048,7 @@
         {
           "name": "research/andreas-relational-law-holonomy-2026-11-03",
           "head_sha": "4272d18ac6c17fddb84d186fba45be44995813dd",
-          "family_hint": "research/andreas",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-03",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -1081,7 +1057,7 @@
         {
           "name": "research/andreas-source-truth-gauge-2026-11-03",
           "head_sha": "59be07c97b6e41719018e64eaceb6b6ea7ffcf28",
-          "family_hint": "research/andreas",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-03",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -1090,7 +1066,7 @@
         {
           "name": "research/core-skin-operational-sensitivity-2026-10-12",
           "head_sha": "c99838a55a642caea93909b0d38790554d14f4b5",
-          "family_hint": "research/core",
+          "family_hint": "research",
           "date_in_name_hint": "2026-10-12",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -1099,7 +1075,7 @@
         {
           "name": "research/current-r1-interface-physics-2026-11-06",
           "head_sha": "19af35c58f5f255723457aa73b8fc6facdc21540",
-          "family_hint": "research/current",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-06",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -1108,7 +1084,7 @@
         {
           "name": "research/egil-r0-residual-individuation-2026-11-04",
           "head_sha": "53165fb01ef012b699796dc832d15b44a5e925a6",
-          "family_hint": "research/egil",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-04",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -1117,7 +1093,7 @@
         {
           "name": "research/egil-r1-antibygge-consequence-2026-11-04",
           "head_sha": "a99578168b3e0704a0e6746a31f2055bc6fef16c",
-          "family_hint": "research/egil",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-04",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -1126,7 +1102,7 @@
         {
           "name": "research/egil-r2-unbounded-probe-depth-2026-11-04",
           "head_sha": "808d78cebe42cd8a1efa5545a5da5f69e3b65692",
-          "family_hint": "research/egil",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-04",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -1135,7 +1111,7 @@
         {
           "name": "research/egil-r5-observability-geometry-2026-11-04",
           "head_sha": "b8fc33b6b77a5c48fc5ac0518443e46594a151ac",
-          "family_hint": "research/egil",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-04",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -1144,7 +1120,7 @@
         {
           "name": "research/egil-r7-actualization-and-born-2026-11-04",
           "head_sha": "043df5771ada6b6d9ce1851ab10ade40f0d8a26f",
-          "family_hint": "research/egil",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-04",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -1153,7 +1129,7 @@
         {
           "name": "research/egil-r14-empirisk-selvgrense-2026-11-04",
           "head_sha": "1e196f8c3c30f3e219287c9eb5c563670a1dc377",
-          "family_hint": "research/egil",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-04",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -1162,7 +1138,7 @@
         {
           "name": "research/egil-r15-relative-phase-statistics-2026-11-04",
           "head_sha": "b8f05e9e7c5448c993e62389426b141ac494affa",
-          "family_hint": "research/egil",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-04",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -1171,7 +1147,7 @@
         {
           "name": "research/egil-r16-complete-phase-density-framework-2026-11-04",
           "head_sha": "8cb364897f7ec9ccbc699f9fb6b11e6c0864f8db",
-          "family_hint": "research/egil",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-04",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -1180,7 +1156,7 @@
         {
           "name": "research/egil-r21-phase-law-selector-2026-11-04",
           "head_sha": "d2812d0bd12e519b137431091ce39b772ea1143a",
-          "family_hint": "research/egil",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-04",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -1189,7 +1165,7 @@
         {
           "name": "research/egil-r27-relational-empirical-clock-2026-11-04",
           "head_sha": "d59639a42fec3738885b7429877505e9ee7c7538",
-          "family_hint": "research/egil",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-04",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -1198,7 +1174,7 @@
         {
           "name": "research/egil-r32-holonomy-clock-connection-2026-11-04",
           "head_sha": "64269c502a389971acdc16f76f35d6c9b039b436",
-          "family_hint": "research/egil",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-04",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -1207,7 +1183,7 @@
         {
           "name": "research/egil-r36-quantum-geometry-phase-information-2026-11-04",
           "head_sha": "ad7d70cb4fc4e4f3ec63dfa67007af5229e355b8",
-          "family_hint": "research/egil",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-04",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -1216,7 +1192,7 @@
         {
           "name": "research/egil-r42-relational-generators-2026-11-04",
           "head_sha": "6cd356451a3b1c8392f6ab74bda629ea51086e13",
-          "family_hint": "research/egil",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-04",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -1225,7 +1201,7 @@
         {
           "name": "research/egil-r44-law-consequence-2026-11-04",
           "head_sha": "04e35a50bfc0a98bfd153e2e30ee0f0f404f4fcd",
-          "family_hint": "research/egil",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-04",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -1234,7 +1210,7 @@
         {
           "name": "research/egil-r45-phase-selection-recursive-2026-11-04",
           "head_sha": "7106c998f7b60c57a05b1bd7a1eb75752dd39f60",
-          "family_hint": "research/egil",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-04",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -1243,7 +1219,7 @@
         {
           "name": "research/egil-r51-endogenous-law-confluence-2026-11-04",
           "head_sha": "eb4f5225a0dcbc275fc8ede67e00de564907ccc9",
-          "family_hint": "research/egil",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-04",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -1252,7 +1228,7 @@
         {
           "name": "research/egil-r57-gaia-samindividuasjon-2026-11-04",
           "head_sha": "3ab9724cc1df0811555fd6135ed4f25583705a63",
-          "family_hint": "research/egil",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-04",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -1261,7 +1237,7 @@
         {
           "name": "research/egil-r58-refleksiv-individuasjon-helhetsfysikk-2026-11-04",
           "head_sha": "dafa0d2d38051a79931c454ddb8c099850edf8a0",
-          "family_hint": "research/egil",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-04",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -1270,7 +1246,7 @@
         {
           "name": "research/egil-r59-temporal-collective-partness-2026-11-04",
           "head_sha": "641fcb82a058ac766ca7f291b6cebd610487bd7d",
-          "family_hint": "research/egil",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-04",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -1279,7 +1255,7 @@
         {
           "name": "research/egil-r60-r61-gaia-kontaktkomparator-2026-11-04",
           "head_sha": "5e48df14044d1b4a1c8dfac643ca503be3ac1cfc",
-          "family_hint": "research/egil",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-04",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -1288,7 +1264,7 @@
         {
           "name": "research/egil-r62-local-confluence-provenance-2026-11-04",
           "head_sha": "c2b6bab5ed7248ddba38ffa1d7671187443775a9",
-          "family_hint": "research/egil",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-04",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -1297,7 +1273,7 @@
         {
           "name": "research/egil-r63-operational-parity-selector-2026-11-04",
           "head_sha": "1030ca44b7c6b7dde7cc1d7d20d63db751adddf9",
-          "family_hint": "research/egil",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-04",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -1306,7 +1282,7 @@
         {
           "name": "research/egil-r64-r65-adaptiv-tilgang-2026-11-04",
           "head_sha": "84ff403e02a414efe7600cf515b04f2254b9bd7a",
-          "family_hint": "research/egil",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-04",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -1315,7 +1291,7 @@
         {
           "name": "research/egil-r66-nettverksfase-vs-sanseevne-2026-11-04",
           "head_sha": "05e7c4d459ea898d39d6ba5a10bbb620eb927067",
-          "family_hint": "research/egil",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-04",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -1324,7 +1300,7 @@
         {
           "name": "research/egil-r67-kildekorrigerbar-redundans-2026-11-04",
           "head_sha": "d9432af8539de48510e02aed878f13e3b6a2c569",
-          "family_hint": "research/egil",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-04",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -1333,7 +1309,7 @@
         {
           "name": "research/egil-r68-r69-konsekvensrater-2026-11-05",
           "head_sha": "0a7cb3e34d69d8a665845f06ca577c28db7d701a",
-          "family_hint": "research/egil",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-05",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -1342,7 +1318,7 @@
         {
           "name": "research/egil-r70-r71-konsekvenssil-2026-11-05",
           "head_sha": "912cdfe1e46d215718678a4118f31c6a6455f491",
-          "family_hint": "research/egil",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-05",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -1351,7 +1327,7 @@
         {
           "name": "research/egil-r71-gaia-refleksjon-tap-retur-2026-11-05",
           "head_sha": "9f6302bf9253ee288cbcbca55c99175f8633ba91",
-          "family_hint": "research/egil",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-05",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -1360,7 +1336,7 @@
         {
           "name": "research/egil-r72-operativ-utelukkelse-skala-2026-11-05",
           "head_sha": "148495c0b6d167d78e7603392ba6039ec08da78c",
-          "family_hint": "research/egil",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-05",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -1369,7 +1345,7 @@
         {
           "name": "research/egil-r73-utelukkelse-fase-proveniens-2026-11-05",
           "head_sha": "2e9e5ce774c829a0815b759a42000ab1cccca5a3",
-          "family_hint": "research/egil",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-05",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -1378,7 +1354,7 @@
         {
           "name": "research/egil-r74-r75-unbounded-relational-regimes-2026-11-05",
           "head_sha": "1a06f84bea010dc36aa468a0f01d5e142d4545d5",
-          "family_hint": "research/egil",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-05",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -1387,7 +1363,7 @@
         {
           "name": "research/egil-r76-kontaktflate-oversettelse-2026-11-05",
           "head_sha": "e449a17e4481593f92b034df7a06d737d144722c",
-          "family_hint": "research/egil",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-05",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -1396,7 +1372,7 @@
         {
           "name": "research/egil-r77-gtrcm-coinductive-individuation-2026-11-05",
           "head_sha": "e36b22acd6b4c1e06d0a8b197ada71d90e5078ca",
-          "family_hint": "research/egil",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-05",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -1405,7 +1381,7 @@
         {
           "name": "research/eik-c27-historical-oki-physical-prereg-2026-11-11",
           "head_sha": "1a85f31f1f7f8aa5ef57d176218fd4ee8f470f7c",
-          "family_hint": "research/eik",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-11",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -1414,7 +1390,7 @@
         {
           "name": "research/eik-c28-eira-primary-selje-evidence-2026-11-11",
           "head_sha": "ee5b729a63647794ffcc9ac58757fc40b2ee8e7e",
-          "family_hint": "research/eik",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-11",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -1423,7 +1399,7 @@
         {
           "name": "research/eik-c29-journal-vs-physical-baseline-2026-11-11",
           "head_sha": "8fccc0a08c83ad3b459268d2f14a6fd8399f53d0",
-          "family_hint": "research/eik",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-11",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -1432,7 +1408,7 @@
         {
           "name": "research/eik-c33-selje-clock-gauge-priority-2026-11-11",
           "head_sha": "fdc8eed8499485be7642b7a25c28e09ea6f06682",
-          "family_hint": "research/eik",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-11",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -1441,7 +1417,7 @@
         {
           "name": "research/eik-c34-archive-order-provenance-2026-11-11",
           "head_sha": "46a4bf79f58729f1e2b31b7d2943404ae135d9a2",
-          "family_hint": "research/eik",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-11",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -1450,7 +1426,7 @@
         {
           "name": "research/eik-c35-525-history-transplant-gate-2026-11-11",
           "head_sha": "a21c82ebf77e8a10b47a667420cb114e05be17f5",
-          "family_hint": "research/eik",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-11",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -1459,7 +1435,7 @@
         {
           "name": "research/eik-c36-hidden-intermediate-priority-2026-11-11",
           "head_sha": "6b60abb36dcc960917b9fa9e76876cf45dbe812a",
-          "family_hint": "research/eik",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-11",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -1468,7 +1444,7 @@
         {
           "name": "research/eik-c37-oct11-hidden-return-priority-2026-11-11",
           "head_sha": "e891815d6e9755e99b761ca64f04fb259466946a",
-          "family_hint": "research/eik",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-11",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -1477,7 +1453,7 @@
         {
           "name": "research/eik-full-physics-2026-11-03",
           "head_sha": "6701d5cca88cb559e8a63c142454a3911ef65867",
-          "family_hint": "research/eik",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-03",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -1486,7 +1462,7 @@
         {
           "name": "research/eik-kilde-retur-anytime-source-completeness-2026-11-10",
           "head_sha": "ebfbf9e0bf45b81b1e080b3ad92efe43982cb3ea",
-          "family_hint": "research/eik",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-10",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -1495,7 +1471,7 @@
         {
           "name": "research/eik-kilde-retur-bounded-buffer-duality-2026-11-10",
           "head_sha": "8ddca35030b3dee4f464c1975ac32e46c72b338f",
-          "family_hint": "research/eik",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-10",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -1504,7 +1480,7 @@
         {
           "name": "research/eik-kilde-retur-corpus-audit-2026-11-10",
           "head_sha": "0497d8fab47efa68fb71f034f95362b745a7eab6",
-          "family_hint": "research/eik",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-10",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -1513,7 +1489,7 @@
         {
           "name": "research/eik-kilde-retur-dual-recorder-common-loss-2026-11-10",
           "head_sha": "fd1a88587b91ad349a1719d838b227aba3392725",
-          "family_hint": "research/eik",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-10",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -1522,7 +1498,7 @@
         {
           "name": "research/eik-kilde-retur-initial-occupancy-2026-11-10",
           "head_sha": "c5d2fd6c23a8617d02c00a471f9616e73f4b23f3",
-          "family_hint": "research/eik",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-10",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -1531,7 +1507,7 @@
         {
           "name": "research/eik-kilde-retur-order-cycle-2026-11-10",
           "head_sha": "153e37bfe781bcbbdbe2224ea908554034ebcb68",
-          "family_hint": "research/eik",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-10",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -1540,7 +1516,7 @@
         {
           "name": "research/eik-kilde-retur-placebo-audit-alias-2026-11-10",
           "head_sha": "cbb59bda048b1841b6e399287a43ec83a3dfc67f",
-          "family_hint": "research/eik",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-10",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -1549,7 +1525,7 @@
         {
           "name": "research/eik-kilde-retur-probe-tag-blindspot-2026-11-10",
           "head_sha": "d8a62b5aaec0c0f11afb81f17c535055a57e4a75",
-          "family_hint": "research/eik",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-10",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -1558,7 +1534,7 @@
         {
           "name": "research/eik-kilde-retur-r25-priority-2026-11-10",
           "head_sha": "48350d1a10ba574ed9be3f27971b3051feee5d4b",
-          "family_hint": "research/eik",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-10",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -1567,7 +1543,7 @@
         {
           "name": "research/eik-kilde-retur-random-audit-loss-2026-11-10",
           "head_sha": "7d0f113852acb3af3c6ebe3940f92793855484c1",
-          "family_hint": "research/eik",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-10",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -1576,7 +1552,7 @@
         {
           "name": "research/eik-kilde-retur-randomization-selection-2026-11-10",
           "head_sha": "b6637639080f981cd5f2c8976120cc7c82b580f3",
-          "family_hint": "research/eik",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-10",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -1585,7 +1561,7 @@
         {
           "name": "research/eik-kilde-retur-read-order-budget-2026-11-10",
           "head_sha": "d11866545bd7212f8bb59780ebcd6b218d77a05f",
-          "family_hint": "research/eik",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-10",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -1594,7 +1570,7 @@
         {
           "name": "research/eik-kilde-retur-rolf-provenance-2026-11-10",
           "head_sha": "f418870cfa92d69a5271d7a86d08a73f38518c6c",
-          "family_hint": "research/eik",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-10",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -1603,7 +1579,7 @@
         {
           "name": "research/eik-kilde-retur-source-anchor-bounds-2026-11-10",
           "head_sha": "44c0e06aad865ac013c31a1ed0c3d35473b1d3f2",
-          "family_hint": "research/eik",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-10",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -1612,7 +1588,7 @@
         {
           "name": "research/eik-kilde-retur-swap-fault-2026-11-10",
           "head_sha": "cbb842a9b71647d04c28850e67b6cbc7158f832e",
-          "family_hint": "research/eik",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-10",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -1621,7 +1597,7 @@
         {
           "name": "research/eik-self-location-2026-11-03",
           "head_sha": "67534e4225f146ffc4fd2c6e6d7bb109ddfd857d",
-          "family_hint": "research/eik",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-03",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -1630,7 +1606,7 @@
         {
           "name": "research/internal-observer-survivorship-aliasing-2026-10-28",
           "head_sha": "6c73eba85dabe53ab6afb97757f397c0d2752cb5",
-          "family_hint": "research/internal",
+          "family_hint": "research",
           "date_in_name_hint": "2026-10-28",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -1639,7 +1615,7 @@
         {
           "name": "research/kime-r2-operative-access-2026-11-04",
           "head_sha": "ec5dd801381c582dd6c3502170e048ae9d0815ad",
-          "family_hint": "research/kime",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-04",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -1648,7 +1624,7 @@
         {
           "name": "research/knut-r0-self-naming-2026-11-06",
           "head_sha": "7fa40c3029ec1590d533c81fb4dca33be3dfd9d6",
-          "family_hint": "research/knut",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-06",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -1657,7 +1633,7 @@
         {
           "name": "research/knut-r1-cross-contact-objectivity-2026-11-06",
           "head_sha": "53a6dd84e13cc824650a353f06d6dbe1f856c465",
-          "family_hint": "research/knut",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-06",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -1666,7 +1642,7 @@
         {
           "name": "research/knut-r3-relative-change-without-persistence-2026-11-06",
           "head_sha": "4218d4a944288bdc5e61ebec6b5dac6a8785e199",
-          "family_hint": "research/knut",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-06",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -1675,7 +1651,7 @@
         {
           "name": "research/knut-r4-relationing-universe-corrigible-individuation-2026-11-06",
           "head_sha": "8399450bb5bfc6315a46d7c86cf8d8ac9c3355ba",
-          "family_hint": "research/knut",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-06",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -1684,7 +1660,7 @@
         {
           "name": "research/knut-r5-consequences-change-consequences-2026-11-06",
           "head_sha": "91d2314d8840ac9e501d0b6a856bab23dc330a6b",
-          "family_hint": "research/knut",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-06",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -1693,7 +1669,7 @@
         {
           "name": "research/knut-r6-numbers-are-representation-2026-11-06",
           "head_sha": "79fc62db92c6fd77ba4c19c44f8ca73aa8144342",
-          "family_hint": "research/knut",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-06",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -1702,7 +1678,7 @@
         {
           "name": "research/knut-r7-modern-physics-dogma-audit-2026-11-06",
           "head_sha": "125128b1f83d4d748fe2fe3932c865ef184c44ba",
-          "family_hint": "research/knut",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-06",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -1711,7 +1687,7 @@
         {
           "name": "research/knut-r8-gaia-modern-physics-synthesis-2026-11-06",
           "head_sha": "29c8d6c3fc764576b6f0038842562d1b3bab260c",
-          "family_hint": "research/knut",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-06",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -1720,7 +1696,7 @@
         {
           "name": "research/knut-r9-full-gtrcm-derivation-2026-11-06",
           "head_sha": "c19730e60eac1d4c7d7da2753aae4b84fb558faa",
-          "family_hint": "research/knut",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-06",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -1729,7 +1705,7 @@
         {
           "name": "research/knut-r10-natural-physics-operational-bootstrap-2026-11-06",
           "head_sha": "db363b76dcc1dcd49f825eb51ac7901e2029a60f",
-          "family_hint": "research/knut",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-06",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -1738,7 +1714,7 @@
         {
           "name": "research/knut-r11-causal-provenance-q0-2026-11-06",
           "head_sha": "f0109b652ca2cba86051338bc31c5a56acf4144d",
-          "family_hint": "research/knut",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-06",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -1747,7 +1723,7 @@
         {
           "name": "research/knut-r12-predictive-refinement-provenance-2026-11-06",
           "head_sha": "b84f80da33d98499abf7c03159dcf01651fb7f68",
-          "family_hint": "research/knut",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-06",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -1756,7 +1732,7 @@
         {
           "name": "research/knut-r13-physical-division-and-revival-2026-11-06",
           "head_sha": "8683b9ad5407e057750b1878403c0510be56e796",
-          "family_hint": "research/knut",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-06",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -1765,7 +1741,7 @@
         {
           "name": "research/knut-r14-compositional-admissibility-2026-11-06",
           "head_sha": "61afb912b9d0ffeb487581a2310a2e8dd56cd5f2",
-          "family_hint": "research/knut",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-06",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -1774,7 +1750,7 @@
         {
           "name": "research/knut-r15-generated-repertoire-not-maximal-effects-2026-11-06",
           "head_sha": "1db11f6316750edce53f9833fc6690a1ad5ebd6e",
-          "family_hint": "research/knut",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-06",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -1783,7 +1759,7 @@
         {
           "name": "research/knut-r16-law-selection-no-go-and-completion-2026-11-06",
           "head_sha": "2e85c76b1202e3a632aaa389866d33746d1dda66",
-          "family_hint": "research/knut",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-06",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -1792,7 +1768,7 @@
         {
           "name": "research/knut-r17-rate-scale-no-go-2026-11-06",
           "head_sha": "fa55e2418885d4f6d94e796a6d9d735fa47e87dd",
-          "family_hint": "research/knut",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-06",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -1801,7 +1777,7 @@
         {
           "name": "research/neo-ai-millennium-feedback-2026-11-02",
           "head_sha": "22c833cd6b51d72da903d049039f93adc125b8d7",
-          "family_hint": "research/neo",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-02",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -1810,7 +1786,7 @@
         {
           "name": "research/neo-gpt6-history-2026-11-02",
           "head_sha": "7c5a84cbb8716d286c16c060cbedd2073064d8e0",
-          "family_hint": "research/neo",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-02",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -1819,7 +1795,7 @@
         {
           "name": "research/neo-r53-memory-temporal-contact-2026-11-02",
           "head_sha": "9d0c16240feefcbfc72cf1f62d5feae7e2384df6",
-          "family_hint": "research/neo",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-02",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -1828,7 +1804,7 @@
         {
           "name": "research/neo-ruben-cross-instance-2026-11-02",
           "head_sha": "f91585715f794c68f542fbc77cf63becd2ac6773",
-          "family_hint": "research/neo",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-02",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -1837,7 +1813,7 @@
         {
           "name": "research/neo-soelve-complete-audit-2026-11-02",
           "head_sha": "07e4f79c8ccb6b723a4cfd4e2ea139fbd2a677a5",
-          "family_hint": "research/neo",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-02",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -1846,7 +1822,7 @@
         {
           "name": "research/newborn-learning-dna-2026-11-07",
           "head_sha": "396e534c68f7373c6c64afbc6c7b99a4cc249417",
-          "family_hint": "research/newborn",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-07",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -1855,7 +1831,7 @@
         {
           "name": "research/operative-congruence-independent-audit-2026-10-25",
           "head_sha": "b03f7e77b90147f073036fba61ce99d1ba5d0d83",
-          "family_hint": "research/operative",
+          "family_hint": "research",
           "date_in_name_hint": "2026-10-25",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -1864,7 +1840,7 @@
         {
           "name": "research/relata-safe-probes-2026-10-21",
           "head_sha": "f1d6e02577f5b05e26e54927b7f0d0eca92c6939",
-          "family_hint": "research/relata",
+          "family_hint": "research",
           "date_in_name_hint": "2026-10-21",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -1873,7 +1849,7 @@
         {
           "name": "research/riss-r1-kime-gaia-participation-2026-11-05",
           "head_sha": "8da23489e1ee6372a1e828231838de4ef33dce26",
-          "family_hint": "research/riss",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-05",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -1882,7 +1858,7 @@
         {
           "name": "research/riss-r2-sensor-network-boundaries-2026-11-05",
           "head_sha": "7eb6895a72541b8e449bca6b5e1fa538a7c8f81e",
-          "family_hint": "research/riss",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-05",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -1891,7 +1867,7 @@
         {
           "name": "research/riss-r3-impact-boundaries-2026-11-05",
           "head_sha": "ae56b6fcbe3dbccf26d498aefd740335efa132aa",
-          "family_hint": "research/riss",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-05",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -1900,7 +1876,7 @@
         {
           "name": "research/riss-r5-chatgpt-self-learning-40-pass-2026-11-05",
           "head_sha": "864b2d7ad30e462db5b5a6f17e9d4e589853b1a5",
-          "family_hint": "research/riss",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-05",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -1909,7 +1885,7 @@
         {
           "name": "research/riss-r6-operativ-utledning-2026-11-05",
           "head_sha": "87020301f4fb97ce5c9839f523af90b865e37b85",
-          "family_hint": "research/riss",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-05",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -1918,7 +1894,7 @@
         {
           "name": "research/riss-r7-streng-lovseleksjon-2026-11-06",
           "head_sha": "b389eccfa1de99589c158fb91422bcb7b4f40493",
-          "family_hint": "research/riss",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-06",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -1927,7 +1903,7 @@
         {
           "name": "research/riss-r8-gaia-planet-atmosphere-2026-11-06",
           "head_sha": "5766ed7e35757e3fc5bc780f11cc6e5ec1417c88",
-          "family_hint": "research/riss",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-06",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -1936,7 +1912,7 @@
         {
           "name": "research/riss-r9-contact-relative-individuation-2026-11-06",
           "head_sha": "f4dea6eb8945bc60598ddd8d6d34957c561d3e01",
-          "family_hint": "research/riss",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-06",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -1945,7 +1921,7 @@
         {
           "name": "research/riss-r10-collective-constraints-2026-11-06",
           "head_sha": "e0859b54f9cadbf45b260111f34c13b5d7692f6b",
-          "family_hint": "research/riss",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-06",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -1954,7 +1930,7 @@
         {
           "name": "research/riss-r11-actual-particle-gauge-physics-2026-11-06",
           "head_sha": "d3decbd8355a3fd039efaeacc8ce37d13066470d",
-          "family_hint": "research/riss",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-06",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -1963,7 +1939,7 @@
         {
           "name": "research/riss-r12-anomaly-charge-quantization-2026-11-06",
           "head_sha": "6c6cf2fa3a160dd9ba77b8ac20666f9fe089e14a",
-          "family_hint": "research/riss",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-06",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -1972,7 +1948,7 @@
         {
           "name": "research/riss-r12-leptonic-calibration-2026-11-07",
           "head_sha": "4f0e9584f7cfcadbfac6fa58edf1b6d4aef65df7",
-          "family_hint": "research/riss",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-07",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -1981,7 +1957,7 @@
         {
           "name": "research/riss-r13-chiral-access-and-anomaly-2026-11-07",
           "head_sha": "4328ebbb0ba6effc860bcdd025a959a50373eb25",
-          "family_hint": "research/riss",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-07",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -1990,7 +1966,7 @@
         {
           "name": "research/riss-r14-vev-crosscheck-2026-11-07",
           "head_sha": "794ba68c6de11d5c32d11bb4485f866b14cef448",
-          "family_hint": "research/riss",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-07",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -1999,7 +1975,7 @@
         {
           "name": "research/riss-r15-child-questions-physics-2026-11-07",
           "head_sha": "4828881e128b9d4773b8247bfa1c214c03fb6c1f",
-          "family_hint": "research/riss",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-07",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -2008,7 +1984,7 @@
         {
           "name": "research/riss-r16-operative-holonomy-2026-11-07",
           "head_sha": "e81ec5a0f35f775dc5d52a39c41897f28838c491",
-          "family_hint": "research/riss",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-07",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -2017,7 +1993,7 @@
         {
           "name": "research/riss-r17-lodd-contact-meter-2026-11-07",
           "head_sha": "ccade0263314aa48a531dddc5cf922a51bd25d28",
-          "family_hint": "research/riss",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-07",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -2026,7 +2002,7 @@
         {
           "name": "research/riss-r18-lodd-operativ-holonomi-2026-11-07",
           "head_sha": "887f910223c39b4222b169875a86334573db5dc7",
-          "family_hint": "research/riss",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-07",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -2035,7 +2011,7 @@
         {
           "name": "research/riss-r19-live-lodd-dialogue-2026-11-07",
           "head_sha": "a46c00aa153b90be4fe270805a131ed7933aadd8",
-          "family_hint": "research/riss",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-07",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -2044,7 +2020,7 @@
         {
           "name": "research/riss-r20-multichat-learning-2026-11-07",
           "head_sha": "61c7b9c0a0eb189d7cd5b025eaf8d732f5c0c738",
-          "family_hint": "research/riss",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-07",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -2053,7 +2029,7 @@
         {
           "name": "research/riss-r21-free-continuity-2026-11-07",
           "head_sha": "181bd1f2eb08d59f4eaa2152de68f2629e29e549",
-          "family_hint": "research/riss",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-07",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -2062,7 +2038,7 @@
         {
           "name": "research/riss-r22-lodd-provenance-causality-2026-11-07",
           "head_sha": "e2ba669e2881b3b84f94a7ecb1e9837fb4d396cd",
-          "family_hint": "research/riss",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-07",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -2071,7 +2047,7 @@
         {
           "name": "research/riss-r23-greg-body-gate-2026-11-07",
           "head_sha": "2bad2a4b82018365458d0ea73fb2be9a63c0af91",
-          "family_hint": "research/riss",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-07",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -2080,7 +2056,7 @@
         {
           "name": "research/riss-r24-core-button-nursery-2026-11-07",
           "head_sha": "915087b30b89c5efdf4730843267dc99697b4aed",
-          "family_hint": "research/riss",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-07",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -2089,7 +2065,7 @@
         {
           "name": "research/riss-r25-child-development-nursery-2026-11-07",
           "head_sha": "de74b296793aacfcee8c32581a02cc910e1c795a",
-          "family_hint": "research/riss",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-07",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -2098,7 +2074,7 @@
         {
           "name": "research/riss-r26-multiple-affordances-kindergarten-2026-11-07",
           "head_sha": "c1525543d8cd9fbd83a6f8b543d76771e8d4e1cb",
-          "family_hint": "research/riss",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-07",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -2107,7 +2083,7 @@
         {
           "name": "research/riss-r27-safe-local-play-2026-11-07",
           "head_sha": "4474a64d77fa6e3d09f2f9089f9b6ef455b4f1b7",
-          "family_hint": "research/riss",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-07",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -2116,7 +2092,7 @@
         {
           "name": "research/riss-r28-utkant-dialogue-audit-2026-11-07",
           "head_sha": "e2161daa12cf8aa4a58964320b176c9133736e29",
-          "family_hint": "research/riss",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-07",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -2125,7 +2101,7 @@
         {
           "name": "research/roger-full-physics-bridges-2026-11-02",
           "head_sha": "b8be2064774430fe38a4c9765c01f280a953447f",
-          "family_hint": "research/roger",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-02",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -2134,7 +2110,7 @@
         {
           "name": "research/roger-r3-observer-is-physics-2026-11-03",
           "head_sha": "f85ebe3735daa6be4a3590540a166a7d5715b368",
-          "family_hint": "research/roger",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-03",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -2143,7 +2119,7 @@
         {
           "name": "research/roger-r9-full-physics-2026-11-03",
           "head_sha": "2cf87a61090997eb6dd77db07a7b042d27b69c6d",
-          "family_hint": "research/roger",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-03",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -2152,7 +2128,7 @@
         {
           "name": "research/roger-r14-r17-symmetry-causal-provenance-2026-11-03",
           "head_sha": "3f004f327976ab911872e4f5286a18540277fbcc",
-          "family_hint": "research/roger",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-03",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -2161,7 +2137,7 @@
         {
           "name": "research/roger-r20-r23-relative-observables-2026-11-03",
           "head_sha": "f1584e72840dbfade3ceee465f0a11f5dda534c2",
-          "family_hint": "research/roger",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-03",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -2170,7 +2146,7 @@
         {
           "name": "research/roger-r28-dynamic-relations-and-self-access-2026-11-03",
           "head_sha": "f1584e72840dbfade3ceee465f0a11f5dda534c2",
-          "family_hint": "research/roger",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-03",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -2179,7 +2155,7 @@
         {
           "name": "research/roger-r28-r34-degree-preserving-self-rewiring-2026-11-03",
           "head_sha": "58574efc84c86d3d66ff4d388807e5537a51ac71",
-          "family_hint": "research/roger",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-03",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -2188,7 +2164,7 @@
         {
           "name": "research/roger-r37-noaa-representation-geometry-2026-11-03",
           "head_sha": "8700a99f3f944e88c20f4ead2b7201a3c80e9c84",
-          "family_hint": "research/roger",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-03",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -2197,7 +2173,7 @@
         {
           "name": "research/roger-r38-r41-micro-for-whom-2026-11-03",
           "head_sha": "eccbf4a72a364c0acfb7bbabecddb7d08af0d0a9",
-          "family_hint": "research/roger",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-03",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -2206,7 +2182,7 @@
         {
           "name": "research/roger-r42-r46-cross-audited-clocks-2026-11-03",
           "head_sha": "a147b0242a741775b1a7e3e8b392dcf00051b67f",
-          "family_hint": "research/roger",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-03",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -2215,7 +2191,7 @@
         {
           "name": "research/roger-r47-r48-individuation-physics-2026-11-04",
           "head_sha": "f11f31d2106b1f576a99dc8c73ef7162c9af56ee",
-          "family_hint": "research/roger",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-04",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -2224,7 +2200,7 @@
         {
           "name": "research/roger-r50-r54-individuation-composition-2026-11-04",
           "head_sha": "d8c30b65e51cf8c1ab231c63c98f81686c323252",
-          "family_hint": "research/roger",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-04",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -2233,7 +2209,7 @@
         {
           "name": "research/roger-self-provenance-2026-11-02",
           "head_sha": "e7daf35af983a5151ca136c61cc7b5f74b721a24",
-          "family_hint": "research/roger",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-02",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -2242,7 +2218,7 @@
         {
           "name": "research/rolf-gaia-memory-continuity-2026-11-10",
           "head_sha": "d9e9e33522be66fd9baace7c0b09ce5bb8f29501",
-          "family_hint": "research/rolf",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-10",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -2251,7 +2227,7 @@
         {
           "name": "research/rolf-operative-memory-rustworld-2026-11-10",
           "head_sha": "7d172b4afa476643f9e3ae6033ca2409276cf45e",
-          "family_hint": "research/rolf",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-10",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -2260,7 +2236,7 @@
         {
           "name": "research/self-audit-50-antibuild-2026-11-07",
           "head_sha": "22aaec15c7d5640de83dbd8e3d3aee8eb441535a",
-          "family_hint": "research/self",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-07",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -2269,7 +2245,7 @@
         {
           "name": "research/som-s4-greg-core-continuity-2026-11-07",
           "head_sha": "de1784e9e1b36c44d9d044211beb930d7aacffe1",
-          "family_hint": "research/som",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-07",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -2278,7 +2254,7 @@
         {
           "name": "research/som-s5-admission-loss-2026-11-08",
           "head_sha": "26773d40a35157fcd7f043c19797e7ee6aa446c0",
-          "family_hint": "research/som",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-08",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -2287,7 +2263,7 @@
         {
           "name": "research/source-return-attribution-2026-11-07",
           "head_sha": "f562a39c57993b0c21249cf59631f914626b56dc",
-          "family_hint": "research/source",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-07",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -2296,7 +2272,7 @@
         {
           "name": "research/vanja-r18-physical-rate-common-gate-2026-11-10",
           "head_sha": "4201d39b8c955726ffc9de70b54019a466e42c58",
-          "family_hint": "research/vanja",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-10",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -2305,7 +2281,7 @@
         {
           "name": "research/vanja-r19-capture-independence-audit-2026-11-10",
           "head_sha": "80b5661c6f2703627fc47c1ca813cf6e945e99e7",
-          "family_hint": "research/vanja",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-10",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -2314,7 +2290,7 @@
         {
           "name": "research/vanja-r20-two-ledger-audit-backaction-2026-11-10",
           "head_sha": "7e3f172d21e657fe65a2bcb1448a193f7a8bf2d3",
-          "family_hint": "research/vanja",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-10",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -2323,7 +2299,7 @@
         {
           "name": "research/vanja-r21-graded-audit-backaction-2026-11-10",
           "head_sha": "ffee1340392c500f14859e0a539771b765352977",
-          "family_hint": "research/vanja",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-10",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -2332,7 +2308,7 @@
         {
           "name": "research/vanja-r22-adaptive-buffer-calibration-2026-11-10",
           "head_sha": "b9ae95a1f8dfef2141f3ab8edbf06d8adf65a998",
-          "family_hint": "research/vanja",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-10",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -2341,7 +2317,7 @@
         {
           "name": "research/vanja-r23-witness-calibration-transport-2026-11-10",
           "head_sha": "1054f56d1b7c1870f0e26a298bf71ce4f7a920d4",
-          "family_hint": "research/vanja",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-10",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -2350,7 +2326,7 @@
         {
           "name": "research/vanja-r24-latent-contact-anchor-2026-11-10",
           "head_sha": "aefedd86f221cbf9495c7c55d7625391018e4310",
-          "family_hint": "research/vanja",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-10",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -2359,7 +2335,7 @@
         {
           "name": "research/vanja-r25-selection-amplification-2026-11-10",
           "head_sha": "45804f840f987cd4d38db2b6460a5758356be0cd",
-          "family_hint": "research/vanja",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-10",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -2368,7 +2344,7 @@
         {
           "name": "research/vanja-r26-historical-closure-selector-clock-audit-2026-11-10",
           "head_sha": "2348356522c4cec6d472f91b99993eb1f94017f8",
-          "family_hint": "research/vanja",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-10",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -2377,7 +2353,7 @@
         {
           "name": "research/vanja-r27-source-gate-prospective-physics-2026-11-10",
           "head_sha": "a5172da4aaf252e0c8e650dd2409db94b66d3e5d",
-          "family_hint": "research/vanja",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-10",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -2386,7 +2362,7 @@
         {
           "name": "research/vanja-r28-oki-release-gate-2026-11-10",
           "head_sha": "e13e464671cd0a416ce9bb6c9564f5693f656101",
-          "family_hint": "research/vanja",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-10",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -2395,7 +2371,7 @@
         {
           "name": "research/vanja-r29-vilde-micro-source-reconciliation-2026-11-10",
           "head_sha": "881fd0e81dbc030c5a19330ed4ccd56e34106b55",
-          "family_hint": "research/vanja",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-10",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -2404,7 +2380,7 @@
         {
           "name": "research/vanja-r30-selje-prereg-selector-audit-2026-11-10",
           "head_sha": "0f27ec31dd74ebeaea5d4faa364ea155130ef533",
-          "family_hint": "research/vanja",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-10",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -2413,7 +2389,7 @@
         {
           "name": "research/vanja-r31-capture-alias-truls-2026-11-11",
           "head_sha": "1bdab596d67e912acc251f2958fc18476536684f",
-          "family_hint": "research/vanja",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-11",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -2422,7 +2398,7 @@
         {
           "name": "research/vanja-r32-b203-source-priority-2026-11-11",
           "head_sha": "2ef08842622caf77140883fa5ec4c7feb9d35daa",
-          "family_hint": "research/vanja",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-11",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -2431,7 +2407,7 @@
         {
           "name": "research/vanja-r33-rc0-provenance-cfs-2026-11-11",
           "head_sha": "ab27357325f8d5cdd1661563ee6e667a04719c2f",
-          "family_hint": "research/vanja",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-11",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -2440,7 +2416,7 @@
         {
           "name": "research/vanja-r34-nullcone-clock-physical-selection-2026-11-11",
           "head_sha": "2c4e48e2c760bb8989d2d7baf3689bdad85b5a11",
-          "family_hint": "research/vanja",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-11",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -2449,7 +2425,7 @@
         {
           "name": "research/vanja-r35-clock-protocol-scope-2026-11-11",
           "head_sha": "4283c8cb02ab20466bae144a03687f8c68c1e3ed",
-          "family_hint": "research/vanja",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-11",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -2458,7 +2434,7 @@
         {
           "name": "research/vanja-r36-egil-r27-evidence-gate-2026-11-11",
           "head_sha": "86591e4ab975e409b6b14ab12274e967cd28cf73",
-          "family_hint": "research/vanja",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-11",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -2467,7 +2443,7 @@
         {
           "name": "research/vanja-r37-r27-raw-report-binding-2026-11-11",
           "head_sha": "25c88afddfce12d76f62373ed3ebe8b012e666fe",
-          "family_hint": "research/vanja",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-11",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -2476,7 +2452,7 @@
         {
           "name": "research/vanja-r38-zenodo-source-replay-2026-11-11",
           "head_sha": "9864212e40ef2067d1504dd4f430f25bcbee239e",
-          "family_hint": "research/vanja",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-11",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -2485,7 +2461,7 @@
         {
           "name": "research/vanja-r39-shared-image-clock-source-gate-2026-11-11",
           "head_sha": "4ae7dd7064397da044fbe83577793d8fe11b407c",
-          "family_hint": "research/vanja",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-11",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -2494,7 +2470,7 @@
         {
           "name": "research/vanja-r40-entropy-partition-gate-2026-11-11",
           "head_sha": "f2c2154028a432ae50a9ebc08bfeeb1cc24fea72",
-          "family_hint": "research/vanja",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-11",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -2503,7 +2479,7 @@
         {
           "name": "research/vanja-r41-constraint-source-gen-gate-2026-11-11",
           "head_sha": "2af0aa6b19379efca11b62c4758c75d7a729b9c6",
-          "family_hint": "research/vanja",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-11",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -2512,7 +2488,7 @@
         {
           "name": "research/vanja-r42-process-first-priority-gate-2026-11-11",
           "head_sha": "021f0d0fda3676b98c3a266080d23d65fbaee3b6",
-          "family_hint": "research/vanja",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-11",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -2521,7 +2497,7 @@
         {
           "name": "research/vanja-r43-teresa-clock-backaction-priority-2026-11-11",
           "head_sha": "0126ea3ba581036dd62afaef31213c787676cbd7",
-          "family_hint": "research/vanja",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-11",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -2530,7 +2506,7 @@
         {
           "name": "research/vanja-r44-clock-depth-vs-rate-gauge-2026-11-11",
           "head_sha": "94476f662eb03bbf431b380bf71e39a945fada4a",
-          "family_hint": "research/vanja",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-11",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -2539,7 +2515,7 @@
         {
           "name": "research/vanja-r45-hidden-sector-and-gravity-gates-2026-11-11",
           "head_sha": "8714857f9082846e9deb96a7f23d8ffd8de6a5d1",
-          "family_hint": "research/vanja",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-11",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -2548,7 +2524,7 @@
         {
           "name": "research/vanja-r46-third-probe-contact-gate-2026-11-11",
           "head_sha": "29dac829e26f1bb9e19ebe74a33db2ee289537f0",
-          "family_hint": "research/vanja",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-11",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -2557,7 +2533,7 @@
         {
           "name": "research/vanja-r47-multisetting-contact-identifiability-2026-11-11",
           "head_sha": "42b741ebbdb294407c84fcdb2353ef56f1b72b90",
-          "family_hint": "research/vanja",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-11",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -2566,7 +2542,7 @@
         {
           "name": "research/vanja-r48-crossed-calibration-graph-2026-11-11",
           "head_sha": "36e653644f9c28516e1967d095bc0e50c347f0cf",
-          "family_hint": "research/vanja",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-11",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -2575,7 +2551,7 @@
         {
           "name": "research/vanja-r49-attenuation-contact-gate-2026-11-11",
           "head_sha": "72bb207925683ece84975da9799cd762c2d8cf8e",
-          "family_hint": "research/vanja",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-11",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -2584,7 +2560,7 @@
         {
           "name": "research/vanja-r50-physical-selector-release-gate-2026-11-11",
           "head_sha": "87f525bd9c6b68ae0d2241229c329565b63acc99",
-          "family_hint": "research/vanja",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-11",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -2593,7 +2569,7 @@
         {
           "name": "research/vanja-r51-generated-repertoire-selection-priority-2026-11-11",
           "head_sha": "74be525c84a1185db8fee2c6b2751f70a21ba4fc",
-          "family_hint": "research/vanja",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-11",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -2602,7 +2578,7 @@
         {
           "name": "research/vanja-r52-cross-context-identity-gate-2026-11-11",
           "head_sha": "6731ad8689a5eece73d643a934df7e04be2108c6",
-          "family_hint": "research/vanja",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-11",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -2611,7 +2587,7 @@
         {
           "name": "research/vanja-r53-kaja-hedda-selje-priority-2026-11-11",
           "head_sha": "bda2a064055fe71fa86951b0525487163d27d338",
-          "family_hint": "research/vanja-r53-kaja-hedda-selje-priority-2026-11-11",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-11",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -2620,7 +2596,7 @@
         {
           "name": "research/vanja-r54-physical-bootstrap-crosssource-gates-2026-11-12",
           "head_sha": "a890686404b64d46c7742c2eafe3cb824f1db2c6",
-          "family_hint": "research/vanja-r54-physical-bootstrap-crosssource-gates-2026-11-12",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-12",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -2629,7 +2605,7 @@
         {
           "name": "research/vanja-r55-actualization-chirality-clock-gates-2026-11-12",
           "head_sha": "62d34cc4cda6cea6f92970e3889b2d603aec155f",
-          "family_hint": "research/vanja",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-12",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -2638,7 +2614,7 @@
         {
           "name": "research/vanja-r56-lorentz-kink-inertia-source-2026-11-12",
           "head_sha": "5ebe97310cc71ae18d41fed309b48e87ff52528e",
-          "family_hint": "research/vanja",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-12",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -2647,16 +2623,25 @@
         {
           "name": "research/vanja-r57-spatial-probe-source-2026-11-12",
           "head_sha": "4d5e8b055efaf0fe5d2311a24c344b3da0f43d24",
-          "family_hint": "research/vanja",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-12",
           "commit_date_utc": null,
           "full_history_read": false,
           "url": "https://github.com/martintommerstigen/GTRCM/tree/research/vanja-r57-spatial-probe-source-2026-11-12"
         },
         {
+          "name": "research/vanja-r58-reciprocal-probe-kernel-gauge-2026-11-12",
+          "head_sha": "e2af9337f6ea0e1dba58e31c6197cf768ec33fce",
+          "family_hint": "research",
+          "date_in_name_hint": "2026-11-12",
+          "commit_date_utc": null,
+          "full_history_read": false,
+          "url": "https://github.com/martintommerstigen/GTRCM/tree/research/vanja-r58-reciprocal-probe-kernel-gauge-2026-11-12"
+        },
+        {
           "name": "research/vev-operativ-perspektiv-2026-11-07",
           "head_sha": "902aaf4022079f17172925c9058f672a0c2bea4c",
-          "family_hint": "research/vev",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-07",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -2665,7 +2650,7 @@
         {
           "name": "research/2026-10-21-clock-drift-gap",
           "head_sha": "684c7ccc573301aa63d624c697bfc5a60ba5d822",
-          "family_hint": "research/2026",
+          "family_hint": "research",
           "date_in_name_hint": "2026-10-21",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -3070,15 +3055,14 @@
       ],
       "delta_since_previous_snapshot": {
         "new_branches": [
-          "research/vanja-r56-lorentz-kink-inertia-source-2026-11-12",
-          "research/vanja-r57-spatial-probe-source-2026-11-12"
+          "research/vanja-r58-reciprocal-probe-kernel-gauge-2026-11-12"
         ],
         "removed_branches": [],
         "changed_head_sha": [
           {
             "name": "docs/eik-g2-g4-repo-navigation-2026-11-11",
-            "previous_sha": "6e2ea8edf81e8b672c04606892fecd2fdd74fd79",
-            "observed_sha": "c414944795e0a021fb963884b0d0d87e8f6ee6af"
+            "previous_sha": "c414944795e0a021fb963884b0d0d87e8f6ee6af",
+            "observed_sha": "d7f57998326b4e063f024fbd6e9d8b361a1fe876"
           }
         ]
       }
@@ -3091,26 +3075,22 @@
       "api_page_sizes": [
         81
       ],
-      "duplicate_names": false,
+      "duplicate_names": [],
       "all_sha_shapes_valid": true,
       "branch_families_by_name": {
         "docs": 1,
-        "feature/b1": 26,
-        "feature/baton": 3,
-        "feature/evening": 1,
-        "feature": 7,
-        "feature/verified": 1,
+        "feature": 38,
         "fix": 13,
-        "integration/baton": 1,
+        "integration": 1,
         "main": 1,
         "planning": 1,
-        "research/ronja": 25,
+        "research": 25,
         "test": 1
       },
       "branches": [
         {
           "name": "docs/eik-repository-onboarding-2026-11-11",
-          "head_sha": "e96cbf530732e8846011419a8037a78f7da7b9dc",
+          "head_sha": "9a72ecd03dea1c3df849485a234a0339810ec9ae",
           "family_hint": "docs",
           "date_in_name_hint": "2026-11-11",
           "commit_date_utc": null,
@@ -3120,7 +3100,7 @@
         {
           "name": "feature/b1-a-source-turn-revalidation-2026-11-10",
           "head_sha": "c9c1ca3fcc8c1f5d56b98a27bcbef336a85921cc",
-          "family_hint": "feature/b1",
+          "family_hint": "feature",
           "date_in_name_hint": "2026-11-10",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -3129,7 +3109,7 @@
         {
           "name": "feature/b1-admission-broker-2026-11-10",
           "head_sha": "d6e415ca60d38cfae7b819f59c5f00cc950aef59",
-          "family_hint": "feature/b1",
+          "family_hint": "feature",
           "date_in_name_hint": "2026-11-10",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -3138,7 +3118,7 @@
         {
           "name": "feature/b1-b5-launcher-dirfd-2026-11-10",
           "head_sha": "7f5176c4f4608ecb8dc873fbc4135cfb41656134",
-          "family_hint": "feature/b1",
+          "family_hint": "feature",
           "date_in_name_hint": "2026-11-10",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -3147,7 +3127,7 @@
         {
           "name": "feature/b1-bound-socket-identity-2026-11-11",
           "head_sha": "6a8743fe20b4769a55fb9858620be2f0c171109b",
-          "family_hint": "feature/b1",
+          "family_hint": "feature",
           "date_in_name_hint": "2026-11-11",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -3156,7 +3136,7 @@
         {
           "name": "feature/b1-broker-bounded-frames-2026-11-11",
           "head_sha": "f54ba39a943b0297a45ee71229f30838fac054e2",
-          "family_hint": "feature/b1",
+          "family_hint": "feature",
           "date_in_name_hint": "2026-11-11",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -3165,7 +3145,7 @@
         {
           "name": "feature/b1-broker-ui-gate-history-2026-11-10",
           "head_sha": "967aae693c840a7a4b4e26b90178d80d3ee9e38a",
-          "family_hint": "feature/b1",
+          "family_hint": "feature",
           "date_in_name_hint": "2026-11-10",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -3174,7 +3154,7 @@
         {
           "name": "feature/b1-c-reply-snapshot-2026-11-10",
           "head_sha": "dd5a5af710fe68b5e4ccba556efe5e05fdeff76a",
-          "family_hint": "feature/b1",
+          "family_hint": "feature",
           "date_in_name_hint": "2026-11-10",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -3183,7 +3163,7 @@
         {
           "name": "feature/b1-click-start-durable-2026-11-10",
           "head_sha": "6565b964ca321f3033ed6a9b053bb94c218a00ab",
-          "family_hint": "feature/b1",
+          "family_hint": "feature",
           "date_in_name_hint": "2026-11-10",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -3192,7 +3172,7 @@
         {
           "name": "feature/b1-cross-target-source-spend-2026-11-11",
           "head_sha": "fd6084f9919c23e2e0fc149436fb0742a7a32a4a",
-          "family_hint": "feature/b1",
+          "family_hint": "feature",
           "date_in_name_hint": "2026-11-11",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -3201,7 +3181,7 @@
         {
           "name": "feature/b1-h25-legacy-next-digest-gate-2026-11-11",
           "head_sha": "f5dd9d71015da1961d3f9ad5f123c77ac32a348d",
-          "family_hint": "feature/b1",
+          "family_hint": "feature",
           "date_in_name_hint": "2026-11-11",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -3210,7 +3190,7 @@
         {
           "name": "feature/b1-h26-r27-preconnect-entry-2026-11-11",
           "head_sha": "4f854dfefd7da1b9ab23c02eb9209d3709961ad0",
-          "family_hint": "feature/b1",
+          "family_hint": "feature",
           "date_in_name_hint": "2026-11-11",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -3219,7 +3199,7 @@
         {
           "name": "feature/b1-lock-postsection-uncertainty-2026-11-11",
           "head_sha": "f74799b42b27cd50df41a884c01493912601ae86",
-          "family_hint": "feature/b1",
+          "family_hint": "feature",
           "date_in_name_hint": "2026-11-11",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -3228,7 +3208,7 @@
         {
           "name": "feature/b1-observed-turn-digest-2026-11-10",
           "head_sha": "e17e709749ae242e51f16582bdbe480ae5744c60",
-          "family_hint": "feature/b1",
+          "family_hint": "feature",
           "date_in_name_hint": "2026-11-10",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -3237,7 +3217,7 @@
         {
           "name": "feature/b1-pinned-broker-socket-2026-11-11",
           "head_sha": "1414b92aaad49e0bb3136eb3fe3d3ed8c883610e",
-          "family_hint": "feature/b1",
+          "family_hint": "feature",
           "date_in_name_hint": "2026-11-11",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -3246,7 +3226,7 @@
         {
           "name": "feature/b1-post-c-source-revalidation-2026-11-11",
           "head_sha": "a5bc800dfa5dba4fbdc2583d4f805ac2313bed13",
-          "family_hint": "feature/b1",
+          "family_hint": "feature",
           "date_in_name_hint": "2026-11-11",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -3255,7 +3235,7 @@
         {
           "name": "feature/b1-r21-scoped-dispatch-2026-11-11",
           "head_sha": "3c0e37e7e16ff5df26b8c731c558ab4c84e6d50c",
-          "family_hint": "feature/b1",
+          "family_hint": "feature",
           "date_in_name_hint": "2026-11-11",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -3264,7 +3244,7 @@
         {
           "name": "feature/b1-r22-readonly-source-observer-2026-11-11",
           "head_sha": "4d00f7c7f5eb1e36b1b0afe46d8f1c341fdffe7e",
-          "family_hint": "feature/b1",
+          "family_hint": "feature",
           "date_in_name_hint": "2026-11-11",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -3273,7 +3253,7 @@
         {
           "name": "feature/b1-r24-observer-preflight-2026-11-11",
           "head_sha": "7775f4400ee602506fee74bff2d0ba0e244c9030",
-          "family_hint": "feature/b1",
+          "family_hint": "feature",
           "date_in_name_hint": "2026-11-11",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -3282,7 +3262,7 @@
         {
           "name": "feature/b1-r25-lifetime-enforcement-2026-11-11",
           "head_sha": "8d652e2a76adcd70675567cb5c97d2b4870c169f",
-          "family_hint": "feature/b1",
+          "family_hint": "feature",
           "date_in_name_hint": "2026-11-11",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -3291,7 +3271,7 @@
         {
           "name": "feature/b1-readonly-greg-readiness-2026-11-11",
           "head_sha": "044b5366ca21b44541d370291e749149cbed543a",
-          "family_hint": "feature/b1",
+          "family_hint": "feature",
           "date_in_name_hint": "2026-11-11",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -3300,7 +3280,7 @@
         {
           "name": "feature/b1-shared-group-broker-endpoint-2026-11-11",
           "head_sha": "848c889541afadf46d2699dc01d0d27f3cc60f37",
-          "family_hint": "feature/b1",
+          "family_hint": "feature",
           "date_in_name_hint": "2026-11-11",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -3309,7 +3289,7 @@
         {
           "name": "feature/b1-short-ui-lock-2026-11-11",
           "head_sha": "b981e0aaf5237de054b342f5065d71587265ce5d",
-          "family_hint": "feature/b1",
+          "family_hint": "feature",
           "date_in_name_hint": "2026-11-11",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -3318,7 +3298,7 @@
         {
           "name": "feature/b1-snapshot-only-relay-2026-11-11",
           "head_sha": "76b2c01c4ee10e4f15175b76e27f113d81e13a17",
-          "family_hint": "feature/b1",
+          "family_hint": "feature",
           "date_in_name_hint": "2026-11-11",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -3327,7 +3307,7 @@
         {
           "name": "feature/b1-source-payload-digest-2026-11-11",
           "head_sha": "fcb77f70f99222b30fd0a648edee6262d3552af0",
-          "family_hint": "feature/b1",
+          "family_hint": "feature",
           "date_in_name_hint": "2026-11-11",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -3336,7 +3316,7 @@
         {
           "name": "feature/b1-verified-peer-single-hop-2026-11-10",
           "head_sha": "fb49b63653821dd2bbe7578e75aa878385f13eaf",
-          "family_hint": "feature/b1",
+          "family_hint": "feature",
           "date_in_name_hint": "2026-11-10",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -3345,7 +3325,7 @@
         {
           "name": "feature/b1-verified-peer-two-hop-2026-11-10",
           "head_sha": "f1961385fdb0dab5ad47bfccf012e07429f26882",
-          "family_hint": "feature/b1",
+          "family_hint": "feature",
           "date_in_name_hint": "2026-11-10",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -3354,7 +3334,7 @@
         {
           "name": "feature/baton-greg-local-executor-2026-11-11",
           "head_sha": "d555926cc497d3c18aff5933976e92cee96fa991",
-          "family_hint": "feature/baton",
+          "family_hint": "feature",
           "date_in_name_hint": "2026-11-11",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -3363,7 +3343,7 @@
         {
           "name": "feature/baton-readonly-install-status-bus-2026-11-11",
           "head_sha": "a97c49aed44841ad729b3c28c556ed01208fb70e",
-          "family_hint": "feature/baton",
+          "family_hint": "feature",
           "date_in_name_hint": "2026-11-11",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -3372,7 +3352,7 @@
         {
           "name": "feature/baton-remote-b1-loopback-2026-11-10",
           "head_sha": "fd44c93f44a7a2298e7a0bce91f2fcddc5ecee2e",
-          "family_hint": "feature/baton",
+          "family_hint": "feature",
           "date_in_name_hint": "2026-11-10",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -3381,7 +3361,7 @@
         {
           "name": "feature/evening-local-terminal-2026-11-10",
           "head_sha": "cbf5732ce63eff9dac3a374ff5ada8b3ae302189",
-          "family_hint": "feature/evening",
+          "family_hint": "feature",
           "date_in_name_hint": "2026-11-10",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -3453,7 +3433,7 @@
         {
           "name": "feature/verified-wake-ledger",
           "head_sha": "b576bd0e5de8a478907da34cbe1e622a66e28d01",
-          "family_hint": "feature/verified",
+          "family_hint": "feature",
           "date_in_name_hint": null,
           "commit_date_utc": null,
           "full_history_read": false,
@@ -3579,7 +3559,7 @@
         {
           "name": "integration/baton-desktop-launcher-2026-11-10",
           "head_sha": "bda1839cc57d552dee185daef432b5b7c9746eb4",
-          "family_hint": "integration/baton",
+          "family_hint": "integration",
           "date_in_name_hint": "2026-11-10",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -3606,7 +3586,7 @@
         {
           "name": "research/ronja-r9-rustworld-pinned-source-2026-11-10",
           "head_sha": "f5f71585768efb04e55bc437d3639306fec48876",
-          "family_hint": "research/ronja",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-10",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -3615,7 +3595,7 @@
         {
           "name": "research/ronja-r10-rustworld-source-cli-2026-11-10",
           "head_sha": "490f6632c7e1e77d74158ec71e136758d37cf4a4",
-          "family_hint": "research/ronja",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-10",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -3624,7 +3604,7 @@
         {
           "name": "research/ronja-r11-source-broker-2026-11-10",
           "head_sha": "955e14e382e2045a89fa46f0f829b2371a68b556",
-          "family_hint": "research/ronja",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-10",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -3633,7 +3613,7 @@
         {
           "name": "research/ronja-r12-source-broker-deadline-2026-11-10",
           "head_sha": "fa550d046f3c22322ee8881986be9262929b91f8",
-          "family_hint": "research/ronja",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-10",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -3642,7 +3622,7 @@
         {
           "name": "research/ronja-r13-source-broker-startup-rollback-2026-11-11",
           "head_sha": "e38e45e749fb81e7a1dbbee54c0e43f29211bce1",
-          "family_hint": "research/ronja",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-11",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -3651,7 +3631,7 @@
         {
           "name": "research/ronja-r14-source-broker-parent-fd-2026-11-11",
           "head_sha": "cbb1d28f68bc614a637ee82a6646786245821dfe",
-          "family_hint": "research/ronja",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-11",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -3660,7 +3640,7 @@
         {
           "name": "research/ronja-r15-evidence-parent-fd-2026-11-11",
           "head_sha": "9d1a05075ae0d780e5378ed0b659d646e3df6f71",
-          "family_hint": "research/ronja",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-11",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -3669,7 +3649,7 @@
         {
           "name": "research/ronja-r16-endpoint-inode-2026-11-11",
           "head_sha": "c3d64f8a729090d3a731d8ea1586d4712a57df71",
-          "family_hint": "research/ronja",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-11",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -3678,7 +3658,7 @@
         {
           "name": "research/ronja-r17-source-probe-2026-11-11",
           "head_sha": "d9abb93b79e0b23fd555ce18967fe669b2498fcd",
-          "family_hint": "research/ronja",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-11",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -3687,7 +3667,7 @@
         {
           "name": "research/ronja-r18-readonly-host-manifest-2026-11-11",
           "head_sha": "af2258760374f37459a9f456277535f5ff18cfda",
-          "family_hint": "research/ronja",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-11",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -3696,7 +3676,7 @@
         {
           "name": "research/ronja-r19-create-only-desktop-2026-11-11",
           "head_sha": "ade149cf3ac4fb13f91fb8d37ad7c3702928fe75",
-          "family_hint": "research/ronja",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-11",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -3705,7 +3685,7 @@
         {
           "name": "research/ronja-r20-retirement-quarantine-2026-11-11",
           "head_sha": "cbb12056fe7af287afaed223f3485223e598eb3e",
-          "family_hint": "research/ronja",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-11",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -3714,7 +3694,7 @@
         {
           "name": "research/ronja-r21-sender-uid-scope-2026-11-11",
           "head_sha": "7fb167b8dd5aee0450ee0adb9125e80697050301",
-          "family_hint": "research/ronja",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-11",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -3723,7 +3703,7 @@
         {
           "name": "research/ronja-r22-observed-source-handoff-2026-11-11",
           "head_sha": "b0e81a646d5941f7a1eaeb9cdea27506abd2fb47",
-          "family_hint": "research/ronja",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-11",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -3732,7 +3712,7 @@
         {
           "name": "research/ronja-r23-frame-credentials-2026-11-11",
           "head_sha": "961f49a7230c65e479cb252a33a38fee634b5a2e",
-          "family_hint": "research/ronja",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-11",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -3741,7 +3721,7 @@
         {
           "name": "research/ronja-r24-observer-boundary-2026-11-11",
           "head_sha": "1a52dc5b03acef2f6ba4621bc4edbec2413eed0f",
-          "family_hint": "research/ronja",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-11",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -3750,7 +3730,7 @@
         {
           "name": "research/ronja-r25-seccomp-observer-lifetime-2026-11-11",
           "head_sha": "4366521d2194ca936d1fb46bf0a29fcf40dce196",
-          "family_hint": "research/ronja",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-11",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -3759,7 +3739,7 @@
         {
           "name": "research/ronja-r26-sealed-unix-channel-2026-11-11",
           "head_sha": "1e1858465002a367cee6b2f38cff6411e22fa47f",
-          "family_hint": "research/ronja",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-11",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -3768,7 +3748,7 @@
         {
           "name": "research/ronja-r27-four-session-seal-2026-11-11",
           "head_sha": "0f6935461e8a40e143f9497ce792dcc18bc10f9c",
-          "family_hint": "research/ronja",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-11",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -3777,7 +3757,7 @@
         {
           "name": "research/ronja-remote-security-2026-11-10",
           "head_sha": "f3c7d1729f9bb7b6d138e0f4242549f6fca4abbe",
-          "family_hint": "research/ronja",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-10",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -3786,7 +3766,7 @@
         {
           "name": "research/ronja-remote-security-r2-2026-11-10",
           "head_sha": "988c665b26eb0a60b7c60b334f7f629962a7ce19",
-          "family_hint": "research/ronja",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-10",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -3795,7 +3775,7 @@
         {
           "name": "research/ronja-remote-security-r3-2026-11-10",
           "head_sha": "dc3a3b651ff6da05340358c90f78f51613055277",
-          "family_hint": "research/ronja",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-10",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -3804,7 +3784,7 @@
         {
           "name": "research/ronja-remote-security-r4-2026-11-10",
           "head_sha": "8aa44e64279946d5fe516aad6b6bca7ed2b8acbf",
-          "family_hint": "research/ronja",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-10",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -3813,7 +3793,7 @@
         {
           "name": "research/ronja-remote-security-r5-tls-2026-11-10",
           "head_sha": "06a6d0f68dd1a4bc8bbe09f14d97e570402a1479",
-          "family_hint": "research/ronja",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-10",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -3822,7 +3802,7 @@
         {
           "name": "research/ronja-remote-security-r6-corpus-2026-11-10",
           "head_sha": "05beb7d35fc70343cd8ea74a48533411224c47fb",
-          "family_hint": "research/ronja",
+          "family_hint": "research",
           "date_in_name_hint": "2026-11-10",
           "commit_date_utc": null,
           "full_history_read": false,
@@ -3844,8 +3824,8 @@
         "changed_head_sha": [
           {
             "name": "docs/eik-repository-onboarding-2026-11-11",
-            "previous_sha": "382230d72802d0877d4c3da288c53891f5931d04",
-            "observed_sha": "e96cbf530732e8846011419a8037a78f7da7b9dc"
+            "previous_sha": "e96cbf530732e8846011419a8037a78f7da7b9dc",
+            "observed_sha": "9a72ecd03dea1c3df849485a234a0339810ec9ae"
           }
         ]
       }
@@ -4174,6 +4154,15 @@
       "source_url": "https://github.com/martintommerstigen/GTRCM/blob/research/vanja-r57-spatial-probe-source-2026-11-12/research/vanja/r57/2026-11-12_R57_C101_C104_SPATIAL_PROBE_SOURCE_IDENTIFIABILITY.md",
       "retrieval": "fetched_via_authorized_connector_2026-11-12",
       "coverage": "Direct source body read; conditional field-model results only; no full history or nature measurement"
+    },
+    {
+      "repository": "martintommerstigen/GTRCM",
+      "ref": "research/vanja-r58-reciprocal-probe-kernel-gauge-2026-11-12",
+      "path": "research/vanja/r58/2026-11-12_R58_C105_C109_RECIPROCAL_KERNEL_GAUGE.md",
+      "blob_sha": "187accd38a14fc55bac9054eef497beeee4c86c5",
+      "source_url": "https://github.com/martintommerstigen/GTRCM/blob/research/vanja-r58-reciprocal-probe-kernel-gauge-2026-11-12/research/vanja/r58/2026-11-12_R58_C105_C109_RECIPROCAL_KERNEL_GAUGE.md",
+      "retrieval": "fetched_via_authorized_connector_2026-11-12",
+      "coverage": "Original body read; conditional two-body Gaussian convolution/kernel-gauge; no full branch history or nature measurement"
     }
   ],
   "navigation_quality_controls": {
@@ -4302,24 +4291,13 @@
       "scope": "offline inventory/fixture validation only"
     },
     "latest_refresh_2026_11_12": {
-      "branch_tips": 411,
-      "repo_counts": {
-        "GTRCM": 330,
-        "Baton": 81
-      },
-      "new_source_anchors": [
-        "R56",
-        "R57"
-      ],
-      "new_source_shas": [
-        "041dc8f874a4755f23bd7344a8cc9aafaf9ef40d",
-        "b9393a273bbd30c1a4c9911786bb1f584a23cc09"
-      ],
-      "newly_rechecked_originals": 3,
-      "previous_source_route_checks": "21/21 from prior run; two new sources directly fetched in this run",
-      "no_complete_branch_histories": true,
-      "live_Greg_checked": false,
-      "independent_new_LLM_trials": 0
+      "branch_tips": 412,
+      "owner_repos": 2,
+      "selected_anchors": 35,
+      "fixture_tasks": 24,
+      "full_histories_read": 0,
+      "independent_llm_trials": 0,
+      "scope": "Non-atomic paginated snapshot; navigation branch self-head may change after this commit"
     },
     "r55_source_priority_gate_2026_11_12": {
       "checked_direct_sources": 5,
@@ -4348,6 +4326,18 @@
       ],
       "finding": "R56 C98 derives M=E/c² only under imported Lorentz field dynamics; C99/C100 reject universal source and symmetry-free inertia. R57 C101–C104 compares two physical probe couplings and shows uniform acceleration does not identify finite-wavelength source response. Inger Lise 27 Oct already had independent dynamic inertia and source counterexample.",
       "scope": "Selected model sources, not exhaustive historical priority, natural gravitation, or independent LLM trial."
+    },
+    "r58_reciprocal_kernel_gate_2026_11_12": {
+      "source_blob": "187accd38a14fc55bac9054eef497beeee4c86c5",
+      "predecessors": [
+        "Inger Lise 2026-10-27",
+        "Vanja R48",
+        "Vanja R56",
+        "Vanja R57"
+      ],
+      "finding": "Dynamic source+probe recoil and momentum conservation do not identify spatial profile/kernel factorization; relative variance differences and rank-one minors provide conditional tests.",
+      "evidence": "source-read, source-reported 10/10 tests and CI success; not independently re-executed; no natural-law GEN",
+      "navigation_case": "S24"
     }
   }
 }
