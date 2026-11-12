@@ -14,6 +14,10 @@ SHA = re.compile(r"[0-9a-f]{40}\Z")
 
 def check(inventory, fixture):
     errors = []
+    if not inventory.get("repositories"):
+        errors.append("missing repository inventory")
+    if not fixture.get("tasks"):
+        errors.append("empty routing fixture cannot pass")
     anchors = {}
     for anchor in inventory.get("selected_source_file_anchors", []):
         key = (anchor.get("repository"), anchor.get("ref"), anchor.get("path"))
@@ -29,7 +33,13 @@ def check(inventory, fixture):
         if "branches" not in repo:
             continue  # RustWorld is a project/branch, not a third repository.
         name = repo.get("full_name")
+        if name in branches:
+            errors.append(f"duplicate repository record: {name}")
+        if not isinstance(name, str) or not name.startswith("martintommerstigen/"):
+            errors.append(f"invalid repository identity: {name!r}")
         names = [b.get("name") for b in repo["branches"]]
+        if any(not isinstance(n, str) or not n.strip() for n in names):
+            errors.append(f"blank/malformed branch name: {name}")
         if len(names) != len(set(names)):
             errors.append(f"duplicate branch names: {name}")
         if len(names) != repo.get("branch_count"):
@@ -57,6 +67,12 @@ def check(inventory, fixture):
         ids.add(task_id)
         source = task.get("canonical", {})
         key = (source.get("repository"), source.get("ref"), source.get("path"))
+        if any(not isinstance(v, str) or not v for v in key):
+            errors.append(f"{task_id}: missing or malformed source locator")
+        path = key[2]
+        if isinstance(path, str) and (path.startswith("/") or "\\\\" in path or
+                                      any(p in ("", ".", "..") for p in path.split("/"))):
+            errors.append(f"{task_id}: unsafe/noncanonical source path")
         sha = source.get("blob_sha_snapshot")
         expected_url = f"https://github.com/{key[0]}/blob/{key[1]}/{key[2]}"
         if source.get("url") != expected_url:
