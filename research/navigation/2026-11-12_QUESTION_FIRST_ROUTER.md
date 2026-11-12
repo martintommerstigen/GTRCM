@@ -2,6 +2,10 @@
 
 **12 November 2026 · compact newcomer entry · private GTRCM.** This is an index, not a physics theorem, an agent identity, authorization to use Greg, or proof of a running service. [The former 21,792-character detailed router is preserved verbatim](2026-11-12_QUESTION_FIRST_ROUTER_HISTORY.md) for historical context; its intermediate counts are dated checkpoints, not current status.
 
+## Before following a branch: check its PR lifecycle
+
+The [12 November PR/branch lifecycle index](2026-11-12_EIK_PR_LIFECYCLE_INDEX.json) maps **every observed PR** in both owner-affiliated repositories to its head branch, current branch tip, base, and open/draft/merged/closed state. This is the missing complement to the branch-tip inventory: **a branch existing does not mean its PR was merged or its code deployed**. In this snapshot GTRCM has 137 open PRs (136 draft), while Baton has 66 open draft PRs, 5 merged and 8 closed without merge. PR head SHA and current branch tip differ in four historical PR records; inspect both before relying on an old PR. These are paginated, non-atomic metadata observations, not complete code reviews.
+
 ## First minute: answer the question already asked
 
 1. Classify the question: **GTRCM ontology/physics; earlier claim or correction; RustWorld software; Baton transport; or installed/live behavior.** Do not scan hundreds of branch names.
