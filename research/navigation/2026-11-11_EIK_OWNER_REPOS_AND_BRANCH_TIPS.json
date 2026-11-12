@@ -4395,6 +4395,14 @@
       ],
       "finding": "R59 cross-arity identification requires same kernel across pair/triple contacts; R60 within-triple geometry contrast permits distinct pair/triple kernels but assumes common K3 between geometries; Tuva 22 Oct earlier common third witness is a different cumulant construction.",
       "scope": "R59/R60/Tuva original source bodies read and blob checked, not 414 histories or physical measurements."
+    },
+    "canonical_26_route_recheck_2026_11_12": {
+      "routes": 26,
+      "matched_blob_sha": 26,
+      "drift": 0,
+      "checked_date_utc": "2026-11-12",
+      "method": "26 GitHub fetch_file exact repo/ref/path calls with first three lines returned; connector provided full Git blob SHA; compared with dated fixture and inventory; structural consistency checked separately.",
+      "scope": "Source existence and blob identity only, not 26 complete source-body readings, no full branch histories, no independent fresh LLM A/B trial or physical validation."
     }
   }
 }
