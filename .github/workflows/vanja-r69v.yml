@@ -1,0 +1,24 @@
+name: R69V finite recurrence hypotheses
+on:
+  push:
+    paths:
+      - 'experiments/vanja/r69v/**'
+      - 'experiments/vanja/r68v/**'
+      - '.github/workflows/vanja-r69v.yml'
+  pull_request:
+    paths:
+      - 'experiments/vanja/r69v/**'
+      - 'experiments/vanja/r68v/**'
+      - '.github/workflows/vanja-r69v.yml'
+jobs:
+  stdlib:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Compile
+        run: python -m py_compile experiments/vanja/r69v/finite_recurrence.py
+      - name: Test hypotheses (not infinite-time recurrence)
+        run: python experiments/vanja/r69v/finite_recurrence.py
