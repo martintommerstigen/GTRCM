@@ -45,10 +45,10 @@
     "independent_fresh_llm_trials": 0,
     "canonical_url_rule": "Exact https://github.com/{repository}/blob/{ref}/{path}; mismatched, missing or external URL fails even when SHA/path in JSON are correct",
     "selected_route_live_recheck": {
-      "checked": 16,
-      "matched": 16,
-      "checked_date_utc": "2026-11-11",
-      "scope": "All 16 exact canonical repo/ref/path source bodies fetched via GitHub connector; S03 drift found and old/new bodies inspected before updating. Does not test correctness of claims or run fresh LLM agents."
+      "checked": 21,
+      "matched": 21,
+      "checked_date_utc": "2026-11-12",
+      "scope": "All 21 canonical repo/ref/path source blobs freshly fetched and SHA-matched via authorized GitHub connector. Source verification only; not a new-LLM trial, semantic claim verification, Greg-live test or nature experiment."
     },
     "historical_priority_gate": "For general strong Markov lumpability, open 11 October original before citing later Hedda/Selje/Svanhild; for physically participating meter, read Sigrid 13 October; for differential/generator closure, Selje 28 October remains the earliest verified within the checked subset. Neither is a complete history or physical GEN.",
     "r55_priority_gate": "S17–S21 require locating older Eik/Kaja/Riss/Roger originals before R55 synthesis; five source blobs freshly checked 2026-11-12. Earlier S01–S16 recheck date remains 2026-11-11."
