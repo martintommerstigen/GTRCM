@@ -10,7 +10,7 @@
 - [R59](https://github.com/martintommerstigen/GTRCM/blob/research/vanja-r59-cross-arity-contact-2026-11-12/research/vanja/r59/2026-11-12_R59_C110_C114_CROSS_ARITY_CONTACT.md), blob `8864d5b256f41a5e812f9703a9b92a3e982d4a8d`: allerede kjent korrelasjonsmoteksempel.
 - [R60](https://github.com/martintommerstigen/GTRCM/blob/research/vanja-r60-within-arity-geometry-contrast-2026-11-12/research/vanja/r60/2026-11-12_R60_C115_C120_WITHIN_ARITY_GEOMETRY_CONTRAST.md), blob `67d6696311ba0db071cfadaeb51000781953b4fd`: positiv invers gitt uavhengighet; eksplisitt advarsel om korrelasjon, og holdout `T_C-T_B=3(S_13-S_23)`.
 - [Tuva, 22. oktober](https://github.com/martintommerstigen/GTRCM/blob/tuva/clock-holonomy-response-2026-10-21/notes/2026-10-22_tuva_common_witness_cumulants.md): tidligere arbeid om felles vitne og kumulanter. Ikke tilskrive R61 det generelle behovet for kildeuavhengighet.
-- GitHub-søk i PR-titler etter `covariance gauge`, `correlated geometry`, `tetrad correlation`, `independence relative probe` fant ingen dokumentert identisk resultatkombinasjon. Dette er **ikke** en full historisk nyhetskontroll; ingen komplette grenhistorier, Greg/Mac eller private filer ble lest. Kovariansprojeksjon og tetradrestriksjoner er kjent lineær algebra/statistikk.
+- GitHub-søk i PR-titler etter `covariance gauge`, `correlated geometry`, `firepunktskontrast correlation`, `independence relative probe` fant ingen dokumentert identisk resultatkombinasjon. Dette er **ikke** en full historisk nyhetskontroll; ingen komplette grenhistorier, Greg/Mac eller private filer ble lest. Kovariansprojeksjon og firepunktsrestriksjoner er kjent lineær algebra/statistikk.
 
 ## C121 — presis korreksjon av hva R60-holdouten tester
 
@@ -76,13 +76,13 @@ S12+S34-S13-S24 = 0,
 S12+S34-S14-S23 = 0.
 ```
 
-Disse er to uavhengige tetrad-kontraster; de kansellerer `k2` og alle fire marginalvarianser. For `Cov(Z1,Z2)=0.2` og øvrige off-diagonaler null gir begge `-0.4`. En genuint fjerde medvirkende deltaker kan altså avvise denne uavhengighetsmodellen uten å introdusere en absolutt posisjonsmåler.
+Disse er to uavhengige additive firepunktskontraster; de kansellerer `k2` og alle fire marginalvarianser. For `Cov(Z1,Z2)=0.2` og øvrige off-diagonaler null gir begge `-0.4`. En genuint fjerde medvirkende deltaker kan altså avvise denne uavhengighetsmodellen uten å introdusere en absolutt posisjonsmåler.
 
 **Men ikke alle korrelasjoner kan avvises.** For ethvert antall deltakere er `Sigma'=D+1a^T+a1^T` eksakt usynlig for alle `sum(g)=0` så lenge begge kovariansmatriser er fysisk gyldige. En fjerde deltaker gir *noen* nye uavhengige restriksjoner, ikke en allvitende observatør.
 
 ## C125 — hva ville være en faktisk fysisk prøve?
 
-Frys først fire deltakere og en uavhengig dokumentert **felles** par-kernel, med separert måleproveniens. Mål seks par-kontaktbredder og lås begge tetrad-kontrastene før avlesning. Hvis en av dem er signifikant ikke-null etter systematiske kontroller, er uavhengig-profilmodellen falsifisert. Hvis begge er null, er uavhengighet **ikke bevist**: fellesmodestøy, ukjent korrelasjon og kernelvariasjon kan fremdeles skjules. Kontroller genuin gjensidig tilbakevirkning og at målerens egne koblinger ikke blir regnet som en uavhengig kilde ved navnebytte.
+Frys først fire deltakere og en uavhengig dokumentert **felles** par-kernel, med separert måleproveniens. Mål seks par-kontaktbredder og lås begge firepunktskontrastene før avlesning. Hvis en av dem er signifikant ikke-null etter systematiske kontroller, er uavhengig-profilmodellen falsifisert. Hvis begge er null, er uavhengighet **ikke bevist**: fellesmodestøy, ukjent korrelasjon og kernelvariasjon kan fremdeles skjules. Kontroller genuin gjensidig tilbakevirkning og at målerens egne koblinger ikke blir regnet som en uavhengig kilde ved navnebytte.
 
 ## C126 — metodisk konsekvens for GTRCM
 
@@ -90,4 +90,4 @@ R60s inverse er matematisk korrekt **gitt** uavhengige interne profiler. R61 vis
 
 Dette er en **NEG om identifiserbarhet**, ikke en GTRCM-generert mikrolov. Rom, klokke, kovarians, Gauss-lov, uavhengighet, kernel, Hamiltonfunksjon og naturkonstanter er fortsatt importerte eller åpne. R16/R17/G3 står åpne.
 
-**Reproduksjon:** `python3 experiments/vanja/r61/covariance_quotient.py` (Python-standardbibliotek, eksakte `Fraction`-kontroller) — 11/11 lokale tester PASS 12. november 2026. CI skal kontrolleres separat. Testene inkluderer 289 relative tregeometrier, positiv definit moteksempel, heldout-identitet, hele Gauss-karakteristiske funksjonen, to firekropps-tetrader, og en korrelert firekroppsmodell som fortsatt er usynlig.
+**Reproduksjon:** `python3 experiments/vanja/r61/covariance_quotient.py` (Python-standardbibliotek, eksakte `Fraction`-kontroller) — 11/11 lokale tester PASS 12. november 2026. CI skal kontrolleres separat. Testene inkluderer 289 relative tregeometrier, positiv definit moteksempel, heldout-identitet, hele Gauss-karakteristiske funksjonen, to firekropps-firepunktskontraster, og en korrelert firekroppsmodell som fortsatt er usynlig.
