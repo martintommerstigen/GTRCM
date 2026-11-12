@@ -4288,6 +4288,13 @@
       ],
       "finding": "Eik R7 predates Egil R13 for narrow quantum-actualization question; Kaja H1 repairs H0 reflection alias; Riss R13 and Roger R13 constrain distinct chirality claims; R55 is synthesis not physical GEN",
       "scope": "Selected original source bodies only; no exhaustive history, live machine test or independent new-LLM trial."
+    },
+    "anchor_recheck_2026_11_12": {
+      "routes": 21,
+      "matched_blob_sha": 21,
+      "drift": 0,
+      "checked_date_utc": "2026-11-12",
+      "scope": "All 21 selected canonical routes directly fetched and SHA-matched against dated fixture; 32 anchors total; not 409 histories or independent LLM performance."
     }
   }
 }
