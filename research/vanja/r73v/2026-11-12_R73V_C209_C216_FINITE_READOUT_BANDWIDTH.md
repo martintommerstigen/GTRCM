@@ -49,6 +49,8 @@ Med `g=2,h=1,ar=ac=1`:
 
 Tallene i tabellen er avrundinger av eksakte rasjonale løsninger. Fortegnene og de fire store brøkene ved epsilon=1,100 testes **eksakt**. Siden den rasjonale funksjonen `P_B(epsilon)-P_A(epsilon)` er kontinuerlig for `epsilon>0`, finnes minst én likhetsverdi **mellom 68 og 69**. Ingen global entydighet for roten er påstått.
 
+**Uavhengig toveis kontroll, h=11/10:** Hovedtabellen ved h=1 er bevisst en enklere, enveis-effektiv kontroll (g=2, men h=1 gir ingen faktisk rateendring fra register til klokke). Vi testet derfor også **g=2, h=11/10**, hvor begge retninger endrer overgangsrater. Eksakt rasjonalregning gir ved epsilon=1: `P_A≈0.787793`, `P_B≈0.787897`, altså `B-A≈+0.000103794`. Ved epsilon=10: `P_A≈0.848127`, `P_B≈0.846962`, altså `B-A≈−0.001164922`. Fortegnet snur også i en ikke-trivielt toveis kinetisk koblet modell. Testen verifiserer de fire **eksakte brøkene** og begge påvirkningsretninger. Dette er fremdeles ikke en autonom energibalanse for detektoren.
+
 **NEG:** Den samme kilde-/klokkeprepareringen og de samme to alternative ratelovene kan gi motsatt A/B-kontrast når bare detektorhastigheten endres. R72Vs idealiserte terskelhendelse er ikke automatisk identisk med en endelig fysisk avlesning.
 
 ## C213 — to kontroller som binder fortolkningen
@@ -72,7 +74,7 @@ En operativ falsifikator for akkurat denne valgte modellen ville være å holde 
 
 ## C215 — reproduserbarhet
 
-Kjør `python3 experiments/vanja/r73v/finite_detector_latency.py`. Seks `unittest`-grupper, inkludert (1) felles 15-state detailed balance; (2) eksakte rasjonale sannsynligheter og motsatt fortegn; (3) eksakt fortegnsbrakett 68–69; (4) R72Vs idealgrense; (5) likevektsbasert treg detektor og asymmetrisk port; (6) ugyldige rater og variasjon av h. Standardbiblioteket er nok. Dette kontrollerer matematikk for en valgt modell, ikke naturfysikk.
+Kjør `python3 experiments/vanja/r73v/finite_detector_latency.py`. Syv `unittest`-grupper, inkludert (1) felles 15-state detailed balance; (2) eksakte rasjonale sannsynligheter og motsatt fortegn; (3) eksakt fortegnsbrakett 68–69; (4) R72Vs idealgrense; (5) likevektsbasert treg detektor og asymmetrisk port; (6) eksakt toveis-koblet fortegnsreversering ved h=11/10; (7) ugyldige rater og variasjon av h. Standardbiblioteket er nok. Dette kontrollerer matematikk for en valgt modell, ikke naturfysikk.
 
 ## C216 — GTRCM-konsekvens og neste grense
 
