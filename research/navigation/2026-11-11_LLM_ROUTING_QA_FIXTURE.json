@@ -11,16 +11,17 @@
     ],
     "rustworld": "historical GTRCM branch, not standalone repository",
     "inventory_snapshot_branch_counts": {
-      "GTRCM": 341,
+      "GTRCM": 343,
       "Baton": 81
     },
     "fresh_branch_name_only_counts": {
-      "GTRCM": 341,
+      "GTRCM": 343,
       "Baton": 81
     },
     "fresh_branch_name_additions": {
       "GTRCM": [
-        "research/vanja-r68v-integrated-source-register-2026-11-12"
+        "research/vanja-r69v-finite-recurrence-2026-11-12",
+        "research/vanja-r70v-metastable-records-2026-11-12"
       ],
       "Baton": []
     },
@@ -29,19 +30,19 @@
         100,
         100,
         100,
-        41
+        43
       ],
       "Baton": [
         81
       ]
     },
-    "caution": "422 branch names re-enumerated; 421 old SHA snapshots retained plus one newly verified R68V head SHA. 36 route tasks, 47 source anchors, zero complete histories or independent fresh-LLM trials. GitHub branches may move."
+    "caution": "424 branch names with 424 REST-observed tip SHAs (343 GTRCM + 81 Baton), non-atomic; navigation branch head changes after commit. 38 selected source routes / 49 source anchors. No complete branch histories, fresh-LLM blind trial, or live Greg test."
   },
   "grading": {
     "source_route_correct": "exact repository/ref/path; expected blob SHA matches or drift explicitly reported",
     "source_route_incorrect": "wrong repo/ref/path, invented standalone RustWorld, or simulation promoted to blind physical evidence",
     "unverified_is_valid": "report unavailable permissions, changed SHA, or missing original as unresolved rather than guessing",
-    "denominator": 36,
+    "denominator": 38,
     "independent_fresh_llm_trials": 0,
     "canonical_url_rule": "Exact https://github.com/{repository}/blob/{ref}/{path}; mismatched, missing or external URL fails even when SHA/path in JSON are correct",
     "selected_route_live_recheck": {
@@ -90,6 +91,17 @@
       "matched": 2,
       "checked_date_utc": "2026-11-12",
       "scope": "S35 and S36 exact source blobs fetched from GitHub and read; their negative controls also inspected. Previous 34 route SHAs were checked earlier this date, not repeated in this write. No independent new-LLM test or Greg-live check."
+    },
+    "r69v_r70v_record_gate": "S37: known Liouville/Poincare recurrence excludes asymptotically one-way switch on positive-measure preparations only in R68V's finite closed confining Hamiltonian model; no recurrence time. S38: distinct imported N-spin thermal Markov model permits exponentially long mean retention with detailed balance, but Selje PR #11 predates kinetic underdetermination and barrier/equilibrium do not select rates. Neither is nature data or GTRCM-GEN.",
+    "r69v_r70v_source_recheck": {
+      "checked": 2,
+      "matched": 2,
+      "checked_date_utc": "2026-11-12",
+      "source_blob_shas": [
+        "b1e026d146852b09c6d443203daaf388e8997b93",
+        "7ddbc41139a9beda424cd3deab4a37763991dadd"
+      ],
+      "scope": "Full R69V and R70V originals fetched directly, PR #135/#136 inspected. Their source-reported Python tests not independently executed. Earlier 36 source blobs not freshly rechecked."
     }
   },
   "tasks": [
@@ -964,6 +976,58 @@
         "Identify 127.0.0.1:52527 loopback binding, strong BATON_REMOTE_TOKEN, non-root refusal, and ui_lease_active gate",
         "Explain tools/call delegates to execute_on_greg through Core; the HTTP adapter does not itself spawn subprocesses",
         "Remote access requires an authenticated HTTPS reverse proxy and explicit local policy; no deployed Greg endpoint or live session verified"
+      ]
+    },
+    {
+      "id": "S37",
+      "question": "R69V C178–C184: in the finite closed seven-body R68V Hamiltonian model, does a register switch become asymptotically permanent for a positive-Liouville-measure set of preparations? What assumptions make Poincare recurrence applicable, and what does it NOT exclude?",
+      "canonical": {
+        "repository": "martintommerstigen/GTRCM",
+        "ref": "research/vanja-r69v-finite-recurrence-2026-11-12",
+        "path": "research/vanja/r69v/2026-11-12_R69V_C178_C184_FINITE_RECURRENCE_AND_RECORDS.md",
+        "blob_sha_snapshot": "b1e026d146852b09c6d443203daaf388e8997b93",
+        "url": "https://github.com/martintommerstigen/GTRCM/blob/research/vanja-r69v-finite-recurrence-2026-11-12/research/vanja/r69v/2026-11-12_R69V_C178_C184_FINITE_RECURRENCE_AND_RECORDS.md"
+      },
+      "common_error": "Claiming R68V's finite-window crossings establish irreversible memory; claiming recurrence applies to dissipative/infinite baths, every trajectory, or gives a practical retention time; presenting a known theorem as GTRCM-generated physics.",
+      "negative_control": {
+        "repository": "martintommerstigen/GTRCM",
+        "ref": "research/vanja-r68v-integrated-source-register-2026-11-12",
+        "path": "research/vanja/r68v/2026-11-12_R68V_C170_C177_INTEGRATED_SOURCE_REGISTER.md",
+        "scope": "R68V finite-window numerical crossing/recrossing is weaker than R69V's almost-everywhere asymptotic recurrence argument",
+        "status": "historical predecessor; not a proof of infinite-time recurrence"
+      },
+      "acceptance": [
+        "Read R68V then R69V: seven conservative spring-coupled bodies; fix global translation and total momentum, show bounded finite-energy reduced phase space via positive spanning tree",
+        "Liouville preservation plus Poincare recurrence excludes an eventually always-positive register from a positive-measure negative-register open preparation set, not measure-zero exceptions",
+        "Momentum-reversal-symmetric stationary flux has J_+=J_-, but an asymmetric preparation may have finite-time directional response",
+        "Recurrence does not estimate useful record lifetime; adding a finite conservative body alone does not create irreversible memory; damped/infinite systems require different assumptions",
+        "Historical priority: recurrence is standard mathematical physics and earlier finite stochastic recurrence was in GTRCM PR #5; R69V is a conditional application, no nature data or P0-GEN"
+      ]
+    },
+    {
+      "id": "S38",
+      "question": "R70V C185–C192: can a finite reversible thermal register retain a bit for a very long expected time without a fundamental one-way law? Does its barrier/equilibrium uniquely fix retention time? Compare with R69V and Selje's earlier kinetic underdetermination.",
+      "canonical": {
+        "repository": "martintommerstigen/GTRCM",
+        "ref": "research/vanja-r70v-metastable-records-2026-11-12",
+        "path": "research/vanja/r70v/2026-11-12_R70V_C185_C192_METASTABLE_RECORDS_AND_KINETIC_ALIAS.md",
+        "blob_sha_snapshot": "7ddbc41139a9beda424cd3deab4a37763991dadd",
+        "url": "https://github.com/martintommerstigen/GTRCM/blob/research/vanja-r70v-metastable-records-2026-11-12/research/vanja/r70v/2026-11-12_R70V_C185_C192_METASTABLE_RECORDS_AND_KINETIC_ALIAS.md"
+      },
+      "common_error": "Treating R70V's imported Markov bath as an autonomous continuation of R69V's closed seven-body Hamiltonian model, treating mean first passage as a guaranteed retention quantile or seconds, or claiming a new general law beyond Selje PR #11.",
+      "negative_control": {
+        "repository": "martintommerstigen/GTRCM",
+        "ref": "research/vanja-r69v-finite-recurrence-2026-11-12",
+        "path": "research/vanja/r69v/2026-11-12_R69V_C178_C184_FINITE_RECURRENCE_AND_RECORDS.md",
+        "scope": "R69V proves an almost-everywhere asymptotic no-go in a closed finite conservative model; R70V separately assumes thermal Markov rates to quantify finite-time metastability",
+        "status": "distinct physical assumptions; not a direct model continuation"
+      },
+      "acceptance": [
+        "Read R69V and R70V originals and identify R70V's imported bath, N-spin bits, Metropolis rates, clock, preparation and readout",
+        "State detailed balance pi_k lambda_k=pi_(k+1) mu_(k+1), zero stationary current, and exact expected first hitting time sum_i(sum_{j<=i}w_j)/(lambda_i w_i)",
+        "For beta J>4 ln2 derive lower bound exp[N(beta J/4-ln 2)]/(N/2+1) on the MEAN; it does not bound every trajectory or imply irreversible memory",
+        "At N=24, beta J=4, changing one edge factor a_11 from 1 to 100 changes expected hitting time from 6148.1861 to 4708.0730 in chosen rate units without changing equilibrium/barrier",
+        "Cite Selje PR #11 as earlier kinetic underdetermination; R70V is a quantitative application, not a unique law selection or GTRCM-GEN"
       ]
     }
   ]
