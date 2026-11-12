@@ -1,0 +1,26 @@
+name: New LLM source routing checks
+on:
+  push:
+    branches:
+      - docs/eik-g2-g4-repo-navigation-2026-11-11
+    paths:
+      - 'research/navigation/**'
+      - '.github/workflows/navigation-routing.yml'
+  pull_request:
+    paths:
+      - 'research/navigation/**'
+      - '.github/workflows/navigation-routing.yml'
+permissions:
+  contents: read
+jobs:
+  offline-routing:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check JSON source-routing consistency
+        run: python3 research/navigation/check_routing_fixture.py
+      - name: Run negative routing regression tests
+        run: python3 -m unittest discover -s research/navigation -p 'test_check_routing_fixture.py' -v
