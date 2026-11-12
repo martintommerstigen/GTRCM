@@ -11,17 +11,18 @@
     ],
     "rustworld": "historical GTRCM branch, not standalone repository",
     "inventory_snapshot_branch_counts": {
-      "GTRCM": 351,
+      "GTRCM": 352,
       "Baton": 83
     },
     "fresh_branch_name_only_counts": {
-      "GTRCM": 351,
+      "GTRCM": 352,
       "Baton": 83
     },
     "fresh_branch_name_additions": {
       "GTRCM": [
         "research/vanja-r76v-tree-clock-counter-2026-11-12",
-        "research/joint-source-clock-holonomy-counter-2026-11-12"
+        "research/joint-source-clock-holonomy-counter-2026-11-12",
+        "research/vanja-r77v-memory-correlation-2026-11-12"
       ],
       "Baton": [
         "feature/action-authorization-fence-2026-11-12"
@@ -32,13 +33,13 @@
         100,
         100,
         100,
-        51
+        52
       ],
       "Baton": [
         83
       ]
     },
-    "caution": "434 branch tips (351+83) freshly REST-enumerated non-atomically; 60 selected source anchors, 49 routing cases. Source SHA checked for S47–S49; all 434 branch tips enumerated, but no complete branch histories or independent fresh-LLM trials; Baton PR #84 is an unauthenticated, unintegrated reference only."
+    "caution": "435 branch names (352 GTRCM + 83 Baton) in a non-atomic dated REST snapshot; 61 selected source anchors and 50 routing cases. R77V exact original and blob SHA checked; other branch-tip SHA values are dated, not all re-fetched. No complete branch histories, independent fresh-LLM trials, physical nature validation or live Baton deployment; PR #84 remains an unauthenticated, unintegrated reference."
   },
   "grading": {
     "source_route_correct": "exact repository/ref/path; expected blob SHA matches or drift explicitly reported",
