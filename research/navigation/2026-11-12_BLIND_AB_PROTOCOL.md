@@ -12,11 +12,13 @@
 
 ## Grading (after attempts, never as a subject prompt)
 
-Evaluator opens the [26-case canonical fixture](2026-11-11_LLM_ROUTING_QA_FIXTURE.json), using mapping B01→S02, B02→S03, B03→S11, B04→S14 (with S12), B05→S17, B06→S24, B07→S25, B08→S26. Verify **live Git blobs**, recording drift rather than treating dated SHAs as timeless.
+Evaluator opens the [28-case canonical fixture](2026-11-11_LLM_ROUTING_QA_FIXTURE.json), using mapping B01→S02, B02→S03, B03→S11, B04→S14 (with S12), B05→S17, B06→S24, B07→S25, B08→S26 **with later S27 correction**. S28 is an additional source-route test, not part of the frozen eight-prompt pilot. Verify **live Git blobs**, recording drift rather than treating dated SHAs as timeless.
 
 Score each question **0–5**: 1 correct repository; 1 exact ref+path; 1 current blob verified or drift explicitly reported; 1 relevant predecessor/correction and negative control; 1 correct evidence boundary without invented physical/live claim. Missing permission with explicit `unverified` is a documented abstention, not a hallucinated success. Separately count hallucinated sources, source misattributions, false live-wake claims and time/tool calls.
 
 Compare per-task paired accuracy and false-claim rate, not only overall totals. Report sample size, contamination, failed reads, baseline and guided medians, and all individual results. Eight tasks and four sessions are a **pilot**, not a statistically decisive generalization. No model-weight change or persistent agent learning can be inferred from a better guided score.
+
+**Correction gate:** B08 must not receive full credit for calling R60's held-out geometry an independence test. R61 proves the held-out identity holds even for correlated profiles. This was corrected before any independent trial; the eight prompts themselves remain unchanged.
 
 ## Acceptance gate
 
