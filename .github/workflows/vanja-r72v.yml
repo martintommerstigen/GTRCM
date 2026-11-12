@@ -1,0 +1,30 @@
+name: R72V reversible coupled-clock reversal
+on:
+  push:
+    paths:
+      - 'experiments/vanja/r72v/**'
+      - 'research/vanja/r72v/**'
+      - '.github/workflows/vanja-r72v.yml'
+  pull_request:
+    paths:
+      - 'experiments/vanja/r72v/**'
+      - 'research/vanja/r72v/**'
+      - '.github/workflows/vanja-r72v.yml'
+permissions:
+  contents: read
+jobs:
+  stdlib:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Compile R70V R71V and R72V
+        run: python -m py_compile experiments/vanja/r70v/metastable_record.py experiments/vanja/r71v/retention_clock_race.py experiments/vanja/r72v/coupled_clock_reversal.py
+      - name: Test R70V assumed reversible bath
+        run: python experiments/vanja/r70v/metastable_record.py
+      - name: Test R71V independent-clock reference
+        run: python experiments/vanja/r71v/retention_clock_race.py
+      - name: Test R72V coupled-clock negative control
+        run: python experiments/vanja/r72v/coupled_clock_reversal.py
