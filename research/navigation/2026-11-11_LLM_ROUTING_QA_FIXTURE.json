@@ -11,17 +11,17 @@
     ],
     "rustworld": "historical GTRCM branch, not standalone repository",
     "inventory_snapshot_branch_counts": {
-      "GTRCM": 335,
+      "GTRCM": 337,
       "Baton": 81
     },
     "fresh_branch_name_only_counts": {
-      "GTRCM": 335,
+      "GTRCM": 337,
       "Baton": 81
     },
     "fresh_branch_name_additions": {
       "GTRCM": [
-        "research/vanja-r61-relative-covariance-alias-2026-11-12",
-        "research/vanja-r62-crossed-witness-same-shot-2026-11-12"
+        "research/vanja-r63-endogenous-relative-dynamics-2026-11-12",
+        "research/vanja-r64-mediated-contact-memory-2026-11-12"
       ],
       "Baton": []
     },
@@ -30,19 +30,19 @@
         100,
         100,
         100,
-        35
+        37
       ],
       "Baton": [
         81
       ]
     },
-    "caution": "416 non-atomic branch tips; 28 structural routes, latest R61/R62 bodies read. No full histories, independent blind LLM trial, nature measurement or Greg-live test."
+    "caution": "418 non-atomic SHA-bearing branch tips; 30 structural source routes; zero full histories or independent fresh-LLM trials (12 Nov 2026)."
   },
   "grading": {
     "source_route_correct": "exact repository/ref/path; expected blob SHA matches or drift explicitly reported",
     "source_route_incorrect": "wrong repo/ref/path, invented standalone RustWorld, or simulation promoted to blind physical evidence",
     "unverified_is_valid": "report unavailable permissions, changed SHA, or missing original as unresolved rather than guessing",
-    "denominator": 28,
+    "denominator": 30,
     "independent_fresh_llm_trials": 0,
     "canonical_url_rule": "Exact https://github.com/{repository}/blob/{ref}/{path}; mismatched, missing or external URL fails even when SHA/path in JSON are correct",
     "selected_route_live_recheck": {
@@ -56,7 +56,14 @@
     "r56_r57_gate": "S22–S23 separate conditional Lorentz inertia, unforced gravitational source, and finite-wavelength physical-probe identifiability; compare with 5 Oct NEG and Inger Lise 27 Oct.",
     "r58_kernel_gate": "S24 requires distinguishing reciprocal momentum conservation from source/kernel identification; prior R48 calibration gauge and R57 static-probe limits are distinct; rank-one minor can falsify single-channel separability but not identify unique kernel.",
     "r59_r60_contact_gate": "S25 requires cross-arity shared kernel for determinant 4; S26 requires two distinct within-triple geometries with common K3, not K2=K3, for determinant -8; Tuva's older third witness is a distinct statistical cumulant model.",
-    "r61_r62_correction_gate": "S26 must be read with S27: R60 heldout cannot establish independence; S28 gives conditional full-Sigma identification but its reference independence cannot be proved by the same relative observations."
+    "r61_r62_correction_gate": "S26 must be read with S27: R60 heldout cannot establish independence; S28 gives conditional full-Sigma identification but its reference independence cannot be proved by the same relative observations.",
+    "r63_r64_dynamic_contact_gate": "S29: Kaja 19 Oct precedes R63; adaptive equivariance preserves global blind mode despite physical third-body contrast. S30: R64 all-frequency cross-response aliases mediators; separately calibrated self-response distinguishes examples, not unique microphysics. No nature measurement.",
+    "latest_new_route_live_recheck": {
+      "checked": 2,
+      "matched": 2,
+      "checked_date_utc": "2026-11-12",
+      "scope": "R63/R64 exact GitHub source blob SHA matches; prior 28-case recheck remains historical; no new independent LLM trial."
+    }
   },
   "tasks": [
     {
@@ -728,6 +735,56 @@
         "State same-shot and reference/noise independence as imported physical assumptions",
         "Explain global H transformation leaves A,B identical while changing Sigma and introducing dependence",
         "Give failed-shot-pairing, shared-reference, or backaction falsifier; no claim of physical verification"
+      ]
+    },
+    {
+      "id": "S29",
+      "question": "Find R63 C134–C139. Can arbitrary adaptive relative observation reveal a globally equivariant translation blind mode? Compare Kaja's 19 October original, the conditional third-body H=2 acceleration contrast 6, equal-coupling negative control, and global translation gauge.",
+      "canonical": {
+        "repository": "martintommerstigen/GTRCM",
+        "ref": "research/vanja-r63-endogenous-relative-dynamics-2026-11-12",
+        "path": "research/vanja/r63/2026-11-12_R63_C134_C139_ENDOGENOUS_GAUGE_DYNAMICS.md",
+        "blob_sha_snapshot": "cfd35db902cb519cd900e292d23027c98867efe5",
+        "url": "https://github.com/martintommerstigen/GTRCM/blob/research/vanja-r63-endogenous-relative-dynamics-2026-11-12/research/vanja/r63/2026-11-12_R63_C134_C139_ENDOGENOUS_GAUGE_DYNAMICS.md"
+      },
+      "common_error": "Attributing dynamic observability first to R63 or claiming adaptive relative controls can break whole-system equivariant translation, or mistaking imported springs/masses/time for GTRCM-GEN.",
+      "negative_control": {
+        "repository": "martintommerstigen/GTRCM",
+        "ref": "kaja/gtrcm-proof-roadmap-2026-10-19",
+        "path": "research/2026-10-19-kaja-dynamic-observability.md",
+        "scope": "Earlier dynamic observability result; equal k/m and whole-system translation are R63 negative controls",
+        "status": "earlier source"
+      },
+      "acceptance": [
+        "Read Kaja 19 Oct before R63 and compare blobs",
+        "Explain adaptive equivariance and persistent global translation blind mode",
+        "State delta q''=H(k2/m2-k1/m1)=6 for chosen parameters; equal coupling gives zero",
+        "Classify as conditional Newtonian model, not GTRCM-GEN or nature measurement"
+      ]
+    },
+    {
+      "id": "S30",
+      "question": "Find R64 C140–C146. Does a complete cross-response spectrum uniquely identify a hidden mediator? Give two distinct triples with identical chi12=6/(5-omega²), self-response at omega²=1, and Kaja/R63 historical precedence. Is reduced memory fundamental irreversibility?",
+      "canonical": {
+        "repository": "martintommerstigen/GTRCM",
+        "ref": "research/vanja-r64-mediated-contact-memory-2026-11-12",
+        "path": "research/vanja/r64/2026-11-12_R64_C140_C146_DYNAMIC_MEDIATED_CONTACT.md",
+        "blob_sha_snapshot": "2efd7a8efff73db2bd58654b66f5a4cf90863b68",
+        "url": "https://github.com/martintommerstigen/GTRCM/blob/research/vanja-r64-mediated-contact-memory-2026-11-12/research/vanja/r64/2026-11-12_R64_C140_C146_DYNAMIC_MEDIATED_CONTACT.md"
+      },
+      "common_error": "Claiming all-frequency cross-response identifies a unique mediator or reduced non-Markovian memory is fundamental dissipation or an archive.",
+      "negative_control": {
+        "repository": "martintommerstigen/GTRCM",
+        "ref": "research/vanja-r63-endogenous-relative-dynamics-2026-11-12",
+        "path": "research/vanja/r63/2026-11-12_R63_C134_C139_ENDOGENOUS_GAUGE_DYNAMICS.md",
+        "scope": "R63 dynamic third-body observability does not identify hidden mediator; R64 supplies exact cross-channel alias and self-response contrast",
+        "status": "direct predecessor"
+      },
+      "acceptance": [
+        "Read Kaja 19 Oct, R63 and R64 with exact source blobs",
+        "State (2,3,1) and (4,12/7,8/7) share chi12=6/(5-omega²)",
+        "State self-response at omega²=1 differs -1 vs -1/2; calibration is imported",
+        "Distinguish reversible expanded model from reduced memory; no physical measurement or GTRCM-GEN"
       ]
     }
   ]
