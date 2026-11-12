@@ -111,6 +111,25 @@ class R73VTests(unittest.TestCase):
             self.assertLess(abs(readout(v,F(1,10000))-slow_limit()),F(1,1000))
             self.assertLess(abs(readout(v,F(1,10000),ar=2)-slow_limit(2,1)),F(1,1000))
 
+    def test_nontrivial_two_way_coupling_still_reverses(self):
+        # g=2 and h=11/10: BOTH clock->register and register->clock
+        # alter rates. A finite detector can still invert the contrast.
+        h = F(11,10)
+        states,q = generator("A",2,h)
+        ix = {s:i for i,s in enumerate(states)}
+        self.assertEqual(q[ix[(0,1)]][ix[(1,1)]],
+                         2*q[ix[(0,0)]][ix[(1,0)]])
+        self.assertEqual(q[ix[(1,0)]][ix[(1,1)]],
+                         h*q[ix[(0,0)]][ix[(0,1)]])
+        a1,b1 = readout("A",1,h=h),readout("B",1,h=h)
+        a10,b10 = readout("A",10,h=h),readout("B",10,h=h)
+        self.assertEqual(a1,F(12713304847098,16137728584805))
+        self.assertEqual(b1,F(12126325102349640,15390613720253039))
+        self.assertEqual(a10,F(3709020364409256,4373316860754775))
+        self.assertEqual(b10,F(874365083730232608,1032384496668475231))
+        self.assertGreater(b1-a1,0)
+        self.assertLess(b10-a10,0)
+
     def test_negative_controls(self):
         with self.assertRaises(ValueError): generator("A",0,1)
         with self.assertRaises(ValueError): readout("A",0)
