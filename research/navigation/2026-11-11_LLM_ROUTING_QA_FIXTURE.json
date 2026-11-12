@@ -11,17 +11,16 @@
     ],
     "rustworld": "historical GTRCM branch, not standalone repository",
     "inventory_snapshot_branch_counts": {
-      "GTRCM": 343,
+      "GTRCM": 344,
       "Baton": 81
     },
     "fresh_branch_name_only_counts": {
-      "GTRCM": 343,
+      "GTRCM": 344,
       "Baton": 81
     },
     "fresh_branch_name_additions": {
       "GTRCM": [
-        "research/vanja-r69v-finite-recurrence-2026-11-12",
-        "research/vanja-r70v-metastable-records-2026-11-12"
+        "research/vanja-r71v-equal-mean-retention-clock-2026-11-12"
       ],
       "Baton": []
     },
@@ -30,19 +29,20 @@
         100,
         100,
         100,
-        43
+        44,
+        0
       ],
       "Baton": [
         81
       ]
     },
-    "caution": "424 branch names with 424 REST-observed tip SHAs (343 GTRCM + 81 Baton), non-atomic; navigation branch head changes after commit. 38 selected source routes / 49 source anchors. No complete branch histories, fresh-LLM blind trial, or live Greg test."
+    "caution": "425 branch names (344+81), 50 anchors, 39 routes; only R71V head SHA newly verified, 424 earlier SHAs not freshly rechecked. No complete histories, independent fresh-LLM or live Greg trial."
   },
   "grading": {
     "source_route_correct": "exact repository/ref/path; expected blob SHA matches or drift explicitly reported",
     "source_route_incorrect": "wrong repo/ref/path, invented standalone RustWorld, or simulation promoted to blind physical evidence",
     "unverified_is_valid": "report unavailable permissions, changed SHA, or missing original as unresolved rather than guessing",
-    "denominator": 38,
+    "denominator": 39,
     "independent_fresh_llm_trials": 0,
     "canonical_url_rule": "Exact https://github.com/{repository}/blob/{ref}/{path}; mismatched, missing or external URL fails even when SHA/path in JSON are correct",
     "selected_route_live_recheck": {
@@ -102,7 +102,8 @@
         "7ddbc41139a9beda424cd3deab4a37763991dadd"
       ],
       "scope": "Full R69V and R70V originals fetched directly, PR #135/#136 inspected. Their source-reported Python tests not independently executed. Earlier 36 source blobs not freshly rechecked."
-    }
+    },
+    "r71v_equal_mean_gate": "S39: R70V and Selje PR #11 precede R71V. Reversible N=4 CTMC A/B same mean 2/3 and equilibrium, different variances 5/18 vs 121/360 and independent-clock first-loss probabilities 4/7 vs 240/413. Physical latch and independent reference are not implemented; not GEN."
   },
   "tasks": [
     {
@@ -1028,6 +1029,32 @@
         "For beta J>4 ln2 derive lower bound exp[N(beta J/4-ln 2)]/(N/2+1) on the MEAN; it does not bound every trajectory or imply irreversible memory",
         "At N=24, beta J=4, changing one edge factor a_11 from 1 to 100 changes expected hitting time from 6148.1861 to 4708.0730 in chosen rate units without changing equilibrium/barrier",
         "Cite Selje PR #11 as earlier kinetic underdetermination; R70V is a quantitative application, not a unique law selection or GTRCM-GEN"
+      ]
+    },
+    {
+      "id": "S39",
+      "question": "Does equal mean register lifetime imply equal retention distribution? Read R70V, R71V and earlier Selje kinetic work; what does a reference-clock race prove and assume?",
+      "canonical": {
+        "repository": "martintommerstigen/GTRCM",
+        "ref": "research/vanja-r71v-equal-mean-retention-clock-2026-11-12",
+        "path": "research/vanja/r71v/2026-11-12_R71V_C193_C200_EQUAL_MEAN_DIFFERENT_RETENTION_CLOCK.md",
+        "blob_sha_snapshot": "40d6b034e37241e65625dff3bc20d90f26ab8fb6",
+        "url": "https://github.com/martintommerstigen/GTRCM/blob/research/vanja-r71v-equal-mean-retention-clock-2026-11-12/research/vanja/r71v/2026-11-12_R71V_C193_C200_EQUAL_MEAN_DIFFERENT_RETENTION_CLOCK.md"
+      },
+      "common_error": "Equating mean and distribution, or an assumed independent reference with a fully physical clock/latch, or claiming R71V first discovered kinetic underdetermination.",
+      "negative_control": {
+        "repository": "martintommerstigen/GTRCM",
+        "ref": "research/vanja-r70v-metastable-records-2026-11-12",
+        "path": "research/vanja/r70v/2026-11-12_R70V_C185_C192_METASTABLE_RECORDS_AND_KINETIC_ALIAS.md",
+        "scope": "R70V's expected first-passage time does not identify its full law; Selje PR #11 established earlier kinetic freedom",
+        "status": "related earlier conditional model"
+      },
+      "acceptance": [
+        "Selje PR #11 precedes R71V on kinetic underdetermination",
+        "A=(4,3,1), B=(8,30/13,2) share mean 2/3 and binomial equilibrium but variances 5/18 vs 121/360",
+        "Laplace transform Phi(s)=ab/(s^2+(a+b+d)s+ab); at nu=1 probabilities 4/7 vs 240/413 and difference 28/2891",
+        "Reference independence, prep, latch and energy accounting are assumed or absent",
+        "R71V is imported reversible CTMC, not permanent memory, experimental nature data or P0-GEN"
       ]
     }
   ]
