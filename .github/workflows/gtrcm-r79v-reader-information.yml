@@ -24,5 +24,7 @@ jobs:
         run: python -m py_compile experiments/vanja/r79v/readout_information_gate.py
       - name: R79V full 16-state derivatives and readout tests
         run: python -m unittest discover -s experiments/vanja/r79v -p 'readout_information_gate.py' -v
+      - name: R79V exact rational blind-time certificate
+        run: python experiments/vanja/r79v/certify_blind_time.py
       - name: R78V inherited SWAP reader regression
         run: python -m unittest discover -s experiments/vanja/r78v -p 'reversible_swap_reader.py' -v
