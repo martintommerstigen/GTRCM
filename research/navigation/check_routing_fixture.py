@@ -70,7 +70,7 @@ def check(inventory, fixture):
         if any(not isinstance(v, str) or not v for v in key):
             errors.append(f"{task_id}: missing or malformed source locator")
         path = key[2]
-        if isinstance(path, str) and (path.startswith("/") or "\\\\" in path or
+        if isinstance(path, str) and (path.startswith("/") or "\\" in path or
                                       any(p in ("", ".", "..") for p in path.split("/"))):
             errors.append(f"{task_id}: unsafe/noncanonical source path")
         sha = source.get("blob_sha_snapshot")
