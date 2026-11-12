@@ -6,10 +6,12 @@ on:
       - research/joint-source-clock-holonomy-counter-2026-11-12
     paths:
       - 'experiments/gaia/joint_source_clock_counter_2026_11_12.py'
+      - 'experiments/gaia/joint_r74_clock_marginals_2026_11_12.py'
       - '.github/workflows/joint-source-clock-counter.yml'
   pull_request:
     paths:
       - 'experiments/gaia/joint_source_clock_counter_2026_11_12.py'
+      - 'experiments/gaia/joint_r74_clock_marginals_2026_11_12.py'
       - '.github/workflows/joint-source-clock-counter.yml'
   workflow_dispatch:
 
@@ -26,6 +28,6 @@ jobs:
           persist-credentials: false
       - name: Compile original R74 and new narrow extension
         run: |
-          python3 -m py_compile experiments/vanja/r74v/reversible_flag.py experiments/gaia/joint_source_clock_counter_2026_11_12.py
+          python3 -m py_compile experiments/vanja/r74v/reversible_flag.py experiments/gaia/joint_source_clock_counter_2026_11_12.py experiments/gaia/joint_r74_clock_marginals_2026_11_12.py
       - name: Reproduce boundary controls
-        run: python3 -m unittest -v experiments.gaia.joint_source_clock_counter_2026_11_12
+        run: python3 -m unittest -v experiments.gaia.joint_source_clock_counter_2026_11_12 experiments.gaia.joint_r74_clock_marginals_2026_11_12
