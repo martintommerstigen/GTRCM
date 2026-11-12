@@ -45,11 +45,11 @@
     "independent_fresh_llm_trials": 0,
     "canonical_url_rule": "Exact https://github.com/{repository}/blob/{ref}/{path}; mismatched, missing or external URL fails even when SHA/path in JSON are correct",
     "selected_route_live_recheck": {
-      "checked": 32,
-      "matched": 32,
+      "checked": 34,
+      "matched": 34,
       "drift": 0,
       "checked_date_utc": "2026-11-12",
-      "scope": "All 32 canonical source files fetched via authorized GitHub connector using exact repo/ref/path; each connector-returned blob SHA matched fixture. First two lines were returned for older sources; R65/R66 full originals read. This is identity/existence, not 32 full-body readings, physical validation, complete histories, or independent LLM trials."
+      "scope": "All 34 canonical source files re-fetched via GitHub connector at exact repository/ref/path, with first two lines and returned blob SHA; 34/34 matched the fixture. This is identity/existence, not full-body reading, complete histories, physical verification, or independent fresh-LLM trials."
     },
     "historical_priority_gate": "For general strong Markov lumpability, open 11 October original before citing later Hedda/Selje/Svanhild; for physically participating meter, read Sigrid 13 October; for differential/generator closure, Selje 28 October remains the earliest verified within the checked subset. Neither is a complete history or physical GEN.",
     "r55_priority_gate": "S17–S21 require locating older Eik/Kaja/Riss/Roger originals before R55 synthesis; five source blobs freshly checked 2026-11-12. Earlier S01–S16 recheck date remains 2026-11-11.",
@@ -59,10 +59,10 @@
     "r61_r62_correction_gate": "S26 must be read with S27: R60 heldout cannot establish independence; S28 gives conditional full-Sigma identification but its reference independence cannot be proved by the same relative observations.",
     "r63_r64_dynamic_contact_gate": "S29: Kaja 19 Oct precedes R63; adaptive equivariance preserves global blind mode despite physical third-body contrast. S30: R64 all-frequency cross-response aliases mediators; separately calibrated self-response distinguishes examples, not unique microphysics. No nature measurement.",
     "latest_new_route_live_recheck": {
-      "checked": 2,
-      "matched": 2,
+      "checked": 1,
+      "matched": 1,
       "checked_date_utc": "2026-11-12",
-      "scope": "R65/R66 full original bodies read and exact GitHub blob SHA matched; earlier 30-case verification historical; no independent new LLM or physical test."
+      "scope": "R68V source full original and code read, SHA verified; plus 34/34 canonical files fetched at first two lines and SHA; no independent fresh LLM or nature test."
     },
     "r65_r66_physical_observer_gate": "S31: R65 free actuator recoil and collocated passivity apply to H, not noncollocated G; R64 clamped response is distinct. S32: R66 physical sensor alters source response and creates reversible deformation, not a stable record. Imported classical dynamics; no nature data or GEN.",
     "r67_register_gate": "S33: R67 is a separate autonomous four-body reader/register model, not physically coupled to R66's five-body sensor. A reader can erase bistability; H<E_saddle forbids switching, H>E_saddle does not force it (exact dark mode H=21/4>E_saddle=9/4). High-energy pointer kick can recross; no durable record or natural GEN. Hosted GitHub Actions 43215197235 successful compile and Python test steps.",
