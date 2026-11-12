@@ -47,6 +47,9 @@ Bevis: `Sigma-D=1 a^T+a 1^T` med `a1=(sigma12+sigma13-sigma23)/2`, `a2=(sigma12+
 
 **Viktig domenegrense:** `d_i` kan være negative for en ellers positiv semidefinit `Sigma`. Da er ingen fysisk modell med uavhengige *positive* variansprofiler ekvivalent. Moteksemplet nedenfor har alle `d_i>0`.
 
+
+**Positivt kvotientresultat (betinget):** Sett `P=I-11^T/n`, projektoren på det relative underrommet `H={g:sum(g)=0}`. Dersom kontaktkernel er uavhengig kalibrert og hele familien av relative andre kumulanter `q(g)=g^T Sigma g` er operativt tilgjengelig, bestemmer polarisering `q(g+h)-q(g)-q(h)=2g^T Sigma h` entydig `P Sigma P`. Den bestemmer **ikke** `Sigma`: kjernen til projeksjonen på symmetriske matriser er eksakt `1 a^T+a 1^T`. Dimensjonen til `Sym(H)` er `n(n-1)/2`. For `n=3` er den 3, lik dimensjonen til diagonale profiler; for `n=4` er den 6, mens diagonalmodellen bare har 4 parametere. Dette forklarer både trelegeme-aliaset og de to nye firepunktsrestriksjonene. `P`, kovarians og full probe-tilgang er matematiske **REP-premisser**, ikke ontologiske primitiver.
+
 ## C123 — eksakt, fysisk tillatt korrelert moteksempel som består R60
 
 Velg positiv definit
