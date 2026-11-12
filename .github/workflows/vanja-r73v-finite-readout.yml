@@ -1,0 +1,26 @@
+name: Vanja R73V finite detector regression
+on:
+  push:
+    branches:
+      - research/vanja-r73v-finite-readout-bandwidth-2026-11-12
+  pull_request:
+    paths:
+      - 'experiments/vanja/r73v/**'
+      - 'research/vanja/r73v/**'
+      - '.github/workflows/vanja-r73v-finite-readout.yml'
+  workflow_dispatch:
+
+jobs:
+  exact-finite-detector:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Compile exact model
+        run: python3 -m py_compile experiments/vanja/r73v/finite_detector_latency.py
+      - name: Run exact regression
+        run: python3 experiments/vanja/r73v/finite_detector_latency.py
+      - name: Check inherited R72V
+        run: python3 experiments/vanja/r72v/coupled_clock_reversal.py
