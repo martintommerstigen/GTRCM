@@ -108,7 +108,7 @@ Python-standardbibliotek, 10 unittest:
 9. ensidig profilendring som negativ kontroll;
 10. ugyldige varians- og kvadraturvalg.
 
-Lokal kjøring 2026-11-12: **10/10 PASS**. I Verlet-kontrollen var absolutt impulsavvik `1.94e-16`, energiavvik `-1.07e-10` for dt=0.002 og 2000 steg. Dette er en deterministisk numerisk kontroll av en valgt modell. GitHub CI-status må kontrolleres separat på endelig commit; ingen empirisk naturbekreftelse påstås.
+Lokal kjøring 2026-11-12: **10/10 PASS**. I Verlet-kontrollen var absolutt impulsavvik `1.94e-16`, energiavvik `-1.07e-10` for dt=0.002 og 2000 steg. Dette er en deterministisk numerisk kontroll av en valgt modell. GitHub Actions [43142722653](https://github.com/martintommerstigen/GTRCM/actions/runs/43142722653) ble kontrollert etter siste kode-/workflow-commit `b44d10f`: **SUCCESS**, testjobben og alle 10 unittest var **OK** på den eksakte publiserte grenen. Dette er kodekontroll, ikke empirisk naturbekreftelse.
 
 ## 3. Hva må gjøres før G3?
 
