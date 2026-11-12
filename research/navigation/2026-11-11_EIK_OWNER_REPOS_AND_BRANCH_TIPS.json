@@ -12,20 +12,20 @@
     "Branch tip on this navigation PR will change when this file is committed; inventory is a non-atomic snapshot and must not be treated as a self-consistent live HEAD register.",
     "R48 C68 shows an exactly closed detector cycle is not by itself proof of physically correct source-rate ratios under nonlinear contact.",
     "2026-11-11 refreshed branch snapshot: 407 SHA-bearing tips (326 GTRCM + 81 Baton); 26 selected source anchors; zero complete branch histories; branch counts may change after this write.",
-    "2026-11-12 source return: 327 GTRCM + 81 Baton = 408 non-atomic tips. One new R54 branch; navigation branch SHAs moved. This inventory commit changes its own branch tip after collection."
+    "2026-11-12 source return: 327 GTRCM + 81 Baton = 408 non-atomic tips. One new R54 branch; navigation branch SHAs moved. This inventory commit changes its own branch tip after collection.",
+    "2026-11-12 R55 source return: 328 GTRCM + 81 Baton = 409 non-atomic branch tips. Eik R7 3 Nov is earlier for the narrower quantum actualization question than Egil R13 4 Nov; R55 is a later source-priority correction, not new GEN."
   ],
   "repositories": [
     {
       "full_name": "martintommerstigen/GTRCM",
       "visibility": "private",
       "default_branch": "main",
-      "branch_count": 327,
+      "branch_count": 328,
       "api_page_sizes": [
         100,
         100,
         100,
-        27,
-        0
+        28
       ],
       "duplicate_names": false,
       "all_sha_shapes_valid": true,
@@ -243,7 +243,7 @@
         },
         {
           "name": "docs/eik-g2-g4-repo-navigation-2026-11-11",
-          "head_sha": "bc345bfb4955d2e513a2c4a4e0355a815b1a4429",
+          "head_sha": "6e2ea8edf81e8b672c04606892fecd2fdd74fd79",
           "family_hint": "docs",
           "date_in_name_hint": "2026-11-11",
           "commit_date_utc": null,
@@ -2627,6 +2627,15 @@
           "url": "https://github.com/martintommerstigen/GTRCM/tree/research/vanja-r54-physical-bootstrap-crosssource-gates-2026-11-12"
         },
         {
+          "name": "research/vanja-r55-actualization-chirality-clock-gates-2026-11-12",
+          "head_sha": "62d34cc4cda6cea6f92970e3889b2d603aec155f",
+          "family_hint": "research/vanja",
+          "date_in_name_hint": "2026-11-12",
+          "commit_date_utc": null,
+          "full_history_read": false,
+          "url": "https://github.com/martintommerstigen/GTRCM/tree/research/vanja-r55-actualization-chirality-clock-gates-2026-11-12"
+        },
+        {
           "name": "research/vev-operativ-perspektiv-2026-11-07",
           "head_sha": "902aaf4022079f17172925c9058f672a0c2bea4c",
           "family_hint": "research/vev",
@@ -3043,14 +3052,14 @@
       ],
       "delta_since_previous_snapshot": {
         "new_branches": [
-          "research/vanja-r54-physical-bootstrap-crosssource-gates-2026-11-12"
+          "research/vanja-r55-actualization-chirality-clock-gates-2026-11-12"
         ],
         "removed_branches": [],
         "changed_head_sha": [
           {
             "name": "docs/eik-g2-g4-repo-navigation-2026-11-11",
-            "previous_sha": "6a19e3250b222fa97faa85a6db5f912c6237bb2f",
-            "observed_sha": "bc345bfb4955d2e513a2c4a4e0355a815b1a4429"
+            "previous_sha": "bc345bfb4955d2e513a2c4a4e0355a815b1a4429",
+            "observed_sha": "6e2ea8edf81e8b672c04606892fecd2fdd74fd79"
           }
         ]
       }
@@ -3061,8 +3070,7 @@
       "default_branch": "main",
       "branch_count": 81,
       "api_page_sizes": [
-        81,
-        0
+        81
       ],
       "duplicate_names": false,
       "all_sha_shapes_valid": true,
@@ -3083,7 +3091,7 @@
       "branches": [
         {
           "name": "docs/eik-repository-onboarding-2026-11-11",
-          "head_sha": "8e3beaec86e0f54ab44e87b8c2d5cd71a78d0c84",
+          "head_sha": "382230d72802d0877d4c3da288c53891f5931d04",
           "family_hint": "docs",
           "date_in_name_hint": "2026-11-11",
           "commit_date_utc": null,
@@ -3817,8 +3825,8 @@
         "changed_head_sha": [
           {
             "name": "docs/eik-repository-onboarding-2026-11-11",
-            "previous_sha": "61083217324e276f21eb818dd4740fd1518005a6",
-            "observed_sha": "8e3beaec86e0f54ab44e87b8c2d5cd71a78d0c84"
+            "previous_sha": "8e3beaec86e0f54ab44e87b8c2d5cd71a78d0c84",
+            "observed_sha": "382230d72802d0877d4c3da288c53891f5931d04"
           }
         ]
       }
@@ -4080,6 +4088,55 @@
       "source_url": "https://github.com/martintommerstigen/GTRCM/blob/research/vanja-r54-physical-bootstrap-crosssource-gates-2026-11-12/research/vanja/r54/2026-11-12_R54_C88_C92_PHYSICAL_BOOTSTRAP_CROSSSOURCE_GATES.md",
       "retrieval": "fetched_via_authorized_connector_2026-11-12",
       "coverage": "R54 C88-C93 cross-source synthesis read directly; original prior source bodies not re-fetched in this navigation run; zero complete histories."
+    },
+    {
+      "repository": "martintommerstigen/GTRCM",
+      "ref": "research/eik-full-physics-2026-11-03",
+      "path": "research/eik/2026-11-03_EIK_R7_RELATIV_KVANTEAKTUALISERING.md",
+      "blob_sha": "726220e86c10dc335bb810b313876afe5d3e0aea",
+      "source_url": "https://github.com/martintommerstigen/GTRCM/blob/research/eik-full-physics-2026-11-03/research/eik/2026-11-03_EIK_R7_RELATIV_KVANTEAKTUALISERING.md",
+      "original_commit_sha": "2c627cd5f0a4a48bceec2f15dd8a4487fef1bad2",
+      "retrieval": "fetched_via_authorized_connector_2026-11-12",
+      "coverage": "Direct source body checked for S17; no complete branch history or independent nature measurement"
+    },
+    {
+      "repository": "martintommerstigen/GTRCM",
+      "ref": "kaja/tid-gravitasjon-2026-10-17",
+      "path": "notes/2026-10-17_kaja_tid_gravitasjon_H1_identitetskontroll.md",
+      "blob_sha": "79da45cdc55428ce21c5682dc6dcae981ea196a5",
+      "source_url": "https://github.com/martintommerstigen/GTRCM/blob/kaja/tid-gravitasjon-2026-10-17/notes/2026-10-17_kaja_tid_gravitasjon_H1_identitetskontroll.md",
+      "original_commit_sha": "b9202e38637219ba6842e9cb252eb1b416a6476f",
+      "retrieval": "fetched_via_authorized_connector_2026-11-12",
+      "coverage": "Direct source body checked for S18; no complete branch history or independent nature measurement"
+    },
+    {
+      "repository": "martintommerstigen/GTRCM",
+      "ref": "research/riss-r13-chiral-access-and-anomaly-2026-11-07",
+      "path": "research/riss/2026-11-07_RISS_R13_KIRALITET_KONTAKT_OG_ANOMALI.md",
+      "blob_sha": "8f19ac33f8eee5e6f100808b31afb583a341214c",
+      "source_url": "https://github.com/martintommerstigen/GTRCM/blob/research/riss-r13-chiral-access-and-anomaly-2026-11-07/research/riss/2026-11-07_RISS_R13_KIRALITET_KONTAKT_OG_ANOMALI.md",
+      "original_commit_sha": "4328ebbb0ba6effc860bcdd025a959a50373eb25",
+      "retrieval": "fetched_via_authorized_connector_2026-11-12",
+      "coverage": "Direct source body checked for S19; no complete branch history or independent nature measurement"
+    },
+    {
+      "repository": "martintommerstigen/GTRCM",
+      "ref": "research/roger-r9-full-physics-2026-11-03",
+      "path": "research/roger/2026-11-03_R13_SYMMETRISK_LOV_FLERE_REALISERTE_REGIMER.md",
+      "blob_sha": "03880ec57c8756f8049238ce0c36ae2efeb62024",
+      "source_url": "https://github.com/martintommerstigen/GTRCM/blob/research/roger-r9-full-physics-2026-11-03/research/roger/2026-11-03_R13_SYMMETRISK_LOV_FLERE_REALISERTE_REGIMER.md",
+      "original_commit_sha": "2cf87a61090997eb6dd77db07a7b042d27b69c6d",
+      "retrieval": "fetched_via_authorized_connector_2026-11-12",
+      "coverage": "Direct source body checked for S20; no complete branch history or independent nature measurement"
+    },
+    {
+      "repository": "martintommerstigen/GTRCM",
+      "ref": "research/vanja-r55-actualization-chirality-clock-gates-2026-11-12",
+      "path": "research/vanja/r55/2026-11-12_R55_C94_C97_JA_CLOCK_CHIRALITY_SOURCE_RETURN.md",
+      "blob_sha": "0500e3e53117c0f6f0f65e36e68fc646cbafe6c6",
+      "source_url": "https://github.com/martintommerstigen/GTRCM/blob/research/vanja-r55-actualization-chirality-clock-gates-2026-11-12/research/vanja/r55/2026-11-12_R55_C94_C97_JA_CLOCK_CHIRALITY_SOURCE_RETURN.md",
+      "retrieval": "fetched_via_authorized_connector_2026-11-12",
+      "coverage": "Direct source body checked for S21; no complete branch history or independent nature measurement"
     }
   ],
   "navigation_quality_controls": {
@@ -4208,16 +4265,29 @@
       "scope": "offline inventory/fixture validation only"
     },
     "latest_refresh_2026_11_12": {
-      "branch_tips": 408,
+      "branch_tips": 409,
       "repo_counts": {
-        "GTRCM": 327,
+        "GTRCM": 328,
         "Baton": 81
       },
-      "new_source_anchor": "R54 C88-C93",
-      "new_source_sha": "16f1593684d4f5a62a8ec3414487afa14e72c460",
+      "new_source_anchor": "R55 C94-C97",
+      "new_source_sha": "0500e3e53117c0f6f0f65e36e68fc646cbafe6c6",
+      "newly_rechecked_originals": 5,
       "no_complete_branch_histories": true,
       "live_Greg_checked": false,
       "independent_new_LLM_trials": 0
+    },
+    "r55_source_priority_gate_2026_11_12": {
+      "checked_direct_sources": 5,
+      "ids": [
+        "S17",
+        "S18",
+        "S19",
+        "S20",
+        "S21"
+      ],
+      "finding": "Eik R7 predates Egil R13 for narrow quantum-actualization question; Kaja H1 repairs H0 reflection alias; Riss R13 and Roger R13 constrain distinct chirality claims; R55 is synthesis not physical GEN",
+      "scope": "Selected original source bodies only; no exhaustive history, live machine test or independent new-LLM trial."
     }
   }
 }
