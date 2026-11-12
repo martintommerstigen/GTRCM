@@ -18,8 +18,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Compile both R76V programs
-        run: python3 -m py_compile experiments/vanja/r76v/reversible_clock_counter.py experiments/vanja/r76v/cycle_holonomy_control.py
+        run: python3 -m py_compile experiments/vanja/r76v/reversible_clock_counter.py experiments/vanja/r76v/cycle_holonomy_control.py experiments/vanja/r76v/lift_r74_counter_control.py
       - name: Exhaustive reversible tree counter checks
         run: python3 experiments/vanja/r76v/reversible_clock_counter.py
       - name: Reversible cycle holonomy positive control
         run: python3 experiments/vanja/r76v/cycle_holonomy_control.py
+      - name: Exact 360-state lift of R74V generator
+        run: python3 experiments/vanja/r76v/lift_r74_counter_control.py
