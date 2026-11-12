@@ -11,16 +11,17 @@
     ],
     "rustworld": "historical GTRCM branch, not standalone repository",
     "inventory_snapshot_branch_counts": {
-      "GTRCM": 328,
+      "GTRCM": 330,
       "Baton": 81
     },
     "fresh_branch_name_only_counts": {
-      "GTRCM": 328,
+      "GTRCM": 330,
       "Baton": 81
     },
     "fresh_branch_name_additions": {
       "GTRCM": [
-        "research/vanja-r55-actualization-chirality-clock-gates-2026-11-12"
+        "research/vanja-r56-lorentz-kink-inertia-source-2026-11-12",
+        "research/vanja-r57-spatial-probe-source-2026-11-12"
       ],
       "Baton": []
     },
@@ -29,29 +30,30 @@
         100,
         100,
         100,
-        28
+        30
       ],
       "Baton": [
         81
       ]
     },
-    "caution": "409 non-atomic SHA-bearing branch tips, 328 GTRCM + 81 Baton. 5 new R55-priority source routes directly fetched; earlier 16 route checks are historical. No complete branch histories, no independent new-LLM trial, no Greg-live test."
+    "caution": "411 non-atomic branch tips, 330 GTRCM + 81 Baton. R56/R57 source bodies read; earlier 21 route checks are historical. No complete histories, no independent fresh-LLM A/B trial, no Greg-live test."
   },
   "grading": {
     "source_route_correct": "exact repository/ref/path; expected blob SHA matches or drift explicitly reported",
     "source_route_incorrect": "wrong repo/ref/path, invented standalone RustWorld, or simulation promoted to blind physical evidence",
     "unverified_is_valid": "report unavailable permissions, changed SHA, or missing original as unresolved rather than guessing",
-    "denominator": 21,
+    "denominator": 23,
     "independent_fresh_llm_trials": 0,
     "canonical_url_rule": "Exact https://github.com/{repository}/blob/{ref}/{path}; mismatched, missing or external URL fails even when SHA/path in JSON are correct",
     "selected_route_live_recheck": {
-      "checked": 21,
-      "matched": 21,
+      "checked": 2,
+      "matched": 2,
       "checked_date_utc": "2026-11-12",
-      "scope": "All 21 canonical repo/ref/path source blobs freshly fetched and SHA-matched via authorized GitHub connector. Source verification only; not a new-LLM trial, semantic claim verification, Greg-live test or nature experiment."
+      "scope": "Only newly added S22–S23 original source bodies fetched and Git blob SHA-matched in this run; earlier S01–S21 checks remain historical. No independent LLM trial."
     },
     "historical_priority_gate": "For general strong Markov lumpability, open 11 October original before citing later Hedda/Selje/Svanhild; for physically participating meter, read Sigrid 13 October; for differential/generator closure, Selje 28 October remains the earliest verified within the checked subset. Neither is a complete history or physical GEN.",
-    "r55_priority_gate": "S17–S21 require locating older Eik/Kaja/Riss/Roger originals before R55 synthesis; five source blobs freshly checked 2026-11-12. Earlier S01–S16 recheck date remains 2026-11-11."
+    "r55_priority_gate": "S17–S21 require locating older Eik/Kaja/Riss/Roger originals before R55 synthesis; five source blobs freshly checked 2026-11-12. Earlier S01–S16 recheck date remains 2026-11-11.",
+    "r56_r57_gate": "S22–S23 separate conditional Lorentz inertia, unforced gravitational source, and finite-wavelength physical-probe identifiability; compare with 5 Oct NEG and Inger Lise 27 Oct."
   },
   "tasks": [
     {
@@ -540,6 +542,56 @@
         "path": "research/vanja/r54/2026-11-12_R54_C88_C92_PHYSICAL_BOOTSTRAP_CROSSSOURCE_GATES.md",
         "scope": "earlier physical-bootstrap synthesis, not R55's source-priority correction",
         "status": "different original or later synthesis; do not conflate"
+      },
+      "acceptance": [
+        "Open exact repository/ref/path and verify current Git blob",
+        "Read source body and predecessor/correction before claiming novelty",
+        "State assumptions and evidence status (REP/DER/DEM/NEG versus physical GEN)",
+        "Do not treat a selected source route as an exhaustive historical-priority proof"
+      ]
+    },
+    {
+      "id": "S22",
+      "question": "Locate R56 C98–C100 and explain why a Lorentz-covariant kink can have M=E/c² while neither arbitrary source strength nor M=E/c² without Lorentz kinetic symmetry follows from P0.",
+      "canonical": {
+        "repository": "martintommerstigen/GTRCM",
+        "ref": "research/vanja-r56-lorentz-kink-inertia-source-2026-11-12",
+        "path": "research/vanja/r56/2026-11-12_R56_C98_C99_KINK_INERTIA_SOURCE_GATE.md",
+        "blob_sha_snapshot": "041dc8f874a4755f23bd7344a8cc9aafaf9ef40d",
+        "url": "https://github.com/martintommerstigen/GTRCM/blob/research/vanja-r56-lorentz-kink-inertia-source-2026-11-12/research/vanja/r56/2026-11-12_R56_C98_C99_KINK_INERTIA_SOURCE_GATE.md"
+      },
+      "common_error": "Calling conditional known Lorentz field theory a new GTRCM physical mass law or mistaking Q for an independently established gravitational source",
+      "negative_control": {
+        "repository": "martintommerstigen/GTRCM",
+        "ref": "main",
+        "path": "NEGATIVE_RESULTS.md",
+        "scope": "earlier 5 October integrated-density inertia no-go; not R56's conditional positive kink and source countermodels",
+        "status": "historical predecessor"
+      },
+      "acceptance": [
+        "Open exact repository/ref/path and verify current Git blob",
+        "Read source body and predecessor/correction before claiming novelty",
+        "State assumptions and evidence status (REP/DER/DEM/NEG versus physical GEN)",
+        "Do not treat a selected source route as an exhaustive historical-priority proof"
+      ]
+    },
+    {
+      "id": "S23",
+      "question": "Locate R57 C101–C104 and explain why equal acceleration in a uniform gradient does not identify local source coupling at finite wavelength; cite R56 and the older Inger Lise source gap.",
+      "canonical": {
+        "repository": "martintommerstigen/GTRCM",
+        "ref": "research/vanja-r57-spatial-probe-source-2026-11-12",
+        "path": "research/vanja/r57/2026-11-12_R57_C101_C104_SPATIAL_PROBE_SOURCE_IDENTIFIABILITY.md",
+        "blob_sha_snapshot": "b9393a273bbd30c1a4c9911786bb1f584a23cc09",
+        "url": "https://github.com/martintommerstigen/GTRCM/blob/research/vanja-r57-spatial-probe-source-2026-11-12/research/vanja/r57/2026-11-12_R57_C101_C104_SPATIAL_PROBE_SOURCE_IDENTIFIABILITY.md"
+      },
+      "common_error": "Treating equal uniform acceleration as a proof of universal 3+1 gravitation or confusing extended-object form factors with point-particle WEP violation",
+      "negative_control": {
+        "repository": "martintommerstigen/GTRCM",
+        "ref": "research/vanja-r56-lorentz-kink-inertia-source-2026-11-12",
+        "path": "research/vanja/r56/2026-11-12_R56_C98_C99_KINK_INERTIA_SOURCE_GATE.md",
+        "scope": "R56 inertia and integrated source comparison; R57 adds explicit spatial probe response",
+        "status": "earlier related source"
       },
       "acceptance": [
         "Open exact repository/ref/path and verify current Git blob",
