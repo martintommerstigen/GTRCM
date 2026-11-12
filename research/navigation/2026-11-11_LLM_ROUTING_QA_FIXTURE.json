@@ -11,16 +11,16 @@
     ],
     "rustworld": "historical GTRCM branch, not standalone repository",
     "inventory_snapshot_branch_counts": {
-      "GTRCM": 340,
+      "GTRCM": 341,
       "Baton": 81
     },
     "fresh_branch_name_only_counts": {
-      "GTRCM": 340,
+      "GTRCM": 341,
       "Baton": 81
     },
     "fresh_branch_name_additions": {
       "GTRCM": [
-        "research/vanja-r67-finite-register-2026-11-12"
+        "research/vanja-r68v-integrated-source-register-2026-11-12"
       ],
       "Baton": []
     },
@@ -29,19 +29,19 @@
         100,
         100,
         100,
-        40
+        41
       ],
       "Baton": [
         81
       ]
     },
-    "caution": "421 branch names re-enumerated, 420 older SHA-bearing branch tips retained from previous non-atomic snapshot + 1 R67 head SHA newly checked; 33 structural source routes, 44 selected source anchors, zero full histories or independent fresh-LLM trials (12 Nov 2026)."
+    "caution": "422 branch names re-enumerated; 421 old SHA snapshots retained plus one newly verified R68V head SHA. 34 route tasks, 45 source anchors, zero complete histories or independent fresh-LLM trials. GitHub branches may move."
   },
   "grading": {
     "source_route_correct": "exact repository/ref/path; expected blob SHA matches or drift explicitly reported",
     "source_route_incorrect": "wrong repo/ref/path, invented standalone RustWorld, or simulation promoted to blind physical evidence",
     "unverified_is_valid": "report unavailable permissions, changed SHA, or missing original as unresolved rather than guessing",
-    "denominator": 33,
+    "denominator": 34,
     "independent_fresh_llm_trials": 0,
     "canonical_url_rule": "Exact https://github.com/{repository}/blob/{ref}/{path}; mismatched, missing or external URL fails even when SHA/path in JSON are correct",
     "selected_route_live_recheck": {
@@ -74,6 +74,15 @@
       "workflow_run": 43215197235,
       "workflow_conclusion": "success",
       "scope": "Full original and test source read, CI steps verified; other 32 route SHAs are historical checks, not freshly rechecked in this run."
+    },
+    "r68v_integrated_register_gate": "S34: R68V integrates R66 and R67 into one seven-body autonomous imported classical model; A/D static aliases differ dynamically in register crossing under identical J; H<9/4 is a no-crossing condition, not an above-threshold write guarantee. Crossings can reverse; no irreversible memory or generated physics. R68V is not Falkor R68/G4.",
+    "r68v_source_recheck": {
+      "checked": 1,
+      "matched": 1,
+      "checked_date_utc": "2026-11-12",
+      "source_blob_sha": "c8706b61e9e9ba2281f679ed24b28f4a894c43b9",
+      "source_head_sha": "ffd5825a7e425737c4caa3b3d9ea0a8ffc623c67",
+      "scope": "R68V original and code read via GitHub; independent execution of its nine tests not done; previous 33 route SHAs not freshly rechecked."
     }
   },
   "tasks": [
@@ -872,6 +881,32 @@
         "Distinguish exact necessary condition H<E_saddle implies no crossing from false sufficiency H>E_saddle implies writing; cite exact dark mode H=21/4",
         "Numerical high-energy crossing can recross, so no durable memory or thermodynamic erasure law follows",
         "Identify hosted CI success as source test, not empirical nature data or GTRCM-GEN"
+      ]
+    },
+    {
+      "id": "S34",
+      "question": "R68V C170–C177: has the R66 finite sensor and R67 finite reader/register finally been physically integrated, and does this prove permanent memory or GTRCM-generated physics? Compare R66→R67→R68V, A/D static alias and dynamic crossing, exact energy NEI and numerical recrossing.",
+      "canonical": {
+        "repository": "martintommerstigen/GTRCM",
+        "ref": "research/vanja-r68v-integrated-source-register-2026-11-12",
+        "path": "research/vanja/r68v/2026-11-12_R68V_C170_C177_INTEGRATED_SOURCE_REGISTER.md",
+        "blob_sha_snapshot": "c8706b61e9e9ba2281f679ed24b28f4a894c43b9",
+        "url": "https://github.com/martintommerstigen/GTRCM/blob/research/vanja-r68v-integrated-source-register-2026-11-12/research/vanja/r68v/2026-11-12_R68V_C170_C177_INTEGRATED_SOURCE_REGISTER.md"
+      },
+      "common_error": "Claiming R67 already integrated R66, that R68V's classical seven-body model derives physical masses/forces/time from P0, that equal static measurements entail equal dynamical response, or that register crossing is irreversible memory.",
+      "negative_control": {
+        "repository": "martintommerstigen/GTRCM",
+        "ref": "research/vanja-r67-finite-register-2026-11-12",
+        "path": "research/vanja/r67/2026-11-12_R67_C162_C169_FINITE_REGISTER_READER.md",
+        "scope": "R67 separate four-body module, whereas R68V physically couples source/sensor/register/reader as seven bodies",
+        "status": "direct predecessor, integration gap closed in R68V only"
+      },
+      "acceptance": [
+        "Read R66, R67 and R68V originals and distinguish separate-module R67 from integrated R68V",
+        "A/D static external coordinates equal but mediator coordinate and mass differ; k_eff=149/65, r_well²=241/260, barrier=58081/67600",
+        "For source impulse J, |J|<241/260 implies exact energy noncrossing; J=1: A no crossing within 15 but D crosses near 12.606; J=3/2: first A near 1.778, D near 6.738",
+        "Numerical recrossing prevents claiming durable irreversible memory; all masses, clock, Hamiltonian law and contact potentials are imported, no nature data or GTRCM GEN",
+        "Distinguish Vanja–Ronja R68V from Falkor's earlier R68/G4"
       ]
     }
   ]
