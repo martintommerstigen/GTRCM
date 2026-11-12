@@ -73,7 +73,7 @@ Hvis man i stedet innfører en universell ekstern kobling til energi/stress-ener
 
 ## 6. Kjørbar negativ og positiv kontroll
 
-[Originalkode](../../../../experiments/vanja/r56/kink_inertia_source.py) bruker bare Python-standardbiblioteket. Simpson-integrasjon måler energien fra feltprofilen for flere k og hastigheter; eksakt analytisk resultat brukes som separat fasit. En Richardson-ekstrapolasjon tester inertialkoeffisienten fra energiendringen. Første kjøring av naiv finite-difference-test feilet fordi O(u²)-feilen var større enn toleransen; den ble **ikke skjult**, men erstattet av en eksplisitt ekstrapolasjon.
+[Originalkode](../../../experiments/vanja/r56/kink_inertia_source.py) bruker bare Python-standardbiblioteket. Simpson-integrasjon måler energien fra feltprofilen for flere k og hastigheter; eksakt analytisk resultat brukes som separat fasit. En Richardson-ekstrapolasjon tester inertialkoeffisienten fra energiendringen. Første kjøring av naiv finite-difference-test feilet fordi O(u²)-feilen var større enn toleransen; den ble **ikke skjult**, men erstattet av en eksplisitt ekstrapolasjon.
 
 Lokal kontroll: **7/7 unittest PASS** etter retting. Dette er syntetisk/regimevalgt kontroll, ikke eksperimentell naturbekreftelse. CI skal kontrolleres separat på endelig commit; ikke rapporter PASS før den faktisk er ferdig.
 
