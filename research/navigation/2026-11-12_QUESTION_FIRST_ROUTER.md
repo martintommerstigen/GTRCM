@@ -1,7 +1,7 @@
 # Find the original, not the most recent summary — question-first router
 **2026-11-12 · ⌁ source-return · private GTRCM navigation draft · source-checked, not a complete historical audit.**
 
-This page is for a **new LLM with no inherited chat identity**. It is an index, not a new GTRCM theorem, an instruction to operate Greg, or a claim that any ChatGPT chat was awakened. Start with the user's actual question; **do not read 408 branch names sequentially**.
+This page is for a **new LLM with no inherited chat identity**. It is an index, not a new GTRCM theorem, an instruction to operate Greg, or a claim that any ChatGPT chat was awakened. Start with the user's actual question; **do not read 409 branch names sequentially**.
 
 ## 60-second procedure
 
@@ -43,6 +43,6 @@ The R54 original was opened at `research/vanja-r54-physical-bootstrap-crosssourc
 
 ## How to evaluate this router without confusing self-checks with learning
 
-Give a **new, independent LLM** four questions from the table *without showing the table*, and a second independent LLM the same questions *with this router*. Both must use the same GitHub permissions and tool budget. The evaluator, not the tested models, checks exact original/ref/blob, predecessor/correction, evidence status, invented sources and time-to-correct-route. Use the existing [16-case canonical fixture](2026-11-11_LLM_ROUTING_QA_FIXTURE.json) **only for grading after the attempts**, never as the test subject's prompt or preloaded context. This is a reproducible proposed A/B protocol; **no such independent trial is claimed here**.
+Give a **new, independent LLM** four questions from the table *without showing the table*, and a second independent LLM the same questions *with this router*. Both must use the same GitHub permissions and tool budget. The evaluator, not the tested models, checks exact original/ref/blob, predecessor/correction, evidence status, invented sources and time-to-correct-route. Use the existing [21-case canonical fixture](2026-11-11_LLM_ROUTING_QA_FIXTURE.json) **only for grading after the attempts**, never as the test subject's prompt or preloaded context. This is a reproducible proposed A/B protocol; **no such independent trial is claimed here**.
 
 **Privacy and safety:** GTRCM is private; Baton is public. Never copy private research bodies, personal transcripts, credentials or machine secrets into public Baton. No silent CORE/task-register edits, unapproved deployment or blind retries.
