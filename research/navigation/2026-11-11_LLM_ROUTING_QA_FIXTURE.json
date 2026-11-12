@@ -11,17 +11,16 @@
     ],
     "rustworld": "historical GTRCM branch, not standalone repository",
     "inventory_snapshot_branch_counts": {
-      "GTRCM": 339,
+      "GTRCM": 340,
       "Baton": 81
     },
     "fresh_branch_name_only_counts": {
-      "GTRCM": 339,
+      "GTRCM": 340,
       "Baton": 81
     },
     "fresh_branch_name_additions": {
       "GTRCM": [
-        "research/vanja-r65-recoil-passivity-2026-11-12",
-        "research/vanja-r66-finite-sensor-2026-11-12"
+        "research/vanja-r67-finite-register-2026-11-12"
       ],
       "Baton": []
     },
@@ -30,19 +29,19 @@
         100,
         100,
         100,
-        39
+        40
       ],
       "Baton": [
         81
       ]
     },
-    "caution": "420 non-atomic SHA-bearing branch tips; 32 structural source routes; zero full histories or independent fresh-LLM trials (12 Nov 2026)."
+    "caution": "421 branch names re-enumerated, 420 older SHA-bearing branch tips retained from previous non-atomic snapshot + 1 R67 head SHA newly checked; 33 structural source routes, 44 selected source anchors, zero full histories or independent fresh-LLM trials (12 Nov 2026)."
   },
   "grading": {
     "source_route_correct": "exact repository/ref/path; expected blob SHA matches or drift explicitly reported",
     "source_route_incorrect": "wrong repo/ref/path, invented standalone RustWorld, or simulation promoted to blind physical evidence",
     "unverified_is_valid": "report unavailable permissions, changed SHA, or missing original as unresolved rather than guessing",
-    "denominator": 32,
+    "denominator": 33,
     "independent_fresh_llm_trials": 0,
     "canonical_url_rule": "Exact https://github.com/{repository}/blob/{ref}/{path}; mismatched, missing or external URL fails even when SHA/path in JSON are correct",
     "selected_route_live_recheck": {
@@ -65,7 +64,17 @@
       "checked_date_utc": "2026-11-12",
       "scope": "R65/R66 full original bodies read and exact GitHub blob SHA matched; earlier 30-case verification historical; no independent new LLM or physical test."
     },
-    "r65_r66_physical_observer_gate": "S31: R65 free actuator recoil and collocated passivity apply to H, not noncollocated G; R64 clamped response is distinct. S32: R66 physical sensor alters source response and creates reversible deformation, not a stable record. Imported classical dynamics; no nature data or GEN."
+    "r65_r66_physical_observer_gate": "S31: R65 free actuator recoil and collocated passivity apply to H, not noncollocated G; R64 clamped response is distinct. S32: R66 physical sensor alters source response and creates reversible deformation, not a stable record. Imported classical dynamics; no nature data or GEN.",
+    "r67_register_gate": "S33: R67 is a separate autonomous four-body reader/register model, not physically coupled to R66's five-body sensor. A reader can erase bistability; H<E_saddle forbids switching, H>E_saddle does not force it (exact dark mode H=21/4>E_saddle=9/4). High-energy pointer kick can recross; no durable record or natural GEN. Hosted GitHub Actions 43215197235 successful compile and Python test steps.",
+    "r67_source_recheck": {
+      "checked": 1,
+      "matched": 1,
+      "checked_date_utc": "2026-11-12",
+      "source_blob_sha": "13607506e5c5dc1743c597cb5bdc0046762e1b2b",
+      "workflow_run": 43215197235,
+      "workflow_conclusion": "success",
+      "scope": "Full original and test source read, CI steps verified; other 32 route SHAs are historical checks, not freshly rechecked in this run."
+    }
   },
   "tasks": [
     {
@@ -837,6 +846,32 @@
         "For chosen parameters, H(0) changes 1/5 → 5/28 and r/f=1/28, sensor force/f=3/28",
         "State at z=1 T_A=7/242 vs T_D=20/881; static equality does not imply dynamic equality",
         "A reversible transient r(t) is not a stable corrigible record; no universal measurement theorem or nature data"
+      ]
+    },
+    {
+      "id": "S33",
+      "question": "R67 C162–C169: does a finite reader turn R66's transient sensor response into an irreversible memory? Trace R66→R67, check reader-induced barrier change, sub-threshold no-crossing, super-threshold dark mode and recrossing; distinguish separate four-body module from integrated five-body sensor.",
+      "canonical": {
+        "repository": "martintommerstigen/GTRCM",
+        "ref": "research/vanja-r67-finite-register-2026-11-12",
+        "path": "research/vanja/r67/2026-11-12_R67_C162_C169_FINITE_REGISTER_READER.md",
+        "blob_sha_snapshot": "13607506e5c5dc1743c597cb5bdc0046762e1b2b",
+        "url": "https://github.com/martintommerstigen/GTRCM/blob/research/vanja-r67-finite-register-2026-11-12/research/vanja/r67/2026-11-12_R67_C162_C169_FINITE_REGISTER_READER.md"
+      },
+      "common_error": "Claiming R67 is integrated with R66, that H>E_saddle guarantees writing, that a high-energy dark mode cannot exist, or that a reversible crossing is permanent memory / a new natural law.",
+      "negative_control": {
+        "repository": "martintommerstigen/GTRCM",
+        "ref": "research/vanja-r66-finite-sensor-2026-11-12",
+        "path": "research/vanja/r66/2026-11-12_R66_C154_C161_FINITE_SENSOR_BACKACTION.md",
+        "scope": "R66 models sensor backaction but no bistable register; R67 is a distinct four-body classical module",
+        "status": "direct predecessor, not yet integrated"
+      },
+      "acceptance": [
+        "Read R66 and R67 original bodies; identify model mismatch (R66 five bodies vs R67 separate four-body register)",
+        "For alpha=4,a2=3/2,K=kappa=Kl=rho=2, state E_saddle=9/4, loaded barrier 1 versus unloaded 25/16",
+        "Distinguish exact necessary condition H<E_saddle implies no crossing from false sufficiency H>E_saddle implies writing; cite exact dark mode H=21/4",
+        "Numerical high-energy crossing can recross, so no durable memory or thermodynamic erasure law follows",
+        "Identify hosted CI success as source test, not empirical nature data or GTRCM-GEN"
       ]
     }
   ]
