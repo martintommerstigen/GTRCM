@@ -14,19 +14,20 @@
     "2026-11-11 refreshed branch snapshot: 407 SHA-bearing tips (326 GTRCM + 81 Baton); 26 selected source anchors; zero complete branch histories; branch counts may change after this write.",
     "2026-11-12 source return: 327 GTRCM + 81 Baton = 408 non-atomic tips. One new R54 branch; navigation branch SHAs moved. This inventory commit changes its own branch tip after collection.",
     "2026-11-12 R55 source return: 328 GTRCM + 81 Baton = 409 non-atomic branch tips. Eik R7 3 Nov is earlier for the narrower quantum actualization question than Egil R13 4 Nov; R55 is a later source-priority correction, not new GEN.",
-    "2026-11-12 414-tip snapshot: 333 GTRCM + 81 Baton; R59/R60 original source anchors added. Historical previous counts are not current; self-branch HEAD moves after inventory write."
+    "2026-11-12 414-tip snapshot: 333 GTRCM + 81 Baton; R59/R60 original source anchors added. Historical previous counts are not current; self-branch HEAD moves after inventory write.",
+    "2026-11-12 416-tip snapshot: 335 GTRCM + 81 Baton. R61 corrects the interpretation of R60's holdout; R62 adds a conditional same-shot cross-witness positive and a common-latent negative. Both are model results, not natural measurements."
   ],
   "repositories": [
     {
       "full_name": "martintommerstigen/GTRCM",
       "visibility": "private",
       "default_branch": "main",
-      "branch_count": 333,
+      "branch_count": 335,
       "api_page_sizes": [
         100,
         100,
         100,
-        33
+        35
       ],
       "duplicate_names": [],
       "all_sha_shapes_valid": true,
@@ -52,7 +53,7 @@
         "notes": 1,
         "reading": 1,
         "reconstruction-2026-10-06": 1,
-        "research": 201,
+        "research": 203,
         "reviews": 1,
         "ronja": 1,
         "selje": 4,
@@ -220,7 +221,7 @@
         },
         {
           "name": "docs/eik-g2-g4-repo-navigation-2026-11-11",
-          "head_sha": "6b4d1ca6a77590836060ca43106180bac0e4b094",
+          "head_sha": "e5436962b6668f4ff8a1d492232ac4f91c594de6",
           "family_hint": "docs",
           "date_in_name_hint": "2026-11-11",
           "commit_date_utc": null,
@@ -823,7 +824,7 @@
         },
         {
           "name": "main",
-          "head_sha": "7ff03cdc2736f51be04d14798c21120f5f70bf5c",
+          "head_sha": "701489ecc993dd53e76b897e73a70588ecad89a0",
           "family_hint": "main",
           "date_in_name_hint": null,
           "commit_date_utc": null,
@@ -2658,6 +2659,24 @@
           "url": "https://github.com/martintommerstigen/GTRCM/tree/research/vanja-r60-within-arity-geometry-contrast-2026-11-12"
         },
         {
+          "name": "research/vanja-r61-relative-covariance-alias-2026-11-12",
+          "head_sha": "53420a744778785b0b1bf8dc73f85d9ff21b776c",
+          "family_hint": "research",
+          "date_in_name_hint": "2026-11-12",
+          "commit_date_utc": null,
+          "full_history_read": false,
+          "url": "https://github.com/martintommerstigen/GTRCM/tree/research/vanja-r61-relative-covariance-alias-2026-11-12"
+        },
+        {
+          "name": "research/vanja-r62-crossed-witness-same-shot-2026-11-12",
+          "head_sha": "182f0a521231a79b801b0bf6649f4a991a607ab6",
+          "family_hint": "research",
+          "date_in_name_hint": "2026-11-12",
+          "commit_date_utc": null,
+          "full_history_read": false,
+          "url": "https://github.com/martintommerstigen/GTRCM/tree/research/vanja-r62-crossed-witness-same-shot-2026-11-12"
+        },
+        {
           "name": "research/vev-operativ-perspektiv-2026-11-07",
           "head_sha": "902aaf4022079f17172925c9058f672a0c2bea4c",
           "family_hint": "research",
@@ -3074,20 +3093,20 @@
       ],
       "delta_since_previous_snapshot": {
         "new_branches": [
-          "research/vanja-r59-cross-arity-contact-2026-11-12",
-          "research/vanja-r60-within-arity-geometry-contrast-2026-11-12"
+          "research/vanja-r61-relative-covariance-alias-2026-11-12",
+          "research/vanja-r62-crossed-witness-same-shot-2026-11-12"
         ],
         "removed_branches": [],
         "changed_head_sha": [
           {
             "name": "docs/eik-g2-g4-repo-navigation-2026-11-11",
-            "previous_sha": "d7f57998326b4e063f024fbd6e9d8b361a1fe876",
-            "observed_sha": "6b4d1ca6a77590836060ca43106180bac0e4b094"
+            "previous_sha": "6b4d1ca6a77590836060ca43106180bac0e4b094",
+            "observed_sha": "e5436962b6668f4ff8a1d492232ac4f91c594de6"
           },
           {
             "name": "main",
-            "previous_sha": "e714a59ea490698143503ed387543517d7a18803",
-            "observed_sha": "7ff03cdc2736f51be04d14798c21120f5f70bf5c"
+            "previous_sha": "7ff03cdc2736f51be04d14798c21120f5f70bf5c",
+            "observed_sha": "701489ecc993dd53e76b897e73a70588ecad89a0"
           }
         ]
       }
@@ -3115,7 +3134,7 @@
       "branches": [
         {
           "name": "docs/eik-repository-onboarding-2026-11-11",
-          "head_sha": "c4f6294beb6fc9f6aca176ef6df4a578f9134855",
+          "head_sha": "e71005fbcad11051285feceb454fc1e06b3eb564",
           "family_hint": "docs",
           "date_in_name_hint": "2026-11-11",
           "commit_date_utc": null,
@@ -3849,13 +3868,8 @@
         "changed_head_sha": [
           {
             "name": "docs/eik-repository-onboarding-2026-11-11",
-            "previous_sha": "9a72ecd03dea1c3df849485a234a0339810ec9ae",
-            "observed_sha": "c4f6294beb6fc9f6aca176ef6df4a578f9134855"
-          },
-          {
-            "name": "main",
-            "previous_sha": "9c14934287d30ad8ae36ef52424c937ed3633798",
-            "observed_sha": "267e7e6bdb4a848807feb83d1c2375afa3e00c4f"
+            "previous_sha": "c4f6294beb6fc9f6aca176ef6df4a578f9134855",
+            "observed_sha": "e71005fbcad11051285feceb454fc1e06b3eb564"
           }
         ]
       }
@@ -4211,6 +4225,24 @@
       "source_url": "https://github.com/martintommerstigen/GTRCM/blob/research/vanja-r60-within-arity-geometry-contrast-2026-11-12/research/vanja/r60/2026-11-12_R60_C115_C120_WITHIN_ARITY_GEOMETRY_CONTRAST.md",
       "retrieval": "fetched_via_authorized_connector_2026-11-12",
       "coverage": "Direct R60 source body read; conditional model only; no complete branch history, physical data or independent LLM trial"
+    },
+    {
+      "repository": "martintommerstigen/GTRCM",
+      "ref": "research/vanja-r61-relative-covariance-alias-2026-11-12",
+      "path": "research/vanja/r61/2026-11-12_R61_C121_C126_RELATIVE_COVARIANCE_ALIAS.md",
+      "blob_sha": "41b568cd4774480c8c6bb20702df940c8ca7a9b5",
+      "source_url": "https://github.com/martintommerstigen/GTRCM/blob/research/vanja-r61-relative-covariance-alias-2026-11-12/research/vanja/r61/2026-11-12_R61_C121_C126_RELATIVE_COVARIANCE_ALIAS.md",
+      "retrieval": "fetched_via_authorized_connector_2026-11-12",
+      "coverage": "Full original body read; conditional mathematical model, no complete history, nature measurement or independent new-LLM trial"
+    },
+    {
+      "repository": "martintommerstigen/GTRCM",
+      "ref": "research/vanja-r62-crossed-witness-same-shot-2026-11-12",
+      "path": "research/vanja/r62/2026-11-12_R62_C127_C133_CROSSED_SAME_SHOT_WITNESS.md",
+      "blob_sha": "f0d7eca0b8dc97b50e6d7f591c8124cb46d05dd9",
+      "source_url": "https://github.com/martintommerstigen/GTRCM/blob/research/vanja-r62-crossed-witness-same-shot-2026-11-12/research/vanja/r62/2026-11-12_R62_C127_C133_CROSSED_SAME_SHOT_WITNESS.md",
+      "retrieval": "fetched_via_authorized_connector_2026-11-12",
+      "coverage": "Full original body read; conditional mathematical model, no complete history, nature measurement or independent new-LLM trial"
     }
   ],
   "navigation_quality_controls": {
@@ -4339,13 +4371,13 @@
       "scope": "offline inventory/fixture validation only"
     },
     "latest_refresh_2026_11_12": {
-      "branch_tips": 414,
+      "branch_tips": 416,
       "owner_repos": 2,
-      "selected_anchors": 37,
-      "fixture_tasks": "26 after separate fixture update",
+      "selected_anchors": 39,
+      "fixture_tasks": "28 after separate fixture update",
       "full_histories_read": 0,
       "independent_llm_trials": 0,
-      "scope": "Paginated GitHub REST SHA-bearing non-atomic snapshot; branch tip on navigation PR changes after this commit."
+      "scope": "Paginated GitHub REST SHA-bearing non-atomic snapshot; navigation branch tip moves after this commit."
     },
     "r55_source_priority_gate_2026_11_12": {
       "checked_direct_sources": 5,
@@ -4403,6 +4435,15 @@
       "checked_date_utc": "2026-11-12",
       "method": "26 GitHub fetch_file exact repo/ref/path calls with first three lines returned; connector provided full Git blob SHA; compared with dated fixture and inventory; structural consistency checked separately.",
       "scope": "Source existence and blob identity only, not 26 complete source-body readings, no full branch histories, no independent fresh LLM A/B trial or physical validation."
+    },
+    "r61_r62_source_gate_2026_11_12": {
+      "checked_direct_sources": 2,
+      "ids": [
+        "S27",
+        "S28"
+      ],
+      "finding": "R61 proves R60's heldout identity holds for arbitrary correlated Sigma and cannot certify independence; relative probes identify P Sigma P, not full Sigma. R62 can recover full Sigma with same-shot two independent references, but relative observations cannot certify the independence assumptions due to common latent H gauge.",
+      "scope": "Full original texts and blobs read, not exhaustive historical priority, physical data or independent LLM trial."
     }
   }
 }
