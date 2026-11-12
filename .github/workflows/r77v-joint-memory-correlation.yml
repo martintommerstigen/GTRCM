@@ -1,0 +1,33 @@
+name: R77V joint memory correlation exact controls
+
+on:
+  push:
+    branches:
+      - research/vanja-r77v-memory-correlation-2026-11-12
+    paths:
+      - 'experiments/vanja/r77v/joint_memory_correlation.py'
+      - '.github/workflows/r77v-joint-memory-correlation.yml'
+  pull_request:
+    paths:
+      - 'experiments/vanja/r77v/joint_memory_correlation.py'
+      - '.github/workflows/r77v-joint-memory-correlation.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  exact-memory-correlation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Compile inherited and new source
+        run: |
+          python3 -m py_compile experiments/vanja/r74v/reversible_flag.py experiments/gaia/joint_source_clock_counter_2026_11_12.py experiments/vanja/r77v/joint_memory_correlation.py
+      - name: Execute R77V independent exact and uniformization controls
+        run: python3 -m unittest -v experiments.vanja.r77v.joint_memory_correlation
+      - name: Preserve inherited path-memory controls
+        run: python3 -m unittest -v experiments.gaia.joint_source_clock_counter_2026_11_12
