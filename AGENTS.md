@@ -25,5 +25,6 @@
 - **GTRCM** (this private repo): ontology, mathematical/physical investigations, counterexamples, source history.
 - **Baton** ([separate public repo](https://github.com/martintommerstigen/Baton)): transport, Desktop/Core, security and existing-chat wake research. Never copy private GTRCM bodies into public Baton.
 - **RustWorld** ([historical branch here](https://github.com/martintommerstigen/GTRCM/tree/RustWorld)): Hugin, Yggdrasil, Sefirot, Munin, 525 and Core/Skin history; **not** a third owner-visible repo. Historical code is not proof of current installation.
+  For a code-first route to 12 exact archived Hugin/Yggdrasil/Sefirot/Munin/RFP4/525 files, use the [verified RustWorld source map](https://github.com/martintommerstigen/GTRCM/blob/docs/eik-g2-g4-repo-navigation-2026-11-11/research/navigation/2026-11-12_RUSTWORLD_CODE_FIRST.md). It distinguishes preserved 6 October source from current installation and flags that 525 CoreListener's printed “localhost” is not a verified loopback-only binding.
 
 No inherited chat name proves identity or memory continuity. Never infer Greg access or permission to send messages from a GitHub document. Respect Core/Skin ownership and explicit authorization.
