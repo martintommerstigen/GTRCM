@@ -1,0 +1,25 @@
+name: Vanja R60 geometry contrast
+on:
+  push:
+    branches:
+      - research/vanja-r60-within-arity-geometry-contrast-2026-11-12
+  pull_request:
+    paths:
+      - 'experiments/vanja/r60/**'
+      - 'research/vanja/r60/**'
+      - '.github/workflows/vanja-r60-geometry-contrast.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  geometry-contrast:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Compile and run fifteen R60 mathematical controls
+        run: |
+          python -m py_compile experiments/vanja/r60/geometry_contrast.py
+          python experiments/vanja/r60/geometry_contrast.py
