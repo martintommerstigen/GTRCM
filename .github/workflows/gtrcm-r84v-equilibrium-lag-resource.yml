@@ -1,0 +1,36 @@
+name: GTRCM R84V equilibrium lag and preparation resource
+
+on:
+  push:
+    branches:
+      - research/vanja-r84v-equilibrium-lag-resource-2026-11-13
+  pull_request:
+    paths:
+      - 'experiments/vanja/r84v/**'
+      - 'research/vanja/r84v/**'
+      - '.github/workflows/gtrcm-r84v-equilibrium-lag-resource.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  equilibrium-lag:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Compile exact certificate
+        run: python3 -m py_compile experiments/vanja/r84v/equilibrium_lag_resource.py
+      - name: R84V stationary and resource tests
+        run: python3 -m unittest -v experiments.vanja.r84v.equilibrium_lag_resource
+      - name: R83V feedback regression
+        run: python3 -m unittest -v experiments.vanja.r83v.reciprocal_witness_feedback
+      - name: R82V autonomous witness regression
+        run: python3 -m unittest -v experiments.vanja.r82v.autonomous_clock_witness
+      - name: R81V paired witness regression
+        run: python3 -m unittest -v experiments.vanja.r81v.two_time_witness
+      - name: R80V preparation regression
+        run: python3 -m unittest -v experiments.vanja.r80v.unlabelled_preparation_alias
