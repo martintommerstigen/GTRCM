@@ -1,0 +1,38 @@
+name: GTRCM R85V equilibrium path activity
+
+on:
+  push:
+    branches:
+      - research/vanja-r85v-equilibrium-path-activity-2026-11-13
+  pull_request:
+    paths:
+      - 'experiments/vanja/r85v/**'
+      - 'research/vanja/r85v/**'
+      - '.github/workflows/gtrcm-r85v-equilibrium-path-activity.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  equilibrium-path:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Compile R85V
+        run: python3 -m py_compile experiments/vanja/r85v/equilibrium_path_activity.py
+      - name: R85V stationary path tests
+        run: python3 -m unittest -v experiments.vanja.r85v.equilibrium_path_activity
+      - name: R84V equilibrium lag regression
+        run: python3 -m unittest -v experiments.vanja.r84v.equilibrium_lag_resource
+      - name: R83V reciprocal feedback regression
+        run: python3 -m unittest -v experiments.vanja.r83v.reciprocal_witness_feedback
+      - name: R82V autonomous witness regression
+        run: python3 -m unittest -v experiments.vanja.r82v.autonomous_clock_witness
+      - name: R81V paired witness regression
+        run: python3 -m unittest -v experiments.vanja.r81v.two_time_witness
+      - name: R80V preparation regression
+        run: python3 -m unittest -v experiments.vanja.r80v.unlabelled_preparation_alias
