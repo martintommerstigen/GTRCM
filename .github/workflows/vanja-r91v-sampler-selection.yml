@@ -1,0 +1,32 @@
+name: Vanja R91V sampler-selection counterexample
+on:
+  push:
+    branches:
+      - research/vanja-r91v-sampler-selection-2026-11-13
+  pull_request:
+    paths:
+      - 'experiments/vanja/r91v/**'
+      - 'research/vanja/r91v/**'
+      - '.github/workflows/vanja-r91v-sampler-selection.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  exact-sampler-selection:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Compile R91V
+        run: python3 -m py_compile experiments/vanja/r91v/sampler_selection.py
+      - name: Exact R91V tests
+        run: python3 -m unittest -v experiments.vanja.r91v.sampler_selection
+      - name: R90V regression
+        run: python3 -m unittest -v experiments.vanja.r90v.poisson_stop_endpoint
