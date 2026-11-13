@@ -74,7 +74,7 @@ At R95V's marginal blind point ΔE[F]=ΔE[Z]=0, so the joint contrast survives m
 
 ## C430 — verification
 
-The standard-library Fraction program [joint_clock_flag.py](../../../../experiments/vanja/r96v/joint_clock_flag.py) independently constructs the four-state killed generator and solves four separate absorption-reward systems. Eight test groups check all four joint cells, normalization, the R95V marginals, exact contrast identities, the rational blind root's sign, the certified exact-fit bound, non-simultaneous blindness, a conditional readout-noise decomposition and guards. The dedicated CI also reruns unchanged R95V–R92V tests. Locally checked algebra and independent generator passed; hosted CI must be inspected after push.
+The standard-library Fraction program [joint_clock_flag.py](../../../experiments/vanja/r96v/joint_clock_flag.py) independently constructs the four-state killed generator and solves four separate absorption-reward systems. Eight test groups check all four joint cells, normalization, the R95V marginals, exact contrast identities, the rational blind root's sign, the certified exact-fit bound, non-simultaneous blindness, a conditional readout-noise decomposition and guards. The dedicated CI also reruns unchanged R95V–R92V tests. Locally checked algebra and independent generator passed; hosted CI must be inspected after push.
 
 ## C431 — fundamental interpretation, not an ontological shortcut
 
