@@ -11,24 +11,27 @@
     ],
     "rustworld": "historical GTRCM branch, not standalone repository",
     "inventory_snapshot_branch_counts": {
-      "GTRCM": 357,
-      "Baton": 88
+      "GTRCM": 358,
+      "Baton": 90
     },
     "fresh_branch_name_only_counts": {
-      "GTRCM": 357,
-      "Baton": 88
+      "GTRCM": 358,
+      "Baton": 90
     },
     "fresh_branch_name_additions": {
       "GTRCM": [
         "research/vanja-r79v-reader-information-gate-2026-11-13",
         "research/vanja-r80v-unlabeled-preparation-alias-2026-11-13",
-        "research/vanja-r81v-two-time-witness-2026-11-13"
+        "research/vanja-r81v-two-time-witness-2026-11-13",
+        "research/vanja-r82v-autonomous-clock-gated-witness-2026-11-13"
       ],
       "Baton": [
         "feature/agent-discovery-onboarding-2026-11-13",
         "feature/dynamic-peer-learning-ledger-2026-11-12",
         "fix/observer-empty-turn-correlation-2026-11-13",
-        "research/ashild-transitive-source-visibility-2026-11-13"
+        "research/ashild-transitive-source-visibility-2026-11-13",
+        "fix/private-forum-sqlite-open-2026-11-13",
+        "fix/private-sqlite-ancestor-path-2026-11-13"
       ]
     },
     "fresh_enumeration_pagination": {
@@ -36,19 +39,19 @@
         100,
         100,
         100,
-        57
+        58
       ],
       "Baton": [
-        88
+        90
       ]
     },
-    "caution": "13 Nov 2026: 445 non-atomic branch tips (357 GTRCM + 88 Baton), 71 selected source anchors, 60 source-routing cases. Seven new source files fetched and blob-SHA verified; complete histories, independent fresh-LLM trial, natural physics validation and live Greg multi-chat deployment not established."
+    "caution": "13 Nov 2026: 448 branch names reenumerated (358 GTRCM + 90 Baton), 74 selected anchors and 63 source tasks. Three new head SHAs and source blobs verified; 445 older head SHAs are prior snapshot values. No full history, blind newcomer trial or Greg-live verification."
   },
   "grading": {
     "source_route_correct": "exact repository/ref/path; expected blob SHA matches or drift explicitly reported",
     "source_route_incorrect": "wrong repo/ref/path, invented standalone RustWorld, or simulation promoted to blind physical evidence",
     "unverified_is_valid": "report unavailable permissions, changed SHA, or missing original as unresolved rather than guessing",
-    "denominator": 60,
+    "denominator": 63,
     "independent_fresh_llm_trials": 0,
     "canonical_url_rule": "Exact https://github.com/{repository}/blob/{ref}/{path}; mismatched, missing or external URL fails even when SHA/path in JSON are correct",
     "selected_route_live_recheck": {
@@ -119,7 +122,8 @@
     },
     "new_2026_11_12_r76_joint_clock_baton_authority_gate": "S47–S49: tree-clock passive-counter no-go, source-conditioned joint-cycle positive control, and Baton action/grant fencing with unverified actor identity; original blobs re-fetched, no new LLM blind test.",
     "new_2026_11_12_r77v_gate": "S50: exact R77V two-time correlation on PR #144's pre-existing eight-state reversible bit. Source-rate sensitivity first at third derivative; physical two-time reader and calibration unbuilt. Hosted CI 43316888607 tests code, not nature.",
-    "s51_s53_new_gate": "S51 exact unequal-clock alias prevents inferred ratio without witnessed equal spacing; S52 finite SWAP reader changes source visibility to fourth order with first-order backaction; S53 Baton isolated forum/continuity reference is not live authenticated multi-chat execution."
+    "s51_s53_new_gate": "S51 exact unequal-clock alias prevents inferred ratio without witnessed equal spacing; S52 finite SWAP reader changes source visibility to fourth order with first-order backaction; S53 Baton isolated forum/continuity reference is not live authenticated multi-chat execution.",
+    "latest_2026_11_13_new_routes_gate": "S61 R82V vs R81V externally scheduled CNOT; S62 PR #89 first-open 0644/symlink flaw; S63 PR #90 nested-ancestor and pre-mkdir correction. All three canonical blobs freshly fetched and SHA-checked; independent new LLM trials still zero."
   },
   "tasks": [
     {
@@ -1590,6 +1594,75 @@
         "Read PR #83 original strict-correlation code and PR #88's source-derived negative controls.",
         "Empty role-bearing turns must remain boundaries even when text extraction returns blank.",
         "Hosted CI and mock DOM tests are not a live Greg installation, verified wake or permission to send."
+      ]
+    },
+    {
+      "id": "S61",
+      "question": "Can an always-on reversible clock-gated witness distinguish the R80V reader-blind mixture without R81V's externally scheduled CNOT?",
+      "canonical": {
+        "repository": "martintommerstigen/GTRCM",
+        "ref": "research/vanja-r82v-autonomous-clock-gated-witness-2026-11-13",
+        "path": "research/vanja/r82v/2026-11-13_R82V_C288_C296_AUTONOMOUS_CLOCK_GATED_WITNESS.md",
+        "blob_sha_snapshot": "1d9b6feee9e69729b9bd2f28b3e33dace44e9b30",
+        "url": "https://github.com/martintommerstigen/GTRCM/blob/research/vanja-r82v-autonomous-clock-gated-witness-2026-11-13/research/vanja/r82v/2026-11-13_R82V_C288_C296_AUTONOMOUS_CLOCK_GATED_WITNESS.md"
+      },
+      "common_error": "R82V removes the timed CNOT, not external terminal time, preparation, reset, energy cost or natural law-selection.",
+      "negative_control": {
+        "repository": "martintommerstigen/GTRCM",
+        "ref": "research/vanja-r81v-two-time-witness-2026-11-13",
+        "path": "research/vanja/r81v/2026-11-13_R81V_C279_C287_PAIRED_REVERSIBLE_WITNESS.md",
+        "scope": "Earlier externally timed reversible witness; distinguish prior art from the later always-on contact."
+      },
+      "acceptance": [
+        "Read Selje PR #11, R80V, R81V and R82V in order.",
+        "State the bounded 32-state CTMC result: reader TV=0, joint TV>0.0002 at t=1 for q*.",
+        "Do not claim an autonomous final readout, thermodynamic implementation or natural prediction."
+      ]
+    },
+    {
+      "id": "S62",
+      "question": "What is the first-open SQLite permission/symlink flaw in Baton forum/floor reference stores, and what did PR #89 actually repair?",
+      "canonical": {
+        "repository": "martintommerstigen/Baton",
+        "ref": "fix/private-forum-sqlite-open-2026-11-13",
+        "path": "baton_private_sqlite_reference.py",
+        "blob_sha_snapshot": "b90c0c9a8ab675b72eb6707e70d051dee58877bf",
+        "url": "https://github.com/martintommerstigen/Baton/blob/fix/private-forum-sqlite-open-2026-11-13/baton_private_sqlite_reference.py"
+      },
+      "common_error": "A post-schema chmod does not prevent a new sqlite3.connect file being briefly created as 0644 under umask 022; PR #89 is not atomic against same-UID races.",
+      "negative_control": {
+        "repository": "martintommerstigen/Baton",
+        "ref": "feature/topic-forum-reference-2026-11-12",
+        "path": "baton_forum_reference.py",
+        "scope": "Original reference store and earlier symlink concern in PR #85; not a hardened live Core."
+      },
+      "acceptance": [
+        "Distinguish original PR #85 finding from PR #89's 0600 pre-create and path checks.",
+        "Read seven negative tests, including symlink, hardlink, FIFO and unsafe parent.",
+        "Identify nested-ancestor alias as a remaining PR #89 gap, corrected only in stacked PR #90."
+      ]
+    },
+    {
+      "id": "S63",
+      "question": "Can a nested symlink ancestor bypass PR #89's immediate-parent SQLite path check, and does PR #90 solve all races?",
+      "canonical": {
+        "repository": "martintommerstigen/Baton",
+        "ref": "fix/private-sqlite-ancestor-path-2026-11-13",
+        "path": "baton_private_sqlite_reference.py",
+        "blob_sha_snapshot": "f9a7db29f7c7fc002c3e44e1fc643691e9b07f35",
+        "url": "https://github.com/martintommerstigen/Baton/blob/fix/private-sqlite-ancestor-path-2026-11-13/baton_private_sqlite_reference.py"
+      },
+      "common_error": "A symlink two path components above the SQLite file can redirect writes while immediate parent is not a symlink. PR #90 fixes static ancestor alias and pre-mkdir side effects, not same-UID TOCTOU.",
+      "negative_control": {
+        "repository": "martintommerstigen/Baton",
+        "ref": "fix/private-forum-sqlite-open-2026-11-13",
+        "path": "baton_private_sqlite_reference.py",
+        "scope": "PR #89 checks immediate parent only; compare exact source rather than attributing the nested fix to it."
+      },
+      "acceptance": [
+        "Read PR #85 → #89 → #90 and the four added negative tests.",
+        "Explain literal .. rejection and pre-mkdir check, not just the later sqlite3.connect check.",
+        "Do not claim authenticated live Core or deployed Greg protection; preserve same-UID race limitation."
       ]
     }
   ]
