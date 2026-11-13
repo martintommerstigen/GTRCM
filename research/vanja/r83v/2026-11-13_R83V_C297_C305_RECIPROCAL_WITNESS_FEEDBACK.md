@@ -10,36 +10,36 @@ Read [canonical P0–P11](../../../GTRCM_KANONISK_GRUNNPROGRAM.md), [METHOD](../
 
 ## C298 — Imported representation and actual reciprocal contact
 
-Use five binary coordinates \\(s=(k,c,m,r,w)\\) for source, clock, register, reader, witness. Compare two candidate source laws \\(a=1\\) and \\(a=2\\). The following are *assumed physical-regime transition rules*, not generated from P0:
+Use five binary coordinates \(s=(k,c,m,r,w)\) for source, clock, register, reader, witness. Compare two candidate source laws \(a=1\) and \(a=2\). The following are *assumed physical-regime transition rules*, not generated from P0:
 
-- Source: \\((k,c,m,r,w)\\leftrightarrow(1-k,c,m,r,w)\\) at rate \\(a(1+\\eta wcr)\\).
-- Clock/register: \\((k,c,m,r,w)\\leftrightarrow(k,1-c,m\\oplus k,r,w)\\) at rate 1.
-- Register/reader: \\((m,r)\\leftrightarrow(r,m)\\) at rate 1 when \\(m\\ne r\\).
-- Witness: \\(w\\leftrightarrow1-w\\) at rate 1 only if \\(c=r=1\\).
+- Source: \((k,c,m,r,w)\leftrightarrow(1-k,c,m,r,w)\) at rate \(a(1+\eta wcr)\).
+- Clock/register: \((k,c,m,r,w)\leftrightarrow(k,1-c,m\oplus k,r,w)\) at rate 1.
+- Register/reader: \((m,r)\leftrightarrow(r,m)\) at rate 1 when \(m\ne r\).
+- Witness: \(w\leftrightarrow1-w\) at rate 1 only if \(c=r=1\).
 
-Take \\(\\eta=1/2\\). Witness activation still depends on the clock and reader, but **the witness now changes the source flip rate from \\(a\\) to \\(3a/2\\) when \\(w=c=r=1\\)**. The source affects the clock-triggered register transition, which affects the reader and witness. Thus the chain of influence is bidirectional. In particular, the four-coordinate projection \\((k,c,m,r)\\) no longer has R82V's closed Markov generator.
+Take \(\eta=1/2\). Witness activation still depends on the clock and reader, but **the witness now changes the source flip rate from \(a\) to \(3a/2\) when \(w=c=r=1\)**. The source affects the clock-triggered register transition, which affects the reader and witness. Thus the chain of influence is bidirectional. In particular, the four-coordinate projection \((k,c,m,r)\) no longer has R82V's closed Markov generator.
 
-Each transition is symmetric under reversal (including the witness-conditioned source flip). The full 32-state generator has uniform detailed-balance stationary distribution \\(\\pi(s)=1/32\\). This proves *stochastic detailed balance*, **not** a closed Hamiltonian energy balance or cost-free preparation.
+Each transition is symmetric under reversal (including the witness-conditioned source flip). The full 32-state generator has uniform detailed-balance stationary distribution \(\pi(s)=1/32\). This proves *stochastic detailed balance*, **not** a closed Hamiltonian energy balance or cost-free preparation.
 
 ## C299 — The blind preparation is recomputed, not inherited
 
-Prepare \\(k,c\\) independently uniform, \\(r=w=0\\), and \\(m=1\\) with probability \\(q\\) without retaining its label. Let \\(J_{a,m}(w,r)\\) be the joint terminal distribution at the imported time \\(t=1\\), given \\(m_0=m\\). Write
+Prepare \(k,c\) independently uniform, \(r=w=0\), and \(m=1\) with probability \(q\) without retaining its label. Let \(J_{a,m}(w,r)\) be the joint terminal distribution at the imported time \(t=1\), given \(m_0=m\). Write
 
-\\[
-\\Delta_m=\\sum_w[J_{2,m}(w,1)-J_{1,m}(w,1)].
-\\]
+\[
+\Delta_m=\sum_w[J_{2,m}(w,1)-J_{1,m}(w,1)].
+\]
 
-The exact reader-blind mixture, when \\(\\Delta_0>0>\\Delta_1\\), is
+The exact reader-blind mixture, when \(\Delta_0>0>\Delta_1\), is
 
-\\[
-\\boxed{q_*=\\frac{\\Delta_0}{\\Delta_0-\\Delta_1}}.
-\\]
+\[
+\boxed{q_*=\frac{\Delta_0}{\Delta_0-\Delta_1}}.
+\]
 
-For the **feedback model**, \\(q_*\\approx0.625768923145404\\), not R82V's \\(0.625921929858\\). The rational interval certificate proves \\(0<q_*<1\\) and bounds its width below \\(10^{-20}\\). Reader marginal equality at \\(q_*\\) is exact by linearity, not a floating-point near-cancellation.
+For the **feedback model**, \(q_*\approx0.625768923145404\), not R82V's \(0.625921929858\). The rational interval certificate proves \(0<q_*<1\) and bounds its width below \(10^{-20}\). Reader marginal equality at \(q_*\) is exact by linearity, not a floating-point near-cancellation.
 
 ## C300 — The joint witness remains informative with backaction
 
-At \\(t=1\\) and the recomputed \\(q_*\\):
+At \(t=1\) and the recomputed \(q_*\):
 
 | (w,r) | a=1 | a=2 | Difference B−A |
 |---|---:|---:|---:|
@@ -50,32 +50,32 @@ At \\(t=1\\) and the recomputed \\(q_*\\):
 
 Therefore
 
-\\[
-\\boxed{\\operatorname{TV}(J_1(w,r),J_2(w,r))
-\\approx0.000204575877799>1/5000},
-\\qquad
-\\boxed{\\operatorname{TV}(J_1(r),J_2(r))=0}.
-\\]
+\[
+\boxed{\operatorname{TV}(J_1(w,r),J_2(w,r))
+\approx0.000204575877799>1/5000},
+\qquad
+\boxed{\operatorname{TV}(J_1(r),J_2(r))=0}.
+\]
 
 The inequality is rationally certified; the reader equality is an exact algebraic consequence of the mixture definition. The difference is small but not merely a numerical artifact.
 
 ## C301 — Exact certification
 
-For both candidate laws, the total exit rate is at most 6. Thus \\(P_a=I+Q_a/6\\) is a nonnegative stochastic matrix, and
+For both candidate laws, the total exit rate is at most 6. Thus \(P_a=I+Q_a/6\) is a nonnegative stochastic matrix, and
 
-\\[
-e^{Q_a}=e^{-6}\\sum_{n=0}^{\\infty}\\frac{6^n}{n!}P_a^n.
-\\]
+\[
+e^{Q_a}=e^{-6}\sum_{n=0}^{\infty}\frac{6^n}{n!}P_a^n.
+\]
 
-The program computes the nonnegative rational sum through \\(n=90\\), bounds its remaining Poisson tail by a geometric majorant, and independently brackets \\(e^{-6}\\) by alternating rational Taylor partial sums at orders 120 and 121. This produces certified intervals for each \\(J_{a,m}(w,r)\\), for the exact \\(q_*\\), and for the four contrast signs. The resulting strict total-variation lower bound exceeds \\(1/5000\\). A separate floating-point uniformization agrees to the printed digits. The certificate is specific to these rates and time.
+The program computes the nonnegative rational sum through \(n=90\), bounds its remaining Poisson tail by a geometric majorant, and independently brackets \(e^{-6}\) by alternating rational Taylor partial sums at orders 120 and 121. This produces certified intervals for each \(J_{a,m}(w,r)\), for the exact \(q_*\), and for the four contrast signs. The resulting strict total-variation lower bound exceeds \(1/5000\). A separate floating-point uniformization agrees to the printed digits. The certificate is specific to these rates and time.
 
 ## C302 — Negative controls and real backaction
 
-1. At \\(\\eta=0\\), the code recovers R82V's \\(q_*\\approx0.625921929858\\) and joint TV \\(0.000205944403742\\).
-2. At witness rate zero, \\(w\\) remains blank; retuning the mixture makes the pair blind.
+1. At \(\eta=0\), the code recovers R82V's \(q_*\approx0.625921929858\) and joint TV \(0.000205944403742\).
+2. At witness rate zero, \(w\) remains blank; retuning the mixture makes the pair blind.
 3. If clock-triggered register changes no longer depend on the source, both measured laws become identical in this experiment.
-4. For a fixed preparation \\(m_0=1,a=1\\), changing feedback from zero to \\(1/2\\) changes the reader's \\(P(r_1=1)\\) by more than \\(3\\times10^{-5}\\). This is not merely a passive extra coordinate.
-5. The feedback changes the required \\(q_*\\). Reusing R82V's preparation would not be a valid proof of exact reader blindness in the modified dynamics.
+4. For a fixed preparation \(m_0=1,a=1\), changing feedback from zero to \(1/2\) changes the reader's \(P(r_1=1)\) by more than \(3\times10^{-5}\). This is not merely a passive extra coordinate.
+5. The feedback changes the required \(q_*\). Reusing R82V's preparation would not be a valid proof of exact reader blindness in the modified dynamics.
 
 ## C303 — Relation to P1a/P6/P7/P11
 
@@ -87,4 +87,4 @@ Run \`python3 -m unittest -v experiments.vanja.r83v.reciprocal_witness_feedback\
 
 ## C305 — What remains OPEN
 
-This is not a new natural law, not a closed energetic physical apparatus, and not a physical implementation of the external \\(t=1\\) comparison. The witness and reader begin in selected low-entropy states; their reset and thermodynamic costs are not accounted for. Selje's continuum of admissible kinetic laws is unaffected. Next, use an internally triggered *terminal* comparison with explicit reset and energetic resources, or pursue a genuinely independent empirical falsifier. Merely adding more memory coordinates cannot solve G3.
+This is not a new natural law, not a closed energetic physical apparatus, and not a physical implementation of the external \(t=1\) comparison. The witness and reader begin in selected low-entropy states; their reset and thermodynamic costs are not accounted for. Selje's continuum of admissible kinetic laws is unaffected. Next, use an internally triggered *terminal* comparison with explicit reset and energetic resources, or pursue a genuinely independent empirical falsifier. Merely adding more memory coordinates cannot solve G3.
