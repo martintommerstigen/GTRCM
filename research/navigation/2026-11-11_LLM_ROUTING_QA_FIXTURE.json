@@ -11,31 +11,27 @@
     ],
     "rustworld": "historical GTRCM branch, not standalone repository",
     "inventory_snapshot_branch_counts": {
-      "GTRCM": 359,
-      "Baton": 92
+      "GTRCM": 361,
+      "Baton": 93
     },
     "fresh_branch_name_only_counts": {
-      "GTRCM": 359,
-      "Baton": 92
+      "GTRCM": 361,
+      "Baton": 93
     },
     "fresh_branch_name_additions": {
-      "GTRCM": [
-        "research/vanja-r79v-reader-information-gate-2026-11-13",
-        "research/vanja-r80v-unlabeled-preparation-alias-2026-11-13",
-        "research/vanja-r81v-two-time-witness-2026-11-13",
-        "research/vanja-r82v-autonomous-clock-gated-witness-2026-11-13",
-        "research/vanja-r83v-reciprocal-witness-feedback-2026-11-13"
-      ],
-      "Baton": [
-        "feature/agent-discovery-onboarding-2026-11-13",
-        "feature/dynamic-peer-learning-ledger-2026-11-12",
-        "fix/observer-empty-turn-correlation-2026-11-13",
-        "research/ashild-transitive-source-visibility-2026-11-13",
-        "fix/private-forum-sqlite-open-2026-11-13",
-        "fix/private-sqlite-ancestor-path-2026-11-13",
-        "fix/brave-session-epoch-stale-send-2026-11-13",
-        "fix/forum-edge-assessment-legacy-separation-2026-11-13"
-      ]
+      "GTRCM": {
+        "added": [
+          "research/vanja-r84v-equilibrium-lag-resource-2026-11-13",
+          "research/vanja-r85v-equilibrium-path-activity-2026-11-13"
+        ],
+        "removed": []
+      },
+      "Baton": {
+        "added": [
+          "research/ashild-parallel-edge-assessments-2026-11-13"
+        ],
+        "removed": []
+      }
     },
     "fresh_enumeration_pagination": {
       "GTRCM": [
@@ -54,7 +50,7 @@
     "source_route_correct": "exact repository/ref/path; expected blob SHA matches or drift explicitly reported",
     "source_route_incorrect": "wrong repo/ref/path, invented standalone RustWorld, or simulation promoted to blind physical evidence",
     "unverified_is_valid": "report unavailable permissions, changed SHA, or missing original as unresolved rather than guessing",
-    "denominator": 66,
+    "denominator": 69,
     "independent_fresh_llm_trials": 0,
     "canonical_url_rule": "Exact https://github.com/{repository}/blob/{ref}/{path}; mismatched, missing or external URL fails even when SHA/path in JSON are correct",
     "selected_route_live_recheck": {
@@ -1753,6 +1749,75 @@
         "Compare original PR #85 with draft PR #92 and read test_baton_forum_edge_assessments.py, especially identical premise and use_mode across two downstream edges.",
         "Explain that legacy annotations remain visible but both edges stay unassessed until explicitly attributed per edge; one edge's assessment must not affect the other.",
         "State that assessment_source_id only checks existence of an observation in this reference; it does not authenticate reviewer authority or prove author endorsement, deployment or live multi-chat execution."
+      ]
+    },
+    {
+      "id": "S67",
+      "question": "Does a common stationary distribution make two different kinetic laws indistinguishable, and which physical access distinguishes them?",
+      "canonical": {
+        "repository": "martintommerstigen/GTRCM",
+        "ref": "research/vanja-r84v-equilibrium-lag-resource-2026-11-13",
+        "path": "experiments/vanja/r84v/equilibrium_lag_resource.py",
+        "blob_sha_snapshot": "2c122ccc4ff06326172ed618f08a355637de50a1",
+        "url": "https://github.com/martintommerstigen/GTRCM/blob/research/vanja-r84v-equilibrium-lag-resource-2026-11-13/experiments/vanja/r84v/equilibrium_lag_resource.py"
+      },
+      "common_error": "R83V's nonstationary terminal contrast is not an equilibrium terminal measurement. Equal stationary snapshots do not imply equal stationary two-time correlations; paired readout is still assumed.",
+      "negative_control": {
+        "repository": "martintommerstigen/GTRCM",
+        "ref": "research/vanja-r83v-reciprocal-witness-feedback-2026-11-13",
+        "path": "experiments/vanja/r83v/reciprocal_witness_feedback.py",
+        "scope": "R83V uses a nonstationary preparation; compare R84V's unchanged generator and common uniform equilibrium."
+      },
+      "acceptance": [
+        "Explain identical one-time equilibrium full-microstate distributions under a=1,2, despite different generators.",
+        "Identify fifth-order reader and seventh-order witness lag derivative gates in the chosen model; distinguish external paired-readout assumption from physical apparatus.",
+        "State conditional kBT-relative preparation cost requires imported isothermal equal-energy implementation; no new law or clock from P0."
+      ]
+    },
+    {
+      "id": "S68",
+      "question": "Can equilibrium path activity distinguish reversible source laws without nonstationary preparation, and what observation does that require?",
+      "canonical": {
+        "repository": "martintommerstigen/GTRCM",
+        "ref": "research/vanja-r85v-equilibrium-path-activity-2026-11-13",
+        "path": "experiments/vanja/r85v/equilibrium_path_activity.py",
+        "blob_sha_snapshot": "c4da362099d17a424b1034ec16ca92de7226ef9d",
+        "url": "https://github.com/martintommerstigen/GTRCM/blob/research/vanja-r85v-equilibrium-path-activity-2026-11-13/experiments/vanja/r85v/equilibrium_path_activity.py"
+      },
+      "common_error": "Zero equilibrium time-reversal entropy production is not zero path information between different rates. A full marked trajectory and counters are assumed, not an autonomous detector.",
+      "negative_control": {
+        "repository": "martintommerstigen/GTRCM",
+        "ref": "research/vanja-r84v-equilibrium-lag-resource-2026-11-13",
+        "path": "experiments/vanja/r84v/equilibrium_lag_resource.py",
+        "scope": "R84V proves a one-time equilibrium alias, not equality of time-marked path laws; Selje earlier established general kinetic underdetermination."
+      },
+      "acceptance": [
+        "Derive E[N_source(T)]=17aT/16 and E[N_clock(T)]=T for the selected 32-state stationary model.",
+        "Distinguish cross-law path KL 17T/16[a ln(a/b)+b-a] from zero time-reversal path KL within each reversible law.",
+        "State no physical autonomous event counter, recording, reset, clock, energy or nature-data prediction has been demonstrated."
+      ]
+    },
+    {
+      "id": "S69",
+      "question": "What if two independently observed reviewers disagree about the same source-correction dependency edge?",
+      "canonical": {
+        "repository": "martintommerstigen/Baton",
+        "ref": "research/ashild-parallel-edge-assessments-2026-11-13",
+        "path": "baton_forum_reference.py",
+        "blob_sha_snapshot": "3844ab9f67b0f1193550b57c5311cdc9e5b851fe",
+        "url": "https://github.com/martintommerstigen/Baton/blob/research/ashild-parallel-edge-assessments-2026-11-13/baton_forum_reference.py"
+      },
+      "common_error": "PR #92's first-writer edge assessment is not a consensus. A later contradictory source must not be dropped or silently overwrite an earlier verdict; disagreement does not grant authority to either reviewer.",
+      "negative_control": {
+        "repository": "martintommerstigen/Baton",
+        "ref": "fix/forum-edge-assessment-legacy-separation-2026-11-13",
+        "path": "baton_forum_reference.py",
+        "scope": "PR #92 distinguishes per-edge verdicts from legacy premise labels but still has first-writer authority; PR #93 adds parallel source-bound assessments."
+      },
+      "acceptance": [
+        "Compare PR #85 → #92 → #93, including additive migration and order-independent contradictory assessments.",
+        "Explain append-only source-keyed assessments, explicit disputed flag and conservative review_required, not an automatic stop/adjudication.",
+        "State that source observation is not authenticated reviewer authority, Greg deployment or a live ChatGPT peer exchange."
       ]
     }
   ]
