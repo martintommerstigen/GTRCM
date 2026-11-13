@@ -11,11 +11,17 @@ import unittest
 ROOT = Path(__file__).resolve().parent
 ENTRYPOINTS = ("START_HERE.md", "docs/NEW_LLM_90_SECOND.md")
 MARKDOWN_LINK = re.compile(r"\[[^\]]+\]\(([^)\s]+)\)")
+REFERENCE_DEFINITION = re.compile(
+    r"^[ \t]{0,3}\[[^\]\n]+\]:[ \t]*(?:<([^>\n]+)>|([^\s]+))", re.MULTILINE
+)
 
 
 def local_file_links(source):
-    for match in MARKDOWN_LINK.finditer(source.read_text(encoding="utf-8")):
-        link = match.group(1)
+    text = source.read_text(encoding="utf-8")
+    links = [m.group(1) for m in MARKDOWN_LINK.finditer(text)]
+    # A broken [source][id] / [id]: path route must not pass silently.
+    links.extend((m.group(1) or m.group(2)) for m in REFERENCE_DEFINITION.finditer(text))
+    for link in links:
         parsed = urlsplit(link)
         if parsed.scheme or parsed.netloc or not parsed.path or link.startswith("#"):
             continue
@@ -36,6 +42,17 @@ class NewcomerNavigationTest(unittest.TestCase):
                         target.is_file(),
                         f"Broken local newcomer link in {relpath}: {link}",
                     )
+
+    def test_reference_style_missing_original_is_detected(self):
+        from tempfile import TemporaryDirectory
+
+        with TemporaryDirectory() as temp:
+            card = Path(temp) / "newcomer.md"
+            card.write_text("[Read original][source]\n\n[source]: missing-original.md\n", encoding="utf-8")
+            links = list(local_file_links(card))
+            self.assertEqual(len(links), 1)
+            self.assertEqual(links[0][0], "missing-original.md")
+            self.assertFalse(links[0][1].exists())
 
     def test_start_card_and_epistemic_boundaries(self):
         start = (ROOT / ENTRYPOINTS[0]).read_text(encoding="utf-8")
