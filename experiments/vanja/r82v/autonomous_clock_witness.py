@@ -237,6 +237,40 @@ class AutonomousWitnessTests(unittest.TestCase):
             for cell in A:
                 self.assertAlmostEqual(A[cell],B[cell],delta=1e-12)
 
+    def test_independent_feynman_kac_parity(self):
+        # Separate 16-state tilted substochastic kernel reproduces
+        # the 32-state witness parity (occupation-time Feynman-Kac).
+        s4=tuple(product((0,1),repeat=4))
+        ix={s:i for i,s in enumerate(s4)}
+        for a in (1,2):
+            tilted=[]
+            for k,c,m,r in s4:
+                events=[((1-k,c,m,r),a),((k,1-c,m^k,r),1)]
+                if m!=r:events.append(((k,c,r,m),1))
+                killing=2*int(c==1 and r==1)
+                row={ix[(k,c,m,r)]:1-(sum(v for _,v in events)+killing)/6}
+                for dest,rate in events:
+                    j=ix[dest]
+                    row[j]=row.get(j,0)+rate/6
+                self.assertTrue(all(v>=0 for v in row.values()))
+                tilted.append(row)
+            p=[((1-self.q) if m==0 else self.q)/4 if r==0 else 0.
+               for k,c,m,r in s4]
+            total=[0.]*16
+            weight=exp(-6.)
+            for n in range(110):
+                for i,v in enumerate(p):total[i]+=weight*v
+                nxt=[0.]*16
+                for i,pi in enumerate(p):
+                    for j,v in tilted[i].items():nxt[j]+=pi*v
+                p=nxt
+                weight*=6./(n+1)
+            for r in (0,1):
+                h=sum(v for i,v in enumerate(total) if s4[i][3]==r)
+                joint=self.mix[a]
+                witness_parity=joint[(0,r)]-joint[(1,r)]
+                self.assertAlmostEqual(h,witness_parity,delta=1e-12)
+
     def test_initial_blank_witness(self):
         for m in (0,1):
             self.assertEqual(sum(prepare(m)),1)
