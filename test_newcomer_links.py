@@ -54,6 +54,17 @@ class NewcomerNavigationTest(unittest.TestCase):
             self.assertEqual(links[0][0], "missing-original.md")
             self.assertFalse(links[0][1].exists())
 
+    def test_r96_review_correction_is_routed(self):
+        # The original R96V readout fixture was challenged and corrected on
+        # the same branch. Newcomer docs must not freeze the old defect as
+        # the current state after the correction has been verified.
+        for relpath in ENTRYPOINTS:
+            with self.subTest(path=relpath):
+                text = (ROOT / relpath).read_text(encoding="utf-8")
+                self.assertIn("issuecomment-6859353124", text)
+                self.assertIn("ab0a095", text)
+                self.assertIn("single-shot", text.lower())
+
     def test_start_card_and_epistemic_boundaries(self):
         start = (ROOT / ENTRYPOINTS[0]).read_text(encoding="utf-8")
         card = (ROOT / ENTRYPOINTS[1]).read_text(encoding="utf-8")
