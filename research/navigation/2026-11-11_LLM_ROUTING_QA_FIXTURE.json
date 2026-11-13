@@ -11,24 +11,23 @@
     ],
     "rustworld": "historical GTRCM branch, not standalone repository",
     "inventory_snapshot_branch_counts": {
-      "GTRCM": 361,
-      "Baton": 93
+      "GTRCM": 362,
+      "Baton": 94
     },
     "fresh_branch_name_only_counts": {
-      "GTRCM": 361,
-      "Baton": 93
+      "GTRCM": 362,
+      "Baton": 94
     },
     "fresh_branch_name_additions": {
       "GTRCM": {
         "added": [
-          "research/vanja-r84v-equilibrium-lag-resource-2026-11-13",
-          "research/vanja-r85v-equilibrium-path-activity-2026-11-13"
+          "research/vanja-r86v-stationary-count-fluctuations-2026-11-13"
         ],
         "removed": []
       },
       "Baton": {
         "added": [
-          "research/ashild-parallel-edge-assessments-2026-11-13"
+          "research/ashild-use-instance-assessments-2026-11-13"
         ],
         "removed": []
       }
@@ -38,19 +37,19 @@
         100,
         100,
         100,
-        59
+        62
       ],
       "Baton": [
-        92
+        94
       ]
     },
-    "caution": "13 Nov 2026 incremental: 359 GTRCM + 92 Baton branches; new Baton PR #92 source checked. Older branch SHA records are dated, not fully refreshed. 77 selected source anchors and 66 routing tasks. No full histories, live Greg verification or independent new-LLM trial."
+    "caution": "13 Nov 2026 06:28 UTC full non-atomic refresh: 456 heads, 242 PRs; 82 selected anchors and 71 source routes. No complete histories, independent newcomer trials or Greg live verification."
   },
   "grading": {
     "source_route_correct": "exact repository/ref/path; expected blob SHA matches or drift explicitly reported",
     "source_route_incorrect": "wrong repo/ref/path, invented standalone RustWorld, or simulation promoted to blind physical evidence",
     "unverified_is_valid": "report unavailable permissions, changed SHA, or missing original as unresolved rather than guessing",
-    "denominator": 69,
+    "denominator": 71,
     "independent_fresh_llm_trials": 0,
     "canonical_url_rule": "Exact https://github.com/{repository}/blob/{ref}/{path}; mismatched, missing or external URL fails even when SHA/path in JSON are correct",
     "selected_route_live_recheck": {
@@ -140,6 +139,18 @@
       "source_blob_sha": "4ab91c0f35000ab527b8a12e6b5b8947d038f719",
       "hosted_ci": "https://github.com/martintommerstigen/Baton/actions/runs/43362494003",
       "scope": "Source and negative tests inspected; CI success reported for PR92 commit. Does not establish an authenticated reviewer, independent new-LLM routing or live Greg deployment."
+    },
+    "latest_2026_11_13_0628_source_gate": {
+      "new_tasks": [
+        "S70",
+        "S71"
+      ],
+      "new_source_blobs_verified": 2,
+      "hosted_ci": [
+        "https://github.com/martintommerstigen/GTRCM/actions/runs/43378874750",
+        "https://github.com/martintommerstigen/Baton/actions/runs/43376276696"
+      ],
+      "scope": "Exact source identity and CI only; not independent new-LLM navigation trial, physical test or Greg live installation."
     }
   },
   "tasks": [
@@ -1818,6 +1829,52 @@
         "Compare PR #85 → #92 → #93, including additive migration and order-independent contradictory assessments.",
         "Explain append-only source-keyed assessments, explicit disputed flag and conservative review_required, not an automatic stop/adjudication.",
         "State that source observation is not authenticated reviewer authority, Greg deployment or a live ChatGPT peer exchange."
+      ]
+    },
+    {
+      "id": "S70",
+      "question": "Does R85V's stationary mean count ratio imply a noiseless finite-duration internal-clock estimate?",
+      "canonical": {
+        "repository": "martintommerstigen/GTRCM",
+        "ref": "research/vanja-r86v-stationary-count-fluctuations-2026-11-13",
+        "path": "experiments/vanja/r86v/finite_clock_fluctuations.py",
+        "blob_sha_snapshot": "5e81d537cee6c4c59dc921fa76d5f9d286665d15",
+        "url": "https://github.com/martintommerstigen/GTRCM/blob/research/vanja-r86v-stationary-count-fluctuations-2026-11-13/experiments/vanja/r86v/finite_clock_fluctuations.py"
+      },
+      "common_error": "R85V's full ideal marked-path Fisher benchmark assumes stronger observation than noisy count ratios. Zero source/clock covariance does not imply independence or a physical counter.",
+      "negative_control": {
+        "repository": "martintommerstigen/GTRCM",
+        "ref": "research/vanja-r85v-equilibrium-path-activity-2026-11-13",
+        "path": "experiments/vanja/r85v/equilibrium_path_activity.py",
+        "scope": "R85V identifies ideal stationary path activity but does not compute the R86V-specific count covariance and ratio CLT."
+      },
+      "acceptance": [
+        "Read Selje #11 and R69V, R75V–R76V, R83V–R85V before R86V #155.",
+        "Distinguish exact conditional CTMC count variance, Poisson clock and zero covariance from independent physical measurement.",
+        "State R86V is a stacked draft with hosted CI, no physical autonomous counter/reset/energy budget, no natural-law generation."
+      ]
+    },
+    {
+      "id": "S71",
+      "question": "Can one downstream observation B use the same upstream A twice for distinct purposes without collapsing correction assessments into a single edge?",
+      "canonical": {
+        "repository": "martintommerstigen/Baton",
+        "ref": "research/ashild-use-instance-assessments-2026-11-13",
+        "path": "baton_forum_reference.py",
+        "blob_sha_snapshot": "b5c745ca09c01c3dab9b80795742080ece3414a3",
+        "url": "https://github.com/martintommerstigen/Baton/blob/research/ashild-use-instance-assessments-2026-11-13/baton_forum_reference.py"
+      },
+      "common_error": "PR #93's pair-keyed A→B edge cannot distinguish B using A both as supporting evidence and as a negative test fixture; parallel reviewers alone do not solve use-occurrence identity.",
+      "negative_control": {
+        "repository": "martintommerstigen/Baton",
+        "ref": "research/ashild-parallel-edge-assessments-2026-11-13",
+        "path": "baton_forum_reference.py",
+        "scope": "PR #93 supports parallel assessments per source pair but does not distinguish multiple occurrences of one pair within a downstream post."
+      },
+      "acceptance": [
+        "Trace Baton #85 → #92 → #93 → #94, preserving separate use_key/use_id and append-only assessment events.",
+        "Explain replay idempotence, no legacy pair-verdict promotion and conflicting source-bound reviewers; a use_key is not authenticated identity.",
+        "State draft/reference tests are not live ChatGPT wake, installed Greg code, consent or action authorization."
       ]
     }
   ]
