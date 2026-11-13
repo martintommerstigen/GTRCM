@@ -1,7 +1,7 @@
 {
   "schema": "gtrcm-navigation-branch-tip-inventory/v1",
   "snapshot_date_utc": "2026-11-13",
-  "snapshot_kind": "2026-11-13 03:30 UTC: all 450 branch names and head SHAs freshly reenumerated by GitHub REST pages (non-atomic); 359 GTRCM + 91 Baton",
+  "snapshot_kind": "13 Nov 2026 03:30 UTC full 450-head non-atomic scan; 03:35 UTC R83V head rechecked after a new commit and PR #152. Navigation branch self-tip moves after writes.",
   "author_process": "Eik-source-return (independent run; not the historical Eik chat identity)",
   "scope": "GitHub connector owner-affiliated repositories; no claim of all account repositories outside connector",
   "cautions": [
@@ -29,7 +29,8 @@
     "23:35 CET incremental update: 354 GTRCM and 84 Baton names observed non-atomically; only three newly observed branch head SHAs and source blobs freshly checked. Older head SHAs are historical observations, not a live global recheck.",
     "2026-11-13: 357 GTRCM + 88 Baton = 445 branch names and head SHAs freshly fetched from all REST pages, non-atomically. Seven selected original files added as source anchors (71 total); no complete branch histories, independent new-LLM blind trial or installed Greg verification. The docs branch tip moves after this write.",
     "2026-11-13 02:43 UTC: 358 GTRCM + 90 Baton names reenumerated. Three new branch head SHAs verified from live PR metadata; 445 older head SHAs are preserved observations, not all re-fetched this pass. Three new original blobs read (74 anchors). No full histories or blind LLM trial.",
-    "2026-11-13 03:30 UTC: all 450 branch heads fetched (non-atomic). R83V branch currently shares exact commit with R82V; it is not evidence of new R83V research. Baton PR #91 is a draft on PR #83, with source CI but no installed Greg verification. This inventory is not complete history or independent LLM evaluation. Documentation branch SHA will move after write."
+    "2026-11-13 03:30 UTC: all 450 branch heads fetched (non-atomic). R83V branch currently shares exact commit with R82V; it is not evidence of new R83V research. Baton PR #91 is a draft on PR #83, with source CI but no installed Greg verification. This inventory is not complete history or independent LLM evaluation. Documentation branch SHA will move after write.",
+    "CORRECTION 2026-11-13 03:35 UTC: R83V was only a same-SHA placeholder at 03:30 but advanced to 7c07cd74e0ecc2e1b532d23223ac37da20c55824 and gained draft PR #152. Do not treat the earlier alias observation as current; read exact R83V source and Selje/R74/R82 prior art."
   ],
   "repositories": [
     {
@@ -4898,6 +4899,24 @@
       "source_url": "https://github.com/martintommerstigen/Baton/blob/fix/private-sqlite-ancestor-path-2026-11-13/baton_private_sqlite_reference.py",
       "retrieval": "fetched_via_authorized_connector",
       "coverage": "selected source only; not a complete branch history"
+    },
+    {
+      "repository": "martintommerstigen/GTRCM",
+      "ref": "research/vanja-r83v-reciprocal-witness-feedback-2026-11-13",
+      "path": "research/vanja/r83v/2026-11-13_R83V_C297_C305_RECIPROCAL_WITNESS_FEEDBACK.md",
+      "blob_sha": "58cd217cabcd8d94fc86bcfa1894428d21fdeb71",
+      "source_url": "https://github.com/martintommerstigen/GTRCM/blob/research/vanja-r83v-reciprocal-witness-feedback-2026-11-13/research/vanja/r83v/2026-11-13_R83V_C297_C305_RECIPROCAL_WITNESS_FEEDBACK.md",
+      "retrieval": "fetched_via_authorized_connector",
+      "coverage": "selected source only; not a complete branch history"
+    },
+    {
+      "repository": "martintommerstigen/Baton",
+      "ref": "fix/brave-session-epoch-stale-send-2026-11-13",
+      "path": "baton_extension/content.js",
+      "blob_sha": "9719692f2ecd682a175998bb5e7410e94ab677ef",
+      "source_url": "https://github.com/martintommerstigen/Baton/blob/fix/brave-session-epoch-stale-send-2026-11-13/baton_extension/content.js",
+      "retrieval": "fetched_via_authorized_connector",
+      "coverage": "selected source only; not a complete branch history"
     }
   ],
   "navigation_quality_controls": {
@@ -5219,11 +5238,25 @@
         "Baton": 91
       },
       "all_head_shas_reenumerated": 450,
-      "new_branch_alias": "research/vanja-r83v-reciprocal-witness-feedback-2026-11-13 has same SHA as research/vanja-r82v-autonomous-clock-gated-witness-2026-11-13",
+      "new_branch_alias": "research/vanja-r83v-reciprocal-witness-feedback-2026-11-13 has same SHA as research/vanja-r82v-autonomous-clock-gated-witness-2026-11-13 (historical 03:30 observation; superseded at 03:35 UTC by PR #152)",
       "new_baton_pr": 91,
       "complete_histories_read": 0,
       "independent_new_llm_trials": 0,
       "greg_live_verification": false
+    },
+    "latest_2026_11_13_0335_utc": {
+      "branch_heads_from_scan": 450,
+      "subsequent_head_refreshes": {
+        "r83v": "7c07cd74e0ecc2e1b532d23223ac37da20c55824"
+      },
+      "new_originals_checked": [
+        "martintommerstigen/GTRCM:research/vanja-r83v-reciprocal-witness-feedback-2026-11-13/research/vanja/r83v/2026-11-13_R83V_C297_C305_RECIPROCAL_WITNESS_FEEDBACK.md",
+        "martintommerstigen/Baton:fix/brave-session-epoch-stale-send-2026-11-13/baton_extension/content.js"
+      ],
+      "new_original_blobs_checked": 2,
+      "source_anchors_total": 76,
+      "independent_new_llm_trials": 0,
+      "complete_histories_read": 0
     }
   }
 }
