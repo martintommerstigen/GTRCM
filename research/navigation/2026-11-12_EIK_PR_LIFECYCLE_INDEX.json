@@ -1,7 +1,7 @@
 {
   "schema": "eik-github-pr-lifecycle-index/v1",
   "snapshot_date_utc": "2026-11-13",
-  "collection": "13 Nov 2026 full REST re-enumeration: 151 GTRCM + 89 Baton PRs (240 total), mapped against non-atomic 361+93 branch-head snapshot; not a complete commit-history audit.",
+  "collection": "13 Nov 2026 06:28 UTC full REST PR refresh: 152 GTRCM + 90 Baton = 242 PRs; non-atomic 456 branch heads.",
   "scope": "Owner-affiliated repositories visible through authenticated GitHub connector",
   "interpretation": [
     "This is PR lifecycle metadata, not a full code review or complete commit history.",
@@ -20,20 +20,36 @@
     {
       "summary": {
         "repository": "martintommerstigen/GTRCM",
-        "branch_count": 361,
-        "pr_count": 151,
-        "open": 151,
-        "open_draft": 150,
+        "branch_count": 362,
+        "pr_count": 152,
+        "open": 152,
+        "open_draft": 151,
         "open_ready": 1,
         "merged": 0,
         "closed_unmerged": 0,
         "head_sha_differs_from_current_branch": [
-          78,
           79,
-          112
+          78
         ]
       },
       "pull_requests": [
+        {
+          "number": 155,
+          "title": "Vanja–Ronja R86V / C324–C332: exact reversible count fluctuations and noisy internal-clock inference",
+          "url": "https://github.com/martintommerstigen/GTRCM/pull/155",
+          "state": "open",
+          "draft": true,
+          "merged": false,
+          "created_at": "2026-11-13T06:27:48Z",
+          "updated_at": "2026-11-13T06:27:48Z",
+          "closed_at": null,
+          "merged_at": null,
+          "base_ref": "research/vanja-r85v-equilibrium-path-activity-2026-11-13",
+          "head_ref": "research/vanja-r86v-stationary-count-fluctuations-2026-11-13",
+          "pr_head_sha": "24d06d1c4a747d31fa0cf5f7b4ab7d37611214f0",
+          "branch_tip_sha": "24d06d1c4a747d31fa0cf5f7b4ab7d37611214f0",
+          "pr_head_matches_branch_tip": true
+        },
         {
           "number": 154,
           "title": "Vanja–Ronja R85V / C315–C323: stationary path activity distinguishes reversible laws without a nonequilibrium preparation",
@@ -756,14 +772,14 @@
           "draft": true,
           "merged": false,
           "created_at": "2026-11-11T15:30:56Z",
-          "updated_at": "2026-11-13T05:36:50Z",
+          "updated_at": "2026-11-13T05:38:59Z",
           "closed_at": null,
           "merged_at": null,
           "base_ref": "main",
           "head_ref": "docs/eik-g2-g4-repo-navigation-2026-11-11",
-          "pr_head_sha": "61a4c82c4cdb50f7abead20b68311723e94496cb",
-          "branch_tip_sha": "03c74ad1fe079f6c728f8230aa0903e8bb22f732",
-          "pr_head_matches_branch_tip": false
+          "pr_head_sha": "5eb60ffed78752bd326eaad6b75036778e320541",
+          "branch_tip_sha": "5eb60ffed78752bd326eaad6b75036778e320541",
+          "pr_head_matches_branch_tip": true
         },
         {
           "number": 111,
@@ -2606,19 +2622,36 @@
     {
       "summary": {
         "repository": "martintommerstigen/Baton",
-        "branch_count": 93,
-        "pr_count": 89,
-        "open": 76,
-        "open_draft": 76,
+        "branch_count": 94,
+        "pr_count": 90,
+        "open": 77,
+        "open_draft": 77,
         "open_ready": 0,
         "merged": 5,
         "closed_unmerged": 8,
         "head_sha_differs_from_current_branch": [
-          76,
-          77
+          77,
+          76
         ]
       },
       "pull_requests": [
+        {
+          "number": 94,
+          "title": "Draft: distinguish repeated source-use occurrences before assigning correction verdicts",
+          "url": "https://github.com/martintommerstigen/Baton/pull/94",
+          "state": "open",
+          "draft": true,
+          "merged": false,
+          "created_at": "2026-11-13T06:05:26Z",
+          "updated_at": "2026-11-13T06:05:26Z",
+          "closed_at": null,
+          "merged_at": null,
+          "base_ref": "research/ashild-parallel-edge-assessments-2026-11-13",
+          "head_ref": "research/ashild-use-instance-assessments-2026-11-13",
+          "pr_head_sha": "c27472dfc3e6e84ad76e32dcca026ddf0eea0928",
+          "branch_tip_sha": "c27472dfc3e6e84ad76e32dcca026ddf0eea0928",
+          "pr_head_matches_branch_tip": true
+        },
         {
           "number": 93,
           "title": "Draft: preserve parallel edge assessments and expose disagreement without first-writer authority",
@@ -2763,7 +2796,7 @@
           "draft": true,
           "merged": false,
           "created_at": "2026-11-12T22:26:18Z",
-          "updated_at": "2026-11-13T05:26:02Z",
+          "updated_at": "2026-11-13T06:05:49Z",
           "closed_at": null,
           "merged_at": null,
           "base_ref": "feature/action-authorization-fence-2026-11-12",
@@ -3103,13 +3136,13 @@
           "draft": true,
           "merged": false,
           "created_at": "2026-11-11T15:31:00Z",
-          "updated_at": "2026-11-13T05:35:58Z",
+          "updated_at": "2026-11-13T05:39:02Z",
           "closed_at": null,
           "merged_at": null,
           "base_ref": "main",
           "head_ref": "docs/eik-repository-onboarding-2026-11-11",
-          "pr_head_sha": "72f4ef3c2b5689170fd19721a4ad0e1e9d2e61f1",
-          "branch_tip_sha": "72f4ef3c2b5689170fd19721a4ad0e1e9d2e61f1",
+          "pr_head_sha": "81efb3fdc8cff6f50501b61afc6a131548c57a28",
+          "branch_tip_sha": "81efb3fdc8cff6f50501b61afc6a131548c57a28",
           "pr_head_matches_branch_tip": true
         },
         {
