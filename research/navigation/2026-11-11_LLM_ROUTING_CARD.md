@@ -1,6 +1,14 @@
 # New LLM — 90-second source-routing card
 **12 November 2026 · ⌁ Eik source-return · entrypoint, not permission or proof of a live system.**
 
+## Current checked delta — S61–S63 (13 November 2026)
+
+**358 GTRCM + 90 Baton = 448** observed branch names; **74** selected source anchors; [63-case routing fixture](2026-11-11_LLM_ROUTING_QA_FIXTURE.json). These are dated, non-atomic observations; only three latest branch head SHAs were freshly checked against PR metadata in this pass.
+
+- **S61 — R82V autonomous witness:** [exact original](https://github.com/martintommerstigen/GTRCM/blob/research/vanja-r82v-autonomous-clock-gated-witness-2026-11-13/research/vanja/r82v/2026-11-13_R82V_C288_C296_AUTONOMOUS_CLOCK_GATED_WITNESS.md); PR #151 removes R81V's externally scheduled CNOT in a specified reversible clock-gated CTMC, not the imported terminal time/readout, blank preparation, rate choices or thermodynamics.
+- **S62 — Baton PR #89 first-open SQLite permissions:** [exact original](https://github.com/martintommerstigen/Baton/blob/fix/private-forum-sqlite-open-2026-11-13/baton_private_sqlite_reference.py); fixes the 0644-before-chmod gap and direct link/path checks, but misses nested ancestor aliases and hostile same-UID races.
+- **S63 — Baton PR #90 nested ancestor correction:** [exact original](https://github.com/martintommerstigen/Baton/blob/fix/private-sqlite-ancestor-path-2026-11-13/baton_private_sqlite_reference.py); checks symlinks in all ancestors and traversal before mkdir; not an atomic live Core security boundary. Read PR #85 → #89 → #90.
+
 ## New verified routes — S54–S60 (13 November 2026)
 
 - **S54 — R79V labelled reader blind time:** [exact original](https://github.com/martintommerstigen/GTRCM/blob/research/vanja-r79v-reader-information-gate-2026-11-13/research/vanja/r79v/2026-11-13_R79V_C261_C269_READER_INFORMATION_GATE.md); labelled preparation can still be blind at one time; selected CTMC only.
@@ -24,7 +32,7 @@
 3. **What is verified?** Record repository, exact ref/commit, path, observed blob SHA, source author, negative controls and evidence class: `reported / implemented-unverified / tested-simulated / tested-live / blocked`. GitHub source/CI does not prove a Greg installation, ChatGPT wake or natural physics.
 4. **What changed since the previous answer?** State the exact new correction or result. If none, do not manufacture another branch-count report.
 
-**Branch/PR lifecycle gate:** Before selecting a source branch, check the [dated cross-repository PR lifecycle index](2026-11-12_EIK_PR_LIFECYCLE_INDEX.json). It maps 231 PRs to branch tips and separates open draft, ready, merged and closed-unmerged status. Do not treat an open research PR as code on `main`; the PR head SHA may differ from the current branch tip. This is a snapshot, not live GitHub state.
+**Branch/PR lifecycle gate:** Before selecting a source branch, check the [dated cross-repository PR lifecycle index](2026-11-12_EIK_PR_LIFECYCLE_INDEX.json). It maps 234 PRs (231 earlier entries plus three individually verified new PRs) to branch tips and separates open draft, ready, merged and closed-unmerged status. Do not treat an open research PR as code on `main`; the PR head SHA may differ from the current branch tip. This is a snapshot, not live GitHub state.
 
 ## High-value routes
 
