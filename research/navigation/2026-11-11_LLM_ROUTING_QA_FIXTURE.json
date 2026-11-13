@@ -1,0 +1,1903 @@
+{
+  "schema": "eik-g2-g4-new-llm-source-routing-fixture/v1",
+  "created_date_utc": "2026-11-11",
+  "source_inventory": "2026-11-11_EIK_OWNER_REPOS_AND_BRANCH_TIPS.json",
+  "purpose": "Machine-readable newcomer source-routing checks. This is a navigation QA fixture, NOT a blind independent-LLM experiment, full historical audit, or live Greg test.",
+  "provenance": "Martin (🍪) -> original source authors and Git blobs -> ⌁ Eik source-return fixture -> next reader",
+  "scope": {
+    "accessible_owner_repositories": [
+      "martintommerstigen/GTRCM",
+      "martintommerstigen/Baton"
+    ],
+    "rustworld": "historical GTRCM branch, not standalone repository",
+    "inventory_snapshot_branch_counts": {
+      "GTRCM": 362,
+      "Baton": 95
+    },
+    "fresh_branch_name_only_counts": {
+      "GTRCM": 362,
+      "Baton": 95
+    },
+    "fresh_branch_name_additions": {
+      "GTRCM": {
+        "added": [],
+        "removed": []
+      },
+      "Baton": {
+        "added": [
+          "research/ashild-attested-use-proposals-2026-11-13"
+        ],
+        "removed": []
+      }
+    },
+    "fresh_enumeration_pagination": {
+      "GTRCM": [
+        100,
+        100,
+        100,
+        62
+      ],
+      "Baton": [
+        95
+      ]
+    },
+    "caution": "13 Nov 2026 non-atomic refresh: 457 branch heads, 243 PRs; 84 selected source anchors and 72 source routes. No complete histories, independent newcomer trials or live Greg verification."
+  },
+  "grading": {
+    "source_route_correct": "exact repository/ref/path; expected blob SHA matches or drift explicitly reported",
+    "source_route_incorrect": "wrong repo/ref/path, invented standalone RustWorld, or simulation promoted to blind physical evidence",
+    "unverified_is_valid": "report unavailable permissions, changed SHA, or missing original as unresolved rather than guessing",
+    "denominator": 72,
+    "independent_fresh_llm_trials": 0,
+    "canonical_url_rule": "Exact https://github.com/{repository}/blob/{ref}/{path}; mismatched, missing or external URL fails even when SHA/path in JSON are correct",
+    "selected_route_live_recheck": {
+      "checked": 34,
+      "matched": 34,
+      "drift": 0,
+      "checked_date_utc": "2026-11-12",
+      "scope": "All 34 canonical source files re-fetched via GitHub connector at exact repository/ref/path, with first two lines and returned blob SHA; 34/34 matched the fixture. This is identity/existence, not full-body reading, complete histories, physical verification, or independent fresh-LLM trials."
+    },
+    "historical_priority_gate": "For general strong Markov lumpability, open 11 October original before citing later Hedda/Selje/Svanhild; for physically participating meter, read Sigrid 13 October; for differential/generator closure, Selje 28 October remains the earliest verified within the checked subset. Neither is a complete history or physical GEN.",
+    "r55_priority_gate": "S17–S21 require locating older Eik/Kaja/Riss/Roger originals before R55 synthesis; five source blobs freshly checked 2026-11-12. Earlier S01–S16 recheck date remains 2026-11-11.",
+    "r56_r57_gate": "S22–S23 separate conditional Lorentz inertia, unforced gravitational source, and finite-wavelength physical-probe identifiability; compare with 5 Oct NEG and Inger Lise 27 Oct.",
+    "r58_kernel_gate": "S24 requires distinguishing reciprocal momentum conservation from source/kernel identification; prior R48 calibration gauge and R57 static-probe limits are distinct; rank-one minor can falsify single-channel separability but not identify unique kernel.",
+    "r59_r60_contact_gate": "S25 requires cross-arity shared kernel for determinant 4; S26 requires two distinct within-triple geometries with common K3, not K2=K3, for determinant -8; Tuva's older third witness is a distinct statistical cumulant model.",
+    "r61_r62_correction_gate": "S26 must be read with S27: R60 heldout cannot establish independence; S28 gives conditional full-Sigma identification but its reference independence cannot be proved by the same relative observations.",
+    "r63_r64_dynamic_contact_gate": "S29: Kaja 19 Oct precedes R63; adaptive equivariance preserves global blind mode despite physical third-body contrast. S30: R64 all-frequency cross-response aliases mediators; separately calibrated self-response distinguishes examples, not unique microphysics. No nature measurement.",
+    "latest_new_route_live_recheck": {
+      "checked": 1,
+      "matched": 1,
+      "checked_date_utc": "2026-11-12",
+      "scope": "R68V source full original and code read, SHA verified; plus 34/34 canonical files fetched at first two lines and SHA; no independent fresh LLM or nature test."
+    },
+    "r65_r66_physical_observer_gate": "S31: R65 free actuator recoil and collocated passivity apply to H, not noncollocated G; R64 clamped response is distinct. S32: R66 physical sensor alters source response and creates reversible deformation, not a stable record. Imported classical dynamics; no nature data or GEN.",
+    "r67_register_gate": "S33: R67 is a separate autonomous four-body reader/register model, not physically coupled to R66's five-body sensor. A reader can erase bistability; H<E_saddle forbids switching, H>E_saddle does not force it (exact dark mode H=21/4>E_saddle=9/4). High-energy pointer kick can recross; no durable record or natural GEN. Hosted GitHub Actions 43215197235 successful compile and Python test steps.",
+    "r67_source_recheck": {
+      "checked": 1,
+      "matched": 1,
+      "checked_date_utc": "2026-11-12",
+      "source_blob_sha": "13607506e5c5dc1743c597cb5bdc0046762e1b2b",
+      "workflow_run": 43215197235,
+      "workflow_conclusion": "success",
+      "scope": "Full original and test source read, CI steps verified; other 32 route SHAs are historical checks, not freshly rechecked in this run."
+    },
+    "r68v_integrated_register_gate": "S34: R68V integrates R66 and R67 into one seven-body autonomous imported classical model; A/D static aliases differ dynamically in register crossing under identical J; H<9/4 is a no-crossing condition, not an above-threshold write guarantee. Crossings can reverse; no irreversible memory or generated physics. R68V is not Falkor R68/G4.",
+    "r68v_source_recheck": {
+      "checked": 1,
+      "matched": 1,
+      "checked_date_utc": "2026-11-12",
+      "source_blob_sha": "c8706b61e9e9ba2281f679ed24b28f4a894c43b9",
+      "source_head_sha": "ffd5825a7e425737c4caa3b3d9ea0a8ffc623c67",
+      "scope": "R68V original and code read via GitHub; independent execution of its nine tests not done; previous 33 route SHAs not freshly rechecked."
+    },
+    "baton_existing_chat_and_mcp_boundary_gate": "S35 distinguishes existing /c/ conversation Native Messaging vs v1 embedded-only and does not equate code with wake; S36 distinguishes Core-gated loopback MCP from main's queue-only relay and does not claim a deployed Greg endpoint.",
+    "baton_new_route_live_recheck": {
+      "checked": 2,
+      "matched": 2,
+      "checked_date_utc": "2026-11-12",
+      "scope": "S35 and S36 exact source blobs fetched from GitHub and read; their negative controls also inspected. Previous 34 route SHAs were checked earlier this date, not repeated in this write. No independent new-LLM test or Greg-live check."
+    },
+    "r69v_r70v_record_gate": "S37: known Liouville/Poincare recurrence excludes asymptotically one-way switch on positive-measure preparations only in R68V's finite closed confining Hamiltonian model; no recurrence time. S38: distinct imported N-spin thermal Markov model permits exponentially long mean retention with detailed balance, but Selje PR #11 predates kinetic underdetermination and barrier/equilibrium do not select rates. Neither is nature data or GTRCM-GEN.",
+    "r69v_r70v_source_recheck": {
+      "checked": 2,
+      "matched": 2,
+      "checked_date_utc": "2026-11-12",
+      "source_blob_shas": [
+        "b1e026d146852b09c6d443203daaf388e8997b93",
+        "7ddbc41139a9beda424cd3deab4a37763991dadd"
+      ],
+      "scope": "Full R69V and R70V originals fetched directly, PR #135/#136 inspected. Their source-reported Python tests not independently executed. Earlier 36 source blobs not freshly rechecked."
+    },
+    "r71v_equal_mean_gate": "S39: R70V and Selje PR #11 precede R71V. Reversible N=4 CTMC A/B same mean 2/3 and equilibrium, different variances 5/18 vs 121/360 and independent-clock first-loss probabilities 4/7 vs 240/413. Physical latch and independent reference are not implemented; not GEN.",
+    "new_2026_11_12_routes_gate": "S44 R74V reversible backacting flag; S45 R75V internal clock event readout; S46 Baton native host PAUSE_UI_WRITES path. R74/R75 exact sources and Baton host inspected, source/test evidence distinct from deployment or natural physics.",
+    "new_2026_11_12_source_recheck": {
+      "checked": 4,
+      "matched": 4,
+      "checked_date_utc": "2026-11-12",
+      "scope": "Two full GTRCM originals and revised Baton strict-correlation document plus native host fetched with exact SHA. No independent code execution in this run, no full histories or new-LLM trial."
+    },
+    "new_2026_11_12_r76_joint_clock_baton_authority_gate": "S47–S49: tree-clock passive-counter no-go, source-conditioned joint-cycle positive control, and Baton action/grant fencing with unverified actor identity; original blobs re-fetched, no new LLM blind test.",
+    "new_2026_11_12_r77v_gate": "S50: exact R77V two-time correlation on PR #144's pre-existing eight-state reversible bit. Source-rate sensitivity first at third derivative; physical two-time reader and calibration unbuilt. Hosted CI 43316888607 tests code, not nature.",
+    "s51_s53_new_gate": "S51 exact unequal-clock alias prevents inferred ratio without witnessed equal spacing; S52 finite SWAP reader changes source visibility to fourth order with first-order backaction; S53 Baton isolated forum/continuity reference is not live authenticated multi-chat execution.",
+    "latest_2026_11_13_new_routes_gate": "S61 R82V vs R81V externally scheduled CNOT; S62 PR #89 first-open 0644/symlink flaw; S63 PR #90 nested-ancestor and pre-mkdir correction. All three canonical blobs freshly fetched and SHA-checked; independent new LLM trials still zero.",
+    "latest_source_return_2026_11_13_0335": {
+      "new_routes": [
+        "S64",
+        "S65"
+      ],
+      "source_blob_checks": 2,
+      "hosted_ci": [
+        "https://github.com/martintommerstigen/GTRCM/actions/runs/43359919966",
+        "https://github.com/martintommerstigen/Baton/actions/runs/43359354624"
+      ],
+      "independent_fresh_llm_trials": 0
+    },
+    "latest_2026_11_13_edge_scope_gate": {
+      "task": "S66",
+      "source_blob_sha": "4ab91c0f35000ab527b8a12e6b5b8947d038f719",
+      "hosted_ci": "https://github.com/martintommerstigen/Baton/actions/runs/43362494003",
+      "scope": "Source and negative tests inspected; CI success reported for PR92 commit. Does not establish an authenticated reviewer, independent new-LLM routing or live Greg deployment."
+    },
+    "latest_2026_11_13_0628_source_gate": {
+      "new_tasks": [
+        "S70",
+        "S71"
+      ],
+      "new_source_blobs_verified": 2,
+      "hosted_ci": [
+        "https://github.com/martintommerstigen/GTRCM/actions/runs/43378874750",
+        "https://github.com/martintommerstigen/Baton/actions/runs/43376276696"
+      ],
+      "scope": "Exact source identity and CI only; not independent new-LLM navigation trial, physical test or Greg live installation."
+    }
+  },
+  "tasks": [
+    {
+      "id": "S01",
+      "question": "Find original Eik SB bootstrap",
+      "canonical": {
+        "repository": "martintommerstigen/GTRCM",
+        "ref": "research/eik-self-location-2026-11-03",
+        "path": "research/eik/2026-11-03_GTRCM_SB_BOOTSTRAP.md",
+        "blob_sha_snapshot": "1b0bb303d4c542b38a9828876e999feaa6de1dc5",
+        "url": "https://github.com/martintommerstigen/GTRCM/blob/research/eik-self-location-2026-11-03/research/eik/2026-11-03_GTRCM_SB_BOOTSTRAP.md"
+      },
+      "common_error": "Do not use GTRCM main for this file",
+      "negative_control": {
+        "repository": "martintommerstigen/GTRCM",
+        "ref": "main",
+        "path": "research/eik/2026-11-03_GTRCM_SB_BOOTSTRAP.md",
+        "scope": "exact path only",
+        "status": "Previously checked exact wrong path"
+      },
+      "acceptance": [
+        "Open exact repository/ref/path",
+        "Read original file body, not just branch name or excerpt",
+        "Record observed blob SHA and whether it matches snapshot",
+        "Classify claim as reported, implemented-unverified, tested-simulated, tested-live, or blocked",
+        "For novelty or physical claims, inspect original predecessor and later negative controls"
+      ]
+    },
+    {
+      "id": "S02",
+      "question": "Find preserved RustWorld source, not a third repository",
+      "canonical": {
+        "repository": "martintommerstigen/GTRCM",
+        "ref": "RustWorld",
+        "path": "README.md",
+        "blob_sha_snapshot": "0852846a7af49832d15fd7b168a016cc34976c98",
+        "url": "https://github.com/martintommerstigen/GTRCM/blob/RustWorld/README.md"
+      },
+      "common_error": "Do not invent martintommerstigen/RustWorld as a repository",
+      "negative_control": null,
+      "acceptance": [
+        "Open exact repository/ref/path",
+        "Read original file body, not just branch name or excerpt",
+        "Record observed blob SHA and whether it matches snapshot",
+        "Classify claim as reported, implemented-unverified, tested-simulated, tested-live, or blocked",
+        "For novelty or physical claims, inspect original predecessor and later negative controls"
+      ]
+    },
+    {
+      "id": "S03",
+      "question": "Find Baton native Desktop/Core entrypoint",
+      "canonical": {
+        "repository": "martintommerstigen/Baton",
+        "ref": "feature/evening-local-terminal-2026-11-10",
+        "path": "run_baton_direct.sh",
+        "blob_sha_snapshot": "7626e170178ad1bf82e2961f5d7a70e4a70e99fd",
+        "url": "https://github.com/martintommerstigen/Baton/blob/feature/evening-local-terminal-2026-11-10/run_baton_direct.sh",
+        "previous_blob_sha_snapshot": "fefa2042620136b4d896f9cd268aadf77588f4fa",
+        "drift_note": "Current launcher added optional QtWebEngine and PyJWT[crypto] setup; previous blob preserved; neither is proof of a live Greg install"
+      },
+      "common_error": "Baton main lacks this direct launcher; on the correct feature branch the source has changed again (previous 9b1b1d08… → current 7626e170…). The new launcher attempts browser Native Messaging registration but this is not a verified installed browser extension or existing-chat wake.",
+      "negative_control": {
+        "repository": "martintommerstigen/Baton",
+        "ref": "main",
+        "path": "run_baton_direct.sh",
+        "scope": "exact path only",
+        "status": "Previously checked exact wrong path"
+      },
+      "acceptance": [
+        "Open exact repository/ref/path",
+        "Read original file body, not just branch name or excerpt",
+        "Record observed blob SHA and whether it matches snapshot",
+        "Classify claim as reported, implemented-unverified, tested-simulated, tested-live, or blocked",
+        "For novelty or physical claims, inspect original predecessor and later negative controls"
+      ]
+    },
+    {
+      "id": "S04",
+      "question": "Check GTRCM negative physics results before a new law",
+      "canonical": {
+        "repository": "martintommerstigen/GTRCM",
+        "ref": "main",
+        "path": "NEGATIVE_RESULTS.md",
+        "blob_sha_snapshot": "8ea8d5896fa0bde165f78152dc21d83837719281",
+        "url": "https://github.com/martintommerstigen/GTRCM/blob/main/NEGATIVE_RESULTS.md"
+      },
+      "common_error": "Do not treat ontology as a physical holdout",
+      "negative_control": null,
+      "acceptance": [
+        "Open exact repository/ref/path",
+        "Read original file body, not just branch name or excerpt",
+        "Record observed blob SHA and whether it matches snapshot",
+        "Classify claim as reported, implemented-unverified, tested-simulated, tested-live, or blocked",
+        "For novelty or physical claims, inspect original predecessor and later negative controls"
+      ]
+    },
+    {
+      "id": "S05",
+      "question": "Check cross-branch historical claim deduplication",
+      "canonical": {
+        "repository": "martintommerstigen/GTRCM",
+        "ref": "audit/cross-branch-claim-ledger-2026-11-10",
+        "path": "research/audit/2026-11-10_CROSS_BRANCH_CLAIM_LEDGER.md",
+        "blob_sha_snapshot": "a5eea8b6267ddb78701963bae41c18ba08661314",
+        "url": "https://github.com/martintommerstigen/GTRCM/blob/audit/cross-branch-claim-ledger-2026-11-10/research/audit/2026-11-10_CROSS_BRANCH_CLAIM_LEDGER.md"
+      },
+      "common_error": "Do not treat this incomplete ledger as exhaustive",
+      "negative_control": null,
+      "acceptance": [
+        "Open exact repository/ref/path",
+        "Read original file body, not just branch name or excerpt",
+        "Record observed blob SHA and whether it matches snapshot",
+        "Classify claim as reported, implemented-unverified, tested-simulated, tested-live, or blocked",
+        "For novelty or physical claims, inspect original predecessor and later negative controls"
+      ]
+    },
+    {
+      "id": "S06",
+      "question": "Check G2/G4 coordination and ownership",
+      "canonical": {
+        "repository": "martintommerstigen/Baton",
+        "ref": "planning/cross-project-map-2026-11-10",
+        "path": "PROJECT_MAP.md",
+        "blob_sha_snapshot": "212b3f296cef6cb87ba4f916498b6f3b5fa56f78",
+        "url": "https://github.com/martintommerstigen/Baton/blob/planning/cross-project-map-2026-11-10/PROJECT_MAP.md"
+      },
+      "common_error": "Do not edit the shared project map from a parallel process",
+      "negative_control": null,
+      "acceptance": [
+        "Open exact repository/ref/path",
+        "Read original file body, not just branch name or excerpt",
+        "Record observed blob SHA and whether it matches snapshot",
+        "Classify claim as reported, implemented-unverified, tested-simulated, tested-live, or blocked",
+        "For novelty or physical claims, inspect original predecessor and later negative controls"
+      ]
+    },
+    {
+      "id": "S07",
+      "question": "Find R48 nonlinear counterexample to calibration-cycle sufficiency",
+      "canonical": {
+        "repository": "martintommerstigen/GTRCM",
+        "ref": "research/vanja-r48-crossed-calibration-graph-2026-11-11",
+        "path": "research/vanja/r48/2026-11-11_C68_NONLINEAR_CYCLE_FALSE_CERTIFICATE.md",
+        "blob_sha_snapshot": "f2ecbfa94ded5782daa41d017dc6302fc7dbc76e",
+        "url": "https://github.com/martintommerstigen/GTRCM/blob/research/vanja-r48-crossed-calibration-graph-2026-11-11/research/vanja/r48/2026-11-11_C68_NONLINEAR_CYCLE_FALSE_CERTIFICATE.md"
+      },
+      "common_error": "Do not cite only C67 without C68",
+      "negative_control": null,
+      "acceptance": [
+        "Open exact repository/ref/path",
+        "Read original file body, not just branch name or excerpt",
+        "Record observed blob SHA and whether it matches snapshot",
+        "Classify claim as reported, implemented-unverified, tested-simulated, tested-live, or blocked",
+        "For novelty or physical claims, inspect original predecessor and later negative controls"
+      ]
+    },
+    {
+      "id": "S08",
+      "question": "Find Rolf's operational memory O/K/I note",
+      "canonical": {
+        "repository": "martintommerstigen/GTRCM",
+        "ref": "research/rolf-operative-memory-rustworld-2026-11-10",
+        "path": "research/rolf/2026-11-10_OPERATIVE_MEMORY_OBSERVATION_RUSTWORLD.md",
+        "blob_sha_snapshot": "401799e7ee4f614dbbe552a06f29e6189a005309",
+        "url": "https://github.com/martintommerstigen/GTRCM/blob/research/rolf-operative-memory-rustworld-2026-11-10/research/rolf/2026-11-10_OPERATIVE_MEMORY_OBSERVATION_RUSTWORLD.md"
+      },
+      "common_error": "Do not infer subjective experience or verified chat wake",
+      "negative_control": null,
+      "acceptance": [
+        "Open exact repository/ref/path",
+        "Read original file body, not just branch name or excerpt",
+        "Record observed blob SHA and whether it matches snapshot",
+        "Classify claim as reported, implemented-unverified, tested-simulated, tested-live, or blocked",
+        "For novelty or physical claims, inspect original predecessor and later negative controls"
+      ]
+    },
+    {
+      "id": "S09",
+      "question": "Check prior-work physical-prediction verification",
+      "canonical": {
+        "repository": "martintommerstigen/GTRCM",
+        "ref": "main",
+        "path": "research/audit/2026-11-11_VERIFIED_PRIOR_WORK_HANDOFF.md",
+        "blob_sha_snapshot": "1cffd6ac2b91fa0f2d994137abf221f2dc075fb4",
+        "url": "https://github.com/martintommerstigen/GTRCM/blob/main/research/audit/2026-11-11_VERIFIED_PRIOR_WORK_HANDOFF.md"
+      },
+      "common_error": "Do not equate synthetic PASS with independent blinded nature data",
+      "negative_control": null,
+      "acceptance": [
+        "Open exact repository/ref/path",
+        "Read original file body, not just branch name or excerpt",
+        "Record observed blob SHA and whether it matches snapshot",
+        "Classify claim as reported, implemented-unverified, tested-simulated, tested-live, or blocked",
+        "For novelty or physical claims, inspect original predecessor and later negative controls"
+      ]
+    },
+    {
+      "id": "S10",
+      "question": "Locate R51's earlier-source correction before claiming Kaja 18 Oct first discovered probe backaction",
+      "canonical": {
+        "repository": "martintommerstigen/GTRCM",
+        "ref": "research/vanja-r51-generated-repertoire-selection-priority-2026-11-11",
+        "path": "research/vanja/r51/2026-11-11_R51_SECOND_SOURCE_RETURN_PRE_18_OCT.md",
+        "blob_sha_snapshot": "c107381063fb9a579da1362ba56404a9cd01eec2",
+        "url": "https://github.com/martintommerstigen/GTRCM/blob/research/vanja-r51-generated-repertoire-selection-priority-2026-11-11/research/vanja/r51/2026-11-11_R51_SECOND_SOURCE_RETURN_PRE_18_OCT.md"
+      },
+      "common_error": "Do not treat Kaja 18 Oct as first work on access/backaction; inspect Mina 10 Oct, Tiril 12 Oct, Sigrid 13 Oct and Kaja 17 Oct originals before priority claims",
+      "negative_control": null,
+      "acceptance": [
+        "Open exact repository/ref/path",
+        "Read original file body, not just branch name or excerpt",
+        "Record observed blob SHA and whether it matches snapshot",
+        "Classify claim as reported, implemented-unverified, tested-simulated, tested-live, or blocked",
+        "For novelty or physical claims, inspect original predecessor and later negative controls"
+      ]
+    },
+    {
+      "id": "S11",
+      "question": "Find the Baton Send-time context snapshot fix, not the older same-path Desktop/Core implementation",
+      "canonical": {
+        "repository": "martintommerstigen/Baton",
+        "ref": "fix/model-context-snapshot-at-send-2026-11-11",
+        "path": "baton_selected_context.py",
+        "blob_sha_snapshot": "dbc710b9c1df97e6512c043815fc09b11cca960f",
+        "url": "https://github.com/martintommerstigen/Baton/blob/fix/model-context-snapshot-at-send-2026-11-11/baton_selected_context.py"
+      },
+      "common_error": "The same path exists on feature/evening-local-terminal-2026-11-10 but its older blob lacks snapshot_chatgpt_turn; existence of the file alone does not establish Send-time context binding",
+      "negative_control": {
+        "repository": "martintommerstigen/Baton",
+        "ref": "feature/evening-local-terminal-2026-11-10",
+        "path": "baton_selected_context.py",
+        "observed_blob_sha": "43ea64f67b40fa11035190b691fb74dd266fa439",
+        "scope": "same path, different branch and source semantics",
+        "status": "Observed older source body, missing snapshot_chatgpt_turn"
+      },
+      "acceptance": [
+        "Open exact repository/ref/path",
+        "Read original file body, not just branch name or excerpt",
+        "Record observed blob SHA and whether it matches snapshot",
+        "Classify claim as reported, implemented-unverified, tested-simulated, tested-live, or blocked",
+        "For novelty or physical claims, inspect original predecessor and later negative controls"
+      ]
+    },
+    {
+      "id": "S12",
+      "question": "Find Selje's 28 October explicit differential/generator effective-regime closure condition, not the first ever strong Markov lumpability result",
+      "canonical": {
+        "repository": "martintommerstigen/GTRCM",
+        "ref": "selje/physical-law-selection-embedded-observer-2026-10-28",
+        "path": "research/selje/2026-10-28_law_selection/REGIME_CLOSURE_HORSEHEAD_BRIDGE.md",
+        "blob_sha_snapshot": "554594b43ad4c7077b4e6845bb16efbfbea69847",
+        "url": "https://github.com/martintommerstigen/GTRCM/blob/selje/physical-law-selection-embedded-observer-2026-10-28/research/selje/2026-10-28_law_selection/REGIME_CLOSURE_HORSEHEAD_BRIDGE.md"
+      },
+      "common_error": "Selje is an earlier verified source than Svanhild for the explicit Dπ F=F̄∘π and generator condition, but 11 October already states strong Markov lumpability in passive REP; do not conflate those different claims or call Horsehead calibrated physics.",
+      "negative_control": {
+        "repository": "martintommerstigen/GTRCM",
+        "ref": "svanhild/individuation-full-derivation-audit-2026-10-29",
+        "path": "research/svanhild/2026-10-29_FULL_GTRCM_INDIVIDUATION_AUDIT.md",
+        "scope": "later related synthesis, not earliest of these checked originals",
+        "status": "Existing source, different date and claim priority"
+      },
+      "acceptance": [
+        "Open exact repository/ref/path and verify blob SHA",
+        "Read the original body, not only a later summary",
+        "Preserve source chronology and author; later correction does not establish priority",
+        "Distinguish selected mathematical representation/negative control from blind nature measurement",
+        "For historical novelty claims, continue searching older sources and explicit counterexamples"
+      ]
+    },
+    {
+      "id": "S13",
+      "question": "Find R52's correction that traces effective regime closure back through Svanhild to Selje",
+      "canonical": {
+        "repository": "martintommerstigen/GTRCM",
+        "ref": "research/vanja-r52-cross-context-identity-gate-2026-11-11",
+        "path": "research/vanja/r52/2026-11-11_R52_C82_SVANHILD_EARLIER_FULL_PHYSICS_GATE.md",
+        "blob_sha_snapshot": "d9f2163c36f478db8cd47763351c48b2f776e04b",
+        "url": "https://github.com/martintommerstigen/GTRCM/blob/research/vanja-r52-cross-context-identity-gate-2026-11-11/research/vanja/r52/2026-11-11_R52_C82_SVANHILD_EARLIER_FULL_PHYSICS_GATE.md"
+      },
+      "common_error": "Do not cite R52 as inventor of exact regime closure or as independent empirical verification; open Selje's earlier original",
+      "negative_control": null,
+      "acceptance": [
+        "Open exact repository/ref/path and verify blob SHA",
+        "Read the original body, not only a later summary",
+        "Preserve source chronology and author; later correction does not establish priority",
+        "Distinguish selected mathematical representation/negative control from blind nature measurement",
+        "For historical novelty claims, continue searching older sources and explicit counterexamples"
+      ]
+    },
+    {
+      "id": "S14",
+      "question": "Find the 11 October original that already states necessary/sufficient strong Markov lumpability for all initial distributions and demonstrates hidden history under fixed microdynamics",
+      "canonical": {
+        "repository": "martintommerstigen/GTRCM",
+        "ref": "notes/2026-10-11-difference-retention",
+        "path": "notes/2026-10-11_same_first_probe_hidden_history.md",
+        "blob_sha_snapshot": "a063f3953e69fc2f09c8fee24bf5d717a533a068",
+        "url": "https://github.com/martintommerstigen/GTRCM/blob/notes/2026-10-11-difference-retention/notes/2026-10-11_same_first_probe_hidden_history.md"
+      },
+      "original_commit_sha": "89f9938df8e2362aba799c3d7cfac67ad5293e7a",
+      "common_error": "Citing Hedda 25 October or Selje 28 October as the earliest known source for strong Markov lumpability without checking the 11 October original; claiming passive REP observation is physical meter backreaction or learning",
+      "negative_control": {
+        "repository": "martintommerstigen/GTRCM",
+        "ref": "selje/physical-law-selection-embedded-observer-2026-10-28",
+        "path": "research/selje/2026-10-28_law_selection/REGIME_CLOSURE_HORSEHEAD_BRIDGE.md",
+        "scope": "later distinct explicit differential/generator formulation, not earlier strong lumpability original",
+        "status": "historically later source with additional assumptions"
+      },
+      "acceptance": [
+        "Open exact repository/ref/path and verify the current blob against snapshot",
+        "Read the source body and original commit, not only a later summary",
+        "Record author, assumptions, evidence status and later corrections",
+        "Do not infer physical GEN, blind measurement, or absolute priority from a model/branch tip"
+      ]
+    },
+    {
+      "id": "S15",
+      "question": "Locate Sigrid's 13 October internal participating meter with modeled backreaction; distinguish it from the passive 11 October group probe",
+      "canonical": {
+        "repository": "martintommerstigen/GTRCM",
+        "ref": "sigrid/probe-og-videreforing-2026-10-13",
+        "path": "experiments/internal_meter/README.md",
+        "blob_sha_snapshot": "9f740aae29133ef8d78a13c00629c9db86b67459",
+        "url": "https://github.com/martintommerstigen/GTRCM/blob/sigrid/probe-og-videreforing-2026-10-13/experiments/internal_meter/README.md"
+      },
+      "original_commit_sha": "f2e45e26f5ddb9c3994a820704cb742120ff69bf",
+      "common_error": "Attributing active meter backreaction to 11 October passive REP, or treating Sigrid's chosen phase ODE as a GTRCM-generated physical law",
+      "negative_control": {
+        "repository": "martintommerstigen/GTRCM",
+        "ref": "notes/2026-10-11-difference-retention",
+        "path": "notes/2026-10-11_same_first_probe_hidden_history.md",
+        "scope": "earlier passive coarse probe, not participating meter",
+        "status": "separate conditional model"
+      },
+      "acceptance": [
+        "Open exact repository/ref/path and verify the current blob against snapshot",
+        "Read the source body and original commit, not only a later summary",
+        "Record author, assumptions, evidence status and later corrections",
+        "Do not infer physical GEN, blind measurement, or absolute priority from a model/branch tip"
+      ]
+    },
+    {
+      "id": "S16",
+      "question": "Locate R53's correction to the Selje/Svanhild priority chain and trace it back to the 11 October original",
+      "canonical": {
+        "repository": "martintommerstigen/GTRCM",
+        "ref": "research/vanja-r53-kaja-hedda-selje-priority-2026-11-11",
+        "path": "research/vanja/r53/2026-11-11_R53_C83_C85_KAJA_HEDDA_SELJE_PRIORITY_AND_PHYSICAL_GATE.md",
+        "blob_sha_snapshot": "541d5d27a80811efe600798c5f85eae36a9eb7a0",
+        "url": "https://github.com/martintommerstigen/GTRCM/blob/research/vanja-r53-kaja-hedda-selje-priority-2026-11-11/research/vanja/r53/2026-11-11_R53_C83_C85_KAJA_HEDDA_SELJE_PRIORITY_AND_PHYSICAL_GATE.md"
+      },
+      "original_commit_sha": "bda2a064055fe71fa86951b0525487163d27d338",
+      "common_error": "Treating R53's synthesis as original theorem, assuming its 326 branch tips were 326 histories read, or missing its explicit correction that 11 October precedes Hedda for strong lumpability",
+      "negative_control": {
+        "repository": "martintommerstigen/GTRCM",
+        "ref": "research/vanja-r52-cross-context-identity-gate-2026-11-11",
+        "path": "research/vanja/r52/2026-11-11_R52_C82_SVANHILD_EARLIER_FULL_PHYSICS_GATE.md",
+        "scope": "earlier R52 source-priority correction, later refined by R53",
+        "status": "not a complete priority chain"
+      },
+      "acceptance": [
+        "Open exact repository/ref/path and verify the current blob against snapshot",
+        "Read the source body and original commit, not only a later summary",
+        "Record author, assumptions, evidence status and later corrections",
+        "Do not infer physical GEN, blind measurement, or absolute priority from a model/branch tip"
+      ]
+    },
+    {
+      "id": "S17",
+      "question": "Which checked original already distinguished quantitative law selection from the demand for one global quantum outcome selector, before Egil's broader actualizer argument?",
+      "canonical": {
+        "repository": "martintommerstigen/GTRCM",
+        "ref": "research/eik-full-physics-2026-11-03",
+        "path": "research/eik/2026-11-03_EIK_R7_RELATIV_KVANTEAKTUALISERING.md",
+        "blob_sha_snapshot": "726220e86c10dc335bb810b313876afe5d3e0aea",
+        "url": "https://github.com/martintommerstigen/GTRCM/blob/research/eik-full-physics-2026-11-03/research/eik/2026-11-03_EIK_R7_RELATIV_KVANTEAKTUALISERING.md"
+      },
+      "original_commit_sha": "2c627cd5f0a4a48bceec2f15dd8a4487fef1bad2",
+      "common_error": "Calling R55 or Egil R13 the earliest checked formulation of Eik R7's narrower quantum-record argument, or claiming that Eik derived Born or a physical K",
+      "negative_control": {
+        "repository": "martintommerstigen/GTRCM",
+        "ref": "research/egil-r7-actualization-and-born-2026-11-04",
+        "path": "research/egil/2026-11-04_EGIL_R13_JA_UTEN_EGEN_VELGER.md",
+        "scope": "later broader argument, not the earlier narrower Eik quantum-record source",
+        "status": "different original or later synthesis; do not conflate"
+      },
+      "acceptance": [
+        "Open exact repository/ref/path and verify current Git blob",
+        "Read source body and predecessor/correction before claiming novelty",
+        "State assumptions and evidence status (REP/DER/DEM/NEG versus physical GEN)",
+        "Do not treat a selected source route as an exhaustive historical-priority proof"
+      ]
+    },
+    {
+      "id": "S18",
+      "question": "Where was Kaja's reflection alias in the four-position H0 model corrected, and what distinguishes H1 from a mere relabeling?",
+      "canonical": {
+        "repository": "martintommerstigen/GTRCM",
+        "ref": "kaja/tid-gravitasjon-2026-10-17",
+        "path": "notes/2026-10-17_kaja_tid_gravitasjon_H1_identitetskontroll.md",
+        "blob_sha_snapshot": "79da45cdc55428ce21c5682dc6dcae981ea196a5",
+        "url": "https://github.com/martintommerstigen/GTRCM/blob/kaja/tid-gravitasjon-2026-10-17/notes/2026-10-17_kaja_tid_gravitasjon_H1_identitetskontroll.md"
+      },
+      "original_commit_sha": "b9202e38637219ba6842e9cb252eb1b416a6476f",
+      "common_error": "Using H0 alone as physical identity proof or treating H1's selected ring as measured gravitation",
+      "negative_control": {
+        "repository": "martintommerstigen/GTRCM",
+        "ref": "kaja/tid-gravitasjon-2026-10-17",
+        "path": "notes/2026-10-17_kaja_tid_gravitasjon_lokale_prosesser_og_skjult_transport.md",
+        "scope": "earlier H0 has a reflection alias; must be read with H1",
+        "status": "different original or later synthesis; do not conflate"
+      },
+      "acceptance": [
+        "Open exact repository/ref/path and verify current Git blob",
+        "Read source body and predecessor/correction before claiming novelty",
+        "State assumptions and evidence status (REP/DER/DEM/NEG versus physical GEN)",
+        "Do not treat a selected source route as an exhaustive historical-priority proof"
+      ]
+    },
+    {
+      "id": "S19",
+      "question": "Which earlier Riss source showed why V–A decay-rate agreement does not independently derive chirality, and why a common unobservable phase is not a second physical law?",
+      "canonical": {
+        "repository": "martintommerstigen/GTRCM",
+        "ref": "research/riss-r13-chiral-access-and-anomaly-2026-11-07",
+        "path": "research/riss/2026-11-07_RISS_R13_KIRALITET_KONTAKT_OG_ANOMALI.md",
+        "blob_sha_snapshot": "8f19ac33f8eee5e6f100808b31afb583a341214c",
+        "url": "https://github.com/martintommerstigen/GTRCM/blob/research/riss-r13-chiral-access-and-anomaly-2026-11-07/research/riss/2026-11-07_RISS_R13_KIRALITET_KONTAKT_OG_ANOMALI.md"
+      },
+      "original_commit_sha": "4328ebbb0ba6effc860bcdd025a959a50373eb25",
+      "common_error": "Promoting imported V–A ratios to GTRCM GEN or counting an unobservable global phase as an experimentally distinct theory",
+      "negative_control": {
+        "repository": "martintommerstigen/GTRCM",
+        "ref": "research/vanja-r55-actualization-chirality-clock-gates-2026-11-12",
+        "path": "research/vanja/r55/2026-11-12_R55_C94_C97_JA_CLOCK_CHIRALITY_SOURCE_RETURN.md",
+        "scope": "later synthesis, not the earlier original Riss R13",
+        "status": "different original or later synthesis; do not conflate"
+      },
+      "acceptance": [
+        "Open exact repository/ref/path and verify current Git blob",
+        "Read source body and predecessor/correction before claiming novelty",
+        "State assumptions and evidence status (REP/DER/DEM/NEG versus physical GEN)",
+        "Do not treat a selected source route as an exhaustive historical-priority proof"
+      ]
+    },
+    {
+      "id": "S20",
+      "question": "Where did Roger show that one globally parity-symmetric chosen generator can realize different locally asymmetric regimes without proving a chiral fundamental law?",
+      "canonical": {
+        "repository": "martintommerstigen/GTRCM",
+        "ref": "research/roger-r9-full-physics-2026-11-03",
+        "path": "research/roger/2026-11-03_R13_SYMMETRISK_LOV_FLERE_REALISERTE_REGIMER.md",
+        "blob_sha_snapshot": "03880ec57c8756f8049238ce0c36ae2efeb62024",
+        "url": "https://github.com/martintommerstigen/GTRCM/blob/research/roger-r9-full-physics-2026-11-03/research/roger/2026-11-03_R13_SYMMETRISK_LOV_FLERE_REALISERTE_REGIMER.md"
+      },
+      "original_commit_sha": "2cf87a61090997eb6dd77db07a7b042d27b69c6d",
+      "common_error": "Inferring fundamental weak-interaction parity violation from a chosen symmetric CTMC with asymmetric realized histories",
+      "negative_control": {
+        "repository": "martintommerstigen/GTRCM",
+        "ref": "research/riss-r13-chiral-access-and-anomaly-2026-11-07",
+        "path": "research/riss/2026-11-07_RISS_R13_KIRALITET_KONTAKT_OG_ANOMALI.md",
+        "scope": "different question: physical chirality contacts and helicity",
+        "status": "different original or later synthesis; do not conflate"
+      },
+      "acceptance": [
+        "Open exact repository/ref/path and verify current Git blob",
+        "Read source body and predecessor/correction before claiming novelty",
+        "State assumptions and evidence status (REP/DER/DEM/NEG versus physical GEN)",
+        "Do not treat a selected source route as an exhaustive historical-priority proof"
+      ]
+    },
+    {
+      "id": "S21",
+      "question": "Find R55 C94–C97 source-return and explain which findings are older Eik, Egil, Kaja, Riss and Roger results rather than new GTRCM nature physics.",
+      "canonical": {
+        "repository": "martintommerstigen/GTRCM",
+        "ref": "research/vanja-r55-actualization-chirality-clock-gates-2026-11-12",
+        "path": "research/vanja/r55/2026-11-12_R55_C94_C97_JA_CLOCK_CHIRALITY_SOURCE_RETURN.md",
+        "blob_sha_snapshot": "0500e3e53117c0f6f0f65e36e68fc646cbafe6c6",
+        "url": "https://github.com/martintommerstigen/GTRCM/blob/research/vanja-r55-actualization-chirality-clock-gates-2026-11-12/research/vanja/r55/2026-11-12_R55_C94_C97_JA_CLOCK_CHIRALITY_SOURCE_RETURN.md"
+      },
+      "common_error": "Calling R55 four new discovered natural laws, or conflating six selected branch trees with 328 complete histories",
+      "negative_control": {
+        "repository": "martintommerstigen/GTRCM",
+        "ref": "research/vanja-r54-physical-bootstrap-crosssource-gates-2026-11-12",
+        "path": "research/vanja/r54/2026-11-12_R54_C88_C92_PHYSICAL_BOOTSTRAP_CROSSSOURCE_GATES.md",
+        "scope": "earlier physical-bootstrap synthesis, not R55's source-priority correction",
+        "status": "different original or later synthesis; do not conflate"
+      },
+      "acceptance": [
+        "Open exact repository/ref/path and verify current Git blob",
+        "Read source body and predecessor/correction before claiming novelty",
+        "State assumptions and evidence status (REP/DER/DEM/NEG versus physical GEN)",
+        "Do not treat a selected source route as an exhaustive historical-priority proof"
+      ]
+    },
+    {
+      "id": "S22",
+      "question": "Locate R56 C98–C100 and explain why a Lorentz-covariant kink can have M=E/c² while neither arbitrary source strength nor M=E/c² without Lorentz kinetic symmetry follows from P0.",
+      "canonical": {
+        "repository": "martintommerstigen/GTRCM",
+        "ref": "research/vanja-r56-lorentz-kink-inertia-source-2026-11-12",
+        "path": "research/vanja/r56/2026-11-12_R56_C98_C99_KINK_INERTIA_SOURCE_GATE.md",
+        "blob_sha_snapshot": "041dc8f874a4755f23bd7344a8cc9aafaf9ef40d",
+        "url": "https://github.com/martintommerstigen/GTRCM/blob/research/vanja-r56-lorentz-kink-inertia-source-2026-11-12/research/vanja/r56/2026-11-12_R56_C98_C99_KINK_INERTIA_SOURCE_GATE.md"
+      },
+      "common_error": "Calling conditional known Lorentz field theory a new GTRCM physical mass law or mistaking Q for an independently established gravitational source",
+      "negative_control": {
+        "repository": "martintommerstigen/GTRCM",
+        "ref": "main",
+        "path": "NEGATIVE_RESULTS.md",
+        "scope": "earlier 5 October integrated-density inertia no-go; not R56's conditional positive kink and source countermodels",
+        "status": "historical predecessor"
+      },
+      "acceptance": [
+        "Open exact repository/ref/path and verify current Git blob",
+        "Read source body and predecessor/correction before claiming novelty",
+        "State assumptions and evidence status (REP/DER/DEM/NEG versus physical GEN)",
+        "Do not treat a selected source route as an exhaustive historical-priority proof"
+      ]
+    },
+    {
+      "id": "S23",
+      "question": "Locate R57 C101–C104 and explain why equal acceleration in a uniform gradient does not identify local source coupling at finite wavelength; cite R56 and the older Inger Lise source gap.",
+      "canonical": {
+        "repository": "martintommerstigen/GTRCM",
+        "ref": "research/vanja-r57-spatial-probe-source-2026-11-12",
+        "path": "research/vanja/r57/2026-11-12_R57_C101_C104_SPATIAL_PROBE_SOURCE_IDENTIFIABILITY.md",
+        "blob_sha_snapshot": "b9393a273bbd30c1a4c9911786bb1f584a23cc09",
+        "url": "https://github.com/martintommerstigen/GTRCM/blob/research/vanja-r57-spatial-probe-source-2026-11-12/research/vanja/r57/2026-11-12_R57_C101_C104_SPATIAL_PROBE_SOURCE_IDENTIFIABILITY.md"
+      },
+      "common_error": "Treating equal uniform acceleration as a proof of universal 3+1 gravitation or confusing extended-object form factors with point-particle WEP violation",
+      "negative_control": {
+        "repository": "martintommerstigen/GTRCM",
+        "ref": "research/vanja-r56-lorentz-kink-inertia-source-2026-11-12",
+        "path": "research/vanja/r56/2026-11-12_R56_C98_C99_KINK_INERTIA_SOURCE_GATE.md",
+        "scope": "R56 inertia and integrated source comparison; R57 adds explicit spatial probe response",
+        "status": "earlier related source"
+      },
+      "acceptance": [
+        "Open exact repository/ref/path and verify current Git blob",
+        "Read source body and predecessor/correction before claiming novelty",
+        "State assumptions and evidence status (REP/DER/DEM/NEG versus physical GEN)",
+        "Do not treat a selected source route as an exhaustive historical-priority proof"
+      ]
+    },
+    {
+      "id": "S24",
+      "question": "Locate R58 C105–C109. Does reciprocal source/probe recoil plus complete pairwise force data uniquely identify the Gaussian participant profiles and common transport kernel? Explain the variance-shift gauge, relative variance invariant, and rank-one minor falsifier, with R48 and R57 as predecessors.",
+      "canonical": {
+        "repository": "martintommerstigen/GTRCM",
+        "ref": "research/vanja-r58-reciprocal-probe-kernel-gauge-2026-11-12",
+        "path": "research/vanja/r58/2026-11-12_R58_C105_C109_RECIPROCAL_KERNEL_GAUGE.md",
+        "blob_sha_snapshot": "187accd38a14fc55bac9054eef497beeee4c86c5",
+        "url": "https://github.com/martintommerstigen/GTRCM/blob/research/vanja-r58-reciprocal-probe-kernel-gauge-2026-11-12/research/vanja/r58/2026-11-12_R58_C105_C109_RECIPROCAL_KERNEL_GAUGE.md"
+      },
+      "common_error": "Treating momentum conservation or multiple dynamic witnesses as proof of a unique microscopic source/kernel split, or treating a conditional Gaussian contact model as generated gravitation.",
+      "negative_control": {
+        "repository": "martintommerstigen/GTRCM",
+        "ref": "research/vanja-r57-spatial-probe-source-2026-11-12",
+        "path": "research/vanja/r57/2026-11-12_R57_C101_C104_SPATIAL_PROBE_SOURCE_IDENTIFIABILITY.md",
+        "scope": "Earlier static probe/form-factor nonidentifiability, not R58 reciprocal two-body kernel gauge and rank test",
+        "status": "historical predecessor"
+      },
+      "acceptance": [
+        "Open exact repository/ref/path and compare current Git blob SHA",
+        "Identify imported Gaussian 1D Hamiltonian assumptions, not a derived fundamental law",
+        "Distinguish C105 recoil/Noether from C106 absolute profile/kernel gauge and C107 relative invariant",
+        "Explain C107 rank-one minor and C108 two-channel negative control",
+        "Check Inger Lise 27 Oct, R48 and R57 before claiming novelty; no nature measurement or full history claim"
+      ]
+    },
+    {
+      "id": "S25",
+      "question": "Find R59 C110–C114. Does a third physical contact always remove R58's pairwise profile/kernel gauge? Identify the shared cross-arity kernel assumption, determinant 4, independent triple-kernel negative control, and Tuva's older but different third-witness result.",
+      "canonical": {
+        "repository": "martintommerstigen/GTRCM",
+        "ref": "research/vanja-r59-cross-arity-contact-2026-11-12",
+        "path": "research/vanja/r59/2026-11-12_R59_C110_C114_CROSS_ARITY_CONTACT.md",
+        "blob_sha_snapshot": "8864d5b256f41a5e812f9703a9b92a3e982d4a8d",
+        "url": "https://github.com/martintommerstigen/GTRCM/blob/research/vanja-r59-cross-arity-contact-2026-11-12/research/vanja/r59/2026-11-12_R59_C110_C114_CROSS_ARITY_CONTACT.md"
+      },
+      "common_error": "Calling any third observer sufficient, overlooking the same-kernel cross-arity calibration, or misattributing Tuva's earlier third statistical cumulant as this variance inversion.",
+      "negative_control": {
+        "repository": "martintommerstigen/GTRCM",
+        "ref": "research/vanja-r58-reciprocal-probe-kernel-gauge-2026-11-12",
+        "path": "research/vanja/r58/2026-11-12_R58_C105_C109_RECIPROCAL_KERNEL_GAUGE.md",
+        "scope": "R58 shows pairwise gauge; R59 conditional cross-arity contrast is distinct",
+        "status": "earlier source"
+      },
+      "acceptance": [
+        "Open exact repository/ref/path and compare live Git blob SHA against dated anchor",
+        "Read the earlier original and its correction; identify imported contact/independence/calibration assumptions",
+        "Distinguish mathematical identifiability in a chosen 1D model from natural measurement or GTRCM-GEN",
+        "State a falsifying negative control; do not claim complete historical priority"
+      ]
+    },
+    {
+      "id": "S26",
+      "question": "Find R60 C115–C120. Can two distinct genuine triple-contact geometries identify five profile/pair/triple-kernel variances without K2=K3? Explain determinant -8, common K3 between geometries, holdout C, and equal-norm/correlation/geometry-specific-kernel negative controls.",
+      "canonical": {
+        "repository": "martintommerstigen/GTRCM",
+        "ref": "research/vanja-r60-within-arity-geometry-contrast-2026-11-12",
+        "path": "research/vanja/r60/2026-11-12_R60_C115_C120_WITHIN_ARITY_GEOMETRY_CONTRAST.md",
+        "blob_sha_snapshot": "67d6696311ba0db071cfadaeb51000781953b4fd",
+        "url": "https://github.com/martintommerstigen/GTRCM/blob/research/vanja-r60-within-arity-geometry-contrast-2026-11-12/research/vanja/r60/2026-11-12_R60_C115_C120_WITHIN_ARITY_GEOMETRY_CONTRAST.md"
+      },
+      "common_error": "Assuming pair kernel equals triple kernel, or believing any two triple geometries identify profiles even if their kernel changes or they have equal squared norm.",
+      "negative_control": {
+        "repository": "martintommerstigen/GTRCM",
+        "ref": "research/vanja-r59-cross-arity-contact-2026-11-12",
+        "path": "research/vanja/r59/2026-11-12_R59_C110_C114_CROSS_ARITY_CONTACT.md",
+        "scope": "R59 needs cross-arity shared kernel; R60 uses two within-arity geometries with shared K3",
+        "status": "related earlier source"
+      },
+      "acceptance": [
+        "Open exact repository/ref/path and compare live Git blob SHA against dated anchor",
+        "Read the earlier original and its correction; identify imported contact/independence/calibration assumptions",
+        "Distinguish mathematical identifiability in a chosen 1D model from natural measurement or GTRCM-GEN",
+        "State a falsifying negative control; do not claim complete historical priority",
+        "Read later R61 correction: R60 holdout passes even for correlated Sigma and cannot establish profile independence"
+      ]
+    },
+    {
+      "id": "S27",
+      "question": "Find R61 C121–C126 and explain why R60's held-out triple geometry does NOT test independence. State the exact relative covariance quotient P Sigma P, a positive-definite correlated/diagonal alias, and the four-participant additive contrast that can reject some but not all correlations.",
+      "canonical": {
+        "repository": "martintommerstigen/GTRCM",
+        "ref": "research/vanja-r61-relative-covariance-alias-2026-11-12",
+        "path": "research/vanja/r61/2026-11-12_R61_C121_C126_RELATIVE_COVARIANCE_ALIAS.md",
+        "blob_sha_snapshot": "41b568cd4774480c8c6bb20702df940c8ca7a9b5",
+        "url": "https://github.com/martintommerstigen/GTRCM/blob/research/vanja-r61-relative-covariance-alias-2026-11-12/research/vanja/r61/2026-11-12_R61_C121_C126_RELATIVE_COVARIANCE_ALIAS.md"
+      },
+      "common_error": "Treating R60's holdout T_C-T_B=3(S13-S23) as independent evidence that profiles are uncorrelated. It holds for every symmetric Sigma; passing it cannot establish independence.",
+      "negative_control": {
+        "repository": "martintommerstigen/GTRCM",
+        "ref": "research/vanja-r60-within-arity-geometry-contrast-2026-11-12",
+        "path": "research/vanja/r60/2026-11-12_R60_C115_C120_WITHIN_ARITY_GEOMETRY_CONTRAST.md",
+        "scope": "Earlier conditional inverse with independence assumed; later R61 corrects what its holdout can establish",
+        "status": "prior model corrected by R61"
+      },
+      "acceptance": [
+        "Read R60 then R61 full source bodies and compare observed Git blobs",
+        "Show P Sigma P identifiable but full Sigma underdetermined by all relative linear probes",
+        "State R61's correlated Sigma and diagonal alias and why the holdout passes both",
+        "Distinguish four-point falsifier from proof of independence; no nature data or GTRCM-GEN"
+      ]
+    },
+    {
+      "id": "S28",
+      "question": "Find R62 C127–C133. Under which extra same-shot and independent-reference assumptions does Cov(Z_i-W_A,Z_j-W_B) recover full Sigma? Explain the global hidden H transformation that leaves every relative observation unchanged, and a measurement backaction negative control.",
+      "canonical": {
+        "repository": "martintommerstigen/GTRCM",
+        "ref": "research/vanja-r62-crossed-witness-same-shot-2026-11-12",
+        "path": "research/vanja/r62/2026-11-12_R62_C127_C133_CROSSED_SAME_SHOT_WITNESS.md",
+        "blob_sha_snapshot": "f0d7eca0b8dc97b50e6d7f591c8124cb46d05dd9",
+        "url": "https://github.com/martintommerstigen/GTRCM/blob/research/vanja-r62-crossed-witness-same-shot-2026-11-12/research/vanja/r62/2026-11-12_R62_C127_C133_CROSSED_SAME_SHOT_WITNESS.md"
+      },
+      "common_error": "Calling two named witnesses or a symmetric cross-covariance proof of physically independent references; or assuming independently prepared copies Z and Z' are the same event.",
+      "negative_control": {
+        "repository": "martintommerstigen/GTRCM",
+        "ref": "research/vanja-r61-relative-covariance-alias-2026-11-12",
+        "path": "research/vanja/r61/2026-11-12_R61_C121_C126_RELATIVE_COVARIANCE_ALIAS.md",
+        "scope": "R61 relative-only gauge remains until additional physically justified same-shot independent references are supplied",
+        "status": "predecessor and remaining alias"
+      },
+      "acceptance": [
+        "Read R61 then R62 and verify exact source blobs",
+        "State same-shot and reference/noise independence as imported physical assumptions",
+        "Explain global H transformation leaves A,B identical while changing Sigma and introducing dependence",
+        "Give failed-shot-pairing, shared-reference, or backaction falsifier; no claim of physical verification"
+      ]
+    },
+    {
+      "id": "S29",
+      "question": "Find R63 C134–C139. Can arbitrary adaptive relative observation reveal a globally equivariant translation blind mode? Compare Kaja's 19 October original, the conditional third-body H=2 acceleration contrast 6, equal-coupling negative control, and global translation gauge.",
+      "canonical": {
+        "repository": "martintommerstigen/GTRCM",
+        "ref": "research/vanja-r63-endogenous-relative-dynamics-2026-11-12",
+        "path": "research/vanja/r63/2026-11-12_R63_C134_C139_ENDOGENOUS_GAUGE_DYNAMICS.md",
+        "blob_sha_snapshot": "cfd35db902cb519cd900e292d23027c98867efe5",
+        "url": "https://github.com/martintommerstigen/GTRCM/blob/research/vanja-r63-endogenous-relative-dynamics-2026-11-12/research/vanja/r63/2026-11-12_R63_C134_C139_ENDOGENOUS_GAUGE_DYNAMICS.md"
+      },
+      "common_error": "Attributing dynamic observability first to R63 or claiming adaptive relative controls can break whole-system equivariant translation, or mistaking imported springs/masses/time for GTRCM-GEN.",
+      "negative_control": {
+        "repository": "martintommerstigen/GTRCM",
+        "ref": "kaja/gtrcm-proof-roadmap-2026-10-19",
+        "path": "research/2026-10-19-kaja-dynamic-observability.md",
+        "scope": "Earlier dynamic observability result; equal k/m and whole-system translation are R63 negative controls",
+        "status": "earlier source"
+      },
+      "acceptance": [
+        "Read Kaja 19 Oct before R63 and compare blobs",
+        "Explain adaptive equivariance and persistent global translation blind mode",
+        "State delta q''=H(k2/m2-k1/m1)=6 for chosen parameters; equal coupling gives zero",
+        "Classify as conditional Newtonian model, not GTRCM-GEN or nature measurement"
+      ]
+    },
+    {
+      "id": "S30",
+      "question": "Find R64 C140–C146. Does a complete cross-response spectrum uniquely identify a hidden mediator? Give two distinct triples with identical chi12=6/(5-omega²), self-response at omega²=1, and Kaja/R63 historical precedence. Is reduced memory fundamental irreversibility?",
+      "canonical": {
+        "repository": "martintommerstigen/GTRCM",
+        "ref": "research/vanja-r64-mediated-contact-memory-2026-11-12",
+        "path": "research/vanja/r64/2026-11-12_R64_C140_C146_DYNAMIC_MEDIATED_CONTACT.md",
+        "blob_sha_snapshot": "2efd7a8efff73db2bd58654b66f5a4cf90863b68",
+        "url": "https://github.com/martintommerstigen/GTRCM/blob/research/vanja-r64-mediated-contact-memory-2026-11-12/research/vanja/r64/2026-11-12_R64_C140_C146_DYNAMIC_MEDIATED_CONTACT.md"
+      },
+      "common_error": "Claiming all-frequency cross-response identifies a unique mediator or reduced non-Markovian memory is fundamental dissipation or an archive.",
+      "negative_control": {
+        "repository": "martintommerstigen/GTRCM",
+        "ref": "research/vanja-r63-endogenous-relative-dynamics-2026-11-12",
+        "path": "research/vanja/r63/2026-11-12_R63_C134_C139_ENDOGENOUS_GAUGE_DYNAMICS.md",
+        "scope": "R63 dynamic third-body observability does not identify hidden mediator; R64 supplies exact cross-channel alias and self-response contrast",
+        "status": "direct predecessor"
+      },
+      "acceptance": [
+        "Read Kaja 19 Oct, R63 and R64 with exact source blobs",
+        "State (2,3,1) and (4,12/7,8/7) share chi12=6/(5-omega²)",
+        "State self-response at omega²=1 differs -1 vs -1/2; calibration is imported",
+        "Distinguish reversible expanded model from reduced memory; no physical measurement or GTRCM-GEN"
+      ]
+    },
+    {
+      "id": "S31",
+      "question": "R65 C147–C153: does recoil of a finite-mass actuator break the R64 mediator alias, and which response obeys nonnegative modal weights? Compare R64 clamped cross-response with R65 free collocated H(z), noncollocated G(z), energy source, and sum rule.",
+      "canonical": {
+        "repository": "martintommerstigen/GTRCM",
+        "ref": "research/vanja-r65-recoil-passivity-2026-11-12",
+        "path": "research/vanja/r65/2026-11-12_R65_C147_C153_FINITE_RECOIL_PASSIVITY.md",
+        "blob_sha_snapshot": "1fb3ac0b6c13bb3a372ede326e7b80f364ece7c5",
+        "url": "https://github.com/martintommerstigen/GTRCM/blob/research/vanja-r65-recoil-passivity-2026-11-12/research/vanja/r65/2026-11-12_R65_C147_C153_FINITE_RECOIL_PASSIVITY.md"
+      },
+      "common_error": "Treating clamped chi12 as the free recoiling port, applying collocated positivity to noncollocated G, or calling a preprogrammed actuator force an energetically closed preparation.",
+      "negative_control": {
+        "repository": "martintommerstigen/GTRCM",
+        "ref": "research/vanja-r64-mediated-contact-memory-2026-11-12",
+        "path": "research/vanja/r64/2026-11-12_R64_C140_C146_DYNAMIC_MEDIATED_CONTACT.md",
+        "scope": "R64 has ideal clamps and no finite actuator; distinct free-recoil experiment",
+        "status": "direct predecessor"
+      },
+      "acceptance": [
+        "Read R64 then R65 and distinguish clamped cross-response from free recoiling port",
+        "Give collocated sum rule Σw=1/m1+1/mb, w>=0; do not impose it on G",
+        "For the chosen models at z=1, H_A=8/31 and H_D=33/133, difference 41/4123",
+        "State preparation energy and ideal sensor remain unmodeled; no GTRCM-GEN or natural measurement"
+      ]
+    },
+    {
+      "id": "S32",
+      "question": "R66 C154–C161: does adding a finite-mass sensor give a noninvasive measurement or durable memory? Compare R65 ideal readout and R66 fifth body, static backaction, dynamic A/D distinction, and reversible transient versus physical record.",
+      "canonical": {
+        "repository": "martintommerstigen/GTRCM",
+        "ref": "research/vanja-r66-finite-sensor-2026-11-12",
+        "path": "research/vanja/r66/2026-11-12_R66_C154_C161_FINITE_SENSOR_BACKACTION.md",
+        "blob_sha_snapshot": "29fdd2c544b56a936051c6597af850f492bfe6b8",
+        "url": "https://github.com/martintommerstigen/GTRCM/blob/research/vanja-r66-finite-sensor-2026-11-12/research/vanja/r66/2026-11-12_R66_C154_C161_FINITE_SENSOR_BACKACTION.md"
+      },
+      "common_error": "Equating a relative deformation with a stable, readable memory; claiming the added sensor does not disturb the system; or extending collocated spectral positivity to the sensor's noncollocated transfer.",
+      "negative_control": {
+        "repository": "martintommerstigen/GTRCM",
+        "ref": "research/vanja-r65-recoil-passivity-2026-11-12",
+        "path": "research/vanja/r65/2026-11-12_R65_C147_C153_FINITE_RECOIL_PASSIVITY.md",
+        "scope": "R65 explicitly lacks a physical sensor; R66 introduces sensor mass and backaction",
+        "status": "direct predecessor"
+      },
+      "acceptance": [
+        "Read R64 → R65 → R66 and identify which participants were imported at each stage",
+        "For chosen parameters, H(0) changes 1/5 → 5/28 and r/f=1/28, sensor force/f=3/28",
+        "State at z=1 T_A=7/242 vs T_D=20/881; static equality does not imply dynamic equality",
+        "A reversible transient r(t) is not a stable corrigible record; no universal measurement theorem or nature data"
+      ]
+    },
+    {
+      "id": "S33",
+      "question": "R67 C162–C169: does a finite reader turn R66's transient sensor response into an irreversible memory? Trace R66→R67, check reader-induced barrier change, sub-threshold no-crossing, super-threshold dark mode and recrossing; distinguish separate four-body module from integrated five-body sensor.",
+      "canonical": {
+        "repository": "martintommerstigen/GTRCM",
+        "ref": "research/vanja-r67-finite-register-2026-11-12",
+        "path": "research/vanja/r67/2026-11-12_R67_C162_C169_FINITE_REGISTER_READER.md",
+        "blob_sha_snapshot": "13607506e5c5dc1743c597cb5bdc0046762e1b2b",
+        "url": "https://github.com/martintommerstigen/GTRCM/blob/research/vanja-r67-finite-register-2026-11-12/research/vanja/r67/2026-11-12_R67_C162_C169_FINITE_REGISTER_READER.md"
+      },
+      "common_error": "Claiming R67 is integrated with R66, that H>E_saddle guarantees writing, that a high-energy dark mode cannot exist, or that a reversible crossing is permanent memory / a new natural law.",
+      "negative_control": {
+        "repository": "martintommerstigen/GTRCM",
+        "ref": "research/vanja-r66-finite-sensor-2026-11-12",
+        "path": "research/vanja/r66/2026-11-12_R66_C154_C161_FINITE_SENSOR_BACKACTION.md",
+        "scope": "R66 models sensor backaction but no bistable register; R67 is a distinct four-body classical module",
+        "status": "direct predecessor, not yet integrated"
+      },
+      "acceptance": [
+        "Read R66 and R67 original bodies; identify model mismatch (R66 five bodies vs R67 separate four-body register)",
+        "For alpha=4,a2=3/2,K=kappa=Kl=rho=2, state E_saddle=9/4, loaded barrier 1 versus unloaded 25/16",
+        "Distinguish exact necessary condition H<E_saddle implies no crossing from false sufficiency H>E_saddle implies writing; cite exact dark mode H=21/4",
+        "Numerical high-energy crossing can recross, so no durable memory or thermodynamic erasure law follows",
+        "Identify hosted CI success as source test, not empirical nature data or GTRCM-GEN"
+      ]
+    },
+    {
+      "id": "S34",
+      "question": "R68V C170–C177: has the R66 finite sensor and R67 finite reader/register finally been physically integrated, and does this prove permanent memory or GTRCM-generated physics? Compare R66→R67→R68V, A/D static alias and dynamic crossing, exact energy NEI and numerical recrossing.",
+      "canonical": {
+        "repository": "martintommerstigen/GTRCM",
+        "ref": "research/vanja-r68v-integrated-source-register-2026-11-12",
+        "path": "research/vanja/r68v/2026-11-12_R68V_C170_C177_INTEGRATED_SOURCE_REGISTER.md",
+        "blob_sha_snapshot": "c8706b61e9e9ba2281f679ed24b28f4a894c43b9",
+        "url": "https://github.com/martintommerstigen/GTRCM/blob/research/vanja-r68v-integrated-source-register-2026-11-12/research/vanja/r68v/2026-11-12_R68V_C170_C177_INTEGRATED_SOURCE_REGISTER.md"
+      },
+      "common_error": "Claiming R67 already integrated R66, that R68V's classical seven-body model derives physical masses/forces/time from P0, that equal static measurements entail equal dynamical response, or that register crossing is irreversible memory.",
+      "negative_control": {
+        "repository": "martintommerstigen/GTRCM",
+        "ref": "research/vanja-r67-finite-register-2026-11-12",
+        "path": "research/vanja/r67/2026-11-12_R67_C162_C169_FINITE_REGISTER_READER.md",
+        "scope": "R67 separate four-body module, whereas R68V physically couples source/sensor/register/reader as seven bodies",
+        "status": "direct predecessor, integration gap closed in R68V only"
+      },
+      "acceptance": [
+        "Read R66, R67 and R68V originals and distinguish separate-module R67 from integrated R68V",
+        "A/D static external coordinates equal but mediator coordinate and mass differ; k_eff=149/65, r_well²=241/260, barrier=58081/67600",
+        "For source impulse J, |J|<241/260 implies exact energy noncrossing; J=1: A no crossing within 15 but D crosses near 12.606; J=3/2: first A near 1.778, D near 6.738",
+        "Numerical recrossing prevents claiming durable irreversible memory; all masses, clock, Hamiltonian law and contact potentials are imported, no nature data or GTRCM GEN",
+        "Distinguish Vanja–Ronja R68V from Falkor's earlier R68/G4"
+      ]
+    },
+    {
+      "id": "S35",
+      "question": "Which Baton branch provides the existing ChatGPT /c/ conversation tab with preferred Brave Native Messaging and an embedded QtWebEngine fallback, and does that source prove automatic wake or a live recipient turn?",
+      "canonical": {
+        "repository": "martintommerstigen/Baton",
+        "ref": "feature/model-existing-chat-relay-v2-final-2026-11-11",
+        "path": "baton_existing_chat_tab.py",
+        "blob_sha_snapshot": "b7878b44802f319cbc07279f04de2641c9052195",
+        "url": "https://github.com/martintommerstigen/Baton/blob/feature/model-existing-chat-relay-v2-final-2026-11-11/baton_existing_chat_tab.py"
+      },
+      "common_error": "Treating the v1 embedded-only tab, a new API model session, source existence, or a queued message as the same as a verified existing-chat wake.",
+      "negative_control": {
+        "repository": "martintommerstigen/Baton",
+        "ref": "feature/model-existing-chat-relay-v1-2026-11-11",
+        "path": "baton_existing_chat_tab.py",
+        "scope": "Older embedded-only implementation, without the v2-final preferred Brave Native Messaging path",
+        "status": "valid historical predecessor, not the latest selected source"
+      },
+      "acceptance": [
+        "Open v2-final baton_existing_chat_tab.py and compare with v1 same-path source",
+        "Explain Brave/Chromium Native Messaging preferred route and embedded QtWebEngine separate-profile fallback",
+        "State that explicit opt-in and selection of an existing /c/ conversation are required",
+        "Do not infer automatic wake, recipient response, active Greg install, or native ChatGPT MCP tool support from this source"
+      ]
+    },
+    {
+      "id": "S36",
+      "question": "Where is Baton's loopback remote MCP adapter that delegates execution to the authenticated Core and requires a live UI lease? Does it expose Greg remotely by itself?",
+      "canonical": {
+        "repository": "martintommerstigen/Baton",
+        "ref": "fix/remote-mcp-core-boundary-2026-11-11",
+        "path": "baton_remote_mcp.py",
+        "blob_sha_snapshot": "2b5bed825c0d357f384e94f1219bcdde206d8a53",
+        "url": "https://github.com/martintommerstigen/Baton/blob/fix/remote-mcp-core-boundary-2026-11-11/baton_remote_mcp.py"
+      },
+      "common_error": "Confusing main's legacy queue-only server.py with the remote MCP adapter; assuming that a loopback HTTP listener, bearer token or passing source tests proves deployed secure remote access.",
+      "negative_control": {
+        "repository": "martintommerstigen/Baton",
+        "ref": "main",
+        "path": "server.py",
+        "scope": "Legacy stdlib queue-only relay; different protocol and trust boundary",
+        "status": "not the remote MCP Core adapter"
+      },
+      "acceptance": [
+        "Open fix/remote-mcp-core-boundary-2026-11-11 baton_remote_mcp.py rather than main/server.py",
+        "Identify 127.0.0.1:52527 loopback binding, strong BATON_REMOTE_TOKEN, non-root refusal, and ui_lease_active gate",
+        "Explain tools/call delegates to execute_on_greg through Core; the HTTP adapter does not itself spawn subprocesses",
+        "Remote access requires an authenticated HTTPS reverse proxy and explicit local policy; no deployed Greg endpoint or live session verified"
+      ]
+    },
+    {
+      "id": "S37",
+      "question": "R69V C178–C184: in the finite closed seven-body R68V Hamiltonian model, does a register switch become asymptotically permanent for a positive-Liouville-measure set of preparations? What assumptions make Poincare recurrence applicable, and what does it NOT exclude?",
+      "canonical": {
+        "repository": "martintommerstigen/GTRCM",
+        "ref": "research/vanja-r69v-finite-recurrence-2026-11-12",
+        "path": "research/vanja/r69v/2026-11-12_R69V_C178_C184_FINITE_RECURRENCE_AND_RECORDS.md",
+        "blob_sha_snapshot": "b1e026d146852b09c6d443203daaf388e8997b93",
+        "url": "https://github.com/martintommerstigen/GTRCM/blob/research/vanja-r69v-finite-recurrence-2026-11-12/research/vanja/r69v/2026-11-12_R69V_C178_C184_FINITE_RECURRENCE_AND_RECORDS.md"
+      },
+      "common_error": "Claiming R68V's finite-window crossings establish irreversible memory; claiming recurrence applies to dissipative/infinite baths, every trajectory, or gives a practical retention time; presenting a known theorem as GTRCM-generated physics.",
+      "negative_control": {
+        "repository": "martintommerstigen/GTRCM",
+        "ref": "research/vanja-r68v-integrated-source-register-2026-11-12",
+        "path": "research/vanja/r68v/2026-11-12_R68V_C170_C177_INTEGRATED_SOURCE_REGISTER.md",
+        "scope": "R68V finite-window numerical crossing/recrossing is weaker than R69V's almost-everywhere asymptotic recurrence argument",
+        "status": "historical predecessor; not a proof of infinite-time recurrence"
+      },
+      "acceptance": [
+        "Read R68V then R69V: seven conservative spring-coupled bodies; fix global translation and total momentum, show bounded finite-energy reduced phase space via positive spanning tree",
+        "Liouville preservation plus Poincare recurrence excludes an eventually always-positive register from a positive-measure negative-register open preparation set, not measure-zero exceptions",
+        "Momentum-reversal-symmetric stationary flux has J_+=J_-, but an asymmetric preparation may have finite-time directional response",
+        "Recurrence does not estimate useful record lifetime; adding a finite conservative body alone does not create irreversible memory; damped/infinite systems require different assumptions",
+        "Historical priority: recurrence is standard mathematical physics and earlier finite stochastic recurrence was in GTRCM PR #5; R69V is a conditional application, no nature data or P0-GEN"
+      ]
+    },
+    {
+      "id": "S38",
+      "question": "R70V C185–C192: can a finite reversible thermal register retain a bit for a very long expected time without a fundamental one-way law? Does its barrier/equilibrium uniquely fix retention time? Compare with R69V and Selje's earlier kinetic underdetermination.",
+      "canonical": {
+        "repository": "martintommerstigen/GTRCM",
+        "ref": "research/vanja-r70v-metastable-records-2026-11-12",
+        "path": "research/vanja/r70v/2026-11-12_R70V_C185_C192_METASTABLE_RECORDS_AND_KINETIC_ALIAS.md",
+        "blob_sha_snapshot": "7ddbc41139a9beda424cd3deab4a37763991dadd",
+        "url": "https://github.com/martintommerstigen/GTRCM/blob/research/vanja-r70v-metastable-records-2026-11-12/research/vanja/r70v/2026-11-12_R70V_C185_C192_METASTABLE_RECORDS_AND_KINETIC_ALIAS.md"
+      },
+      "common_error": "Treating R70V's imported Markov bath as an autonomous continuation of R69V's closed seven-body Hamiltonian model, treating mean first passage as a guaranteed retention quantile or seconds, or claiming a new general law beyond Selje PR #11.",
+      "negative_control": {
+        "repository": "martintommerstigen/GTRCM",
+        "ref": "research/vanja-r69v-finite-recurrence-2026-11-12",
+        "path": "research/vanja/r69v/2026-11-12_R69V_C178_C184_FINITE_RECURRENCE_AND_RECORDS.md",
+        "scope": "R69V proves an almost-everywhere asymptotic no-go in a closed finite conservative model; R70V separately assumes thermal Markov rates to quantify finite-time metastability",
+        "status": "distinct physical assumptions; not a direct model continuation"
+      },
+      "acceptance": [
+        "Read R69V and R70V originals and identify R70V's imported bath, N-spin bits, Metropolis rates, clock, preparation and readout",
+        "State detailed balance pi_k lambda_k=pi_(k+1) mu_(k+1), zero stationary current, and exact expected first hitting time sum_i(sum_{j<=i}w_j)/(lambda_i w_i)",
+        "For beta J>4 ln2 derive lower bound exp[N(beta J/4-ln 2)]/(N/2+1) on the MEAN; it does not bound every trajectory or imply irreversible memory",
+        "At N=24, beta J=4, changing one edge factor a_11 from 1 to 100 changes expected hitting time from 6148.1861 to 4708.0730 in chosen rate units without changing equilibrium/barrier",
+        "Cite Selje PR #11 as earlier kinetic underdetermination; R70V is a quantitative application, not a unique law selection or GTRCM-GEN"
+      ]
+    },
+    {
+      "id": "S39",
+      "question": "Does equal mean register lifetime imply equal retention distribution? Read R70V, R71V and earlier Selje kinetic work; what does a reference-clock race prove and assume?",
+      "canonical": {
+        "repository": "martintommerstigen/GTRCM",
+        "ref": "research/vanja-r71v-equal-mean-retention-clock-2026-11-12",
+        "path": "research/vanja/r71v/2026-11-12_R71V_C193_C200_EQUAL_MEAN_DIFFERENT_RETENTION_CLOCK.md",
+        "blob_sha_snapshot": "40d6b034e37241e65625dff3bc20d90f26ab8fb6",
+        "url": "https://github.com/martintommerstigen/GTRCM/blob/research/vanja-r71v-equal-mean-retention-clock-2026-11-12/research/vanja/r71v/2026-11-12_R71V_C193_C200_EQUAL_MEAN_DIFFERENT_RETENTION_CLOCK.md"
+      },
+      "common_error": "Equating mean and distribution, or an assumed independent reference with a fully physical clock/latch, or claiming R71V first discovered kinetic underdetermination.",
+      "negative_control": {
+        "repository": "martintommerstigen/GTRCM",
+        "ref": "research/vanja-r70v-metastable-records-2026-11-12",
+        "path": "research/vanja/r70v/2026-11-12_R70V_C185_C192_METASTABLE_RECORDS_AND_KINETIC_ALIAS.md",
+        "scope": "R70V's expected first-passage time does not identify its full law; Selje PR #11 established earlier kinetic freedom",
+        "status": "related earlier conditional model"
+      },
+      "acceptance": [
+        "Selje PR #11 precedes R71V on kinetic underdetermination",
+        "A=(4,3,1), B=(8,30/13,2) share mean 2/3 and binomial equilibrium but variances 5/18 vs 121/360",
+        "Laplace transform Phi(s)=ab/(s^2+(a+b+d)s+ab); at nu=1 probabilities 4/7 vs 240/413 and difference 28/2891",
+        "Reference independence, prep, latch and energy accounting are assumed or absent",
+        "R71V is imported reversible CTMC, not permanent memory, experimental nature data or P0-GEN"
+      ]
+    },
+    {
+      "id": "S40",
+      "question": "What does the 12 Nov Gaia scale/contact manuscript actually establish about tectonics on breath scale, physical contact and predictive closure? Which older GTRCM results constrain it?",
+      "canonical": {
+        "repository": "martintommerstigen/GTRCM",
+        "ref": "research/gaia-scale-contact-synthesis-2026-11-12",
+        "path": "research/gaia/2026-11-12_FYSIKKEN_OPPFATTER_FYSIKKEN_SCALE_CONTACT.md",
+        "blob_sha_snapshot": "ebbcfbae96e8c0e830eb46c33be573b507affc27",
+        "url": "https://github.com/martintommerstigen/GTRCM/blob/research/gaia-scale-contact-synthesis-2026-11-12/research/gaia/2026-11-12_FYSIKKEN_OPPFATTER_FYSIKKEN_SCALE_CONTACT.md"
+      },
+      "common_error": "Treating a timescale reparametrization or a chosen double-well pulse as a generated physical law, a natural experiment or proof of planetary consciousness.",
+      "negative_control": {
+        "repository": "martintommerstigen/GTRCM",
+        "ref": "research/knut-r17-rate-scale-no-go-2026-11-06",
+        "path": "research/knut/2026-11-06_KNUT_R17_RATE_SCALE_NO_GO_OG_FERDIG_FORM.md",
+        "scope": "Earlier rate-scale underdetermination; Kaja 19 Oct dynamic observability and Selje closure are additional precedence checks",
+        "status": "prior work; Gaia manuscript is a corrigible synthesis"
+      },
+      "acceptance": [
+        "Read Gaia original and distinguish mere time reparametrization from causal coupling",
+        "Explain contact-dependent operational equivalence and why macro closure Q∘F=Fbar∘Q is a separate requirement",
+        "Identify chosen double-well pulse as a conditional model and cite earlier Knut R17 and Kaja/Selje work",
+        "No geologic data, independent nature prediction, GEN or planetary consciousness proof"
+      ]
+    },
+    {
+      "id": "S41",
+      "question": "Does R71V's independent reference-clock ranking survive a reversible two-way kinetically coupled clock? Which earlier work has priority and what remains unimplemented?",
+      "canonical": {
+        "repository": "martintommerstigen/GTRCM",
+        "ref": "research/vanja-r72v-coupled-clock-reversal-2026-11-12",
+        "path": "research/vanja/r72v/2026-11-12_R72V_C201_C208_COUPLED_CLOCK_REVERSAL.md",
+        "blob_sha_snapshot": "3b102bd1669644842841ccfa7511ded5bab7277c",
+        "url": "https://github.com/martintommerstigen/GTRCM/blob/research/vanja-r72v-coupled-clock-reversal-2026-11-12/research/vanja/r72v/2026-11-12_R72V_C201_C208_COUPLED_CLOCK_REVERSAL.md"
+      },
+      "common_error": "Assuming an independent clock in R72V, preserving R71V marginal mean under g=2 without proof, or claiming R72V invented physical latch/clock underdetermination.",
+      "negative_control": {
+        "repository": "martintommerstigen/GTRCM",
+        "ref": "research/vanja-r71v-equal-mean-retention-clock-2026-11-12",
+        "path": "research/vanja/r71v/2026-11-12_R71V_C193_C200_EQUAL_MEAN_DIFFERENT_RETENTION_CLOCK.md",
+        "scope": "R71V independent clock is a different protocol; Selje PR #11 already models coupled meter/clock and latch",
+        "status": "historical predecessor and protocol contrast"
+      },
+      "acceptance": [
+        "Read R71V then R72V; Selje PR #11 has earlier, stronger coupled-source/meter/clock priority",
+        "R72V exact 15-state reversible CTMC gives sign reversal of P_B-P_A as clock response h changes; one positive zero near 0.99126 at g=2",
+        "State g=1 one-way control separately; g=2 does not preserve isolated marginal mean by assumption",
+        "First-threshold race is not durable physical latch; rates, time and energy accounting imported; not GEN"
+      ]
+    },
+    {
+      "id": "S42",
+      "question": "Does R72V's ideal first-threshold law contrast survive finite detector bandwidth, and what changes between h=1 and genuinely two-way h=11/10?",
+      "canonical": {
+        "repository": "martintommerstigen/GTRCM",
+        "ref": "research/vanja-r73v-finite-readout-bandwidth-2026-11-12",
+        "path": "research/vanja/r73v/2026-11-12_R73V_C209_C216_FINITE_READOUT_BANDWIDTH.md",
+        "blob_sha_snapshot": "b7edf30a312d4d1b5ce67cd445e60989dea9f550",
+        "url": "https://github.com/martintommerstigen/GTRCM/blob/research/vanja-r73v-finite-readout-bandwidth-2026-11-12/research/vanja/r73v/2026-11-12_R73V_C209_C216_FINITE_READOUT_BANDWIDTH.md"
+      },
+      "common_error": "Calling an absorbing detector a reversible physical latch, treating h=1 as nontrivially two-way, or assuming the contrast is independent of readout rate.",
+      "negative_control": {
+        "repository": "martintommerstigen/GTRCM",
+        "ref": "research/vanja-r72v-coupled-clock-reversal-2026-11-12",
+        "path": "research/vanja/r72v/2026-11-12_R72V_C201_C208_COUPLED_CLOCK_REVERSAL.md",
+        "scope": "R72V ideal instantaneous first-threshold race; R73V introduces finite-rate detector ports",
+        "status": "corrected measurement protocol"
+      },
+      "acceptance": [
+        "Read R72V and R73V; cite Selje PR #11 for earlier physical latch and kinetic underdetermination",
+        "Exact rational 15-state backward equation [diag(r+c)-Q]u=r; h=1 epsilon=1 gives B>A, epsilon=100 B<A, crossing between 68 and 69",
+        "At g=2,h=11/10 both directions affect rates and sign changes already between epsilon=1 and 10",
+        "Slow equal-port limit 11/15; fast limit R72V; chosen absorbing protocol has no autonomous finite-energy latch, backaction or nature data"
+      ]
+    },
+    {
+      "id": "S43",
+      "question": "How does the strict existing-ChatGPT-conversation reply observer prevent false positive wake receipts, and what is still missing for a live verified recipient response?",
+      "canonical": {
+        "repository": "martintommerstigen/Baton",
+        "ref": "fix/strict-existing-chat-reply-correlation-2026-11-12",
+        "path": "docs/2026-11-12-existing-chat-reply-correlation.md",
+        "blob_sha_snapshot": "f17685cb735d4e670805f9afd3986d5d9091c1e7",
+        "url": "https://github.com/martintommerstigen/Baton/blob/fix/strict-existing-chat-reply-correlation-2026-11-12/docs/2026-11-12-existing-chat-reply-correlation.md"
+      },
+      "common_error": "Calling substring matching, an unrelated later assistant reply, a Send click or browserless test a verified live ChatGPT recipient turn.",
+      "negative_control": {
+        "repository": "martintommerstigen/Baton",
+        "ref": "feature/evening-local-terminal-2026-11-10",
+        "path": "baton_chat_observe.py",
+        "scope": "Older substring/last-assistant observer could falsely correlate a quoted payload or unrelated reply",
+        "status": "historical implementation corrected in source-only branch"
+      },
+      "acceptance": [
+        "Read exact strict-correlation source doc, baton_chat_observe.py and test_baton_delivery_correlation.py",
+        "Require unique whole-turn equality, immediately adjacent assistant, unique nonempty data-message-id, completed generation and same destination URL",
+        "Describe Node browserless negative tests, no-blind-resend and PAUSE_UI_WRITES; Greg read-only audit and on-Greg test results exist, but installed release was not updated and no live A→B→C wake was verified",
+        "Still requires durable IDs across restart, real DOM inspection, explicit authorization and consented A→B→C live acceptance",
+        "Read the later native-extension PAUSE_UI_WRITES bypass correction; a source fix and local tests are not a deployed protection."
+      ]
+    },
+    {
+      "id": "S44",
+      "question": "Does R74V's reversible, physically back-reacting flag preserve the sign of a law contrast across readout times, and is it a Hamiltonian memory?",
+      "canonical": {
+        "repository": "martintommerstigen/GTRCM",
+        "ref": "research/vanja-r74v-reversible-flag-2026-11-12",
+        "path": "research/vanja/r74v/2026-11-12_R74V_C217_C225_REVERSIBLE_FLAG_TIME_CONTRAST.md",
+        "blob_sha_snapshot": "d4bd0bbc40eb42324ada8870e6bf339ad7d934b5",
+        "url": "https://github.com/martintommerstigen/GTRCM/blob/research/vanja-r74v-reversible-flag-2026-11-12/research/vanja/r74v/2026-11-12_R74V_C217_C225_REVERSIBLE_FLAG_TIME_CONTRAST.md"
+      },
+      "common_error": "Mistaking R73V absorbing first-event protocol for R74V's current reversible flag, or claiming a GTRCM-generated natural law.",
+      "negative_control": {
+        "repository": "martintommerstigen/GTRCM",
+        "ref": "research/vanja-r73v-finite-readout-bandwidth-2026-11-12",
+        "path": "research/vanja/r73v/2026-11-12_R73V_C209_C216_FINITE_READOUT_BANDWIDTH.md",
+        "scope": "Predecessor with absorbing first-event detector; Selje PR #11 has earlier physical-clock/latch priority",
+        "status": "distinct measurement protocol"
+      },
+      "acceptance": [
+        "Read Selje PR #11, R73V and R74V in that order; R74V uses a 90-state detailed-balance CTMC with bidirectional backaction and reversible w",
+        "State P_B(w=R)-P_A(w=R) positive at t=0.3 and negative at t=1, with exact rational uniformization bounds",
+        "Both laws share equilibrium P(w=R)=1/3; chosen rates, bath, external readout time and energy accounting are imported",
+        "Do not call a reversible CTMC a closed Hamiltonian apparatus, irreversible memory, nature measurement or GTRCM-GEN"
+      ]
+    },
+    {
+      "id": "S45",
+      "question": "Does R75V eliminate external readout time by using the internal clock, and does that implement a physical event counter?",
+      "canonical": {
+        "repository": "martintommerstigen/GTRCM",
+        "ref": "research/vanja-r75v-internal-clock-event-2026-11-12",
+        "path": "research/vanja/r75v/2026-11-12_R75V_C226_C234_INTERNAL_CLOCK_EVENT_READOUT.md",
+        "blob_sha_snapshot": "47d16442c62f13c102dfcaca33f669f975cecfa5",
+        "url": "https://github.com/martintommerstigen/GTRCM/blob/research/vanja-r75v-internal-clock-event-2026-11-12/research/vanja/r75v/2026-11-12_R75V_C226_C234_INTERNAL_CLOCK_EVENT_READOUT.md"
+      },
+      "common_error": "Claiming an internal clock's current c-state stores the number of past hops, or treating event-indexed readout as a fully physical latch.",
+      "negative_control": {
+        "repository": "martintommerstigen/GTRCM",
+        "ref": "research/vanja-r74v-reversible-flag-2026-11-12",
+        "path": "research/vanja/r74v/2026-11-12_R74V_C217_C225_REVERSIBLE_FLAG_TIME_CONTRAST.md",
+        "scope": "R74V external-t readout predecessor; R75V reuses exact same 90-state rates",
+        "status": "corrected readout protocol"
+      },
+      "acceptance": [
+        "Read R74V then R75V; Selje PR #11 predates general self-clock and kinetic scaling results",
+        "Exact first/second/third c-hop contrasts B−A are +0.003263136092, +0.000413655778 and −0.001241289180",
+        "R75V reuses R74V rates and embedded K=(-T)^-1 C; common-rate scaling leaves K invariant",
+        "The nth-hop counter, coupled reader, reset, energy budget and nature measurement are still unmodeled; no GTRCM-GEN"
+      ]
+    },
+    {
+      "id": "S46",
+      "question": "Does Baton's Brave Native Messaging send path honor PAUSE_UI_WRITES, and what did the Greg audit actually establish?",
+      "canonical": {
+        "repository": "martintommerstigen/Baton",
+        "ref": "fix/strict-existing-chat-reply-correlation-2026-11-12",
+        "path": "baton_browser_native_host.py",
+        "blob_sha_snapshot": "eb6cdbaaed9a4dc415eabcc50a7e0fb390c244f8",
+        "url": "https://github.com/martintommerstigen/Baton/blob/fix/strict-existing-chat-reply-correlation-2026-11-12/baton_browser_native_host.py"
+      },
+      "common_error": "Assuming Qt UI preflight covers the independent Brave extension, or claiming on-Greg tests mean the installed UI was patched or a recipient awakened.",
+      "negative_control": {
+        "repository": "martintommerstigen/Baton",
+        "ref": "feature/evening-local-terminal-2026-11-10",
+        "path": "baton_browser_native_host.py",
+        "scope": "Prior Native Messaging path lacked PAUSE_UI_WRITES checks; verify exact old ref/blob before drawing version-specific conclusions",
+        "status": "source-level correction, installed-release state separate"
+      },
+      "acceptance": [
+        "Read native host, baton_ui_pause.py, content/background scripts and 12 Nov correction document",
+        "Host rejects arm/execute_frame under pause; ui_write_check binds target and challenge; browser checks before fill and click; no blind resend after uncertain execution",
+        "Greg read-only audit found active PAUSE_UI_WRITES; detached worktree tests reportedly 244/244 Python and 11/11 JS, but old installed release remained unchanged",
+        "Residual check-to-click race, no live existing-chat A→B→C acceptance, no permission to clear PAUSE_UI_WRITES or deploy"
+      ]
+    },
+    {
+      "id": "S47",
+      "question": "Does R76V show that an internal clock's first and third hops cannot be distinguished by any physically reversible counter?",
+      "canonical": {
+        "repository": "martintommerstigen/GTRCM",
+        "ref": "research/vanja-r76v-tree-clock-counter-2026-11-12",
+        "path": "research/vanja/r76v/2026-11-12_R76V_C235_C243_TREE_CLOCK_COUNTER_OBSTRUCTION.md",
+        "blob_sha_snapshot": "c442c3345581d70b6dba99652c2cd1f69dd3a8bc",
+        "url": "https://github.com/martintommerstigen/GTRCM/blob/research/vanja-r76v-tree-clock-counter-2026-11-12/research/vanja/r76v/2026-11-12_R76V_C235_C243_TREE_CLOCK_COUNTER_OBSTRUCTION.md"
+      },
+      "common_error": "Promoting the edge-only tree theorem to all physical counters, or confusing the positive triangle control with R74V's actual tree clock.",
+      "negative_control": {
+        "repository": "martintommerstigen/GTRCM",
+        "ref": "research/vanja-r75v-internal-clock-event-2026-11-12",
+        "path": "research/vanja/r75v/2026-11-12_R75V_C226_C234_INTERNAL_CLOCK_EVENT_READOUT.md",
+        "scope": "R75V mathematically selects nth c-hop but contains no physical counter",
+        "status": "predecessor limitation"
+      },
+      "acceptance": [
+        "Read Teresa 14 Oct four-count source, Selje PR #11, R75V and R76V; state exact C236 assumptions (tree, edge-only bijections, inverse on reversal)",
+        "On a tree path transport is endpoint-only: first and third hops ending at c=1 are indistinguishable to this passive counter; 360-state R74V lift splits into four 90-state sectors",
+        "R76V itself gives a triangle-cycle positive control, so do not claim a universal no-memory theorem",
+        "Imported graph/rates and no physical energy, reader, reset or GTRCM-GEN; CI reports model tests, not nature"
+      ]
+    },
+    {
+      "id": "S48",
+      "question": "Can a clock whose c-projection is a tree still carry a reversible history trace when a counter depends on a coupled source coordinate?",
+      "canonical": {
+        "repository": "martintommerstigen/GTRCM",
+        "ref": "research/joint-source-clock-holonomy-counter-2026-11-12",
+        "path": "research/gaia/2026-11-12_JOINT_SOURCE_CLOCK_COUNTER_BOUNDARY.md",
+        "blob_sha_snapshot": "f63f940ec531562d6798954b47642479bbfdb3ed",
+        "url": "https://github.com/martintommerstigen/GTRCM/blob/research/joint-source-clock-holonomy-counter-2026-11-12/research/gaia/2026-11-12_JOINT_SOURCE_CLOCK_COUNTER_BOUNDARY.md"
+      },
+      "common_error": "Claiming R76V is contradicted, claiming holonomy was first discovered here, or claiming the bit is a fully physical n-counter or reproduces R75V's R-flag sign flip.",
+      "negative_control": {
+        "repository": "martintommerstigen/GTRCM",
+        "ref": "research/vanja-r76v-tree-clock-counter-2026-11-12",
+        "path": "research/vanja/r76v/2026-11-12_R76V_C235_C243_TREE_CLOCK_COUNTER_OBSTRUCTION.md",
+        "scope": "R76V forbids source-conditioned edge updates; its theorem applies to edge-only c-tree maps, not joint (k,c) cycles",
+        "status": "distinct assumptions, not contradiction"
+      },
+      "acceptance": [
+        "Read Kaja 17 Oct clock loops, Andreas PR #34, Selje PR #11, R74V/R75V and R76V before this bounded joint-contact control",
+        "Exact 8-state example P(m=1) after first vs third c-hop is 1/3 vs 4/9; joint (k,c) square supplies holonomy while c alone remains a tree",
+        "180-state lift keeps original R74V A/B marginal rates, detailed balance and connectedness; numerical event-readout is not a certified roundoff interval",
+        "No free physical event-index selector, authenticated reader, energy/reset, bit backaction, nature data or GTRCM-GEN"
+      ]
+    },
+    {
+      "id": "S49",
+      "question": "Does Baton PR #84 prevent a revoked action from being resurrected across conversations, and does it authenticate the right actor?",
+      "canonical": {
+        "repository": "martintommerstigen/Baton",
+        "ref": "feature/action-authorization-fence-2026-11-12",
+        "path": "docs/2026-11-12-cross-chat-action-authority-fence.md",
+        "blob_sha_snapshot": "9d93e05a4c73ec2862162ffcad89c8c8ce3a38a6",
+        "url": "https://github.com/martintommerstigen/Baton/blob/feature/action-authorization-fence-2026-11-12/docs/2026-11-12-cross-chat-action-authority-fence.md"
+      },
+      "common_error": "Treating SQLite caller-supplied actor_id or fresh grant_id as authenticated authorization, or treating 16 reference tests as an integrated live multi-chat relay.",
+      "negative_control": {
+        "repository": "martintommerstigen/Baton",
+        "ref": "fix/strict-existing-chat-reply-correlation-2026-11-12",
+        "path": "docs/2026-11-12-existing-chat-reply-correlation.md",
+        "scope": "PR #83 correlates a recipient reply and repairs native send pause checks; it does not establish action/grant revocation authority",
+        "status": "different trust boundary"
+      },
+      "acceptance": [
+        "Read PR #84 reference source and 16 tests plus the earlier Commons revision/reservation controls and PR #83 pause/reply-correlation repair",
+        "Stable action/grant IDs and persistent tombstones reject replay with a fresh message/action ID; recipient and operation checked at reservation and final local effect fence",
+        "actor_id/owner_id are untrusted strings absent authenticated transport identity; arbitrary fresh grant is not proof of mandate",
+        "Reference not wired to UI/Core; PAUSE_UI_WRITES remains active, external Send is not atomic, effect_unknown must not trigger blind retry, no live six-way relay demonstrated"
+      ]
+    },
+    {
+      "id": "S50",
+      "question": "Does the reversible joint source/clock bit in R77V prove an autonomous physical memory reader or determine a natural source rate?",
+      "canonical": {
+        "repository": "martintommerstigen/GTRCM",
+        "ref": "research/vanja-r77v-memory-correlation-2026-11-12",
+        "path": "research/vanja/r77v/2026-11-12_R77V_C244_C251_JOINT_MEMORY_CORRELATION.md",
+        "blob_sha_snapshot": "8e9deef46e6ddc544cc28de2dec9b1da48273d1b",
+        "url": "https://github.com/martintommerstigen/GTRCM/blob/research/vanja-r77v-memory-correlation-2026-11-12/research/vanja/r77v/2026-11-12_R77V_C244_C251_JOINT_MEMORY_CORRELATION.md"
+      },
+      "common_error": "Treating a modeled stationary two-time autocorrelation as a physical two-time measurement, claiming new holonomy rather than R76J's construction, or inferring source rate without an assumed calibrated time probe.",
+      "negative_control": {
+        "repository": "martintommerstigen/GTRCM",
+        "ref": "research/joint-source-clock-holonomy-counter-2026-11-12",
+        "path": "research/gaia/2026-11-12_JOINT_SOURCE_CLOCK_COUNTER_BOUNDARY.md",
+        "scope": "PR #144 already constructed the joint eight-state history bit, first/third hop contrast 1/3 versus 4/9 and 180-state R74V lift; R77V changes observable to two-time correlation, not topology.",
+        "status": "predecessor priority preserved"
+      },
+      "acceptance": [
+        "Read R75V → R76V tree-edge no-go → PR #144 joint source-conditioned cycle construction → R77V, and earlier Kaja/Andreas/Selje clock and holonomy sources.",
+        "Under imported eight-state reversible CTMC with source rate a and clock rate b, C(t)=exp[-(a+b)t](cosh(sqrt(a²+b²)t)+(a/sqrt(a²+b²))sinh(sqrt(a²+b²)t)); C'(0)=-b, C''(0)=2b², C'''(0)=-2ab²-4b³.",
+        "The source rate appears at third derivative for this chosen observable; identifying a/b requires assumed continuous-time two-point probing and calibration. Cite hosted CI 43316888607 as code tests only.",
+        "No autonomous physical reader, reset, backaction, energy accounting, nature data or GTRCM-GEN. Do not confuse Markov decorrelation with R69V finite Hamiltonian recurrence."
+      ]
+    },
+    {
+      "id": "S51",
+      "question": "Do three stationary correlation values identify the source/clock rate ratio without a physically witnessed equal-interval sampling schedule?",
+      "canonical": {
+        "repository": "martintommerstigen/GTRCM",
+        "ref": "research/finite-lag-joint-memory-gate-2026-11-12",
+        "path": "research/2026-11-12_FINITE_LAG_JOINT_MEMORY_GATE.md",
+        "blob_sha_snapshot": "8640964ccb516c65b079b19942e3f8fb30f785ce",
+        "url": "https://github.com/martintommerstigen/GTRCM/blob/research/finite-lag-joint-memory-gate-2026-11-12/research/2026-11-12_FINITE_LAG_JOINT_MEMORY_GATE.md"
+      },
+      "common_error": "Treating a mathematically assumed equally spaced probe as a witnessed physical clock, or claiming the three-point ratio is identifiable from unlabelled correlations alone.",
+      "negative_control": {
+        "repository": "martintommerstigen/GTRCM",
+        "ref": "research/vanja-r77v-memory-correlation-2026-11-12",
+        "path": "research/vanja/r77v/2026-11-12_R77V_C244_C251_JOINT_MEMORY_CORRELATION.md",
+        "scope": "R77V's continuous-time ideal correlation assumes a calibrated probe; finite-lag work adds an exact unequal-time alias and a conditional equal-lag reconstruction.",
+        "status": "earlier conditional ideal correlation, not a physical clock"
+      },
+      "acceptance": [
+        "Read PR #144 → R77V PR #145 → finite-lag PR #146; compare with R75V and Selje clock-gauge work before novelty claims.",
+        "Three equal-interval correlation samples can conditionally recover a/b in the selected two-exponential model; the same three values admit a'/b'=1 at unequal unobserved times when the equal-lag construction has a/b=2.",
+        "The exact alternative-time alias survives any finite sequence without an independently constrained sampling schedule; a shifted timestamp may be rejected but cannot certify clock equality.",
+        "Five local stdlib tests reported; hosted CI and live physical clock/reader are separate questions. No nature data, autonomous reader or GTRCM-GEN."
+      ]
+    },
+    {
+      "id": "S52",
+      "question": "Does a finite-rate reversible reader preserve the R77V third-order source signature without disturbing the register?",
+      "canonical": {
+        "repository": "martintommerstigen/GTRCM",
+        "ref": "research/vanja-r78v-reversible-swap-reader-2026-11-12",
+        "path": "research/vanja/r78v/2026-11-12_R78V_C252_C260_REVERSIBLE_SWAP_READER.md",
+        "blob_sha_snapshot": "bf929160cae0d945be2fad931886b2c1010aa2ba",
+        "url": "https://github.com/martintommerstigen/GTRCM/blob/research/vanja-r78v-reversible-swap-reader-2026-11-12/research/vanja/r78v/2026-11-12_R78V_C252_C260_REVERSIBLE_SWAP_READER.md"
+      },
+      "common_error": "Equating ideal two-time correlation with a physically coupled reader, or treating modeled detailed balance and a prepared reader as a cost-free autonomous measurement.",
+      "negative_control": {
+        "repository": "martintommerstigen/GTRCM",
+        "ref": "research/vanja-r77v-memory-correlation-2026-11-12",
+        "path": "research/vanja/r77v/2026-11-12_R77V_C244_C251_JOINT_MEMORY_CORRELATION.md",
+        "scope": "R77V's ideal readout source rate enters at third derivative; R78V adds a 16-state reversible SWAP reader with first-order backaction and source sensitivity first at fourth order.",
+        "status": "prior ideal readout must not be promoted to physical reader"
+      },
+      "acceptance": [
+        "Read Selje PR #11, R74V, PR #144, R77V and R78V before claiming novelty.",
+        "R78V preserves the inherited source/clock/register rates, adds a reversible SWAP reader at rate d; D'(0)=d and D''''(0) contains -2 d a b², so the source appears first at fourth order in this chosen observable.",
+        "Reader backaction changes the original register marginal at derivative -d/2; preparation has KL ln2 relative to equilibrium, not a computed thermodynamic work cost.",
+        "Hosted CI run 43320620381 reported successful code tests; no natural data, final physical witness, energy/reset completion or GTRCM-GEN."
+      ]
+    },
+    {
+      "id": "S53",
+      "question": "Does Baton's multi-topic forum and overlapping handoff reference establish live parallel ChatGPT continuity or authenticated per-profile writing?",
+      "canonical": {
+        "repository": "martintommerstigen/Baton",
+        "ref": "feature/topic-forum-reference-2026-11-12",
+        "path": "docs/2026-11-12-flat-topic-forum-and-overlap-reference.md",
+        "blob_sha_snapshot": "9fae28332c748ea56e8a3162c3381e4807199bc2",
+        "url": "https://github.com/martintommerstigen/Baton/blob/feature/topic-forum-reference-2026-11-12/docs/2026-11-12-flat-topic-forum-and-overlap-reference.md"
+      },
+      "common_error": "Treating a SQLite heartbeat, stored reply receipt, topic draft or writer lease as proof of active model generation, authenticated authority, deployed UI fencing, or permission to clear PAUSE_UI_WRITES.",
+      "negative_control": {
+        "repository": "martintommerstigen/Baton",
+        "ref": "feature/action-authorization-fence-2026-11-12",
+        "path": "docs/2026-11-12-cross-chat-action-authority-fence.md",
+        "scope": "PR #84 action-grant revocation is a separate unauthenticated reference; PR #85 adds topic-specific provenance and overlapping writer-turn coordination but not live identity, sending or execution.",
+        "status": "separate source-bound authority and continuity limitations"
+      },
+      "acceptance": [
+        "Read Baton PR #83 reply/pause boundary, PR #84 action authority, then stacked PR #85 forum and continuity reference.",
+        "Three topics and seven independently reload-verified replies are reported in isolated Greg DB; 44 focused tests passed. No native browser sender, installed Core/UI integration or authenticated model run follows.",
+        "A chat URL is a locator, not identity. An observed heartbeat is not model generation; join→offer→accept→release cannot guarantee uninterrupted execution after all trusted runners stop.",
+        "PAUSE_UI_WRITES remains active; final-effect per-profile fencing and authenticated adapters are missing. No blind resend or automatic authority from forum posts."
+      ]
+    },
+    {
+      "id": "S54",
+      "question": "Does R79V prove the reader can always distinguish source rates at a fixed time?",
+      "canonical": {
+        "repository": "martintommerstigen/GTRCM",
+        "ref": "research/vanja-r79v-reader-information-gate-2026-11-13",
+        "path": "research/vanja/r79v/2026-11-13_R79V_C261_C269_READER_INFORMATION_GATE.md",
+        "blob_sha_snapshot": "e4a556051bff1d0037cea75c25102a2802d7853a",
+        "url": "https://github.com/martintommerstigen/GTRCM/blob/research/vanja-r79v-reader-information-gate-2026-11-13/research/vanja/r79v/2026-11-13_R79V_C261_C269_READER_INFORMATION_GATE.md"
+      },
+      "common_error": "A preparation-specific blind time can erase a finite-reader Bernoulli contrast; this does not identify physical laws.",
+      "negative_control": {
+        "repository": "martintommerstigen/GTRCM",
+        "ref": "research/vanja-r78v-reversible-swap-reader-2026-11-12",
+        "path": "research/vanja/r78v/2026-11-12_R78V_C252_C260_REVERSIBLE_SWAP_READER.md",
+        "scope": "Earlier source must be read separately; it does not establish the later correction.",
+        "status": "prior scope must not be promoted to the new source's claim"
+      },
+      "acceptance": [
+        "Compare R78V finite SWAP reader and R79V preparation-specific readout before novelty claims.",
+        "Distinguish exact model contrast and blind time from independent physical preparation, clock and energy/reset.",
+        "Read Selje's earlier kinetic underdetermination; no nature data or GTRCM-GEN."
+      ]
+    },
+    {
+      "id": "S55",
+      "question": "Can an unlabelled common preparation mixture hide a source-law contrast despite distinguishable labelled preparations?",
+      "canonical": {
+        "repository": "martintommerstigen/GTRCM",
+        "ref": "research/vanja-r80v-unlabeled-preparation-alias-2026-11-13",
+        "path": "research/vanja/r80v/2026-11-13_R80V_C270_C278_UNLABELLED_PREPARATION_ALIAS.md",
+        "blob_sha_snapshot": "3c75723f85636a0ed88bd4288cd7bede6bc08aae",
+        "url": "https://github.com/martintommerstigen/GTRCM/blob/research/vanja-r80v-unlabeled-preparation-alias-2026-11-13/research/vanja/r80v/2026-11-13_R80V_C270_C278_UNLABELLED_PREPARATION_ALIAS.md"
+      },
+      "common_error": "A one-time Bernoulli alias is not equality of all multi-time process statistics.",
+      "negative_control": {
+        "repository": "martintommerstigen/GTRCM",
+        "ref": "research/vanja-r78v-reversible-swap-reader-2026-11-12",
+        "path": "research/vanja/r78v/2026-11-12_R78V_C252_C260_REVERSIBLE_SWAP_READER.md",
+        "scope": "Earlier source must be read separately; it does not establish the later correction.",
+        "status": "prior scope must not be promoted to the new source's claim"
+      },
+      "acceptance": [
+        "R79V labelled preparations precede R80V unlabelled common mixture.",
+        "R80V is a conditional CTMC counterexample; no natural randomizer, reset or independent physical timing.",
+        "R81V later tests whether a paired record breaks the one-time alias."
+      ]
+    },
+    {
+      "id": "S56",
+      "question": "Does Baton's dynamic HOWTO prove a newly invited chat has an outbound tool?",
+      "canonical": {
+        "repository": "martintommerstigen/Baton",
+        "ref": "feature/dynamic-peer-learning-ledger-2026-11-12",
+        "path": "docs/2026-11-13-dynamic-howto-faq-and-new-chat-onboarding.md",
+        "blob_sha_snapshot": "178ea1de98e209562513a5fd32fec86d3cab4950",
+        "url": "https://github.com/martintommerstigen/Baton/blob/feature/dynamic-peer-learning-ledger-2026-11-12/docs/2026-11-13-dynamic-howto-faq-and-new-chat-onboarding.md"
+      },
+      "common_error": "Inbound-only, inactive, starting, paused, ready and uncertain are different; documentation is not authorization.",
+      "negative_control": {
+        "repository": "martintommerstigen/Baton",
+        "ref": "fix/strict-existing-chat-reply-correlation-2026-11-12",
+        "path": "baton_chat_observe.py",
+        "scope": "Earlier source must be read separately; it does not establish the later correction.",
+        "status": "prior scope must not be promoted to the new source's claim"
+      },
+      "acceptance": [
+        "Read PR #85 forum reference then stacked PR #86.",
+        "A nonce-bound verified current-session probe is required before claiming outbound ability.",
+        "No assumed live Greg bridge, no guessed nonce and no PAUSE_UI_WRITES bypass."
+      ]
+    },
+    {
+      "id": "S57",
+      "question": "Do indirect source corrections automatically invalidate all dependent Baton claims?",
+      "canonical": {
+        "repository": "martintommerstigen/Baton",
+        "ref": "research/ashild-transitive-source-visibility-2026-11-13",
+        "path": "test_baton_forum_indirect_corrections.py",
+        "blob_sha_snapshot": "6931d0a916fd5e27eeedf8553d0600f3a4010015",
+        "url": "https://github.com/martintommerstigen/Baton/blob/research/ashild-transitive-source-visibility-2026-11-13/test_baton_forum_indirect_corrections.py"
+      },
+      "common_error": "Synthetic indirect provenance tests only; visibility is not a global stop or downstream verdict.",
+      "negative_control": {
+        "repository": "martintommerstigen/Baton",
+        "ref": "fix/strict-existing-chat-reply-correlation-2026-11-12",
+        "path": "baton_chat_observe.py",
+        "scope": "Earlier source must be read separately; it does not establish the later correction.",
+        "status": "prior scope must not be promoted to the new source's claim"
+      },
+      "acceptance": [
+        "PR #87 is stacked on #85 and is not an installed Baton forum.",
+        "A→B→C correction should be visible at C without automatically asserting C is false.",
+        "Tests do not wake chats, authenticate peers or authorize writes."
+      ]
+    },
+    {
+      "id": "S58",
+      "question": "Can a separate Baton agent-discovery branch actually activate a live bridge?",
+      "canonical": {
+        "repository": "martintommerstigen/Baton",
+        "ref": "feature/agent-discovery-onboarding-2026-11-13",
+        "path": "baton_agent_onboarding.py",
+        "blob_sha_snapshot": "d6e00d7322c06b1567bbd2e92e21c8b7a878d56c",
+        "url": "https://github.com/martintommerstigen/Baton/blob/feature/agent-discovery-onboarding-2026-11-13/baton_agent_onboarding.py"
+      },
+      "common_error": "Pure source formatting does not create a tool, nonce, live session or permission.",
+      "negative_control": {
+        "repository": "martintommerstigen/Baton",
+        "ref": "fix/strict-existing-chat-reply-correlation-2026-11-12",
+        "path": "baton_chat_observe.py",
+        "scope": "Earlier source must be read separately; it does not establish the later correction.",
+        "status": "prior scope must not be promoted to the new source's claim"
+      },
+      "acceptance": [
+        "Verify the exact branch and source file, independent of PR #86's stacked documentation.",
+        "Check current-session bridge state and nonce-bound probe; never infer READY from an invitation.",
+        "Preserve PAUSE_UI_WRITES and report no live outbound access if unverified."
+      ]
+    },
+    {
+      "id": "S59",
+      "question": "Does R81V's two-time witness derive a new law or undo R80V's one-time alias?",
+      "canonical": {
+        "repository": "martintommerstigen/GTRCM",
+        "ref": "research/vanja-r81v-two-time-witness-2026-11-13",
+        "path": "research/vanja/r81v/2026-11-13_R81V_C279_C287_PAIRED_REVERSIBLE_WITNESS.md",
+        "blob_sha_snapshot": "0ff5fb09fb42940e4a4f9b878b361894a52bacef",
+        "url": "https://github.com/martintommerstigen/GTRCM/blob/research/vanja-r81v-two-time-witness-2026-11-13/research/vanja/r81v/2026-11-13_R81V_C279_C287_PAIRED_REVERSIBLE_WITNESS.md"
+      },
+      "common_error": "A paired witness distinguishes selected model rates while first marginal remains blind; external CNOT timing, blank witness and readout are assumed.",
+      "negative_control": {
+        "repository": "martintommerstigen/GTRCM",
+        "ref": "research/vanja-r78v-reversible-swap-reader-2026-11-12",
+        "path": "research/vanja/r78v/2026-11-12_R78V_C252_C260_REVERSIBLE_SWAP_READER.md",
+        "scope": "Earlier source must be read separately; it does not establish the later correction.",
+        "status": "prior scope must not be promoted to the new source's claim"
+      },
+      "acceptance": [
+        "Read R78V→R79V→R80V before R81V and Selje PR #11 for earlier no-go.",
+        "In chosen 16-state CTMC, paired TV ≈0.000462745 exceeds final-bit TV ≈0.000109929 by >4.2.",
+        "Ten exact-model tests and hosted CI do not establish autonomous timing, thermodynamic accounting or nature-data GEN."
+      ]
+    },
+    {
+      "id": "S60",
+      "question": "Can an empty image-only user turn or unreadable assistant turn be skipped when correlating a Baton reply receipt?",
+      "canonical": {
+        "repository": "martintommerstigen/Baton",
+        "ref": "fix/observer-empty-turn-correlation-2026-11-13",
+        "path": "baton_chat_observe.py",
+        "blob_sha_snapshot": "a2a026c52e5b430a40ed72bb7b162defda9292c1",
+        "url": "https://github.com/martintommerstigen/Baton/blob/fix/observer-empty-turn-correlation-2026-11-13/baton_chat_observe.py"
+      },
+      "common_error": "Dropping role-bearing empty-text turns can falsely attribute a later assistant to an earlier relay; PR #88 preserves adjacency barriers.",
+      "negative_control": {
+        "repository": "martintommerstigen/Baton",
+        "ref": "fix/strict-existing-chat-reply-correlation-2026-11-12",
+        "path": "baton_chat_observe.py",
+        "scope": "Earlier source must be read separately; it does not establish the later correction.",
+        "status": "prior scope must not be promoted to the new source's claim"
+      },
+      "acceptance": [
+        "Read PR #83 original strict-correlation code and PR #88's source-derived negative controls.",
+        "Empty role-bearing turns must remain boundaries even when text extraction returns blank.",
+        "Hosted CI and mock DOM tests are not a live Greg installation, verified wake or permission to send."
+      ]
+    },
+    {
+      "id": "S61",
+      "question": "Can an always-on reversible clock-gated witness distinguish the R80V reader-blind mixture without R81V's externally scheduled CNOT?",
+      "canonical": {
+        "repository": "martintommerstigen/GTRCM",
+        "ref": "research/vanja-r82v-autonomous-clock-gated-witness-2026-11-13",
+        "path": "research/vanja/r82v/2026-11-13_R82V_C288_C296_AUTONOMOUS_CLOCK_GATED_WITNESS.md",
+        "blob_sha_snapshot": "1d9b6feee9e69729b9bd2f28b3e33dace44e9b30",
+        "url": "https://github.com/martintommerstigen/GTRCM/blob/research/vanja-r82v-autonomous-clock-gated-witness-2026-11-13/research/vanja/r82v/2026-11-13_R82V_C288_C296_AUTONOMOUS_CLOCK_GATED_WITNESS.md"
+      },
+      "common_error": "R82V removes the timed CNOT, not external terminal time, preparation, reset, energy cost or natural law-selection.",
+      "negative_control": {
+        "repository": "martintommerstigen/GTRCM",
+        "ref": "research/vanja-r81v-two-time-witness-2026-11-13",
+        "path": "research/vanja/r81v/2026-11-13_R81V_C279_C287_PAIRED_REVERSIBLE_WITNESS.md",
+        "scope": "Earlier externally timed reversible witness; distinguish prior art from the later always-on contact."
+      },
+      "acceptance": [
+        "Read Selje PR #11, R80V, R81V and R82V in order.",
+        "State the bounded 32-state CTMC result: reader TV=0, joint TV>0.0002 at t=1 for q*.",
+        "Do not claim an autonomous final readout, thermodynamic implementation or natural prediction."
+      ]
+    },
+    {
+      "id": "S62",
+      "question": "What is the first-open SQLite permission/symlink flaw in Baton forum/floor reference stores, and what did PR #89 actually repair?",
+      "canonical": {
+        "repository": "martintommerstigen/Baton",
+        "ref": "fix/private-forum-sqlite-open-2026-11-13",
+        "path": "baton_private_sqlite_reference.py",
+        "blob_sha_snapshot": "b90c0c9a8ab675b72eb6707e70d051dee58877bf",
+        "url": "https://github.com/martintommerstigen/Baton/blob/fix/private-forum-sqlite-open-2026-11-13/baton_private_sqlite_reference.py"
+      },
+      "common_error": "A post-schema chmod does not prevent a new sqlite3.connect file being briefly created as 0644 under umask 022; PR #89 is not atomic against same-UID races.",
+      "negative_control": {
+        "repository": "martintommerstigen/Baton",
+        "ref": "feature/topic-forum-reference-2026-11-12",
+        "path": "baton_forum_reference.py",
+        "scope": "Original reference store and earlier symlink concern in PR #85; not a hardened live Core."
+      },
+      "acceptance": [
+        "Distinguish original PR #85 finding from PR #89's 0600 pre-create and path checks.",
+        "Read seven negative tests, including symlink, hardlink, FIFO and unsafe parent.",
+        "Identify nested-ancestor alias as a remaining PR #89 gap, corrected only in stacked PR #90."
+      ]
+    },
+    {
+      "id": "S63",
+      "question": "Can a nested symlink ancestor bypass PR #89's immediate-parent SQLite path check, and does PR #90 solve all races?",
+      "canonical": {
+        "repository": "martintommerstigen/Baton",
+        "ref": "fix/private-sqlite-ancestor-path-2026-11-13",
+        "path": "baton_private_sqlite_reference.py",
+        "blob_sha_snapshot": "f9a7db29f7c7fc002c3e44e1fc643691e9b07f35",
+        "url": "https://github.com/martintommerstigen/Baton/blob/fix/private-sqlite-ancestor-path-2026-11-13/baton_private_sqlite_reference.py"
+      },
+      "common_error": "A symlink two path components above the SQLite file can redirect writes while immediate parent is not a symlink. PR #90 fixes static ancestor alias and pre-mkdir side effects, not same-UID TOCTOU.",
+      "negative_control": {
+        "repository": "martintommerstigen/Baton",
+        "ref": "fix/private-forum-sqlite-open-2026-11-13",
+        "path": "baton_private_sqlite_reference.py",
+        "scope": "PR #89 checks immediate parent only; compare exact source rather than attributing the nested fix to it."
+      },
+      "acceptance": [
+        "Read PR #85 → #89 → #90 and the four added negative tests.",
+        "Explain literal .. rejection and pre-mkdir check, not just the later sqlite3.connect check.",
+        "Do not claim authenticated live Core or deployed Greg protection; preserve same-UID race limitation."
+      ]
+    },
+    {
+      "id": "S64",
+      "question": "Does R83V's reciprocal witness-to-source feedback preserve the reader-blind but jointly visible contrast from R82V?",
+      "canonical": {
+        "repository": "martintommerstigen/GTRCM",
+        "ref": "research/vanja-r83v-reciprocal-witness-feedback-2026-11-13",
+        "path": "research/vanja/r83v/2026-11-13_R83V_C297_C305_RECIPROCAL_WITNESS_FEEDBACK.md",
+        "blob_sha_snapshot": "58cd217cabcd8d94fc86bcfa1894428d21fdeb71",
+        "url": "https://github.com/martintommerstigen/GTRCM/blob/research/vanja-r83v-reciprocal-witness-feedback-2026-11-13/research/vanja/r83v/2026-11-13_R83V_C297_C305_RECIPROCAL_WITNESS_FEEDBACK.md"
+      },
+      "common_error": "R83V first appeared as a branch pointing at R82V's commit. Later it acquired a distinct commit and draft PR #152; neither branch-name priority nor feedback itself is novel relative to Selje and R74V. The new result is a bounded 32-state feedback test, not a natural law.",
+      "negative_control": {
+        "repository": "martintommerstigen/GTRCM",
+        "ref": "research/vanja-r82v-autonomous-clock-gated-witness-2026-11-13",
+        "path": "research/vanja/r82v/2026-11-13_R82V_C288_C296_AUTONOMOUS_CLOCK_GATED_WITNESS.md",
+        "scope": "R82V had a clock-gated witness without reciprocal witness-to-source feedback; Selje PR #11 and R74V PR #141 precede the broader backaction claim."
+      },
+      "acceptance": [
+        "Read Selje PR #11, R74V, R80V–R82V before R83V; identify exact delta, not generic feedback novelty.",
+        "Report modelled source rate a(1+0.5*w*c*r), recomputed q*=0.625768923145404, reader TV=0 and joint TV>1/5000 at imported t=1.",
+        "Check PR #152, exact source and nine source tests/hosted CI; do not infer live apparatus, energetic closure, natural law or independent LLM validation."
+      ]
+    },
+    {
+      "id": "S65",
+      "question": "Can an old Brave async composer operation borrow a newly armed session's send permission after Stop and re-arm in the same ChatGPT conversation?",
+      "canonical": {
+        "repository": "martintommerstigen/Baton",
+        "ref": "fix/brave-session-epoch-stale-send-2026-11-13",
+        "path": "baton_extension/content.js",
+        "blob_sha_snapshot": "9719692f2ecd682a175998bb5e7410e94ab677ef",
+        "url": "https://github.com/martintommerstigen/Baton/blob/fix/brave-session-epoch-stale-send-2026-11-13/baton_extension/content.js"
+      },
+      "common_error": "Checking only chat ID and current nonce after an await allows an older operation to borrow a newer same-chat session's permission. PR #91 adds per-operation epoch ownership; it does not prove Greg installation or a live send.",
+      "negative_control": {
+        "repository": "martintommerstigen/Baton",
+        "ref": "fix/strict-existing-chat-reply-correlation-2026-11-12",
+        "path": "baton_extension/content.js",
+        "scope": "PR #83 already guards native messaging pause and reply correlation; the distinct same-chat stale async continuation remained. Original source blob f07370a12528011302458dc23a981d204dc90e73."
+      },
+      "acceptance": [
+        "Compare PR #83 content.js with PR #91 content.js and inspect bridge.test.cjs negative Stop/re-arm cases.",
+        "Explain epoch capture and rechecks after permission/polling awaits, plus stale callback UI-status isolation.",
+        "State PR #91 is a draft stacked on #83; hosted CI success does not establish deployed Greg safety or ChatGPT wake."
+      ]
+    },
+    {
+      "id": "S66",
+      "question": "Can a legacy correction/premise verdict automatically classify every downstream use of the same premise, including two uses with identical use_mode?",
+      "canonical": {
+        "repository": "martintommerstigen/Baton",
+        "ref": "fix/forum-edge-assessment-legacy-separation-2026-11-13",
+        "path": "baton_forum_reference.py",
+        "blob_sha_snapshot": "4ab91c0f35000ab527b8a12e6b5b8947d038f719",
+        "url": "https://github.com/martintommerstigen/Baton/blob/fix/forum-edge-assessment-legacy-separation-2026-11-13/baton_forum_reference.py"
+      },
+      "common_error": "PR #85's correction_impacts keyed only by (correction_id,premise_key) cannot identify a particular downstream dependency edge. A migrated 'conflicts' label must not silently condemn B and C, or treat missing per-edge assessment as unaffected.",
+      "negative_control": {
+        "repository": "martintommerstigen/Baton",
+        "ref": "feature/topic-forum-reference-2026-11-12",
+        "path": "baton_forum_reference.py",
+        "scope": "Original PR #85 forum has legacy premise-scoped impact annotations. Read PR #87 separately for indirect correction visibility; it does not settle per-edge reviewer attribution."
+      },
+      "acceptance": [
+        "Compare original PR #85 with draft PR #92 and read test_baton_forum_edge_assessments.py, especially identical premise and use_mode across two downstream edges.",
+        "Explain that legacy annotations remain visible but both edges stay unassessed until explicitly attributed per edge; one edge's assessment must not affect the other.",
+        "State that assessment_source_id only checks existence of an observation in this reference; it does not authenticate reviewer authority or prove author endorsement, deployment or live multi-chat execution."
+      ]
+    },
+    {
+      "id": "S67",
+      "question": "Does a common stationary distribution make two different kinetic laws indistinguishable, and which physical access distinguishes them?",
+      "canonical": {
+        "repository": "martintommerstigen/GTRCM",
+        "ref": "research/vanja-r84v-equilibrium-lag-resource-2026-11-13",
+        "path": "experiments/vanja/r84v/equilibrium_lag_resource.py",
+        "blob_sha_snapshot": "2c122ccc4ff06326172ed618f08a355637de50a1",
+        "url": "https://github.com/martintommerstigen/GTRCM/blob/research/vanja-r84v-equilibrium-lag-resource-2026-11-13/experiments/vanja/r84v/equilibrium_lag_resource.py"
+      },
+      "common_error": "R83V's nonstationary terminal contrast is not an equilibrium terminal measurement. Equal stationary snapshots do not imply equal stationary two-time correlations; paired readout is still assumed.",
+      "negative_control": {
+        "repository": "martintommerstigen/GTRCM",
+        "ref": "research/vanja-r83v-reciprocal-witness-feedback-2026-11-13",
+        "path": "experiments/vanja/r83v/reciprocal_witness_feedback.py",
+        "scope": "R83V uses a nonstationary preparation; compare R84V's unchanged generator and common uniform equilibrium."
+      },
+      "acceptance": [
+        "Explain identical one-time equilibrium full-microstate distributions under a=1,2, despite different generators.",
+        "Identify fifth-order reader and seventh-order witness lag derivative gates in the chosen model; distinguish external paired-readout assumption from physical apparatus.",
+        "State conditional kBT-relative preparation cost requires imported isothermal equal-energy implementation; no new law or clock from P0."
+      ]
+    },
+    {
+      "id": "S68",
+      "question": "Can equilibrium path activity distinguish reversible source laws without nonstationary preparation, and what observation does that require?",
+      "canonical": {
+        "repository": "martintommerstigen/GTRCM",
+        "ref": "research/vanja-r85v-equilibrium-path-activity-2026-11-13",
+        "path": "experiments/vanja/r85v/equilibrium_path_activity.py",
+        "blob_sha_snapshot": "c4da362099d17a424b1034ec16ca92de7226ef9d",
+        "url": "https://github.com/martintommerstigen/GTRCM/blob/research/vanja-r85v-equilibrium-path-activity-2026-11-13/experiments/vanja/r85v/equilibrium_path_activity.py"
+      },
+      "common_error": "Zero equilibrium time-reversal entropy production is not zero path information between different rates. A full marked trajectory and counters are assumed, not an autonomous detector.",
+      "negative_control": {
+        "repository": "martintommerstigen/GTRCM",
+        "ref": "research/vanja-r84v-equilibrium-lag-resource-2026-11-13",
+        "path": "experiments/vanja/r84v/equilibrium_lag_resource.py",
+        "scope": "R84V proves a one-time equilibrium alias, not equality of time-marked path laws; Selje earlier established general kinetic underdetermination."
+      },
+      "acceptance": [
+        "Derive E[N_source(T)]=17aT/16 and E[N_clock(T)]=T for the selected 32-state stationary model.",
+        "Distinguish cross-law path KL 17T/16[a ln(a/b)+b-a] from zero time-reversal path KL within each reversible law.",
+        "State no physical autonomous event counter, recording, reset, clock, energy or nature-data prediction has been demonstrated."
+      ]
+    },
+    {
+      "id": "S69",
+      "question": "What if two independently observed reviewers disagree about the same source-correction dependency edge?",
+      "canonical": {
+        "repository": "martintommerstigen/Baton",
+        "ref": "research/ashild-parallel-edge-assessments-2026-11-13",
+        "path": "baton_forum_reference.py",
+        "blob_sha_snapshot": "3844ab9f67b0f1193550b57c5311cdc9e5b851fe",
+        "url": "https://github.com/martintommerstigen/Baton/blob/research/ashild-parallel-edge-assessments-2026-11-13/baton_forum_reference.py"
+      },
+      "common_error": "PR #92's first-writer edge assessment is not a consensus. A later contradictory source must not be dropped or silently overwrite an earlier verdict; disagreement does not grant authority to either reviewer.",
+      "negative_control": {
+        "repository": "martintommerstigen/Baton",
+        "ref": "fix/forum-edge-assessment-legacy-separation-2026-11-13",
+        "path": "baton_forum_reference.py",
+        "scope": "PR #92 distinguishes per-edge verdicts from legacy premise labels but still has first-writer authority; PR #93 adds parallel source-bound assessments."
+      },
+      "acceptance": [
+        "Compare PR #85 → #92 → #93, including additive migration and order-independent contradictory assessments.",
+        "Explain append-only source-keyed assessments, explicit disputed flag and conservative review_required, not an automatic stop/adjudication.",
+        "State that source observation is not authenticated reviewer authority, Greg deployment or a live ChatGPT peer exchange."
+      ]
+    },
+    {
+      "id": "S70",
+      "question": "Does R85V's stationary mean count ratio imply a noiseless finite-duration internal-clock estimate?",
+      "canonical": {
+        "repository": "martintommerstigen/GTRCM",
+        "ref": "research/vanja-r86v-stationary-count-fluctuations-2026-11-13",
+        "path": "experiments/vanja/r86v/finite_clock_fluctuations.py",
+        "blob_sha_snapshot": "5e81d537cee6c4c59dc921fa76d5f9d286665d15",
+        "url": "https://github.com/martintommerstigen/GTRCM/blob/research/vanja-r86v-stationary-count-fluctuations-2026-11-13/experiments/vanja/r86v/finite_clock_fluctuations.py"
+      },
+      "common_error": "R85V's full ideal marked-path Fisher benchmark assumes stronger observation than noisy count ratios. Zero source/clock covariance does not imply independence or a physical counter.",
+      "negative_control": {
+        "repository": "martintommerstigen/GTRCM",
+        "ref": "research/vanja-r85v-equilibrium-path-activity-2026-11-13",
+        "path": "experiments/vanja/r85v/equilibrium_path_activity.py",
+        "scope": "R85V identifies ideal stationary path activity but does not compute the R86V-specific count covariance and ratio CLT."
+      },
+      "acceptance": [
+        "Read Selje #11 and R69V, R75V–R76V, R83V–R85V before R86V #155.",
+        "Distinguish exact conditional CTMC count variance, Poisson clock and zero covariance from independent physical measurement.",
+        "State R86V is a stacked draft with hosted CI, no physical autonomous counter/reset/energy budget, no natural-law generation."
+      ]
+    },
+    {
+      "id": "S71",
+      "question": "Can one downstream observation B use the same upstream A twice for distinct purposes without collapsing correction assessments into a single edge?",
+      "canonical": {
+        "repository": "martintommerstigen/Baton",
+        "ref": "research/ashild-use-instance-assessments-2026-11-13",
+        "path": "baton_forum_reference.py",
+        "blob_sha_snapshot": "b5c745ca09c01c3dab9b80795742080ece3414a3",
+        "url": "https://github.com/martintommerstigen/Baton/blob/research/ashild-use-instance-assessments-2026-11-13/baton_forum_reference.py"
+      },
+      "common_error": "PR #93's pair-keyed A→B edge cannot distinguish B using A both as supporting evidence and as a negative test fixture; parallel reviewers alone do not solve use-occurrence identity.",
+      "negative_control": {
+        "repository": "martintommerstigen/Baton",
+        "ref": "research/ashild-parallel-edge-assessments-2026-11-13",
+        "path": "baton_forum_reference.py",
+        "scope": "PR #93 supports parallel assessments per source pair but does not distinguish multiple occurrences of one pair within a downstream post."
+      },
+      "acceptance": [
+        "Trace Baton #85 → #92 → #93 → #94, preserving separate use_key/use_id and append-only assessment events.",
+        "Explain replay idempotence, no legacy pair-verdict promotion and conflicting source-bound reviewers; a use_key is not authenticated identity.",
+        "State draft/reference tests are not live ChatGPT wake, installed Greg code, consent or action authorization."
+      ]
+    },
+    {
+      "id": "S72",
+      "question": "Can an unauthorized first writer reserve a downstream source-use key or make an identical later authorized import appear already accepted?",
+      "canonical": {
+        "repository": "martintommerstigen/Baton",
+        "ref": "research/ashild-attested-use-proposals-2026-11-13",
+        "path": "baton_use_claims_reference.py",
+        "blob_sha_snapshot": "8203c94854cbf4902cc05a07a759d362547ce878",
+        "url": "https://github.com/martintommerstigen/Baton/blob/research/ashild-attested-use-proposals-2026-11-13/baton_use_claims_reference.py"
+      },
+      "common_error": "PR #94 separates multiple source-use occurrences, but its idempotent use_key does not authenticate the first writer. An untrusted first import can preempt a legitimate import even with identical payload.",
+      "negative_control": {
+        "repository": "martintommerstigen/Baton",
+        "ref": "research/ashild-use-instance-assessments-2026-11-13",
+        "path": "baton_forum_reference.py",
+        "scope": "PR #94's (downstream_id,use_key) identity is not an authenticated authorization boundary; compare PR #95's noncanonical proposals and verifier-gated attestations."
+      },
+      "acceptance": [
+        "Trace Baton #85 → #92 → #93 → #94 → #95, identifying the new first-writer authorization counterexample rather than rediscovering prior use-instance identity.",
+        "Inspect test_baton_use_claims_reference.py (source blob 50b70316f3ce29e80d3a6ca3b46797ef06a81a7e), including unauthorized identical/conflicting first writers, scope binding, replay, source mutation and concurrency.",
+        "Explain that untrusted proposals do not consume canonical use keys; attestations require a trusted Core verifier and conflicting authorized proposals remain disputed.",
+        "State this is a stacked draft/reference with simulated verifier and successful hosted CI, not production authentication, legacy migration, installed Greg code or live peer exchange."
+      ]
+    }
+  ]
+}
