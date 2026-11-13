@@ -1,7 +1,7 @@
 {
   "schema": "eik-github-pr-lifecycle-index/v1",
   "snapshot_date_utc": "2026-11-13",
-  "collection": "13 Nov 2026 03:35 UTC: 149 GTRCM + 87 Baton PRs (236 total); R83V #152 and Baton #91 added, docs PR heads refreshed. Older PR records are dated snapshots, not fully re-fetched.",
+  "collection": "13 Nov 2026 incremental: 149 GTRCM + 88 Baton PRs (237 total); new Baton PR #92 and its head SHA checked; older PR metadata retained from prior dated snapshot, not fully re-fetched.",
   "scope": "Owner-affiliated repositories visible through authenticated GitHub connector",
   "interpretation": [
     "This is PR lifecycle metadata, not a full code review or complete commit history.",
@@ -2570,10 +2570,10 @@
     {
       "summary": {
         "repository": "martintommerstigen/Baton",
-        "branch_count": 91,
-        "pr_count": 87,
-        "open": 74,
-        "open_draft": 74,
+        "branch_count": 92,
+        "pr_count": 88,
+        "open": 75,
+        "open_draft": 75,
         "open_ready": 0,
         "merged": 5,
         "closed_unmerged": 8,
@@ -2583,6 +2583,23 @@
         ]
       },
       "pull_requests": [
+        {
+          "number": 92,
+          "title": "Draft: preserve legacy premise assertions without assigning downstream edge verdicts",
+          "url": "https://github.com/martintommerstigen/Baton/pull/92",
+          "state": "open",
+          "draft": true,
+          "merged": false,
+          "created_at": "2026-11-13T03:59:00Z",
+          "updated_at": "2026-11-13T03:59:00Z",
+          "closed_at": null,
+          "merged_at": null,
+          "base_ref": "feature/topic-forum-reference-2026-11-12",
+          "head_ref": "fix/forum-edge-assessment-legacy-separation-2026-11-13",
+          "pr_head_sha": "1826e30622ac09acd8f6fe7657b4d9b6ce745f6a",
+          "branch_tip_sha": "1826e30622ac09acd8f6fe7657b4d9b6ce745f6a",
+          "pr_head_matches_branch_tip": true
+        },
         {
           "number": 91,
           "title": "Draft: fence Brave composer sends across same-chat Stop/re-arm",
