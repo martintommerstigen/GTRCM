@@ -6,7 +6,7 @@
 
 The [12 November PR/branch lifecycle index](2026-11-12_EIK_PR_LIFECYCLE_INDEX.json) maps **every observed PR** in both owner-affiliated repositories to its head branch, current branch tip, base, and open/draft/merged/closed state. This is the missing complement to the branch-tip inventory: **a branch existing does not mean its PR was merged or its code deployed**. In the incremental 13 November snapshot GTRCM has 148 open PRs (147 draft), while Baton has 73 open draft PRs, 5 merged and 8 closed without merge. Three latest PRs were fetched individually; older PR metadata remains from the prior full REST snapshot. PR head SHA and current branch tip differ in four historically observed PR records; inspect both before relying on an old PR. These are paginated, non-atomic metadata observations, not complete code reviews.
 
-**358 GTRCM + 90 Baton = 448 branch names**; **74 selected source anchors**; [63-case source-routing fixture](2026-11-11_LLM_ROUTING_QA_FIXTURE.json). This is an incremental metadata check, not a fresh complete SHA scan or a newcomer blind trial.
+**359 GTRCM + 91 Baton = 450 branch names**; **74 selected source anchors**; [63-case source-routing fixture](2026-11-11_LLM_ROUTING_QA_FIXTURE.json). All 450 heads were fetched in a fresh non-atomic REST scan (13 Nov 03:30 UTC); no complete histories or newcomer blind trial.
 
 ## New checked routes — S61–S63 (13 November 2026)
 
@@ -14,7 +14,7 @@ The [12 November PR/branch lifecycle index](2026-11-12_EIK_PR_LIFECYCLE_INDEX.js
 - **S62 — Baton PR #89 SQLite first-open exposure:** [original gate](https://github.com/martintommerstigen/Baton/blob/fix/private-forum-sqlite-open-2026-11-13/baton_private_sqlite_reference.py), [negative tests](https://github.com/martintommerstigen/Baton/blob/fix/private-forum-sqlite-open-2026-11-13/test_baton_private_sqlite_reference.py). PR #85's earlier symlink finding is prior art; PR #89 adds 0600 creation and immediate-path checks, but does not block nested ancestor aliases or same-UID races.
 - **S63 — Baton PR #90 nested-ancestor correction:** [revised gate](https://github.com/martintommerstigen/Baton/blob/fix/private-sqlite-ancestor-path-2026-11-13/baton_private_sqlite_reference.py), [additional tests](https://github.com/martintommerstigen/Baton/blob/fix/private-sqlite-ancestor-path-2026-11-13/test_baton_private_sqlite_reference.py). PR #90 is stacked on #89: checks all static symlink ancestors and literal `..` before mkdir, not an atomic defense against hostile same-UID TOCTOU. Neither PR is installed Greg code.
 
-**Current navigation observation:** 358 GTRCM and 90 Baton branches (448 names); 148 + 86 PRs (234); 74 selected source anchors; 63 routing tasks. Newest three original blobs and head SHAs checked, 445 older head SHAs preserved from the preceding complete snapshot. No independent newcomer blind trial.
+**Current navigation observation:** 359 GTRCM and 91 Baton branches (450 heads); 148 + 87 PRs (235, one new Baton draft #91); 74 selected source anchors; 63 routing tasks. **R83V branch equals R82V commit** at scan time, not new research. [Baton #91](https://github.com/martintommerstigen/Baton/pull/91) fences old Brave async sends after same-chat Stop/re-arm; source CI passed, no live Greg verification. All head SHAs reenumerated non-atomically; no independent newcomer blind trial.
 
 ## New verified routes — S54–S60 (13 November 2026)
 
