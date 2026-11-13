@@ -107,8 +107,7 @@ class TwoPointAliasTests(unittest.TestCase):
 
     def test_third_rate_falsifies_exact_two_rate_alias(self):
         gap = self.deltas[3]-null_contrast(3, self.hazards)
-        self.assertLess(F(-13, 10**6), gap)
-        self.assertLess(gap, F(-14, 10**6)) if False else None
+        self.assertLess(gap, F(-13, 10**6))
         self.assertGreater(gap, F(-14, 10**6))
         self.assertNotEqual(gap, 0)
 
