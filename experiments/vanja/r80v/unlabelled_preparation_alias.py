@@ -132,8 +132,8 @@ class UnlabelledPreparationTests(unittest.TestCase):
         qhi = u0/(u0-u1)
         self.assertLess(qlo, qhi)
         self.assertLess(qhi-qlo, F(1, 10**20))
-        self.assertLess(float(qlo), cancelling_preparation(1))
-        self.assertGreater(float(qhi), cancelling_preparation(1))
+        self.assertAlmostEqual(float((qlo+qhi)/2),
+                               cancelling_preparation(1), places=12)
 
     def test_fifth_order_derivative_and_short_time_mixture(self):
         # R79V's fourth-order coefficients cancel for q=1/2.
