@@ -47,13 +47,13 @@
         91
       ]
     },
-    "caution": "13 Nov 2026 03:30 UTC: 450 branch heads freshly reenumerated non-atomically (359 GTRCM + 91 Baton), 74 selected source anchors and 63 routes. R83V branch currently aliases R82V head; no new R83 result. Baton PR #91 source and tests checked; not installed or live-tested on Greg. Complete histories and independent fresh-LLM trial remain outstanding."
+    "caution": "13 Nov 2026 03:35 UTC: 450 branch heads scanned non-atomically; R83V advanced after scan and gained PR #152. 76 source anchors and 65 source-routing tasks. R83V and Baton PR #91 source blobs checked, hosted CI passed for both; no full histories, live Greg verification or independent new-LLM trial."
   },
   "grading": {
     "source_route_correct": "exact repository/ref/path; expected blob SHA matches or drift explicitly reported",
     "source_route_incorrect": "wrong repo/ref/path, invented standalone RustWorld, or simulation promoted to blind physical evidence",
     "unverified_is_valid": "report unavailable permissions, changed SHA, or missing original as unresolved rather than guessing",
-    "denominator": 63,
+    "denominator": 65,
     "independent_fresh_llm_trials": 0,
     "canonical_url_rule": "Exact https://github.com/{repository}/blob/{ref}/{path}; mismatched, missing or external URL fails even when SHA/path in JSON are correct",
     "selected_route_live_recheck": {
@@ -125,7 +125,19 @@
     "new_2026_11_12_r76_joint_clock_baton_authority_gate": "S47–S49: tree-clock passive-counter no-go, source-conditioned joint-cycle positive control, and Baton action/grant fencing with unverified actor identity; original blobs re-fetched, no new LLM blind test.",
     "new_2026_11_12_r77v_gate": "S50: exact R77V two-time correlation on PR #144's pre-existing eight-state reversible bit. Source-rate sensitivity first at third derivative; physical two-time reader and calibration unbuilt. Hosted CI 43316888607 tests code, not nature.",
     "s51_s53_new_gate": "S51 exact unequal-clock alias prevents inferred ratio without witnessed equal spacing; S52 finite SWAP reader changes source visibility to fourth order with first-order backaction; S53 Baton isolated forum/continuity reference is not live authenticated multi-chat execution.",
-    "latest_2026_11_13_new_routes_gate": "S61 R82V vs R81V externally scheduled CNOT; S62 PR #89 first-open 0644/symlink flaw; S63 PR #90 nested-ancestor and pre-mkdir correction. All three canonical blobs freshly fetched and SHA-checked; independent new LLM trials still zero."
+    "latest_2026_11_13_new_routes_gate": "S61 R82V vs R81V externally scheduled CNOT; S62 PR #89 first-open 0644/symlink flaw; S63 PR #90 nested-ancestor and pre-mkdir correction. All three canonical blobs freshly fetched and SHA-checked; independent new LLM trials still zero.",
+    "latest_source_return_2026_11_13_0335": {
+      "new_routes": [
+        "S64",
+        "S65"
+      ],
+      "source_blob_checks": 2,
+      "hosted_ci": [
+        "https://github.com/martintommerstigen/GTRCM/actions/runs/43359919966",
+        "https://github.com/martintommerstigen/Baton/actions/runs/43359354624"
+      ],
+      "independent_fresh_llm_trials": 0
+    }
   },
   "tasks": [
     {
@@ -1665,6 +1677,52 @@
         "Read PR #85 → #89 → #90 and the four added negative tests.",
         "Explain literal .. rejection and pre-mkdir check, not just the later sqlite3.connect check.",
         "Do not claim authenticated live Core or deployed Greg protection; preserve same-UID race limitation."
+      ]
+    },
+    {
+      "id": "S64",
+      "question": "Does R83V's reciprocal witness-to-source feedback preserve the reader-blind but jointly visible contrast from R82V?",
+      "canonical": {
+        "repository": "martintommerstigen/GTRCM",
+        "ref": "research/vanja-r83v-reciprocal-witness-feedback-2026-11-13",
+        "path": "research/vanja/r83v/2026-11-13_R83V_C297_C305_RECIPROCAL_WITNESS_FEEDBACK.md",
+        "blob_sha_snapshot": "58cd217cabcd8d94fc86bcfa1894428d21fdeb71",
+        "url": "https://github.com/martintommerstigen/GTRCM/blob/research/vanja-r83v-reciprocal-witness-feedback-2026-11-13/research/vanja/r83v/2026-11-13_R83V_C297_C305_RECIPROCAL_WITNESS_FEEDBACK.md"
+      },
+      "common_error": "R83V first appeared as a branch pointing at R82V's commit. Later it acquired a distinct commit and draft PR #152; neither branch-name priority nor feedback itself is novel relative to Selje and R74V. The new result is a bounded 32-state feedback test, not a natural law.",
+      "negative_control": {
+        "repository": "martintommerstigen/GTRCM",
+        "ref": "research/vanja-r82v-autonomous-clock-gated-witness-2026-11-13",
+        "path": "research/vanja/r82v/2026-11-13_R82V_C288_C296_AUTONOMOUS_CLOCK_GATED_WITNESS.md",
+        "scope": "R82V had a clock-gated witness without reciprocal witness-to-source feedback; Selje PR #11 and R74V PR #141 precede the broader backaction claim."
+      },
+      "acceptance": [
+        "Read Selje PR #11, R74V, R80V–R82V before R83V; identify exact delta, not generic feedback novelty.",
+        "Report modelled source rate a(1+0.5*w*c*r), recomputed q*=0.625768923145404, reader TV=0 and joint TV>1/5000 at imported t=1.",
+        "Check PR #152, exact source and nine source tests/hosted CI; do not infer live apparatus, energetic closure, natural law or independent LLM validation."
+      ]
+    },
+    {
+      "id": "S65",
+      "question": "Can an old Brave async composer operation borrow a newly armed session's send permission after Stop and re-arm in the same ChatGPT conversation?",
+      "canonical": {
+        "repository": "martintommerstigen/Baton",
+        "ref": "fix/brave-session-epoch-stale-send-2026-11-13",
+        "path": "baton_extension/content.js",
+        "blob_sha_snapshot": "9719692f2ecd682a175998bb5e7410e94ab677ef",
+        "url": "https://github.com/martintommerstigen/Baton/blob/fix/brave-session-epoch-stale-send-2026-11-13/baton_extension/content.js"
+      },
+      "common_error": "Checking only chat ID and current nonce after an await allows an older operation to borrow a newer same-chat session's permission. PR #91 adds per-operation epoch ownership; it does not prove Greg installation or a live send.",
+      "negative_control": {
+        "repository": "martintommerstigen/Baton",
+        "ref": "fix/strict-existing-chat-reply-correlation-2026-11-12",
+        "path": "baton_extension/content.js",
+        "scope": "PR #83 already guards native messaging pause and reply correlation; the distinct same-chat stale async continuation remained. Original source blob f07370a12528011302458dc23a981d204dc90e73."
+      },
+      "acceptance": [
+        "Compare PR #83 content.js with PR #91 content.js and inspect bridge.test.cjs negative Stop/re-arm cases.",
+        "Explain epoch capture and rechecks after permission/polling awaits, plus stale callback UI-status isolation.",
+        "State PR #91 is a draft stacked on #83; hosted CI success does not establish deployed Greg safety or ChatGPT wake."
       ]
     }
   ]
