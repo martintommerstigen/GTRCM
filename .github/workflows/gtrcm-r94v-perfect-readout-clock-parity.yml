@@ -1,0 +1,24 @@
+name: GTRCM R94V perfect-readout clock-parity alias
+on:
+  push:
+    branches:
+      - research/vanja-r94v-perfect-readout-clock-parity-2026-11-13
+  pull_request:
+    paths:
+      - 'experiments/vanja/r94v/**'
+      - 'research/vanja/r94v/**'
+      - '.github/workflows/gtrcm-r94v-perfect-readout-clock-parity.yml'
+jobs:
+  exact-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Exact R94V perfect-readout tests and unchanged R93V/R92V regressions
+        run: |
+          python -m unittest -v \
+            experiments.vanja.r94v.perfect_readout_parity_alias \
+            experiments.vanja.r93v.readout_clock_parity_alias \
+            experiments.vanja.r92v.two_point_alias_clock_parity
