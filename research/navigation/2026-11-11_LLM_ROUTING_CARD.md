@@ -1,9 +1,14 @@
 # New LLM — 90-second source-routing card
 **12 November 2026 · ⌁ Eik source-return · entrypoint, not permission or proof of a live system.**
 
-## Current checked delta — S61–S63 (13 November 2026)
+## Current checked delta — S64–S65 (13 November 2026)
 
-**359 GTRCM + 91 Baton = 450** observed branch heads (fresh non-atomic REST scan, 13 Nov 03:30 UTC); **74** selected source anchors; [63-case routing fixture](2026-11-11_LLM_ROUTING_QA_FIXTURE.json). **New navigation caution:** the R83V branch currently points to the exact R82V commit, so do not report an R83V result. [Baton PR #91](https://github.com/martintommerstigen/Baton/pull/91) fixes a distinct same-chat Stop/re-arm stale-send race in a draft Brave content script; source CI passed, no Greg installation verified.
+**359 GTRCM + 91 Baton = 450** branch heads in a non-atomic REST scan (13 Nov 03:30 UTC), with R83V head refreshed after a later commit; **76** selected source anchors; [65-case routing fixture](2026-11-11_LLM_ROUTING_QA_FIXTURE.json). R83V initially aliased R82V but gained a distinct commit and draft PR #152 at 03:35 UTC. Do not confuse the historical alias with the current original.
+
+- **S64 — R83V reciprocal witness feedback:** [exact original](https://github.com/martintommerstigen/GTRCM/blob/research/vanja-r83v-reciprocal-witness-feedback-2026-11-13/research/vanja/r83v/2026-11-13_R83V_C297_C305_RECIPROCAL_WITNESS_FEEDBACK.md); [PR #152](https://github.com/martintommerstigen/GTRCM/pull/152) is stacked on R82V. A 32-state model retains a reader-blind, joint-visible contrast under witness-to-source feedback. Selje and R74V have broader backaction priority; no natural law or energy closure.
+- **S65 — Baton same-chat Stop/re-arm race:** [exact patched content script](https://github.com/martintommerstigen/Baton/blob/fix/brave-session-epoch-stale-send-2026-11-13/baton_extension/content.js); [PR #91](https://github.com/martintommerstigen/Baton/pull/91) adds an epoch fence and two negative tests. Hosted CI passed; no installed Greg or live wake verification.
+
+## Prior checked delta — S61–S63 (13 November 2026)
 
 - **S61 — R82V autonomous witness:** [exact original](https://github.com/martintommerstigen/GTRCM/blob/research/vanja-r82v-autonomous-clock-gated-witness-2026-11-13/research/vanja/r82v/2026-11-13_R82V_C288_C296_AUTONOMOUS_CLOCK_GATED_WITNESS.md); PR #151 removes R81V's externally scheduled CNOT in a specified reversible clock-gated CTMC, not the imported terminal time/readout, blank preparation, rate choices or thermodynamics.
 - **S62 — Baton PR #89 first-open SQLite permissions:** [exact original](https://github.com/martintommerstigen/Baton/blob/fix/private-forum-sqlite-open-2026-11-13/baton_private_sqlite_reference.py); fixes the 0644-before-chmod gap and direct link/path checks, but misses nested ancestor aliases and hostile same-UID races.
