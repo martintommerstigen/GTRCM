@@ -1,5 +1,7 @@
 # GTRCM — start here (new LLM, no inherited context)
 
+**Short route: [90-second source card](https://github.com/martintommerstigen/GTRCM/blob/docs/eik-g2-g4-repo-navigation-2026-11-11/research/navigation/2026-11-11_LLM_ROUTING_CARD.md).** This card lives in an open draft documentation branch, not yet on `main`.
+
 **Read this before exploring branches.** This is a stable navigation entrypoint, not a claim that research is finished, an authorization to operate Greg, or evidence that a prior assistant is still running.
 
 ## Choose the question, not the newest branch
