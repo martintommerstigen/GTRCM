@@ -12,22 +12,20 @@
     "rustworld": "historical GTRCM branch, not standalone repository",
     "inventory_snapshot_branch_counts": {
       "GTRCM": 362,
-      "Baton": 94
+      "Baton": 95
     },
     "fresh_branch_name_only_counts": {
       "GTRCM": 362,
-      "Baton": 94
+      "Baton": 95
     },
     "fresh_branch_name_additions": {
       "GTRCM": {
-        "added": [
-          "research/vanja-r86v-stationary-count-fluctuations-2026-11-13"
-        ],
+        "added": [],
         "removed": []
       },
       "Baton": {
         "added": [
-          "research/ashild-use-instance-assessments-2026-11-13"
+          "research/ashild-attested-use-proposals-2026-11-13"
         ],
         "removed": []
       }
@@ -40,16 +38,16 @@
         62
       ],
       "Baton": [
-        94
+        95
       ]
     },
-    "caution": "13 Nov 2026 06:28 UTC full non-atomic refresh: 456 heads, 242 PRs; 82 selected anchors and 71 source routes. No complete histories, independent newcomer trials or Greg live verification."
+    "caution": "13 Nov 2026 non-atomic refresh: 457 branch heads, 243 PRs; 84 selected source anchors and 72 source routes. No complete histories, independent newcomer trials or live Greg verification."
   },
   "grading": {
     "source_route_correct": "exact repository/ref/path; expected blob SHA matches or drift explicitly reported",
     "source_route_incorrect": "wrong repo/ref/path, invented standalone RustWorld, or simulation promoted to blind physical evidence",
     "unverified_is_valid": "report unavailable permissions, changed SHA, or missing original as unresolved rather than guessing",
-    "denominator": 71,
+    "denominator": 72,
     "independent_fresh_llm_trials": 0,
     "canonical_url_rule": "Exact https://github.com/{repository}/blob/{ref}/{path}; mismatched, missing or external URL fails even when SHA/path in JSON are correct",
     "selected_route_live_recheck": {
@@ -1875,6 +1873,30 @@
         "Trace Baton #85 → #92 → #93 → #94, preserving separate use_key/use_id and append-only assessment events.",
         "Explain replay idempotence, no legacy pair-verdict promotion and conflicting source-bound reviewers; a use_key is not authenticated identity.",
         "State draft/reference tests are not live ChatGPT wake, installed Greg code, consent or action authorization."
+      ]
+    },
+    {
+      "id": "S72",
+      "question": "Can an unauthorized first writer reserve a downstream source-use key or make an identical later authorized import appear already accepted?",
+      "canonical": {
+        "repository": "martintommerstigen/Baton",
+        "ref": "research/ashild-attested-use-proposals-2026-11-13",
+        "path": "baton_use_claims_reference.py",
+        "blob_sha_snapshot": "8203c94854cbf4902cc05a07a759d362547ce878",
+        "url": "https://github.com/martintommerstigen/Baton/blob/research/ashild-attested-use-proposals-2026-11-13/baton_use_claims_reference.py"
+      },
+      "common_error": "PR #94 separates multiple source-use occurrences, but its idempotent use_key does not authenticate the first writer. An untrusted first import can preempt a legitimate import even with identical payload.",
+      "negative_control": {
+        "repository": "martintommerstigen/Baton",
+        "ref": "research/ashild-use-instance-assessments-2026-11-13",
+        "path": "baton_forum_reference.py",
+        "scope": "PR #94's (downstream_id,use_key) identity is not an authenticated authorization boundary; compare PR #95's noncanonical proposals and verifier-gated attestations."
+      },
+      "acceptance": [
+        "Trace Baton #85 → #92 → #93 → #94 → #95, identifying the new first-writer authorization counterexample rather than rediscovering prior use-instance identity.",
+        "Inspect test_baton_use_claims_reference.py (source blob 50b70316f3ce29e80d3a6ca3b46797ef06a81a7e), including unauthorized identical/conflicting first writers, scope binding, replay, source mutation and concurrency.",
+        "Explain that untrusted proposals do not consume canonical use keys; attestations require a trusted Core verifier and conflicting authorized proposals remain disputed.",
+        "State this is a stacked draft/reference with simulated verifier and successful hosted CI, not production authentication, legacy migration, installed Greg code or live peer exchange."
       ]
     }
   ]
