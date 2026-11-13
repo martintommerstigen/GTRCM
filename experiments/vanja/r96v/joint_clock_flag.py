@@ -301,7 +301,9 @@ class ExactBlindRootReadoutTests(unittest.TestCase):
             self.assertEqual(sum(b.values()),1)
             self.assertEqual(b[(1,1)]-a[(1,1)],(1-2*ez)*(1-2*ef)*self.d)
             if ez==F(1,2) or ef==F(1,2):
-                self.assertEqual(b[(1,1)]-a[(1,1)],0)
+                # With equal single-bit marginals, maximal noise in
+                # either bit erases the entire observed joint contrast.
+                self.assertEqual(a,b)
             else:self.assertNotEqual(b[(1,1)]-a[(1,1)],0)
 
     def test_one_bit_xor_is_optimal_for_single_shot_tv(self):
