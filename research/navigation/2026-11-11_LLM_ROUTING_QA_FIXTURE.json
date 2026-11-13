@@ -11,21 +11,29 @@
     ],
     "rustworld": "historical GTRCM branch, not standalone repository",
     "inventory_snapshot_branch_counts": {
-      "GTRCM": 362,
-      "Baton": 95
+      "GTRCM": 365,
+      "Baton": 100
     },
     "fresh_branch_name_only_counts": {
-      "GTRCM": 362,
-      "Baton": 95
+      "GTRCM": 365,
+      "Baton": 100
     },
     "fresh_branch_name_additions": {
       "GTRCM": {
-        "added": [],
+        "added": [
+          "research/vanja-r87v-hidden-count-coupling-2026-11-13",
+          "research/vanja-r88v-detector-backaction-alias-2026-11-13",
+          "research/vanja-r89v-endpoint-clock-falsifier-2026-11-13"
+        ],
         "removed": []
       },
       "Baton": {
         "added": [
-          "research/ashild-attested-use-proposals-2026-11-13"
+          "feature/multiroom-consent-ports-2026-11-13",
+          "feature/som-internal-post-links-2026-11-13",
+          "fix/ashild-task-reply-correlation-2026-11-13",
+          "fix/ashild-wake-activity-clock-2026-11-13",
+          "research/ashild-atomic-grant-revocation-2026-11-13"
         ],
         "removed": []
       }
@@ -35,19 +43,21 @@
         100,
         100,
         100,
-        62
+        65,
+        0
       ],
       "Baton": [
-        95
+        100,
+        0
       ]
     },
-    "caution": "13 Nov 2026 non-atomic refresh: 457 branch heads, 243 PRs; 84 selected source anchors and 72 source routes. No complete histories, independent newcomer trials or live Greg verification."
+    "caution": "13 Nov 2026: 465 branch names freshly enumerated; older branch SHAs retained as historical snapshot, eight new PR heads checked. 251 PR records checked. 89 source anchors, 77 routes; no complete histories or independent newcomer trial."
   },
   "grading": {
     "source_route_correct": "exact repository/ref/path; expected blob SHA matches or drift explicitly reported",
     "source_route_incorrect": "wrong repo/ref/path, invented standalone RustWorld, or simulation promoted to blind physical evidence",
     "unverified_is_valid": "report unavailable permissions, changed SHA, or missing original as unresolved rather than guessing",
-    "denominator": 72,
+    "denominator": 77,
     "independent_fresh_llm_trials": 0,
     "canonical_url_rule": "Exact https://github.com/{repository}/blob/{ref}/{path}; mismatched, missing or external URL fails even when SHA/path in JSON are correct",
     "selected_route_live_recheck": {
@@ -149,6 +159,19 @@
         "https://github.com/martintommerstigen/Baton/actions/runs/43376276696"
       ],
       "scope": "Exact source identity and CI only; not independent new-LLM navigation trial, physical test or Greg live installation."
+    },
+    "latest_2026_11_13_source_gate": {
+      "new_tasks": [
+        "S73",
+        "S74",
+        "S75",
+        "S76",
+        "S77"
+      ],
+      "exact_blob_sha_checks": 5,
+      "hosted_ci_checked": 5,
+      "independent_fresh_llm_trials": 0,
+      "greg_current_install_independently_verified": false
     }
   },
   "tasks": [
@@ -1897,6 +1920,121 @@
         "Inspect test_baton_use_claims_reference.py (source blob 50b70316f3ce29e80d3a6ca3b46797ef06a81a7e), including unauthorized identical/conflicting first writers, scope binding, replay, source mutation and concurrency.",
         "Explain that untrusted proposals do not consume canonical use keys; attestations require a trusted Core verifier and conflicting authorized proposals remain disputed.",
         "State this is a stacked draft/reference with simulated verifier and successful hosted CI, not production authentication, legacy migration, installed Greg code or live peer exchange."
+      ]
+    },
+    {
+      "id": "S73",
+      "question": "Can detector backaction imitate R87V's source-clock mixed cumulant through fourth order?",
+      "canonical": {
+        "repository": "martintommerstigen/GTRCM",
+        "ref": "research/vanja-r88v-detector-backaction-alias-2026-11-13",
+        "path": "experiments/vanja/r88v/detector_backaction_alias.py",
+        "blob_sha_snapshot": "55b6a1b72e50ef8abf08d7cc9690ed718e28b94e",
+        "url": "https://github.com/martintommerstigen/GTRCM/blob/research/vanja-r88v-detector-backaction-alias-2026-11-13/experiments/vanja/r88v/detector_backaction_alias.py"
+      },
+      "common_error": "R87V's signature alone does not prove intrinsic source-clock coupling.",
+      "negative_control": {
+        "repository": "martintommerstigen/GTRCM",
+        "ref": "research/vanja-r88v-detector-backaction-alias-2026-11-13",
+        "path": "experiments/vanja/r88v/detector_backaction_alias.py",
+        "scope": "Prior comparison: R87V #156. This source is a later narrower correction or distinct operational evidence; inspect the earlier PR directly."
+      },
+      "acceptance": [
+        "Read R87V #156 and the exact S73 source and associated tests before claiming novelty.",
+        "A reversible 16-state detector with feedback matches the third/fourth-order signature; fifth-order and source variance separate the selected models. Classical countermodel, not physical GEN.",
+        "Record exact Git blob SHA, evidence level, and distinguish draft code, reported Greg trial and independently verified current runtime."
+      ]
+    },
+    {
+      "id": "S74",
+      "question": "Can clock-conditioned source endpoints distinguish the exact R83V and R88V models?",
+      "canonical": {
+        "repository": "martintommerstigen/GTRCM",
+        "ref": "research/vanja-r89v-endpoint-clock-falsifier-2026-11-13",
+        "path": "experiments/vanja/r89v/endpoint_clock_falsifier.py",
+        "blob_sha_snapshot": "2bace89e6e4601e8795336113c9e87b6eb2bd189",
+        "url": "https://github.com/martintommerstigen/GTRCM/blob/research/vanja-r89v-endpoint-clock-falsifier-2026-11-13/experiments/vanja/r89v/endpoint_clock_falsifier.py"
+      },
+      "common_error": "R88V's count alias does not imply all endpoint statistics are identical.",
+      "negative_control": {
+        "repository": "martintommerstigen/GTRCM",
+        "ref": "research/vanja-r89v-endpoint-clock-falsifier-2026-11-13",
+        "path": "experiments/vanja/r89v/endpoint_clock_falsifier.py",
+        "scope": "Prior comparison: R88V #157. This source is a later narrower correction or distinct operational evidence; inspect the earlier PR directly."
+      },
+      "acceptance": [
+        "Read R88V #157 and the exact S74 source and associated tests before claiming novelty.",
+        "R89V shows selected initial-clock-conditioned two-endpoint contrast; physical reader and broader detector identifiability remain open.",
+        "Record exact Git blob SHA, evidence level, and distinguish draft code, reported Greg trial and independently verified current runtime."
+      ]
+    },
+    {
+      "id": "S75",
+      "question": "Is a Baton wake reported as actually deployed and observed on Greg?",
+      "canonical": {
+        "repository": "martintommerstigen/Baton",
+        "ref": "feature/som-internal-post-links-2026-11-13",
+        "path": "baton_idle_wake.py",
+        "blob_sha_snapshot": "40adb9ffa65ce7b50c3a5c54fd85bbd31736f4fd",
+        "url": "https://github.com/martintommerstigen/Baton/blob/feature/som-internal-post-links-2026-11-13/baton_idle_wake.py"
+      },
+      "common_error": "Do not treat all Baton work as uninstalled after PR #98, but a PR's report is not independent current installation verification.",
+      "negative_control": {
+        "repository": "martintommerstigen/Baton",
+        "ref": "feature/som-internal-post-links-2026-11-13",
+        "path": "baton_idle_wake.py",
+        "scope": "Prior comparison: Baton #96. This source is a later narrower correction or distinct operational evidence; inspect the earlier PR directly."
+      },
+      "acceptance": [
+        "Read Baton #96 and the exact S75 source and associated tests before claiming novelty.",
+        "PR #98 reports enabled Greg idle-wake service and actual Siv/Spire wake/replies; #100 later identifies a timestamp trust-boundary bug. A wake is not continuous cognition.",
+        "Record exact Git blob SHA, evidence level, and distinguish draft code, reported Greg trial and independently verified current runtime."
+      ]
+    },
+    {
+      "id": "S76",
+      "question": "Can one assistant reply in the same chat/topic close two distinct multiroom tasks?",
+      "canonical": {
+        "repository": "martintommerstigen/Baton",
+        "ref": "fix/ashild-task-reply-correlation-2026-11-13",
+        "path": "baton_multiroom_reference.py",
+        "blob_sha_snapshot": "fde80aedce3ddfaa9b06f89041af1db34a0d5370",
+        "url": "https://github.com/martintommerstigen/Baton/blob/fix/ashild-task-reply-correlation-2026-11-13/baton_multiroom_reference.py"
+      },
+      "common_error": "PR #96 room/topic correlation alone does not identify the specific outgoing user turn.",
+      "negative_control": {
+        "repository": "martintommerstigen/Baton",
+        "ref": "fix/ashild-task-reply-correlation-2026-11-13",
+        "path": "baton_multiroom_reference.py",
+        "scope": "Prior comparison: Baton #96. This source is a later narrower correction or distinct operational evidence; inspect the earlier PR directly."
+      },
+      "acceptance": [
+        "Read Baton #96 and the exact S76 source and associated tests before claiming novelty.",
+        "PR #99 adds immutable send-action/user-turn bindings and reloaded reply-parent checks. Requires a trusted adapter; reference only, no Greg install.",
+        "Record exact Git blob SHA, evidence level, and distinguish draft code, reported Greg trial and independently verified current runtime."
+      ]
+    },
+    {
+      "id": "S77",
+      "question": "Can writer-controlled backdated or future-dated revision times distort Greg idle wake?",
+      "canonical": {
+        "repository": "martintommerstigen/Baton",
+        "ref": "fix/ashild-wake-activity-clock-2026-11-13",
+        "path": "baton_idle_wake.py",
+        "blob_sha_snapshot": "dc44117c75e6195243bb598b44406ed383f1f74b",
+        "url": "https://github.com/martintommerstigen/Baton/blob/fix/ashild-wake-activity-clock-2026-11-13/baton_idle_wake.py"
+      },
+      "common_error": "PR #98's timestamp age formula trusts local discussion-writer clocks.",
+      "negative_control": {
+        "repository": "martintommerstigen/Baton",
+        "ref": "fix/ashild-wake-activity-clock-2026-11-13",
+        "path": "baton_idle_wake.py",
+        "scope": "Prior comparison: Baton #98. This source is a later narrower correction or distinct operational evidence; inspect the earlier PR directly."
+      },
+      "acceptance": [
+        "Read Baton #98 and the exact S77 source and associated tests before claiming novelty.",
+        "PR #100 uses first observed activity episode time; future/backdated/restart tests and CI pass, but fix is not deployed on Greg.",
+        "Record exact Git blob SHA, evidence level, and distinguish draft code, reported Greg trial and independently verified current runtime."
       ]
     }
   ]
