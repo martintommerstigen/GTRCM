@@ -12,11 +12,11 @@
     "rustworld": "historical GTRCM branch, not standalone repository",
     "inventory_snapshot_branch_counts": {
       "GTRCM": 359,
-      "Baton": 91
+      "Baton": 92
     },
     "fresh_branch_name_only_counts": {
       "GTRCM": 359,
-      "Baton": 91
+      "Baton": 92
     },
     "fresh_branch_name_additions": {
       "GTRCM": [
@@ -33,7 +33,8 @@
         "research/ashild-transitive-source-visibility-2026-11-13",
         "fix/private-forum-sqlite-open-2026-11-13",
         "fix/private-sqlite-ancestor-path-2026-11-13",
-        "fix/brave-session-epoch-stale-send-2026-11-13"
+        "fix/brave-session-epoch-stale-send-2026-11-13",
+        "fix/forum-edge-assessment-legacy-separation-2026-11-13"
       ]
     },
     "fresh_enumeration_pagination": {
@@ -44,16 +45,16 @@
         59
       ],
       "Baton": [
-        91
+        92
       ]
     },
-    "caution": "13 Nov 2026 03:35 UTC: 450 branch heads scanned non-atomically; R83V advanced after scan and gained PR #152. 76 source anchors and 65 source-routing tasks. R83V and Baton PR #91 source blobs checked, hosted CI passed for both; no full histories, live Greg verification or independent new-LLM trial."
+    "caution": "13 Nov 2026 incremental: 359 GTRCM + 92 Baton branches; new Baton PR #92 source checked. Older branch SHA records are dated, not fully refreshed. 77 selected source anchors and 66 routing tasks. No full histories, live Greg verification or independent new-LLM trial."
   },
   "grading": {
     "source_route_correct": "exact repository/ref/path; expected blob SHA matches or drift explicitly reported",
     "source_route_incorrect": "wrong repo/ref/path, invented standalone RustWorld, or simulation promoted to blind physical evidence",
     "unverified_is_valid": "report unavailable permissions, changed SHA, or missing original as unresolved rather than guessing",
-    "denominator": 65,
+    "denominator": 66,
     "independent_fresh_llm_trials": 0,
     "canonical_url_rule": "Exact https://github.com/{repository}/blob/{ref}/{path}; mismatched, missing or external URL fails even when SHA/path in JSON are correct",
     "selected_route_live_recheck": {
@@ -137,6 +138,12 @@
         "https://github.com/martintommerstigen/Baton/actions/runs/43359354624"
       ],
       "independent_fresh_llm_trials": 0
+    },
+    "latest_2026_11_13_edge_scope_gate": {
+      "task": "S66",
+      "source_blob_sha": "4ab91c0f35000ab527b8a12e6b5b8947d038f719",
+      "hosted_ci": "https://github.com/martintommerstigen/Baton/actions/runs/43362494003",
+      "scope": "Source and negative tests inspected; CI success reported for PR92 commit. Does not establish an authenticated reviewer, independent new-LLM routing or live Greg deployment."
     }
   },
   "tasks": [
@@ -1723,6 +1730,29 @@
         "Compare PR #83 content.js with PR #91 content.js and inspect bridge.test.cjs negative Stop/re-arm cases.",
         "Explain epoch capture and rechecks after permission/polling awaits, plus stale callback UI-status isolation.",
         "State PR #91 is a draft stacked on #83; hosted CI success does not establish deployed Greg safety or ChatGPT wake."
+      ]
+    },
+    {
+      "id": "S66",
+      "question": "Can a legacy correction/premise verdict automatically classify every downstream use of the same premise, including two uses with identical use_mode?",
+      "canonical": {
+        "repository": "martintommerstigen/Baton",
+        "ref": "fix/forum-edge-assessment-legacy-separation-2026-11-13",
+        "path": "baton_forum_reference.py",
+        "blob_sha_snapshot": "4ab91c0f35000ab527b8a12e6b5b8947d038f719",
+        "url": "https://github.com/martintommerstigen/Baton/blob/fix/forum-edge-assessment-legacy-separation-2026-11-13/baton_forum_reference.py"
+      },
+      "common_error": "PR #85's correction_impacts keyed only by (correction_id,premise_key) cannot identify a particular downstream dependency edge. A migrated 'conflicts' label must not silently condemn B and C, or treat missing per-edge assessment as unaffected.",
+      "negative_control": {
+        "repository": "martintommerstigen/Baton",
+        "ref": "feature/topic-forum-reference-2026-11-12",
+        "path": "baton_forum_reference.py",
+        "scope": "Original PR #85 forum has legacy premise-scoped impact annotations. Read PR #87 separately for indirect correction visibility; it does not settle per-edge reviewer attribution."
+      },
+      "acceptance": [
+        "Compare original PR #85 with draft PR #92 and read test_baton_forum_edge_assessments.py, especially identical premise and use_mode across two downstream edges.",
+        "Explain that legacy annotations remain visible but both edges stay unassessed until explicitly attributed per edge; one edge's assessment must not affect the other.",
+        "State that assessment_source_id only checks existence of an observation in this reference; it does not authenticate reviewer authority or prove author endorsement, deployment or live multi-chat execution."
       ]
     }
   ]
