@@ -1,0 +1,32 @@
+name: GTRCM R82V autonomous clock-gated witness
+
+on:
+  push:
+    branches:
+      - research/vanja-r82v-autonomous-clock-gated-witness-2026-11-13
+  pull_request:
+    paths:
+      - 'experiments/vanja/r82v/**'
+      - 'research/vanja/r82v/**'
+      - '.github/workflows/gtrcm-r82v-autonomous-clock-witness.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  autonomous-witness:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Compile exact certificate
+        run: python3 -m py_compile experiments/vanja/r82v/autonomous_clock_witness.py
+      - name: R82V exact and negative tests
+        run: python3 -m unittest -v experiments.vanja.r82v.autonomous_clock_witness
+      - name: R81V paired witness regression
+        run: python3 -m unittest -v experiments.vanja.r81v.two_time_witness
+      - name: R80V preparation-alias regression
+        run: python3 -m unittest -v experiments.vanja.r80v.unlabelled_preparation_alias
