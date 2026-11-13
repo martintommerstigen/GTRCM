@@ -70,7 +70,7 @@ Suppose both bits are read with independent, label-independent symmetric error p
 
 ΔE[Z'F'] = eZ(1-2eF)ΔE[F] + eF(1-2eZ)ΔE[Z] + (1-2eZ)(1-2eF)ΔE[ZF].
 
-At R95V's marginal blind point ΔE[F]=ΔE[Z]=0, so the joint contrast survives multiplied by (1-2eZ)(1-2eF) provided neither reader is maximally noisy. This is a **conditional** robustness statement. State-dependent correlated errors, inaccessible joint records, unknown label-dependent noise, or finite sampling can defeat practical inference. No finite number of samples gives certainty.
+At R95V's marginal blind point ΔE[F]=ΔE[Z]=0, so the joint contrast survives multiplied by (1-2eZ)(1-2eF) provided neither reader is maximally noisy. This is a **conditional** robustness statement. State-dependent correlated errors, inaccessible joint records, unknown label-dependent noise, or finite sampling can defeat practical inference. No finite number of samples gives certainty. For the simple rational witness at its blind root, J0≈0.11402421 and J1≈0.10960008. With independent identically prepared runs, ideal readout, and a normal-approximation two-sample difference test, a nominal 5-sigma signal requires about 254,000 stopped trials **per initial label**: n≈25[J0(1-J0)+J1(1-J1)]/(J0-J1)^2. This is an approximate sampling budget, not a guaranteed discovery threshold; calibration uncertainty, sequential stopping, and multiple tests increase the burden.
 
 ## C430 — verification
 
