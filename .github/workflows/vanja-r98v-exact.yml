@@ -1,0 +1,23 @@
+name: Vanja R98V exact correlated-retention checks
+on:
+  pull_request:
+    paths:
+      - 'experiments/vanja/r98v/**'
+      - 'research/vanja/r98v/**'
+      - '.github/workflows/vanja-r98v-exact.yml'
+  workflow_dispatch:
+
+jobs:
+  exact-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: R98V exact two-step sign certificates and unchanged R97V-R96V regressions
+        run: |
+          python -m unittest -v \
+            experiments.vanja.r98v.correlated_retention \
+            experiments.vanja.r97v.multitrial_parity_information \
+            experiments.vanja.r96v.joint_clock_flag
