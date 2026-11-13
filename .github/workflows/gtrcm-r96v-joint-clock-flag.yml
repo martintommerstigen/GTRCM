@@ -1,0 +1,26 @@
+name: GTRCM R96V joint clock-flag witness
+on:
+  push:
+    branches:
+      - research/vanja-r96v-joint-clock-flag-2026-11-13
+  pull_request:
+    paths:
+      - 'experiments/vanja/r96v/**'
+      - 'research/vanja/r96v/**'
+      - '.github/workflows/gtrcm-r96v-joint-clock-flag.yml'
+jobs:
+  exact-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Exact R96V tests and unchanged R95V-R92V regressions
+        run: |
+          python -m unittest -v \
+            experiments.vanja.r96v.joint_clock_flag \
+            experiments.vanja.r95v.leaky_clock_latch \
+            experiments.vanja.r94v.perfect_readout_parity_alias \
+            experiments.vanja.r93v.readout_clock_parity_alias \
+            experiments.vanja.r92v.two_point_alias_clock_parity
