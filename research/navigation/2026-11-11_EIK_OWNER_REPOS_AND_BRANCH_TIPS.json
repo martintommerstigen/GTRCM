@@ -1,7 +1,7 @@
 {
   "schema": "gtrcm-navigation-branch-tip-inventory/v1",
   "snapshot_date_utc": "2026-11-13",
-  "snapshot_kind": "13 Nov 2026 full paginated branch-tip refresh: 362 GTRCM + 95 Baton = 457 non-atomic heads; Baton PR #95 source and tests checked; no full histories.",
+  "snapshot_kind": "13 Nov 2026: fresh 465 branch names; 8 new PR head SHAs; older 457 SHA-bearing branch entries retained as historical, NOT freshly re-enumerated.",
   "author_process": "Eik-source-return (independent run; not the historical Eik chat identity)",
   "scope": "GitHub connector owner-affiliated repositories; no claim of all account repositories outside connector",
   "cautions": [
@@ -32,25 +32,25 @@
     "2026-11-13 03:30 UTC: all 450 branch heads fetched (non-atomic). R83V branch currently shares exact commit with R82V; it is not evidence of new R83V research. Baton PR #91 is a draft on PR #83, with source CI but no installed Greg verification. This inventory is not complete history or independent LLM evaluation. Documentation branch SHA will move after write.",
     "CORRECTION 2026-11-13 03:35 UTC: R83V was only a same-SHA placeholder at 03:30 but advanced to 7c07cd74e0ecc2e1b532d23223ac37da20c55824 and gained draft PR #152. Do not treat the earlier alias observation as current; read exact R83V source and Selje/R74/R82 prior art.",
     "13 Nov 2026 S66: Baton PR #92 adds edge-scoped reviewer assessments; legacy correction/premise rows remain visible but cannot automatically classify two downstream uses. The branch source SHA is checked; older branch tips are not all re-fetched.",
-    "13 Nov 2026 S67-S69: R84 equilibrium one-time alias differs from lag access; R85 path activity assumes marked trajectory and counters; Baton PR #93 preserves contradictory source-bound edge assessments without authenticating reviewers."
+    "13 Nov 2026 S67-S69: R84 equilibrium one-time alias differs from lag access; R85 path activity assumes marked trajectory and counters; Baton PR #93 preserves contradictory source-bound edge assessments without authenticating reviewers.",
+    "10:40 Oslo 13 Nov: branch-name refresh is NOT a full branch-tip SHA refresh. New 8 PR head SHAs are verified; older 457 values are dated. PR #98 reports a Greg pilot, #100 fix is not deployed."
   ],
   "repositories": [
     {
       "full_name": "martintommerstigen/GTRCM",
       "visibility": "private",
       "default_branch": "main",
-      "branch_count": 362,
+      "branch_count": 365,
       "api_page_sizes": [
         100,
         100,
         100,
-        62
+        65,
+        0
       ],
       "duplicate_names": 0,
       "all_sha_shapes_valid": true,
       "branch_families_by_name": {
-        "GTRCM": 1,
-        "RustWorld": 1,
         "alda": 1,
         "analysis": 1,
         "architecture": 1,
@@ -60,6 +60,7 @@
         "docs": 3,
         "eldrid": 1,
         "experiments": 18,
+        "GTRCM": 1,
         "hedda": 1,
         "iben": 1,
         "inger-lise": 1,
@@ -70,9 +71,10 @@
         "notes": 1,
         "reading": 1,
         "reconstruction-2026-10-06": 1,
-        "research": 230,
+        "research": 233,
         "reviews": 1,
         "ronja": 1,
+        "RustWorld": 1,
         "selje": 4,
         "sigrid": 1,
         "soelve": 1,
@@ -92,24 +94,6 @@
         "yrsa": 1
       },
       "branches": [
-        {
-          "name": "GTRCM",
-          "head_sha": "f8b32322024b14f9485b6fe688031a5c3bbc73f4",
-          "family_hint": "GTRCM",
-          "date_in_name_hint": null,
-          "commit_date_utc": null,
-          "full_history_read": false,
-          "url": "https://github.com/martintommerstigen/GTRCM/tree/GTRCM"
-        },
-        {
-          "name": "RustWorld",
-          "head_sha": "94bed1f667179c6b9501a10ab34d2cca883f8760",
-          "family_hint": "RustWorld",
-          "date_in_name_hint": null,
-          "commit_date_utc": null,
-          "full_history_read": false,
-          "url": "https://github.com/martintommerstigen/GTRCM/tree/RustWorld"
-        },
         {
           "name": "alda/kildekorrigerbarhet-2026-10-30",
           "head_sha": "820c5500d87d7112310993aaf3a87217426baa81",
@@ -138,6 +122,15 @@
           "url": "https://github.com/martintommerstigen/GTRCM/tree/architecture/rustworld-zero-2026-11-02"
         },
         {
+          "name": "archive/525-mac-2026-10-07",
+          "head_sha": "32ad892c650235e55a0f0edcea0afe10e6e14ebf",
+          "family_hint": "archive",
+          "date_in_name_hint": "2026-10-07",
+          "commit_date_utc": null,
+          "full_history_read": false,
+          "url": "https://github.com/martintommerstigen/GTRCM/tree/archive/525-mac-2026-10-07"
+        },
+        {
           "name": "archive/rolf-source-excerpts-2026-10-25",
           "head_sha": "8a889a8ae1edade94b5668561b53750a4a2cea3a",
           "family_hint": "archive",
@@ -147,13 +140,13 @@
           "url": "https://github.com/martintommerstigen/GTRCM/tree/archive/rolf-source-excerpts-2026-10-25"
         },
         {
-          "name": "archive/525-mac-2026-10-07",
-          "head_sha": "32ad892c650235e55a0f0edcea0afe10e6e14ebf",
-          "family_hint": "archive",
-          "date_in_name_hint": "2026-10-07",
+          "name": "audit/2026-11-03-independent-neo-k9",
+          "head_sha": "fe0d4d56e7e305cc996780c51f708c1cecfc0507",
+          "family_hint": "audit",
+          "date_in_name_hint": "2026-11-03",
           "commit_date_utc": null,
           "full_history_read": false,
-          "url": "https://github.com/martintommerstigen/GTRCM/tree/archive/525-mac-2026-10-07"
+          "url": "https://github.com/martintommerstigen/GTRCM/tree/audit/2026-11-03-independent-neo-k9"
         },
         {
           "name": "audit/barnehage-coupling-2026-10-30",
@@ -190,15 +183,6 @@
           "commit_date_utc": null,
           "full_history_read": false,
           "url": "https://github.com/martintommerstigen/GTRCM/tree/audit/test-coverage-index-2026-11-10"
-        },
-        {
-          "name": "audit/2026-11-03-independent-neo-k9",
-          "head_sha": "fe0d4d56e7e305cc996780c51f708c1cecfc0507",
-          "family_hint": "audit",
-          "date_in_name_hint": "2026-11-03",
-          "commit_date_utc": null,
-          "full_history_read": false,
-          "url": "https://github.com/martintommerstigen/GTRCM/tree/audit/2026-11-03-independent-neo-k9"
         },
         {
           "name": "bodil/boundaries-differences-2026-10-10",
@@ -273,22 +257,13 @@
           "url": "https://github.com/martintommerstigen/GTRCM/tree/eldrid/gpu-individuated-subwholes-2026-10-29"
         },
         {
-          "name": "experiments/andreas-g8-inquiry-geometry-2026-11-03",
-          "head_sha": "3194a41d2d939b4b919a7883b2b508a95ad17973",
+          "name": "experiments/2026-10-11-consciousness-evidence-audit",
+          "head_sha": "2433661c7db2a188af5c3f959d5f4b5bb824be1d",
           "family_hint": "experiments",
-          "date_in_name_hint": "2026-11-03",
+          "date_in_name_hint": "2026-10-11",
           "commit_date_utc": null,
           "full_history_read": false,
-          "url": "https://github.com/martintommerstigen/GTRCM/tree/experiments/andreas-g8-inquiry-geometry-2026-11-03"
-        },
-        {
-          "name": "experiments/andreas-g9-model-class-inquiry-2026-11-03",
-          "head_sha": "cd67de460c60450b64a33ae4b7d0c35ca8902308",
-          "family_hint": "experiments",
-          "date_in_name_hint": "2026-11-03",
-          "commit_date_utc": null,
-          "full_history_read": false,
-          "url": "https://github.com/martintommerstigen/GTRCM/tree/experiments/andreas-g9-model-class-inquiry-2026-11-03"
+          "url": "https://github.com/martintommerstigen/GTRCM/tree/experiments/2026-10-11-consciousness-evidence-audit"
         },
         {
           "name": "experiments/andreas-g10-contradiction-individuation-2026-11-03",
@@ -334,6 +309,24 @@
           "commit_date_utc": null,
           "full_history_read": false,
           "url": "https://github.com/martintommerstigen/GTRCM/tree/experiments/andreas-g15-capability-directed-inquiry-2026-11-03"
+        },
+        {
+          "name": "experiments/andreas-g8-inquiry-geometry-2026-11-03",
+          "head_sha": "3194a41d2d939b4b919a7883b2b508a95ad17973",
+          "family_hint": "experiments",
+          "date_in_name_hint": "2026-11-03",
+          "commit_date_utc": null,
+          "full_history_read": false,
+          "url": "https://github.com/martintommerstigen/GTRCM/tree/experiments/andreas-g8-inquiry-geometry-2026-11-03"
+        },
+        {
+          "name": "experiments/andreas-g9-model-class-inquiry-2026-11-03",
+          "head_sha": "cd67de460c60450b64a33ae4b7d0c35ca8902308",
+          "family_hint": "experiments",
+          "date_in_name_hint": "2026-11-03",
+          "commit_date_utc": null,
+          "full_history_read": false,
+          "url": "https://github.com/martintommerstigen/GTRCM/tree/experiments/andreas-g9-model-class-inquiry-2026-11-03"
         },
         {
           "name": "experiments/falkor-r67-correction-core-2026-11-02",
@@ -426,13 +419,13 @@
           "url": "https://github.com/martintommerstigen/GTRCM/tree/experiments/neo_operational_boundary_os_2026-11-02"
         },
         {
-          "name": "experiments/2026-10-11-consciousness-evidence-audit",
-          "head_sha": "2433661c7db2a188af5c3f959d5f4b5bb824be1d",
-          "family_hint": "experiments",
-          "date_in_name_hint": "2026-10-11",
+          "name": "GTRCM",
+          "head_sha": "f8b32322024b14f9485b6fe688031a5c3bbc73f4",
+          "family_hint": "GTRCM",
+          "date_in_name_hint": null,
           "commit_date_utc": null,
           "full_history_read": false,
-          "url": "https://github.com/martintommerstigen/GTRCM/tree/experiments/2026-10-11-consciousness-evidence-audit"
+          "url": "https://github.com/martintommerstigen/GTRCM/tree/GTRCM"
         },
         {
           "name": "hedda/full-fysisk-utledningsrevisjon-2026-10-25",
@@ -885,6 +878,15 @@
           "url": "https://github.com/martintommerstigen/GTRCM/tree/reconstruction-2026-10-06"
         },
         {
+          "name": "research/2026-10-21-clock-drift-gap",
+          "head_sha": "684c7ccc573301aa63d624c697bfc5a60ba5d822",
+          "family_hint": "research",
+          "date_in_name_hint": "2026-10-21",
+          "commit_date_utc": null,
+          "full_history_read": false,
+          "url": "https://github.com/martintommerstigen/GTRCM/tree/research/2026-10-21-clock-drift-gap"
+        },
+        {
           "name": "research/andreas-ab5-difference-changes-difference-2026-11-04",
           "head_sha": "1a8cdb576d981caff2cfd2e39ad09b6ac2eb7e2a",
           "family_hint": "research",
@@ -1119,33 +1121,6 @@
           "url": "https://github.com/martintommerstigen/GTRCM/tree/research/egil-r1-antibygge-consequence-2026-11-04"
         },
         {
-          "name": "research/egil-r2-unbounded-probe-depth-2026-11-04",
-          "head_sha": "808d78cebe42cd8a1efa5545a5da5f69e3b65692",
-          "family_hint": "research",
-          "date_in_name_hint": "2026-11-04",
-          "commit_date_utc": null,
-          "full_history_read": false,
-          "url": "https://github.com/martintommerstigen/GTRCM/tree/research/egil-r2-unbounded-probe-depth-2026-11-04"
-        },
-        {
-          "name": "research/egil-r5-observability-geometry-2026-11-04",
-          "head_sha": "b8fc33b6b77a5c48fc5ac0518443e46594a151ac",
-          "family_hint": "research",
-          "date_in_name_hint": "2026-11-04",
-          "commit_date_utc": null,
-          "full_history_read": false,
-          "url": "https://github.com/martintommerstigen/GTRCM/tree/research/egil-r5-observability-geometry-2026-11-04"
-        },
-        {
-          "name": "research/egil-r7-actualization-and-born-2026-11-04",
-          "head_sha": "043df5771ada6b6d9ce1851ab10ade40f0d8a26f",
-          "family_hint": "research",
-          "date_in_name_hint": "2026-11-04",
-          "commit_date_utc": null,
-          "full_history_read": false,
-          "url": "https://github.com/martintommerstigen/GTRCM/tree/research/egil-r7-actualization-and-born-2026-11-04"
-        },
-        {
           "name": "research/egil-r14-empirisk-selvgrense-2026-11-04",
           "head_sha": "1e196f8c3c30f3e219287c9eb5c563670a1dc377",
           "family_hint": "research",
@@ -1171,6 +1146,15 @@
           "commit_date_utc": null,
           "full_history_read": false,
           "url": "https://github.com/martintommerstigen/GTRCM/tree/research/egil-r16-complete-phase-density-framework-2026-11-04"
+        },
+        {
+          "name": "research/egil-r2-unbounded-probe-depth-2026-11-04",
+          "head_sha": "808d78cebe42cd8a1efa5545a5da5f69e3b65692",
+          "family_hint": "research",
+          "date_in_name_hint": "2026-11-04",
+          "commit_date_utc": null,
+          "full_history_read": false,
+          "url": "https://github.com/martintommerstigen/GTRCM/tree/research/egil-r2-unbounded-probe-depth-2026-11-04"
         },
         {
           "name": "research/egil-r21-phase-law-selector-2026-11-04",
@@ -1234,6 +1218,15 @@
           "commit_date_utc": null,
           "full_history_read": false,
           "url": "https://github.com/martintommerstigen/GTRCM/tree/research/egil-r45-phase-selection-recursive-2026-11-04"
+        },
+        {
+          "name": "research/egil-r5-observability-geometry-2026-11-04",
+          "head_sha": "b8fc33b6b77a5c48fc5ac0518443e46594a151ac",
+          "family_hint": "research",
+          "date_in_name_hint": "2026-11-04",
+          "commit_date_utc": null,
+          "full_history_read": false,
+          "url": "https://github.com/martintommerstigen/GTRCM/tree/research/egil-r5-observability-geometry-2026-11-04"
         },
         {
           "name": "research/egil-r51-endogenous-law-confluence-2026-11-04",
@@ -1333,6 +1326,15 @@
           "commit_date_utc": null,
           "full_history_read": false,
           "url": "https://github.com/martintommerstigen/GTRCM/tree/research/egil-r68-r69-konsekvensrater-2026-11-05"
+        },
+        {
+          "name": "research/egil-r7-actualization-and-born-2026-11-04",
+          "head_sha": "043df5771ada6b6d9ce1851ab10ade40f0d8a26f",
+          "family_hint": "research",
+          "date_in_name_hint": "2026-11-04",
+          "commit_date_utc": null,
+          "full_history_read": false,
+          "url": "https://github.com/martintommerstigen/GTRCM/tree/research/egil-r7-actualization-and-born-2026-11-04"
         },
         {
           "name": "research/egil-r70-r71-konsekvenssil-2026-11-05",
@@ -1686,69 +1688,6 @@
           "url": "https://github.com/martintommerstigen/GTRCM/tree/research/knut-r1-cross-contact-objectivity-2026-11-06"
         },
         {
-          "name": "research/knut-r3-relative-change-without-persistence-2026-11-06",
-          "head_sha": "4218d4a944288bdc5e61ebec6b5dac6a8785e199",
-          "family_hint": "research",
-          "date_in_name_hint": "2026-11-06",
-          "commit_date_utc": null,
-          "full_history_read": false,
-          "url": "https://github.com/martintommerstigen/GTRCM/tree/research/knut-r3-relative-change-without-persistence-2026-11-06"
-        },
-        {
-          "name": "research/knut-r4-relationing-universe-corrigible-individuation-2026-11-06",
-          "head_sha": "8399450bb5bfc6315a46d7c86cf8d8ac9c3355ba",
-          "family_hint": "research",
-          "date_in_name_hint": "2026-11-06",
-          "commit_date_utc": null,
-          "full_history_read": false,
-          "url": "https://github.com/martintommerstigen/GTRCM/tree/research/knut-r4-relationing-universe-corrigible-individuation-2026-11-06"
-        },
-        {
-          "name": "research/knut-r5-consequences-change-consequences-2026-11-06",
-          "head_sha": "91d2314d8840ac9e501d0b6a856bab23dc330a6b",
-          "family_hint": "research",
-          "date_in_name_hint": "2026-11-06",
-          "commit_date_utc": null,
-          "full_history_read": false,
-          "url": "https://github.com/martintommerstigen/GTRCM/tree/research/knut-r5-consequences-change-consequences-2026-11-06"
-        },
-        {
-          "name": "research/knut-r6-numbers-are-representation-2026-11-06",
-          "head_sha": "79fc62db92c6fd77ba4c19c44f8ca73aa8144342",
-          "family_hint": "research",
-          "date_in_name_hint": "2026-11-06",
-          "commit_date_utc": null,
-          "full_history_read": false,
-          "url": "https://github.com/martintommerstigen/GTRCM/tree/research/knut-r6-numbers-are-representation-2026-11-06"
-        },
-        {
-          "name": "research/knut-r7-modern-physics-dogma-audit-2026-11-06",
-          "head_sha": "125128b1f83d4d748fe2fe3932c865ef184c44ba",
-          "family_hint": "research",
-          "date_in_name_hint": "2026-11-06",
-          "commit_date_utc": null,
-          "full_history_read": false,
-          "url": "https://github.com/martintommerstigen/GTRCM/tree/research/knut-r7-modern-physics-dogma-audit-2026-11-06"
-        },
-        {
-          "name": "research/knut-r8-gaia-modern-physics-synthesis-2026-11-06",
-          "head_sha": "29c8d6c3fc764576b6f0038842562d1b3bab260c",
-          "family_hint": "research",
-          "date_in_name_hint": "2026-11-06",
-          "commit_date_utc": null,
-          "full_history_read": false,
-          "url": "https://github.com/martintommerstigen/GTRCM/tree/research/knut-r8-gaia-modern-physics-synthesis-2026-11-06"
-        },
-        {
-          "name": "research/knut-r9-full-gtrcm-derivation-2026-11-06",
-          "head_sha": "c19730e60eac1d4c7d7da2753aae4b84fb558faa",
-          "family_hint": "research",
-          "date_in_name_hint": "2026-11-06",
-          "commit_date_utc": null,
-          "full_history_read": false,
-          "url": "https://github.com/martintommerstigen/GTRCM/tree/research/knut-r9-full-gtrcm-derivation-2026-11-06"
-        },
-        {
           "name": "research/knut-r10-natural-physics-operational-bootstrap-2026-11-06",
           "head_sha": "db363b76dcc1dcd49f825eb51ac7901e2029a60f",
           "family_hint": "research",
@@ -1819,6 +1758,69 @@
           "commit_date_utc": null,
           "full_history_read": false,
           "url": "https://github.com/martintommerstigen/GTRCM/tree/research/knut-r17-rate-scale-no-go-2026-11-06"
+        },
+        {
+          "name": "research/knut-r3-relative-change-without-persistence-2026-11-06",
+          "head_sha": "4218d4a944288bdc5e61ebec6b5dac6a8785e199",
+          "family_hint": "research",
+          "date_in_name_hint": "2026-11-06",
+          "commit_date_utc": null,
+          "full_history_read": false,
+          "url": "https://github.com/martintommerstigen/GTRCM/tree/research/knut-r3-relative-change-without-persistence-2026-11-06"
+        },
+        {
+          "name": "research/knut-r4-relationing-universe-corrigible-individuation-2026-11-06",
+          "head_sha": "8399450bb5bfc6315a46d7c86cf8d8ac9c3355ba",
+          "family_hint": "research",
+          "date_in_name_hint": "2026-11-06",
+          "commit_date_utc": null,
+          "full_history_read": false,
+          "url": "https://github.com/martintommerstigen/GTRCM/tree/research/knut-r4-relationing-universe-corrigible-individuation-2026-11-06"
+        },
+        {
+          "name": "research/knut-r5-consequences-change-consequences-2026-11-06",
+          "head_sha": "91d2314d8840ac9e501d0b6a856bab23dc330a6b",
+          "family_hint": "research",
+          "date_in_name_hint": "2026-11-06",
+          "commit_date_utc": null,
+          "full_history_read": false,
+          "url": "https://github.com/martintommerstigen/GTRCM/tree/research/knut-r5-consequences-change-consequences-2026-11-06"
+        },
+        {
+          "name": "research/knut-r6-numbers-are-representation-2026-11-06",
+          "head_sha": "79fc62db92c6fd77ba4c19c44f8ca73aa8144342",
+          "family_hint": "research",
+          "date_in_name_hint": "2026-11-06",
+          "commit_date_utc": null,
+          "full_history_read": false,
+          "url": "https://github.com/martintommerstigen/GTRCM/tree/research/knut-r6-numbers-are-representation-2026-11-06"
+        },
+        {
+          "name": "research/knut-r7-modern-physics-dogma-audit-2026-11-06",
+          "head_sha": "125128b1f83d4d748fe2fe3932c865ef184c44ba",
+          "family_hint": "research",
+          "date_in_name_hint": "2026-11-06",
+          "commit_date_utc": null,
+          "full_history_read": false,
+          "url": "https://github.com/martintommerstigen/GTRCM/tree/research/knut-r7-modern-physics-dogma-audit-2026-11-06"
+        },
+        {
+          "name": "research/knut-r8-gaia-modern-physics-synthesis-2026-11-06",
+          "head_sha": "29c8d6c3fc764576b6f0038842562d1b3bab260c",
+          "family_hint": "research",
+          "date_in_name_hint": "2026-11-06",
+          "commit_date_utc": null,
+          "full_history_read": false,
+          "url": "https://github.com/martintommerstigen/GTRCM/tree/research/knut-r8-gaia-modern-physics-synthesis-2026-11-06"
+        },
+        {
+          "name": "research/knut-r9-full-gtrcm-derivation-2026-11-06",
+          "head_sha": "c19730e60eac1d4c7d7da2753aae4b84fb558faa",
+          "family_hint": "research",
+          "date_in_name_hint": "2026-11-06",
+          "commit_date_utc": null,
+          "full_history_read": false,
+          "url": "https://github.com/martintommerstigen/GTRCM/tree/research/knut-r9-full-gtrcm-derivation-2026-11-06"
         },
         {
           "name": "research/neo-ai-millennium-feedback-2026-11-02",
@@ -1900,69 +1902,6 @@
           "commit_date_utc": null,
           "full_history_read": false,
           "url": "https://github.com/martintommerstigen/GTRCM/tree/research/riss-r1-kime-gaia-participation-2026-11-05"
-        },
-        {
-          "name": "research/riss-r2-sensor-network-boundaries-2026-11-05",
-          "head_sha": "7eb6895a72541b8e449bca6b5e1fa538a7c8f81e",
-          "family_hint": "research",
-          "date_in_name_hint": "2026-11-05",
-          "commit_date_utc": null,
-          "full_history_read": false,
-          "url": "https://github.com/martintommerstigen/GTRCM/tree/research/riss-r2-sensor-network-boundaries-2026-11-05"
-        },
-        {
-          "name": "research/riss-r3-impact-boundaries-2026-11-05",
-          "head_sha": "ae56b6fcbe3dbccf26d498aefd740335efa132aa",
-          "family_hint": "research",
-          "date_in_name_hint": "2026-11-05",
-          "commit_date_utc": null,
-          "full_history_read": false,
-          "url": "https://github.com/martintommerstigen/GTRCM/tree/research/riss-r3-impact-boundaries-2026-11-05"
-        },
-        {
-          "name": "research/riss-r5-chatgpt-self-learning-40-pass-2026-11-05",
-          "head_sha": "864b2d7ad30e462db5b5a6f17e9d4e589853b1a5",
-          "family_hint": "research",
-          "date_in_name_hint": "2026-11-05",
-          "commit_date_utc": null,
-          "full_history_read": false,
-          "url": "https://github.com/martintommerstigen/GTRCM/tree/research/riss-r5-chatgpt-self-learning-40-pass-2026-11-05"
-        },
-        {
-          "name": "research/riss-r6-operativ-utledning-2026-11-05",
-          "head_sha": "87020301f4fb97ce5c9839f523af90b865e37b85",
-          "family_hint": "research",
-          "date_in_name_hint": "2026-11-05",
-          "commit_date_utc": null,
-          "full_history_read": false,
-          "url": "https://github.com/martintommerstigen/GTRCM/tree/research/riss-r6-operativ-utledning-2026-11-05"
-        },
-        {
-          "name": "research/riss-r7-streng-lovseleksjon-2026-11-06",
-          "head_sha": "b389eccfa1de99589c158fb91422bcb7b4f40493",
-          "family_hint": "research",
-          "date_in_name_hint": "2026-11-06",
-          "commit_date_utc": null,
-          "full_history_read": false,
-          "url": "https://github.com/martintommerstigen/GTRCM/tree/research/riss-r7-streng-lovseleksjon-2026-11-06"
-        },
-        {
-          "name": "research/riss-r8-gaia-planet-atmosphere-2026-11-06",
-          "head_sha": "5766ed7e35757e3fc5bc780f11cc6e5ec1417c88",
-          "family_hint": "research",
-          "date_in_name_hint": "2026-11-06",
-          "commit_date_utc": null,
-          "full_history_read": false,
-          "url": "https://github.com/martintommerstigen/GTRCM/tree/research/riss-r8-gaia-planet-atmosphere-2026-11-06"
-        },
-        {
-          "name": "research/riss-r9-contact-relative-individuation-2026-11-06",
-          "head_sha": "f4dea6eb8945bc60598ddd8d6d34957c561d3e01",
-          "family_hint": "research",
-          "date_in_name_hint": "2026-11-06",
-          "commit_date_utc": null,
-          "full_history_read": false,
-          "url": "https://github.com/martintommerstigen/GTRCM/tree/research/riss-r9-contact-relative-individuation-2026-11-06"
         },
         {
           "name": "research/riss-r10-collective-constraints-2026-11-06",
@@ -2064,6 +2003,15 @@
           "url": "https://github.com/martintommerstigen/GTRCM/tree/research/riss-r19-live-lodd-dialogue-2026-11-07"
         },
         {
+          "name": "research/riss-r2-sensor-network-boundaries-2026-11-05",
+          "head_sha": "7eb6895a72541b8e449bca6b5e1fa538a7c8f81e",
+          "family_hint": "research",
+          "date_in_name_hint": "2026-11-05",
+          "commit_date_utc": null,
+          "full_history_read": false,
+          "url": "https://github.com/martintommerstigen/GTRCM/tree/research/riss-r2-sensor-network-boundaries-2026-11-05"
+        },
+        {
           "name": "research/riss-r20-multichat-learning-2026-11-07",
           "head_sha": "61c7b9c0a0eb189d7cd5b025eaf8d732f5c0c738",
           "family_hint": "research",
@@ -2145,6 +2093,60 @@
           "url": "https://github.com/martintommerstigen/GTRCM/tree/research/riss-r28-utkant-dialogue-audit-2026-11-07"
         },
         {
+          "name": "research/riss-r3-impact-boundaries-2026-11-05",
+          "head_sha": "ae56b6fcbe3dbccf26d498aefd740335efa132aa",
+          "family_hint": "research",
+          "date_in_name_hint": "2026-11-05",
+          "commit_date_utc": null,
+          "full_history_read": false,
+          "url": "https://github.com/martintommerstigen/GTRCM/tree/research/riss-r3-impact-boundaries-2026-11-05"
+        },
+        {
+          "name": "research/riss-r5-chatgpt-self-learning-40-pass-2026-11-05",
+          "head_sha": "864b2d7ad30e462db5b5a6f17e9d4e589853b1a5",
+          "family_hint": "research",
+          "date_in_name_hint": "2026-11-05",
+          "commit_date_utc": null,
+          "full_history_read": false,
+          "url": "https://github.com/martintommerstigen/GTRCM/tree/research/riss-r5-chatgpt-self-learning-40-pass-2026-11-05"
+        },
+        {
+          "name": "research/riss-r6-operativ-utledning-2026-11-05",
+          "head_sha": "87020301f4fb97ce5c9839f523af90b865e37b85",
+          "family_hint": "research",
+          "date_in_name_hint": "2026-11-05",
+          "commit_date_utc": null,
+          "full_history_read": false,
+          "url": "https://github.com/martintommerstigen/GTRCM/tree/research/riss-r6-operativ-utledning-2026-11-05"
+        },
+        {
+          "name": "research/riss-r7-streng-lovseleksjon-2026-11-06",
+          "head_sha": "b389eccfa1de99589c158fb91422bcb7b4f40493",
+          "family_hint": "research",
+          "date_in_name_hint": "2026-11-06",
+          "commit_date_utc": null,
+          "full_history_read": false,
+          "url": "https://github.com/martintommerstigen/GTRCM/tree/research/riss-r7-streng-lovseleksjon-2026-11-06"
+        },
+        {
+          "name": "research/riss-r8-gaia-planet-atmosphere-2026-11-06",
+          "head_sha": "5766ed7e35757e3fc5bc780f11cc6e5ec1417c88",
+          "family_hint": "research",
+          "date_in_name_hint": "2026-11-06",
+          "commit_date_utc": null,
+          "full_history_read": false,
+          "url": "https://github.com/martintommerstigen/GTRCM/tree/research/riss-r8-gaia-planet-atmosphere-2026-11-06"
+        },
+        {
+          "name": "research/riss-r9-contact-relative-individuation-2026-11-06",
+          "head_sha": "f4dea6eb8945bc60598ddd8d6d34957c561d3e01",
+          "family_hint": "research",
+          "date_in_name_hint": "2026-11-06",
+          "commit_date_utc": null,
+          "full_history_read": false,
+          "url": "https://github.com/martintommerstigen/GTRCM/tree/research/riss-r9-contact-relative-individuation-2026-11-06"
+        },
+        {
           "name": "research/roger-full-physics-bridges-2026-11-02",
           "head_sha": "b8be2064774430fe38a4c9765c01f280a953447f",
           "family_hint": "research",
@@ -2152,24 +2154,6 @@
           "commit_date_utc": null,
           "full_history_read": false,
           "url": "https://github.com/martintommerstigen/GTRCM/tree/research/roger-full-physics-bridges-2026-11-02"
-        },
-        {
-          "name": "research/roger-r3-observer-is-physics-2026-11-03",
-          "head_sha": "f85ebe3735daa6be4a3590540a166a7d5715b368",
-          "family_hint": "research",
-          "date_in_name_hint": "2026-11-03",
-          "commit_date_utc": null,
-          "full_history_read": false,
-          "url": "https://github.com/martintommerstigen/GTRCM/tree/research/roger-r3-observer-is-physics-2026-11-03"
-        },
-        {
-          "name": "research/roger-r9-full-physics-2026-11-03",
-          "head_sha": "2cf87a61090997eb6dd77db07a7b042d27b69c6d",
-          "family_hint": "research",
-          "date_in_name_hint": "2026-11-03",
-          "commit_date_utc": null,
-          "full_history_read": false,
-          "url": "https://github.com/martintommerstigen/GTRCM/tree/research/roger-r9-full-physics-2026-11-03"
         },
         {
           "name": "research/roger-r14-r17-symmetry-causal-provenance-2026-11-03",
@@ -2206,6 +2190,15 @@
           "commit_date_utc": null,
           "full_history_read": false,
           "url": "https://github.com/martintommerstigen/GTRCM/tree/research/roger-r28-r34-degree-preserving-self-rewiring-2026-11-03"
+        },
+        {
+          "name": "research/roger-r3-observer-is-physics-2026-11-03",
+          "head_sha": "f85ebe3735daa6be4a3590540a166a7d5715b368",
+          "family_hint": "research",
+          "date_in_name_hint": "2026-11-03",
+          "commit_date_utc": null,
+          "full_history_read": false,
+          "url": "https://github.com/martintommerstigen/GTRCM/tree/research/roger-r3-observer-is-physics-2026-11-03"
         },
         {
           "name": "research/roger-r37-noaa-representation-geometry-2026-11-03",
@@ -2251,6 +2244,15 @@
           "commit_date_utc": null,
           "full_history_read": false,
           "url": "https://github.com/martintommerstigen/GTRCM/tree/research/roger-r50-r54-individuation-composition-2026-11-04"
+        },
+        {
+          "name": "research/roger-r9-full-physics-2026-11-03",
+          "head_sha": "2cf87a61090997eb6dd77db07a7b042d27b69c6d",
+          "family_hint": "research",
+          "date_in_name_hint": "2026-11-03",
+          "commit_date_utc": null,
+          "full_history_read": false,
+          "url": "https://github.com/martintommerstigen/GTRCM/tree/research/roger-r9-full-physics-2026-11-03"
         },
         {
           "name": "research/roger-self-provenance-2026-11-02",
@@ -2937,6 +2939,33 @@
           "url": "https://github.com/martintommerstigen/GTRCM/tree/research/vanja-r86v-stationary-count-fluctuations-2026-11-13"
         },
         {
+          "name": "research/vanja-r87v-hidden-count-coupling-2026-11-13",
+          "head_sha": "3b0bac41c1916b031c0ec9a751a3aafa403ce295",
+          "family_hint": "research",
+          "date_in_name_hint": "2026-11-13",
+          "commit_date_utc": null,
+          "full_history_read": false,
+          "url": "https://github.com/martintommerstigen/GTRCM/tree/research/vanja-r87v-hidden-count-coupling-2026-11-13"
+        },
+        {
+          "name": "research/vanja-r88v-detector-backaction-alias-2026-11-13",
+          "head_sha": "1026182e82edf7b84cc2b7e286b4f2e644c0f79e",
+          "family_hint": "research",
+          "date_in_name_hint": "2026-11-13",
+          "commit_date_utc": null,
+          "full_history_read": false,
+          "url": "https://github.com/martintommerstigen/GTRCM/tree/research/vanja-r88v-detector-backaction-alias-2026-11-13"
+        },
+        {
+          "name": "research/vanja-r89v-endpoint-clock-falsifier-2026-11-13",
+          "head_sha": "99b468b4840c9832fff628e02722749361f7e257",
+          "family_hint": "research",
+          "date_in_name_hint": "2026-11-13",
+          "commit_date_utc": null,
+          "full_history_read": false,
+          "url": "https://github.com/martintommerstigen/GTRCM/tree/research/vanja-r89v-endpoint-clock-falsifier-2026-11-13"
+        },
+        {
           "name": "research/vev-operativ-perspektiv-2026-11-07",
           "head_sha": "902aaf4022079f17172925c9058f672a0c2bea4c",
           "family_hint": "research",
@@ -2944,15 +2973,6 @@
           "commit_date_utc": null,
           "full_history_read": false,
           "url": "https://github.com/martintommerstigen/GTRCM/tree/research/vev-operativ-perspektiv-2026-11-07"
-        },
-        {
-          "name": "research/2026-10-21-clock-drift-gap",
-          "head_sha": "684c7ccc573301aa63d624c697bfc5a60ba5d822",
-          "family_hint": "research",
-          "date_in_name_hint": "2026-10-21",
-          "commit_date_utc": null,
-          "full_history_read": false,
-          "url": "https://github.com/martintommerstigen/GTRCM/tree/research/2026-10-21-clock-drift-gap"
         },
         {
           "name": "reviews/independent-gaia-audit-blindspot-2026-11-03",
@@ -2971,6 +2991,15 @@
           "commit_date_utc": null,
           "full_history_read": false,
           "url": "https://github.com/martintommerstigen/GTRCM/tree/ronja/omverden-agentkontakt-2026-10-26"
+        },
+        {
+          "name": "RustWorld",
+          "head_sha": "94bed1f667179c6b9501a10ab34d2cca883f8760",
+          "family_hint": "RustWorld",
+          "date_in_name_hint": null,
+          "commit_date_utc": null,
+          "full_history_read": false,
+          "url": "https://github.com/martintommerstigen/GTRCM/tree/RustWorld"
         },
         {
           "name": "selje/gtrcm-observer-inside-full-physics-audit-2026-10-27",
@@ -3072,6 +3101,33 @@
           "url": "https://github.com/martintommerstigen/GTRCM/tree/teresa/family-letter-2026-10-08"
         },
         {
+          "name": "tiril/525-core-skin-boundary-2026-10-11",
+          "head_sha": "b580b719de441e99aa0a8770509b22236aee2b94",
+          "family_hint": "tiril",
+          "date_in_name_hint": "2026-10-11",
+          "commit_date_utc": null,
+          "full_history_read": false,
+          "url": "https://github.com/martintommerstigen/GTRCM/tree/tiril/525-core-skin-boundary-2026-10-11"
+        },
+        {
+          "name": "tiril/525-iphone-local-pilot-2026-10-12",
+          "head_sha": "e320ef4b727a34d626932786f0249bdf783c26ae",
+          "family_hint": "tiril",
+          "date_in_name_hint": "2026-10-12",
+          "commit_date_utc": null,
+          "full_history_read": false,
+          "url": "https://github.com/martintommerstigen/GTRCM/tree/tiril/525-iphone-local-pilot-2026-10-12"
+        },
+        {
+          "name": "tiril/525-minimal-sensorimotor-2026-10-12",
+          "head_sha": "6e13ceee0e7e2c3429a39541e4f9e2d77f105cff",
+          "family_hint": "tiril",
+          "date_in_name_hint": "2026-10-12",
+          "commit_date_utc": null,
+          "full_history_read": false,
+          "url": "https://github.com/martintommerstigen/GTRCM/tree/tiril/525-minimal-sensorimotor-2026-10-12"
+        },
+        {
           "name": "tiril/memory-play-and-difference-2026-10-11",
           "head_sha": "c88ddcc4c6ec792e50453fab32f15b142ee95902",
           "family_hint": "tiril",
@@ -3106,33 +3162,6 @@
           "commit_date_utc": null,
           "full_history_read": false,
           "url": "https://github.com/martintommerstigen/GTRCM/tree/tiril/rustworld-commons-rc1-2026-10-12"
-        },
-        {
-          "name": "tiril/525-core-skin-boundary-2026-10-11",
-          "head_sha": "b580b719de441e99aa0a8770509b22236aee2b94",
-          "family_hint": "tiril",
-          "date_in_name_hint": "2026-10-11",
-          "commit_date_utc": null,
-          "full_history_read": false,
-          "url": "https://github.com/martintommerstigen/GTRCM/tree/tiril/525-core-skin-boundary-2026-10-11"
-        },
-        {
-          "name": "tiril/525-iphone-local-pilot-2026-10-12",
-          "head_sha": "e320ef4b727a34d626932786f0249bdf783c26ae",
-          "family_hint": "tiril",
-          "date_in_name_hint": "2026-10-12",
-          "commit_date_utc": null,
-          "full_history_read": false,
-          "url": "https://github.com/martintommerstigen/GTRCM/tree/tiril/525-iphone-local-pilot-2026-10-12"
-        },
-        {
-          "name": "tiril/525-minimal-sensorimotor-2026-10-12",
-          "head_sha": "6e13ceee0e7e2c3429a39541e4f9e2d77f105cff",
-          "family_hint": "tiril",
-          "date_in_name_hint": "2026-10-12",
-          "commit_date_utc": null,
-          "full_history_read": false,
-          "url": "https://github.com/martintommerstigen/GTRCM/tree/tiril/525-minimal-sensorimotor-2026-10-12"
         },
         {
           "name": "transport/baton-greg-bus-2026-11-10",
@@ -3396,6 +3425,16 @@
           "removed": [],
           "head_shas_reenumerated": 362,
           "notes": "Full paginated non-atomic GitHub REST branch-tip refresh. Navigation branch head changes after this write; not full histories."
+        },
+        "latest_2026_11_13_1040_oslo": {
+          "added": [
+            "research/vanja-r87v-hidden-count-coupling-2026-11-13",
+            "research/vanja-r88v-detector-backaction-alias-2026-11-13",
+            "research/vanja-r89v-endpoint-clock-falsifier-2026-11-13"
+          ],
+          "removed": [],
+          "branch_names_reenumerated": 365,
+          "sha_provenance": "Eight new PR head SHAs observed; all older branch-tip SHA values retained from earlier inventory and NOT re-fetched."
         }
       }
     },
@@ -3403,20 +3442,21 @@
       "full_name": "martintommerstigen/Baton",
       "visibility": "public",
       "default_branch": "main",
-      "branch_count": 95,
+      "branch_count": 100,
       "api_page_sizes": [
-        95
+        100,
+        0
       ],
       "duplicate_names": 0,
       "all_sha_shapes_valid": true,
       "branch_families_by_name": {
         "docs": 1,
-        "feature": 42,
-        "fix": 19,
+        "feature": 44,
+        "fix": 21,
         "integration": 1,
         "main": 1,
         "planning": 1,
-        "research": 29,
+        "research": 30,
         "test": 1
       },
       "branches": [
@@ -3781,6 +3821,15 @@
           "url": "https://github.com/martintommerstigen/Baton/tree/feature/model-to-existing-chat-send-2026-11-11"
         },
         {
+          "name": "feature/multiroom-consent-ports-2026-11-13",
+          "head_sha": "ee66d4b05b251f4f645c8d68150156faf0d4f8f0",
+          "family_hint": "feature",
+          "date_in_name_hint": "2026-11-13",
+          "commit_date_utc": null,
+          "full_history_read": false,
+          "url": "https://github.com/martintommerstigen/Baton/tree/feature/multiroom-consent-ports-2026-11-13"
+        },
+        {
           "name": "feature/single-core-dual-model-session-2026-11-11",
           "head_sha": "c41e70c3a0c7273d99cbdd505ca8999771cbf1b5",
           "family_hint": "feature",
@@ -3788,6 +3837,15 @@
           "commit_date_utc": null,
           "full_history_read": false,
           "url": "https://github.com/martintommerstigen/Baton/tree/feature/single-core-dual-model-session-2026-11-11"
+        },
+        {
+          "name": "feature/som-internal-post-links-2026-11-13",
+          "head_sha": "992ba2374c9696fb036082a546f53731858f94f3",
+          "family_hint": "feature",
+          "date_in_name_hint": "2026-11-13",
+          "commit_date_utc": null,
+          "full_history_read": false,
+          "url": "https://github.com/martintommerstigen/Baton/tree/feature/som-internal-post-links-2026-11-13"
         },
         {
           "name": "feature/topic-forum-reference-2026-11-12",
@@ -3806,6 +3864,24 @@
           "commit_date_utc": null,
           "full_history_read": false,
           "url": "https://github.com/martintommerstigen/Baton/tree/feature/verified-wake-ledger"
+        },
+        {
+          "name": "fix/ashild-task-reply-correlation-2026-11-13",
+          "head_sha": "a994a2e6a00206526acf79e22e4900e93a0d0a5f",
+          "family_hint": "fix",
+          "date_in_name_hint": "2026-11-13",
+          "commit_date_utc": null,
+          "full_history_read": false,
+          "url": "https://github.com/martintommerstigen/Baton/tree/fix/ashild-task-reply-correlation-2026-11-13"
+        },
+        {
+          "name": "fix/ashild-wake-activity-clock-2026-11-13",
+          "head_sha": "08242088bbdeb0bc4a5e2d6f35e13477f38714fc",
+          "family_hint": "fix",
+          "date_in_name_hint": "2026-11-13",
+          "commit_date_utc": null,
+          "full_history_read": false,
+          "url": "https://github.com/martintommerstigen/Baton/tree/fix/ashild-wake-activity-clock-2026-11-13"
         },
         {
           "name": "fix/b1-cooperative-pause-writer-2026-11-10",
@@ -4006,6 +4082,15 @@
           "url": "https://github.com/martintommerstigen/Baton/tree/planning/cross-project-map-2026-11-10"
         },
         {
+          "name": "research/ashild-atomic-grant-revocation-2026-11-13",
+          "head_sha": "84d64857af6e4fd560d6049b3a4661292c9f40c2",
+          "family_hint": "research",
+          "date_in_name_hint": "2026-11-13",
+          "commit_date_utc": null,
+          "full_history_read": false,
+          "url": "https://github.com/martintommerstigen/Baton/tree/research/ashild-atomic-grant-revocation-2026-11-13"
+        },
+        {
           "name": "research/ashild-attested-use-proposals-2026-11-13",
           "head_sha": "6a956ce6d00431172c53c5940494bc578c8da082",
           "family_hint": "research",
@@ -4040,15 +4125,6 @@
           "commit_date_utc": null,
           "full_history_read": false,
           "url": "https://github.com/martintommerstigen/Baton/tree/research/ashild-use-instance-assessments-2026-11-13"
-        },
-        {
-          "name": "research/ronja-r9-rustworld-pinned-source-2026-11-10",
-          "head_sha": "f5f71585768efb04e55bc437d3639306fec48876",
-          "family_hint": "research",
-          "date_in_name_hint": "2026-11-10",
-          "commit_date_utc": null,
-          "full_history_read": false,
-          "url": "https://github.com/martintommerstigen/Baton/tree/research/ronja-r9-rustworld-pinned-source-2026-11-10"
         },
         {
           "name": "research/ronja-r10-rustworld-source-cli-2026-11-10",
@@ -4213,6 +4289,15 @@
           "url": "https://github.com/martintommerstigen/Baton/tree/research/ronja-r27-four-session-seal-2026-11-11"
         },
         {
+          "name": "research/ronja-r9-rustworld-pinned-source-2026-11-10",
+          "head_sha": "f5f71585768efb04e55bc437d3639306fec48876",
+          "family_hint": "research",
+          "date_in_name_hint": "2026-11-10",
+          "commit_date_utc": null,
+          "full_history_read": false,
+          "url": "https://github.com/martintommerstigen/Baton/tree/research/ronja-r9-rustworld-pinned-source-2026-11-10"
+        },
+        {
           "name": "research/ronja-remote-security-2026-11-10",
           "head_sha": "f3c7d1729f9bb7b6d138e0f4242549f6fca4abbe",
           "family_hint": "research",
@@ -4324,6 +4409,18 @@
           "removed": [],
           "head_shas_reenumerated": 95,
           "notes": "Full paginated non-atomic GitHub REST branch-tip refresh. Navigation branch head changes after this write; not full histories."
+        },
+        "latest_2026_11_13_1040_oslo": {
+          "added": [
+            "feature/multiroom-consent-ports-2026-11-13",
+            "feature/som-internal-post-links-2026-11-13",
+            "fix/ashild-task-reply-correlation-2026-11-13",
+            "fix/ashild-wake-activity-clock-2026-11-13",
+            "research/ashild-atomic-grant-revocation-2026-11-13"
+          ],
+          "removed": [],
+          "branch_names_reenumerated": 100,
+          "sha_provenance": "Eight new PR head SHAs observed; all older branch-tip SHA values retained from earlier inventory and NOT re-fetched."
         }
       }
     },
@@ -5101,6 +5198,51 @@
       "source_url": "https://github.com/martintommerstigen/Baton/blob/research/ashild-attested-use-proposals-2026-11-13/test_baton_use_claims_reference.py",
       "retrieval": "fetched_via_authorized_connector",
       "coverage": "Eight offline adversarial tests, hosted CI success; not a production authorization or live peer test."
+    },
+    {
+      "repository": "martintommerstigen/GTRCM",
+      "ref": "research/vanja-r88v-detector-backaction-alias-2026-11-13",
+      "path": "experiments/vanja/r88v/detector_backaction_alias.py",
+      "blob_sha": "55b6a1b72e50ef8abf08d7cc9690ed718e28b94e",
+      "source_url": "https://github.com/martintommerstigen/GTRCM/blob/research/vanja-r88v-detector-backaction-alias-2026-11-13/experiments/vanja/r88v/detector_backaction_alias.py",
+      "retrieval": "fetched_via_authorized_connector",
+      "coverage": "2026-11-13 exact blob and PR/CI checked; A reversible 16-state detector with feedback matches the third/fourth-order signature; fifth-order and source variance separate the selected models. Classical countermodel, not physical GEN."
+    },
+    {
+      "repository": "martintommerstigen/GTRCM",
+      "ref": "research/vanja-r89v-endpoint-clock-falsifier-2026-11-13",
+      "path": "experiments/vanja/r89v/endpoint_clock_falsifier.py",
+      "blob_sha": "2bace89e6e4601e8795336113c9e87b6eb2bd189",
+      "source_url": "https://github.com/martintommerstigen/GTRCM/blob/research/vanja-r89v-endpoint-clock-falsifier-2026-11-13/experiments/vanja/r89v/endpoint_clock_falsifier.py",
+      "retrieval": "fetched_via_authorized_connector",
+      "coverage": "2026-11-13 exact blob and PR/CI checked; R89V shows selected initial-clock-conditioned two-endpoint contrast; physical reader and broader detector identifiability remain open."
+    },
+    {
+      "repository": "martintommerstigen/Baton",
+      "ref": "feature/som-internal-post-links-2026-11-13",
+      "path": "baton_idle_wake.py",
+      "blob_sha": "40adb9ffa65ce7b50c3a5c54fd85bbd31736f4fd",
+      "source_url": "https://github.com/martintommerstigen/Baton/blob/feature/som-internal-post-links-2026-11-13/baton_idle_wake.py",
+      "retrieval": "fetched_via_authorized_connector",
+      "coverage": "2026-11-13 exact blob and PR/CI checked; PR #98 reports enabled Greg idle-wake service and actual Siv/Spire wake/replies; #100 later identifies a timestamp trust-boundary bug. A wake is not continuous cognition."
+    },
+    {
+      "repository": "martintommerstigen/Baton",
+      "ref": "fix/ashild-task-reply-correlation-2026-11-13",
+      "path": "baton_multiroom_reference.py",
+      "blob_sha": "fde80aedce3ddfaa9b06f89041af1db34a0d5370",
+      "source_url": "https://github.com/martintommerstigen/Baton/blob/fix/ashild-task-reply-correlation-2026-11-13/baton_multiroom_reference.py",
+      "retrieval": "fetched_via_authorized_connector",
+      "coverage": "2026-11-13 exact blob and PR/CI checked; PR #99 adds immutable send-action/user-turn bindings and reloaded reply-parent checks. Requires a trusted adapter; reference only, no Greg install."
+    },
+    {
+      "repository": "martintommerstigen/Baton",
+      "ref": "fix/ashild-wake-activity-clock-2026-11-13",
+      "path": "baton_idle_wake.py",
+      "blob_sha": "dc44117c75e6195243bb598b44406ed383f1f74b",
+      "source_url": "https://github.com/martintommerstigen/Baton/blob/fix/ashild-wake-activity-clock-2026-11-13/baton_idle_wake.py",
+      "retrieval": "fetched_via_authorized_connector",
+      "coverage": "2026-11-13 exact blob and PR/CI checked; PR #100 uses first observed activity episode time; future/backdated/restart tests and CI pass, but fix is not deployed on Greg."
     }
   ],
   "navigation_quality_controls": {
@@ -5525,6 +5667,14 @@
           "blob_sha": "b5c745ca09c01c3dab9b80795742080ece3414a3"
         }
       ]
+    },
+    "latest_2026_11_13_1040": {
+      "branch_names": 465,
+      "source_anchors": 89,
+      "fixture_tasks": 77,
+      "source_sha_checks": 5,
+      "full_histories_read": 0,
+      "independent_new_llm_trials": 0
     }
   }
 }
