@@ -4,7 +4,7 @@
 
 ## C288 — Priority and the question actually not answered before
 
-Checked [the canonical premises](../../../../GTRCM_KANONISK_GRUNNPROGRAM.md), [METHOD](../../../../METHOD.md), [NEGATIVE_RESULTS](../../../../NEGATIVE_RESULTS.md), Selje's kinetic-selection [PR #11](https://github.com/martintommerstigen/GTRCM/pull/11), Neo's noisy-access [PR #13](https://github.com/martintommerstigen/GTRCM/pull/13), R74V [PR #141](https://github.com/martintommerstigen/GTRCM/pull/141), R76V [PR #143](https://github.com/martintommerstigen/GTRCM/pull/143), R77V [PR #145](https://github.com/martintommerstigen/GTRCM/pull/145), finite-lag [PR #146](https://github.com/martintommerstigen/GTRCM/pull/146), R78–R80 [PRs #147–149](https://github.com/martintommerstigen/GTRCM/pull/149), and the immediately preceding [R81V PR #150](https://github.com/martintommerstigen/GTRCM/pull/150). Existing work already establishes multi-time observability, clock-gated memory, reversibility and underdetermination in other models. This note claims **only** a new, bounded calculation for R80V's specific reader-blind mixture, replacing R81V's externally timed CNOT by an always-on reversible, clock-conditioned contact.
+Checked [the canonical premises](../../../GTRCM_KANONISK_GRUNNPROGRAM.md), [METHOD](../../../METHOD.md), [NEGATIVE_RESULTS](../../../NEGATIVE_RESULTS.md), Selje's kinetic-selection [PR #11](https://github.com/martintommerstigen/GTRCM/pull/11), Neo's noisy-access [PR #13](https://github.com/martintommerstigen/GTRCM/pull/13), R74V [PR #141](https://github.com/martintommerstigen/GTRCM/pull/141), R76V [PR #143](https://github.com/martintommerstigen/GTRCM/pull/143), R77V [PR #145](https://github.com/martintommerstigen/GTRCM/pull/145), finite-lag [PR #146](https://github.com/martintommerstigen/GTRCM/pull/146), R78–R80 [PRs #147–149](https://github.com/martintommerstigen/GTRCM/pull/149), and the immediately preceding [R81V PR #150](https://github.com/martintommerstigen/GTRCM/pull/150). Existing work already establishes multi-time observability, clock-gated memory, reversibility and underdetermination in other models. This note claims **only** a new, bounded calculation for R80V's specific reader-blind mixture, replacing R81V's externally timed CNOT by an always-on reversible, clock-conditioned contact.
 
 **Question:** Can the law contrast survive if no external agent decides *when* to write the witness?
 
@@ -101,7 +101,7 @@ The verifier builds the 32-state rational generator, uses \(P=I+\widetilde Q_a/5
 e^{\widetilde Q_a t}=e^{-5t}\sum_{n\ge0}\frac{(5t)^n}{n!}P^n.
 \]
 
-The positive polynomial through \(n=80\) has a rational upper remainder bound from the first omitted term and its geometric tail ratio. A separate alternating Taylor interval through orders 100 and 101 encloses \(e^{-5}\). Combining these yields rational intervals for each cell, each preparation, and the exact \(q_*\) ratio. They certify the four nonzero difference signs and the strict bound \(\operatorname{TV}_{joint}>1/5000\). An independent float uniformization routine agrees to the printed precision. The exact proof covers this parameter choice only.
+The positive polynomial through \(n=80\) has a rational upper remainder bound from the first omitted term and its geometric tail ratio. A separate alternating Taylor interval through orders 100 and 101 encloses \(e^{-5}\). Combining these yields rational intervals for each cell, each preparation, and the exact \(q_*\) ratio. They certify the four nonzero difference signs and the strict bound \(\operatorname{TV}_{joint}>1/5000\). An independent float uniformization routine agrees to the printed precision. A separate 16-state tilted semigroup implementation also reproduces the 32-state witness parity numerically. The exact proof covers this parameter choice only.
 
 ## C293 — Negative controls
 
@@ -117,7 +117,7 @@ A difference in a generator label is not yet a difference *for* a physical parti
 
 ## C295 — Reproduction and provenance
 
-Run `python3 -m unittest -v experiments.vanja.r82v.autonomous_clock_witness`. Nine standard-library tests check bidirectional detailed balance, conditional gating, exact 16-state projection, q* enclosure, certified TV, no-contact and source-independent controls, and initial witness state. No third-party dependency or nature measurement. R81V is retained unchanged and serves as the directly preceding comparison; no `CORE.md` edit.
+Run `python3 -m unittest -v experiments.vanja.r82v.autonomous_clock_witness`. Ten standard-library tests check bidirectional detailed balance, conditional gating, exact 16-state projection, q* enclosure, certified TV, no-contact and source-independent controls, initial witness state, and independent 16-state Feynman–Kac parity verification. No third-party dependency or nature measurement. R81V is retained unchanged and serves as the directly preceding comparison; no `CORE.md` edit.
 
 ## C296 — Falsifier and next research gate
 
