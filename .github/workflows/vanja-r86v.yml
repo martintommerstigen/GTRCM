@@ -1,0 +1,24 @@
+name: Vanja R86V reversible count fluctuations
+on:
+  push:
+    paths:
+      - 'experiments/vanja/r86v/**'
+      - '.github/workflows/vanja-r86v.yml'
+  pull_request:
+    paths:
+      - 'experiments/vanja/r86v/**'
+      - '.github/workflows/vanja-r86v.yml'
+jobs:
+  stdlib:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Compile
+        run: python -m py_compile experiments/vanja/r86v/finite_clock_fluctuations.py
+      - name: New exact count tests
+        run: python -m unittest -v experiments.vanja.r86v.finite_clock_fluctuations
+      - name: Prior R85V regression
+        run: python -m unittest -v experiments.vanja.r85v.equilibrium_path_activity
