@@ -94,3 +94,40 @@ Baton source navigation was inspected, including START_HERE and the Greg wake re
 ## C433 — limits
 
 The source, clock, generator, sampler, flag, readout and comparison protocol are all inserted. The models are finite-state, classical and Markovian. Neither quantum amplitudes/Born rule, GR, SM, natural constants, nor law selection follows. G3 is OPEN. **main and CORE.md remain untouched.** Preserve the earlier R95V negative result: it remains true for its stated marginal protocol; R96V limits its scope, rather than erasing it.
+
+
+## C434–C438 — independent correction and optimal one-bit comparison (13 November 2026)
+
+**Priority and correction (C434).** The independent source review on [PR #165](https://github.com/martintommerstigen/GTRCM/pull/165#issuecomment-6859059982) identified a genuine test defect: the original \`test_symmetric_readout_noise_decomposition\` described \`r=3/2\` as the exact marginal-blind point, whereas the actual positive root is \`r*=(sqrt(849)-17)/8\`. In fact \`B(4,3/2)-B(5,3/2)=4/99645\`, nonzero. The old assertion also compared a formula to its own algebraic rewrite; it did not independently enumerate readout outcomes. The **underlying R96V joint-law derivation is not invalidated by this defect**, but the old noise test did not verify its advertised case. The code now replaces that test and adds four independent tests. This amendment does not claim novelty for XOR synergy, reversible CNOT, or binary hypothesis testing; Selje #9 and R81V #150 already covered the general physical-comparator pattern.
+
+**Exact blind-root verification (C435).** Work over the quadratic field \`Q(r*)\`, representing every quantity exactly as \`a+b*r*\` with rational coefficients and \`4*r*^2+17*r*-35=0\`. An **independently assembled four-state killed generator** is solved over this field, rather than substituting the closed joint-law formulas into themselves. It agrees exactly with the four cells of C425. At the actual root, for \`P_1=P(v=4,r*)\` and \`P_0=P(v=5,r*)\`, write \`d=P_1(1,1)-P_0(1,1)\`. Then the entire difference table is
+
+\`\`\`text
+                  F=0     F=1
+Z=0                d       -d
+Z=1               -d        d
+d = -r*/[7(r*+5)(r*+6)] ~= -0.004424128498278.
+\`\`\`
+
+Both marginal differences vanish **exactly**. The joint difference does not.
+
+**Independent noise audit (C436).** Enumerate all 16 transitions of two independent, label-independent binary symmetric readout channels, with error probabilities \`eZ,eF\`, directly from the generator-derived cell probabilities. At the true blind root the observed joint contrast is exactly
+
+\`\`\`text
+Delta P(Z'=1,F'=1) = (1-2*eZ)*(1-2*eF)*d.
+\`\`\`
+
+Exact tests include \`(0,0)\`, \`(1/10,1/5)\`, \`(1/2,1/5)\`, \`(1/5,1/2)\`, and \`(1/2,1/2)\`. If either bit is maximally noisy, the **entire observed joint law** is identical across initial labels (not merely the (1,1) cell). This is a negative control. Otherwise the (1,1) contrast remains nonzero in this restricted independent-noise model. Correlated, label-dependent or uncalibrated errors are not covered.
+
+**A one-bit optimal witness (C437).** At matched marginals the four-cell difference has the checkerboard form above. Define the physically computed bit \`W=Z XOR F\`. Then
+
+\`\`\`text
+Delta P(W=1) = -2*d ~= 0.008848256996557.
+TV(P_1,P_0) = 2*abs(d) = TV(P_1(W),P_0(W)).
+\`\`\`
+
+This follows because \`TV=(1/2)sum_cells |Delta P|\`. Thus **one XOR bit retains the entire single-shot total-variation distance** of the two-bit joint observation at this exact blind point. With equal priors, the optimal single-shot classification success probability is \`1/2+|d| ~= 0.5044241285\`. This is an exact, bounded operational claim, not an ontological claim about subjectivity. XOR need not retain all likelihood-ratio information for multiple trials, and its optimality is not asserted away from matched marginals.
+
+Under the same ideal independent-trial, known-parameter normal approximation used in C429, testing the XOR Bernoulli frequency at nominal 5 sigma requires about **31,620 stopped trials per initial label**, versus about 254,000 for the earlier single joint-cell statistic. These are *illustrative* budgets, not detection guarantees. A physical implementation can reversibly map \`(Z,F,W_0=0)->(Z,F,W_0 XOR Z XOR F)\` via two CNOTs. This preserves microscopic logical information if all three bits remain available, but **preparation of a blank target, control, synchronization, transduction, reset and any thermodynamic costs are assumed**. Selje's earlier comparator work takes priority.
+
+**Limits and test status (C438).** Four new exact test groups were run locally in a standalone reproduction, including algebraic-root normalization, independently solved generator, exact marginal blindness, enumerated readout noise, maximal-noise negative controls and reversible XOR permutation. Hosted GitHub CI is a separate status and must be verified independently; do not infer it from a successful commit. G3 remains open. Neither P0-to-law GEN nor empirical physics follows. This is a source-correcting, more efficient operational witness within the already assumed stochastic model.
