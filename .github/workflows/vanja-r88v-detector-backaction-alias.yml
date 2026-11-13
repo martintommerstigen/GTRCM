@@ -1,0 +1,24 @@
+name: Vanja R88V detector-backaction alias
+on:
+  push:
+    branches:
+      - research/vanja-r88v-detector-backaction-alias-2026-11-13
+  pull_request:
+    paths:
+      - 'experiments/vanja/r88v/**'
+      - 'research/vanja/r88v/**'
+      - '.github/workflows/vanja-r88v-detector-backaction-alias.yml'
+jobs:
+  exact-counterexample:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Compile and run R88V exact checks
+        run: |
+          python3 -m compileall -q experiments/vanja/r88v
+          python3 -m unittest -v experiments.vanja.r88v.detector_backaction_alias
+      - name: R87V original regression
+        run: python3 -m unittest -v experiments.vanja.r87v.hidden_count_coupling
