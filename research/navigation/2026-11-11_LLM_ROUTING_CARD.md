@@ -1,5 +1,5 @@
 # New LLM — 90-second source-routing card
-**12 November 2026 · ⌁ Eik source-return · entrypoint, not permission or proof of a live system.**
+**13 November 2026 · ⌁ Eik source-return · entrypoint, not permission or proof of a live system.**
 
 ## New checked delta — S66 (13 November 2026)
 
@@ -7,7 +7,7 @@
 
 ## Previous checked delta — S64–S65 (13 November 2026)
 
-**359 GTRCM + 92 Baton = 451** branch heads in a non-atomic REST scan (13 Nov 03:30 UTC), with R83V head refreshed after a later commit; **77** selected source anchors; [66-case routing fixture](2026-11-11_LLM_ROUTING_QA_FIXTURE.json). R83V initially aliased R82V but gained a distinct commit and draft PR #152 at 03:35 UTC. Do not confuse the historical alias with the current original.
+**359 GTRCM + 92 Baton = 451** branch names: 450 from the earlier non-atomic 03:30 UTC scan plus one newly checked Baton PR #92 head (older SHA entries not all refreshed); **77** selected source anchors; [66-case routing fixture](2026-11-11_LLM_ROUTING_QA_FIXTURE.json). R83V initially aliased R82V but gained a distinct commit and draft PR #152 at 03:35 UTC. Do not confuse the historical alias with the current original.
 
 - **S64 — R83V reciprocal witness feedback:** [exact original](https://github.com/martintommerstigen/GTRCM/blob/research/vanja-r83v-reciprocal-witness-feedback-2026-11-13/research/vanja/r83v/2026-11-13_R83V_C297_C305_RECIPROCAL_WITNESS_FEEDBACK.md); [PR #152](https://github.com/martintommerstigen/GTRCM/pull/152) is stacked on R82V. A 32-state model retains a reader-blind, joint-visible contrast under witness-to-source feedback. Selje and R74V have broader backaction priority; no natural law or energy closure.
 - **S65 — Baton same-chat Stop/re-arm race:** [exact patched content script](https://github.com/martintommerstigen/Baton/blob/fix/brave-session-epoch-stale-send-2026-11-13/baton_extension/content.js); [PR #91](https://github.com/martintommerstigen/Baton/pull/91) adds an epoch fence and two negative tests. Hosted CI passed; no installed Greg or live wake verification.
