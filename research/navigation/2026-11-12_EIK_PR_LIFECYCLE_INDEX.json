@@ -1,7 +1,7 @@
 {
   "schema": "eik-github-pr-lifecycle-index/v1",
   "snapshot_date_utc": "2026-11-13",
-  "collection": "Prior full REST PR lifecycle snapshot plus three incremental live PR metadata checks (#151 GTRCM; #89 and #90 Baton), 13 November 2026; non-atomic, earlier PR entries not all re-fetched.",
+  "collection": "13 Nov 2026 03:30 UTC: 148 GTRCM + 87 Baton PRs (235 total). New Baton PR #91 and documentation PR heads refreshed; all older PR metadata remains a dated non-atomic snapshot, not a full live recheck.",
   "scope": "Owner-affiliated repositories visible through authenticated GitHub connector",
   "interpretation": [
     "This is PR lifecycle metadata, not a full code review or complete commit history.",
@@ -19,7 +19,7 @@
     {
       "summary": {
         "repository": "martintommerstigen/GTRCM",
-        "branch_count": 358,
+        "branch_count": 359,
         "pr_count": 148,
         "open": 148,
         "open_draft": 147,
@@ -708,8 +708,8 @@
           "merged_at": null,
           "base_ref": "main",
           "head_ref": "docs/eik-g2-g4-repo-navigation-2026-11-11",
-          "pr_head_sha": "bae2a2a94376c2930083d4f6fd07019030a9f047",
-          "branch_tip_sha": "bae2a2a94376c2930083d4f6fd07019030a9f047",
+          "pr_head_sha": "e594c65bc26e4d63bd88463f58f8dab33cb0c09e",
+          "branch_tip_sha": "e594c65bc26e4d63bd88463f58f8dab33cb0c09e",
           "pr_head_matches_branch_tip": true
         },
         {
@@ -2553,10 +2553,10 @@
     {
       "summary": {
         "repository": "martintommerstigen/Baton",
-        "branch_count": 90,
-        "pr_count": 86,
-        "open": 73,
-        "open_draft": 73,
+        "branch_count": 91,
+        "pr_count": 87,
+        "open": 74,
+        "open_draft": 74,
         "open_ready": 0,
         "merged": 5,
         "closed_unmerged": 8,
@@ -2566,6 +2566,23 @@
         ]
       },
       "pull_requests": [
+        {
+          "number": 91,
+          "title": "Draft: fence Brave composer sends across same-chat Stop/re-arm",
+          "url": "https://github.com/martintommerstigen/Baton/pull/91",
+          "state": "open",
+          "draft": true,
+          "merged": false,
+          "created_at": "2026-11-13T03:29:19Z",
+          "updated_at": "2026-11-13T03:30:17Z",
+          "closed_at": null,
+          "merged_at": null,
+          "base_ref": "fix/strict-existing-chat-reply-correlation-2026-11-12",
+          "head_ref": "fix/brave-session-epoch-stale-send-2026-11-13",
+          "pr_head_sha": "30a46d49c34a2d9378e8ce7b07e436b02a69c93f",
+          "branch_tip_sha": "30a46d49c34a2d9378e8ce7b07e436b02a69c93f",
+          "pr_head_matches_branch_tip": true
+        },
         {
           "number": 90,
           "title": "Draft: reject nested SQLite ancestor aliases before reference DB open",
@@ -3004,8 +3021,8 @@
           "merged_at": null,
           "base_ref": "main",
           "head_ref": "docs/eik-repository-onboarding-2026-11-11",
-          "pr_head_sha": "418e3cacce91d61366314151300b4e7791204620",
-          "branch_tip_sha": "418e3cacce91d61366314151300b4e7791204620",
+          "pr_head_sha": "5cad9ebbd725ffbe9cec133d9ee5d37a0973c94a",
+          "branch_tip_sha": "5cad9ebbd725ffbe9cec133d9ee5d37a0973c94a",
           "pr_head_matches_branch_tip": true
         },
         {
