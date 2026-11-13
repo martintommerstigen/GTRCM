@@ -11,3 +11,5 @@
 **Evidence discipline:** author → exact repository/ref/commit/path/blob SHA → test/negative control → prior original → later correction → bounded conclusion. Distinguish ontology, representation, conditional derivation, negative result and physical test. No P0 → all natural constants is established. Do not copy private source into public Baton.
 
 **Operating boundary:** Only Skin talks to Core; only Core changes Core. Preserve `PAUSE_UI_WRITES`, consent, and no blind resend after uncertain delivery. A ChatGPT conversation address is not an enduring person or a verified active run.
+
+**Local newcomer link check:** `python3 -m unittest -v test_newcomer_links.py` validates relative links and research-boundary wording on a checkout; it does not certify branch completeness, external sources or physical results.
