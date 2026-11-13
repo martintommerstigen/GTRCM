@@ -65,6 +65,22 @@ class NewcomerNavigationTest(unittest.TestCase):
                 self.assertIn("ab0a095", text)
                 self.assertIn("single-shot", text.lower())
 
+    def test_branch_inventory_and_r97_route(self):
+        import json
+
+        inventory = json.loads((ROOT / "docs/BRANCH_NAME_INVENTORY.json").read_text(encoding="utf-8"))
+        self.assertEqual(inventory["repository"], "martintommerstigen/GTRCM")
+        self.assertEqual(inventory["branch_count"], len(inventory["branches"]))
+        self.assertEqual(len(inventory["branches"]), len(set(inventory["branches"])))
+        self.assertIn("RustWorld", inventory["branches"])
+        for relpath in ENTRYPOINTS:
+            with self.subTest(path=relpath):
+                text = (ROOT / relpath).read_text(encoding="utf-8")
+                self.assertIn("BRANCH_NAME_INVENTORY.json", text)
+                self.assertIn("pull/166", text)
+                self.assertIn("multitrial_parity_information.py", text)
+                self.assertIn("n=5", text)
+
     def test_start_card_and_epistemic_boundaries(self):
         start = (ROOT / ENTRYPOINTS[0]).read_text(encoding="utf-8")
         card = (ROOT / ENTRYPOINTS[1]).read_text(encoding="utf-8")
