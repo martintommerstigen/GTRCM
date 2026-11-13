@@ -11,19 +11,20 @@
     ],
     "rustworld": "historical GTRCM branch, not standalone repository",
     "inventory_snapshot_branch_counts": {
-      "GTRCM": 358,
-      "Baton": 90
+      "GTRCM": 359,
+      "Baton": 91
     },
     "fresh_branch_name_only_counts": {
-      "GTRCM": 358,
-      "Baton": 90
+      "GTRCM": 359,
+      "Baton": 91
     },
     "fresh_branch_name_additions": {
       "GTRCM": [
         "research/vanja-r79v-reader-information-gate-2026-11-13",
         "research/vanja-r80v-unlabeled-preparation-alias-2026-11-13",
         "research/vanja-r81v-two-time-witness-2026-11-13",
-        "research/vanja-r82v-autonomous-clock-gated-witness-2026-11-13"
+        "research/vanja-r82v-autonomous-clock-gated-witness-2026-11-13",
+        "research/vanja-r83v-reciprocal-witness-feedback-2026-11-13"
       ],
       "Baton": [
         "feature/agent-discovery-onboarding-2026-11-13",
@@ -31,7 +32,8 @@
         "fix/observer-empty-turn-correlation-2026-11-13",
         "research/ashild-transitive-source-visibility-2026-11-13",
         "fix/private-forum-sqlite-open-2026-11-13",
-        "fix/private-sqlite-ancestor-path-2026-11-13"
+        "fix/private-sqlite-ancestor-path-2026-11-13",
+        "fix/brave-session-epoch-stale-send-2026-11-13"
       ]
     },
     "fresh_enumeration_pagination": {
@@ -39,13 +41,13 @@
         100,
         100,
         100,
-        58
+        59
       ],
       "Baton": [
-        90
+        91
       ]
     },
-    "caution": "13 Nov 2026: 448 branch names reenumerated (358 GTRCM + 90 Baton), 74 selected anchors and 63 source tasks. Three new head SHAs and source blobs verified; 445 older head SHAs are prior snapshot values. No full history, blind newcomer trial or Greg-live verification."
+    "caution": "13 Nov 2026 03:30 UTC: 450 branch heads freshly reenumerated non-atomically (359 GTRCM + 91 Baton), 74 selected source anchors and 63 routes. R83V branch currently aliases R82V head; no new R83 result. Baton PR #91 source and tests checked; not installed or live-tested on Greg. Complete histories and independent fresh-LLM trial remain outstanding."
   },
   "grading": {
     "source_route_correct": "exact repository/ref/path; expected blob SHA matches or drift explicitly reported",
