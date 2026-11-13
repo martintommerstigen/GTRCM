@@ -1,0 +1,32 @@
+name: GTRCM R81V paired reversible witness
+
+on:
+  push:
+    branches:
+      - research/vanja-r81v-two-time-witness-2026-11-13
+  pull_request:
+    paths:
+      - 'experiments/vanja/r81v/**'
+      - 'research/vanja/r81v/**'
+      - '.github/workflows/gtrcm-r81v-two-time-witness.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  paired-witness:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Compile exact certificate
+        run: python3 -m py_compile experiments/vanja/r81v/two_time_witness.py
+      - name: R81V paired witness exact and negative tests
+        run: python3 -m unittest -v experiments.vanja.r81v.two_time_witness
+      - name: Inherited R80V preparation-alias regression
+        run: python3 -m unittest -v experiments.vanja.r80v.unlabelled_preparation_alias
+      - name: Inherited R79V labelled-reader regression
+        run: python3 -m unittest -v experiments.vanja.r79v.readout_information_gate
