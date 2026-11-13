@@ -3,7 +3,7 @@
 
 ## Current checked delta — S61–S63 (13 November 2026)
 
-**358 GTRCM + 90 Baton = 448** observed branch names; **74** selected source anchors; [63-case routing fixture](2026-11-11_LLM_ROUTING_QA_FIXTURE.json). These are dated, non-atomic observations; only three latest branch head SHAs were freshly checked against PR metadata in this pass.
+**359 GTRCM + 91 Baton = 450** observed branch heads (fresh non-atomic REST scan, 13 Nov 03:30 UTC); **74** selected source anchors; [63-case routing fixture](2026-11-11_LLM_ROUTING_QA_FIXTURE.json). **New navigation caution:** the R83V branch currently points to the exact R82V commit, so do not report an R83V result. [Baton PR #91](https://github.com/martintommerstigen/Baton/pull/91) fixes a distinct same-chat Stop/re-arm stale-send race in a draft Brave content script; source CI passed, no Greg installation verified.
 
 - **S61 — R82V autonomous witness:** [exact original](https://github.com/martintommerstigen/GTRCM/blob/research/vanja-r82v-autonomous-clock-gated-witness-2026-11-13/research/vanja/r82v/2026-11-13_R82V_C288_C296_AUTONOMOUS_CLOCK_GATED_WITNESS.md); PR #151 removes R81V's externally scheduled CNOT in a specified reversible clock-gated CTMC, not the imported terminal time/readout, blank preparation, rate choices or thermodynamics.
 - **S62 — Baton PR #89 first-open SQLite permissions:** [exact original](https://github.com/martintommerstigen/Baton/blob/fix/private-forum-sqlite-open-2026-11-13/baton_private_sqlite_reference.py); fixes the 0644-before-chmod gap and direct link/path checks, but misses nested ancestor aliases and hostile same-UID races.
