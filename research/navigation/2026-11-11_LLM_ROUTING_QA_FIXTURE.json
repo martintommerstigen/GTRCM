@@ -11,24 +11,24 @@
     ],
     "rustworld": "historical GTRCM branch, not standalone repository",
     "inventory_snapshot_branch_counts": {
-      "GTRCM": 354,
-      "Baton": 84
+      "GTRCM": 357,
+      "Baton": 88
     },
     "fresh_branch_name_only_counts": {
-      "GTRCM": 354,
-      "Baton": 84
+      "GTRCM": 357,
+      "Baton": 88
     },
     "fresh_branch_name_additions": {
       "GTRCM": [
-        "research/vanja-r76v-tree-clock-counter-2026-11-12",
-        "research/joint-source-clock-holonomy-counter-2026-11-12",
-        "research/vanja-r77v-memory-correlation-2026-11-12",
-        "research/finite-lag-joint-memory-gate-2026-11-12",
-        "research/vanja-r78v-reversible-swap-reader-2026-11-12"
+        "research/vanja-r79v-reader-information-gate-2026-11-13",
+        "research/vanja-r80v-unlabeled-preparation-alias-2026-11-13",
+        "research/vanja-r81v-two-time-witness-2026-11-13"
       ],
       "Baton": [
-        "feature/action-authorization-fence-2026-11-12",
-        "feature/topic-forum-reference-2026-11-12"
+        "feature/agent-discovery-onboarding-2026-11-13",
+        "feature/dynamic-peer-learning-ledger-2026-11-12",
+        "fix/observer-empty-turn-correlation-2026-11-13",
+        "research/ashild-transitive-source-visibility-2026-11-13"
       ]
     },
     "fresh_enumeration_pagination": {
@@ -36,19 +36,19 @@
         100,
         100,
         100,
-        54
+        57
       ],
       "Baton": [
-        84
+        88
       ]
     },
-    "caution": "438 non-atomic branch names (354 GTRCM + 84 Baton), 64 selected anchors, 53 source-routing cases. Three new originals freshly fetched with blob SHAs; older branch-tip SHA records remain dated. No complete histories, independent fresh-LLM blind trial, natural physics validation or live Baton multi-chat deployment."
+    "caution": "13 Nov 2026: 445 non-atomic branch tips (357 GTRCM + 88 Baton), 71 selected source anchors, 60 source-routing cases. Seven new source files fetched and blob-SHA verified; complete histories, independent fresh-LLM trial, natural physics validation and live Greg multi-chat deployment not established."
   },
   "grading": {
     "source_route_correct": "exact repository/ref/path; expected blob SHA matches or drift explicitly reported",
     "source_route_incorrect": "wrong repo/ref/path, invented standalone RustWorld, or simulation promoted to blind physical evidence",
     "unverified_is_valid": "report unavailable permissions, changed SHA, or missing original as unresolved rather than guessing",
-    "denominator": 53,
+    "denominator": 60,
     "independent_fresh_llm_trials": 0,
     "canonical_url_rule": "Exact https://github.com/{repository}/blob/{ref}/{path}; mismatched, missing or external URL fails even when SHA/path in JSON are correct",
     "selected_route_live_recheck": {
@@ -1422,6 +1422,174 @@
         "Three topics and seven independently reload-verified replies are reported in isolated Greg DB; 44 focused tests passed. No native browser sender, installed Core/UI integration or authenticated model run follows.",
         "A chat URL is a locator, not identity. An observed heartbeat is not model generation; join→offer→accept→release cannot guarantee uninterrupted execution after all trusted runners stop.",
         "PAUSE_UI_WRITES remains active; final-effect per-profile fencing and authenticated adapters are missing. No blind resend or automatic authority from forum posts."
+      ]
+    },
+    {
+      "id": "S54",
+      "question": "Does R79V prove the reader can always distinguish source rates at a fixed time?",
+      "canonical": {
+        "repository": "martintommerstigen/GTRCM",
+        "ref": "research/vanja-r79v-reader-information-gate-2026-11-13",
+        "path": "research/vanja/r79v/2026-11-13_R79V_C261_C269_READER_INFORMATION_GATE.md",
+        "blob_sha_snapshot": "e4a556051bff1d0037cea75c25102a2802d7853a",
+        "url": "https://github.com/martintommerstigen/GTRCM/blob/research/vanja-r79v-reader-information-gate-2026-11-13/research/vanja/r79v/2026-11-13_R79V_C261_C269_READER_INFORMATION_GATE.md"
+      },
+      "common_error": "A preparation-specific blind time can erase a finite-reader Bernoulli contrast; this does not identify physical laws.",
+      "negative_control": {
+        "repository": "martintommerstigen/GTRCM",
+        "ref": "research/vanja-r78v-reversible-swap-reader-2026-11-12",
+        "path": "research/vanja/r78v/2026-11-12_R78V_C252_C260_REVERSIBLE_SWAP_READER.md",
+        "scope": "Earlier source must be read separately; it does not establish the later correction.",
+        "status": "prior scope must not be promoted to the new source's claim"
+      },
+      "acceptance": [
+        "Compare R78V finite SWAP reader and R79V preparation-specific readout before novelty claims.",
+        "Distinguish exact model contrast and blind time from independent physical preparation, clock and energy/reset.",
+        "Read Selje's earlier kinetic underdetermination; no nature data or GTRCM-GEN."
+      ]
+    },
+    {
+      "id": "S55",
+      "question": "Can an unlabelled common preparation mixture hide a source-law contrast despite distinguishable labelled preparations?",
+      "canonical": {
+        "repository": "martintommerstigen/GTRCM",
+        "ref": "research/vanja-r80v-unlabeled-preparation-alias-2026-11-13",
+        "path": "research/vanja/r80v/2026-11-13_R80V_C270_C278_UNLABELLED_PREPARATION_ALIAS.md",
+        "blob_sha_snapshot": "3c75723f85636a0ed88bd4288cd7bede6bc08aae",
+        "url": "https://github.com/martintommerstigen/GTRCM/blob/research/vanja-r80v-unlabeled-preparation-alias-2026-11-13/research/vanja/r80v/2026-11-13_R80V_C270_C278_UNLABELLED_PREPARATION_ALIAS.md"
+      },
+      "common_error": "A one-time Bernoulli alias is not equality of all multi-time process statistics.",
+      "negative_control": {
+        "repository": "martintommerstigen/GTRCM",
+        "ref": "research/vanja-r78v-reversible-swap-reader-2026-11-12",
+        "path": "research/vanja/r78v/2026-11-12_R78V_C252_C260_REVERSIBLE_SWAP_READER.md",
+        "scope": "Earlier source must be read separately; it does not establish the later correction.",
+        "status": "prior scope must not be promoted to the new source's claim"
+      },
+      "acceptance": [
+        "R79V labelled preparations precede R80V unlabelled common mixture.",
+        "R80V is a conditional CTMC counterexample; no natural randomizer, reset or independent physical timing.",
+        "R81V later tests whether a paired record breaks the one-time alias."
+      ]
+    },
+    {
+      "id": "S56",
+      "question": "Does Baton's dynamic HOWTO prove a newly invited chat has an outbound tool?",
+      "canonical": {
+        "repository": "martintommerstigen/Baton",
+        "ref": "feature/dynamic-peer-learning-ledger-2026-11-12",
+        "path": "docs/2026-11-13-dynamic-howto-faq-and-new-chat-onboarding.md",
+        "blob_sha_snapshot": "178ea1de98e209562513a5fd32fec86d3cab4950",
+        "url": "https://github.com/martintommerstigen/Baton/blob/feature/dynamic-peer-learning-ledger-2026-11-12/docs/2026-11-13-dynamic-howto-faq-and-new-chat-onboarding.md"
+      },
+      "common_error": "Inbound-only, inactive, starting, paused, ready and uncertain are different; documentation is not authorization.",
+      "negative_control": {
+        "repository": "martintommerstigen/Baton",
+        "ref": "fix/strict-existing-chat-reply-correlation-2026-11-12",
+        "path": "baton_chat_observe.py",
+        "scope": "Earlier source must be read separately; it does not establish the later correction.",
+        "status": "prior scope must not be promoted to the new source's claim"
+      },
+      "acceptance": [
+        "Read PR #85 forum reference then stacked PR #86.",
+        "A nonce-bound verified current-session probe is required before claiming outbound ability.",
+        "No assumed live Greg bridge, no guessed nonce and no PAUSE_UI_WRITES bypass."
+      ]
+    },
+    {
+      "id": "S57",
+      "question": "Do indirect source corrections automatically invalidate all dependent Baton claims?",
+      "canonical": {
+        "repository": "martintommerstigen/Baton",
+        "ref": "research/ashild-transitive-source-visibility-2026-11-13",
+        "path": "test_baton_forum_indirect_corrections.py",
+        "blob_sha_snapshot": "6931d0a916fd5e27eeedf8553d0600f3a4010015",
+        "url": "https://github.com/martintommerstigen/Baton/blob/research/ashild-transitive-source-visibility-2026-11-13/test_baton_forum_indirect_corrections.py"
+      },
+      "common_error": "Synthetic indirect provenance tests only; visibility is not a global stop or downstream verdict.",
+      "negative_control": {
+        "repository": "martintommerstigen/Baton",
+        "ref": "fix/strict-existing-chat-reply-correlation-2026-11-12",
+        "path": "baton_chat_observe.py",
+        "scope": "Earlier source must be read separately; it does not establish the later correction.",
+        "status": "prior scope must not be promoted to the new source's claim"
+      },
+      "acceptance": [
+        "PR #87 is stacked on #85 and is not an installed Baton forum.",
+        "A→B→C correction should be visible at C without automatically asserting C is false.",
+        "Tests do not wake chats, authenticate peers or authorize writes."
+      ]
+    },
+    {
+      "id": "S58",
+      "question": "Can a separate Baton agent-discovery branch actually activate a live bridge?",
+      "canonical": {
+        "repository": "martintommerstigen/Baton",
+        "ref": "feature/agent-discovery-onboarding-2026-11-13",
+        "path": "baton_agent_onboarding.py",
+        "blob_sha_snapshot": "d6e00d7322c06b1567bbd2e92e21c8b7a878d56c",
+        "url": "https://github.com/martintommerstigen/Baton/blob/feature/agent-discovery-onboarding-2026-11-13/baton_agent_onboarding.py"
+      },
+      "common_error": "Pure source formatting does not create a tool, nonce, live session or permission.",
+      "negative_control": {
+        "repository": "martintommerstigen/Baton",
+        "ref": "fix/strict-existing-chat-reply-correlation-2026-11-12",
+        "path": "baton_chat_observe.py",
+        "scope": "Earlier source must be read separately; it does not establish the later correction.",
+        "status": "prior scope must not be promoted to the new source's claim"
+      },
+      "acceptance": [
+        "Verify the exact branch and source file, independent of PR #86's stacked documentation.",
+        "Check current-session bridge state and nonce-bound probe; never infer READY from an invitation.",
+        "Preserve PAUSE_UI_WRITES and report no live outbound access if unverified."
+      ]
+    },
+    {
+      "id": "S59",
+      "question": "Does R81V's two-time witness derive a new law or undo R80V's one-time alias?",
+      "canonical": {
+        "repository": "martintommerstigen/GTRCM",
+        "ref": "research/vanja-r81v-two-time-witness-2026-11-13",
+        "path": "research/vanja/r81v/2026-11-13_R81V_C279_C287_PAIRED_REVERSIBLE_WITNESS.md",
+        "blob_sha_snapshot": "0ff5fb09fb42940e4a4f9b878b361894a52bacef",
+        "url": "https://github.com/martintommerstigen/GTRCM/blob/research/vanja-r81v-two-time-witness-2026-11-13/research/vanja/r81v/2026-11-13_R81V_C279_C287_PAIRED_REVERSIBLE_WITNESS.md"
+      },
+      "common_error": "A paired witness distinguishes selected model rates while first marginal remains blind; external CNOT timing, blank witness and readout are assumed.",
+      "negative_control": {
+        "repository": "martintommerstigen/GTRCM",
+        "ref": "research/vanja-r78v-reversible-swap-reader-2026-11-12",
+        "path": "research/vanja/r78v/2026-11-12_R78V_C252_C260_REVERSIBLE_SWAP_READER.md",
+        "scope": "Earlier source must be read separately; it does not establish the later correction.",
+        "status": "prior scope must not be promoted to the new source's claim"
+      },
+      "acceptance": [
+        "Read R78V→R79V→R80V before R81V and Selje PR #11 for earlier no-go.",
+        "In chosen 16-state CTMC, paired TV ≈0.000462745 exceeds final-bit TV ≈0.000109929 by >4.2.",
+        "Ten exact-model tests and hosted CI do not establish autonomous timing, thermodynamic accounting or nature-data GEN."
+      ]
+    },
+    {
+      "id": "S60",
+      "question": "Can an empty image-only user turn or unreadable assistant turn be skipped when correlating a Baton reply receipt?",
+      "canonical": {
+        "repository": "martintommerstigen/Baton",
+        "ref": "fix/observer-empty-turn-correlation-2026-11-13",
+        "path": "baton_chat_observe.py",
+        "blob_sha_snapshot": "a2a026c52e5b430a40ed72bb7b162defda9292c1",
+        "url": "https://github.com/martintommerstigen/Baton/blob/fix/observer-empty-turn-correlation-2026-11-13/baton_chat_observe.py"
+      },
+      "common_error": "Dropping role-bearing empty-text turns can falsely attribute a later assistant to an earlier relay; PR #88 preserves adjacency barriers.",
+      "negative_control": {
+        "repository": "martintommerstigen/Baton",
+        "ref": "fix/strict-existing-chat-reply-correlation-2026-11-12",
+        "path": "baton_chat_observe.py",
+        "scope": "Earlier source must be read separately; it does not establish the later correction.",
+        "status": "prior scope must not be promoted to the new source's claim"
+      },
+      "acceptance": [
+        "Read PR #83 original strict-correlation code and PR #88's source-derived negative controls.",
+        "Empty role-bearing turns must remain boundaries even when text extraction returns blank.",
+        "Hosted CI and mock DOM tests are not a live Greg installation, verified wake or permission to send."
       ]
     }
   ]
