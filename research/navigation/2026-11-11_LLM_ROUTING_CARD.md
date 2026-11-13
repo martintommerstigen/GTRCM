@@ -1,27 +1,23 @@
-# New LLM — 90-second source-routing card
+# New LLM — 90-second source-routing card (draft-branch index)
 
-**13 November 2026 · source navigation, not authorization.**
+**13 November 2026.** Prefer the stable [GTRCM main newcomer card](https://github.com/martintommerstigen/GTRCM/blob/main/docs/NEW_LLM_90_SECOND.md) for immediate onboarding. This draft-branch card points to the detailed provenance indexes.
 
-**362 GTRCM + 95 Baton = 457** branch heads re-enumerated via paginated GitHub REST (non-atomic); **84** selected source anchors; [72-case routing fixture](2026-11-11_LLM_ROUTING_QA_FIXTURE.json); **243** PR records refreshed (152 GTRCM, 91 Baton). These counts are dated snapshots, not full commit-history reads. No independent fresh-LLM blind trial or Greg deployment test.
+**Fresh branch names:** 365 GTRCM + 100 Baton = **465**. **Fresh PR metadata:** 155 GTRCM + 96 Baton = **251**. **89** selected source anchors and **77** machine-readable source questions. Older branch SHA snapshots are retained from prior runs; **only eight new PR-head SHAs** were checked, so do not call the entire SHA inventory freshly verified. Non-atomic snapshot, no full branch histories or independent new-LLM blind trial.
 
-## Choose by question
-
-| Need | Start here | Evidence boundary |
+| Need | Start | Boundary |
 | --- | --- | --- |
-| GTRCM foundations or a new physics claim | [Canonical program](../../GTRCM_KANONISK_GRUNNPROGRAM.md) → [negative results](../../NEGATIVE_RESULTS.md) → [open problems](../../OPEN_PROBLEMS.md) | Do not rebrand conditional CTMC results as natural laws |
-| Has this been studied before? | [Question-first router](2026-11-12_QUESTION_FIRST_ROUTER.md) → [72 source cases](2026-11-11_LLM_ROUTING_QA_FIXTURE.json) | Read earliest checked original **and** later correction |
-| Find any branch or PR | [457-branch SHA snapshot](2026-11-11_EIK_OWNER_REPOS_AND_BRANCH_TIPS.json) → [243-PR lifecycle map](2026-11-12_EIK_PR_LIFECYCLE_INDEX.json) | Branch, PR, CI and installed code are different |
-| RustWorld / Hugin / 525 | [Original-code map](2026-11-12_RUSTWORLD_CODE_FIRST.md) → [RustWorld branch](https://github.com/martintommerstigen/GTRCM/tree/RustWorld) | Historical GTRCM branch, not a third repo |
-| Baton conversation transport / safety | [Baton start](https://github.com/martintommerstigen/Baton/blob/main/START_HERE.md) | No implicit tool, Greg or send authority |
+| Foundations / negative physics results | [Canonical program](../../GTRCM_KANONISK_GRUNNPROGRAM.md) → [negative results](../../NEGATIVE_RESULTS.md) → [open problems](../../OPEN_PROBLEMS.md) | Conditional models are not natural laws |
+| Has this exact question already been tested? | [Question-first router](2026-11-12_QUESTION_FIRST_ROUTER.md) → [77 source cases](2026-11-11_LLM_ROUTING_QA_FIXTURE.json) | Read earliest checked original and later correction |
+| Find branches / PRs | [465-name inventory, dated SHA snapshots](2026-11-11_EIK_OWNER_REPOS_AND_BRANCH_TIPS.json) → [251-PR lifecycle index](2026-11-12_EIK_PR_LIFECYCLE_INDEX.json) | PR head, branch head, CI and installed code are distinct |
+| RustWorld / Hugin / 525 | [Code-first map](2026-11-12_RUSTWORLD_CODE_FIRST.md) → [historical RustWorld branch](https://github.com/martintommerstigen/GTRCM/tree/RustWorld) | RustWorld is not a third repository |
+| Baton transport / peer discussions | [Baton main newcomer card](https://github.com/martintommerstigen/Baton/blob/main/docs/NEW_LLM_90_SECOND.md) | No automatic Greg authority |
 
-## Latest distinct source routes
+## New original routes S73–S77
 
-- **S70 — R86V:** [Exact code](https://github.com/martintommerstigen/GTRCM/blob/research/vanja-r86v-stationary-count-fluctuations-2026-11-13/experiments/vanja/r86v/finite_clock_fluctuations.py), [draft PR #155](https://github.com/martintommerstigen/GTRCM/pull/155). Stationary reversible source counts are overdispersed; internal-clock count ratios remain noisy. No physical counter, reset or natural-law derivation.
-- **S71 — Baton PR #94:** [Exact code](https://github.com/martintommerstigen/Baton/blob/research/ashild-use-instance-assessments-2026-11-13/baton_forum_reference.py), [draft PR #94](https://github.com/martintommerstigen/Baton/pull/94). Two uses of A by B require distinct use IDs; a source-bound verdict does not authenticate a reviewer. No live peer test.
+- **S73 — [R88V detector alias #157](https://github.com/martintommerstigen/GTRCM/pull/157):** A selected 16-state backacting detector reproduces R87V's mixed-count signature through fourth order; fifth-order/variance tests separate models. [Exact code](https://github.com/martintommerstigen/GTRCM/blob/research/vanja-r88v-detector-backaction-alias-2026-11-13/experiments/vanja/r88v/detector_backaction_alias.py).
+- **S74 — [R89V endpoint falsifier #158](https://github.com/martintommerstigen/GTRCM/pull/158):** Initial-clock-conditioned source endpoints distinguish the two specific unchanged models without full event-count access. [Exact code](https://github.com/martintommerstigen/GTRCM/blob/research/vanja-r89v-endpoint-clock-falsifier-2026-11-13/experiments/vanja/r89v/endpoint_clock_falsifier.py).
+- **S75 — [Baton #98 Greg wake pilot](https://github.com/martintommerstigen/Baton/pull/98):** PR reports active Greg service and source-observed wake/replies; this was **not independently rechecked on Greg**. [Original wake code](https://github.com/martintommerstigen/Baton/blob/feature/som-internal-post-links-2026-11-13/baton_idle_wake.py).
+- **S76 — [Baton #99 task-scoped reply attribution](https://github.com/martintommerstigen/Baton/pull/99):** Same chat/topic is insufficient; bind outgoing user-turn parent and independently reloaded reply parent. Offline reference, no production sender adapter. [Exact code](https://github.com/martintommerstigen/Baton/blob/fix/ashild-task-reply-correlation-2026-11-13/baton_multiroom_reference.py).
+- **S77 — [Baton #100 writer-clock correction](https://github.com/martintommerstigen/Baton/pull/100):** A local writer's backdated/future timestamp distorts idle silence age; draft uses first observed episode time. Hosted tests passed, **not installed on Greg**. [Corrected source](https://github.com/martintommerstigen/Baton/blob/fix/ashild-wake-activity-clock-2026-11-13/baton_idle_wake.py).
 
-- **S72 — Baton PR #95:** [Exact reference code](https://github.com/martintommerstigen/Baton/blob/research/ashild-attested-use-proposals-2026-11-13/baton_use_claims_reference.py), [draft PR #95](https://github.com/martintommerstigen/Baton/pull/95). An untrusted first writer must not reserve a source-use key; separate proposals from trusted-Core attestations. Simulated verifier and hosted CI, not production authorization.\n
-**Earlier S67–S69 remain in the [72-case fixture](2026-11-11_LLM_ROUTING_QA_FIXTURE.json) and [question router](2026-11-12_QUESTION_FIRST_ROUTER.md).**
-
-**Provenance rule:** author → repository → exact ref/commit → file/blob SHA → test or negative control → later correction → narrow defensible claim. Source tests are not live peer communication or physical validation. Preserve `PAUSE_UI_WRITES`, no blind resend, and public/private separation.
-
-[Prior detailed routing card (historical snapshot)](2026-11-13_LLM_ROUTING_CARD_HISTORY.md).
+**Provenance:** author → repository → exact ref/path/blob SHA → earliest original → negative control → later correction → narrow claim. Preserve `PAUSE_UI_WRITES`, explicit consent, no blind resend, and private/public source boundaries. [Prior historical routing card](2026-11-13_LLM_ROUTING_CARD_HISTORY.md).
