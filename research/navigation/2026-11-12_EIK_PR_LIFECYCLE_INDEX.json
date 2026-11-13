@@ -1,7 +1,7 @@
 {
   "schema": "eik-github-pr-lifecycle-index/v1",
   "snapshot_date_utc": "2026-11-13",
-  "collection": "13 Nov 2026 incremental: 149 GTRCM + 88 Baton PRs (237 total); new Baton PR #92 and its head SHA checked; older PR metadata retained from prior dated snapshot, not fully re-fetched.",
+  "collection": "13 Nov 2026 full REST re-enumeration: 151 GTRCM + 89 Baton PRs (240 total), mapped against non-atomic 361+93 branch-head snapshot; not a complete commit-history audit.",
   "scope": "Owner-affiliated repositories visible through authenticated GitHub connector",
   "interpretation": [
     "This is PR lifecycle metadata, not a full code review or complete commit history.",
@@ -13,25 +13,61 @@
     "Never infer authorization to operate Greg or wake another ChatGPT conversation from this index.",
     "R74V #141 is based on R73V, and R75V #142 is based on R74V: stacked draft PRs are NOT independent main merges. Baton #83 Greg read-only audit and tests do not mean the old installed release was replaced.",
     "2026-11-13 source return: R81V PR #150 is stacked on R80V; Baton PR #88 is stacked on PR #83 and prevents empty role-bearing DOM turns from disappearing during reply correlation. Neither is merged or installed. 445 branch tips and 231 PRs were freshly enumerated; no full commit histories or independent new-LLM blind test.",
-    "2026-11-13 02:43 UTC incremental check: new PR head SHAs and states fetched live; older entries preserved from previous complete REST snapshot. Stacked draft bases must be read before a newer PR; neither CI nor draft PR is deployed code."
+    "2026-11-13 02:43 UTC incremental check: new PR head SHAs and states fetched live; older entries preserved from previous complete REST snapshot. Stacked draft bases must be read before a newer PR; neither CI nor draft PR is deployed code.",
+    "13 Nov 2026 R84V #153 and R85V #154 are stacked draft CTMC studies; Baton #93 is a stacked draft preserving parallel, potentially disputed source assessments. Neither hosted CI nor PR existence demonstrates installed Greg or physical laws."
   ],
   "repositories": [
     {
       "summary": {
         "repository": "martintommerstigen/GTRCM",
-        "branch_count": 359,
-        "pr_count": 149,
-        "open": 149,
-        "open_draft": 148,
+        "branch_count": 361,
+        "pr_count": 151,
+        "open": 151,
+        "open_draft": 150,
         "open_ready": 1,
         "merged": 0,
         "closed_unmerged": 0,
         "head_sha_differs_from_current_branch": [
           78,
-          79
+          79,
+          112
         ]
       },
       "pull_requests": [
+        {
+          "number": 154,
+          "title": "Vanja–Ronja R85V / C315–C323: stationary path activity distinguishes reversible laws without a nonequilibrium preparation",
+          "url": "https://github.com/martintommerstigen/GTRCM/pull/154",
+          "state": "open",
+          "draft": true,
+          "merged": false,
+          "created_at": "2026-11-13T05:27:53Z",
+          "updated_at": "2026-11-13T05:27:53Z",
+          "closed_at": null,
+          "merged_at": null,
+          "base_ref": "research/vanja-r84v-equilibrium-lag-resource-2026-11-13",
+          "head_ref": "research/vanja-r85v-equilibrium-path-activity-2026-11-13",
+          "pr_head_sha": "3158eb4b2411acf08b70cd21d9da1dff8c89ec1d",
+          "branch_tip_sha": "3158eb4b2411acf08b70cd21d9da1dff8c89ec1d",
+          "pr_head_matches_branch_tip": true
+        },
+        {
+          "number": 153,
+          "title": "Vanja–Ronja R84V / C306–C314: equilibrium terminal alias, exact lag access and preparation resource",
+          "url": "https://github.com/martintommerstigen/GTRCM/pull/153",
+          "state": "open",
+          "draft": true,
+          "merged": false,
+          "created_at": "2026-11-13T04:42:23Z",
+          "updated_at": "2026-11-13T04:42:23Z",
+          "closed_at": null,
+          "merged_at": null,
+          "base_ref": "research/vanja-r83v-reciprocal-witness-feedback-2026-11-13",
+          "head_ref": "research/vanja-r84v-equilibrium-lag-resource-2026-11-13",
+          "pr_head_sha": "ffc10c993b9275109164d771669942c72c123efe",
+          "branch_tip_sha": "ffc10c993b9275109164d771669942c72c123efe",
+          "pr_head_matches_branch_tip": true
+        },
         {
           "number": 152,
           "title": "Vanja–Ronja R83V / C297–C305: reciprocal witness feedback preserves a reader-blind joint law contrast",
@@ -720,14 +756,14 @@
           "draft": true,
           "merged": false,
           "created_at": "2026-11-11T15:30:56Z",
-          "updated_at": "2026-11-13T01:38:55Z",
+          "updated_at": "2026-11-13T05:36:50Z",
           "closed_at": null,
           "merged_at": null,
           "base_ref": "main",
           "head_ref": "docs/eik-g2-g4-repo-navigation-2026-11-11",
-          "pr_head_sha": "e0aeb97fdabbdfe824b60a7b526635b1f0887865",
-          "branch_tip_sha": "e0aeb97fdabbdfe824b60a7b526635b1f0887865",
-          "pr_head_matches_branch_tip": true
+          "pr_head_sha": "61a4c82c4cdb50f7abead20b68311723e94496cb",
+          "branch_tip_sha": "03c74ad1fe079f6c728f8230aa0903e8bb22f732",
+          "pr_head_matches_branch_tip": false
         },
         {
           "number": 111,
@@ -2570,10 +2606,10 @@
     {
       "summary": {
         "repository": "martintommerstigen/Baton",
-        "branch_count": 92,
-        "pr_count": 88,
-        "open": 75,
-        "open_draft": 75,
+        "branch_count": 93,
+        "pr_count": 89,
+        "open": 76,
+        "open_draft": 76,
         "open_ready": 0,
         "merged": 5,
         "closed_unmerged": 8,
@@ -2583,6 +2619,23 @@
         ]
       },
       "pull_requests": [
+        {
+          "number": 93,
+          "title": "Draft: preserve parallel edge assessments and expose disagreement without first-writer authority",
+          "url": "https://github.com/martintommerstigen/Baton/pull/93",
+          "state": "open",
+          "draft": true,
+          "merged": false,
+          "created_at": "2026-11-13T04:36:48Z",
+          "updated_at": "2026-11-13T04:36:48Z",
+          "closed_at": null,
+          "merged_at": null,
+          "base_ref": "fix/forum-edge-assessment-legacy-separation-2026-11-13",
+          "head_ref": "research/ashild-parallel-edge-assessments-2026-11-13",
+          "pr_head_sha": "441e3e388c36ac2a7f0bcd0661ee3e45adaff5e4",
+          "branch_tip_sha": "441e3e388c36ac2a7f0bcd0661ee3e45adaff5e4",
+          "pr_head_matches_branch_tip": true
+        },
         {
           "number": 92,
           "title": "Draft: preserve legacy premise assertions without assigning downstream edge verdicts",
@@ -2710,7 +2763,7 @@
           "draft": true,
           "merged": false,
           "created_at": "2026-11-12T22:26:18Z",
-          "updated_at": "2026-11-13T00:22:01Z",
+          "updated_at": "2026-11-13T05:26:02Z",
           "closed_at": null,
           "merged_at": null,
           "base_ref": "feature/action-authorization-fence-2026-11-12",
@@ -3050,13 +3103,13 @@
           "draft": true,
           "merged": false,
           "created_at": "2026-11-11T15:31:00Z",
-          "updated_at": "2026-11-13T01:38:17Z",
+          "updated_at": "2026-11-13T05:35:58Z",
           "closed_at": null,
           "merged_at": null,
           "base_ref": "main",
           "head_ref": "docs/eik-repository-onboarding-2026-11-11",
-          "pr_head_sha": "5cad9ebbd725ffbe9cec133d9ee5d37a0973c94a",
-          "branch_tip_sha": "5cad9ebbd725ffbe9cec133d9ee5d37a0973c94a",
+          "pr_head_sha": "72f4ef3c2b5689170fd19721a4ad0e1e9d2e61f1",
+          "branch_tip_sha": "72f4ef3c2b5689170fd19721a4ad0e1e9d2e61f1",
           "pr_head_matches_branch_tip": true
         },
         {
