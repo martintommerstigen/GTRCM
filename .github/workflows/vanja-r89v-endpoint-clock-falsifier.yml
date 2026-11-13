@@ -1,0 +1,34 @@
+name: Vanja R89V endpoint-clock falsifier
+on:
+  push:
+    branches:
+      - research/vanja-r89v-endpoint-clock-falsifier-2026-11-13
+  pull_request:
+    paths:
+      - 'experiments/vanja/r89v/**'
+      - 'research/vanja/r89v/**'
+      - '.github/workflows/vanja-r89v-endpoint-clock-falsifier.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  exact-endpoint-falsifier:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Compile R89V
+        run: python3 -m py_compile experiments/vanja/r89v/endpoint_clock_falsifier.py
+      - name: Exact endpoint certificates
+        run: python3 -m unittest -v experiments.vanja.r89v.endpoint_clock_falsifier
+      - name: R88V detector alias regression
+        run: python3 -m unittest -v experiments.vanja.r88v.detector_backaction_alias
+      - name: R87V hidden count regression
+        run: python3 -m unittest -v experiments.vanja.r87v.hidden_count_coupling
