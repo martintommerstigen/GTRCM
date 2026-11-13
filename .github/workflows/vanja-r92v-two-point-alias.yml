@@ -1,0 +1,35 @@
+name: Vanja R92V two-rate alias and clock parity
+
+on:
+  push:
+    branches:
+      - research/vanja-r92v-two-point-alias-clock-parity-2026-11-13
+  pull_request:
+    paths:
+      - 'experiments/vanja/r92v/**'
+      - 'research/vanja/r92v/**'
+      - '.github/workflows/vanja-r92v-two-point-alias.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  exact-two-point-alias:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Compile R92V
+        run: python3 -m py_compile experiments/vanja/r92v/two_point_alias_clock_parity.py
+      - name: R92V exact fraction and clock-only controls
+        run: python3 -m unittest -v experiments.vanja.r92v.two_point_alias_clock_parity
+      - name: R91V and R90V regressions
+        run: |
+          python3 -m unittest -v experiments.vanja.r91v.sampler_selection
+          python3 -m unittest -v experiments.vanja.r90v.poisson_stop_endpoint
