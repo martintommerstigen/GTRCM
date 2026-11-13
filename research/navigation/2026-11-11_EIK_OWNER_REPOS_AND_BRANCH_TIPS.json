@@ -1,7 +1,7 @@
 {
   "schema": "gtrcm-navigation-branch-tip-inventory/v1",
   "snapshot_date_utc": "2026-11-13",
-  "snapshot_kind": "13 Nov 2026 incremental refresh: 359 GTRCM + 92 Baton branch names; new Baton PR #92 branch head verified; older branch SHA entries retained from dated non-atomic scan.",
+  "snapshot_kind": "13 Nov 2026 full paginated branch-tip refresh: 361 GTRCM + 93 Baton heads (non-atomic), plus 3 directly checked source anchors; no complete branch histories.",
   "author_process": "Eik-source-return (independent run; not the historical Eik chat identity)",
   "scope": "GitHub connector owner-affiliated repositories; no claim of all account repositories outside connector",
   "cautions": [
@@ -31,25 +31,24 @@
     "2026-11-13 02:43 UTC: 358 GTRCM + 90 Baton names reenumerated. Three new branch head SHAs verified from live PR metadata; 445 older head SHAs are preserved observations, not all re-fetched this pass. Three new original blobs read (74 anchors). No full histories or blind LLM trial.",
     "2026-11-13 03:30 UTC: all 450 branch heads fetched (non-atomic). R83V branch currently shares exact commit with R82V; it is not evidence of new R83V research. Baton PR #91 is a draft on PR #83, with source CI but no installed Greg verification. This inventory is not complete history or independent LLM evaluation. Documentation branch SHA will move after write.",
     "CORRECTION 2026-11-13 03:35 UTC: R83V was only a same-SHA placeholder at 03:30 but advanced to 7c07cd74e0ecc2e1b532d23223ac37da20c55824 and gained draft PR #152. Do not treat the earlier alias observation as current; read exact R83V source and Selje/R74/R82 prior art.",
-    "13 Nov 2026 S66: Baton PR #92 adds edge-scoped reviewer assessments; legacy correction/premise rows remain visible but cannot automatically classify two downstream uses. The branch source SHA is checked; older branch tips are not all re-fetched."
+    "13 Nov 2026 S66: Baton PR #92 adds edge-scoped reviewer assessments; legacy correction/premise rows remain visible but cannot automatically classify two downstream uses. The branch source SHA is checked; older branch tips are not all re-fetched.",
+    "13 Nov 2026 S67-S69: R84 equilibrium one-time alias differs from lag access; R85 path activity assumes marked trajectory and counters; Baton PR #93 preserves contradictory source-bound edge assessments without authenticating reviewers."
   ],
   "repositories": [
     {
       "full_name": "martintommerstigen/GTRCM",
       "visibility": "private",
       "default_branch": "main",
-      "branch_count": 359,
+      "branch_count": 361,
       "api_page_sizes": [
         100,
         100,
         100,
-        59
+        61
       ],
       "duplicate_names": [],
       "all_sha_shapes_valid": true,
       "branch_families_by_name": {
-        "GTRCM": 1,
-        "RustWorld": 1,
         "alda": 1,
         "analysis": 1,
         "architecture": 1,
@@ -59,6 +58,7 @@
         "docs": 3,
         "eldrid": 1,
         "experiments": 18,
+        "GTRCM": 1,
         "hedda": 1,
         "iben": 1,
         "inger-lise": 1,
@@ -69,9 +69,10 @@
         "notes": 1,
         "reading": 1,
         "reconstruction-2026-10-06": 1,
-        "research": 227,
+        "research": 229,
         "reviews": 1,
         "ronja": 1,
+        "RustWorld": 1,
         "selje": 4,
         "sigrid": 1,
         "soelve": 1,
@@ -237,7 +238,7 @@
         },
         {
           "name": "docs/eik-g2-g4-repo-navigation-2026-11-11",
-          "head_sha": "37856fa93b123db9a961401de3a340996c7a62b5",
+          "head_sha": "03c74ad1fe079f6c728f8230aa0903e8bb22f732",
           "family_hint": "docs",
           "date_in_name_hint": "2026-11-11",
           "commit_date_utc": null,
@@ -840,7 +841,7 @@
         },
         {
           "name": "main",
-          "head_sha": "ea2f185a8f7e22096513b4e136c2a48f1ceddf84",
+          "head_sha": "8c92f47211f4dd6df7d982df267688e328f3e09e",
           "family_hint": "main",
           "date_in_name_hint": null,
           "commit_date_utc": null,
@@ -2909,6 +2910,24 @@
           "url": "https://github.com/martintommerstigen/GTRCM/tree/research/vanja-r83v-reciprocal-witness-feedback-2026-11-13"
         },
         {
+          "name": "research/vanja-r84v-equilibrium-lag-resource-2026-11-13",
+          "head_sha": "ffc10c993b9275109164d771669942c72c123efe",
+          "family_hint": "research",
+          "date_in_name_hint": "2026-11-13",
+          "commit_date_utc": null,
+          "full_history_read": false,
+          "url": "https://github.com/martintommerstigen/GTRCM/tree/research/vanja-r84v-equilibrium-lag-resource-2026-11-13"
+        },
+        {
+          "name": "research/vanja-r85v-equilibrium-path-activity-2026-11-13",
+          "head_sha": "3158eb4b2411acf08b70cd21d9da1dff8c89ec1d",
+          "family_hint": "research",
+          "date_in_name_hint": "2026-11-13",
+          "commit_date_utc": null,
+          "full_history_read": false,
+          "url": "https://github.com/martintommerstigen/GTRCM/tree/research/vanja-r85v-equilibrium-path-activity-2026-11-13"
+        },
+        {
           "name": "research/vev-operativ-perspektiv-2026-11-07",
           "head_sha": "902aaf4022079f17172925c9058f672a0c2bea4c",
           "family_hint": "research",
@@ -3345,6 +3364,15 @@
           ],
           "head_shas_reenumerated": 359,
           "notes": "Non-atomic REST page scan; docs branch may move after commit. New R83V branch currently aliases R82V head; no new result inferred."
+        },
+        "incremental_2026_11_13_0530_utc": {
+          "added": [
+            "research/vanja-r84v-equilibrium-lag-resource-2026-11-13",
+            "research/vanja-r85v-equilibrium-path-activity-2026-11-13"
+          ],
+          "removed": [],
+          "head_shas_reenumerated": 361,
+          "notes": "All branch tip SHAs re-enumerated via paginated GitHub REST. Non-atomic snapshot; documentation branch moves after commit."
         }
       }
     },
@@ -3352,9 +3380,10 @@
       "full_name": "martintommerstigen/Baton",
       "visibility": "public",
       "default_branch": "main",
-      "branch_count": 92,
+      "branch_count": 93,
       "api_page_sizes": [
-        92
+        93,
+        0
       ],
       "duplicate_names": [],
       "all_sha_shapes_valid": true,
@@ -3365,13 +3394,13 @@
         "integration": 1,
         "main": 1,
         "planning": 1,
-        "research": 26,
+        "research": 27,
         "test": 1
       },
       "branches": [
         {
           "name": "docs/eik-repository-onboarding-2026-11-11",
-          "head_sha": "72d9ef76c7ea30f4f1683c9f624f7d3b5137b47b",
+          "head_sha": "72f4ef3c2b5689170fd19721a4ad0e1e9d2e61f1",
           "family_hint": "docs",
           "date_in_name_hint": "2026-11-11",
           "commit_date_utc": null,
@@ -3938,7 +3967,7 @@
         },
         {
           "name": "main",
-          "head_sha": "f3bfe1bf076583f2240aea0a775fac24167db504",
+          "head_sha": "c967919c1e987cd2a24e1f52e87d10f84531c07d",
           "family_hint": "main",
           "date_in_name_hint": null,
           "commit_date_utc": null,
@@ -3955,6 +3984,15 @@
           "url": "https://github.com/martintommerstigen/Baton/tree/planning/cross-project-map-2026-11-10"
         },
         {
+          "name": "research/ashild-parallel-edge-assessments-2026-11-13",
+          "head_sha": "441e3e388c36ac2a7f0bcd0661ee3e45adaff5e4",
+          "family_hint": "research",
+          "date_in_name_hint": "2026-11-13",
+          "commit_date_utc": null,
+          "full_history_read": false,
+          "url": "https://github.com/martintommerstigen/Baton/tree/research/ashild-parallel-edge-assessments-2026-11-13"
+        },
+        {
           "name": "research/ashild-transitive-source-visibility-2026-11-13",
           "head_sha": "e19a1d9603ab668c9030da97f0a58cef0f7ecccb",
           "family_hint": "research",
@@ -3962,6 +4000,15 @@
           "commit_date_utc": null,
           "full_history_read": false,
           "url": "https://github.com/martintommerstigen/Baton/tree/research/ashild-transitive-source-visibility-2026-11-13"
+        },
+        {
+          "name": "research/ronja-r9-rustworld-pinned-source-2026-11-10",
+          "head_sha": "f5f71585768efb04e55bc437d3639306fec48876",
+          "family_hint": "research",
+          "date_in_name_hint": "2026-11-10",
+          "commit_date_utc": null,
+          "full_history_read": false,
+          "url": "https://github.com/martintommerstigen/Baton/tree/research/ronja-r9-rustworld-pinned-source-2026-11-10"
         },
         {
           "name": "research/ronja-r10-rustworld-source-cli-2026-11-10",
@@ -4126,15 +4173,6 @@
           "url": "https://github.com/martintommerstigen/Baton/tree/research/ronja-r27-four-session-seal-2026-11-11"
         },
         {
-          "name": "research/ronja-r9-rustworld-pinned-source-2026-11-10",
-          "head_sha": "f5f71585768efb04e55bc437d3639306fec48876",
-          "family_hint": "research",
-          "date_in_name_hint": "2026-11-10",
-          "commit_date_utc": null,
-          "full_history_read": false,
-          "url": "https://github.com/martintommerstigen/Baton/tree/research/ronja-r9-rustworld-pinned-source-2026-11-10"
-        },
-        {
           "name": "research/ronja-remote-security-2026-11-10",
           "head_sha": "f3c7d1729f9bb7b6d138e0f4242549f6fca4abbe",
           "family_hint": "research",
@@ -4222,6 +4260,14 @@
           ],
           "head_shas_reenumerated": 91,
           "notes": "Non-atomic REST page scan; docs branch may move after commit. New R83V branch currently aliases R82V head; no new result inferred."
+        },
+        "incremental_2026_11_13_0530_utc": {
+          "added": [
+            "research/ashild-parallel-edge-assessments-2026-11-13"
+          ],
+          "removed": [],
+          "head_shas_reenumerated": 93,
+          "notes": "All branch tip SHAs re-enumerated via paginated GitHub REST. Non-atomic snapshot; documentation branch moves after commit."
         }
       }
     },
@@ -4936,6 +4982,33 @@
       "source_url": "https://github.com/martintommerstigen/Baton/blob/fix/forum-edge-assessment-legacy-separation-2026-11-13/baton_forum_reference.py",
       "retrieval": "fetched_via_authorized_connector",
       "coverage": "selected source only; not a complete branch history or live installation"
+    },
+    {
+      "repository": "martintommerstigen/GTRCM",
+      "ref": "research/vanja-r84v-equilibrium-lag-resource-2026-11-13",
+      "path": "experiments/vanja/r84v/equilibrium_lag_resource.py",
+      "blob_sha": "2c122ccc4ff06326172ed618f08a355637de50a1",
+      "source_url": "https://github.com/martintommerstigen/GTRCM/blob/research/vanja-r84v-equilibrium-lag-resource-2026-11-13/experiments/vanja/r84v/equilibrium_lag_resource.py",
+      "retrieval": "fetched_via_authorized_connector",
+      "coverage": "Selected original code and hosted CI; not complete branch history, independent live experiment or Greg installation"
+    },
+    {
+      "repository": "martintommerstigen/GTRCM",
+      "ref": "research/vanja-r85v-equilibrium-path-activity-2026-11-13",
+      "path": "experiments/vanja/r85v/equilibrium_path_activity.py",
+      "blob_sha": "c4da362099d17a424b1034ec16ca92de7226ef9d",
+      "source_url": "https://github.com/martintommerstigen/GTRCM/blob/research/vanja-r85v-equilibrium-path-activity-2026-11-13/experiments/vanja/r85v/equilibrium_path_activity.py",
+      "retrieval": "fetched_via_authorized_connector",
+      "coverage": "Selected original code and hosted CI; not complete branch history, independent live experiment or Greg installation"
+    },
+    {
+      "repository": "martintommerstigen/Baton",
+      "ref": "research/ashild-parallel-edge-assessments-2026-11-13",
+      "path": "baton_forum_reference.py",
+      "blob_sha": "3844ab9f67b0f1193550b57c5311cdc9e5b851fe",
+      "source_url": "https://github.com/martintommerstigen/Baton/blob/research/ashild-parallel-edge-assessments-2026-11-13/baton_forum_reference.py",
+      "retrieval": "fetched_via_authorized_connector",
+      "coverage": "Selected original code and hosted CI; not complete branch history, independent live experiment or Greg installation"
     }
   ],
   "navigation_quality_controls": {
@@ -5286,6 +5359,31 @@
       "prior": "Baton PR #85 forum and PR #87 indirect visibility",
       "finding": "A correction/premise annotation is not a verdict for every downstream dependency edge. Legacy rows must not auto-migrate to per-use assessments.",
       "limits": "Source-bound reviewer evidence is not authenticated authorization, endorsement or deployed Baton."
+    },
+    "latest_full_tip_refresh_2026_11_13": {
+      "branch_heads": 454,
+      "gtrcm": 361,
+      "baton": 93,
+      "selected_anchors": 80,
+      "fixture_tasks": 69,
+      "full_histories_read": 0,
+      "independent_llm_trials": 0,
+      "non_atomic": true,
+      "new_branch_names": {
+        "GTRCM": {
+          "added": [
+            "research/vanja-r84v-equilibrium-lag-resource-2026-11-13",
+            "research/vanja-r85v-equilibrium-path-activity-2026-11-13"
+          ],
+          "removed": []
+        },
+        "Baton": {
+          "added": [
+            "research/ashild-parallel-edge-assessments-2026-11-13"
+          ],
+          "removed": []
+        }
+      }
     }
   }
 }
