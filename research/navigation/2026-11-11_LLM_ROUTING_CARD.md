@@ -1,9 +1,13 @@
 # New LLM — 90-second source-routing card
 **12 November 2026 · ⌁ Eik source-return · entrypoint, not permission or proof of a live system.**
 
-## Current checked delta — S64–S65 (13 November 2026)
+## New checked delta — S66 (13 November 2026)
 
-**359 GTRCM + 91 Baton = 450** branch heads in a non-atomic REST scan (13 Nov 03:30 UTC), with R83V head refreshed after a later commit; **76** selected source anchors; [65-case routing fixture](2026-11-11_LLM_ROUTING_QA_FIXTURE.json). R83V initially aliased R82V but gained a distinct commit and draft PR #152 at 03:35 UTC. Do not confuse the historical alias with the current original.
+- **S66 — Baton per-edge correction assessments:** [exact source](https://github.com/martintommerstigen/Baton/blob/fix/forum-edge-assessment-legacy-separation-2026-11-13/baton_forum_reference.py), [negative/migration tests](https://github.com/martintommerstigen/Baton/blob/fix/forum-edge-assessment-legacy-separation-2026-11-13/test_baton_forum_edge_assessments.py), [draft PR #92](https://github.com/martintommerstigen/Baton/pull/92). PR #85's legacy premise label must not silently classify B and C when they reuse the same premise and use mode; an explicit source-bound assessment applies to one dependency edge. Source-bound is not authenticated authority or endorsement. Hosted CI [43362494003](https://github.com/martintommerstigen/Baton/actions/runs/43362494003) passed; no installed Greg or live peer proof.
+
+## Previous checked delta — S64–S65 (13 November 2026)
+
+**359 GTRCM + 92 Baton = 451** branch heads in a non-atomic REST scan (13 Nov 03:30 UTC), with R83V head refreshed after a later commit; **77** selected source anchors; [66-case routing fixture](2026-11-11_LLM_ROUTING_QA_FIXTURE.json). R83V initially aliased R82V but gained a distinct commit and draft PR #152 at 03:35 UTC. Do not confuse the historical alias with the current original.
 
 - **S64 — R83V reciprocal witness feedback:** [exact original](https://github.com/martintommerstigen/GTRCM/blob/research/vanja-r83v-reciprocal-witness-feedback-2026-11-13/research/vanja/r83v/2026-11-13_R83V_C297_C305_RECIPROCAL_WITNESS_FEEDBACK.md); [PR #152](https://github.com/martintommerstigen/GTRCM/pull/152) is stacked on R82V. A 32-state model retains a reader-blind, joint-visible contrast under witness-to-source feedback. Selje and R74V have broader backaction priority; no natural law or energy closure.
 - **S65 — Baton same-chat Stop/re-arm race:** [exact patched content script](https://github.com/martintommerstigen/Baton/blob/fix/brave-session-epoch-stale-send-2026-11-13/baton_extension/content.js); [PR #91](https://github.com/martintommerstigen/Baton/pull/91) adds an epoch fence and two negative tests. Hosted CI passed; no installed Greg or live wake verification.
@@ -37,7 +41,7 @@
 3. **What is verified?** Record repository, exact ref/commit, path, observed blob SHA, source author, negative controls and evidence class: `reported / implemented-unverified / tested-simulated / tested-live / blocked`. GitHub source/CI does not prove a Greg installation, ChatGPT wake or natural physics.
 4. **What changed since the previous answer?** State the exact new correction or result. If none, do not manufacture another branch-count report.
 
-**Branch/PR lifecycle gate:** Before selecting a source branch, check the [dated cross-repository PR lifecycle index](2026-11-12_EIK_PR_LIFECYCLE_INDEX.json). It maps 234 PRs (231 earlier entries plus three individually verified new PRs) to branch tips and separates open draft, ready, merged and closed-unmerged status. Do not treat an open research PR as code on `main`; the PR head SHA may differ from the current branch tip. This is a snapshot, not live GitHub state.
+**Branch/PR lifecycle gate:** Before selecting a source branch, check the [dated cross-repository PR lifecycle index](2026-11-12_EIK_PR_LIFECYCLE_INDEX.json). It maps 237 PRs (149 GTRCM + 88 Baton, incremental snapshot) to branch tips and separates open draft, ready, merged and closed-unmerged status. Do not treat an open research PR as code on `main`; the PR head SHA may differ from the current branch tip. This is a snapshot, not live GitHub state.
 
 ## High-value routes
 
