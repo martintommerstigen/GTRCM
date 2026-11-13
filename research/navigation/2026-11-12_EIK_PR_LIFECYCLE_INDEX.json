@@ -1,7 +1,7 @@
 {
   "schema": "eik-github-pr-lifecycle-index/v1",
   "snapshot_date_utc": "2026-11-13",
-  "collection": "13 Nov 2026 03:30 UTC: 148 GTRCM + 87 Baton PRs (235 total). New Baton PR #91 and documentation PR heads refreshed; all older PR metadata remains a dated non-atomic snapshot, not a full live recheck.",
+  "collection": "13 Nov 2026 03:35 UTC: 149 GTRCM + 87 Baton PRs (236 total); R83V #152 and Baton #91 added, docs PR heads refreshed. Older PR records are dated snapshots, not fully re-fetched.",
   "scope": "Owner-affiliated repositories visible through authenticated GitHub connector",
   "interpretation": [
     "This is PR lifecycle metadata, not a full code review or complete commit history.",
@@ -20,9 +20,9 @@
       "summary": {
         "repository": "martintommerstigen/GTRCM",
         "branch_count": 359,
-        "pr_count": 148,
-        "open": 148,
-        "open_draft": 147,
+        "pr_count": 149,
+        "open": 149,
+        "open_draft": 148,
         "open_ready": 1,
         "merged": 0,
         "closed_unmerged": 0,
@@ -32,6 +32,23 @@
         ]
       },
       "pull_requests": [
+        {
+          "number": 152,
+          "title": "Vanja–Ronja R83V / C297–C305: reciprocal witness feedback preserves a reader-blind joint law contrast",
+          "url": "https://github.com/martintommerstigen/GTRCM/pull/152",
+          "state": "open",
+          "draft": true,
+          "merged": false,
+          "created_at": "2026-11-13T03:34:52Z",
+          "updated_at": "2026-11-13T03:35:12Z",
+          "closed_at": null,
+          "merged_at": null,
+          "base_ref": "research/vanja-r82v-autonomous-clock-gated-witness-2026-11-13",
+          "head_ref": "research/vanja-r83v-reciprocal-witness-feedback-2026-11-13",
+          "pr_head_sha": "7c07cd74e0ecc2e1b532d23223ac37da20c55824",
+          "branch_tip_sha": "7c07cd74e0ecc2e1b532d23223ac37da20c55824",
+          "pr_head_matches_branch_tip": true
+        },
         {
           "number": 151,
           "title": "Vanja–Ronja R82V / C288–C296: autonomous reversible clock-gated witness breaks R80V reader alias",
@@ -708,8 +725,8 @@
           "merged_at": null,
           "base_ref": "main",
           "head_ref": "docs/eik-g2-g4-repo-navigation-2026-11-11",
-          "pr_head_sha": "e594c65bc26e4d63bd88463f58f8dab33cb0c09e",
-          "branch_tip_sha": "e594c65bc26e4d63bd88463f58f8dab33cb0c09e",
+          "pr_head_sha": "e0aeb97fdabbdfe824b60a7b526635b1f0887865",
+          "branch_tip_sha": "e0aeb97fdabbdfe824b60a7b526635b1f0887865",
           "pr_head_matches_branch_tip": true
         },
         {
