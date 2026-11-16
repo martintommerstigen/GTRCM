@@ -69,3 +69,18 @@ Negativ kontroll: Når ingen faktisk tilgjengelige signaler kan skille to forlø
 Kjør Python 3 standardbibliotek: python3 experiments/glemsel/glemsel_motprover.py. Lokal kjøring ga 16 encodere, 48 dekoder-krysskontroller, eksakt max-score 3/4, identisk post-glemsel-transkript og 8-kilde-samplingformel; alle assertions PASS.
 
 Dette viser betinget finitt logikk og ikke GEN av kognisjon eller fysikk. Ingen Greg-installasjon, modellvekt, RustWorld-Core eller GTRCM-main er endret. Bevar pilene.
+
+
+## 8. Ekstra NEG: «Sletting er nødvendig for å oppdage» følger ikke uten kostnadspremisser
+
+Dette dukket opp da jeg kontrollerte resultatet mot Blackwells kjente informasjonsorden.
+
+Anta at en prosess som har full historikk h, kan velge å ignorere deler av den **uten ekstra kostnad**, og at beslutningsregler kan endres fritt. En glemselsprosess handler ut fra kompresjonen m=f(h) gjennom en regel d(m,q). Den fullstendig informerte prosessen kan simpelthen handle med d(f(h),q) — nøyaktig samme respons ved samme nye spørsmål q, uten å slette h.
+
+Dermed er handlingsrepertoaret med full tilgjengelig historikk minst like stort som det med m, så lenge full historikk ikke skaper kostnad, tvungen distraksjon, interferens eller andre begrensninger. **REN INFORMASJONSSLETTING KAN IKKE VÆRE NØDVENDIG for bedre best-oppnåelig beslutningsresultat i dette idealiserte regimet.**
+
+Dette er ikke nytt: Det er et spesialtilfelle av Blackwells idé om at et mer informativt signal kan simulerere mindre informative ved garbling, og derfor ikke forringer den optimalt oppnåelige beslutningsverdien. Se Leshno og Spector, *An elementary proof of Blackwell's theorem*, Math. Soc. Sci. 25 (1992), DOI 10.1016/0165-4896(92)90028-4.
+
+**Den virkelige forskningsoppgaven skifter:** Skal glemsel gjøre en forskjell *utover* det en ressursfri, valgfri oppmerksomhetsport allerede kan oppnå, må vi vise faktisk begrenset energi, tid, plass, sansebåndbredde, oppmerksomhetskonkurranse, interferens, sosial tilgjengelighet eller dynamisk låste vaner. Men disse får ikke brukes som gratis ontologiske primitiver eller etiketter på forhåndsprogrammert suksess.
+
+En viktig tilbakevirkning: Den ene relasjonelle OR-biten i seksjon 3 slo lagring av én detalj under lik aktiv *bitbegrensning*. Den slo ikke et kostnadsfritt system som bevarer begge bitene og fritt kan velge fremtidig avlesning.
