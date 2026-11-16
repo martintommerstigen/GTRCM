@@ -35,7 +35,7 @@ Kan ordnet konsekvens og sammenlignbare klokker undersøkes uten global masterkl
 ## 7 · Kan relasjonell organisering gi inertirespons og gravitasjonskilde?
 Et eksisterende negativt modellresultat viser at integrert relasjonell tetthet ikke automatisk er translasjonstreghet.
 
-**Motprøve:** Mål trenge to uavhengige protokoller for treghet og kildevirkning i samme genererte system. Hvis likheten bare følger av en felles definisjon, er den ikke GEN.
+**Motprøve:** Bruk to uavhengige protokoller for treghet og kildevirkning i samme genererte system. Hvis likheten bare følger av en felles definisjon, er den ikke GEN.
 
 ## 8 · Hva blir videreført fra én undersøkelse til den neste?
 Kan en senere deltaker forstå et problem bedre ved å få tilgang til tidligere motstand og korreksjon, uten å være identisk med den forrige deltakeren?
