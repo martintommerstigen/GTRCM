@@ -51,3 +51,7 @@ Dette er **representasjon, kontroll og foreløpig review**, ikke en målt økolo
 ## Åpent spørsmål
 
 Hvordan kan vi utvikle en distribusjon av empiriske kilder og revisjon som gir framtidige levende systemer faktisk virkning i beslutninger — uten å påstå at vi kjenner Gaias ønskede sluttilstand og uten å gi en suveren KI definisjonsmakt?
+
+## Videre negativ prøve: ukjent handlingsrisiko og usammenlignbare horisonter
+
+En nyttig kontrafaktisk sammenligning må bevare *symmetri i usikkerhet og tid*. En alvorlig risiko ved å avstå kan ikke alene gjøre et tiltak ufarlig når tiltakets egen risiko fortsatt er ukjent. Dessuten kan ikke kortsiktige handlingsvirkninger sammenlignes som likeverdige med langtidsvirkninger av passivitet uten felles horisont. Programmet gir nå REVIEW_UNRESOLVED_COUNTERFACTUAL ved ukjent risiko og REVIEW_INCOMPARABLE_HORIZONS når fremtidsperiodene er forskjellige. Begge betyr fortsatt undersøkelse og ingen gjennomføringstillatelse. Fem ekstra negative tester besto, samlet 82/82 på dette stadiet.
