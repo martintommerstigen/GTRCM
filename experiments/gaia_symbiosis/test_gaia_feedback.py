@@ -106,6 +106,19 @@ class GaiaTests(unittest.TestCase):
         q["prior_claims"]=[conflicting]
         self.assertEqual(assess(q)["status"],"NEI")
         self.assertEqual(len(assess(q)["ecological_gate"]["conflicts"]),1)
+    def test_incomparable_time_horizons_do_not_pass_review(self):
+        q=copy.deepcopy(P);q["counterfactual_inaction"]["horizon"]="long"
+        r=assess(q)
+        self.assertEqual(r["status"],"NEI")
+        self.assertEqual(r["ecological_gate"]["status"],"REVIEW_INCOMPARABLE_HORIZONS")
+    def test_unknown_repair_risk_not_overridden_by_severe_inaction(self):
+        q=copy.deepcopy(P)
+        q["projected_action_delta"]["harm_severity"]="unknown"
+        q["projected_action_delta"]["irreversibility"]="unknown"
+        q["projected_action_delta"]["boundary_effect"]="unknown"
+        r=assess(q)
+        self.assertEqual(r["status"],"NEI")
+        self.assertEqual(r["ecological_gate"]["status"],"REVIEW_UNRESOLVED_COUNTERFACTUAL")
     def test_no_unmeasured_success(self):
         q=copy.deepcopy(P);q["outcome"]={"observed_value":"improvement"}
         self.assertEqual(assess(q)["status"],"NEI")
