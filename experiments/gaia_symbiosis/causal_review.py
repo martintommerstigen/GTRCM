@@ -105,18 +105,25 @@ def assess_counterfactual(proposal, prior_claims=None):
     action_risk = risk(action)
     inaction_risk = risk(inaction)
     baseline_harm = risk(baseline, baseline=True)
-    if action_risk and inaction_risk:
+    action_unknown = uncertain(action)
+    inaction_unknown = uncertain(inaction)
+    baseline_unknown = uncertain(baseline, baseline=True)
+    same_horizon = action["horizon"] == inaction["horizon"]
+    if not same_horizon:
+        status = "REVIEW_INCOMPARABLE_HORIZONS"
+        rationale = "Action and inaction use different time horizons; cannot compare their risks without alignment"
+    elif action_risk and inaction_risk:
         status = "REVIEW_COMPETING_SERIOUS_ACTION_AND_INACTION_RISKS"
         rationale = "Both options may be damaging; neither a veto nor action is automatically justified"
     elif action_risk:
         status = "HOLD_PROJECTED_ACTION_RISK_REVIEWABLE"
         rationale = "Proposed action may itself cause serious harm; review source and alternatives"
+    elif action_unknown or inaction_unknown or baseline_unknown:
+        status = "REVIEW_UNRESOLVED_COUNTERFACTUAL"
+        rationale = "Material uncertainty remains, including the possibility of unrecognized harm caused by acting"
     elif inaction_risk:
         status = "REVIEW_COST_OF_INACTION"
         rationale = "Existing damage and/or inaction may be worse; this does not prove the action is beneficial"
-    elif uncertain(action) or uncertain(inaction) or uncertain(baseline, baseline=True):
-        status = "REVIEW_UNRESOLVED_COUNTERFACTUAL"
-        rationale = "Material uncertainty remains on possible consequences"
     else:
         status = "REVIEW_NO_SEVERE_DELTA_REPORTED"
         rationale = "No severe delta in supplied representation; not independent validation"
@@ -129,6 +136,7 @@ def assess_counterfactual(proposal, prior_claims=None):
         "projected_action_risk_reported": action_risk,
         "counterfactual_inaction_risk_reported": inaction_risk,
         "reported_unknowns": {x: uncertain(proposal[x], baseline=x == names[0]) for x in names},
+        "counterfactuals_share_time_horizon": same_horizon,
         "conflicts": conflicts,
         "risk_source_relation": "self-reported, not independently authenticated",
         "no_action_is_also_an_option_with_consequences": True,
