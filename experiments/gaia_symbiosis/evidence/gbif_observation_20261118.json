@@ -1,0 +1,26 @@
+{
+  "kind": "OCCURRENCE_DATABASE_RECORD_COUNT",
+  "status": "OBSERVED_DATABASE_RESPONSE_NOT_ECOLOGICAL_POPULATION_TREND",
+  "taxon": "Bombus",
+  "taxon_rank": "GENUS",
+  "gbif_taxon_key": 1340278,
+  "geography": "NO",
+  "record_year": 2025,
+  "record_count": 7391,
+  "timestamp_utc": "2026-11-18T20:09:44+00:00",
+  "taxon_query_url_claim": "https://api.gbif.org/v1/species/match?name=Bombus&rank=GENUS",
+  "count_query_url_claim": "https://api.gbif.org/v1/occurrence/search?taxonKey=1340278&country=NO&year=2025&limit=0",
+  "raw_taxon_sha256": "f438ea6627c43d824d3b981b00f63bdaf348e4b5fd83e354405cfd2632faccbf",
+  "raw_count_sha256": "aabc3901a6a7b49c8293d3a75355d3fff1e2277b07193dcedeafc40fa1ea3f7a",
+  "source_authentication": "raw snapshots from claimed GBIF endpoint; not cryptographically authenticated by GBIF",
+  "database_record_count_is_not_population_abundance": true,
+  "sampling_effort_available": false,
+  "not_inferred": [
+    "number of individual bees",
+    "population trend",
+    "bee preferences",
+    "all pollinator species",
+    "effect of technosphere on Bombus",
+    "ecological benefit from AI"
+  ]
+}
