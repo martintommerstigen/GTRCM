@@ -119,6 +119,16 @@ class GaiaTests(unittest.TestCase):
         r=assess(q)
         self.assertEqual(r["status"],"NEI")
         self.assertEqual(r["ecological_gate"]["status"],"REVIEW_UNRESOLVED_COUNTERFACTUAL")
+    def test_disputed_inaction_cost_cannot_be_discarded(self):
+        q=copy.deepcopy(P)
+        prior=copy.deepcopy(q)
+        prior["counterfactual_inaction"]["harm_severity"]="low"
+        prior["counterfactual_inaction"]["irreversibility"]="reversible"
+        prior["counterfactual_inaction"]["boundary_effect"]="unchanged"
+        q["prior_claims"]=[prior]
+        r=assess(q)
+        self.assertEqual(r["status"],"NEI")
+        self.assertTrue(any(x["stage"]=="counterfactual_inaction" for x in r["ecological_gate"]["conflicts"]))
     def test_no_unmeasured_success(self):
         q=copy.deepcopy(P);q["outcome"]={"observed_value":"improvement"}
         self.assertEqual(assess(q)["status"],"NEI")
