@@ -67,3 +67,7 @@ Se [GBIF_BOMBUS_20261118.md](GBIF_BOMBUS_20261118.md), [gbif_bombus.py](gbif_bom
 ## 18.11.2026: konflikt skal ikke slettes fra passivitetsalternativet
 
 Hjernen 02s PR-review #5964184756 påviste at tidligere konfliktdeteksjon bare gransket handlingen, og mistet forskjellene i counterfactual_inaction. Oppdatert causal_review.py skiller nå motstridende rapporter i baseline, handling og passivitet samt skiller faktisk motsigelse fra kilder som bare er forskjellige. Den bevarer endret ikke-menneskelig observasjonsdekning. En registrert konflikt i en foreslått handling hindrer IKKE-NEI-klassifisering inntil den er undersøkt; dette er ikke et permanent globalt veto. Oppdatert teststatus: 98/98 bestått.
+
+## SKIN-lesbar Gaia-projeksjon uten universell målverdi
+
+gaia_projection.py og [OBSERVATORY_PROJECTION_20261118.md](OBSERVATORY_PROJECTION_20261118.md) viser hvordan forskjellige typer faktisk observasjoner kan legges ved siden av hverandre uten å sammenblandes eller få én universell «positiv Gaia»-skår. Lagret, uforanderlig eksperimentøyeblikksbilde: evidence/gaia_observatory_projection_20261118.json. Ingen Hugin-leser er ennå bygget, ingen Core-endring, ingen automatisk kjøring, ingen handling i biosfæren. 108/108 lokale Gaia-tester bestått 18.11.2026.
