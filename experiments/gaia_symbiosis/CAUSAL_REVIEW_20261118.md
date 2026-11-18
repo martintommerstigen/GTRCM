@@ -55,3 +55,9 @@ Hvordan kan vi utvikle en distribusjon av empiriske kilder og revisjon som gir f
 ## Videre negativ prøve: ukjent handlingsrisiko og usammenlignbare horisonter
 
 En nyttig kontrafaktisk sammenligning må bevare *symmetri i usikkerhet og tid*. En alvorlig risiko ved å avstå kan ikke alene gjøre et tiltak ufarlig når tiltakets egen risiko fortsatt er ukjent. Dessuten kan ikke kortsiktige handlingsvirkninger sammenlignes som likeverdige med langtidsvirkninger av passivitet uten felles horisont. Programmet gir nå REVIEW_UNRESOLVED_COUNTERFACTUAL ved ukjent risiko og REVIEW_INCOMPARABLE_HORIZONS når fremtidsperiodene er forskjellige. Begge betyr fortsatt undersøkelse og ingen gjennomføringstillatelse. Fem ekstra negative tester besto, samlet 82/82 på dette stadiet.
+
+## Nytt uavhengig moteksempel: inaction-konflikt
+
+Hjernen 02 dokumenterte nok en negativ prøve, denne gangen mot det korrigerte kausalskjemaet: To rapporter med samme sak og handling, og samme påstand om handlingseffekten, kunne være sterkt uenige om konsekvensene av passivitet uten at conflicts-listen viste noe. Kildereview: https://github.com/martintommerstigen/GTRCM/pull/172#pullrequestreview-5964184756
+
+Nå granskes baseline_ecological_state, projected_action_delta og counterfactual_inaction som **tre egne sett av historiske påstander**, med forskjeller i risiko, reversibilitet, grensepåvirkning og tidshorisont. Forskjeller i ikke-menneskelig observasjonsdekning registreres separat; forskjellige kildepiler alene er ikke et bevis på motsigelse. Ingen kilde uavhengig autentiseres av algoritmen, og den velger ikke hvem som har rett. Den nye motprøven og negative tester er integrert. Samlet: 98/98 lokale Gaia-tester etter denne revisjonen.
