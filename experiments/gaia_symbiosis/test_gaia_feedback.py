@@ -1,22 +1,23 @@
 import copy,hashlib,unittest
 from gaia_feedback import SourceError,observe,assess
+from test_causal_review import restoration
 HEAD=b"# Synthetic test only, NOT NOAA observations\n"
 COL=b"year,month,decimal,average,average_unc,trend,trend_unc\n"
 ROWS=b"2025,7,2025.54,424.0,0.10,423.30,0.10\n2026,7,2026.54,426.10,0.10,427.55,0.06\n"
 STAMP="2026-11-18T18:00:00Z"
-P={"action":"request local intervention review","decision_owner":"human manager (not authorized)",
+P={**restoration(),
+   "action":"review hypothetical restoration of wetland and stop existing discharge",
+   "decision_owner":"local accountable decision process (not authorized)",
    "observation_refs":["sha256:illustrative-fixture"],
-   "expected_effect":"hypothesis","measurement_plan":"independent before/after",
-   "resource_cost":"must estimate energy/material budget","stop_rule":"stop on damage",
-   "reversibility":"unconfirmed","possible_harms":"resource use",
-   "alternatives":"no action","limits":"one global CO2 indicator cannot prove local impact",
-   "actor":"human", "human_approval":True,
-   "ecological_impact":{"scale":"local","severity":"low","irreversibility":"reversible",
-       "nonhuman_affected":[{"type":"ecosystem","name":"local wetland"}],
-       "source_refs":["illustrative-source-abc123"],
-       "documented_boundary_exceedance":False,
-       "monitoring_and_stop":"monitor and stop if harm",
-       "alternatives_considered":"no action"}}
+   "expected_effect":"hypothesis only; must compare no-action",
+   "measurement_plan":"independent before/after and counterfactual review",
+   "resource_cost":"must estimate energy/material budget",
+   "stop_rule":"stop and revisit if measured adverse ecological change",
+   "reversibility":"restoration methods and reversibility require investigation",
+   "possible_harms":"disturbance from restoration and ongoing pollution if delayed",
+   "alternatives":"no action, discharge reduction only, phased restoration",
+   "limits":"illustrative, no real ecological evidence"}
+
 class GaiaTests(unittest.TestCase):
     def test_observe(self):
         d=observe(HEAD+COL+ROWS,STAMP)
@@ -48,20 +49,21 @@ class GaiaTests(unittest.TestCase):
             q=copy.deepcopy(P);q[bad]=True
             self.assertEqual(assess(q)["status"],"NEI")
     def test_human_approval_cannot_override_severe_ecological_harm(self):
-        q=copy.deepcopy(P);q["ecological_impact"]["severity"]="severe"
+        q=copy.deepcopy(P);q["projected_action_delta"]["harm_severity"]="severe"
         result=assess(q)
         self.assertEqual(result["status"],"NEI")
-        self.assertEqual(result["ecological_gate"]["status"],"ECOLOGICAL_HOLD_CREDIBLE_SEVERE_RISK")
+        self.assertEqual(result["ecological_gate"]["status"],"REVIEW_COMPETING_SERIOUS_ACTION_AND_INACTION_RISKS")
     def test_biosphere_assessment_cannot_be_omitted(self):
-        q=copy.deepcopy(P);q.pop("ecological_impact")
+        q=copy.deepcopy(P);q.pop("counterfactual_inaction")
         self.assertEqual(assess(q)["status"],"NEI")
     def test_same_guard_on_ai_approved_project(self):
-        q=copy.deepcopy(P);q["actor"]="AI";q["ecological_impact"]["irreversibility"]="irreversible"
+        q=copy.deepcopy(P);q["actor"]="AI";q["projected_action_delta"]["irreversibility"]="irreversible"
         self.assertEqual(assess(q)["status"],"NEI")
     def test_complete_ecological_review_not_execution_permission(self):
         q=copy.deepcopy(P)
         r=assess(q)
         self.assertEqual(r["status"],"IKKE_NEI")
+        self.assertEqual(r["ecological_gate"]["status"],"REVIEW_COST_OF_INACTION")
         self.assertFalse(r["ecological_gate"]["execution_authorized"])
     def test_nonhuman_technosphere_independence_can_be_recorded(self):
         q=copy.deepcopy(P)
@@ -80,17 +82,30 @@ class GaiaTests(unittest.TestCase):
         self.assertEqual(r["perspective_ledger"]["status"],"MULTIPLE_PERSPECTIVES_NO_GLOBAL_VERDICT")
     def test_plural_benefit_claim_cannot_override_severe_harm(self):
         q=copy.deepcopy(P)
-        q["ecological_impact"]["severity"]="severe"
+        q["projected_action_delta"]["harm_severity"]="severe"
         q["perspective_ledger"]={"question":"What does technosphere enable?",
           "perspectives":[{"kind":"human","name":"human","technosphere_relation":"benefits",
               "effects":[{"dimension":"connectivity","direction":"benefit","evidence_status":"hypothesis"}]}]}
         r=assess(q)
         self.assertEqual(r["status"],"NEI")
-        self.assertEqual(r["ecological_gate"]["status"],"ECOLOGICAL_HOLD_CREDIBLE_SEVERE_RISK")
+        self.assertEqual(r["ecological_gate"]["status"],"REVIEW_COMPETING_SERIOUS_ACTION_AND_INACTION_RISKS")
     def test_invalid_perspective_ledger_not_green(self):
         q=copy.deepcopy(P)
         q["perspective_ledger"]={"question":"?","perspectives":[]}
         self.assertEqual(assess(q)["status"],"NEI")
+    def test_legacy_severity_cannot_be_called_action_causation(self):
+        q=copy.deepcopy(P)
+        for key in ("case_id","baseline_ecological_state","projected_action_delta","counterfactual_inaction"):
+            q.pop(key)
+        q["ecological_impact"]={"severity":"severe","documented_boundary_exceedance":True}
+        self.assertEqual(assess(q)["status"],"NEI")
+    def test_conflicting_action_reports_require_review(self):
+        q=copy.deepcopy(P)
+        conflicting=copy.deepcopy(q)
+        conflicting["projected_action_delta"]["harm_severity"]="severe"
+        q["prior_claims"]=[conflicting]
+        self.assertEqual(assess(q)["status"],"NEI")
+        self.assertEqual(len(assess(q)["ecological_gate"]["conflicts"]),1)
     def test_no_unmeasured_success(self):
         q=copy.deepcopy(P);q["outcome"]={"observed_value":"improvement"}
         self.assertEqual(assess(q)["status"],"NEI")
