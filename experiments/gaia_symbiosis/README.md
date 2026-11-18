@@ -27,3 +27,11 @@ Run negative tests:
     python3 -m unittest -v test_gaia_feedback.py
 
 Open work: add independent ecological indicators (e.g. habitat and biodiversity), measure AI resource use, invite human site partners to choose a small reversible intervention, and independently inspect before/after outcomes. No new automatic model waking or self-spreading.
+## Resource responsibility: duplication vs new counterexample
+
+A second read-only instrument, resource_gate.py, compares proposed research runs with documented historical runs across five explicitly represented dimensions: regime, assumptions, intervention, observable and falsifier. Exact match + source => REVIEW_EXISTING_RESULT, never a forced cancellation; changed falsifier or intervention => POSSIBLY_NEW_TEST_NOT_APPROVED, not proof of novelty or approval to run. An undocumented record does not count as completed prior work. This was prompted by an independently authored Brain02 critique: saving AI activity is not itself proof of planetary benefit, and a false duplicate block could suppress valuable falsification.
+
+Run:
+    python3 resource_gate.py --candidate PROPOSED_RUN.json --history RESEARCH_HISTORY.json
+
+The gate explicitly returns automatically_blocked=false and estimated_energy_saved=null. No GPU process is stopped or started. Tests: 20/20 offline checks for the combined instruments passed on Greg, 2026-11-18. Future work must measure actual compute/energy if resource savings are claimed, and preserve new counterexamples even when superficially similar to old work.
