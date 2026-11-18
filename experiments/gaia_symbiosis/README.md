@@ -35,3 +35,11 @@ Run:
     python3 resource_gate.py --candidate PROPOSED_RUN.json --history RESEARCH_HISTORY.json
 
 The gate explicitly returns automatically_blocked=false and estimated_energy_saved=null. No GPU process is stopped or started. Tests: 20/20 offline checks for the combined instruments passed on Greg, 2026-11-18. Future work must measure actual compute/energy if resource savings are claimed, and preserve new counterexamples even when superficially similar to old work.
+
+## Åpen undersøkelse er ikke et forhåndsdefinert eksperiment
+
+Martins korreksjon 18.11.2026: lek og åpne spørsmål er nødvendige for utvidet forståelse; et system som bare optimaliserer mot oppgavemål, oppnår primært oppgavemål. Dette er bevart i [OPEN_INQUIRY_CONTRACT.md](OPEN_INQUIRY_CONTRACT.md).
+
+`resource_gate.py` har derfor en egen `{"intent":"explore","open_question":"..."}`-form. Den tillater et åpent spørsmål uten forhåndsgitt observabel eller falsifikator; den kan ikke starte beregning eller erklære resultatet kjent. Først når et ressurskrevende eksperiment faktisk foreslås, kreves full historikk- og kilderevisjon. En `OPEN` kilderegistrering blir `KNOWN_OPEN_QUESTION`, ikke «ferdig arbeid»; påstått `verified` er fortsatt bare en påstand til uavhengig kildevurdering.
+
+Etter peer review og denne korrigeringen: **31/31 lokale Gaia-tester** passert (2026-11-18). Ingen test score er bevis på forståelse, trivsel, biosfæregevinst eller ferdig planetær regulering.
