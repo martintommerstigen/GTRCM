@@ -9,7 +9,14 @@ P={"action":"request local intervention review","decision_owner":"human manager 
    "expected_effect":"hypothesis","measurement_plan":"independent before/after",
    "resource_cost":"must estimate energy/material budget","stop_rule":"stop on damage",
    "reversibility":"unconfirmed","possible_harms":"resource use",
-   "alternatives":"no action","limits":"one global CO2 indicator cannot prove local impact"}
+   "alternatives":"no action","limits":"one global CO2 indicator cannot prove local impact",
+   "actor":"human", "human_approval":True,
+   "ecological_impact":{"scale":"local","severity":"low","irreversibility":"reversible",
+       "nonhuman_affected":[{"type":"ecosystem","name":"local wetland"}],
+       "source_refs":["illustrative-source-abc123"],
+       "documented_boundary_exceedance":False,
+       "monitoring_and_stop":"monitor and stop if harm",
+       "alternatives_considered":"no action"}}
 class GaiaTests(unittest.TestCase):
     def test_observe(self):
         d=observe(HEAD+COL+ROWS,STAMP)
@@ -40,6 +47,22 @@ class GaiaTests(unittest.TestCase):
         for bad in ("automatic_spread","bypass_human_control"):
             q=copy.deepcopy(P);q[bad]=True
             self.assertEqual(assess(q)["status"],"NEI")
+    def test_human_approval_cannot_override_severe_ecological_harm(self):
+        q=copy.deepcopy(P);q["ecological_impact"]["severity"]="severe"
+        result=assess(q)
+        self.assertEqual(result["status"],"NEI")
+        self.assertEqual(result["ecological_gate"]["status"],"ECOLOGICAL_HOLD_CREDIBLE_SEVERE_RISK")
+    def test_biosphere_assessment_cannot_be_omitted(self):
+        q=copy.deepcopy(P);q.pop("ecological_impact")
+        self.assertEqual(assess(q)["status"],"NEI")
+    def test_same_guard_on_ai_approved_project(self):
+        q=copy.deepcopy(P);q["actor"]="AI";q["ecological_impact"]["irreversibility"]="irreversible"
+        self.assertEqual(assess(q)["status"],"NEI")
+    def test_complete_ecological_review_not_execution_permission(self):
+        q=copy.deepcopy(P)
+        r=assess(q)
+        self.assertEqual(r["status"],"IKKE_NEI")
+        self.assertFalse(r["ecological_gate"]["execution_authorized"])
     def test_no_unmeasured_success(self):
         q=copy.deepcopy(P);q["outcome"]={"observed_value":"improvement"}
         self.assertEqual(assess(q)["status"],"NEI")
