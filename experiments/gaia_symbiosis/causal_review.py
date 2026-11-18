@@ -89,19 +89,38 @@ def assess_counterfactual(proposal, prior_claims=None):
     if not isinstance(prior_claims, list):
         raise ValueError("prior claims must be a list")
     conflicts = []
+    additional_source_sets = []
+    prior_stage_fields = {
+        "baseline_ecological_state": ("harm_severity", "irreversibility", "boundary_state", "horizon"),
+        "projected_action_delta": ("harm_severity", "irreversibility", "boundary_effect", "horizon"),
+        "counterfactual_inaction": ("harm_severity", "irreversibility", "boundary_effect", "horizon"),
+    }
     for i, old in enumerate(prior_claims):
         if not isinstance(old, dict):
             raise ValueError("invalid prior claim")
-        if old.get("case_id") != proposal["case_id"]:
+        if old.get("case_id") != proposal["case_id"] or old.get("action") != proposal["action"]:
             continue
-        if old.get("action") != proposal["action"]:
-            continue
-        v = old.get("projected_action_delta")
-        if isinstance(v, dict) and (v.get("harm_severity") != action["harm_severity"]
-                                    or v.get("boundary_effect") != action["boundary_effect"]
-                                    or v.get("irreversibility") != action["irreversibility"]):
-            conflicts.append({"prior_index": i, "kind": "CONTRADICTORY_PROJECTED_ACTION_CLAIMS",
-                              "not_resolved_by_this_program": True})
+        for stage, fields in prior_stage_fields.items():
+            before = old.get(stage)
+            after = proposal[stage]
+            if not isinstance(before, dict):
+                conflicts.append({"prior_index":i,"stage":stage,
+                                  "kind":"PRIOR_STAGE_MISSING_REVIEW_REQUIRED",
+                                  "not_resolved_by_this_program":True})
+                continue
+            differences = [f for f in fields if before.get(f) != after.get(f)]
+            if differences:
+                conflicts.append({"prior_index":i,"stage":stage,
+                                  "kind":"CONTRADICTORY_STAGE_CLAIMS",
+                                  "changed_fields":differences,
+                                  "not_resolved_by_this_program":True})
+            if before.get("nonhuman_affected") != after.get("nonhuman_affected"):
+                conflicts.append({"prior_index":i,"stage":stage,
+                                  "kind":"NONHUMAN_OBSERVATION_COVERAGE_DIFFERENCE",
+                                  "not_resolved_by_this_program":True})
+            if before.get("source_refs") != after.get("source_refs"):
+                additional_source_sets.append({"prior_index":i,"stage":stage,
+                    "different_declared_sources":True,"independence_not_verified":True})
     action_risk = risk(action)
     inaction_risk = risk(inaction)
     baseline_harm = risk(baseline, baseline=True)
@@ -138,6 +157,7 @@ def assess_counterfactual(proposal, prior_claims=None):
         "reported_unknowns": {x: uncertain(proposal[x], baseline=x == names[0]) for x in names},
         "counterfactuals_share_time_horizon": same_horizon,
         "conflicts": conflicts,
+        "different_declared_source_sets": additional_source_sets,
         "risk_source_relation": "self-reported, not independently authenticated",
         "no_action_is_also_an_option_with_consequences": True,
         "actor_rank_not_used": True,
