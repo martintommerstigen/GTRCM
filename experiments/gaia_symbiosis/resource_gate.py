@@ -18,8 +18,17 @@ def normalized(obj):
     return json.dumps({k:obj[k] for k in SIGNATURE_KEYS},sort_keys=True,ensure_ascii=False,separators=(",",":"))
 
 def assess_run(candidate,history):
-    sig=normalized(candidate)
     if not isinstance(history,list):raise ValueError("history must be an array")
+    if (isinstance(candidate,dict) and candidate.get("intent")=="explore" and
+            isinstance(candidate.get("open_question"),str) and candidate["open_question"].strip()):
+        # Curiosity and play are not expensive run proposals. Do not force a
+        # preselected falsifier or answer onto an emerging question.
+        return dict(status="OPEN_INQUIRY_NOT_SUBJECT_TO_RUN_GATE",
+            open_question=candidate["open_question"],automatically_blocked=False,
+            estimated_energy_saved=None,investigation_allowed_to_propose=True,
+            approval_to_execute=False,
+            warning="No preselected goal, test or outcome required. If a resource-using run is later proposed, review its evidence separately.")
+    sig=normalized(candidate)
     reviewed=[];open_questions=[];attempts=[];unknown=[]
     for i,item in enumerate(history):
         if not isinstance(item,dict):raise ValueError("history record must be object")
