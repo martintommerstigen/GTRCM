@@ -63,3 +63,7 @@ Et foreslått tiltak, mulig restaurering og passivitet kan alle ha kostnader; ko
 ## Faktisk ikke-menneskelig datakilde: humler (Bombus)
 
 Se [GBIF_BOMBUS_20261118.md](GBIF_BOMBUS_20261118.md), [gbif_bombus.py](gbif_bombus.py) og kildebevarte evidence/gbif_*.json. Databasen rapporterte 7 391 forekomstoppføringer for slekten Bombus i Norge med observasjonsår 2025, som registrert fra GBIF 18.11.2026. **Dette er ikke antall humler eller en bestandstrend.** Instrumentet har eksplisitte epistemiske begrensninger, kildehash og negative tester. Ingen KI har målt humlenes egne preferanser. Dette er en ny ekstern observasjon, ikke en demonstrert Gaia-symbiose. Etter oppdateringen: 92/92 isolerte lokale tester passerte.
+
+## 18.11.2026: konflikt skal ikke slettes fra passivitetsalternativet
+
+Hjernen 02s PR-review #5964184756 påviste at tidligere konfliktdeteksjon bare gransket handlingen, og mistet forskjellene i counterfactual_inaction. Oppdatert causal_review.py skiller nå motstridende rapporter i baseline, handling og passivitet samt skiller faktisk motsigelse fra kilder som bare er forskjellige. Den bevarer endret ikke-menneskelig observasjonsdekning. En registrert konflikt i en foreslått handling hindrer IKKE-NEI-klassifisering inntil den er undersøkt; dette er ikke et permanent globalt veto. Oppdatert teststatus: 98/98 bestått.
