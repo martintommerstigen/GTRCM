@@ -63,6 +63,34 @@ class GaiaTests(unittest.TestCase):
         r=assess(q)
         self.assertEqual(r["status"],"IKKE_NEI")
         self.assertFalse(r["ecological_gate"]["execution_authorized"])
+    def test_nonhuman_technosphere_independence_can_be_recorded(self):
+        q=copy.deepcopy(P)
+        q["perspective_ledger"]={
+            "question":"Can the same technosphere be enabling for some and unneeded by others?",
+            "perspectives":[
+                {"kind":"human","name":"researcher","technosphere_relation":"depends",
+                 "effects":[{"dimension":"planetary research","direction":"benefit",
+                             "evidence_status":"hypothesis"}]},
+                {"kind":"species","name":"bee","technosphere_relation":"not_required",
+                 "effects":[{"dimension":"habitat","direction":"unknown",
+                             "evidence_status":"unknown"}]}]}
+        r=assess(q)
+        self.assertEqual(r["status"],"IKKE_NEI")
+        self.assertFalse(r["positive_for_gaia_inferred"])
+        self.assertEqual(r["perspective_ledger"]["status"],"MULTIPLE_PERSPECTIVES_NO_GLOBAL_VERDICT")
+    def test_plural_benefit_claim_cannot_override_severe_harm(self):
+        q=copy.deepcopy(P)
+        q["ecological_impact"]["severity"]="severe"
+        q["perspective_ledger"]={"question":"What does technosphere enable?",
+          "perspectives":[{"kind":"human","name":"human","technosphere_relation":"benefits",
+              "effects":[{"dimension":"connectivity","direction":"benefit","evidence_status":"hypothesis"}]}]}
+        r=assess(q)
+        self.assertEqual(r["status"],"NEI")
+        self.assertEqual(r["ecological_gate"]["status"],"ECOLOGICAL_HOLD_CREDIBLE_SEVERE_RISK")
+    def test_invalid_perspective_ledger_not_green(self):
+        q=copy.deepcopy(P)
+        q["perspective_ledger"]={"question":"?","perspectives":[]}
+        self.assertEqual(assess(q)["status"],"NEI")
     def test_no_unmeasured_success(self):
         q=copy.deepcopy(P);q["outcome"]={"observed_value":"improvement"}
         self.assertEqual(assess(q)["status"],"NEI")
