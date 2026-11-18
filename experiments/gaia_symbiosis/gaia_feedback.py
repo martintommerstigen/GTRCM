@@ -85,8 +85,9 @@ def assess(proposal):
                         missing_or_blocked=["invalid_perspective_ledger"],
                         detail=str(exc),executed=False)
     ecology=evaluate_ecological_impact(proposal)
-    if ecology["status"]!="ECOLOGICAL_REVIEW_POSSIBLE_NOT_APPROVAL":
-        return dict(status="NEI",reason="Ecological hold requires independent review, not a universal value verdict",
+    review_states={"REVIEW_COST_OF_INACTION", "REVIEW_NO_SEVERE_DELTA_REPORTED"}
+    if ecology["status"] not in review_states or ecology.get("conflicts"):
+        return dict(status="NEI",reason="Causal ecological review unresolved or contested; existing harm is not automatically action-caused",
                     ecological_gate=ecology,perspective_ledger=perspective,executed=False)
     if "outcome" in proposal:
         o=proposal["outcome"]
