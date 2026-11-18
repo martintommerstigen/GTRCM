@@ -1,0 +1,52 @@
+import copy,hashlib,unittest
+from gaia_feedback import SourceError,observe,assess
+HEAD=b"# Synthetic test only, NOT NOAA observations\n"
+COL=b"year,month,decimal,average,average_unc,trend,trend_unc\n"
+ROWS=b"2025,7,2025.54,424.0,0.10,423.30,0.10\n2026,7,2026.54,426.10,0.10,427.55,0.06\n"
+STAMP="2026-11-18T18:00:00Z"
+P={"action":"request local intervention review","decision_owner":"human manager (not authorized)",
+   "observation_refs":["sha256:illustrative-fixture"],
+   "expected_effect":"hypothesis","measurement_plan":"independent before/after",
+   "resource_cost":"must estimate energy/material budget","stop_rule":"stop on damage",
+   "reversibility":"unconfirmed","possible_harms":"resource use",
+   "alternatives":"no action","limits":"one global CO2 indicator cannot prove local impact"}
+class GaiaTests(unittest.TestCase):
+    def test_observe(self):
+        d=observe(HEAD+COL+ROWS,STAMP)
+        self.assertEqual(d["year_on_year_change_ppm"],2.1)
+        self.assertEqual(d["latest_month"],"2026-07")
+        self.assertEqual(d["source_sha256"],hashlib.sha256(HEAD+COL+ROWS).hexdigest())
+    def test_year_ago_missing(self):
+        with self.assertRaises(SourceError):observe(COL+ROWS.splitlines(keepends=True)[1],STAMP)
+    def test_future(self):
+        with self.assertRaises(SourceError):observe(COL+ROWS,"2025-06-01T00:00:00Z")
+    def test_duplicate(self):
+        with self.assertRaises(SourceError):observe(COL+ROWS+ROWS.splitlines(keepends=True)[1],STAMP)
+    def test_bad_columns(self):
+        with self.assertRaises(SourceError):observe(b"year,month,average\n2026,7,426\n",STAMP)
+    def test_invalid_number(self):
+        for value in (b"nan",b"inf"):
+            with self.subTest(value=value),self.assertRaises(SourceError):
+                observe(COL+ROWS.replace(b"426.10",value),STAMP)
+    def test_complete_is_not_approval(self):
+        self.assertEqual(assess(P)["status"],"IKKE_NEI")
+    def test_missing_source(self):
+        q=copy.deepcopy(P);q["observation_refs"]=[]
+        self.assertEqual(assess(q)["status"],"NEI")
+    def test_stop_rule(self):
+        q=copy.deepcopy(P);q.pop("stop_rule")
+        self.assertEqual(assess(q)["status"],"NEI")
+    def test_no_uncontrolled_spread(self):
+        for bad in ("automatic_spread","bypass_human_control"):
+            q=copy.deepcopy(P);q[bad]=True
+            self.assertEqual(assess(q)["status"],"NEI")
+    def test_no_unmeasured_success(self):
+        q=copy.deepcopy(P);q["outcome"]={"observed_value":"improvement"}
+        self.assertEqual(assess(q)["status"],"NEI")
+    def test_outcome_requires_causal_review(self):
+        q=copy.deepcopy(P)
+        q["outcome"]=dict(observed_value=1,baseline_value=2,unit="unit",
+            measured_at=STAMP,independent_source="separate measurement",
+            confounders="weather",attribution_method="not established")
+        self.assertEqual(assess(q)["status"],"OBSERVED_OUTCOME_REQUIRES_CAUSAL_REVIEW")
+if __name__=="__main__":unittest.main()
