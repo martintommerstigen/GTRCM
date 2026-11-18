@@ -1,3 +1,5 @@
+> **18.11.2026 – versjonshistorikk, IKKE gjeldende håndhevingsbeskrivelse:** Dokumentet nedenfor beskriver den første økologiske sperren. En reprodusert negativ prøve fra Hjernen 02 viste at sperren forvekslet eksisterende miljøskade med skade forårsaket av et foreslått tiltak. Se [CAUSAL_REVIEW_20261118.md](CAUSAL_REVIEW_20261118.md) for korrigert aktiv vurdering: eksisterende miljøtilstand, foreslått handlingsdelta og kontrafaktisk passivitet vurderes separat. Den gamle automatiske risikoklassifiseringen er erstattet i koden; ingen virkelig global håndheving er etablert.
+
 # Biosfærisk sikkerhetsmekanisme – ikke et sikkerhetsnett for menneskeheten
 
 **18.11.2026 · REP / arbeidsutkast · GTRCM/Gaia**
