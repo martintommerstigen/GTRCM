@@ -53,3 +53,9 @@ Se [BIOSPHERE_SAFEGUARD.md](BIOSPHERE_SAFEGUARD.md). Beskyttelsen gjelder andre 
 ## Ingen universell positiv Gaia-fasit
 
 [TECHNOSPHERE_PLURALITY.md](TECHNOSPHERE_PLURALITY.md) beskriver moteksempelet: teknosfærisk krystallisering kan være selve betingelsen for planetær sansning og mulig selvundersøkelse, samtidig som en bie ikke trenger teknosfæren i seg selv. `planetary_perspectives.py` bevarer forskjellige berørte og mulige gevinster, tap og ukjent virkninger. Ingen global nyttefunksjon eller påstått «Gaia vil» blir beregnet. `gaia_feedback.py` bevarer frivillig `perspective_ledger` sammen med risikovurderingen. Ingen observasjon av Gaia-bevissthet er påstått. **67/67 lokale tester** passert etter korrigeringen.
+
+## 18.11.2026: uavhengig kausal motprøve og ny port
+
+En uavhengig review fra Hjernen 02 oppdaget at den opprinnelige økologiske vurderingen forvekslet allerede eksisterende grenseoverskridelse med skade forårsaket av foreslått restaurering. Se [CAUSAL_REVIEW_20261118.md](CAUSAL_REVIEW_20261118.md), [causal_review.py](causal_review.py) og [test_causal_review.py](test_causal_review.py). Den aktive biosphere_safeguard.py krever nå separat baseline_ecological_state, projected_action_delta og counterfactual_inaction med tidshorisont, kildepiler og berørte ikke-menneskelige systemer. Den gamle flat ecological_impact-strukturen er **ikke god nok** for å erklære en handling risikabel eller trygg.
+
+Et foreslått tiltak, mulig restaurering og passivitet kan alle ha kostnader; koden utleder verken global godhet eller en suveren Gaia-preferanse. Motstridende vurderinger om samme case_id oppdages, men avgjøres ikke automatisk. Kilde-ID-er autentiseres ikke av koden. Alle statuser er reviderbare, ingen eksterne handlinger autoriseres. **77/77 lokale tester besto etter integrasjonen**, 18.11.2026. Historiske testtall og klassenavn over dokumenterer tidligere versjoner, ikke dagens API.
