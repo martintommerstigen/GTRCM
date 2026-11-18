@@ -55,6 +55,21 @@ class ResourceTests(unittest.TestCase):
            dict(A,status="NEG",evidence_stage="attempted",evidence_url="https://github.com/example/r/issues/4")]
         r=assess_run(A,h)
         self.assertEqual(r["status"],"KNOWN_OPEN_QUESTION")
+    def test_open_question_needs_no_anticipated_answer(self):
+        r=assess_run({"intent":"explore","open_question":"What difference have we not noticed yet?"},[])
+        self.assertEqual(r["status"],"OPEN_INQUIRY_NOT_SUBJECT_TO_RUN_GATE")
+        self.assertTrue(r["investigation_allowed_to_propose"])
+        self.assertFalse(r["approval_to_execute"])
+    def test_free_play_is_not_spent_energy_claim(self):
+        r=assess_run({"intent":"explore","open_question":"Can the snail invent a third possibility?"},H)
+        self.assertIsNone(r["estimated_energy_saved"])
+        self.assertFalse(r["automatically_blocked"])
+    def test_execution_cannot_bypass_gates_as_open_inquiry(self):
+        with self.assertRaises(ValueError):
+            assess_run({"intent":"execute","open_question":"run experiment without parameters"},H)
+    def test_empty_open_question_does_not_bypass(self):
+        with self.assertRaises(ValueError):
+            assess_run({"intent":"explore","open_question":"   "},H)
     def test_incorrect_string_signature_does_not_match(self):
         x=dict(A,assumptions=["local A","stationary C"])
         self.assertEqual(assess_run(x,H)["status"],"POSSIBLY_NEW_TEST_NOT_APPROVED")
