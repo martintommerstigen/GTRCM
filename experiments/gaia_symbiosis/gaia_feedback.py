@@ -5,6 +5,7 @@ No background work, ChatGPT wakes, propagation, environmental or political actio
 """
 import argparse,csv,hashlib,json,math
 from biosphere_safeguard import evaluate as evaluate_ecological_impact
+from planetary_perspectives import examine as examine_perspectives
 from datetime import datetime,timezone
 from io import StringIO
 from pathlib import Path
@@ -73,10 +74,20 @@ def assess(proposal):
         missing.append("unapproved_expansion_or_control")
     if missing:
         return dict(status="NEI",missing_or_blocked=sorted(set(missing)),executed=False)
+    # Perspectives are descriptive and plural; not a formula for 'what Gaia wants'.
+    # An optional explicit ledger cannot override or authorize any ecological hold.
+    perspective=None
+    if "perspective_ledger" in proposal:
+        try:
+            perspective=examine_perspectives(proposal["perspective_ledger"])
+        except ValueError as exc:
+            return dict(status="NEI",reason="Invalid plural perspective evidence",
+                        missing_or_blocked=["invalid_perspective_ledger"],
+                        detail=str(exc),executed=False)
     ecology=evaluate_ecological_impact(proposal)
     if ecology["status"]!="ECOLOGICAL_REVIEW_POSSIBLE_NOT_APPROVAL":
-        return dict(status="NEI",reason="Ecological hold applies irrespective of who authorized the action",
-                    ecological_gate=ecology,executed=False)
+        return dict(status="NEI",reason="Ecological hold requires independent review, not a universal value verdict",
+                    ecological_gate=ecology,perspective_ledger=perspective,executed=False)
     if "outcome" in proposal:
         o=proposal["outcome"]
         keys=("observed_value","baseline_value","unit","measured_at",
@@ -86,7 +97,8 @@ def assess(proposal):
             return dict(status="NEI",missing_or_blocked=absent,executed=False)
         return dict(status="OBSERVED_OUTCOME_REQUIRES_CAUSAL_REVIEW",executed=False)
     return dict(status="IKKE_NEI",reason="proposal for further scrutiny, not approval or planetary impact",
-                ecological_gate=ecology,executed=False)
+                ecological_gate=ecology,perspective_ledger=perspective,
+                positive_for_gaia_inferred=False,executed=False)
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
