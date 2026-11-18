@@ -21,7 +21,7 @@ Use a separate JSON proposal and:
 
 A proposal must declare an actual observation, who may decide, expected effect, measurement plan, resource cost, harms, alternatives, reversibility and a stop rule. A complete proposal is IKKE_NEI, not permission to act. Unsupported automatic expansion or claims of success are NEI. Even a recorded outcome requires independent causal review.
 
-The sequence is SOURCE → OBSERVATION → POSSIBLE ACTION → AUTHORIZATION BY A PERSON → EXTERNAL EFFECT → INDEPENDENT FOLLOW-UP → CORRECTION. Every arrow must be observed before promotion. This is an instrumentation step only; it neither authorizes actions nor claims a functioning planetary "frontal lobe".
+The sequence is SOURCE → OBSERVATION → PROPOSED ACTION → INDEPENDENT ECOLOGICAL HOLD/REVIEW → LEGITIMATE ACCOUNTABLE DECISION PROCESS → EXTERNAL EFFECT (ONLY IF SEPARATELY AUTHORIZED) → INDEPENDENT FOLLOW-UP → CORRECTION. Every arrow must be observed before promotion. This is an instrumentation step only; it neither authorizes actions nor claims a functioning planetary "frontal lobe".
 
 Run negative tests:
     python3 -m unittest -v test_gaia_feedback.py
@@ -43,3 +43,9 @@ Martins korreksjon 18.11.2026: lek og åpne spørsmål er nødvendige for utvide
 `resource_gate.py` har derfor en egen `{"intent":"explore","open_question":"..."}`-form. Den tillater et åpent spørsmål uten forhåndsgitt observabel eller falsifikator; den kan ikke starte beregning eller erklære resultatet kjent. Først når et ressurskrevende eksperiment faktisk foreslås, kreves full historikk- og kilderevisjon. En `OPEN` kilderegistrering blir `KNOWN_OPEN_QUESTION`, ikke «ferdig arbeid»; påstått `verified` er fortsatt bare en påstand til uavhengig kildevurdering.
 
 Etter peer review og denne korrigeringen: **31/31 lokale Gaia-tester** passert (2026-11-18). Ingen test score er bevis på forståelse, trivsel, biosfæregevinst eller ferdig planetær regulering.
+
+## Biosfærisk sikkerhetsmekanisme, ikke sikkerhetsnett for menneskeheten
+
+Se [BIOSPHERE_SAFEGUARD.md](BIOSPHERE_SAFEGUARD.md). Beskyttelsen gjelder andre arter, bestander, økosystemer og framtidige livsbetingelser som egne hensyn, **ikke bare fordi de er nyttige for mennesker**. `biosphere_safeguard.py` vurderer faktisk skaderisiko uavhengig av om aktøren er menneske, institusjon eller KI. Menneskelig godkjenning kan aldri oppheve økologisk HOLD for alvorlig/irreversibel skade. Ukjente og utilstrekkelig dokumenterte virkninger får heller ikke grønt lys. `gaia_feedback.assess()` bruker nå denne sperren som første økologiske beslutningsgrense. Det gir ingen automatisk myndighet til å gripe inn i samfunnet; ingen ekstern handling utføres av verktøyene.
+
+**54/54 isolerte lokale tester bestått 18.11.2026**, inkludert moteksempler om menneskelig godkjenning og skade på ikke-menneskelige livsformer. Tidligere antall på 20/20 og 31/31 over er historiske milepæler, ikke dagens antall.
