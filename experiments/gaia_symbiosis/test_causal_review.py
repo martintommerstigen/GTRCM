@@ -60,6 +60,38 @@ class CausalTests(unittest.TestCase):
         result=assess_counterfactual(b,prior_claims=[a])
         self.assertEqual(len(result["conflicts"]),1)
         self.assertFalse(result["execution_authorized"])
+    def test_peer_counterexample_inaction_conflict_detected(self):
+        previous=restoration()
+        current=copy.deepcopy(previous)
+        current["counterfactual_inaction"]["harm_severity"]="low"
+        current["counterfactual_inaction"]["irreversibility"]="reversible"
+        current["counterfactual_inaction"]["boundary_effect"]="unchanged"
+        r=assess_counterfactual(current,prior_claims=[previous])
+        self.assertEqual(r["status"],"REVIEW_NO_SEVERE_DELTA_REPORTED")
+        self.assertEqual(len(r["conflicts"]),1)
+        self.assertEqual(r["conflicts"][0]["stage"],"counterfactual_inaction")
+        self.assertIn("harm_severity",r["conflicts"][0]["changed_fields"])
+        self.assertFalse(r["execution_authorized"])
+    def test_baseline_conflict_not_silently_lost(self):
+        old=restoration();new=copy.deepcopy(old)
+        new["baseline_ecological_state"]["harm_severity"]="low"
+        r=assess_counterfactual(new,prior_claims=[old])
+        self.assertTrue(any(x["stage"]=="baseline_ecological_state" for x in r["conflicts"]))
+    def test_nonhuman_coverage_change_preserved(self):
+        old=restoration();new=copy.deepcopy(old)
+        new["counterfactual_inaction"]["nonhuman_affected"]=[{"type":"ecosystem","name":"wetland"}]
+        r=assess_counterfactual(new,prior_claims=[old])
+        self.assertIn("NONHUMAN_OBSERVATION_COVERAGE_DIFFERENCE",[x["kind"] for x in r["conflicts"]])
+    def test_different_sources_same_claim_not_falsely_called_disagreement(self):
+        old=restoration();new=copy.deepcopy(old)
+        new["projected_action_delta"]["source_refs"]=["different-source-reference-xyz"]
+        r=assess_counterfactual(new,prior_claims=[old])
+        self.assertEqual(r["conflicts"],[])
+        self.assertEqual(r["different_declared_source_sets"][0]["stage"],"projected_action_delta")
+    def test_missing_prior_stage_kept_as_unresolved(self):
+        old=restoration();old.pop("counterfactual_inaction")
+        r=assess_counterfactual(restoration(),prior_claims=[old])
+        self.assertTrue(any(x["kind"]=="PRIOR_STAGE_MISSING_REVIEW_REQUIRED" for x in r["conflicts"]))
     def test_prior_other_case_is_not_conflict(self):
         a=restoration();b=copy.deepcopy(a);b["case_id"]="other-habitat-0001";b["projected_action_delta"]["harm_severity"]="severe"
         self.assertEqual(assess_counterfactual(b,prior_claims=[a])["conflicts"],[])
