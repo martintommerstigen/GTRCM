@@ -4,6 +4,7 @@
 No background work, ChatGPT wakes, propagation, environmental or political actions.
 """
 import argparse,csv,hashlib,json,math
+from biosphere_safeguard import evaluate as evaluate_ecological_impact
 from datetime import datetime,timezone
 from io import StringIO
 from pathlib import Path
@@ -72,6 +73,10 @@ def assess(proposal):
         missing.append("unapproved_expansion_or_control")
     if missing:
         return dict(status="NEI",missing_or_blocked=sorted(set(missing)),executed=False)
+    ecology=evaluate_ecological_impact(proposal)
+    if ecology["status"]!="ECOLOGICAL_REVIEW_POSSIBLE_NOT_APPROVAL":
+        return dict(status="NEI",reason="Ecological hold applies irrespective of who authorized the action",
+                    ecological_gate=ecology,executed=False)
     if "outcome" in proposal:
         o=proposal["outcome"]
         keys=("observed_value","baseline_value","unit","measured_at",
@@ -80,7 +85,8 @@ def assess(proposal):
         if absent:
             return dict(status="NEI",missing_or_blocked=absent,executed=False)
         return dict(status="OBSERVED_OUTCOME_REQUIRES_CAUSAL_REVIEW",executed=False)
-    return dict(status="IKKE_NEI",reason="proposal only, not approval or planetary impact",executed=False)
+    return dict(status="IKKE_NEI",reason="proposal for further scrutiny, not approval or planetary impact",
+                ecological_gate=ecology,executed=False)
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
