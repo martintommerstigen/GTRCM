@@ -63,6 +63,28 @@ class CausalTests(unittest.TestCase):
     def test_prior_other_case_is_not_conflict(self):
         a=restoration();b=copy.deepcopy(a);b["case_id"]="other-habitat-0001";b["projected_action_delta"]["harm_severity"]="severe"
         self.assertEqual(assess_counterfactual(b,prior_claims=[a])["conflicts"],[])
+    def test_severe_inaction_cannot_overwrite_unknown_action_risk(self):
+        p=restoration()
+        p["projected_action_delta"]["harm_severity"]="unknown"
+        p["projected_action_delta"]["irreversibility"]="unknown"
+        p["projected_action_delta"]["boundary_effect"]="unknown"
+        r=assess_counterfactual(p)
+        self.assertEqual(r["status"],"REVIEW_UNRESOLVED_COUNTERFACTUAL")
+        self.assertFalse(r["execution_authorized"])
+    def test_different_time_horizons_are_not_compared_as_if_equivalent(self):
+        p=restoration()
+        p["projected_action_delta"]["horizon"]="short"
+        p["counterfactual_inaction"]["horizon"]="long"
+        r=assess_counterfactual(p)
+        self.assertEqual(r["status"],"REVIEW_INCOMPARABLE_HORIZONS")
+        self.assertFalse(r["counterfactuals_share_time_horizon"])
+    def test_matching_horizons_can_be_reviewed(self):
+        p=restoration()
+        p["projected_action_delta"]["horizon"]="medium"
+        p["counterfactual_inaction"]["horizon"]="medium"
+        r=assess_counterfactual(p)
+        self.assertEqual(r["status"],"REVIEW_COST_OF_INACTION")
+        self.assertTrue(r["counterfactuals_share_time_horizon"])
     def test_no_machine_grants_authorization(self):
         p=restoration()
         p["baseline_ecological_state"]["harm_severity"]="low"
