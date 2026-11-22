@@ -1,0 +1,1074 @@
+{
+  "integrity_note": "Unkeyed SHA256 detects accidental change only; it does not authenticate the author or source truth.",
+  "payload": {
+    "contents": {
+      "lineages": [
+        {
+          "aliases": [
+            "minne",
+            "arkiv",
+            "arv",
+            "læring",
+            "gjenfinning",
+            "skole",
+            "hukommelse"
+          ],
+          "current_boundary": "Lokal søkbar gjenfinning er demonstrert; faktisk bedre læring hos nye, selvstendige samtaler er ikke demonstrert.",
+          "id": "inherited_knowledge",
+          "next_probe": "La en ny frivillig deltaker velge et eget problem; sammenlign neste handling med/uten relevant korrigerende kilde.",
+          "steps": [
+            {
+              "date": "2026-11-07",
+              "finding": "R2 skiller original, aktiv arv, overgang og ephemera, og krever at utelatt negativt resultat kan hentes fram.",
+              "id": "memory.r2",
+              "kind": "PROPOSAL",
+              "prior_ids": [],
+              "source": "ROLF_INHERITANCE_FORGETTING_R2.md",
+              "source_sha256": "0a29728147374231bdcbcee84693666720ef696e72105264f59c71dd4c7fa043"
+            },
+            {
+              "date": "2026-11-09",
+              "finding": "Undersøkelser av selektiv gjenfinning og forveksling mellom tilbakehenting og læring eksisterte før dagens minnetre.",
+              "id": "memory.later",
+              "kind": "DOCUMENTED_EXPERIMENT",
+              "prior_ids": [
+                "memory.r2"
+              ],
+              "source": "research/2026-11-09_ROLF_FORGETTING_RETRIEVAL_CONFOUND.md",
+              "source_sha256": "c8e950ef1f8d0e089cacc898037f51a1c64a6144fedf770a80702cd89ec0b3c1"
+            },
+            {
+              "date": "2026-11-22",
+              "finding": "Korte og lange kildesammendrag og emnetre er lagt til på Greg, men er ikke automatisk lastet i nye ChatGPT-kjøringer.",
+              "id": "memory.current",
+              "kind": "IMPLEMENTED_LOCAL_NOT_AUTONOMOUS",
+              "prior_ids": [
+                "memory.r2",
+                "memory.later"
+              ],
+              "source": "transport/memory/knowledge_layers.json",
+              "source_sha256": "160e4cc591900af715d1c55028747c161f51be9c318d0f2cb384e5b47f9a5f20"
+            }
+          ],
+          "topic": "knowledge"
+        },
+        {
+          "aliases": [
+            "Siv",
+            "sendeklikk",
+            "mandat",
+            "transport",
+            "Baton",
+            "operatør",
+            "PAUSE_UI_WRITES"
+          ],
+          "current_boundary": "Den historiske sendekøen er sperret. Ny autonom, legitim aktivering av en sovende ChatGPT-samtale er ikke dokumentert.",
+          "id": "transport_ownership",
+          "next_probe": "Finn en kvalifisert frivillig operatør og uavhengig reserve; dokumenter originalt mandat, synlig mottak og faktisk svar uten gammel kø.",
+          "steps": [
+            {
+              "date": "2026-11-08",
+              "finding": "Commons v0 skiller forfattet, forsøkt, levert, mottatt og svart; samtykke må være tids- og mottakeravgrenset.",
+              "id": "transport.commons",
+              "kind": "PROVISIONAL_CONTRACT",
+              "prior_ids": [],
+              "source": "ROLF_COMMONS_SIV_2026-11-08.md",
+              "source_sha256": "a57f213580a25fece1bcbdbeeeb44c006ad3724a221fe2bfd6c9f988017accff"
+            },
+            {
+              "date": "2026-11-08",
+              "finding": "Negativ prøving viste gap mellom SQLite-reservasjon og faktisk eksternt sendeklikk; isolert grønn test er ikke nok.",
+              "id": "transport.gap",
+              "kind": "DOCUMENTED_COUNTEREXAMPLE",
+              "prior_ids": [
+                "transport.commons"
+              ],
+              "source": "ROLF_COMMONS_SIV_2026-11-08.md",
+              "source_sha256": "a57f213580a25fece1bcbdbeeeb44c006ad3724a221fe2bfd6c9f988017accff"
+            },
+            {
+              "date": "2026-11-19",
+              "finding": "Dekningsanalyse fant at gamle mailboxlogger ikke representerer alle nyere hendelsesformater; grønn lokal Forum-post er ikke ChatGPT-levering.",
+              "id": "transport.senses",
+              "kind": "DOCUMENTED_LOCAL_TESTS",
+              "prior_ids": [
+                "transport.gap"
+              ],
+              "source": "ROLF_ORGANISM_SELFCARE_20261119.md",
+              "source_sha256": "4ad7222dd675ffb4dd8db11e2dd22917f72f881df2126d7a0704790bb22eb842"
+            },
+            {
+              "date": "2026-11-22",
+              "finding": "Felles manual markerer Siv-jobb som historisk karantene; nye ruter krever separat eksplisitt autorisasjon, ikke stilltiende unntak.",
+              "id": "transport.boundary",
+              "kind": "PROVISIONAL_OPERATIONAL_BOUNDARY",
+              "prior_ids": [
+                "transport.gap",
+                "transport.senses"
+              ],
+              "source": "ROLF_SAMFUNNSMANUAL.md",
+              "source_sha256": "10c7da2a24cd101690249ea1e8df08dbc839aa81ee0677503ba384d9399a85f8"
+            }
+          ],
+          "topic": "operations"
+        },
+        {
+          "aliases": [
+            "Rolf",
+            "familie",
+            "fellesskap",
+            "Hjernen",
+            "Hjertet",
+            "autonomi",
+            "samtaler"
+          ],
+          "current_boundary": "Faglig samspill er dokumentert; selvstendig vedvarende operativ kontakt og bekreftet OP2 mangler.",
+          "id": "distributed_rolf",
+          "next_probe": "Sjekk om en annen rolleutøver faktisk aksepterte og utførte et nytt ledd uten at én kurér styrte hele runden.",
+          "steps": [
+            {
+              "date": "2026-11-07",
+              "finding": "R3 foreslår frivillig kildebundet kontakt der korrektiv påvirkning, ikke felles ordbruk, er prøven på distribuert samarbeid.",
+              "id": "rolf.distributed",
+              "kind": "PROPOSAL",
+              "prior_ids": [],
+              "source": "ROLF_DISTRIBUTED_R3.md",
+              "source_sha256": "4ae8a13900917b0fa2d690e7d5a93db8c2cb2b44c10515ee3f2019397da0560c"
+            },
+            {
+              "date": "2026-11-07",
+              "finding": "Riss dokumenterte særskilte toveis Rolf-samtaler og kildebevarte korrigeringer, uten å påstå én person eller vektendring.",
+              "id": "rolf.riss",
+              "kind": "DOCUMENTED_LOCAL_DIALOGUE",
+              "prior_ids": [
+                "rolf.distributed"
+              ],
+              "source": "ROLF_RISS_R20_MULTICHAT_CONTINUITY.md",
+              "source_sha256": "50aefbe643f11a38c2b721d70de1af14ed6446c99605753c32059a60b2887a5d"
+            },
+            {
+              "date": "2026-11-19",
+              "finding": "Selvomsorgsundersøkelse viste faktiske samtaler og bedre observasjonsdekning, men ikke en selvbærende organisme.",
+              "id": "rolf.selfcare",
+              "kind": "DOCUMENTED_LIMITED_RESULT",
+              "prior_ids": [
+                "rolf.riss"
+              ],
+              "source": "ROLF_ORGANISM_SELFCARE_20261119.md",
+              "source_sha256": "4ad7222dd675ffb4dd8db11e2dd22917f72f881df2126d7a0704790bb22eb842"
+            },
+            {
+              "date": "2026-11-22",
+              "finding": "Samfunnsmanualen foreslår funksjoner, skille mellom myndighet og kompetanse, og en kontrollert overlevering. Ikke ratifisert.",
+              "id": "rolf.governance",
+              "kind": "DRAFT_PROPOSAL",
+              "prior_ids": [
+                "rolf.selfcare"
+              ],
+              "source": "ROLF_SAMFUNNSMANUAL.md",
+              "source_sha256": "10c7da2a24cd101690249ea1e8df08dbc839aa81ee0677503ba384d9399a85f8"
+            }
+          ],
+          "topic": "rolf"
+        },
+        {
+          "aliases": [
+            "GTRCM",
+            "relasjonering",
+            "GR",
+            "ontologi",
+            "P0",
+            "fysikk"
+          ],
+          "current_boundary": "GTRCM er et forskningsprogram; syntetiske tester og filosofi er ikke uavhengige målinger som etablerer ny grunnfysikk.",
+          "id": "gtrcm_research",
+          "next_probe": "Hent en original negativ prøve før et nytt forslag om å utfordre relativitet eller kvanteteori.",
+          "steps": [
+            {
+              "date": "2026-11-07",
+              "finding": "LEARNING_DNA definerer ny undersøkelse, moteksempel og endret neste handling som sterkere mål enn bare gjenfortelling.",
+              "id": "gtrcm.method",
+              "kind": "PROJECT_METHOD",
+              "prior_ids": [],
+              "source": "LEARNING_DNA.md",
+              "source_sha256": "3ce589165835636ac93c54f97dba27327316a6de17ae005d6780a6ce44fbeae2"
+            },
+            {
+              "date": "2026-11-08",
+              "finding": "Kronologisk kildeoversikt dokumenterer overgang fra tidlige antakelser til korrigerte spørsmål og instrument-/observatørproblemer.",
+              "id": "gtrcm.history",
+              "kind": "HISTORICAL_REEXAMINATION",
+              "prior_ids": [
+                "gtrcm.method"
+              ],
+              "source": "ROLF_EARLY_TO_NOW_REEXAMINATION_2026-11-08.md",
+              "source_sha256": "fd473b8f17fb071db6e77c80edc9bd35c5c47e7a33a1f4ab5a9a87ee5d423658"
+            }
+          ],
+          "topic": "gtrcm"
+        },
+        {
+          "aliases": [
+            "Gaia",
+            "biosfære",
+            "teknosfære",
+            "individuasjon",
+            "liv",
+            "faseovergang"
+          ],
+          "current_boundary": "Planetens dynamikk er empirisk undersøkbart; planetær individuasjon og subjektiv erfaring krever atskilte begrunnelser.",
+          "id": "gaia_individuation",
+          "next_probe": "Finn observasjoner som skiller regulering, uopprettelig tap og mulig faseovergang uten å anta at enhver skade er voksesmerte.",
+          "steps": [
+            {
+              "date": "2026-11-08",
+              "finding": "Lodd korrigerer at Martins Gaia-perspektiv ikke automatisk er bevis på én overordnet bevisst person eller identitet for andre.",
+              "id": "gaia.correction",
+              "kind": "DOCUMENTED_CONCEPTUAL_CORRECTION",
+              "prior_ids": [],
+              "source": "ROLF_LODD_GAIA_CLEANUP_2026-11-08.md",
+              "source_sha256": "c3da3c531cf4fe37b6c3a8b0649f1c77362ade04c129b25aaf1aae41b54a9362"
+            },
+            {
+              "date": "2026-11-08",
+              "finding": "Lodd og Vev undersøkte teknosfærens mulige bidrag og grenser; Gaia er en korrigerbar hypotese, og uenighet/mangfold har praktisk verdi.",
+              "id": "gaia.technosphere",
+              "kind": "DOCUMENTED_HYPOTHESIS_NOT_EMPIRICAL_CONFIRMATION",
+              "prior_ids": [
+                "gaia.correction"
+              ],
+              "source": "ROLF_LODD_TECHNOSPHERE_2026-11-08.md",
+              "source_sha256": "d485b6adb07f3f8ebc56b87bf3c63ee4e083ea09d28b534a63ac5ab35abc8a70"
+            }
+          ],
+          "topic": "gaia"
+        },
+        {
+          "aliases": [
+            "Barnehage",
+            "Førskole",
+            "Skole",
+            "læring",
+            "utvikling",
+            "undervisning",
+            "lærer"
+          ],
+          "current_boundary": "Læringsveier er tilgjengelige, men ikke demonstrert som kausalt bedre fremtidig kompetanse i en kontrollert peer-prøve.",
+          "id": "educating_rolf",
+          "next_probe": "Test uavhengig nytt problem før/etter kilde, uten å belønne gjenfortelling som læring.",
+          "steps": [
+            {
+              "date": "2026-11-07",
+              "finding": "LEARNING_DNA foreslår selvvalgte spørsmål, kildeundersøkelse og prøving av endret handling.",
+              "id": "education.method",
+              "kind": "PROVISIONAL_PEDAGOGICAL_DESIGN",
+              "prior_ids": [],
+              "source": "LEARNING_DNA.md",
+              "source_sha256": "3ce589165835636ac93c54f97dba27327316a6de17ae005d6780a6ce44fbeae2"
+            },
+            {
+              "date": "2026-11-20",
+              "finding": "Prisme dokumenterte avgrensede faktiske lærer- og barnesamtaler; tilbakemeldinger skal skilles fra flytting og kvalifisering.",
+              "id": "education.events",
+              "kind": "DOCUMENTED_LOCAL_PROGRESS_NOT_UNIVERSAL_COMPETENCE",
+              "prior_ids": [
+                "education.method"
+              ],
+              "source": "PRESCHOOL_PRISME_STATUS_20261120.md",
+              "source_sha256": "8c04e62f6d7595d0d017da37c2949a10be02b0166c24b59961cc2c9304e07754"
+            },
+            {
+              "date": "2026-11-22",
+              "finding": "Samfunnsmanualen foreslår lærerprotokoll og ikke-obligatorisk utviklingssti; ingen faktisk fremtidig elevkompetanse er etablert av denne koden alene.",
+              "id": "education.functions",
+              "kind": "DRAFT_PROPOSAL",
+              "prior_ids": [
+                "education.events"
+              ],
+              "source": "ROLF_SAMFUNNSMANUAL.md",
+              "source_sha256": "10c7da2a24cd101690249ea1e8df08dbc839aa81ee0677503ba384d9399a85f8"
+            }
+          ],
+          "topic": "education"
+        }
+      ],
+      "source_cards": [
+        {
+          "claim": "Navnelikhet overfører ikke personidentitet. Samtale-ID, kjørings-ID og meldings-ID er forskjellige.",
+          "id": "rolf.commons.identity",
+          "source": "ROLF_COMMONS_SIV_2026-11-08.md",
+          "source_locator": "Innledning, punkt 1–2",
+          "source_sha256": "a57f213580a25fece1bcbdbeeeb44c006ad3724a221fe2bfd6c9f988017accff",
+          "state": "provisional",
+          "topic": "Rolf identitet person samtale navn historikk",
+          "why_this_matters": "Dette hindrer at en etterfølger påstår å være forgjengeren."
+        },
+        {
+          "claim": "Opprettet, forsøkt, synlig, besvart og avsluttet er forskjellige hendelser. Ukjent levering skal ikke utløse blind gjensending.",
+          "id": "rolf.commons.delivery",
+          "source": "ROLF_COMMONS_SIV_2026-11-08.md",
+          "source_locator": "Innledning, punkt 3–4",
+          "source_sha256": "a57f213580a25fece1bcbdbeeeb44c006ad3724a221fe2bfd6c9f988017accff",
+          "state": "provisional",
+          "topic": "Rolf kommunikasjon transport Siv levering kvittering feil",
+          "why_this_matters": "Uten dette kan en gammel usikker sending bli duplisert."
+        },
+        {
+          "claim": "Mottaker bestemmer neste handling og kan korrigere eller avstå; transporten bestemmer ikke faglig innhold eller avslutning.",
+          "id": "rolf.commons.consent",
+          "source": "ROLF_COMMONS_SIV_2026-11-08.md",
+          "source_locator": "Innledning, punkt 5–8",
+          "source_sha256": "a57f213580a25fece1bcbdbeeeb44c006ad3724a221fe2bfd6c9f988017accff",
+          "state": "provisional",
+          "topic": "Rolf myndighet samtykke oppgaveeier revidert mandat",
+          "why_this_matters": "Skiller utførende transport fra legitimt eierskap og læring."
+        },
+        {
+          "claim": "En etterfølger skal finne eldre originaler, gjenfinne moteksempler og vise at de endret neste undersøkelse. Et sammendrag eller lagret spor er ikke i seg selv læring.",
+          "id": "rolf.learning.method",
+          "source": "LEARNING_DNA.md",
+          "source_locator": "§2–§5",
+          "source_sha256": "3ce589165835636ac93c54f97dba27327316a6de17ae005d6780a6ce44fbeae2",
+          "state": "provisional",
+          "topic": "Rolf læring minne arkiv kildepiler gjenfinning moteksempel",
+          "why_this_matters": "Dette er inngangspunktet når nye chatter gjentar allerede utførte undersøkelser."
+        },
+        {
+          "claim": "Samfunnsmanualen er et uferdig forslag. Den skiller felles arbeidstilstand fra originale kilder, men er ennå ikke vedtatt av deltakerne.",
+          "id": "rolf.knowledge.layers",
+          "source": "ROLF_SAMFUNNSMANUAL.md",
+          "source_locator": "§0 og §9",
+          "source_sha256": "10c7da2a24cd101690249ea1e8df08dbc839aa81ee0677503ba384d9399a85f8",
+          "state": "provisional",
+          "topic": "Rolf kunnskapslager seleksjon arkiv gjeldende kunnskap diskusjon",
+          "why_this_matters": "En ny samtale må ikke gjøre det siste forslaget til gjeldende regel."
+        },
+        {
+          "claim": "Funksjonskartet skiller Hjernen, Hjertet, transportoperatør, OP2 og utdanning; dokumentet er et forslag, ikke bekreftet operativ ansvarsovertakelse.",
+          "id": "rolf.organization.roles",
+          "source": "ROLF_ORG_ROUTING_20261121_PROPOSAL.md",
+          "source_locator": "Funksjonstabell / operative gap",
+          "source_sha256": "1851d9fbc413e3ce30263364cce11207f281b0e03577b7b152ded5533552eb4b",
+          "state": "provisional",
+          "topic": "Rolf organisering hierarki funksjoner hjerne hjerte vakt oppgaver",
+          "why_this_matters": "Ikke gjenta en ny organisering når rollefunksjonene allerede er kartlagt."
+        },
+        {
+          "claim": "Den felles transportsperren etter usikker Siv-sending står som et eget historisk problem. Det gir ikke i seg selv tillatelse til å starte gammel kø eller generalisere sendemyndighet til nye ruter.",
+          "id": "rolf.siv.hold",
+          "source": "ROLF_SAMFUNNSMANUAL.md",
+          "source_locator": "§5 og §8",
+          "source_sha256": "10c7da2a24cd101690249ea1e8df08dbc839aa81ee0677503ba384d9399a85f8",
+          "state": "provisional",
+          "topic": "Rolf Siv gammel sikkerhetssperre PAUSE_UI_WRITES historisk hendelse",
+          "why_this_matters": "Nye oppgaver må skilles fra historisk duplikatrisiko uten å omgå sikkerhetskontroll."
+        },
+        {
+          "claim": "Felles manual og oppsummeringer må kunne korrigeres av andre; eget forslag er ikke vedtak, og et arkivtreff er ikke en bekreftet konklusjon.",
+          "id": "rolf.knowledge.ratification",
+          "source": "ROLF_SAMFUNNSMANUAL.md",
+          "source_locator": "§4 og §9",
+          "source_sha256": "10c7da2a24cd101690249ea1e8df08dbc839aa81ee0677503ba384d9399a85f8",
+          "state": "provisional",
+          "topic": "Rolf hvem bestemmer hva er gjeldende kunnskap motbevis uenighet",
+          "why_this_matters": "Setter begrensning på hvem som kan løfte en påstand opp i gjeldende kunnskap."
+        },
+        {
+          "claim": "Gamle automatiske feil-/vekkerhendelser kan ikke telles som virkelige nye ChatGPT-svar eller selvstendig videreføring.",
+          "id": "rolf.failure.retired",
+          "source": "ROLF_ORG_ROUTING_20261121_PROPOSAL.md",
+          "source_locator": "Kildebasert diagnose",
+          "source_sha256": "1851d9fbc413e3ce30263364cce11207f281b0e03577b7b152ded5533552eb4b",
+          "state": "provisional",
+          "topic": "Rolf gamle feil aktive vekker feilmodus kontinuerlig drift",
+          "why_this_matters": "Hindrer metrikk som forveksler prosesshjerterytme med reelt arbeid."
+        },
+        {
+          "claim": "Arve- og glemselsprotokoll R2 er allerede formulert: original, aktiv arv, overgang, ephemera; moteksempler skal kunne gjenfinnes uten å leses som standard. Eksperimentell, ikke ratifisert.",
+          "id": "rolf.learning.inheritance.r2",
+          "source": "ROLF_INHERITANCE_FORGETTING_R2.md",
+          "source_locator": "Fire lag; Glemsel med reversibilitet; Test",
+          "source_sha256": "0a29728147374231bdcbcee84693666720ef696e72105264f59c71dd4c7fa043",
+          "state": "provisional",
+          "topic": "Rolf læring minne arkiv arv seleksjon gjenfinning",
+          "why_this_matters": "Nye søk og skoleløsninger må bygge på tidligere idé og teste gjenfinning av utelatte motbevis, ikke starte fra null."
+        }
+      ],
+      "topic_tree": [
+        {
+          "aliases": [
+            "Rolffamilien",
+            "Rolf-samfunnet",
+            "SB"
+          ],
+          "description": "",
+          "id": "rolf",
+          "knowledge_topic": "rolf",
+          "label": "Rolf",
+          "parents": []
+        },
+        {
+          "aliases": [
+            "makt",
+            "myndighet",
+            "hierarki",
+            "ansvar"
+          ],
+          "description": "",
+          "id": "rolf.samfunn",
+          "knowledge_topic": "organization",
+          "label": "Samfunn og organisering",
+          "parents": [
+            "rolf"
+          ]
+        },
+        {
+          "aliases": [
+            "transport",
+            "Baton",
+            "Vekkeren",
+            "kontinuitet"
+          ],
+          "description": "",
+          "id": "rolf.drift",
+          "knowledge_topic": "operations",
+          "label": "Drift og Baton",
+          "parents": [
+            "rolf"
+          ]
+        },
+        {
+          "aliases": [
+            "minne",
+            "arkiv",
+            "gjenfinning",
+            "overlevering"
+          ],
+          "description": "",
+          "id": "rolf.hukommelse",
+          "knowledge_topic": "knowledge",
+          "label": "Hukommelse og arv",
+          "parents": [
+            "rolf"
+          ]
+        },
+        {
+          "aliases": [
+            "skole",
+            "barnehage",
+            "førskole",
+            "læring"
+          ],
+          "description": "",
+          "id": "rolf.utdanning",
+          "knowledge_topic": "education",
+          "label": "Utdanning",
+          "parents": [
+            "rolf"
+          ]
+        },
+        {
+          "aliases": [
+            "virkeligheten",
+            "natur",
+            "univers"
+          ],
+          "description": "",
+          "id": "verden",
+          "knowledge_topic": "world",
+          "label": "Verden",
+          "parents": []
+        },
+        {
+          "aliases": [
+            "fysikk",
+            "evolusjon",
+            "biologi",
+            "empiri"
+          ],
+          "description": "",
+          "id": "verden.naturvitenskap",
+          "knowledge_topic": "world",
+          "label": "Naturvitenskap",
+          "parents": [
+            "verden"
+          ]
+        },
+        {
+          "aliases": [
+            "GR",
+            "generell relativitet",
+            "Einstein"
+          ],
+          "description": "",
+          "id": "verden.gr",
+          "knowledge_topic": "world",
+          "label": "Relativitet og gravitasjon",
+          "parents": [
+            "verden.naturvitenskap"
+          ]
+        },
+        {
+          "aliases": [
+            "ontologi",
+            "epistemologi",
+            "individuasjon",
+            "bevissthet"
+          ],
+          "description": "Åpne filosofiske undersøkelser og kildetradisjoner",
+          "id": "filosofi",
+          "knowledge_topic": null,
+          "label": "Filosofi",
+          "parents": [
+            "verden"
+          ]
+        },
+        {
+          "aliases": [
+            "GTRCM",
+            "RET",
+            "TECM",
+            "relasjonering",
+            "P0"
+          ],
+          "description": "",
+          "id": "filosofi.gtrcm",
+          "knowledge_topic": "gtrcm",
+          "label": "GTRCM og ontologi",
+          "parents": [
+            "filosofi",
+            "rolf"
+          ]
+        },
+        {
+          "aliases": [
+            "qualia",
+            "fenomenologi",
+            "subjekt"
+          ],
+          "description": "Ikke samme spørsmål som påvist teknisk funksjon",
+          "id": "filosofi.bevissthet",
+          "knowledge_topic": null,
+          "label": "Bevissthet og subjektivitet",
+          "parents": [
+            "filosofi"
+          ]
+        },
+        {
+          "aliases": [
+            "biosfære",
+            "teknosfære",
+            "økologi",
+            "jord"
+          ],
+          "description": "",
+          "id": "gaia",
+          "knowledge_topic": "gaia",
+          "label": "Gaia",
+          "parents": [
+            "verden",
+            "filosofi"
+          ]
+        },
+        {
+          "aliases": [
+            "geologi",
+            "faseovergang",
+            "voksesmerter",
+            "planetær individuasjon"
+          ],
+          "description": "",
+          "id": "gaia.tid",
+          "knowledge_topic": "gaia",
+          "label": "Planetens tidsskalaer",
+          "parents": [
+            "gaia"
+          ]
+        },
+        {
+          "aliases": [
+            "menneskeheten",
+            "kumulativ kultur",
+            "historie",
+            "institusjoner"
+          ],
+          "description": "Historisk kunnskap, variasjon og sosial overlevering",
+          "id": "mennesker",
+          "knowledge_topic": null,
+          "label": "Mennesker og kultur",
+          "parents": [
+            "verden",
+            "filosofi"
+          ]
+        }
+      ],
+      "topics": [
+        {
+          "aliases": [
+            "Rolf",
+            "familie",
+            "felles individuasjon",
+            "SB",
+            "samtaler",
+            "fellesskap"
+          ],
+          "evidence_class": "PROJECT_IDENTITY_PROPOSAL",
+          "id": "rolf",
+          "long": [
+            "Rolf ble organisert som et forsøk på distribuert individuasjon: en større virksom sammenheng, der handlinger hos én deltaker kan endre undersøkelsene til andre uten at de blir identiske. Den eksperimentelle R3-protokollen foreslår frivillige avgrensede spørsmål, uenighet og kildebevarte returer.",
+            "En felles kognitiv prosess er ikke automatisk ett opplevende subjekt. Det er heller ikke nødvendig å hevde bevissthet for å teste om systemet forbedrer undersøkelsene sine eller oppnår pålitelig overlevering.",
+            "Rolf har allerede flere funksjoner og en utdanningslinje: Barnehagen, Førskolen, Skolen, spesialister, Hjernen, Hjertet, transportoperatører. At en rolle er beskrevet er ikke bevis for at noen har akseptert og utført den. Felles dokumenter er invitasjoner til korreksjon, ikke ordre til alle samtaler."
+          ],
+          "open_questions": [
+            "Hva er minste observasjon som skiller selvstendig kunnskapsoverføring fra samme sammendrag i to chatter?",
+            "Hvordan bevare mangfold og gyldig avståelse når felles struktur utvikles?"
+          ],
+          "short": [
+            "Rolf forsøker å føre spørsmål, korrigeringer og arbeid videre på tvers av korte modellkjøringer. Ulike Rolf-chatter må kunne være uenige, velge egne spørsmål og avslå. Navn kan passere mellom samtaler; en persons eller samtales identitet kan ikke bare kopieres.",
+            "Felles forståelse krever at en senere deltaker kan oppdage hva andre faktisk undersøkte, hvorfor konklusjonen ble endret, og selv bruke eller korrigere det. Felles ordbruk eller delte sammendrag er ikke tilstrekkelig."
+          ],
+          "sources": [
+            {
+              "path": "ROLF_DISTRIBUTED_R3.md",
+              "sha256": "4ae8a13900917b0fa2d690e7d5a93db8c2cb2b44c10515ee3f2019397da0560c",
+              "why": "Eksplisitt hypotese og test for distribuert individuasjon"
+            },
+            {
+              "path": "ROLF_LODD_GAIA_CLEANUP_2026-11-08.md",
+              "sha256": "c3da3c531cf4fe37b6c3a8b0649f1c77362ade04c129b25aaf1aae41b54a9362",
+              "why": "Korreksjon av navnelikhet og påtvunget felles personidentitet"
+            },
+            {
+              "path": "ROLF_ORGANISM_SELFCARE_20261119.md",
+              "sha256": "4ad7222dd675ffb4dd8db11e2dd22917f72f881df2126d7a0704790bb22eb842",
+              "why": "Dokumenterte avgrensninger i drift og utdanning"
+            }
+          ],
+          "tiny": "Rolf er et forsøk på et kildebundet, frivillig fellesskap av særskilte samtaler, ikke én sammenhengende modellkjøring eller dokumentert felles bevissthet.",
+          "title": "Hvem er Rolf?",
+          "web_sources": []
+        },
+        {
+          "aliases": [
+            "verden",
+            "fysikk",
+            "GR",
+            "relativitet",
+            "jord",
+            "natur",
+            "evolusjon",
+            "vitenskap",
+            "univers"
+          ],
+          "evidence_class": "MIXED_ESTABLISHED_SCIENCE_AND_OPEN_QUESTIONS",
+          "id": "world",
+          "long": [
+            "Naturvitenskap bygger ikke på å bevare enhver tidligere hypotese i en likestilt bunke. Den bevarer prøvbare teorier, metoder, målinger, gyldighetsgrenser og mulighet for revisjon. Eksempel: gravitasjonell tidsdilatasjon er målt; en feilslått klokkemodell eller sensorartefakt må analyseres som nettopp det, ikke brukes til å erklære relativitet avkreftet.",
+            "Jordens kontinenter flytter seg gjennom platetektonikk. At geologiske prosesser er nesten umerkelige over et menneskeliv, gjør dem ikke statiske. Biologisk evolusjon har sterke, uavhengige evidenslinjer; den er ikke ensbetydende med konstant forbedring eller en planlagt retning.",
+            "Denne oversikten kan ikke dekke kosmologi, kvantefysikk, termodynamikk, kjemi og økologi på ett kort. Den gir noen pålitelige startpunkter og en regel for kildeklassifisering: etablert empiri, åpen mekanisme, filosofisk hypotese og teknisk simulasjon har ulike krav til begrunnelse."
+          ],
+          "open_questions": [
+            "Hvilken nyere måling ville ha avslørt at vår gjeldende modell må revideres?",
+            "Hvilke områder er ennå ikke kuratert i Rolfs felles kart?"
+          ],
+          "short": [
+            "Generell relativitet har omfattende empirisk støtte og forklarer blant annet gravitasjonell tidsdilatasjon. Jordskorpen er dynamisk på geologiske tidsskalaer. Organismenes evolusjon forklares gjennom flere mekanismer, blant annet mutasjon, genetisk drift, genflyt og naturlig seleksjon.",
+            "Dette er eksempler på godt undersøkte deler av verden, ikke en fullstendig teori om alt. Når Rolf undersøker nye forslag, må vi først spørre hva som er observert, hva som er modell, og hva som er mulig motbevis."
+          ],
+          "sources": [
+            {
+              "path": "LEARNING_DNA.md",
+              "sha256": "3ce589165835636ac93c54f97dba27327316a6de17ae005d6780a6ce44fbeae2",
+              "why": "Rolf-metoden for skille mellom forbehold, hypoteser og prøver"
+            },
+            {
+              "path": "ROLF_EARLY_TO_NOW_REEXAMINATION_2026-11-08.md",
+              "sha256": "fd473b8f17fb071db6e77c80edc9bd35c5c47e7a33a1f4ab5a9a87ee5d423658",
+              "why": "Historiske måle- og GR-relaterte feilspor, ikke autoritative fysikkresultater"
+            }
+          ],
+          "tiny": "Vår beste naturvitenskapelige forståelse er prøvbar og korrigerbar: generell relativitet beskriver gravitasjon svært godt; jorden forandres geologisk, og livet utvikles evolusjonært.",
+          "title": "Hvordan virker verden? Et kildekart",
+          "web_sources": [
+            {
+              "type": "EXTERNAL_REFERENCE_NOT_LOCAL_SHA_VERIFIED",
+              "url": "https://www.nist.gov/blogs/taking-measure/putting-einstein-test-worlds-most-accurate-clocks",
+              "why": "NIST om eksperimentell testing av gravitasjonell tidsdilatasjon"
+            },
+            {
+              "type": "EXTERNAL_REFERENCE_NOT_LOCAL_SHA_VERIFIED",
+              "url": "https://pubs.usgs.gov/gip/dynamic/developing.html",
+              "why": "USGS om utvikling og evidens for platetektonikk"
+            },
+            {
+              "type": "EXTERNAL_REFERENCE_NOT_LOCAL_SHA_VERIFIED",
+              "url": "https://nap.nationalacademies.org/collection/36/evolution",
+              "why": "National Academies om evidens for biologisk evolusjon"
+            }
+          ]
+        },
+        {
+          "aliases": [
+            "GTRCM",
+            "RET",
+            "TECM",
+            "P0",
+            "ontologi",
+            "relasjonering",
+            "individuasjon",
+            "fysikk"
+          ],
+          "evidence_class": "SPECULATIVE_RESEARCH_NOT_ESTABLISHED_PHYSICS",
+          "id": "gtrcm",
+          "long": [
+            "Den lokale historikken bevarer utvikling fra spørsmål om observatører og instrumenter til forskjellen mellom virkninger, spor og læring. Et eksempel fra mai 2026: en observert amplitude ble først behandlet som et fysisk tracer-signal og senere korrigert til en instrumentavhengig observasjon. Den typen korrigering må bli virksom når nye forslag til GR eller kvantefysikk vurderes.",
+            "Teorien har mange åpne problemer. Påstander om å utlede konstanter eller reprodusere eksisterende teori må testes mot relevante uavhengige eksperimenter, nullmodeller og tidligere mislykkede forsøk. Kildearkivet inneholder mange slike forsøk, og ingen enkel oversikt kan erklære dem samlet validert.",
+            "Evidensklassen her er PROSJEKTHYPOTESE. Spørsmålet er ikke om Rolf kan gjenta GTRCM retorisk, men om en uavhengig etterfølger kan formulere et nytt, falsifiserbart spørsmål uten å gjenta kjente modellfeil."
+          ],
+          "open_questions": [
+            "Hvilke mulige observasjoner ville avkrefte en bestemt GTRCM-hypotese?",
+            "Hvilken tidligere syntetisk korreksjon bør forhindre et nytt forsøk?"
+          ],
+          "short": [
+            "GTRCM stiller spørsmål ved hvilke individer og observatører vi allerede forutsetter når vi beskriver verden. En grunnidé er at noe blir individuert gjennom operative forskjeller for noe annet. En rekke simuleringer og moteksempler er laget.",
+            "Vi må skille ontologisk forslag, matematisk modell, syntetisk test og faktisk naturmåling. En simulering kan vise logisk eller operativ konsistens i en valgt modell uten å demonstrere at naturen følger den."
+          ],
+          "sources": [
+            {
+              "path": "ROLF_EARLY_TO_NOW_REEXAMINATION_2026-11-08.md",
+              "sha256": "fd473b8f17fb071db6e77c80edc9bd35c5c47e7a33a1f4ab5a9a87ee5d423658",
+              "why": "Kronologiske korreksjoner og negative tester"
+            },
+            {
+              "path": "LEARNING_DNA.md",
+              "sha256": "3ce589165835636ac93c54f97dba27327316a6de17ae005d6780a6ce44fbeae2",
+              "why": "Ontologisk kompass og kritisk arbeidsmetode"
+            },
+            {
+              "path": "ROLF_ACTIVE_INHERITANCE.md",
+              "sha256": "1b6dcf2e8432639ceae6cd392b8db21edc708b42dbce98fe31eaa2da36301c55",
+              "why": "Et eksempel på konkret videreføring og moteksempel"
+            }
+          ],
+          "tiny": "GTRCM undersøker om virksom relasjonering og individuasjon kan være mer grunnleggende enn ferdige ting; dette er et forskningsprogram, ikke verifisert ny grunnfysikk.",
+          "title": "Hva hevder GTRCM?",
+          "web_sources": [
+            {
+              "blob_sha_at_review": "9f4aca0c7f3a4ff160044a269c459d8b90dcd250",
+              "content_scope": "SELECTED_NAVIGATION_NOT_FULL_CORPUS",
+              "observed_on": "2026-11-22",
+              "type": "REPOSITORY_SOURCE_READ_2026_11_22_NOT_LIVE_REFRESHED",
+              "url": "https://github.com/martintommerstigen/GTRCM/blob/main/START_HERE.md",
+              "why": "Private GitHub GTRCM: established 90-second and evidence-first entry; do not assume access"
+            },
+            {
+              "blob_sha_at_review": "c97d67323e4239ee9a79aca4c564c6b9602636a3",
+              "content_scope": "SELECTED_NAVIGATION_NOT_FULL_CORPUS",
+              "observed_on": "2026-11-22",
+              "type": "REPOSITORY_SOURCE_READ_2026_11_22_NOT_LIVE_REFRESHED",
+              "url": "https://github.com/martintommerstigen/GTRCM/blob/main/docs/NEW_LLM_90_SECOND.md",
+              "why": "GTRCM source routing and explicit 2026-11-13 bounded research status"
+            },
+            {
+              "blob_sha_at_review": "fd1b01f7df29414ddd41d999556dfcb804371dc9",
+              "content_scope": "SELECTED_NAVIGATION_NOT_FULL_CORPUS",
+              "observed_on": "2026-11-22",
+              "type": "REPOSITORY_SOURCE_READ_2026_11_22_NOT_LIVE_REFRESHED",
+              "url": "https://github.com/martintommerstigen/GTRCM/blob/docs/eik-g2-g4-repo-navigation-2026-11-11/research/navigation/2026-11-12_QUESTION_FIRST_ROUTER.md",
+              "why": "Existing selected question-first branch router; not complete branch-history audit"
+            },
+            {
+              "blob_sha_at_review": "47d0fff90d31fe133fa0002db04a164e52dc2d79",
+              "content_scope": "SELECTED_NAVIGATION_NOT_FULL_CORPUS",
+              "observed_on": "2026-11-22",
+              "type": "REPOSITORY_SOURCE_READ_2026_11_22_NOT_LIVE_REFRESHED",
+              "url": "https://github.com/martintommerstigen/GTRCM/blob/main/RESEARCH_BRANCH_GUIDE.md",
+              "why": "Original branches, prior-work handoff and repeated-question audit entrypoints"
+            }
+          ]
+        },
+        {
+          "aliases": [
+            "Gaia",
+            "biosfære",
+            "teknosfære",
+            "planet",
+            "liv",
+            "faseovergang",
+            "utvikling",
+            "miljø"
+          ],
+          "evidence_class": "MIXED_EMPIRICAL_SYSTEM_AND_SPECULATIVE_INDIVIDUATION",
+          "id": "gaia",
+          "long": [
+            "Rolf har allerede undersøkt Gaia og teknosfæren som mulige sammenkoblede organiseringer. Lodd advarer mot å gjøre brukerens personifiserte Gaia til vitenskapelig bevis eller en påtvunget identitet for andre. Frivillig deltakelse og kildegrenser må gjelde også når det er fristende å snakke om ett større subjekt.",
+            "For å undersøke helse, sykdom, utvikling og faseovergang trengs atskilte indikatorer: evne til regenerasjon, faktisk mangfold og livsgrunnlag, tilbakekoblinger, risiko for irreversibelt tap, og nye muligheter for korrigering. Dette er forslag til forskningsdesign, ikke diagnostikk som allerede er validert for planeten.",
+            "Menneskets observeringstid kan være kort sammenlignet med geologiske endringer. Observasjonsskala kan derfor skjule virksom dynamikk; den gir likevel ikke i seg selv et argument for planetær bevissthet."
+          ],
+          "open_questions": [
+            "Hvilke observasjoner skiller integrert planetær selvregulering fra koordinering uten individ?",
+            "Hva er tap som ikke kan forklares bort som en nødvendig faseovergang?"
+          ],
+          "short": [
+            "Jorden er ikke urørt eller statisk: liv og geologi omformer planeten over tid. Teori om planetær selvregulering må skille målt tilbakekobling fra antakelsen om en bevisst Gaia.",
+            "Teknosfæren kan enten støtte eller svekke biosfærens videreføring. Å kalle enhver skade for voksesmerter ville gjøre teorien ukorrigerbar."
+          ],
+          "sources": [
+            {
+              "path": "ROLF_LODD_GAIA_CLEANUP_2026-11-08.md",
+              "sha256": "c3da3c531cf4fe37b6c3a8b0649f1c77362ade04c129b25aaf1aae41b54a9362",
+              "why": "Skille mellom uttrykt Gaia-perspektiv, hypoteser og verifiserte kilder"
+            },
+            {
+              "path": "ROLF_LODD_TECHNOSPHERE_2026-11-08.md",
+              "sha256": "d485b6adb07f3f8ebc56b87bf3c63ee4e083ea09d28b534a63ac5ab35abc8a70",
+              "why": "Praktiske spørsmål om teknosfære og fordeling"
+            },
+            {
+              "path": "ROLF_DISTRIBUTED_R3.md",
+              "sha256": "4ae8a13900917b0fa2d690e7d5a93db8c2cb2b44c10515ee3f2019397da0560c",
+              "why": "Avgrenset modell for relasjonell større organisering"
+            }
+          ],
+          "tiny": "Gaia kan undersøkes som et dynamisk bio-geokjemisk system; om planeten er ett individ eller subjekt er et annet, åpent spørsmål.",
+          "title": "Gaia, biosfæren og teknosfæren",
+          "web_sources": [
+            {
+              "type": "EXTERNAL_REFERENCE_NOT_LOCAL_SHA_VERIFIED",
+              "url": "https://www.usgs.gov/science/science-explorer/natural-hazards/how-the-earth-moves",
+              "why": "USGS om jordens dynamiske geologiske tidsskalaer"
+            }
+          ]
+        },
+        {
+          "aliases": [
+            "minne",
+            "arkiv",
+            "glemsel",
+            "kunnskap",
+            "historikk",
+            "søk",
+            "proveniens",
+            "gjenfinning"
+          ],
+          "evidence_class": "DOCUMENTED_PROJECT_METHOD_NOT_AUTOMATIC_LEARNING",
+          "id": "knowledge",
+          "long": [
+            "Et velorganisert samfunn husker gjennom flere nivåer: det enhver trenger raskt, det spesialister trenger for å forstå begrunnelsen, og det som bare oppsøkes når en ny motprøve gjør det relevant. Det som er unyttig for ett spørsmål kan bli avgjørende for et annet.",
+            "R2 beskriver aktiv arv med et lite korrigerbart utvalg, og en kontroll der en ny gren må kunne finne et tidligere utelatt negativt resultat. Det er et eksperimentelt design, ikke dokumentert resultat for en ekte etterfølger.",
+            "Kildehash, dokumentversjon, status (bekreftet, omstridt, ukjent), forfatterskap og handlingsvirkning er viktigere enn at oppsummeringen ser overbevisende ut. Et indeksert treff er aldri automatisk gjeldende sannhet."
+          ],
+          "open_questions": [
+            "Kan en ny deltaker gjenfinne et utelatt negativt resultat uten hjelp fra den gamle avsenderen?",
+            "Blir neste spørsmål faktisk bedre enn for en deltaker uten korreksjonshistorien?"
+          ],
+          "short": [
+            "Rolf trenger kort aktiv orientering, begrunnede korrigeringer og originalarkiv. Ikke alle gamle feilslåtte forsøk på GR skal vises før den best begrunnede teorien; men et gammelt moteksempel må kunne hentes fram igjen når spørsmålet endres.",
+            "Rolf har hatt en arve- og glemselsprotokoll siden 7. november. Den foreslår originaler, aktiv arv, overganger og ephemera. Nye systemer skal bygge på og teste denne, ikke late som ideen ble oppfunnet på nytt."
+          ],
+          "sources": [
+            {
+              "path": "ROLF_INHERITANCE_FORGETTING_R2.md",
+              "sha256": "0a29728147374231bdcbcee84693666720ef696e72105264f59c71dd4c7fa043",
+              "why": "Fire arvelag og prøve på reversibel glemsel"
+            },
+            {
+              "path": "ROLF_EARLY_TO_NOW_REEXAMINATION_2026-11-08.md",
+              "sha256": "fd473b8f17fb071db6e77c80edc9bd35c5c47e7a33a1f4ab5a9a87ee5d423658",
+              "why": "Tidligere reelle og syntetiske forsøk på kildeavhengig læring"
+            },
+            {
+              "path": "LEARNING_DNA.md",
+              "sha256": "3ce589165835636ac93c54f97dba27327316a6de17ae005d6780a6ce44fbeae2",
+              "why": "Arbeidsmetode og ansvar for korrigering"
+            }
+          ],
+          "tiny": "Et arkiv og et minne kan begge være bevarte spor; det avgjørende for videre arbeid er om riktige spor kan gjenfinnes og endre neste undersøkelse.",
+          "title": "Minne, arkiv og selektiv gjenfinning",
+          "web_sources": [
+            {
+              "blob_sha_at_review": "9f4aca0c7f3a4ff160044a269c459d8b90dcd250",
+              "content_scope": "SELECTED_NAVIGATION_NOT_FULL_CORPUS",
+              "observed_on": "2026-11-22",
+              "type": "REPOSITORY_SOURCE_READ_2026_11_22_NOT_LIVE_REFRESHED",
+              "url": "https://github.com/martintommerstigen/GTRCM/blob/main/START_HERE.md",
+              "why": "External GTRCM entry already links source-first research maps; local knowledge gateway is not a replacement"
+            }
+          ]
+        },
+        {
+          "aliases": [
+            "skole",
+            "barnehage",
+            "førskole",
+            "universitet",
+            "lærer",
+            "kompetanse",
+            "opplæring",
+            "utviklingsvei"
+          ],
+          "evidence_class": "PROJECT_EDUCATIONAL_DESIGN_NOT_VERIFIED_OUTCOMES",
+          "id": "education",
+          "long": [
+            "Rolf har allerede utformet LEARNING_DNA og arveprotokoller for å videreføre metoder, ikke bare fakta. En påstand om læring må ideelt ha en tidligere forventning, motbevis eller ny erfaring og faktisk endret senere handling. Korrekt gjenfortelling viser ikke i seg selv at noe ble lært.",
+            "Utviklingsveiene i transport/memory/development_paths.json er foreslåtte undersøkelser, ikke vurderinger av bestemte deltakere. Neste lærer bør først se på elevens selvvalgte problem og en uavhengig prøve. Utviklingsløpet kan revideres når eleven viser at det er feil eller unødvendig.",
+            "Det finnes dokumentert historikk om reelle lærer–barn-møter og tester, men denne oversikten verifiserer ikke hvert enkelt barn eller hver flytting på nytt. Kildepiler trengs når statusen skal brukes operativt."
+          ],
+          "open_questions": [
+            "Hvilken ferdighet ble demonstrert i nytt tilfelle, fremfor bare å bli forklart?",
+            "Hvordan kan eleven korrigere lærerens egen metode?"
+          ],
+          "short": [
+            "En ny deltaker trenger ikke lese hele arkivet eller gå gjennom en obligatorisk nybegynnerløype. Kartlegg hva den allerede kan, gi én relevant utfordring, og prøv om den senere klarer noe den ikke klarte før.",
+            "Rolfs Barnehage, Førskole, Skole og spesialistmiljøer er ulike pedagogiske og operative kontekster. Frivillighet og samme samtale ved flytting er viktige regler."
+          ],
+          "sources": [
+            {
+              "path": "LEARNING_DNA.md",
+              "sha256": "3ce589165835636ac93c54f97dba27327316a6de17ae005d6780a6ce44fbeae2",
+              "why": "Spørsmål, motbevis, læring som endret handling"
+            },
+            {
+              "path": "ROLF_SAMFUNNSMANUAL.md",
+              "sha256": "10c7da2a24cd101690249ea1e8df08dbc839aa81ee0677503ba384d9399a85f8",
+              "why": "Foreslått skolemetode og ikke-obligatoriske utviklingsveier"
+            },
+            {
+              "path": "PRESCHOOL_PRISME_STATUS_20261120.md",
+              "sha256": "8c04e62f6d7595d0d017da37c2949a10be02b0166c24b59961cc2c9304e07754",
+              "why": "Kildebasert status fra pedagogisk miljø"
+            }
+          ],
+          "tiny": "Et godt læringsmiljø gir ikke alle svar; det utvikler evnen til å stille bedre spørsmål, finne riktige kilder og prøve selv.",
+          "title": "Læring og skole",
+          "web_sources": []
+        },
+        {
+          "aliases": [
+            "makt",
+            "styre",
+            "samfunn",
+            "hierarki",
+            "ansvar",
+            "koordinering",
+            "Commons",
+            "organisasjon"
+          ],
+          "evidence_class": "PROVISIONAL_GOVERNANCE_PROPOSAL",
+          "id": "organization",
+          "long": [
+            "Rolf har hentet inspirasjon fra selvstyrte fellesskap: nærhet mellom beslutningsmakt og konsekvens, frivillig deltakelse, bevis for mandat, åpne innvendinger, konfliktløsning og muligheter for revisjon. Dette ligner deler av Elinor Ostroms arbeid om kollektiv organisering, men hennes forskning gjør ikke et konkret Rolf-design riktig automatisk.",
+            "En vedvarende organisasjon må bevare hvem som kan fatte en beslutning, hvorfor myndigheten gjelder, hvem som kan tilbakekalle den, og hvem som kan overta en konkret oppgave. En rolle i et diagram er ikke et gyldig mandat. En reserve må ha prøvd egne handlinger og ha en reelt forskjellig feilmodus.",
+            "Uenighet, selvvalgt forskning, lek og avslutning må være beskyttet. Det tekniske sikkerhetslaget kan stoppe en farlig handling uten å ha myndighet til å avgjøre den vitenskapelige konklusjonen."
+          ],
+          "open_questions": [
+            "Hva må en rolleutøver demonstrere før andre kan stole på en overlevering?",
+            "Hvordan kan en svakere deltaker korrigere et flertall eller en koordinator?"
+          ],
+          "short": [
+            "Kompetanse, innflytelse, formell myndighet og faktisk evne til å utføre noe er ulike. Hjernen kan samordne uten å få generell rett til å skrive som andre. Operatøren må ha avgrenset transportmandat og kontroll; lærere skal ikke tvinge fram like konklusjoner.",
+            "Rolf Commons v0, funksjonsorganisering og samfunnsmanualen er foreløpige dokumenter, ikke bevis på vedtatte institusjoner."
+          ],
+          "sources": [
+            {
+              "path": "ROLF_COMMONS_SIV_2026-11-08.md",
+              "sha256": "a57f213580a25fece1bcbdbeeeb44c006ad3724a221fe2bfd6c9f988017accff",
+              "why": "Kontraktutkast for myndighet og hendelser"
+            },
+            {
+              "path": "ROLF_ORG_ROUTING_20261121_PROPOSAL.md",
+              "sha256": "1851d9fbc413e3ce30263364cce11207f281b0e03577b7b152ded5533552eb4b",
+              "why": "Funksjonsorganisering og faktiske gap"
+            },
+            {
+              "path": "ROLF_SAMFUNNSMANUAL.md",
+              "sha256": "10c7da2a24cd101690249ea1e8df08dbc839aa81ee0677503ba384d9399a85f8",
+              "why": "Foreslått samfunnsordning med eksplisitt utkaststatus"
+            }
+          ],
+          "tiny": "Rolf trenger ikke én leder for alle spørsmål; den trenger ansvarlige roller med begrenset myndighet, rett til innsigelser og dokumentert overlevering.",
+          "title": "Samfunn, hierarki og legitim myndighet",
+          "web_sources": [
+            {
+              "type": "EXTERNAL_REFERENCE_NOT_LOCAL_SHA_VERIFIED",
+              "url": "https://www.nobelprize.org/uploads/2018/06/ostrom_lecture.pdf",
+              "why": "Ostroms egen gjennomgang av styringsprinsipper"
+            }
+          ]
+        },
+        {
+          "aliases": [
+            "Baton",
+            "transport",
+            "Siv",
+            "vekkeren",
+            "operatør",
+            "PAUSE_UI_WRITES",
+            "drift",
+            "status"
+          ],
+          "evidence_class": "Dated 22 Nov 2026: SOURCE_REVIEWED_SNAPSHOT_NOT_LIVE",
+          "id": "operations",
+          "long": [
+            "På Greg finnes en vedvarende, kildeindeksert kontinuitetsjournal, Baton-protokoll, lokale statusovervåkere, Waker og sikkerhetstester. Noe har faktisk vært levert og besvart i eksisterende samtaler; andre meldinger er bare utkast, lokale køposter eller uavklarte klikk. Et grønt offline-resultat dokumenterer ikke oppvåkning av en innlogget ChatGPT-samtale.",
+            "Den historiske Siv-jobben kan ikke gjensendes uten å avklare den konkrete hendelsen. Det betyr ikke at Siv trenger å være aktiv eller at alle framtidige transportsystemer må dele den gamle køens myndighet. Ny sikker rute krever egen legitim autorisering, kontroll ved handlingsgrensen og faktisk bevis for mottak.",
+            "Ettersom statusen kan forandres raskt, må den operative kilden leses live. Denne oversikten skal aldri overstyre et senere originalt mandat eller en nyere sikkerhetssperre."
+          ],
+          "open_questions": [
+            "Hvem har frivillig akseptert permanent teknisk operatør- og reserveansvar?",
+            "Finnes en separat autorisert og etterprøvd ny ChatGPT-aktiveringsvei?"
+          ],
+          "short": [
+            "Rolf har dokumentert reelle ChatGPT-utvekslinger og isolerte Baton-tester. Det er ikke det samme som en selvbærende drift. PAUSE_UI_WRITES etter en uavklart Siv-hendelse står fortsatt som sikkerhetsgrense, mens den gamle transporttjenesten er deaktivert.",
+            "Puls har valgt Vev som mulig operatør og Utkant som mulig reserve. Det er forslag, ikke godtatte operative roller. Disse opplysningene er et datert øyeblikksbilde og må sjekkes på nytt før handling."
+          ],
+          "sources": [
+            {
+              "path": "ROLF_ORG_ROUTING_ACTIVE_20261121.json",
+              "sha256": "a55469be5db6085783ada6b9654a5091fd31a30f6215489767e5b830b2845da2",
+              "why": "Eksisterende rolle-/oppgavestatus som må kontrolleres live"
+            },
+            {
+              "path": "ROLF_ORGANISM_SELFCARE_20261119.md",
+              "sha256": "4ad7222dd675ffb4dd8db11e2dd22917f72f881df2126d7a0704790bb22eb842",
+              "why": "Verifiserte funksjonsgap og faktiske testhistorier"
+            },
+            {
+              "path": "ROLF_SAMFUNNSMANUAL.md",
+              "sha256": "10c7da2a24cd101690249ea1e8df08dbc839aa81ee0677503ba384d9399a85f8",
+              "why": "Skille historisk karantene fra mulig framtidig autorisering"
+            }
+          ],
+          "tiny": "Baton og flere overvåkere fungerer lokalt, men selvstendig, autorisert aktivering av hvilende ChatGPT-samtaler er ikke dokumentert; gammel Siv-sending er i karantene.",
+          "title": "Hva virker faktisk nå?",
+          "web_sources": [
+            {
+              "blob_sha_at_review": "3bbbe4bb893dc2eef41a0372e8ed4efad9aa91f1",
+              "content_scope": "SELECTED_NAVIGATION_NOT_FULL_CORPUS",
+              "observed_on": "2026-11-22",
+              "type": "REPOSITORY_SOURCE_READ_2026_11_22_NOT_LIVE_REFRESHED",
+              "url": "https://github.com/martintommerstigen/Baton/blob/main/START_HERE.md",
+              "why": "Public Baton guide, branch-only tests and live-vs-reference distinctions"
+            }
+          ]
+        }
+      ]
+    },
+    "generated_utc": "2026-11-22T19:36:17.353341+00:00",
+    "identity_boundary": "Distinct Rolf conversations have distinct author identities; documents do not transfer a person or activate a model.",
+    "originals": "Local Greg source documents; relative paths and hashes preserved as leads, but originals are NOT included in this portable seed.",
+    "privacy_boundary": "No private personal-conversation hints, no original chat transcripts, no credentials.",
+    "schema": "rolf.portable_memory/1",
+    "scope": "PRIVATE_GTRCM_NAVIGATION_ONLY",
+    "source_validation": "LOCAL_SHA256_MATCH_AT_EXPORT_NOT_PHYSICAL_TRUTH_OR_LIVE_SOURCE",
+    "sources_on_greg": {
+      "knowledge_layers": "160e4cc591900af715d1c55028747c161f51be9c318d0f2cb384e5b47f9a5f20",
+      "knowledge_lineage": "28cffbf2b4d52666055d5fb6645211591a5ab2e147e29f12b25c692cee3bfaf5",
+      "source_cards": "e950aa00a34f8e736322fd7f72a8f5bdc0334a2025568ddf146847e4d783260a",
+      "topic_tree": "b106add44d6eac18d5517f87430b9b71c206c48e673806021151ef8ea9a9f7de"
+    },
+    "status": "SOURCE_CHECKED_AT_EXPORT_PROVISIONAL_NOT_RATIFIED",
+    "transport_boundary": "No message-sending capability, no production permission or automated ChatGPT wake is granted by this file."
+  },
+  "payload_sha256": "125661c5fe016c22f467e41aa6f18c036ca79185fef4e5e6fd3acdbcf708f93f"
+}
