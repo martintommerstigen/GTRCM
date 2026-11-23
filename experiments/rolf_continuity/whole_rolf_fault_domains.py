@@ -22,7 +22,8 @@ EVIDENCE = {
     "authorized_writer": (False, "Historical PAUSE_UI_WRITES remains active"),
     "accepted_operator": (False, "Source-based status: operator unassigned"),
     "accepted_op2": (False, "Source-based status: independent backup unassigned"),
-    "mac_recoverable": (None, "Device listed online; independent recovery not tested"),
+    "mac_recoverable": (True, "Independent remote command and file recheck on Mac, 2026-11-23"),
+    "mac_sanitized_snapshot": (True, "Historical 54,803-byte portable seed rechecked by SHA-256 on Mac"),
     "mac_original_backup": (None, "No verified Mac backup inventory"),
     "github_full_original_backup": (False, "PR contains digests, not all originals"),
     "local_gpu_nvml": (False, "NVML version mismatch in local health probe"),
@@ -50,6 +51,9 @@ CAPABILITIES = {
         "alternatives": (("mac_recoverable", "mac_original_backup"),
                          ("github", "github_full_original_backup")),
         "historical_success": False, "domain": "provenance"},
+    "mac_sanitized_knowledge_snapshot": {
+        "alternatives": (("mac_recoverable", "mac_sanitized_snapshot"),),
+        "historical_success": True, "domain": "limited_knowledge_resilience"},
     "local_gpu_compute_verified": {
         "alternatives": (("greg", "local_gpu_nvml"),),
         "historical_success": False, "domain": "supply"},
@@ -80,6 +84,7 @@ SCENARIOS = {
         "github", "github_actions", "code_published", "board_published"),
     "chatgpt_platform_offline": (
         "chatgpt_platform", "chatgpt_originals_readable", "verified_new_model_wake"),
+    "mac_offline": ("mac_recoverable", "mac_sanitized_snapshot", "mac_original_backup"),
     "greg_and_github_offline": (
         "greg", "originals_greg", "python_greg", "github", "github_actions",
         "code_published", "board_published"),
