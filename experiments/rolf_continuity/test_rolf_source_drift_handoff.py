@@ -2,6 +2,8 @@ import importlib.util
 import json
 from pathlib import Path
 import tempfile
+import subprocess
+import sys
 import unittest
 from unittest.mock import patch
 
@@ -139,6 +141,26 @@ class SourceReviewTests(unittest.TestCase):
         with patch.object(m,'MAX_SOURCE_BYTES',12):
             with self.assertRaisesRegex(ValueError,'size cap'):
                 m.read_source_bytes(self.root,'A.md')
+
+    def test_two_new_interpreters_complete_handoff(self):
+        # A later interpreter gets only the on-disk evidence, not call state.
+        (self.root/'A.md').write_text('v2 after origin ended')
+        packet=self.root/'packet.json'
+        report=self.root/'fresh_successor_report.json'
+        first=subprocess.run(
+            [sys.executable,str(P),'prepare','--root',str(self.root),
+             '--packet',str(packet)],
+            capture_output=True,text=True,check=True)
+        self.assertIn('"phase": "prepared"',first.stdout)
+        second=subprocess.run(
+            [sys.executable,str(P),'verify','--root',str(self.root),
+             '--packet',str(packet),'--output',str(report)],
+            capture_output=True,text=True,check=True)
+        self.assertIn('SOURCE_DRIFT_INDEPENDENTLY_REPRODUCED',second.stdout)
+        result=json.loads(report.read_text())
+        self.assertEqual(result['source_count'],1)
+        self.assertFalse(result['chatgpt_activation_verified'])
+        self.assertFalse(result['peer_acknowledged'])
 
     def test_cannot_overwrite_record(self):
         p=self.root/'packet.json'
