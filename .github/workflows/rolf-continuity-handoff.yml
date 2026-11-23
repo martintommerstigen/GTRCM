@@ -23,5 +23,5 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Verify nine independent, synthetic negative controls
+      - name: Verify sixteen cold-start and adversarial handoff controls
         run: python3 -m unittest discover -s experiments/rolf_continuity -p 'test_rolf_source_drift_handoff.py' -v
