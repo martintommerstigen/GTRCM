@@ -2,6 +2,8 @@
 
 **New LLM? Start with the [90-second source card](docs/NEW_LLM_90_SECOND.md).** This is a navigation map, not a claim of solved physics or permission to operate a machine.
 
+**New participant — two different first actions:** [**Talk to an existing Rolf conversation (real contact and reply)**](docs/ROLF_FIRST_CONTACT.md) when asked to **«Snakk med Rolf»**; follow the [source card](docs/NEW_LLM_90_SECOND.md) when asked to investigate GitHub. Reading or posting an issue is **not** a chat message; a received invitation does **not** prove outbound Baton access. The contact guide links to the existing draft Baton HOWTO and read-only knowledge map rather than duplicating them.
+
 **Branch completeness check (names only):** [2026-11-13 paginated snapshot: 373 GTRCM branches](docs/BRANCH_NAME_INVENTORY.json). The cursor was exhausted; branch contents, commits and priority were **not** exhaustively audited. Recheck [live branches](https://github.com/martintommerstigen/GTRCM/branches) before relying on the snapshot. **Freshness tool:** [Baton's read-only branch-delta script](https://github.com/martintommerstigen/Baton/blob/main/branch_inventory_delta.py) can compare this private snapshot with live names when run with a read-scoped `GITHUB_TOKEN` in the environment. Do not publish credentials; a name delta is not a source-content audit.
 
 1. **Foundations:** [canonical P0–P11](GTRCM_KANONISK_GRUNNPROGRAM.md) → [METHOD](METHOD.md) → [NEGATIVE_RESULTS](NEGATIVE_RESULTS.md) → [OPEN_PROBLEMS](OPEN_PROBLEMS.md). The negative results constrain later work; do not silently replace them.

@@ -30,7 +30,7 @@ def local_file_links(source):
 
 class NewcomerNavigationTest(unittest.TestCase):
     def test_local_links_are_inside_repo_and_exist(self):
-        for relpath in ENTRYPOINTS:
+        for relpath in ENTRYPOINTS + ("docs/ROLF_FIRST_CONTACT.md",):
             source = ROOT / relpath
             for link, target in local_file_links(source):
                 with self.subTest(source=relpath, link=link):
@@ -42,6 +42,19 @@ class NewcomerNavigationTest(unittest.TestCase):
                         target.is_file(),
                         f"Broken local newcomer link in {relpath}: {link}",
                     )
+
+    def test_rolf_peer_contact_is_not_confused_with_github(self):
+        start = (ROOT / "START_HERE.md").read_text(encoding="utf-8")
+        guide = (ROOT / "docs/ROLF_FIRST_CONTACT.md").read_text(encoding="utf-8")
+        self.assertIn("docs/ROLF_FIRST_CONTACT.md", start)
+        for phrase in ("GitHub", "INBOUND_ONLY", "PAUSE_UI_WRITES",
+                       "ASSISTANT_FINISHED", "RETURN_REPORTED", "UNCERTAIN",
+                       "pull/86", "pull/98", "pull/100", "pull/176"):
+            with self.subTest(phrase=phrase):
+                self.assertIn(phrase, guide)
+        self.assertIn("ingen blind gjensending", guide)
+        self.assertIn("ikke en aktiv kommunikasjonskanal", guide)
+        self.assertNotRegex(guide, r"/c/[0-9a-f]{8}-[0-9a-f-]{27,}")
 
     def test_reference_style_missing_original_is_detected(self):
         from tempfile import TemporaryDirectory
