@@ -1,0 +1,27 @@
+name: Rolf continuity handoff (stdlib regression)
+
+on:
+  pull_request:
+    paths:
+      - 'experiments/rolf_continuity/**'
+      - '.github/workflows/rolf-continuity-handoff.yml'
+
+# Running regression tests does not wake any model or grant transport rights.
+permissions:
+  contents: read
+
+jobs:
+  cold-start-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout proposal with no persistent credentials
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify nine independent, synthetic negative controls
+        run: python3 -m unittest discover -s experiments/rolf_continuity -p 'test_rolf_source_drift_handoff.py' -v
