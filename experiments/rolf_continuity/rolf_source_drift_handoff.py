@@ -12,6 +12,7 @@ import json
 import os
 from pathlib import Path
 import re
+import stat
 
 CASE = 'ROLF-CONTINUITY-SOURCE-DRIFT-20261123-R1'
 SHA256 = re.compile(r'^[0-9a-f]{64}$')
@@ -27,28 +28,75 @@ def digest(data):
     return hashlib.sha256(data).hexdigest()
 
 
-def safe_source(root, rel):
+MAX_SOURCE_BYTES = 32 * 1024 * 1024
+
+
+def read_source_bytes(root, rel):
+    """Read pinned regular-file bytes without following symlink components.
+
+    Uses directory descriptors and O_NOFOLLOW (Linux/Unix). Also rejects a
+    changed opened file or replacement of the final pathname during the read.
+    It does NOT authenticate the contents/author or make a distributed
+    snapshot of several files; concurrent external changes remain possible.
+    """
     if not isinstance(rel, str) or not rel or Path(rel).is_absolute():
         raise ValueError('unsafe source path')
-    p = Path(rel)
-    if any(part in ('..', '.') for part in p.parts):
+    parts = Path(rel).parts
+    if not parts or any(x in ('..', '.', '') for x in parts):
         raise ValueError('unsafe source path')
-    root = Path(root).resolve()
-    # Check the un-resolved path components: .resolve() hides symlinks.
-    raw = root / p
-    if any(root.joinpath(*p.parts[:i]).is_symlink()
-           for i in range(1, len(p.parts) + 1)):
-        raise ValueError('linked source path')
-    full = raw.resolve()
-    if not full.is_relative_to(root) or not full.is_file():
-        raise ValueError('missing or escaped source path')
-    return full
+    if not all(hasattr(os, name) for name in ('O_NOFOLLOW', 'O_DIRECTORY')):
+        raise RuntimeError('safe source open requires O_NOFOLLOW/O_DIRECTORY')
+    dflags = os.O_RDONLY | os.O_NOFOLLOW | os.O_DIRECTORY
+    fflags = os.O_RDONLY | os.O_NOFOLLOW | getattr(os, 'O_NONBLOCK', 0)
+    dfd = None
+    try:
+        dfd = os.open(Path(root).resolve(), dflags)
+        for part in parts[:-1]:
+            nxt = os.open(part, dflags, dir_fd=dfd)
+            os.close(dfd)
+            dfd = nxt
+        fd = os.open(parts[-1], fflags, dir_fd=dfd)
+        try:
+            before = os.fstat(fd)
+            if not stat.S_ISREG(before.st_mode):
+                raise ValueError('source is not a regular file')
+            if before.st_size > MAX_SOURCE_BYTES:
+                raise ValueError('source exceeds size cap')
+            out = bytearray()
+            while True:
+                data = os.read(fd, min(65536, MAX_SOURCE_BYTES + 1 - len(out)))
+                if not data:
+                    break
+                out.extend(data)
+                if len(out) > MAX_SOURCE_BYTES:
+                    raise ValueError('source exceeds size cap')
+            after = os.fstat(fd)
+            if (before.st_dev, before.st_ino, before.st_size,
+                    before.st_mtime_ns, before.st_ctime_ns) != (
+                    after.st_dev, after.st_ino, after.st_size,
+                    after.st_mtime_ns, after.st_ctime_ns):
+                raise ValueError('source changed during read')
+            try:
+                final_path = os.stat(parts[-1], dir_fd=dfd,
+                                     follow_symlinks=False)
+            except OSError as exc:
+                raise ValueError('source pathname disappeared') from exc
+            if (final_path.st_dev, final_path.st_ino) != (
+                    before.st_dev, before.st_ino):
+                raise ValueError('source pathname replaced during read')
+            return bytes(out)
+        finally:
+            os.close(fd)
+    except OSError as exc:
+        raise ValueError('unsafe, missing or linked source path') from exc
+    finally:
+        if dfd is not None:
+            os.close(dfd)
 
 
 def collect(root):
     root = Path(root).resolve()
-    manifest = safe_source(root, str(MANIFEST))
-    raw = manifest.read_bytes()
+    raw = read_source_bytes(root, str(MANIFEST))
     source = json.loads(raw)
     records = {}
     for topic in source.get('topics', []):
@@ -57,7 +105,7 @@ def collect(root):
             path, expected = s['path'], s['sha256']
             if not SHA256.fullmatch(expected):
                 raise ValueError('malformed historical source digest')
-            current = digest(safe_source(root, path).read_bytes())
+            current = digest(read_source_bytes(root, path))
             key = (path, expected, current)
             if key not in records:
                 records[key] = {'path': path, 'historical_sha256': expected,
