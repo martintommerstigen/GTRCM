@@ -3,6 +3,7 @@ import json
 from pathlib import Path
 import tempfile
 import unittest
+from unittest.mock import patch
 
 P = Path(__file__).with_name('rolf_source_drift_handoff.py')
 spec = importlib.util.spec_from_file_location('source_review', P)
@@ -71,6 +72,74 @@ class SourceReviewTests(unittest.TestCase):
         self.manifest.write_text(json.dumps(obj))
         with self.assertRaisesRegex(ValueError,'linked'):
             m.collect(self.root)
+    def test_link_swap_before_final_open_rejected(self):
+        victim=self.root/'A.md'
+        target=self.root/'secret.md'
+        target.write_text('not for reading')
+        original=m.os.open
+        triggered=[False]
+        def swap(path, flags, *args, **kwargs):
+            if path=='A.md' and not triggered[0]:
+                triggered[0]=True
+                victim.unlink()
+                victim.symlink_to(target)
+            return original(path,flags,*args,**kwargs)
+        with patch.object(m.os,'open',side_effect=swap):
+            with self.assertRaisesRegex(ValueError,'unsafe|linked'):
+                m.read_source_bytes(self.root,'A.md')
+        self.assertTrue(triggered[0])
+
+    def test_path_replaced_after_open_rejected(self):
+        victim=self.root/'A.md'
+        target=self.root/'secret.md'
+        target.write_text('not for reading')
+        original=m.os.open
+        triggered=[False]
+        def swap(path, flags, *args, **kwargs):
+            fd=original(path,flags,*args,**kwargs)
+            if path=='A.md' and not triggered[0]:
+                triggered[0]=True
+                victim.rename(self.root/'original.md')
+                victim.symlink_to(target)
+            return fd
+        with patch.object(m.os,'open',side_effect=swap):
+            with self.assertRaisesRegex(ValueError,'pathname replaced'):
+                m.read_source_bytes(self.root,'A.md')
+        self.assertTrue(triggered[0])
+
+    def test_intermediate_directory_symlink_denied(self):
+        (self.root/'dir').symlink_to(self.root, target_is_directory=True)
+        with self.assertRaisesRegex(ValueError,'unsafe|linked'):
+            m.read_source_bytes(self.root,'dir/A.md')
+
+    def test_nonregular_pipe_denied_without_block(self):
+        import os
+        pipe=self.root/'fifo'
+        os.mkfifo(pipe)
+        with self.assertRaisesRegex(ValueError,'not a regular file'):
+            m.read_source_bytes(self.root,'fifo')
+
+    def test_inplace_write_during_read_rejected(self):
+        victim=self.root/'A.md'
+        real=m.os.read
+        changed=[False]
+        def mutate(fd, n):
+            if not changed[0]:
+                changed[0]=True
+                victim.write_text('v1-CHANGED-DURING-READ')
+            return real(fd,n)
+        with patch.object(m.os,'read',side_effect=mutate):
+            with self.assertRaisesRegex(ValueError,'changed during read'):
+                m.read_source_bytes(self.root,'A.md')
+        self.assertTrue(changed[0])
+
+    def test_size_cap_rejects_regular_file(self):
+        victim=self.root/'A.md'
+        victim.write_bytes(b'x'*20)
+        with patch.object(m,'MAX_SOURCE_BYTES',12):
+            with self.assertRaisesRegex(ValueError,'size cap'):
+                m.read_source_bytes(self.root,'A.md')
+
     def test_cannot_overwrite_record(self):
         p=self.root/'packet.json'
         m.write_exclusive(p,{'a':1})
