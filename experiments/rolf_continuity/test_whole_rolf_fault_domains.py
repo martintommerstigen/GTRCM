@@ -44,6 +44,22 @@ class WholeRolfFaultTests(unittest.TestCase):
     def test_mac_unverified_is_not_a_proven_backup(self):
         self.assertEqual(assess("off_greg_full_source_restore")["status"],"UNVERIFIED")
 
+    def test_mac_has_a_limited_verified_sanitized_snapshot(self):
+        self.assertEqual(assess("mac_sanitized_knowledge_snapshot")["status"],
+                         "HISTORICALLY_DEMONSTRATED_ONLY")
+
+    def test_sanitized_mac_backup_is_not_a_full_original_restore(self):
+        self.assertEqual(assess("off_greg_full_source_restore")["status"],"UNVERIFIED")
+
+    def test_mac_copy_survives_logical_greg_plus_github_loss(self):
+        x=build()["results"]["greg_and_github_offline"]
+        self.assertEqual(x["mac_sanitized_knowledge_snapshot"]["status"],
+                         "HISTORICALLY_DEMONSTRATED_ONLY")
+
+    def test_mac_unavailable_removes_limited_snapshot(self):
+        x=build()["results"]["mac_offline"]
+        self.assertEqual(x["mac_sanitized_knowledge_snapshot"]["status"],"BLOCKED")
+
     def test_gpu_unavailable_even_if_host_online(self):
         self.assertEqual(assess("local_gpu_compute_verified")["status"],"BLOCKED")
 
