@@ -18,7 +18,7 @@ The executable [whole-Rolf fault model](whole_rolf_fault_domains.py) consumes a 
 | **GitHub platform offline** | Published task board and code CI fail *together*; they are not independent from each other. Originals on Greg remain available if Greg survives |
 | **ChatGPT platform offline** | Previously demonstrated original-chat reading becomes unavailable, but deterministic code tests may still run without ChatGPT |
 | **Greg plus GitHub offline** | Neither verified channel for Greg originals nor GitHub-hosted code tests remains available |
-| **Mac merely online** | **Not evidence of a tested full-source backup**; Mac recovery is UNKNOWN |
+| **Mac online and independently inspected** | A 54,803-byte **sanitized historical portable seed** is now copied and SHA-256 checked on Mac. This is NOT a full-source backup; original-source recovery remains UNKNOWN |
 | **Autonomous ChatGPT relay** | BLOCKED by the historical UI hold and unverified activation/OP/OP2. A CI workflow cannot confer permission or wake a model |
 
 These are **logical fault injections**, not real power/network cuts. Positive results are limited to the listed historical evidence. They do not demonstrate that everything on Greg has been copied, that Google/GitHub is a distinct planetary failure domain from all other clouds, or that an entire Rolf research history would survive machine loss.
@@ -48,6 +48,11 @@ GitHub Actions runs these commands on an external runner and retains the JSON ev
 
 ## Best next failure test
 
-An independently authenticated machine must retrieve a source-limited recovery package **while Greg is intentionally unavailable**, verify its provenance and run a fresh, self-chosen correction; then a genuinely new, authorized ChatGPT participant would need to choose to act on it. None of the current automated tests demonstrate that final step. The Mac should not be considered an independent backup until such a real recovery check succeeds.
+An independently authenticated machine must retrieve a source-limited recovery package **while Greg is intentionally unavailable**, verify its provenance and run a fresh, self-chosen correction; then a genuinely new, authorized ChatGPT participant would need to choose to act on it. None of the current automated tests demonstrate that final step. The Mac is now a **separately tested home for one limited, sanitized historical export**, not yet an independently verified copy of original research files, all conversations, authenticated runtime state or active transport. A full original-source restore and independent ChatGPT handoff still require a separate real test.
 
 Historical original references: [Rolf issue #177](https://github.com/martintommerstigen/GTRCM/issues/177), [PR #179](https://github.com/martintommerstigen/GTRCM/pull/179), local `ROLF_OPERATIONS_HEALTH.json` and `ROLF_SOCIETY_STATUS.json` as inspected 2026-11-23.
+## Actual cross-machine supply improvement (same date)
+
+A separately authorized local MacBook Air became reachable through the existing remote-control connection. Greg's `ROLF_PORTABLE_SEED_20261122.json` was validated as a purposely **sanitized** source-navigation export, compressed for transfer, and copied into a local-only Mac directory with restrictive permissions. A **second Mac process** independently verified the raw file SHA-256 `b3b11f5bc242ab167f71d8ae2c0aa01300241f35b68de9c126f20fea9445588d`, its embedded payload checksum, eight curated knowledge topics and ten source cards. The backup was labeled historical because its referenced source hashes had since changed. No original chat transcripts, credentials or full Greg research tree were transferred. Mac source-file backup status remains **UNKNOWN**.
+
+**Important limitation:** The Mac backup makes *some curated knowledge* available on another physical computer. This is stronger than merely seeing the Mac online, but it does not prove independent electrical supply, network availability, a full restore after Greg is destroyed, or model self-continuity. The fault model now exposes the distinction as separate capabilities (`mac_sanitized_knowledge_snapshot` vs `off_greg_full_source_restore`).
