@@ -14,7 +14,7 @@ From the repository root:
 python3 -m unittest discover -s experiments/rolf_continuity -p 'test_rolf_source_drift_handoff.py' -v
 ```
 
-The nine tests include authentic hash-drift detection, independent recomputation, tampered packets, changed originals, changed manifest, path traversal, symlink-based source substitution, and no-clobber persistence. A symlink bypass was discovered in the first run and corrected **before** the passing nine-test run. A clean exit is not evidence of physical or organizational continuity.
+The **16 tests** cover hash-drift detection, independent recomputation, a full two-fresh-interpreter handoff, altered packets or originals, altered manifests, path traversal, symlink substitution before and after file opening, intermediate-directory symlinks, nonregular files, in-place modification during reading, source size caps, and no-clobber persistence. An initial symlink bypass was found and corrected in the original nine-test development run. This revision additionally opens path components via directory file descriptors and checks the pinned file and final pathname after reading. It does **not** provide an atomic snapshot across all source files, validate document authority, or prove continuity between ChatGPT participants.
 
 To repeat the two-*process* trial with an **actual source tree you are authorized to inspect** (one that has `transport/memory/knowledge_layers.json` and the referenced original files), choose **new** output paths:
 
