@@ -25,3 +25,12 @@ jobs:
           python-version: '3.12'
       - name: Verify source handoff and whole-Rolf outage regressions
         run: python3 -m unittest discover -s experiments/rolf_continuity -p 'test_*.py' -v
+      - name: Produce source-limited fault-domain evidence snapshot
+        run: python3 experiments/rolf_continuity/whole_rolf_fault_domains.py > whole-rolf-fault-snapshot.json
+      - name: Preserve independent CI review snapshot
+        uses: actions/upload-artifact@v4
+        with:
+          name: rolf-whole-fault-review
+          path: whole-rolf-fault-snapshot.json
+          retention-days: 30
+
