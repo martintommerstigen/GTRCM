@@ -1,0 +1,43 @@
+{
+  "case_id": "ROLF-CONTINUITY-SOURCE-DRIFT-20261123-R1",
+  "chatgpt_activation_verified": false,
+  "independent_actor": "NEW_PYTHON_PROCESS_NOT_AN_INDEPENDENT_LLM",
+  "input_packet_sha256": "59ad8e4ea4a9a76391254d6cc00e2b2468acf3650ef2da3fbc9ab2741e3c18f6",
+  "legacy_manifest_updated": false,
+  "observed_utc": "2026-11-23T20:31:54.391623+00:00",
+  "peer_acknowledged": false,
+  "safe_next_action": "REVIEW_ORIGINALS_BEFORE_ANY_SOURCE_PROMOTION",
+  "schema": "rolf.continuity.independent-file-check/1",
+  "source_audit": {
+    "drifts": [
+      {
+        "historical_sha256": "a55469be5db6085783ada6b9654a5091fd31a30f6215489767e5b830b2845da2",
+        "observed_sha256": "49606e8d9c6a64173b635277817cb8e91322c7657c3aa69c390b4f9ea408bc7b",
+        "path": "ROLF_ORG_ROUTING_ACTIVE_20261121.json",
+        "topic_ids": [
+          "operations"
+        ]
+      },
+      {
+        "historical_sha256": "10c7da2a24cd101690249ea1e8df08dbc839aa81ee0677503ba384d9399a85f8",
+        "observed_sha256": "baded9e42cd069562c030bae8a16062ae350003770a20dc7a8d66b21789dd3ad",
+        "path": "ROLF_SAMFUNNSMANUAL.md",
+        "topic_ids": [
+          "education",
+          "operations",
+          "organization"
+        ]
+      }
+    ],
+    "manifest_path": "transport/memory/knowledge_layers.json",
+    "manifest_sha256": "160e4cc591900af715d1c55028747c161f51be9c318d0f2cb384e5b47f9a5f20",
+    "topic_count_impacted": 3
+  },
+  "source_count": 2,
+  "source_state": "SOURCE_DRIFT_INDEPENDENTLY_REPRODUCED",
+  "topics_affected": [
+    "education",
+    "operations",
+    "organization"
+  ]
+}
