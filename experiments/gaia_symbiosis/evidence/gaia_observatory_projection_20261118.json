@@ -1,0 +1,33 @@
+{
+  "schema": "gtrcm.gaia.observatory_projection.v1",
+  "kind": "REP_MULTI_SOURCE_NONCAUSAL",
+  "values": [
+    {
+      "id": "atmospheric_co2",
+      "what": "global marine surface atmospheric CO2",
+      "value": 426.1,
+      "unit": "ppm",
+      "reference_period": "2026-07",
+      "source_sha256": "761c9237cf82fda669dc2218b89ea68d7cbe59b7c1a80f5625665b2101743708",
+      "input_observation_sha256": "31e3b0b58317eecea055079de19bc0c194c67d6bb2092bfe4e923f2cc6d53414"
+    },
+    {
+      "id": "bombus_occurrence_records",
+      "what": "GBIF records for Bombus genus, Norway",
+      "value": 7391,
+      "unit": "database_records_not_individuals",
+      "reference_period": "2025",
+      "source_sha256": "aabc3901a6a7b49c8293d3a75355d3fff1e2277b07193dcedeafc40fa1ea3f7a",
+      "input_observation_sha256": "8ad4ef3123dac609f9493fd9d509672fe1a6eca8260c192de459837621dae8d2"
+    }
+  ],
+  "independent_dimensions": true,
+  "causal_relation_between_inputs_inferred": false,
+  "common_good_score": null,
+  "gaia_consciousness_inferred": false,
+  "ecological_benefit_inferred": false,
+  "model_actions_triggered": [],
+  "permission_to_act": false,
+  "boundary": "SKIN_READ_ONLY_FILE; CORE_UNCHANGED",
+  "open_question": "Which differences between these systems matter to future consequences that we cannot yet observe?"
+}
