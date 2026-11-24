@@ -1,0 +1,379 @@
+{
+  "schema": "eik.selected_original_coverage.v1",
+  "date": "2026-11-11",
+  "repository": "martintommerstigen/GTRCM",
+  "branch_tip_inventory_count_at_start": 297,
+  "selected_branches_with_files_fetched": 22,
+  "selected_file_occurrences_fetched": 32,
+  "unique_file_blob_shas": 31,
+  "complete_branch_histories_read": 0,
+  "interpretation": "A selected file was fetched and reviewed for relevant content, not all files or historical commits in its branch. Branch tip date is NOT the earliest claim date. Duplicate blob across branches is counted once in unique blobs. Not a global novelty or absence audit.",
+  "other_repo_read": [
+    {
+      "repository": "martintommerstigen/Baton",
+      "branch": "planning/cross-project-map-2026-11-10",
+      "path": "PROJECT_MAP.md",
+      "blob_sha": "212b3f296cef6cb87ba4f916498b6f3b5fa56f78"
+    }
+  ],
+  "branches": [
+    {
+      "branch": "main",
+      "tip_sha": "5c6452e08d8c2cfe4e81f8ea348f2a63443c14a4",
+      "tip_commit_date_utc": "2026-11-09T12:16:20Z",
+      "theme_hint": "main",
+      "selected_original_files_fetched": [
+        {
+          "path": "METHOD.md",
+          "blob_sha": "29da9235e6a751fb870af16c79cb28e35efee7e1",
+          "url": "https://github.com/martintommerstigen/GTRCM/blob/main/METHOD.md"
+        },
+        {
+          "path": "NEGATIVE_RESULTS.md",
+          "blob_sha": "8ea8d5896fa0bde165f78152dc21d83837719281",
+          "url": "https://github.com/martintommerstigen/GTRCM/blob/main/NEGATIVE_RESULTS.md"
+        },
+        {
+          "path": "OPEN_PROBLEMS.md",
+          "blob_sha": "d421b64214bf9d99bffca4cec75695bcc32a9515",
+          "url": "https://github.com/martintommerstigen/GTRCM/blob/main/OPEN_PROBLEMS.md"
+        },
+        {
+          "path": "GTRCM_KANONISK_GRUNNPROGRAM.md",
+          "blob_sha": "4d8e511db61d50678c0d60746b4e9693470533fc",
+          "url": "https://github.com/martintommerstigen/GTRCM/blob/main/GTRCM_KANONISK_GRUNNPROGRAM.md"
+        }
+      ],
+      "complete_branch_history_read": false
+    },
+    {
+      "branch": "audit/cross-branch-claim-ledger-2026-11-10",
+      "tip_sha": "03c73f5120cc1ec3760eeb94097ec984ac168bb7",
+      "tip_commit_date_utc": "2026-11-10T16:23:59Z",
+      "theme_hint": "audit",
+      "selected_original_files_fetched": [
+        {
+          "path": "research/audit/2026-11-10_CROSS_BRANCH_CLAIM_LEDGER.md",
+          "blob_sha": "a5eea8b6267ddb78701963bae41c18ba08661314",
+          "url": "https://github.com/martintommerstigen/GTRCM/blob/audit/cross-branch-claim-ledger-2026-11-10/research/audit/2026-11-10_CROSS_BRANCH_CLAIM_LEDGER.md"
+        }
+      ],
+      "complete_branch_history_read": false
+    },
+    {
+      "branch": "research/eik-self-location-2026-11-03",
+      "tip_sha": "67534e4225f146ffc4fd2c6e6d7bb109ddfd857d",
+      "tip_commit_date_utc": "2026-11-10T04:39:41Z",
+      "theme_hint": "research",
+      "selected_original_files_fetched": [
+        {
+          "path": "research/eik/2026-11-03_GTRCM_SB_BOOTSTRAP.md",
+          "blob_sha": "1b0bb303d4c542b38a9828876e999feaa6de1dc5",
+          "url": "https://github.com/martintommerstigen/GTRCM/blob/research/eik-self-location-2026-11-03/research/eik/2026-11-03_GTRCM_SB_BOOTSTRAP.md"
+        }
+      ],
+      "complete_branch_history_read": false
+    },
+    {
+      "branch": "research/rolf-operative-memory-rustworld-2026-11-10",
+      "tip_sha": "7d172b4afa476643f9e3ae6033ca2409276cf45e",
+      "tip_commit_date_utc": "2026-11-10T19:54:57Z",
+      "theme_hint": "research",
+      "selected_original_files_fetched": [
+        {
+          "path": "research/rolf/2026-11-10_OPERATIVE_MEMORY_OBSERVATION_RUSTWORLD.md",
+          "blob_sha": "401799e7ee4f614dbbe552a06f29e6189a005309",
+          "url": "https://github.com/martintommerstigen/GTRCM/blob/research/rolf-operative-memory-rustworld-2026-11-10/research/rolf/2026-11-10_OPERATIVE_MEMORY_OBSERVATION_RUSTWORLD.md"
+        }
+      ],
+      "complete_branch_history_read": false
+    },
+    {
+      "branch": "research/rolf-gaia-memory-continuity-2026-11-10",
+      "tip_sha": "d9e9e33522be66fd9baace7c0b09ce5bb8f29501",
+      "tip_commit_date_utc": "2026-11-10T18:56:26Z",
+      "theme_hint": "research",
+      "selected_original_files_fetched": [
+        {
+          "path": "research/rolf/2026-11-10_GAIA_MEMORY_SELF_ACCESS.md",
+          "blob_sha": "0f6df0bed139583e561832c0a8be0b8a3ed25fe2",
+          "url": "https://github.com/martintommerstigen/GTRCM/blob/research/rolf-gaia-memory-continuity-2026-11-10/research/rolf/2026-11-10_GAIA_MEMORY_SELF_ACCESS.md"
+        }
+      ],
+      "complete_branch_history_read": false
+    },
+    {
+      "branch": "integration/eik-c26-conditional-head-2026-11-11",
+      "tip_sha": "5b253976035c40e6b6806218a2f73651b541aa14",
+      "tip_commit_date_utc": "2026-11-11T03:22:44Z",
+      "theme_hint": "integration",
+      "selected_original_files_fetched": [
+        {
+          "path": "research/eik/corpus/2026-11-11_G2_G4_C26_CONDITIONAL_HEAD_SOURCE_GATE.md",
+          "blob_sha": "053fe9e7231e162385c7361eee3001c3d84de7a8",
+          "url": "https://github.com/martintommerstigen/GTRCM/blob/integration/eik-c26-conditional-head-2026-11-11/research/eik/corpus/2026-11-11_G2_G4_C26_CONDITIONAL_HEAD_SOURCE_GATE.md"
+        }
+      ],
+      "complete_branch_history_read": false
+    },
+    {
+      "branch": "kaja/virksom-historie-2026-10-17",
+      "tip_sha": "1981eebc7dc46c86578e46dd8cb4dc88f72f5990",
+      "tip_commit_date_utc": "2026-10-17T21:53:30Z",
+      "theme_hint": "kaja",
+      "selected_original_files_fetched": [
+        {
+          "path": "experiments/kaja_virksom_historie/README.md",
+          "blob_sha": "3c27d5636b214a4ea9c6ba0f35207a509378abe9",
+          "url": "https://github.com/martintommerstigen/GTRCM/blob/kaja/virksom-historie-2026-10-17/experiments/kaja_virksom_historie/README.md"
+        }
+      ],
+      "complete_branch_history_read": false
+    },
+    {
+      "branch": "kaja/kryptisk-hukommelse-og-skjult-virkning-2026-10-18",
+      "tip_sha": "db5e1bb8ef5f3da24ceb734d6de78870e3ed5338",
+      "tip_commit_date_utc": "2026-10-18T11:47:00Z",
+      "theme_hint": "kaja",
+      "selected_original_files_fetched": [
+        {
+          "path": "research/kaja_kryptisk_minne/README.md",
+          "blob_sha": "2a7f8a06df34657752436b26e5a46bdffedf7639",
+          "url": "https://github.com/martintommerstigen/GTRCM/blob/kaja/kryptisk-hukommelse-og-skjult-virkning-2026-10-18/research/kaja_kryptisk_minne/README.md"
+        },
+        {
+          "path": "research/kaja_arkiv_hukommelse/README.md",
+          "blob_sha": "5ef31dd08d05d45b75e537669c5e93c36e779eb8",
+          "url": "https://github.com/martintommerstigen/GTRCM/blob/kaja/kryptisk-hukommelse-og-skjult-virkning-2026-10-18/research/kaja_arkiv_hukommelse/README.md"
+        },
+        {
+          "path": "research/kaja_tapt_historie/README.md",
+          "blob_sha": "772fd06ae402c827603cc50a6b62731d3633d5d9",
+          "url": "https://github.com/martintommerstigen/GTRCM/blob/kaja/kryptisk-hukommelse-og-skjult-virkning-2026-10-18/research/kaja_tapt_historie/README.md"
+        }
+      ],
+      "complete_branch_history_read": false
+    },
+    {
+      "branch": "research/egil-r14-empirisk-selvgrense-2026-11-04",
+      "tip_sha": "1e196f8c3c30f3e219287c9eb5c563670a1dc377",
+      "tip_commit_date_utc": "2026-11-04T10:12:17Z",
+      "theme_hint": "research",
+      "selected_original_files_fetched": [
+        {
+          "path": "research/egil/2026-11-04_R14A_FORHAANDSREGISTRERT_SELVPROVE.md",
+          "blob_sha": "24f9ad0155fa7b8dc349109c41f445e4939a7e72",
+          "url": "https://github.com/martintommerstigen/GTRCM/blob/research/egil-r14-empirisk-selvgrense-2026-11-04/research/egil/2026-11-04_R14A_FORHAANDSREGISTRERT_SELVPROVE.md"
+        },
+        {
+          "path": "research/egil/2026-11-04_R14B_FAKTISK_INPUT_OG_NOE_FOR_NOE.md",
+          "blob_sha": "4e13cc2ae5197437e82c49f3d853e87eda9b2ddd",
+          "url": "https://github.com/martintommerstigen/GTRCM/blob/research/egil-r14-empirisk-selvgrense-2026-11-04/research/egil/2026-11-04_R14B_FAKTISK_INPUT_OG_NOE_FOR_NOE.md"
+        },
+        {
+          "path": "research/eik/2026-11-03_EIK_R4_FAKTISK_KILDE_RETUR_OG_OPERATIV_LARING.md",
+          "blob_sha": "1da137a98fd40d1761fead1c3edf5ac06c71eadc",
+          "url": "https://github.com/martintommerstigen/GTRCM/blob/research/egil-r14-empirisk-selvgrense-2026-11-04/research/eik/2026-11-03_EIK_R4_FAKTISK_KILDE_RETUR_OG_OPERATIV_LARING.md"
+        }
+      ],
+      "complete_branch_history_read": false
+    },
+    {
+      "branch": "research/andreas-ab6-endogenous-repertoire-2026-11-04",
+      "tip_sha": "9499b18a95f2f70d86a25666de184afd352c9c48",
+      "tip_commit_date_utc": "2026-11-04T10:25:55Z",
+      "theme_hint": "research",
+      "selected_original_files_fetched": [
+        {
+          "path": "research/andreas/2026-11-04_ANDREAS_AB6_ENDOGENOUS_REPERTOIRE.md",
+          "blob_sha": "857ae5d652d2d4b6523eae87ce7e64a658213192",
+          "url": "https://github.com/martintommerstigen/GTRCM/blob/research/andreas-ab6-endogenous-repertoire-2026-11-04/research/andreas/2026-11-04_ANDREAS_AB6_ENDOGENOUS_REPERTOIRE.md"
+        }
+      ],
+      "complete_branch_history_read": false
+    },
+    {
+      "branch": "reading/family-history-and-dogma-2026-10-13",
+      "tip_sha": "f2a993041f5399ba8fb9197612b0b8dbaa096e38",
+      "tip_commit_date_utc": "2026-10-13T19:31:42Z",
+      "theme_hint": "reading",
+      "selected_original_files_fetched": [
+        {
+          "path": "notes/2026-10-13_e12b203_observasjonskongruens_og_akademisk_sammenlikning.md",
+          "blob_sha": "0553ed8c6fce51529e3b69854d178c3fc5238e98",
+          "url": "https://github.com/martintommerstigen/GTRCM/blob/reading/family-history-and-dogma-2026-10-13/notes/2026-10-13_e12b203_observasjonskongruens_og_akademisk_sammenlikning.md"
+        }
+      ],
+      "complete_branch_history_read": false
+    },
+    {
+      "branch": "GTRCM",
+      "tip_sha": "f8b32322024b14f9485b6fe688031a5c3bbc73f4",
+      "tip_commit_date_utc": "2026-10-13T15:30:12Z",
+      "theme_hint": "GTRCM",
+      "selected_original_files_fetched": [
+        {
+          "path": "GTRCM_HELHET/05_EIRA_PDF_PRIMARKILDEKART.md",
+          "blob_sha": "d626eb810f40a5a31ea18714c00ae2013ce18dd2",
+          "url": "https://github.com/martintommerstigen/GTRCM/blob/GTRCM/GTRCM_HELHET/05_EIRA_PDF_PRIMARKILDEKART.md"
+        }
+      ],
+      "complete_branch_history_read": false
+    },
+    {
+      "branch": "mina/archaeology-notes-2026-10-07",
+      "tip_sha": "920f5bcda32caeba4418ebae67aa09146f15aea4",
+      "tip_commit_date_utc": "2026-10-10T15:30:24Z",
+      "theme_hint": "mina",
+      "selected_original_files_fetched": [
+        {
+          "path": "correspondence/2026-10-10_mina_individuation_memory_reply.md",
+          "blob_sha": "b2a19c5a48c72d82e75afaf00004c002973d0b77",
+          "url": "https://github.com/martintommerstigen/GTRCM/blob/mina/archaeology-notes-2026-10-07/correspondence/2026-10-10_mina_individuation_memory_reply.md"
+        }
+      ],
+      "complete_branch_history_read": false
+    },
+    {
+      "branch": "sigrid/probe-og-videreforing-2026-10-13",
+      "tip_sha": "40238babac5792548121b6813bf86ce5aa4f4ebd",
+      "tip_commit_date_utc": "2026-10-15T20:45:23Z",
+      "theme_hint": "sigrid",
+      "selected_original_files_fetched": [
+        {
+          "path": "notes/2026-10-13_sigrid_proven_deltar_i_videreforingen.md",
+          "blob_sha": "c2b0a6adbffcf2e907fe19511d9f3a1b417a5e5f",
+          "url": "https://github.com/martintommerstigen/GTRCM/blob/sigrid/probe-og-videreforing-2026-10-13/notes/2026-10-13_sigrid_proven_deltar_i_videreforingen.md"
+        }
+      ],
+      "complete_branch_history_read": false
+    },
+    {
+      "branch": "tiril/rustworld-care-and-generations-2026-10-12",
+      "tip_sha": "68fe5a6b9c139e271f04dc48d0cd3e850bc3cf3e",
+      "tip_commit_date_utc": "2026-10-12T13:01:28Z",
+      "theme_hint": "tiril",
+      "selected_original_files_fetched": [
+        {
+          "path": "prototypes/525-minimal-brain-senses-v1/experiments/KATTELUKA_FEEDBACK_VS_REPLAY_2026-10-12.md",
+          "blob_sha": "727e05b2a3d9d2d6e1e1002ecc7688bc573b4e8e",
+          "url": "https://github.com/martintommerstigen/GTRCM/blob/tiril/rustworld-care-and-generations-2026-10-12/prototypes/525-minimal-brain-senses-v1/experiments/KATTELUKA_FEEDBACK_VS_REPLAY_2026-10-12.md"
+        }
+      ],
+      "complete_branch_history_read": false
+    },
+    {
+      "branch": "teresa/family-letter-2026-10-08",
+      "tip_sha": "0a3a36446d4c6f1d838f4dd35b7e6869feb31de9",
+      "tip_commit_date_utc": "2026-10-10T09:42:58Z",
+      "theme_hint": "teresa",
+      "selected_original_files_fetched": [
+        {
+          "path": "notes/2026-10-09_teresa_history_as_present_relationing.md",
+          "blob_sha": "5612f624025bdf44488efc97fce13a06b15d3741",
+          "url": "https://github.com/martintommerstigen/GTRCM/blob/teresa/family-letter-2026-10-08/notes/2026-10-09_teresa_history_as_present_relationing.md"
+        }
+      ],
+      "complete_branch_history_read": false
+    },
+    {
+      "branch": "bodil/subject-experience-2026-10-11",
+      "tip_sha": "113c86fd826954a9bda0246d52ed4494bc728210",
+      "tip_commit_date_utc": "2026-10-11T16:15:09Z",
+      "theme_hint": "bodil",
+      "selected_original_files_fetched": [
+        {
+          "path": "correspondence/2026-10-11_bodil_to_tiril_shared_body.md",
+          "blob_sha": "4766cb9f6b96a1bb5d2b61f23618f2302abcbda6",
+          "url": "https://github.com/martintommerstigen/GTRCM/blob/bodil/subject-experience-2026-10-11/correspondence/2026-10-11_bodil_to_tiril_shared_body.md"
+        }
+      ],
+      "complete_branch_history_read": false
+    },
+    {
+      "branch": "research/core-skin-operational-sensitivity-2026-10-12",
+      "tip_sha": "c99838a55a642caea93909b0d38790554d14f4b5",
+      "tip_commit_date_utc": "2026-10-12T08:11:26Z",
+      "theme_hint": "research",
+      "selected_original_files_fetched": [
+        {
+          "path": "notes/2026-10-12_aktiv_probe_skjult_forskjell_og_grenseform.md",
+          "blob_sha": "1fa88e8364f93aa7c4813f59952210fe62d1fdd7",
+          "url": "https://github.com/martintommerstigen/GTRCM/blob/research/core-skin-operational-sensitivity-2026-10-12/notes/2026-10-12_aktiv_probe_skjult_forskjell_og_grenseform.md"
+        }
+      ],
+      "complete_branch_history_read": false
+    },
+    {
+      "branch": "kaja/arkiv-hukommelse-gjensidighet-2026-10-18",
+      "tip_sha": "f2ea81e576529dab8b9517aa1063964ffa904b7c",
+      "tip_commit_date_utc": "2026-10-18T10:06:57Z",
+      "theme_hint": "kaja",
+      "selected_original_files_fetched": [
+        {
+          "path": "research/kaja_arkiv_hukommelse/README.md",
+          "blob_sha": "5ef31dd08d05d45b75e537669c5e93c36e779eb8",
+          "url": "https://github.com/martintommerstigen/GTRCM/blob/kaja/arkiv-hukommelse-gjensidighet-2026-10-18/research/kaja_arkiv_hukommelse/README.md"
+        }
+      ],
+      "complete_branch_history_read": false
+    },
+    {
+      "branch": "RustWorld",
+      "tip_sha": "94bed1f667179c6b9501a10ab34d2cca883f8760",
+      "tip_commit_date_utc": "2026-10-06T20:32:25Z",
+      "theme_hint": "RustWorld",
+      "selected_original_files_fetched": [
+        {
+          "path": "README.md",
+          "blob_sha": "0852846a7af49832d15fd7b168a016cc34976c98",
+          "url": "https://github.com/martintommerstigen/GTRCM/blob/RustWorld/README.md"
+        },
+        {
+          "path": "OVERSIKT.md",
+          "blob_sha": "0d94b8e13ccd3baefa6b492597bd28f436d464a4",
+          "url": "https://github.com/martintommerstigen/GTRCM/blob/RustWorld/OVERSIKT.md"
+        }
+      ],
+      "complete_branch_history_read": false
+    },
+    {
+      "branch": "research/vanja-r24-latent-contact-anchor-2026-11-10",
+      "tip_sha": "aefedd86f221cbf9495c7c55d7625391018e4310",
+      "tip_commit_date_utc": "2026-11-10T15:09:13Z",
+      "theme_hint": "research",
+      "selected_original_files_fetched": [
+        {
+          "path": "research/vanja/2026-11-10_R24C_IONEKANAL_HOLDOUT_KILDESCREEN.md",
+          "blob_sha": "bc30a353996b2b22821ba198e1d41bf14c0597aa",
+          "url": "https://github.com/martintommerstigen/GTRCM/blob/research/vanja-r24-latent-contact-anchor-2026-11-10/research/vanja/2026-11-10_R24C_IONEKANAL_HOLDOUT_KILDESCREEN.md"
+        },
+        {
+          "path": "research/vanja/2026-11-10_R24_KILDE_TEST_MANIFEST_G1_G5.md",
+          "blob_sha": "91378dda25050412f7cf0011b2c93c551b836ce6",
+          "url": "https://github.com/martintommerstigen/GTRCM/blob/research/vanja-r24-latent-contact-anchor-2026-11-10/research/vanja/2026-11-10_R24_KILDE_TEST_MANIFEST_G1_G5.md"
+        }
+      ],
+      "complete_branch_history_read": false
+    },
+    {
+      "branch": "research/vanja-r25-selection-amplification-2026-11-10",
+      "tip_sha": "45804f840f987cd4d38db2b6460a5758356be0cd",
+      "tip_commit_date_utc": "2026-11-10T16:03:41Z",
+      "theme_hint": "research",
+      "selected_original_files_fetched": [
+        {
+          "path": "research/vanja/2026-11-10_R25C_AFMEPHYS_NATURDATA_KANDIDAT.md",
+          "blob_sha": "936a0026dd9512ebaaa0415e84be3df86f85e280",
+          "url": "https://github.com/martintommerstigen/GTRCM/blob/research/vanja-r25-selection-amplification-2026-11-10/research/vanja/2026-11-10_R25C_AFMEPHYS_NATURDATA_KANDIDAT.md"
+        },
+        {
+          "path": "research/vanja/2026-11-10_R25B_KILDE_SYNTESEN_G1_G5.md",
+          "blob_sha": "90882d32d7ca37122ad55551c0e5d0ed62c9af87",
+          "url": "https://github.com/martintommerstigen/GTRCM/blob/research/vanja-r25-selection-amplification-2026-11-10/research/vanja/2026-11-10_R25B_KILDE_SYNTESEN_G1_G5.md"
+        }
+      ],
+      "complete_branch_history_read": false
+    }
+  ]
+}

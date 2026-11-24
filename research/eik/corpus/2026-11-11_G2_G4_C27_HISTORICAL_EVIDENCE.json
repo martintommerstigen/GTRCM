@@ -1,0 +1,116 @@
+{
+  "schema": "gtrcm.eik.historical_candidate_evidence.v1",
+  "date": "2026-11-11",
+  "task_ids": [
+    "G2",
+    "G4"
+  ],
+  "branch_tip_inventory_count": 297,
+  "complete_branch_histories_read": 0,
+  "scope_note": "Selected original GitHub files and reported source notes only; NOT a complete search of 297 branch histories or private Eira raw data. Greg blocked by Desktop Commander monthly usage limit.",
+  "status_vocabulary": [
+    "VERIFIED",
+    "REPORTED",
+    "UNVERIFIED",
+    "NOT_FOUND_IN_CHECKED_SCOPE"
+  ],
+  "claims": [
+    {
+      "id": "C27a",
+      "kind": "source_reference_collision",
+      "status": "VERIFIED",
+      "scope": "Direct original text comparison of main/OPEN_PROBLEMS.md, main/GTRCM_KANONISK_GRUNNPROGRAM.md, and Rolf O/K/I note",
+      "observed": "OPEN:P9=Core/Skin, OPEN:P10=cross-regime objectivity; CANON:P9=NEI/not-NEI/JA, CANON:P10=non-isolation; Rolf uses OPEN meanings without namespace",
+      "sources": [
+        {
+          "url": "https://github.com/martintommerstigen/GTRCM/blob/main/OPEN_PROBLEMS.md",
+          "blob_sha": "d421b64214bf9d99bffca4cec75695bcc32a9515",
+          "earliest_checked_commit": "d749ba312e349353ac70efd0d8fa73f22e70f05b",
+          "commit_date_utc": "2026-10-05T11:25:13Z"
+        },
+        {
+          "url": "https://github.com/martintommerstigen/GTRCM/blob/main/GTRCM_KANONISK_GRUNNPROGRAM.md",
+          "blob_sha": "4d8e511db61d50678c0d60746b4e9693470533fc",
+          "earliest_checked_commit": "a5def00a992d83a4659d830141b47136247814e2",
+          "commit_date_utc": "2026-10-21T09:16:16Z"
+        },
+        {
+          "url": "https://github.com/martintommerstigen/GTRCM/blob/research/rolf-operative-memory-rustworld-2026-11-10/research/rolf/2026-11-10_OPERATIVE_MEMORY_OBSERVATION_RUSTWORLD.md",
+          "blob_sha": "401799e7ee4f614dbbe552a06f29e6189a005309",
+          "commit_date_utc": "2026-11-10T19:54:57Z"
+        }
+      ],
+      "falsifier": "If both original P9/P10 pairs have the same meaning, the collision claim fails; direct text inspection shows different meanings.",
+      "classification": "sharpened historical cross-reference; not physics"
+    },
+    {
+      "id": "C27b",
+      "kind": "historical_prior_art_oki",
+      "status": "VERIFIED",
+      "scope": "Original files Teresa 9 Oct, Mina 10 Oct, active probe/Tiril 12 Oct, Sigrid 13 Oct, Kaja 17/18 Oct, Egil R14 4 Nov, Rolf 10 Nov; verifies semantic antecedents, not full historical priority",
+      "observed": "Access, actual intervention, downstream persistence and replay-vs-feedback were distinguished in older original files. Rolf O/K/I is synthesis and proposed RustWorld application.",
+      "sources": [
+        {
+          "url": "https://github.com/martintommerstigen/GTRCM/blob/teresa/family-letter-2026-10-08/notes/2026-10-09_teresa_history_as_present_relationing.md",
+          "blob_sha": "5612f624025bdf44488efc97fce13a06b15d3741"
+        },
+        {
+          "url": "https://github.com/martintommerstigen/GTRCM/blob/tiril/rustworld-care-and-generations-2026-10-12/prototypes/525-minimal-brain-senses-v1/experiments/KATTELUKA_FEEDBACK_VS_REPLAY_2026-10-12.md",
+          "blob_sha": "727e05b2a3d9d2d6e1e1002ecc7688bc573b4e8e"
+        },
+        {
+          "url": "https://github.com/martintommerstigen/GTRCM/blob/kaja/virksom-historie-2026-10-17/experiments/kaja_virksom_historie/README.md",
+          "blob_sha": "3c27d5636b214a4ea9c6ba0f35207a509378abe9"
+        }
+      ],
+      "classification": "already-done mechanics / sharpened O/K/I synthesis",
+      "falsifier": "Find a claimed O/K/I operation absent from all older cited originals; then test that precise delta, not a global novelty assertion"
+    },
+    {
+      "id": "C27c-EGIL-R14",
+      "kind": "prospective_physical_prediction_candidate",
+      "status": "REPORTED",
+      "scope": "Two original GitHub files R14A/R14B only; no raw sensor stream or independent lab data read",
+      "prelocked_rule": "T even=>INN, odd=>UT, unavailable=>UNKNOWN",
+      "source_report": "Greg nvidia-smi GPU temperature 22 C, UTC 2026-11-04T10:10:45Z",
+      "prereg_commit": "fa5d778a782ac982883d262627170a906c4f04ba",
+      "prereg_commit_date_utc": "2026-11-04T10:10:34Z",
+      "result_commit": "1e196f8c3c30f3e219287c9eb5c563670a1dc377",
+      "result_commit_date_utc": "2026-11-04T10:12:17Z",
+      "nature_specific_quantitative_prediction": false,
+      "blind_nature_holdout_verified": false,
+      "independent_raw_data_verified": false,
+      "classification": "reported physical input influencing inquiry; NOT GTRCM-specific physical law prediction",
+      "sources": [
+        "https://github.com/martintommerstigen/GTRCM/blob/research/egil-r14-empirisk-selvgrense-2026-11-04/research/egil/2026-11-04_R14A_FORHAANDSREGISTRERT_SELVPROVE.md",
+        "https://github.com/martintommerstigen/GTRCM/blob/research/egil-r14-empirisk-selvgrense-2026-11-04/research/egil/2026-11-04_R14B_FAKTISK_INPUT_OG_NOE_FOR_NOE.md"
+      ]
+    },
+    {
+      "id": "C27d-EIRA-B203",
+      "kind": "prospective_physical_prediction_candidate",
+      "status": "REPORTED",
+      "scope": "Later GitHub report audit and Eira PDF source map; no full private PDF or generator/raw transitions read in this run",
+      "model_family": "E12 finite combinatorial transition signature",
+      "reported_transitions": 1793,
+      "reported_cap2_conflict_classes": 4,
+      "reported_cap5_panel_conflicts": 0,
+      "raw_generator_verified": false,
+      "blind_nature_holdout_verified": false,
+      "independent_nature_measurement_verified": false,
+      "classification": "reported finite-model signature result, not a prospective nature prediction",
+      "sources": [
+        "https://github.com/martintommerstigen/GTRCM/blob/reading/family-history-and-dogma-2026-10-13/notes/2026-10-13_e12b203_observasjonskongruens_og_akademisk_sammenlikning.md",
+        "https://github.com/martintommerstigen/GTRCM/blob/GTRCM/GTRCM_HELHET/05_EIRA_PDF_PRIMARKILDEKART.md"
+      ]
+    },
+    {
+      "id": "C27e-VANJA-AFM-PATCH",
+      "kind": "prospective_physical_prediction_candidate",
+      "status": "UNVERIFIED",
+      "scope": "Not read this run; no absence claim",
+      "next": "Read original R24c/R25c, locked prediction, instrument raw files, independent controls and time ordering."
+    }
+  ],
+  "next_question": "Does any older original contain a locked GTRCM-specific numerical nature prediction, raw independent blind measurement and a discriminating control model? Prioritize Eira B203 generator and Vanja AFM/patch-clamp."
+}
