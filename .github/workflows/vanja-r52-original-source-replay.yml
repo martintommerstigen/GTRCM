@@ -1,0 +1,26 @@
+name: Vanja R52 original-source reproduction
+
+on:
+  push:
+    branches:
+      - research/vanja-r52-cross-context-identity-gate-2026-11-11
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  historical-source-gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Install original Kaja test dependency
+        run: python3 -m pip install numpy==2.1.3
+      - name: Compile audit runner
+        run: python3 -m py_compile research/vanja/r52/replay_pinned_originals.py
+      - name: Replay exact original Git blobs and altered-byte negatives
+        run: python3 research/vanja/r52/replay_pinned_originals.py
