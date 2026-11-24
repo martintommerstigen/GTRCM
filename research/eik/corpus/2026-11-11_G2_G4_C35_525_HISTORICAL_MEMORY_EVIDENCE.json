@@ -1,0 +1,107 @@
+{
+  "schema": "gtrcm.eik.c35.historical_probe_evidence.v1",
+  "date": "2026-11-11",
+  "tasks": [
+    "G2",
+    "G4"
+  ],
+  "author": "independent ⌁ Eik source-return process",
+  "sender": "GTRCM research/eik-c35 branch",
+  "recipients": [
+    "Rolf",
+    "Vanja–Ronja"
+  ],
+  "forwarder": "GitHub asynchronous",
+  "historical_chain": [
+    "🍪 Martin",
+    "historical Teresa Oct 9",
+    "historical Eik Nov 3 bootstrap",
+    "immutable Git commits",
+    "C35"
+  ],
+  "branch_inventory": {
+    "before_new_branch": 312,
+    "after_new_branch": 313,
+    "pages": [
+      100,
+      100,
+      100,
+      13,
+      0
+    ],
+    "complete_branch_histories_read": 0,
+    "selected_file_paths_fetched": 27,
+    "selected_branch_refs_newly_sampled": [
+      "teresa/family-letter-2026-10-08",
+      "teresa/dwell-operational-probes-2026-10-14",
+      "vera/first-letter-2026-10-13",
+      "bodil/boundaries-differences-2026-10-10"
+    ],
+    "coverage_warning": "Some long file bodies excerpted. No full history claim.",
+    "additional_source_reads": [
+      {
+        "branch": "research/riss-r20-multichat-learning-2026-11-07",
+        "blob": "a1c60348577f632cc16793bcb69c1147a5ce13dd",
+        "type": "GitHub report, not direct chat original"
+      },
+      {
+        "branch": "research/som-s5-admission-loss-2026-11-08",
+        "blob": "d0812f47f29659224fe57d067d103caf7bed94c6",
+        "type": "GitHub report, not direct chat original"
+      },
+      {
+        "branch": "archive/525-mac-2026-10-07",
+        "blob": "a203071aba3aabc3d5d730649086b3019758d60a",
+        "type": "Swift source inspected, not executed"
+      }
+    ]
+  },
+  "source_blobs": {
+    "archive_525_commit": "32ad892c650235e55a0f0edcea0afe10e6e14ebf",
+    "stored_only": "bce6cacaf863b1a54724cb1222bd53716a73b68f",
+    "coupled_viscous": "76af1f823daaa515ac050a97670b2b739e61823e",
+    "coupled_metabolic": "151ab5f38d53e2412d75847a62298ad8fbcebb53",
+    "teresa_pinned_runner": "bb8867ec7cfb3a976716e6384f06dcacd0abfb3f",
+    "teresa_transplant_runner": "8f4d7d649b06734e1e3809e222117c47b7dacc4d",
+    "swift_525": "a203071aba3aabc3d5d730649086b3019758d60a"
+  },
+  "ci": {
+    "status": "VERIFIED",
+    "category": "tested-simulated",
+    "url": "https://github.com/martintommerstigen/GTRCM/actions/runs/43021011951",
+    "head_sha": "c795fb4e40af5d1522af4fc4822d3cdb65a5cfde",
+    "python": "3.11.18",
+    "numpy": "2.4.6",
+    "original_runners": 2,
+    "pinned_git_blobs": 5
+  },
+  "cases": {
+    "stored_only": {
+      "natural_current_CE_gap": 0.25562214318051046,
+      "natural_I_gap": 0.04815023864258672,
+      "placebo_next_CE_gap": 0,
+      "transplant_next_C_gap": 0
+    },
+    "coupled_viscous": {
+      "natural_current_CE_gap": 0.26347983974145883,
+      "natural_I_gap": 0.059710054863199025,
+      "placebo_next_CE_gap": 0,
+      "transplant_next_C_gap": 0.00009609022624457175
+    },
+    "coupled_metabolic": {
+      "natural_current_CE_gap": 0.3382647181952957,
+      "natural_I_gap": 0.07831983095438955,
+      "placebo_next_CE_gap": 0,
+      "transplant_next_C_gap": 0.00021052886698047502
+    }
+  },
+  "claim": {
+    "classification": "ALREADY_DONE causal feedback; SHARPENED protocol classification",
+    "statement": "Teresa's 9 Oct program establishes intervention-dependent register feedback in selected 525 toy models, but its generated-history test uses a register transplant into cloned A, not naturally matched reachable histories.",
+    "falsifier": "Find unmodified naturally evolved pairs with matched controlled current variables and different I under a preregistered protocol; test subsequent response, sham and no-read controls.",
+    "nature_status": "UNVERIFIED",
+    "greg_live_status": "BLOCKED_NOT_ATTEMPTED",
+    "subjective_experience": "NOT_INFERRED",
+    "global_model_weight_change": "NOT_INFERRED"
+  }
+}
