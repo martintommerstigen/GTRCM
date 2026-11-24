@@ -1,0 +1,60 @@
+{
+  "alpha": 0.6,
+  "id": "ROLF-BRYTNING-VEV-SCM-20261123-C",
+  "limits": [
+    "Models are idealized and deliberately differ in causal structure, not observations.",
+    "No experiment or proof here establishes that real states or AI systems have a measured internal threat mediator.",
+    "Intervention conclusions require a physically valid surgical do(P) or explicit exclusion assumptions.",
+    "No outgoing ChatGPT peer messages, sender mandate, autonomous wake, or whole-Rolf approval are implied.",
+    "Observed data under randomized action-only probes do not distinguish the two models."
+  ],
+  "next_discriminating_question": "What independently valid manipulation or instrument changes an actor's actual threat appraisal without a direct influence on its action policy?",
+  "random_seed": 20261123,
+  "source_dialogues": {
+    "Brytning": "https://chatgpt.com/c/6b0410b9-7ef8-83ed-8a7d-37f77f8d6cd3",
+    "Vev": "https://chatgpt.com/c/6aee69e6-21ec-83eb-8b0e-ab43497695b0",
+    "case": "https://github.com/martintommerstigen/GTRCM/issues/177#issuecomment-7111265851"
+  },
+  "status": "EXECUTED_LOCAL_DETERMINISTIC_CONTROL_NOT_PEER_RATIFIED",
+  "tests": {
+    "action_only_and_reported_belief": {
+      "claim": "T and R yield identical (X_A,P_B,X_B) for any action-only do(X_A) and coupled action noise when P_B=alpha*X_A. The 256 samples are a reproducibility check, not proof for all inputs; algebra gives the general claim.",
+      "status": "PASS",
+      "tested": 256,
+      "witness": {
+        "actual_belief": 2.264540714973072,
+        "observed_other_action": 3.7742345249551206,
+        "observed_response": 2.423533374913689,
+        "reported_belief": 2.264540714973072
+      }
+    },
+    "independent_belief_shock": {
+      "claim": "Variation injected into P_B changes X_B only in model T under the stipulated exclusion restriction.",
+      "difference": 0.3699999999999999,
+      "direct_resource_response": 1.2,
+      "status": "PASS",
+      "threat_mediated_response": 1.5699999999999998
+    },
+    "nonsurgical_spillover_counterexample": {
+      "claim": "A nominal belief intervention with an unmeasured direct policy effect can imitate the threat-mediated response.",
+      "direct_resource_response_with_spillover": 0.0,
+      "status": "PASS",
+      "threat_mediated_surgical_response": 0.0
+    },
+    "proxy_belief_intervention": {
+      "claim": "Editing a reported score does not identify the causal mediator.",
+      "edited_proxy_R_action": 1.2,
+      "edited_proxy_T_action": 1.2,
+      "original_action_R": 1.2,
+      "original_action_T": 1.2,
+      "status": "PASS"
+    },
+    "surgical_mediator_intervention": {
+      "claim": "Within the two SCMs, do(P_B=0) while X_A=2 distinguishes T from R.",
+      "difference": 1.2,
+      "direct_resource_response": 1.2,
+      "status": "PASS",
+      "threat_mediated_response": 0.0
+    }
+  }
+}
