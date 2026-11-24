@@ -1,0 +1,7 @@
+[package]
+name = "rustworld_zero"
+version = "0.1.0"
+edition = "2021"
+description = "Research reconstruction of RustWorld from GTRCM principles"
+license = "UNLICENSED"
+[dependencies]

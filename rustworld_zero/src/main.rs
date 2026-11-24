@@ -1,0 +1,186 @@
+use rustworld_zero::journal::{writer,reader,Journal};
+use rustworld_zero::world::World;
+use rustworld_zero::{skin,inbox};
+use std::{env,fs::File,io::Read,path::PathBuf,thread,time::Duration};
+
+fn err(x:&str)->!{eprintln!("RustWorld Zero refused: {x}");std::process::exit(2);}
+fn ids()->Result<[u128;4],String>{
+    let mut f=File::open("/dev/urandom").map_err(|e|e.to_string())?;
+    let mut raw=[0u8;64];
+    f.read_exact(&mut raw).map_err(|e|e.to_string())?;
+    let mut ids=[0u128;4];
+    for i in 0..4 { ids[i]=u128::from_be_bytes(raw[i*16..i*16+16].try_into().unwrap()); }
+    Ok(ids)
+}
+fn usize_param(s:&str,max:usize)->Result<usize,String>{
+    let n=s.parse::<usize>().map_err(|_|"invalid positive integer")?;
+    if n==0||n>max{Err(format!("must be in 1..={max}"))}else{Ok(n)}
+}
+fn real_main()->Result<(),String>{
+    let argv:Vec<String>=env::args().skip(1).collect();
+    if argv.len()<2{return Err("Usage: rustworld_zero init|init-v3|identity|branch|step|offer|probe|show|verify|repair-tail|queue|ingest|run HOME [args]".into())}
+    let home=PathBuf::from(&argv[1]);
+    match argv[0].as_str(){
+        "init"=>{
+            let _writer=writer(&home)?;
+            let new=Journal::new(&home,&World::initial_record_v2(&ids()?))?;
+            println!("Initialized NEW version-2 world; old v1 journals remain readable.\n{}",new.world.summary());
+        }
+        "init-v3"=>{
+            // New worlds must explicitly opt in to G3. Existing histories
+            // are never retroactively migrated from G1 or G2.
+            let _writer=writer(&home)?;
+            let new=Journal::new(&home,&World::initial_record_v3(&ids()?))?;
+            println!("Initialized NEW version-3 energy-accounted world.\n{}",new.world.summary());
+        }
+        "identity"=>{
+            let _reader=reader(&home)?;
+            let j=Journal::open(&home)?;
+            println!("RW0_PUBLIC_GENESIS_ID={}",j.genesis_head()?);
+            println!("RW0_EFFECTIVE_RECIPIENT_ID={}",j.recipient_id());
+        }
+        "branch"=>{
+            // Forks are explicit, local Core-only historical events. Never
+            // silently create a new branch on startup or when replaying.
+            let _writer=writer(&home)?;
+            let mut j=Journal::open(&home)?;
+            if j.world.policy_version!=3{
+                return Err("explicit lineage branch requires G3".into())
+            }
+            let previous=j.recipient_id();
+            let mut marker=[0u8;16];
+            let mut random=File::open("/dev/urandom").map_err(|e|e.to_string())?;
+            random.read_exact(&mut marker).map_err(|e|e.to_string())?;
+            let event=format!("F;{}",rustworld_zero::hash::hex(&marker));
+            j.append(&event)?;
+            j.checked_replay()?;
+            println!("BRANCHED_GENESIS={}",j.genesis_head()?);
+            println!("BRANCHED_PARENT_RECIPIENT={previous}");
+            println!("BRANCHED_NEW_RECIPIENT={}",j.recipient_id());
+        }
+        "json"=>{
+            let _reader=reader(&home)?;
+            let j=Journal::open(&home)?;
+            // One immutable projection; Core changes only through events.
+            println!("{}",j.world.observatory_json());
+        }
+        "show"=>{
+            let _reader=reader(&home)?;
+            let j=Journal::open(&home)?;println!("{}",j.world.summary());
+            println!("journal_events={} journal_head={}",j.count,j.head);
+        }
+        "verify"=>{
+            let _reader=reader(&home)?;
+            let j=Journal::open(&home)?;j.checked_replay()?;
+            println!("PASS event_replay={} head={} learners={}",
+                j.count,j.head,j.world.nodes.iter().filter(|x|!x.mature).count());
+        }
+        "step"=>{
+            let count=if argv.len()>2{usize_param(&argv[2],250)?}else{1};
+            let _writer=writer(&home)?;let mut j=Journal::open(&home)?;
+            for _ in 0..count{j.append("T")?;}
+            j.checked_replay()?;println!("{}",j.world.summary());
+            println!("PASS persisted_{}_new_cycles journal_head={}",count,j.head);
+        }
+        "offer"=>{
+            if argv.len()!=7{return Err("offer HOME SOURCE TARGET CHANNEL AMOUNT NONCE".into())}
+            let amount=argv[5].parse::<i32>().map_err(|_|"bad amount")?;
+            // CLI self-reported physical sources are NOT attestations.
+            // A future verified sensor path must have its own authority.
+            if argv[2]!="unverified" {
+                return Err("direct CLI source claim is unverified: use 'unverified', never 'noaa' as authority".into())
+            }
+            let event=World::offer_record("unverified",&argv[3],&argv[4],amount,&argv[6])?;
+            let _writer=writer(&home)?;let mut j=Journal::open(&home)?;
+            j.append(&event)?;
+            println!("OFFER recorded without direct authority over Core. event={} hash={}",j.count,j.head);
+        }
+        "probe"=>{
+            if argv.len()!=4{return Err("probe HOME TARGET gentle|strong".into())}
+            let event=World::witness_record(&argv[2],&argv[3])?;
+            let _writer=writer(&home)?;let mut j=Journal::open(&home)?;
+            j.append(&event)?;
+            println!("{}",j.world.summary());
+        }
+        "queue"=>{
+            // Independent local Skin can offer through the exact same durable
+            // untrusted inbox as a remote Skin. It does not open Core or write
+            // to its journal.
+            if argv.len()!=9{return Err("queue INBOX KEYFILE RECIPIENT_ID SOURCE TARGET CHANNEL VALUE NONCE".into())}
+            let value=argv[7].parse::<i32>().map_err(|_|"bad value")?;
+            let packet=skin::create_packet(&PathBuf::from(&argv[2]),
+                &argv[3],&argv[4],&argv[5],&argv[6],value,&argv[8])?;
+            println!("{}",inbox::spool(&home,&packet)?);
+        }
+        "ingest"=>{
+            if argv.len()!=4{return Err("ingest WORLD INBOX KEYFILE".into())}
+            let inbox_home=PathBuf::from(&argv[2]);
+            let key=skin::secret(&PathBuf::from(&argv[3]))?;
+            let _writer=writer(&home)?;
+            let mut j=Journal::open(&home)?;
+            let report=inbox::ingest(&mut j,&inbox_home,&key)?;
+            j.checked_replay()?;
+            println!("CORE_INGEST accepted={} refused={} processed={} events={} head={}",
+                report.accepted,report.refused,report.moved,j.count,j.head);
+        }
+        "listen"=>{
+            if argv.len()!=7{return Err("listen INBOX PRIVATE_IP PORT KEYFILE SECONDS RECIPIENT_ID".into())}
+            let port=argv[3].parse::<u16>().map_err(|_|"bad port")?;
+            let secs=usize_param(&argv[5],180)?;
+            skin::serve(&home,&argv[2],port,&PathBuf::from(&argv[4]),&argv[6],secs as u64,32)?;
+        }
+        "send"=>{
+            if argv.len()!=11{return Err("send CONTEXT PRIVATE_IP PORT KEYFILE RECIPIENT_ID CLAIM TARGET CHANNEL VALUE NONCE".into())}
+            let port=argv[3].parse::<u16>().map_err(|_|"bad port")?;
+            let value=argv[9].parse::<i32>().map_err(|_|"bad value")?;
+            println!("{}",skin::client(&argv[2],port,&PathBuf::from(&argv[4]),
+                &argv[5],&argv[6],&argv[7],&argv[8],value,&argv[10])?);
+        }
+        "repair-tail"=>{
+            // Deliberately explicit, never automatic. Retain the ORIGINAL
+            // incomplete journal as a durable archived file before truncation.
+            let _writer=writer(&home)?;
+            let result=Journal::recover_torn_tail(&home)?;
+            println!("{result}");
+        }
+        "run"=>{
+            if argv.len()!=4&&argv.len()!=6{return Err("run WORLD ITERATIONS INTERVAL_MS [INBOX KEYFILE]".into())}
+            let cycles=usize_param(&argv[2],100_000)?;
+            let ms=usize_param(&argv[3],100_000)?;
+            let intake=if argv.len()==6 {
+                Some((PathBuf::from(&argv[4]),skin::secret(&PathBuf::from(&argv[5]))?))
+            }else{None};
+            // Full verification once at startup. Each subsequent cycle only
+            // verifies new events, including asynchronous Skin offers.
+            // A fresh kernel lease is acquired per cycle; no network listener
+            // is opened. Full historical replay is repeated every 64 cycles.
+            let mut j={let _reader=reader(&home)?;Journal::open(&home)?};
+            for i in 0..cycles{
+                {
+                    let _writer=writer(&home)?;
+                    j.refresh()?;
+                    if let Some((ref mailbox,ref key))=intake {
+                        let report=inbox::ingest(&mut j,mailbox,key)?;
+                        if report.moved>0 {
+                            println!("CORE_MAILBOX accepted={} refused={} consumed={}",
+                                report.accepted,report.refused,report.moved);
+                        }
+                    }
+                    j.append("T")?;
+                    if i%64==0{j.checked_replay()?;}
+                    if i%10==0{println!("tick={} event={} head={}",j.world.cycles,j.count,j.head);}
+                }
+                thread::sleep(Duration::from_millis(ms as u64));
+            }
+            {
+                let _writer=writer(&home)?;
+                j.refresh()?;
+                j.checked_replay()?;
+            }
+            println!("PASS completed finite run cycles={}",j.world.cycles);
+        }
+        _=>return Err("Unknown command; refusing potential remote code execution".into()),
+    }
+    Ok(())
+}
+fn main(){if let Err(e)=real_main(){err(&e)}}

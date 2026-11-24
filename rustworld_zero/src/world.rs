@@ -1,0 +1,573 @@
+//! RustWorld Zero: an event-constituted world, not a model of pre-existing things.
+//! Rules are explicit experimental choices, NOT derived fundamental laws.
+//! A stable node ID is a handle for provenance, NOT a soul, credential or ontology.
+use crate::hash::hash;
+use std::collections::BTreeSet;
+
+pub const REGIONS:[&str;6]=["ocean","shore","forest","mountain","river","marsh"];
+const LIGHT:[i32;6]=[380,790,340,200,610,500];
+const FLOW:[i32;6]=[920,710,380,800,660,400];
+const SHELTER:[i32;6]=[100,350,830,450,620,700];
+const MAX_NODES:usize=10;
+fn clamp(x:i32)->i32{x.clamp(0,1000)}
+fn safe_token(s:&str)->bool{
+    !s.is_empty()&&s.len()<=48&&s.bytes().all(|b|b.is_ascii_alphanumeric()||b==b'_')
+}
+fn num(v:&str)->Result<i32,String>{v.parse::<i32>().map_err(|_|"invalid numeric argument".into())}
+fn uid(v:&str)->Result<u128,String>{v.parse::<u128>().map_err(|_|"invalid id".into())}
+
+#[derive(Clone,Debug,PartialEq,Eq)]
+pub struct Node {
+    pub id:u128,pub label:String,pub mature:bool,pub region:usize,
+    pub energy:i32,pub coherence:i32,pub trust:i32,pub curiosity:i32,
+    pub memory:[i32;6],pub visits:[u32;6],pub accepts:u64,
+    pub declines:u64,pub senses:u64,pub last_difference:i32,
+}
+#[derive(Clone,Debug)]
+pub struct Offer{pub source:String,pub target:String,pub channel:String,
+                 pub amount:i32,pub nonce:String}
+#[derive(Clone,Debug)]
+pub struct World{
+    pub policy_version:u32,pub event_index:u64,pub cycles:u64,pub nodes:Vec<Node>,
+    pub pending:Vec<Offer>,pub used_nonces:BTreeSet<String>,
+    pub external_field:i32,pub probes:u64,pub births:u64,
+    /// V3-only finite landscape reservoirs and explicitly accounted inflow/sinks.
+    pub region_resources:[i32;6],pub external_energy_in:i64,
+    pub dissipated_energy:i64,pub rest_events:u64,
+    pub last_outcomes:Vec<String>,
+}
+impl World {
+    pub fn empty()->Self{Self{policy_version:0,event_index:0,cycles:0,nodes:vec![],pending:vec![],
+        used_nonces:BTreeSet::new(),external_field:0,probes:0,births:0,
+        region_resources:[0;6],external_energy_in:0,dissipated_energy:0,
+        rest_events:0,last_outcomes:vec![]}}
+    pub fn initial_record(ids:&[u128;4])->String{
+        format!("G;{};{};{};{}",ids[0],ids[1],ids[2],ids[3])
+    }
+    pub fn initial_record_v2(ids:&[u128;4])->String{
+        format!("G2;{};{};{};{}",ids[0],ids[1],ids[2],ids[3])
+    }
+    pub fn initial_record_v3(ids:&[u128;4])->String{
+        format!("G3;{};{};{};{}",ids[0],ids[1],ids[2],ids[3])
+    }
+    pub fn offer_record(source:&str,target:&str,channel:&str,amount:i32,nonce:&str)->Result<String,String>{
+        for s in [source,target,channel,nonce]{if !safe_token(s){return Err("unsafe field token".into())}}
+        if !(-1000..=1000).contains(&amount){return Err("out of declared telemetry range".into())}
+        Ok(format!("O;{source};{target};{channel};{amount};{nonce}"))
+    }
+    pub fn witness_record(target:&str,mode:&str)->Result<String,String>{
+        if !safe_token(target)||!matches!(mode,"gentle"|"strong"){return Err("invalid probe".into())}
+        Ok(format!("W;{target};{mode}"))
+    }
+    pub fn apply(&mut self,body:&str)->Result<(),String>{
+        if body.len()>320||body.contains('\n'){return Err("oversized event".into())}
+        let v:Vec<&str>=body.split(';').collect();
+        match v.as_slice(){
+            ["G",a,b,c,d] | ["G2",a,b,c,d] | ["G3",a,b,c,d]=>{
+                // Validate everything BEFORE mutating Core, including
+                // direct World::apply callers outside the Journal wrapper.
+                if self.event_index!=0||!self.nodes.is_empty(){return Err("second genesis denied".into())}
+                let ids=[uid(a)?,uid(b)?,uid(c)?,uid(d)?];
+                if ids.iter().any(|x|*x==0)||ids.iter().collect::<BTreeSet<_>>().len()!=4{
+                    return Err("duplicate/zero genesis identity".into())
+                }
+                self.policy_version=match v[0]{"G2"=>2,"G3"=>3,_=>1};
+                if self.policy_version==3{self.region_resources=[4000;6];}
+                let names=["mentor_ro","mentor_lek","spire_1","spire_2"];
+                for (i,(label,id)) in names.iter().zip(ids).enumerate(){
+                    let mature=i<2;
+                    self.nodes.push(Node{id,label:label.to_string(),mature,region:if mature{1}else{2},
+                        energy:if mature{850}else{650},
+                        coherence:if mature{830}else{470},
+                        trust:if mature{750}else{340},
+                        curiosity:if mature{380}else{750},
+                        memory:[500;6],visits:[0;6],accepts:0,declines:0,senses:0,
+                        last_difference:0});
+                }
+                self.last_outcomes=vec!["genesis-created-four-handles-not-physical-beginnings".into()];
+            }
+            ["O",source,target,channel,amount,nonce]=>{
+                if self.nodes.is_empty(){return Err("missing world".into())}
+                let a=num(amount)?;
+                if ![source,target,channel,nonce].iter().all(|x|safe_token(x))
+                   ||!(-1000..=1000).contains(&a){return Err("invalid offer".into())}
+                if !self.nodes.iter().any(|n|n.label==*target&&!n.mature){
+                    return Err("cannot target unknown or anchor node".into())
+                }
+                if self.used_nonces.contains(*nonce){return Err("replayed offer".into())}
+                if self.pending.len()>=16{return Err("pending limit exceeded".into())}
+                self.used_nonces.insert(nonce.to_string());
+                self.pending.push(Offer{source:source.to_string(),target:target.to_string(),
+                    channel:channel.to_string(),amount:a,nonce:nonce.to_string()});
+                self.last_outcomes=vec!["untrusted-offer-queued-not-core-command".into()];
+            }
+            ["T"]=>{
+                if self.nodes.is_empty(){return Err("missing world".into())}
+                self.advance();
+            }
+            ["F",marker]=>{
+                // Core-only operation: identity is a continuation lineage,
+                // not a synonym for the byte-for-byte common genesis.
+                // The Journal recipient ID will become the hash of this F
+                // EVENT INCLUDING the previous history commitment.
+                if self.nodes.is_empty() || self.policy_version!=3{
+                    return Err("explicit fork requires an existing G3 world".into())
+                }
+                if marker.len()!=32 || !marker.bytes().all(|b|b.is_ascii_digit()||(b'a'..=b'f').contains(&b)){
+                    return Err("fork marker must be 128 random bits in lowercase hex".into())
+                }
+                self.last_outcomes=vec!["EXPLICIT_LINEAGE_BRANCH_NOT_PHYSICAL_BIRTH".into()];
+            }
+            ["W",target,mode]=>{
+                if self.nodes.is_empty(){return Err("missing world".into())}
+                let n=self.nodes.iter_mut().find(|n|n.label==*target)
+                      .ok_or_else(||"unknown subject".to_string())?;
+                if !matches!(*mode,"gentle"|"strong"){return Err("probe mode denied".into())}
+                // Operational measurement includes an explicit local effect.
+                let cost=if *mode=="strong"{5}else{1};
+                let actual=cost.min(n.energy);
+                n.energy=clamp(n.energy-cost);n.last_difference+=actual;
+                if self.policy_version==3{self.dissipated_energy+=actual as i64;}
+                self.probes+=1;
+                self.last_outcomes=vec![format!("probe-affects-subject:{}:{}",target,cost)];
+            }
+            _=>return Err("unknown event (not authorized to change Core)".into())
+        }
+        self.event_index+=1;Ok(())
+    }
+    fn sensor_response(&mut self){
+        let offers=std::mem::take(&mut self.pending);
+        for offer in offers {
+            let idx=self.nodes.iter().position(|n|n.label==offer.target).unwrap();
+            let n=&mut self.nodes[idx];
+            // The source field is untrusted. These are locally chosen bounded
+            // policies, not authentication, intent or a new physical law.
+            let accepted=offer.channel=="geomagnetic"&&offer.amount.abs()<=700
+                 &&n.energy>=250&&n.trust>=200&&offer.source=="noaa";
+            if accepted{
+                n.accepts+=1;
+                n.last_difference=(offer.amount-self.external_field).abs();
+                self.external_field=offer.amount;
+                n.trust=clamp(n.trust+2);
+                if self.policy_version==3{
+                    // Accepted external information is not costless.
+                    n.energy-=3;
+                    self.dissipated_energy+=3;
+                }
+                self.last_outcomes.push(format!("ACCEPT:{}:{}",n.label,offer.nonce));
+            }else{
+                n.declines+=1;
+                self.last_outcomes.push(format!("DECLINE:{}:{}",n.label,offer.nonce));
+            }
+        }
+    }
+    pub fn field(&self,region:usize)->[i32;3]{
+        let phase=(self.cycles%11) as i32-5;
+        [clamp(LIGHT[region]+phase*11),
+         clamp(FLOW[region]-phase*7+self.external_field/12),
+         clamp(SHELTER[region]+phase*9)]
+    }
+    fn score(node:&Node,f:[i32;3])->i32{
+        // Prediction error and retained response asymmetry, not ontology.
+        1000-(f[0]-400).abs()/3-(f[1]-650).abs()/3+(f[2]-500)/4
+           +(node.curiosity-500)/10
+    }
+    fn advance(&mut self){
+        match self.policy_version{
+            3=>self.advance_v3(),
+            2=>self.advance_v2(),
+            _=>self.advance_v1(),
+        }
+    }
+    /// Third explicitly selected experimental law. Unlike v2, every
+    /// v3 energy transfer is accounted for as local reservoir flux, source
+    /// inflow, or dissipated energy (including future observation costs).
+    /// Nothing here is a claim of GTRCM's real micro-event law.
+    pub fn total_energy_v3(&self)->i64{
+        self.nodes.iter().map(|n|n.energy as i64).sum::<i64>()+
+        self.region_resources.iter().map(|r|*r as i64).sum::<i64>()+
+        self.dissipated_energy
+    }
+    fn advance_v3(&mut self){
+        self.cycles+=1;
+        self.last_outcomes.clear();
+        self.sensor_response();
+        // Explicit outside-world influx from the chosen synthetic field.
+        // When a reservoir is full, there is NO hidden injected energy.
+        const SUN:[i32;6]=[7,10,8,6,9,8];
+        for r in 0..6{
+            let input=SUN[r].min(8000-self.region_resources[r]);
+            self.region_resources[r]+=input;
+            self.external_energy_in+=input as i64;
+        }
+        for i in 0..self.nodes.len(){
+            let region=self.nodes[i].region;
+            let f=self.field(region);
+            // Environments cannot hand out more than their actual stock.
+            let need=1000-self.nodes[i].energy;
+            let harvest=6.min(need).min(self.region_resources[region]);
+            self.region_resources[region]-=harvest;
+            self.nodes[i].energy+=harvest;
+            // The mature participants also have non-free maintenance costs.
+            let maintenance=1.min(self.nodes[i].energy);
+            self.nodes[i].energy-=maintenance;
+            self.dissipated_energy+=maintenance as i64;
+            if self.nodes[i].mature{continue}
+            // The mature nodes precede learners. Borrow disjoint slices so
+            // a learner's encounter can charge the actual mentor's energy.
+            let (mature_and_earlier,current)=self.nodes.split_at_mut(i);
+            let n=&mut current[0];
+            if n.energy>=2{
+                n.energy-=2;self.dissipated_energy+=2;
+                let difference=(f[0]-n.memory[region]).abs();
+                n.last_difference=difference;
+                n.memory[region]=(n.memory[region]*4+f[0])/5;
+                n.visits[region]+=1;n.senses+=1;
+                n.coherence=clamp(n.coherence+((500-difference)/100)-2);
+                n.trust=clamp(n.trust+((f[2]-300)/35).clamp(-6,12));
+            }else{
+                self.rest_events+=1;
+                self.last_outcomes.push(format!("REST_NO_OBSERVATION:{}",n.label));
+            }
+            if self.cycles%4==0{
+                let mentor=(self.cycles/4) as usize%2;
+                if n.energy>=100&&n.trust>=375&&(self.cycles+i as u64)%3!=0{
+                    n.accepts+=1;n.trust=clamp(n.trust+5);
+                    // Signal production is charged to the mentor, not
+                    // to an infinite outsider. If unavailable, decline.
+                    if mature_and_earlier[mentor].energy>0{
+                        mature_and_earlier[mentor].energy-=1;
+                        self.dissipated_energy+=1;
+                        self.last_outcomes.push(format!("MENTOR_ACCEPT:{}:{}",n.label,mentor));
+                    }
+                }else{
+                    n.declines+=1;
+                    self.last_outcomes.push(format!("MENTOR_DECLINE:{}:{}",n.label,mentor));
+                }
+            }
+        }
+        // Travel costs energy. Choosing another context uses only stored
+        // experience and locally current resources, not future outcomes.
+        for i in 0..self.nodes.len(){
+            if self.nodes[i].mature||self.nodes[i].energy<25||
+               self.cycles%3!=i as u64%3{continue}
+            let here=self.nodes[i].region;
+            let options=[(here+5)%6,here,(here+1)%6];
+            let valuation=|r:usize| -> i64{
+                self.region_resources[r] as i64/12
+                -(self.nodes[i].visits[r] as i64/4)
+                +(SHELTER[r] as i64/45)
+            };
+            let dest=*options.iter().max_by_key(|&&r|valuation(r)).unwrap();
+            if dest!=here&&valuation(dest)>valuation(here)+3{
+                self.nodes[i].energy-=5;
+                self.dissipated_energy+=5;
+                self.nodes[i].region=dest;
+                self.last_outcomes.push(format!("PAID_CONTEXT_MOVE:{}:{}",
+                                                 self.nodes[i].label,REGIONS[dest]));
+            }
+        }
+        // New participants receive their full starting resources from two
+        // existing non-mature participants. A born node is NOT free energy.
+        if self.cycles%80==0&&self.nodes.len()<MAX_NODES{
+            let donors=self.nodes.iter().enumerate()
+                .filter(|(_,n)|!n.mature&&n.energy>=300)
+                .map(|(i,_)|i).take(2).collect::<Vec<_>>();
+            if donors.len()==2{
+                let mut data=Vec::new();
+                for &i in &donors{data.extend_from_slice(&self.nodes[i].id.to_be_bytes());}
+                data.extend_from_slice(&self.cycles.to_be_bytes());
+                let h=hash(&data);
+                let id=u128::from_be_bytes(h[..16].try_into().unwrap());
+                if id!=0&&!self.nodes.iter().any(|n|n.id==id){
+                    for i in donors{self.nodes[i].energy-=120;}
+                    let label=format!("spire_{}",self.nodes.len()-1);
+                    self.nodes.push(Node{id,label:label.clone(),mature:false,region:2,
+                        energy:240,coherence:400,trust:330,curiosity:850,
+                        memory:[500;6],visits:[0;6],accepts:0,declines:0,
+                        senses:0,last_difference:0});
+                    self.births+=1;
+                    self.last_outcomes.push(format!("RESOURCE_TRANSFER_BIRTH:{label}"));
+                }
+            }
+        }
+    }
+    fn advance_v2(&mut self){
+        // A new explicit law version. Prior G events always keep v1 rules.
+        // Trust can now respond to suitable relational experiences even before
+        // any mentorship is accepted; without this v1 had a trust deadlock.
+        for n in self.nodes.iter_mut().filter(|n|!n.mature){
+            let shelter=SHELTER[n.region];
+            n.trust=clamp(n.trust+((shelter-300)/25).clamp(-8,15));
+        }
+        self.advance_v1();
+        // Explore from retained asymmetry: fewest encounters first, then
+        // locally valued expected shelter. Never require a persistent label
+        // to count an encounter; node IDs here are only accounting handles.
+        for i in 0..self.nodes.len(){
+            if self.nodes[i].mature||self.nodes[i].senses<2
+               ||self.cycles%3 != i as u64%3||self.nodes[i].energy<250{continue}
+            let choice=(0..REGIONS.len()).min_by_key(|&r|{
+                (self.nodes[i].visits[r],-(SHELTER[r]+self.nodes[i].memory[r]/5))
+            }).unwrap();
+            if choice!=self.nodes[i].region{
+                self.nodes[i].region=choice;
+                self.nodes[i].energy=clamp(self.nodes[i].energy-22);
+                self.last_outcomes.push(format!("CONTEXT_EXPLORATION:{}:{}",
+                    self.nodes[i].label,REGIONS[choice]));
+            }
+        }
+    }
+    fn advance_v1(&mut self){
+        self.cycles+=1;
+        self.last_outcomes.clear();
+        self.sensor_response();
+        let mentor=(self.cycles/4) as usize % 2;
+        let mut moves=Vec::new();
+        for idx in 0..self.nodes.len(){
+            if self.nodes[idx].mature{continue}
+            let region=self.nodes[idx].region;
+            let f=self.field(region);
+            let n=&mut self.nodes[idx];
+            let error=(f[0]-n.memory[region]).abs();
+            n.last_difference=error;
+            n.memory[region]=(n.memory[region]*4+f[0])/5;
+            n.visits[region]+=1;n.senses+=1;
+            n.energy=clamp(n.energy+((f[2]-500)/50)-4);
+            n.coherence=clamp(n.coherence+((500-error)/100)-2);
+            // A rotating mature presence is an OFFER, not a command.
+            if self.cycles%4==0{
+                let accept=(n.trust>375)&&((self.cycles+idx as u64)%3!=0);
+                if accept{
+                    n.accepts+=1;n.trust=clamp(n.trust+12);
+                    self.last_outcomes.push(format!("MENTOR_ACCEPT:{}:{}",n.label,mentor));
+                }else{
+                    n.declines+=1;
+                    self.last_outcomes.push(format!("MENTOR_DECLINE:{}:{}",n.label,mentor));
+                }
+            }
+            if self.cycles%2==(idx as u64%2) {
+                let now=Self::score(n,f);
+                let mut choice=region;let mut best=now;
+                for r in 0..REGIONS.len(){
+                    // Differences encountered in new contexts can change choice.
+                    let candidate_field=[
+                        clamp(LIGHT[r]+((self.cycles%11) as i32-5)*11),
+                        clamp(FLOW[r]-((self.cycles%11) as i32-5)*7+self.external_field/12),
+                        clamp(SHELTER[r]+((self.cycles%11) as i32-5)*9)
+                    ];
+                    let novel=if n.visits[r]==0{125}else{0};
+                    let val=Self::score(n,candidate_field)+novel-(r as i32-region as i32).abs()*8;
+                    if val>best+15{choice=r;best=val;}
+                }
+                if choice!=region && n.energy>=220 {
+                    moves.push((idx,choice));
+                }
+            }
+        }
+        for (i,r) in moves {
+            self.nodes[i].region=r;
+            self.nodes[i].energy=clamp(self.nodes[i].energy-14);
+            self.last_outcomes.push(format!("SELF_MOVE:{}:{}",self.nodes[i].label,REGIONS[r]));
+        }
+        // Not required for individuation: even one ephemeral encounter counts.
+        // Birth is a chosen lab policy and is NOT a derived physical creation law.
+        let eligible=self.cycles%10==0&&self.nodes.len()<MAX_NODES
+            &&self.nodes.iter().filter(|n|!n.mature&&n.senses>=5).count()>=2;
+        if eligible{
+            let seeds=self.nodes.iter().filter(|n|!n.mature).take(2)
+                .map(|n|n.id.to_be_bytes()).collect::<Vec<_>>();
+            let mut raw=Vec::new();
+            for s in &seeds{raw.extend_from_slice(s)}
+            raw.extend_from_slice(&self.cycles.to_be_bytes());
+            let h=hash(&raw);
+            let id=u128::from_be_bytes(h[..16].try_into().unwrap());
+            if id>0&&!self.nodes.iter().any(|n|n.id==id){
+                let label=format!("spire_{}",self.nodes.len()-1);
+                self.nodes.push(Node{id,label:label.clone(),mature:false,region:0,
+                    energy:620,coherence:410,trust:310,curiosity:870,
+                    memory:[500;6],visits:[0;6],accepts:0,declines:0,
+                    senses:0,last_difference:0});
+                self.births+=1;
+                self.last_outcomes.push(format!("BIRTH_AS_EXPERIMENTAL_POLICY:{label}"));
+            }
+        }
+    }
+    /// The observatory is a projection of Core, not the authority to change it.
+    /// These are sanitized ASCII labels from controlled events, not user HTML.
+    pub fn observatory_json(&self)->String{
+        let mut entries=Vec::new();
+        for n in &self.nodes{
+            let memory=n.memory.iter().map(|x|x.to_string()).collect::<Vec<_>>().join(",");
+            let visited=n.visits.iter().map(|x|x.to_string()).collect::<Vec<_>>().join(",");
+            entries.push(format!(
+                "{{\"node_id\":\"{}\",\"label\":\"{}\",\"mature\":{},\"region\":\"{}\",\"energy\":{},\"coherence\":{},\"trust\":{},\"curiosity\":{},\"senses\":{},\"accepts\":{},\"declines\":{},\"memory\":[{}],\"visits\":[{}]}}",
+                n.id,n.label,n.mature,REGIONS[n.region],n.energy,n.coherence,n.trust,
+                n.curiosity,n.senses,n.accepts,n.declines,memory,visited));
+        }
+        let regions=REGIONS.iter().map(|s|format!("\"{}\" ",s).trim().to_string()).collect::<Vec<_>>().join(",");
+        format!("{{\"protocol\":\"rustworld-zero-observer-v1\",\"policy_version\":{},\"event_count\":{},\"local_cycles\":{},\"births\":{},\"probes\":{},\"external_field\":{},\"external_energy_in\":{},\"dissipated_energy\":{},\"rest_events\":{},\"region_resources\":[{}],\"regions\":[{}],\"nodes\":[{}]}}",
+          self.policy_version,self.event_index,self.cycles,self.births,self.probes,
+          self.external_field,self.external_energy_in,self.dissipated_energy,
+          self.rest_events,self.region_resources.iter().map(|x|x.to_string()).collect::<Vec<_>>().join(","),
+          regions,entries.join(","))
+    }
+    pub fn summary(&self)->String{
+        let mut s=format!("RustWorld ZERO :: policy={} events={} local_cycles={} nodes={} births={} probes={} geomagnetic_offset={}\n",
+            self.policy_version,self.event_index,self.cycles,self.nodes.len(),self.births,self.probes,self.external_field);
+        if self.policy_version==3 {
+            s.push_str(&format!("v3_energy ledger_total={} injected={} dissipated={} remaining={:?} rest_events={}\n",
+                self.total_energy_v3(),self.external_energy_in,self.dissipated_energy,
+                self.region_resources,self.rest_events));
+        }
+        for n in &self.nodes {
+            s.push_str(&format!("{} id={} {} place={} energy={} coherence={} trust={} experiences={} accepted={} refused={}\n",
+                n.label,n.id,if n.mature{"mentor"}else{"learner"},
+                REGIONS[n.region],n.energy,n.coherence,n.trust,n.senses,n.accepts,n.declines));
+        }
+        for o in &self.last_outcomes{s.push_str(&format!("last: {o}\n"))}
+        s
+    }
+}
+#[cfg(test)]mod tests{
+use super::*;
+fn world()->World{
+    let mut w=World::empty();w.apply(&World::initial_record(&[1,2,3,4])).unwrap();w
+}
+#[test]fn genesis_and_events(){let w=world();assert_eq!(w.nodes.len(),4);assert_eq!(w.event_index,1);}
+#[test]fn cannot_overwrite_anchor(){
+    let mut w=world();assert!(w.apply("O;noaa;mentor_ro;geomagnetic;20;nonce1").is_err());
+    assert_eq!(w.nodes[0].energy,850);
+}
+#[test]fn untrusted_offer_not_authority(){
+ let mut w=world();w.apply("O;noaa;spire_1;geomagnetic;350;one").unwrap();
+ assert_eq!(w.external_field,0);
+ w.apply("T").unwrap();assert_eq!(w.external_field,350);
+ assert_eq!(w.nodes[2].accepts,1);
+ assert!(w.apply("O;noaa;spire_1;geomagnetic;350;one").is_err());
+}
+#[test]fn refusal_and_probe_cost(){
+ let mut w=world();w.apply("O;fake;spire_1;geomagnetic;500;reject").unwrap();
+ w.apply("T").unwrap();assert_eq!(w.external_field,0);
+ assert_eq!(w.nodes[2].declines,1);
+ let before=w.nodes[2].energy;w.apply("W;spire_1;gentle").unwrap();
+ assert_eq!(w.nodes[2].energy,before-1);
+}
+#[test]fn new_individuation_from_multiple_coupled_histories(){
+ let mut w=world();for _ in 0..21{w.apply("T").unwrap();}
+ assert!(w.nodes.len()>4);assert!(w.births>=1);
+ assert!(w.nodes.iter().any(|n|!n.mature&&n.visits.iter().any(|x|*x>0)));
+}
+#[test]fn identical_initial_world_different_histories_diff_future(){
+ let mut a=world();let mut b=a.clone();
+ a.apply("O;noaa;spire_1;geomagnetic;600;onlya").unwrap();
+ a.apply("T").unwrap();b.apply("T").unwrap();
+ assert_ne!(a.external_field,b.external_field);
+ assert_ne!(a.nodes[2].accepts,b.nodes[2].accepts);
+}
+#[test]fn v2_allows_mentoring_and_differentiated_continent(){
+ let mut w=World::empty();w.apply(&World::initial_record_v2(&[1,2,3,4])).unwrap();
+ assert_eq!(w.policy_version,2);
+ for _ in 0..26{w.apply("T").unwrap();}
+ assert!(w.nodes.iter().filter(|n|!n.mature).any(|n|n.accepts>0));
+ assert!(w.nodes.iter().filter(|n|!n.mature).any(|n|n.visits.iter().filter(|&&v|v>0).count()>2));
+}
+#[test]fn v1_historical_policy_is_unchanged(){
+ let mut w=world();for _ in 0..25{w.apply("T").unwrap();}
+ assert_eq!(w.policy_version,1);
+ assert_eq!(w.nodes[2].accepts,0);
+ assert_eq!(w.nodes[2].declines,6);
+ assert_eq!(w.nodes.len(),6);
+}
+#[test]fn observatory_projection_does_not_mutate_core(){
+ let mut w=world();w.apply("T").unwrap();let old=w.summary();
+ let snapshot=w.observatory_json();
+ assert!(snapshot.contains("rustworld-zero-observer-v1"));
+ assert!(snapshot.contains("\"nodes\":["));
+ assert_eq!(old,w.summary());
+}
+#[test]fn v3_energy_balance_and_active_observation_after_512_cycles(){
+ let mut w=World::empty();w.apply(&World::initial_record_v3(&[11,22,33,44])).unwrap();
+ let conserved=w.total_energy_v3();
+ assert_eq!(conserved,27000);
+ for _ in 0..512 {
+     w.apply("T").unwrap();
+     assert_eq!(w.total_energy_v3(),conserved+w.external_energy_in);
+ }
+ assert_eq!(w.policy_version,3);
+ assert!(w.nodes.len()>=5);
+ assert!(w.nodes.iter().filter(|n|!n.mature).any(|n|n.energy>0&&n.senses>=100));
+ assert!(w.nodes.iter().all(|n|n.energy>=0));
+}
+#[test]fn v3_active_probe_must_account_energy_transfer(){
+ let mut w=World::empty();w.apply(&World::initial_record_v3(&[1,2,3,4])).unwrap();
+ let conserved=w.total_energy_v3();
+ w.apply("W;spire_1;strong").unwrap();
+ assert_eq!(w.total_energy_v3(),conserved);
+ assert_eq!(w.nodes[2].energy,645);
+ assert_eq!(w.dissipated_energy,5);
+}
+#[test]fn v1_and_v2_energy_rules_unchanged(){
+ let mut a=world();let mut b=World::empty();
+ b.apply(&World::initial_record_v2(&[1,2,3,4])).unwrap();
+ for _ in 0..512{a.apply("T").unwrap();b.apply("T").unwrap();}
+ assert_eq!(a.policy_version,1);
+ assert_eq!(b.policy_version,2);
+ assert!(b.nodes.iter().filter(|n|!n.mature).any(|n|n.energy==0));
+ assert_eq!(a.external_energy_in,0);
+ assert_eq!(b.external_energy_in,0);
+}
+#[test]fn v3_starvation_refuses_free_experience(){
+ let mut w=World::empty();
+ w.apply(&World::initial_record_v3(&[101,202,303,404])).unwrap();
+ w.region_resources=[0;6]; // lab negative control: no inherited stored resources
+ w.nodes[2].energy=0;w.nodes[3].energy=0;
+ let prior=w.total_energy_v3();
+ w.apply("T").unwrap();
+ assert_eq!(w.total_energy_v3(),prior+w.external_energy_in);
+ assert!(w.rest_events>0,"a zero-resource learner must rest");
+ assert_eq!(w.nodes[3].senses,0,"no sensory experience without paid cost");
+ for _ in 0..30{w.apply("T").unwrap();}
+ assert_eq!(w.total_energy_v3(),prior+w.external_energy_in);
+ assert!(w.nodes[3].senses>0,"resource supply can permit later observation");
+}
+#[test]fn v3_external_signal_has_dissipative_cost(){
+ let mut w=World::empty();
+ w.apply(&World::initial_record_v3(&[1,2,3,4])).unwrap();
+ let prior=w.total_energy_v3();
+ w.apply("O;noaa;spire_1;geomagnetic;230;costed1").unwrap();
+ assert_eq!(w.total_energy_v3(),prior);
+ w.apply("T").unwrap();
+ assert_eq!(w.total_energy_v3(),prior+w.external_energy_in);
+ assert_eq!(w.external_field,230);
+ assert_eq!(w.nodes[2].accepts,1);
+}
+#[test]fn denied_genesis_is_transactional_even_without_journal(){
+ let mut w=World::empty();
+ assert!(w.apply("G3;1;2;2;4").is_err());
+ assert_eq!(w.policy_version,0);
+ assert_eq!(w.region_resources,[0;6]);
+ assert!(w.nodes.is_empty());
+ w.apply(&World::initial_record(&[1,2,3,4])).unwrap();
+ let version=w.policy_version;let resources=w.region_resources;let before=w.summary();
+ assert!(w.apply("G3;4;5;6;7").is_err());
+ assert_eq!(w.policy_version,version);
+ assert_eq!(w.region_resources,resources);
+ assert_eq!(w.summary(),before);
+}
+#[test]fn g3_branch_is_explicit_event_without_free_resource(){
+ let mut a=World::empty();a.apply(&World::initial_record_v3(&[1,2,3,4])).unwrap();
+ let before=a.total_energy_v3();let prior_nodes=a.nodes.len();
+ a.apply("F;0123456789abcdef0123456789abcdef").unwrap();
+ assert_eq!(a.total_energy_v3(),before);
+ assert_eq!(a.nodes.len(),prior_nodes);
+ assert_eq!(a.event_index,2);
+ assert!(a.apply("F;notvalid").is_err());
+ let mut v2=World::empty();v2.apply(&World::initial_record_v2(&[1,2,3,4])).unwrap();
+ assert!(v2.apply("F;0123456789abcdef0123456789abcdef").is_err());
+}
+#[test]fn record_format_refuses_payload(){
+ assert!(World::offer_record("x;w","spire_1","geomagnetic",1,"n").is_err());
+ assert!(World::offer_record("x","spire_1","geomagnetic",1001,"n").is_err());
+}
+}
