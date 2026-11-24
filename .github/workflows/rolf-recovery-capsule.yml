@@ -1,0 +1,38 @@
+name: Rolf historical knowledge recovery - verify without Greg
+
+on:
+  push:
+    branches:
+      - rolf/recovery-seed-verified-20261124
+    paths:
+      - 'recovery/rolf/**'
+      - '.github/workflows/rolf-recovery-capsule.yml'
+  pull_request:
+    paths:
+      - 'recovery/rolf/**'
+      - '.github/workflows/rolf-recovery-capsule.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  cold-restore:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout private, sanitized recovery capsule without persistent credentials
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run all local-only negative and cold-start recovery tests
+        run: python3 -m unittest discover -s recovery/rolf -p 'test_recover_seed.py' -v
+      - name: Verify historical capsule without Greg or Mac
+        run: python3 recovery/rolf/recover_seed.py verify
+      - name: Restore to an ephemeral runner and verify private permissions
+        run: |
+          python3 recovery/rolf/recover_seed.py restore --output "$RUNNER_TEMP/rolf-source-recovery.json"
+          python3 -c 'import os,pathlib; p=pathlib.Path(os.environ["RUNNER_TEMP"])/"rolf-source-recovery.json"; assert p.stat().st_size == 54803; assert p.stat().st_mode & 0o777 == 0o600; print("Verified ephemeral historical recovery, no model activation.")'
