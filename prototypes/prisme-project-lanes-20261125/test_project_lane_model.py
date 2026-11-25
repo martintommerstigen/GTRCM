@@ -18,8 +18,8 @@ class ProjectFixture(unittest.TestCase):
   return Ticket(self.s.profile,slot,z.chat,z.generation,z.applied_sequence)
  def _park(self,slot):
   ticket=self._ticket(slot)
-  lease=self.s.reserve_park(slot,owner='ownerA',ticket=ticket)
-  return self.s.commit_park(slot,lease,observed_ticket=ticket)
+  lease=self.s.reserve_park(slot,owner='ownerA',ticket=ticket,external_reservation=False)
+  return self.s.commit_park(slot,lease,observed_ticket=ticket,external_reservation=False)
  def test_exactly_one_project_lane_two_free(self):
   self.assertEqual(len(self.s.slots),5)
   self.assertEqual(sum(x.kind=='free' for x in self.s.slots.values()),2)
@@ -41,21 +41,21 @@ class ProjectFixture(unittest.TestCase):
  def test_draft_prevents_park(self):
   g=self.s.activate('project-0',P1,C1,url(P1,C1))
   self.s.inspect('project-0',url(P1,C1),P1,C1,composer_count=1,composer_empty=False,model_busy=False,reserved=False,source_title_ok=True,ticket=self.s.begin_observation('project-0'))
-  with self.assertRaisesRegex(ValueError,'composer_or_model_busy'):self.s.reserve_park('project-0',owner='ownerA',ticket=self._ticket('project-0'))
+  with self.assertRaisesRegex(ValueError,'composer_or_model_busy'):self.s.reserve_park('project-0',owner='ownerA',ticket=self._ticket('project-0'),external_reservation=False)
  def test_busy_prevents_park(self):
   g=self.s.activate('project-0',P1,C1,url(P1,C1))
   self.s.inspect('project-0',url(P1,C1),P1,C1,composer_count=1,composer_empty=True,model_busy=True,reserved=False,source_title_ok=True,ticket=self.s.begin_observation('project-0'))
-  with self.assertRaisesRegex(ValueError,'composer_or_model_busy'):self.s.reserve_park('project-0',owner='ownerA',ticket=self._ticket('project-0'))
+  with self.assertRaisesRegex(ValueError,'composer_or_model_busy'):self.s.reserve_park('project-0',owner='ownerA',ticket=self._ticket('project-0'),external_reservation=False)
  def test_wrong_identity_quarantined(self):
   g=self.s.activate('project-0',P1,C1,url(P1,C1))
   self.assertEqual(self.s.inspect('project-0',url(P2,C2),P2,C2,composer_count=1,composer_empty=True,model_busy=False,reserved=False,source_title_ok=True,ticket=self.s.begin_observation('project-0')),'blocked')
-  with self.assertRaisesRegex(ValueError,'identity_unverified'):self.s.reserve_park('project-0',owner='ownerA',ticket=self._ticket('project-0'))
+  with self.assertRaisesRegex(ValueError,'identity_unverified'):self.s.reserve_park('project-0',owner='ownerA',ticket=self._ticket('project-0'),external_reservation=False)
  def test_multiple_composers_quarantined(self):
   g=self.s.activate('project-0',P1,C1,url(P1,C1))
   self.assertEqual(self.s.inspect('project-0',url(P1,C1),P1,C1,composer_count=2,composer_empty=True,model_busy=False,reserved=False,source_title_ok=True,ticket=self.s.begin_observation('project-0')),'blocked')
  def test_stale_generation_rejected(self):
   g=self.s.activate('project-0',P1,C1,url(P1,C1));ok(self.s,'project-0',P1,C1,g)
-  with self.assertRaisesRegex(ValueError,'identity_or_generation_changed'):self.s.reserve_park('project-0',owner='ownerA',ticket=self._ticket('project-0').__class__(self.s.profile,'project-0',C1,g-1,1))
+  with self.assertRaisesRegex(ValueError,'identity_or_generation_changed'):self.s.reserve_park('project-0',owner='ownerA',ticket=self._ticket('project-0').__class__(self.s.profile,'project-0',C1,g-1,1),external_reservation=False)
  def test_free_requires_explicit_choice(self):
   with self.assertRaises(ValueError):self.s.activate('free-0',P1,C1,url(P1,C1))
   g=self.s.activate('free-0',P1,C1,url(P1,C1),allow_free=True)
