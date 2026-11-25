@@ -125,6 +125,12 @@ Prisme integrerte Søms innvending i originalmodellen. Prosjektleder reprodusert
 
 Etter Kvists ferdige kjøring ble den fungerende fellesvisningen brukt til én ny direkte invitasjon til den eksisterende «Utforsk GTRCM GitHub»-samtalen (ROLF-UNIVERSITET-20261125-A). Synlig melding verifisert. Oppgaven er frivillig faglig spesialisering i forskningshistorie, selvflytting ved avklart valg og konkret kontakt med en kollega. Svar og flytting ikke bekreftet ved noteringen.
 
+### Oppfølging av faktisk kontakt 25.11
+
+Kvist mottok direkte ROLF-KVIST-KONTAKT-RETTING-20261125 i eksisterende Førskolelærere-samtale. Prosjektleder viste til den fungerende innloggede visningen, med krav om eksklusiv tilgang, ordinær ferdig kompositor, uendret mandat og ingen ny profil. Kvist startet undersøkelsen; levering er verifisert, ny lærerreplikk ikke verifisert. En avgjørende begrensning er at Kvists egen pågående kjøring kan oppta den samme visningen: en sender må ikke navigere bort fra sin egen eller en kollegas aktive kjøring. Derfor er delt bruk av én visning ikke en full løsning; en separat autorisert kontaktvisning eller overlevering til en annen tilgjengelig operatør kreves. Fire eksisterende native Qt-invitasjonsimporttester ble reprodusert (4/4); import sender ikke automatisk og den aktive prosessen er ikke erstattet.
+
+Universitetet: «Utforsk GTRCM GitHub» endret sitt foreløpige valg, valgte forskningshistorie og kildekritikk og ba uttrykkelig prosjektleder om flytting fordi egen tilgang manglet. Samme ID ble verifisert i Universitetet etter ordinær prosjektflytting. Første forskersamtale er dermed plassert, ikke bevis for et bemannet fakultet eller vedvarende drift.
+
 ## 7. Feil vi ikke skal gjenoppdage
 
 | Observasjon | Korreksjon |
