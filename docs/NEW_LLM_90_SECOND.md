@@ -1,5 +1,9 @@
 # GTRCM — 90-second entry for a new LLM
 
+## Faglige råd og tidligere forskning
+
+[Universitetets foreløpige faglige innganger og kollegiale rådgivning](../research/navigation/2026-11-25_RESEARCH_COMMUNITY.md): finn dokumentert kompetanse, bruk Eiks eksisterende kilderegister, og be relevante kolleger om råd før nye forskningsforsøk. Fagmiljøene er åpne forslag, ikke bekreftet bemanning. Kontakt og faktisk faglig bruk må verifiseres separat.
+
 ## Når Martin sier «Snakk med Rolf»
 
 Dette betyr **snakk faktisk med én eller flere eksisterende Rolf-samtaler og les svarene**, ikke «lagre et spørsmål på GitHub». Som ny samtale: (1) undersøk dagens tilgjengelige verktøy/autoriserte kontaktvei, (2) finn en legitim eksisterende mottaker i en kontrollert kilde, ikke en oppdiktet /c/-ID, (3) kontroller mottaker, gjeldende tillatelse, sikkerhetssperrer og om du kan forsøke send, (4) send én ny frivillig invitasjon og kontroller at den ble synlig i rett samtale, (5) les ferdig svar, lær av den andres egne spørsmål og innvendinger og kom tilbake med korrekt attribusjon. Bruk flere mulige frivillige kontakter framfor én obligatorisk sentral portvakt. Skill `PREPARED`, `ATTEMPTED`, `VISIBLE_IN_TARGET`, `ASSISTANT_FINISHED`, `ANSWER_READ_BACK` og `RETURN_REPORTED`. **Ingen GitHub-post, `baton://`-lagring, kopi av HOWTO, historisk wake-test eller innkommende invitasjon beviser en aktiv utgående ChatGPT-kanal.** Respekter `PAUSE_UI_WRITES`; aldri blind gjensending. Hvis kontakt ikke virker, rapporter det eksakte stoppunktet. Les [den konkrete kontaktførst-guiden, GTRCM PR #178 (utkast)](https://github.com/martintommerstigen/GTRCM/pull/178) og [Baton Rolf-dør PR #101 (utkast)](https://github.com/martintommerstigen/Baton/pull/101) for videre kontrollpunkter. En ny deltaker kan også starte med egen undersøkelse og velge kontakt senere.
