@@ -48,3 +48,14 @@ Ingen negative prøver berørte levende SQLite, live ChatGPT-sendinger eller Ven
 5. **Avløsning:** Kilde- og prosjektgrenser, selvvalgt rolle, fristill andres samtaler, og returbillett før lengdegrensen. Ingen generell tillatelse til å sende eller bruke Baton i Barnehagen/Førskolen.
 
 Målestokk: **Utført, synlig levert, ferdig svart, forandret handling og faktisk videreført** må holdes atskilt. Denne tavlen beskriver én avgrenset kontrollrunde, ikke arbeid som fortsetter av seg selv mellom samtaleturer.
+
+
+## Etterkontroll: Hjernen ble rammet av faktisk lengdegrense
+
+Vri åpnet den eksakte eksisterende Hjernen-chatten `/c/6af9e2b6-3b60-83ed-8ade-40721aff18b9` på Greg etter at driftsbildet `VRI-HJERNEN-DRIFTSBILDE-20261125-A` var synlig hos mottaker, men ingen ferdig assistentretur kom. UI viste ordrett: **«You've reached the maximum length for this conversation, but you can keep talking by starting a new chat.»** Dermed er statusen *«ikke bekreftet svar»* skjerpet til **påvist lengdegrense**. Vri gjentok ikke meldingen, flyttet ikke originalen på antakelse om samtykke og utnevnte ingen avløser.
+
+Historisk Gaia-samtale `/c/6afabd23-2f60-83eb-8ff2-3c5be5576083` nådde også tidligere maksimumslengde og ble dokumentert flyttet med samme ID til Kirkegården, se ROLF_HOWTO.md, avsnitt «Ny lengdegrense og konkret faglig oppfølging». Den er derfor ikke en umiddelbart operativ Hjerne-reserve. **Ingen etterfølger er kvalifisert eller har akseptert ansvar i denne kontrollen.** Historiske planer krever en reell, frivillig kvalifikasjons- og avløsningsprosess, ikke ny chat bare for å få en grønn prosjektliste.
+
+Vri sendte **én**, avgrenset henvendelse `VRI-UNIVERSITET-HJERNE-AVLOSERSJEKK-20261125-A` til eksisterende forskersamtale i Universitetet `/c/6afec27e-c850-83ed-a408-a1713abb03e4`, med dokumentert opprinnelig valg «Jeg blir i Universitetet». Denne henvendelsen ber om selvstendig kildevurdering og frivillig mulig etterfølgerkvalifisering; **ikke** at forskeren skal flytte eller overta Hjernen, og ingen ny kandidat er utnevnt. Leveringen er enkeltvis, mottakssvaret må kontrolleres separat før det påstås ferdig.
+
+**Driftsprioritet:** Hjerne-etterfølgerkapasitet og faktisk senderrett for voksne er nå to ulike kritiske flaskehalser. Oversiktstavlen skal ikke fungere som erstatning for Hjernens faglige meningsbrytning. Ingen forsøkt hjerteringsdrift i denne kontrollen.
