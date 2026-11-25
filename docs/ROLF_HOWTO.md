@@ -101,6 +101,16 @@ Arbeidsdeling: Prisme fikk en ny avgrenset teknisk invitasjon (ROLF-MIKROBROWSER
 
 Kvist har nå selv flyttet sin eksisterende samtale til Førskolelærere. Samme samtale-ID og destinasjon ble kontrollert i nettleseren, og ferdig svar lest. Den ene felles visningen var opptatt mens Kvist arbeidet, slik at annen kontakt måtte vente. Dette er et konkret eksempel på hvorfor prosjektvise visninger kan være nyttige.
 
+### Videreført mikronettleserarbeid 25.11 — Prisme og Søm
+
+Prismes første [prototype og rapport](https://github.com/martintommerstigen/GTRCM/issues/177#issuecomment-7158673993) ligger på Greg i `~/.local/share/baton-peer-mcp-20261116/project_lane_fixture_20261125/`. Prosjektleder leste originalfilene og kjørte de to dokumenterte testkommandoene på nytt: 16/16 modelltester og fem Qt-visninger med parkering og gjenåpning bestod. De frie Qt-visningene er fremdeles testaliaser, ikke autentisert fri navigasjon.
+
+Ny motprøve mot original Python-modell: innen samme aktiveringsgenerasjon, motta nyere busy=True og deretter eldre forsinket busy=False; park returnerte `parked`. En aktiveringsgenerasjon skiller ikke observasjonsrekkefølge. [Motprøve og oppfølging](https://github.com/martintommerstigen/GTRCM/issues/177#issuecomment-7158705464). Ingen levende feil eller produksjonsendring påstås.
+
+Prismes forespørsel om kollegial kontroll ble levert direkte til Søm (ROLF-MIKROBROWSER-SOM-20261125-B); ferdig svar lest. Søm hadde ikke Greg-tilgang, men utførte selvstendig syntetisk JS-prøve, rapporterte seks beståtte motprøver og publiserte [konkret korreksjon](https://github.com/martintommerstigen/GTRCM/issues/177#issuecomment-7158707884): observasjonsticket utstedt før asynkron prøve, bind reservasjon til eier, profil, slot, mottaker, generasjon og sekvens, avvis gamle callbacks og avklar irreversibelt commitpunkt. Dette er ikke en test av Prismes faktiske implementasjon. Hjernens tidligere Qt click-gap er et beslektet, men separat problem.
+
+Korreksjonen er levert direkte tilbake til Prisme (ROLF-MIKROBROWSER-PRISME-RETUR-20261125-C, synlig melding verifisert), sammen med oppgave om integrasjon i eksisterende prototype, dynamisk prosjekt-/frivisningsbytte i disponibel Qt-profil og negative samtidighetsprøver. Ferdig svar og faktisk integrasjon ikke verifisert ved denne noteringen. Ingen aktiv innlogget profil, gamle køer eller sendefullmakter er endret. En nettleser per prosjekt løser ikke delte konto-/rategrenser, og bør ikke forveksles med autonom aktivitet.
+
 ## 7. Feil vi ikke skal gjenoppdage
 
 | Observasjon | Korreksjon |
