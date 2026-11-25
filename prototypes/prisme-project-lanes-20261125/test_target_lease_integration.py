@@ -19,7 +19,7 @@ class Integration(unittest.TestCase):
       composer_count=1,composer_empty=True,model_busy=k.get('busy',False),
       reserved=False,source_title_ok=True)
  def reserve(self,t,rows=None):
-  return self.s.reserve_target_park(t,self.rows if rows is None else rows,target_id='c1',owner='op')
+  return self.s.reserve_target_park(t,self.rows if rows is None else rows,target_id='c1',owner='op',external_reservation=False)
  def commit(self,t,l,rows=None,**k):
   return self.s.commit_target_park(t,l,self.rows if rows is None else rows,
       target_id='c1',external_reservation=k.get('reserved',False))
@@ -67,19 +67,19 @@ class FailClosedMismatch(unittest.TestCase):
   t=s.begin_target_observation('project-0',[row('c1')],target_id='c1')
   s.inspect_target(t,[row('c1')],target_id='c1',composer_count=1,composer_empty=True,
                    model_busy=False,reserved=False,source_title_ok=True)
-  lease=s.reserve_target_park(t,[row('c1')],target_id='c1',owner='op')
+  lease=s.reserve_target_park(t,[row('c1')],target_id='c1',owner='op',external_reservation=False)
   with self.assertRaises(ValueError):
-   s.commit_target_park(t,lease,[row('c1',Q,C)],target_id='c1')
+   s.commit_target_park(t,lease,[row('c1',Q,C)],target_id='c1',external_reservation=False)
   with self.assertRaisesRegex(ValueError,'lost_lease'):
-   s.commit_park('project-0',lease)
+   s.commit_park('project-0',lease,external_reservation=False)
  def test_failed_selector_dispatch_revokes_prior_lease(self):
   s=ProjectLanes([P,Q]);s.activate('project-0',P,C,U(P,C))
   good=[row('c1')]
   t=s.begin_target_observation('project-0',good,target_id='c1')
   s.inspect_target(t,good,target_id='c1',composer_count=1,composer_empty=True,
                    model_busy=False,reserved=False,source_title_ok=True)
-  lease=s.reserve_target_park(t,good,target_id='c1',owner='op')
+  lease=s.reserve_target_park(t,good,target_id='c1',owner='op',external_reservation=False)
   with self.assertRaises(ValueError):
    s.begin_target_observation('project-0',[row('different')],target_id='c1')
   with self.assertRaisesRegex(ValueError,'lost_lease'):
-   s.commit_park('project-0',lease)
+   s.commit_park('project-0',lease,external_reservation=False)
