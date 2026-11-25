@@ -74,8 +74,8 @@ patch("""            if test:
                                 composer_count=1,composer_empty=True,
                                 model_busy=False,reserved=False,source_title_ok=True)
                             lease=lanes.reserve_target_park(t,fixture_targets(),target_id=target_id,
-                                                            owner='qt-manager')
-                            lanes.commit_target_park(t,lease,fixture_targets(),target_id=target_id)
+                                                            owner='qt-manager',external_reservation=False)
+                            lanes.commit_target_park(t,lease,fixture_targets(),target_id=target_id,external_reservation=False)
                             self.status='parked'
                             windows.pop(self.lane['id'],None)
                             old_page=self.view.page()
