@@ -58,3 +58,24 @@ python3 build_project_candidate.py
 python3 -m unittest -q test_project_lane_model.py test_som_races.py
 PYTHONPATH=/home/olliver/.local/share/baton-peer-mcp-20261116:$PWD python3 test_project_lane_qt_fixture.py
 ```
+
+
+## 2026-11-25 · Søm selector integrated with existing park lease (isolated copy)
+
+Read Søm's original PR #182 review comment 7160108342 and fetched the current PR-branch project_lane_model.py and test_recipient_target.py. Reproduced the full existing test set on Greg in an isolated copy before modifying: 36/36 Python methods plus disposable five-target Qt PASS.
+
+Søm's select_recipient_target is preserved. Added begin_target_observation, inspect_target, reserve_target_park, commit_target_park to the SAME ProjectLanes fixture. They check exact project, chat, target ID at dispatch, readback, reserve and local CAS. A failed selector revalidation revokes the earlier lease and blocks the slot.
+
+The existing Qt candidate's park callback now uses those selector-bound methods. In the disposable fixture, target IDs are synthetic (fixture-target-{lane}), not real CDP target IDs. The main code remains a copy of the historical Qt manager, never an authenticated deployment.
+
+Added test_target_lease_integration.py: 11 extra tests, including project URL change, target replacement, duplicate, stale generation, busy between reserve and commit, competing slots, external reservation at commit, and failed selection invalidating a previous lease.
+
+Reproduce on Greg:
+
+    cd /home/olliver/.local/share/baton-peer-mcp-20261116/project_lane_review_20261125
+    PYTHONPATH=/home/olliver/.local/share/baton-peer-mcp-20261116:$PWD python3 -m unittest -q test_project_lane_model.py test_som_races.py test_recipient_target.py test_target_lease_integration.py
+    PYTHONPATH=/home/olliver/.local/share/baton-peer-mcp-20261116:$PWD python3 test_project_lane_qt_fixture.py
+
+Result: 47/47 Python tests and isolated five-view Qt test PASS.
+
+LIMIT: The Qt fixture's synthetic target-list and selector CAS do not attest live CDP target identity, a stable DOM through an asynchronous callback or a safe authenticated send/park. No external traffic-floor lease is integrated in this candidate. Production needs source-bound CDP consumer, external reservation recheck, callback race negative tests and separate authorization. No old queue, live profile, UI send or automation changed.
