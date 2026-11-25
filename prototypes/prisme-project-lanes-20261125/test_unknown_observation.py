@@ -13,7 +13,7 @@ class UnknownObservation(unittest.TestCase):
   m.inspect_target(t,ROWS,target_id='fixture-1',**kw)
   return m,t
  def reserve(self,m,t,**kw):
-  return m.reserve_target_park(t,ROWS,target_id='fixture-1',owner='review',**kw)
+  return m.reserve_target_park(t,ROWS,target_id='fixture-1',owner='review',external_reservation=kw.pop('external_reservation',False),**kw)
  def test_unknown_busy(self):
   m,t=self.fresh(model_busy=None)
   with self.assertRaises(ValueError):self.reserve(m,t)
