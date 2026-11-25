@@ -124,12 +124,12 @@ class ProjectLanes:
             return self.inspect(ticket.slot,s.url,s.project,s.chat,composer_count=composer_count,
                  composer_empty=composer_empty,model_busy=model_busy,reserved=reserved,
                  source_title_ok=source_title_ok,ticket=ticket)
-    def reserve_target_park(self,ticket,targets,*,target_id,owner,external_reservation=False):
+    def reserve_target_park(self,ticket,targets,*,target_id,owner,external_reservation):
         with self.lock:
             s=self.slots[ticket.slot]
             self._assert_selected_target(s,targets,target_id)
             return self.reserve_park(ticket.slot,owner=owner,ticket=ticket,external_reservation=external_reservation)
-    def commit_target_park(self,ticket,lease,targets,*,target_id,external_reservation=False):
+    def commit_target_park(self,ticket,lease,targets,*,target_id,external_reservation):
         """Target recheck and local CAS in same lock acquisition, no yielding.
 
         This cannot prove a browser's remote DOM is stable after the check.
@@ -170,7 +170,7 @@ class ProjectLanes:
             s.verified_generation=s.generation if valid else -1
             s.state='verified' if valid else 'blocked'
             return s.state
-    def reserve_park(self,slot,*,owner,ticket,external_reservation=False):
+    def reserve_park(self,slot,*,owner,ticket,external_reservation):
         with self.lock:
             s=self.slots[slot]
             if not isinstance(owner,str) or not owner:raise ValueError('missing owner')
@@ -185,7 +185,7 @@ class ProjectLanes:
             lease=ParkLease(owner,ticket,self.lease_sequence)
             self.profile_lease=lease
             return lease
-    def commit_park(self,slot,lease,*,external_reservation=False,observed_ticket=None):
+    def commit_park(self,slot,lease,*,external_reservation,observed_ticket=None):
         """Single synchronous CAS. Qt must dispose the page in SAME callback,
         without yielding after commit. An unobserved live DOM change remains
         a known limitation; this is not a guarantee about ChatGPT state."""
