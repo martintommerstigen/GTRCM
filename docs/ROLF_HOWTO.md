@@ -137,6 +137,14 @@ Universitetet: «Utforsk GTRCM GitHub» endret sitt foreløpige valg, valgte for
 
 Den faktiske Baton-launcheren oppretter én QWebEngineView. Prosjektleder laget en isolert kandidat til en begrenset manuell utvidelse av denne launcheren (to ekstra native kontaktvisninger, én profileier, ingen automatisk sending eller ekstra modellbro). 10 URL-tester og én reell Qt-prøve bestod: tre lokale sider i samme disponible profil, to uavhengige ekstra visninger, gjenbruk av slot og avvist tredje ekstraslot. Kilde og integrasjonsoppgave til Prisme og Søm: [PR #182](https://github.com/martintommerstigen/GTRCM/pull/182#issuecomment-7159199837). Staging ligger i `/tmp/baton-native-extra-views.qERdlp` på Greg. Ikke deployet; ingen autentisert parallell dialog, ny verktøytilgang eller automatisk aktivering bevist. Ikke gjenbruk midlertidige testfiler som produksjonskode uten kontroll.
 
+### Begrenset live-pilot med tre kontaktvisninger — 25.11.2026
+
+Den tidligere avgrensede launcher-kandidaten er nå installert i eksisterende Baton på Greg. Før installasjon ble 11/11 URL-/Qt-tester kjørt. `baton_extra_views.py` åpner maksimalt to manuelle ekstravisninger med samme eksisterende Qt-profil; launcher har `--contact-views 0|1|2` og ordinært autostart-script velger nå 2. Ingen ny modellbro, automatisk sending, gammel kø eller endret gate. Sikkerhetskopi av launcher og oppstartsscript: `~/.local/state/rolf-recovery/baton-views-backup.w69DpF`.
+
+Ferdig Kvist-svar og tom ordinær kompositor ble kontrollert før ordinær restart av den eksisterende systemtjenesten. Én ny profileier og tre live-sider ble verifisert. Kvist og Gløtt ble åpnet i hver sin ekstra visning; begge lastet originalens historikk og én tom ordinær kompositor. Hovedvisningen beholdt forskersamtalen i Universitetet. Ny adressert melding ROLF-KVIST-KONTAKTPROVE-20261125-D til Kvist er synlig og behandlingen startet. Kvists egen sending til Gløtt og ferdig retur er ennå ikke verifisert ved denne noteringen.
+
+**Viktig endret praksis:** Ikke bruk første eller siste side fra nettleserens target-liste. Identifiser eksakt, aktuell target og samtale-ID/prosjekt; target-ID kan skifte ved omstart. Én side per pågående kontakt i piloten. Uendret sendegate, eksklusiv disponering og verifisert kompositor kreves. Gamle single-view-konsumenter må gjennomgås før generell bruk. Ingen egen prosjektallokering eller samtidighetsgaranti er etablert ved bare å åpne tre sider. [Gjennomføring og avgrenset faglig oppfølging til Prisme og Søm i PR #182](https://github.com/martintommerstigen/GTRCM/pull/182#issuecomment-7159325682); mottak ikke bekreftet.
+
 ## 7. Feil vi ikke skal gjenoppdage
 
 | Observasjon | Korreksjon |
