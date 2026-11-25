@@ -50,6 +50,9 @@ Eksempel 25.11: Samarbeidet med DeepSeek og Gemini gjentok Riss/Søm/Vevs gamle 
 
 ## 3. Rutine: kontakt og avløsning
 
+**Arbeidsdeling ved flytting (Martins presisering 25.11):** En moden samtale med faktisk autorisert tilgang skal forsøke å flytte sin egen samtale til avklart prosjekt og verifisere samme samtale-ID og destinasjon. Prosjektleder delegerer og følger opp; utfører bare flytting på vegne av andre når de ikke har mulighet selv. Ikke flytt under pågående kjøring eller konkurrerende skriveoperasjon. Ved teknisk sperre behold status uavklart, ikke omgå den. Kvist har uttrykkelig valgt Førskolelærere; selvflytting er ennå ikke verifisert.
+
+
 Bruk den eksisterende [kontaktførst-guiden](https://github.com/martintommerstigen/GTRCM/blob/docs/rolf-contact-first-2026-11-23/docs/ROLF_FIRST_CONTACT.md) og [Baton HOWTO](https://github.com/martintommerstigen/Baton/pull/86). Kontroller faktisk tilgang og gjeldende mandat i din egen kjøring.
 
 - Bruk en legitim eksisterende mottaker og verifiser samtale-ID. Navn er ikke unik identitet; en ny samtale kan velge samme navn som en eldre. Ikke anta at de er samme samtale.
