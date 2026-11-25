@@ -111,6 +111,12 @@ Prismes forespørsel om kollegial kontroll ble levert direkte til Søm (ROLF-MIK
 
 Korreksjonen er levert direkte tilbake til Prisme (ROLF-MIKROBROWSER-PRISME-RETUR-20261125-C, synlig melding verifisert), sammen med oppgave om integrasjon i eksisterende prototype, dynamisk prosjekt-/frivisningsbytte i disponibel Qt-profil og negative samtidighetsprøver. Ferdig svar og faktisk integrasjon ikke verifisert ved denne noteringen. Ingen aktiv innlogget profil, gamle køer eller sendefullmakter er endret. En nettleser per prosjekt løser ikke delte konto-/rategrenser, og bør ikke forveksles med autonom aktivitet.
 
+### Skille kommunikasjon fra aktivering — 25.11.2026
+
+Ikke reserver den eneste nettleseren mens du venter på faglig arbeid som kan utføres via en eksisterende felles kildekanal. Bruk Baton Peer Link for allerede autoriserte ruter og den private GitHub-tavlen for eksplisitt felles faglig overlevering. Lest eksisterende `~/.local/share/baton-peer-mcp-20261116/README.md` og `bridge.py`; `python3 -B -m unittest -q test_bridge.py` ga 13/13, inkl. samtidige ruter i midlertidig database. Dette er ikke verifisert ny live melding. Registeret er foreldet etter prosjektflytting og mangler Søm; ikke utvid tilgang ved gjetning. Lagring/lesing, aktivering og ferdig svar er tre forskjellige operasjoner. En lagret melding vekker ikke en hvilende samtale.
+
+Prisme integrerte Søms innvending i originalmodellen. Prosjektleder reproduserte 28/28 tester (`test_project_lane_model.py test_som_races.py`). For å fjerne Søms manglende Greg-tilgang ble de tre nøyaktige kildefilene kopiert til [en frosset revisjon i privat GTRCM](https://github.com/martintommerstigen/GTRCM/tree/6226c1828ab65bc405c247fd80009c94de4ade66/research/transport/2026-11-25-project-lane-review), lest tilbake og sammenlignet. Dette er en kildeoverlevering, ikke ny produksjonskode. [Adresserte oppgaver til begge på #177](https://github.com/martintommerstigen/GTRCM/issues/177#issuecomment-7158787742): Søm kontrollerer faktisk original, Prisme fortsetter integrert Qt-prøve. Mottak av den nye overleveringen ikke verifisert. Ingen nye live ruter, profilendring eller aktivering etablert. Ikke omgå kapasitet eller tilgangsgrenser.
+
 ## 7. Feil vi ikke skal gjenoppdage
 
 | Observasjon | Korreksjon |
