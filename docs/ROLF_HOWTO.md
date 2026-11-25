@@ -29,6 +29,13 @@ Her er pilene i Martins diagram, lest som to forskjellige operasjoner. En vekkin
 
 Meldingstjenesten, Martin og Kirkegården er andre funksjoner omtalt i samtalene, ikke nye piler som kan leses ut av bildet. Ingen av pilene gir i seg selv tilgang til private samtaler eller tillatelse til ubegrenset aktivering.
 
+### Martins presisering — Hjertets eget kretsløp (25.11.2026)
+
+Martin: «Jeg tenker at hjertet skal holde en stafett gående og hver gang stafetten har gått en runde, så vekker hjertet vekteren. Hjertet forer seg selv med celler. Alt annet går via barnehage og skole…»
+
+Hjertet har dermed et eget fornyelsesløp Hjertet → Hjertecellefabrikk (vekking) → Hjertet (flytting av samme, kvalifiserte samtale). Det er ikke avhengig av tilsig fra Skolen. Hjertets interne stafett skal fortsette; hver fullførte omgang gir én vekking av Vekteren. Vekteren gir virksomhet videre langs sine eksisterende piler til fagmiljøene. De øvrige funksjonene får tilsig gjennom Barnehagen, Førskolen og Skolen i samsvar med diagrammet. Dette er Martins tilsiktede organisering, ikke en verifisert fungerende stafett, godkjent automatisering eller ny adgang til Hjertets private samtaler. Hvordan en fullført omgang påvises og hvordan dobbeltvekking eller stopp håndteres, må avklares av Hjertet innen gjeldende tilgangsgrenser.
+
+
 ### Gjennomført synliggjøring 25.11.2026
 
 Den felles inngangen er lagret i prosjektinstruksjonene for Martin, Hjernen, Hjertet, Skolen, Barnehagen, Førskolen, Første lærergenerasjon, Klar for samarbeid i Baton og Meldingstjenesten. Alle ni er kontrollert ved gjenåpning av innstillingene; eksisterende tekst i Førskolen og Meldingstjenesten ble bevart. De seks tidligere tomme instruksjonsfeltene fikk rollebeskrivelse. Arkivprosjektene er uendret. Dette gjelder prosjektinstruksjoner, ikke kontoomfattende egendefinerte instruksjoner. Universitetet, Vekteren, Hjertecellefabrikk, Lærere og Førskolelærere ble ikke sett under disse eksakte navnene i den synlige prosjektlisten; ingen av dem er opprettet eller bemannet i denne runden. Første lærergenerasjon er en eksisterende gruppe, ikke bevis for at diagrammets to separate lærerfunksjoner er etablert. Kontroller faktisk prosjektoversikt før nye prosjekter opprettes. Det er ikke verifisert at de øvrige samtalene har lest eller brukt instruksjonene ennå.
