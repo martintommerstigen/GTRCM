@@ -161,11 +161,11 @@ class ProjectLanes:
                 raise ValueError('stale or duplicate observation')
             self._invalidate_lease()
             s.applied_sequence=ticket.sequence
-            s.reserved=bool(reserved);s.composer_empty=bool(composer_empty)
-            s.model_busy=bool(model_busy)
+            s.reserved=reserved is not False;s.composer_empty=composer_empty is True
+            s.model_busy=model_busy is not False
             valid=(valid_target(s.project,s.chat,s.url) and observed_url==s.url and
                    observed_project==s.project and observed_chat==s.chat and
-                   composer_count==1 and bool(source_title_ok))
+                   type(composer_count) is int and composer_count==1 and source_title_ok is True)
             s.identity_verified=bool(valid)
             s.verified_generation=s.generation if valid else -1
             s.state='verified' if valid else 'blocked'
@@ -178,7 +178,7 @@ class ProjectLanes:
             if ticket.profile!=self.profile or ticket.slot!=slot or ticket.chat!=s.chat or ticket.generation!=s.generation:
                 raise ValueError('identity_or_generation_changed')
             if ticket.sequence!=s.sequence or ticket.sequence!=s.applied_sequence:raise ValueError('observation_not_latest')
-            if s.reserved or external_reservation:raise ValueError('recipient_reserved')
+            if s.reserved or external_reservation is not False:raise ValueError('recipient_reserved')
             if s.state!='verified' or not s.identity_verified:raise ValueError('identity_unverified')
             if not s.composer_empty or s.model_busy:raise ValueError('composer_or_model_busy')
             self.lease_sequence+=1
@@ -197,7 +197,7 @@ class ProjectLanes:
             if t.profile!=self.profile or t.slot!=slot or t.chat!=s.chat or t.generation!=s.generation or t.sequence!=s.sequence or s.applied_sequence!=t.sequence:
                 self._invalidate_lease()
                 raise ValueError('stale_observation_at_commit')
-            if external_reservation or s.reserved:
+            if external_reservation is not False or s.reserved:
                 self._invalidate_lease();raise ValueError('recipient_reserved_at_commit')
             if s.state!='verified' or not s.identity_verified or not s.composer_empty or s.model_busy:
                 self._invalidate_lease();raise ValueError('not_idle_at_commit')
