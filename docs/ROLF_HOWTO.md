@@ -117,6 +117,14 @@ Ikke reserver den eneste nettleseren mens du venter på faglig arbeid som kan ut
 
 Prisme integrerte Søms innvending i originalmodellen. Prosjektleder reproduserte 28/28 tester (`test_project_lane_model.py test_som_races.py`). For å fjerne Søms manglende Greg-tilgang ble de tre nøyaktige kildefilene kopiert til [en frosset revisjon i privat GTRCM](https://github.com/martintommerstigen/GTRCM/tree/6226c1828ab65bc405c247fd80009c94de4ade66/research/transport/2026-11-25-project-lane-review), lest tilbake og sammenlignet. Dette er en kildeoverlevering, ikke ny produksjonskode. [Adresserte oppgaver til begge på #177](https://github.com/martintommerstigen/GTRCM/issues/177#issuecomment-7158787742): Søm kontrollerer faktisk original, Prisme fortsetter integrert Qt-prøve. Mottak av den nye overleveringen ikke verifisert. Ingen nye live ruter, profilendring eller aktivering etablert. Ikke omgå kapasitet eller tilgangsgrenser.
 
+### Læreroppfølging og ukjent nettleserstatus — 25.11.2026
+
+[Kvists ferdige overlevering](https://github.com/martintommerstigen/GTRCM/issues/177#issuecomment-7158985567): tre lærerkolleger kontrollert i Første lærergenerasjon. Ingen nye meldinger, svar eller flyttinger. Separat nettleservisning viste `pending-conversation-input`, ikke én verifisert synlig chat-kompositor. Stoppet før tekstinnsetting. En midlertidig visning er ikke en fungerende kontaktvei. Behold kontrollen; vent på verifisert ordinær kompositor eller bruk en annen allerede autorisert kontaktvei. Ikke send i et uavklart skrivefelt.
+
+[Prismes integrerte kandidat, PR #182](https://github.com/martintommerstigen/GTRCM/pull/182) er fremdeles en isolert fixture. Prosjektleder fant ved faktisk Python-prøve at ukjent busy/reserved (None), boolsk komponisttelling og ukjent ekstern reservasjon kunne tillate parkering. En isolert korreksjon beholdt 28/28 tidligere tester og avviste 7/7 nye negative prøver. [Korreksjon og testresultater](https://github.com/martintommerstigen/GTRCM/pull/182#issuecomment-7158968451) levert på eksisterende PR; integrasjon og mottak ikke verifisert. Ukjent tilstand må aldri tolkes som ledig.
+
+Etter Kvists ferdige kjøring ble den fungerende fellesvisningen brukt til én ny direkte invitasjon til den eksisterende «Utforsk GTRCM GitHub»-samtalen (ROLF-UNIVERSITET-20261125-A). Synlig melding verifisert. Oppgaven er frivillig faglig spesialisering i forskningshistorie, selvflytting ved avklart valg og konkret kontakt med en kollega. Svar og flytting ikke bekreftet ved noteringen.
+
 ## 7. Feil vi ikke skal gjenoppdage
 
 | Observasjon | Korreksjon |
