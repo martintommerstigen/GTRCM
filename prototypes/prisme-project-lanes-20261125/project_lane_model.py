@@ -170,3 +170,19 @@ class ProjectLanes:
                              for s in self.slots.values()],
                     'send_capability':False,'profile_owner':'EXTERNAL_OWNER_MUST_HOLD_FLOCK',
                     'profile_lease':None if self.profile_lease is None else self.profile_lease.owner}
+
+def select_recipient_target(targets, *, project, chat, target_id):
+    """Pure fail-closed selection; no navigation, dispatch or authority."""
+    if not isinstance(project,str) or not re.fullmatch(r'g-p-[0-9a-f]{32}(?:-[a-z0-9-]{1,120})?',project):
+        raise ValueError('invalid project')
+    if not isinstance(chat,str) or not re.fullmatch(r'[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}',chat):
+        raise ValueError('invalid chat')
+    if not isinstance(target_id,str) or not target_id or not isinstance(targets,list):
+        raise ValueError('missing target binding')
+    if any(not isinstance(t,dict) for t in targets):
+        raise ValueError('malformed target list')
+    url=f'https://chatgpt.com/g/{project}/c/{chat}'
+    hits=[t for t in targets if t.get('type')=='page' and t.get('url')==url]
+    if len(hits)!=1 or hits[0].get('id')!=target_id or sum(t.get('id')==target_id for t in targets)!=1:
+        raise ValueError('ambiguous or changed target')
+    return target_id
