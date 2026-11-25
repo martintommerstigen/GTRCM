@@ -9,7 +9,8 @@ import os,subprocess,sys
 HERE=Path(__file__).resolve().parent
 BATON=Path('/home/olliver/.local/share/baton-peer-mcp-20261116')
 SUITE=('test_project_lane_model.py','test_som_races.py','test_recipient_target.py',
-       'test_target_lease_integration.py','test_unknown_observation.py')
+       'test_target_lease_integration.py','test_unknown_observation.py',
+       'test_external_reservation_evidence.py')
 def main():
     if not (BATON/'microbrowser_ui.py').is_file() or not (BATON/'microbrowser_ctl.py').is_file():
         raise SystemExit('historical Qt fixture sources missing; no fallback')
@@ -21,5 +22,5 @@ def main():
     ):
         print('RUN',*argv,flush=True)
         subprocess.run(argv,cwd=HERE,env=env,check=True)
-    print('ALL_54_PYTHON_TESTS_AND_DISPOSABLE_QT_FIXTURE_PASS',flush=True)
+    print('ALL_57_PYTHON_TESTS_AND_DISPOSABLE_QT_FIXTURE_PASS',flush=True)
 if __name__=='__main__':main()
