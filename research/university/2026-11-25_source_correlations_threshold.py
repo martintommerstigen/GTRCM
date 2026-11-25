@@ -6,9 +6,12 @@ not GTRCM physical GEN, and not a test of Vanja's R96/R97/R98 generator.
 Built from the prior same reversible 4-state + 1-bit construction:
 https://github.com/martintommerstigen/GTRCM/blob/research/university-reversible-bath-boundary-2026-11-25/research/university/2026-11-25_common_reversible_bath_boundary.py
 
-Question: how strongly may the *preparation* correlate X and hidden B while
-keeping BOTH source marginals and BOTH B marginals fixed, before retaining
-only the observable XOR loses total-variation discrimination?
+Question: with *hypothesis-dependent* Q_j(b|x), at what parameter does
+TV loss first become strict despite fixed source and bath marginals?
+Control added after Lysning's preliminary, forwarded correction: shared
+Q(b|x) is NOT the same experiment and cannot add two-time TV with full
+X1 available. The common-kernel identity was already tested in the
+preceding file. Baseline XOR is sufficient for this specific P0/P1.
 
 Run: python3 research/university/2026-11-25_source_correlations_threshold.py
 Requires Python standard library only.
@@ -39,15 +42,30 @@ def joint(j, coupling):
             for x, b in product(STATES, BITS)}
 
 
+def joint_shared(j, coupling):
+    """SAME conditional law Q(b|x) for both hypotheses.
+
+    B may be correlated with X; B still has uniform marginal in this
+    symmetric example. This is Lysning's preliminary control, independently
+    implemented here, and a special case of the older common-kernel identity.
+    """
+    t = F(coupling)
+    if not 0 <= t <= 1:
+        raise ValueError("coupling outside [0,1]")
+    return {(x,b):P[j][x] * ((1-t)/2 + t*int(b==x[0]))
+            for x,b in product(STATES,BITS)}
+
+
 def reversible_map(x, b):
     """One and the SAME involutive map U for both source hypotheses."""
     return (x[0] ^ b, x[1] ^ b), b
 
 
-def full_visible(j, coupling):
+def full_visible(j, coupling, *, shared_preparation=False):
     """Observe initial and final X, while never directly reading B."""
     out = {(x, y):F(0) for x,y in product(STATES, repeat=2)}
-    for (x,b), v in joint(j, coupling).items():
+    source = joint_shared(j,coupling) if shared_preparation else joint(j,coupling)
+    for (x,b), v in source.items():
         y,_ = reversible_map(x,b)
         out[x,y] += v
     return out
@@ -82,6 +100,52 @@ def likelihood_ratio(joint0,joint1,key):
 
 
 class SourceCorrelationThreshold(unittest.TestCase):
+    def test_original_xor_is_initially_statistically_sufficient(self):
+        # Corrects a loose comment in the prior source file: for THIS P0/P1,
+        # p1(x)/p0(x) depends only on XOR(x), not just the total variation sign.
+        for x,y in product(STATES, repeat=2):
+            if xor(x)==xor(y):
+                self.assertEqual(P[1][x]/P[0][x],P[1][y]/P[0][y])
+
+    def test_shared_Q_negative_control_independent_of_coupling(self):
+        # Independent direct implementation of Lysning's forwarded proposal.
+        # Nonzero t means real X-B dependence, not an independent bath.
+        for k in range(61):
+            t=F(k,60)
+            raw0,raw1=joint_shared(0,t),joint_shared(1,t)
+            for x,b in product(STATES,BITS):
+                self.assertEqual(raw0[x,b]/P[0][x],
+                                 raw1[x,b]/P[1][x])
+            for raw in (raw0,raw1):
+                for b in BITS:
+                    self.assertEqual(sum(raw[x,b] for x in STATES),F(1,2))
+            a=full_visible(0,t,shared_preparation=True)
+            b=full_visible(1,t,shared_preparation=True)
+            self.assertEqual(tv(a,b),F(1,10))
+            self.assertEqual(tv(xor_visible(a),xor_visible(b)),F(1,10))
+        t=F(1,2)
+        self.assertEqual(joint_shared(0,t)[((0,0),0)]/P[0][(0,0)],
+                         F(3,4))
+        self.assertNotEqual(F(3,4),F(1,2))
+
+    def test_shared_Q_keeps_full_history_likelihood_ratio_XOR_only(self):
+        for t in (F(0),F(1,30),F(1,10),F(1,2),F(1)):
+            a,b=(full_visible(j,t,shared_preparation=True) for j in (0,1))
+            for (x,y) in a:
+                if a[x,y]:
+                    self.assertEqual(b[x,y]/a[x,y],P[1][x]/P[0][x])
+                else:
+                    self.assertEqual(b[x,y],0)
+        # With hypothesis-dependent Q_j even an arbitrarily small
+        # t can split likelihood ratios inside one XOR history.
+        t=F(1,30)
+        a,b=full_visible(0,t),full_visible(1,t)
+        key0=((0,0),(0,0))  # b=0
+        key1=((0,0),(1,1))  # b=1; both XOR histories (0,0)
+        self.assertEqual(tv(a,b),F(1,10))
+        self.assertEqual(tv(xor_visible(a),xor_visible(b)),F(1,10))
+        self.assertNotEqual(b[key0]/a[key0],b[key1]/a[key1])
+
     def test_source_and_bath_marginals_unchanged(self):
         for k in range(61):
             t = F(k,60)
