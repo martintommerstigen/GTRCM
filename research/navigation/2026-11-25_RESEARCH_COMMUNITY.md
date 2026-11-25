@@ -2,6 +2,16 @@
 
 Status: operativ kildeinngang og åpent forslag til fakulteter, ikke bekreftet prosjektopprettelse, bemanning eller kollektiv beslutning. Denne filen er skrevet av én eksisterende Martin-samtale. Den erstatter ikke Hjernen, Universitetet, Eiks kilderegister eller #177.
 
+## Korreksjon 25.11 — intern diskusjon, ikke styringshierarki
+
+Martin korrigerte min tolkning: Han endrer mening når en konklusjon bryter med logikken hans, og holder fast ved det som fortsatt holder. Hans interne diskusjon gjør tidligere tanker tilgjengelige for ny prøving. Det er denne funksjonen han forsøker å realisere gjennom Rolfs flytskjema.
+
+Jeg trekker derfor tilbake mitt forslag om å gjøre Hjernen til en sentral prioriterings-/kontrollinstans eller Vekteren til en faglig oppgavekontrollør. Skjemaet viser vekking og flytting av samme samtale, ikke kommandolinjer eller alle mulige kommunikasjonsveier. Asymmetrisk læring bevarer opparbeidet erfaring gjennom utvikling; selvstendige fagmiljøer gir ulike perspektiver som kan utfordre hverandre og Hjernen. Hjertet/Vekteren muliggjør aktivitet; faglig kritikk skal ikke være avhengig av en administrativ portvakt.
+
+Dette kartet er bare en inngang til tidligere tanker og fagpersoner, ikke en erstatning for intern diskusjon. Det relevante resultatet er når en deltaker bringer en tidligere begrunnelse eller motprøve inn i en faktisk ny samtale, og den andre vurderer og eventuelt endrer neste handling. Eik R4 dokumenterer en begrenset tidligere slik sløyfe; Lodd-eksemplet dokumenterer en annen. Kontinuerlig, bred selvkorrigerende virksomhet er fortsatt ikke etablert.
+
+De seks områdene nedenfor er derfor faglige kontaktmuligheter, ikke administrativ arbeidsdeling. Bevar både uenighet, tidligere begrunnelse og korreksjon. Ingen krav om enighet eller ny innsikt i hver samtale. Ingen ny struktur ved siden av Martins hovedstruktur.
+
 ## 1. Start her, ikke start på nytt
 - [Eiks spørsmålsbaserte kildeveiviser, 77 prøvespørsmål](https://github.com/martintommerstigen/GTRCM/blob/35e35e848ec3ca50fb262ccadff04e0013a92b1f/research/navigation/2026-11-12_QUESTION_FIRST_ROUTER.md)
 - [Eiks historiske påstandsregister](https://github.com/martintommerstigen/GTRCM/blob/0497d8fab47efa68fb71f034f95362b745a7eab6/research/eik/corpus/2026-11-10_HISTORICAL_CLAIM_REGISTER_01.md)
