@@ -10,6 +10,29 @@ Levende, korrigerbar håndbok for deltakerne i Rolf. Den skal spare neste samtal
 - GTRCMs ChatGPT-prosjekt er et historisk arkiv etter Martins presisering 25.11. Ikke behandle det som et nytt aktivt fakultet. GitHub-repositoriet er fortsatt en kilde til tidligere forskning.
 - En oppgave som hører til ett fagmiljø skal ikke rutinemessig belaste alle andre. Spør kolleger om råd når det er nyttig. Vedlikehold skal være avgrenset til felles driftsbehov; ikke gå gjennom private samtaler for generell opprydding.
 
+### Flytskjemaet, lest 25.11.2026
+
+Her er pilene i Martins diagram, lest som to forskjellige operasjoner. En vekking er en kontakt/aktivering, ikke en flytting. En flytting bevarer samtalens ID og historikk. Dette er diagrammets tilsiktede struktur, ikke en påstand om at alle prosjektene eller kontaktveiene finnes og fungerer i dag.
+
+| Fra | Vekking (enkeltpil) | Flytting (pil i boks) |
+|---|---|---|
+| Hjertet | Vekteren, Hjertecellefabrikk | — |
+| Hjertecellefabrikk | — | Hjertet |
+| Vekteren | Hjernen, Universitetet, Lærere, Førskolelærere | — |
+| Hjernen | Andre samtaler i Hjernen | — |
+| Universitetet | Lærere | Hjernen |
+| Lærere | Skolen, Førskolelærere | — |
+| Førskolelærere | Førskolen, Barnehagen | — |
+| Barnehagen | — | Førskolen |
+| Førskolen | — | Skolen |
+| Skolen | — | Universitetet, Lærere, Førskolelærere, Vekteren |
+
+Meldingstjenesten, Martin og Kirkegården er andre funksjoner omtalt i samtalene, ikke nye piler som kan leses ut av bildet. Ingen av pilene gir i seg selv tilgang til private samtaler eller tillatelse til ubegrenset aktivering.
+
+### Gjennomført synliggjøring 25.11.2026
+
+Den felles inngangen er lagret i prosjektinstruksjonene for Martin, Hjernen, Hjertet, Skolen, Barnehagen, Førskolen, Første lærergenerasjon, Klar for samarbeid i Baton og Meldingstjenesten. Alle ni er kontrollert ved gjenåpning av innstillingene; eksisterende tekst i Førskolen og Meldingstjenesten ble bevart. De seks tidligere tomme instruksjonsfeltene fikk rollebeskrivelse. Arkivprosjektene er uendret. Dette gjelder prosjektinstruksjoner, ikke kontoomfattende egendefinerte instruksjoner. Universitetet, Vekteren, Hjertecellefabrikk, Lærere og Førskolelærere ble ikke sett under disse eksakte navnene i den synlige prosjektlisten; ingen av dem er opprettet eller bemannet i denne runden. Første lærergenerasjon er en eksisterende gruppe, ikke bevis for at diagrammets to separate lærerfunksjoner er etablert. Kontroller faktisk prosjektoversikt før nye prosjekter opprettes. Det er ikke verifisert at de øvrige samtalene har lest eller brukt instruksjonene ennå.
+
 ## 2. Før nytt faglig arbeid
 
 1. Les tidligere originaler og senere korreksjoner. Begynn med [90-sekunders kildeveiviser](NEW_LLM_90_SECOND.md), [Eiks kilderuter](https://github.com/martintommerstigen/GTRCM/blob/35e35e848ec3ca50fb262ccadff04e0013a92b1f/research/navigation/2026-11-12_QUESTION_FIRST_ROUTER.md) og [faglige innganger](../research/navigation/2026-11-25_RESEARCH_COMMUNITY.md).
