@@ -39,6 +39,10 @@ patch("    class MicroWindow(QMainWindow):", """    known=load_registry(registry
         raise SystemExit('duplicate project slot or free slot in fixture manifest')
     if sum('free' in lid for lid in ids)!=2:
         raise SystemExit('requires exactly two free fixture lanes')
+    def fixture_targets():
+        # Synthetic target ids for disposable pages only, NOT real CDP evidence.
+        return [{'type':'page','id':'fixture-target-'+key,'url':item['url']}
+                for key,item in known.items() if key in windows]
     class MicroWindow(QMainWindow):""")
 patch('            self.lane=lane\n            self.status',"""            self.lane=lane
             self.resource_slot=ids[lane['id']]
@@ -60,16 +64,18 @@ patch("""            if test:
                 if respond: respond({'ok':True,'state':'parked_fixture'})
                 return""","""            if test:
                 try:
-                    t=lanes.begin_observation(self.resource_slot)
-                    # Synthetic Qt page in disposable profile; no ChatGPT claims.
+                    target_id='fixture-target-'+self.lane['id']
+                    t=lanes.begin_target_observation(self.resource_slot,fixture_targets(),target_id=target_id)
+                    # Synthetic, disposable Qt fixture only.
                     # Commit synchronously within the same callback/event-loop turn.
                     def inspected(_):
                         try:
-                            lanes.inspect(self.resource_slot,self.lane['url'],self.lane['scope'],
-                                self.lane['chat_id'],composer_count=1,composer_empty=True,
-                                model_busy=False,reserved=False,source_title_ok=True,ticket=t)
-                            lease=lanes.reserve_park(self.resource_slot,owner='qt-manager',ticket=t)
-                            lanes.commit_park(self.resource_slot,lease,observed_ticket=t)
+                            lanes.inspect_target(t,fixture_targets(),target_id=target_id,
+                                composer_count=1,composer_empty=True,
+                                model_busy=False,reserved=False,source_title_ok=True)
+                            lease=lanes.reserve_target_park(t,fixture_targets(),target_id=target_id,
+                                                            owner='qt-manager')
+                            lanes.commit_target_park(t,lease,fixture_targets(),target_id=target_id)
                             self.status='parked'
                             windows.pop(self.lane['id'],None)
                             old_page=self.view.page()
