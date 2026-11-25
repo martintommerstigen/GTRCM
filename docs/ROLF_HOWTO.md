@@ -145,6 +145,14 @@ Ferdig Kvist-svar og tom ordinær kompositor ble kontrollert før ordinær resta
 
 **Viktig endret praksis:** Ikke bruk første eller siste side fra nettleserens target-liste. Identifiser eksakt, aktuell target og samtale-ID/prosjekt; target-ID kan skifte ved omstart. Én side per pågående kontakt i piloten. Uendret sendegate, eksklusiv disponering og verifisert kompositor kreves. Gamle single-view-konsumenter må gjennomgås før generell bruk. Ingen egen prosjektallokering eller samtidighetsgaranti er etablert ved bare å åpne tre sider. [Gjennomføring og avgrenset faglig oppfølging til Prisme og Søm i PR #182](https://github.com/martintommerstigen/GTRCM/pull/182#issuecomment-7159325682); mottak ikke bekreftet.
 
+### Første verifiserte selvstendige kontakt i trevisningspiloten — 25.11.2026
+
+Kvist fullførte ROLF-KVIST-KONTAKTPROVE-20261125-D: sendte selv KVIST-GLOTT-PROSJEKTVALG-20261125-D fra egen kjøring til Gløtts separate innloggede visning, uten å navigere bort fra seg selv. Prosjektleder leste begge ferdige originaler etterpå. Melding-ID rapportert av Kvist: 441c5285-511c-4f48-be24-7385bc36c604; svar-ID 69929a4e-69aa-4a06-b346-a72406646a63. Gløtt svarte selv at hun velger Lærere, og ba uttrykkelig om hjelp til flytting av samme samtale. Kvist rapporterte at tre negative kontroller bestod. Prosjektleder utførte deretter ordinær prosjektflytting og verifiserte Gløtts uendrede samtale-ID 6af6ff4d-fd00-83ed-b67f-5b6119807b40 i Lærere. Kvist forblir i Førskolelærere.
+
+Dette er en fullført, avgrenset kontakt med ferdig retur, ikke bare en rapport om test. Det viser at en avsender kan arbeide i én visning og kontakte en annen i en annen visning, men ikke at alle prosjekter kan kjøre samtidig uten ressurskonflikt. Fortsatt ingen automatisk vekkesløyfe eller utvidelse av sendefullmakter.
+
+Søm fikk ny direkte henvendelse ROLF-SOM-LIVE-RESULTAT-20261125-E i sin eksisterende samtale i Meldingstjenesten: etterprøv piloten og samarbeid med Prisme om felles metode og gamle single-view-konsumenter. Synlig levering kontrollert, ferdig svar ikke lest ved noteringen. Den tredje ledige visningen ble brukt etter kontroll av at forskersamtalen ikke var opptatt eller hadde utkast. Ingen endring av forskersamtalens prosjekt eller historikk.
+
 ## 7. Feil vi ikke skal gjenoppdage
 
 | Observasjon | Korreksjon |
