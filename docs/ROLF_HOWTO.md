@@ -131,6 +131,12 @@ Kvist mottok direkte ROLF-KVIST-KONTAKT-RETTING-20261125 i eksisterende Førskol
 
 Universitetet: «Utforsk GTRCM GitHub» endret sitt foreløpige valg, valgte forskningshistorie og kildekritikk og ba uttrykkelig prosjektleder om flytting fordi egen tilgang manglet. Samme ID ble verifisert i Universitetet etter ordinær prosjektflytting. Første forskersamtale er dermed plassert, ikke bevis for et bemannet fakultet eller vedvarende drift.
 
+### Kvists reelle flaskehals: én visning for både avsender og mottaker
+
+[Kvists egen kontroll](https://github.com/martintommerstigen/GTRCM/issues/177#issuecomment-7159144348) bekrefter at den samme innloggede visningen som prosjektleder brukte, var opptatt med Kvists eget svar. Ikke forklar dette med påstått ulik verktøytilgang. En visning må ikke navigeres bort fra en aktiv samtale for å sende til en annen. Samme verktøytilgang betyr ikke at alle har en ledig nettleserressurs.
+
+Den faktiske Baton-launcheren oppretter én QWebEngineView. Prosjektleder laget en isolert kandidat til en begrenset manuell utvidelse av denne launcheren (to ekstra native kontaktvisninger, én profileier, ingen automatisk sending eller ekstra modellbro). 10 URL-tester og én reell Qt-prøve bestod: tre lokale sider i samme disponible profil, to uavhengige ekstra visninger, gjenbruk av slot og avvist tredje ekstraslot. Kilde og integrasjonsoppgave til Prisme og Søm: [PR #182](https://github.com/martintommerstigen/GTRCM/pull/182#issuecomment-7159199837). Staging ligger i `/tmp/baton-native-extra-views.qERdlp` på Greg. Ikke deployet; ingen autentisert parallell dialog, ny verktøytilgang eller automatisk aktivering bevist. Ikke gjenbruk midlertidige testfiler som produksjonskode uten kontroll.
+
 ## 7. Feil vi ikke skal gjenoppdage
 
 | Observasjon | Korreksjon |
