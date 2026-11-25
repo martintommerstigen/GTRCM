@@ -50,7 +50,7 @@ Eksempel 25.11: Samarbeidet med DeepSeek og Gemini gjentok Riss/Søm/Vevs gamle 
 
 ## 3. Rutine: kontakt og avløsning
 
-**Arbeidsdeling ved flytting (Martins presisering 25.11):** En moden samtale med faktisk autorisert tilgang skal forsøke å flytte sin egen samtale til avklart prosjekt og verifisere samme samtale-ID og destinasjon. Prosjektleder delegerer og følger opp; utfører bare flytting på vegne av andre når de ikke har mulighet selv. Ikke flytt under pågående kjøring eller konkurrerende skriveoperasjon. Ved teknisk sperre behold status uavklart, ikke omgå den. Kvist har uttrykkelig valgt Førskolelærere; selvflytting er ennå ikke verifisert.
+**Arbeidsdeling ved flytting (Martins presisering 25.11):** En moden samtale med faktisk autorisert tilgang skal forsøke å flytte sin egen samtale til avklart prosjekt og verifisere samme samtale-ID og destinasjon. Prosjektleder delegerer og følger opp; utfører bare flytting på vegne av andre når de ikke har mulighet selv. Ikke flytt under pågående kjøring eller konkurrerende skriveoperasjon. Ved teknisk sperre behold status uavklart, ikke omgå den. Kvist valgte Førskolelærere og har senere selv gjennomført flyttingen; samme ID og destinasjon er verifisert.
 
 
 Bruk den eksisterende [kontaktførst-guiden](https://github.com/martintommerstigen/GTRCM/blob/docs/rolf-contact-first-2026-11-23/docs/ROLF_FIRST_CONTACT.md) og [Baton HOWTO](https://github.com/martintommerstigen/Baton/pull/86). Kontroller faktisk tilgang og gjeldende mandat i din egen kjøring.
@@ -88,6 +88,18 @@ Faktisk 25.11: elleve samtaler gjennomgått, High observert for hver etter kontr
 - Prisme skrev et lokalt vedlikeholdskort, rapporterte 29/29 tester og 43 historiske uavklarte jobber. En ny samtale i Meldingstjenesten valgte selv navnet Søm, undersøkte GitHub/kode, kjørte isolerte prøver og skrev en rutinefil. Den kunne ikke lese Prismes lokale kort på Greg. Den har ikke etablert kontakt med Prisme eller verifisert den aktive transporten. Disse hullene er neste faglige problem, ikke bevis for drift.
 - For neste runde: les forrige overlevering hvis tilgjengelig, kontroller dagens status, velg én relevant prøve, dokumenter resultat og avvik, gjør resultatet tilgjengelig for neste vedlikeholder. La andre fagmiljøer arbeide uforstyrret.
 - Kontroller aktuelle apper og plugins ut fra oppgaven og faktisk tilgang. Bruk gratis tilgjengelige verktøy først. Ingen utgift, abonnement, økonomisk avtale eller offentlig publisering på brukerens vegne uten uttrykkelig godkjenning.
+
+### Prosjektvise mikronettlesere — 25.11.2026
+
+Martin foreslo én mikronettleser per prosjekt og et par åpne. Dette er en ressurs-/visningsstruktur, ikke tildeling av skrivetilgang. Behold barnas prosjektregler (ingen Baton i Barnehagen/Førskolen), private grenser og en enkelt eier av innlogget profil. En fri visning må ikke kunne skrive før målet, prosjektet, samtalen, synlig skrivefelt og eventuell reservasjon er avklart. Arkiver trenger ikke være kontinuerlig lastet. Bruk parkering og mål faktisk ressursbruk før alle virkelige visninger lastes.
+
+Kilde på Greg: `~/.local/share/baton-peer-mcp-20261116/MICROBROWSER_20261118.md`, `microbrowser_ui.py`, `microbrowser_ctl.py`, `test_microbrowser.py`. Fire faste samtalevisninger ble tidligere prøvd med reell retur. Managerens status gir nå ConnectionRefusedError; eksisterende 9444-visning er én side. Ikke start en ny eier av samme profil eller gjenoppta gammel kø.
+
+Utført 25.11: opprinnelig firevindusprøve reprodusert i isolert kopi på Greg, alle tester bestod. Utvidet samme fixture til 16 fiktive, lokale datasider (14 prosjektplasser + 2 reserveplasser): 16 unike targets, én sidemutasjon påvirket ingen andre, feil identitet avvist 16/16, ugyldige registre avvist 3/3, ingen ChatGPT/nettverkslast; alle tester bestod. Testkopi `/tmp/rolf-microbrowser-16.BCKkc5` er midlertidig, ikke installert produksjonskode. Det er ikke testet prosjektvis navigasjon, dynamisk bytte i reserveplasser, levende innlogging, ekte samtidige svar, peak-minne eller uavhengige feilmodi. Aktiv profil og produksjonskode var uendret.
+
+Arbeidsdeling: Prisme fikk en ny avgrenset teknisk invitasjon (ROLF-MIKROBROWSER-20261125-A) med oppdrag om å utvikle prosjektlane-prototype og samarbeide med Søm i Meldingstjenesten. Synlig melding verifisert; ferdig svar og kollegial overlevering ikke bekreftet ved denne noteringen. Ikke påstå at løsningen er i drift.
+
+Kvist har nå selv flyttet sin eksisterende samtale til Førskolelærere. Samme samtale-ID og destinasjon ble kontrollert i nettleseren, og ferdig svar lest. Den ene felles visningen var opptatt mens Kvist arbeidet, slik at annen kontakt måtte vente. Dette er et konkret eksempel på hvorfor prosjektvise visninger kan være nyttige.
 
 ## 7. Feil vi ikke skal gjenoppdage
 
