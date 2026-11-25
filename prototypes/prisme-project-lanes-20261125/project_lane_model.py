@@ -47,6 +47,7 @@ class Slot:
     identity_verified:bool=False
     verified_generation:int=-1
     authorisation:str='NONE'
+    target_id:str|None=None
 
 class ProfileOwner:
     """Advisory cross-process exclusive profile ownership (fixture only)."""
@@ -87,8 +88,56 @@ class ProjectLanes:
             if s.kind=='free':s.project=project
             s.chat=chat;s.url=url;s.state='loading';s.generation+=1
             s.sequence=0;s.applied_sequence=0;s.identity_verified=False;s.verified_generation=-1
-            s.composer_empty=False;s.model_busy=True;s.reserved=False;s.authorisation='NONE'
+            s.composer_empty=False;s.model_busy=True;s.reserved=False;s.authorisation='NONE';s.target_id=None
             return s.generation
+    def _assert_selected_target(self,s,targets,target_id):
+        """Invalidate any old park lease if source-bound selection no longer matches."""
+        try:
+            if s.target_id is not None and target_id!=s.target_id:
+                raise ValueError('target_changed')
+            return select_recipient_target(targets,project=s.project,chat=s.chat,target_id=target_id)
+        except ValueError:
+            self._invalidate_lease()
+            s.identity_verified=False
+            s.state='blocked'
+            raise
+    def begin_target_observation(self,slot,targets,*,target_id):
+        """Bind exact external target at DISPATCH, then issue monotonic ticket.
+
+        Requires caller's source-bound list; does NOT confer send authority.
+        """
+        with self.lock:
+            s=self.slots[slot]
+            if s.state=='parked':raise ValueError('parked slot')
+            self._assert_selected_target(s,targets,target_id)
+            t=self.begin_observation(slot)
+            s.target_id=target_id
+            return t
+    def inspect_target(self,ticket,targets,*,target_id,composer_count,
+                       composer_empty,model_busy,reserved,source_title_ok):
+        """Fail closed at readback; revalidation is mandatory before park."""
+        with self.lock:
+            s=self.slots[ticket.slot]
+            if ticket.profile!=self.profile or ticket.generation!=s.generation or ticket.sequence!=s.sequence or s.target_id!=target_id:
+                raise ValueError('target_observation_stale')
+            self._assert_selected_target(s,targets,target_id)
+            return self.inspect(ticket.slot,s.url,s.project,s.chat,composer_count=composer_count,
+                 composer_empty=composer_empty,model_busy=model_busy,reserved=reserved,
+                 source_title_ok=source_title_ok,ticket=ticket)
+    def reserve_target_park(self,ticket,targets,*,target_id,owner,external_reservation=False):
+        with self.lock:
+            s=self.slots[ticket.slot]
+            self._assert_selected_target(s,targets,target_id)
+            return self.reserve_park(ticket.slot,owner=owner,ticket=ticket,external_reservation=external_reservation)
+    def commit_target_park(self,ticket,lease,targets,*,target_id,external_reservation=False):
+        """Target recheck and local CAS in same lock acquisition, no yielding.
+
+        This cannot prove a browser's remote DOM is stable after the check.
+        """
+        with self.lock:
+            s=self.slots[ticket.slot]
+            self._assert_selected_target(s,targets,target_id)
+            return self.commit_park(ticket.slot,lease,external_reservation=external_reservation,observed_ticket=ticket)
     def begin_observation(self,slot):
         """A new probe starts NOW, not when its asynchronous callback arrives."""
         with self.lock:
@@ -155,6 +204,7 @@ class ProjectLanes:
             s.state='parked';s.chat=None;s.url=None;s.identity_verified=False
             s.verified_generation=-1;s.composer_empty=False;s.model_busy=True
             if s.kind=='free':s.project=None
+            s.target_id=None
             s.authorisation='NONE'
             self._invalidate_lease()
             return 'parked'
