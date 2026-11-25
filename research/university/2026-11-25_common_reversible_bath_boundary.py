@@ -63,10 +63,18 @@ class CommonReversibleBoundary(unittest.TestCase):
         self.assertEqual(sum(P0.values()),1)
         self.assertEqual(sum(P1.values()),1)
         self.assertEqual(tv(P0,P1),F(1,10))
-        # XOR is one-shot TV-optimal but not sufficient in stronger metrics.
+        # For THESE symmetric P0/P1, XOR is also likelihood-sufficient at X1:
+        # ratios P1/P0 are constant within parity groups. Any extra
+        # distinguishability below comes from the hypothesis-dependent
+        # latent B preparation, not missing initial source information.
         W0={v:sum(P0[x] for x in X if w(x)==v) for v in B}
         W1={v:sum(P1[x] for x in X if w(x)==v) for v in B}
         self.assertEqual(tv(W0,W1),F(1,10))
+
+    def test_initial_xor_likelihood_sufficiency(self):
+        for x,y in product(X,repeat=2):
+            if w(x)==w(y):
+                self.assertEqual(P1[x]/P0[x],P1[y]/P0[y])
 
     def test_U_is_involution_and_bath_conserved(self):
         for x,b in product(X,B):
