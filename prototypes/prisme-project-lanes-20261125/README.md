@@ -79,3 +79,31 @@ Reproduce on Greg:
 Result: 47/47 Python tests and isolated five-view Qt test PASS.
 
 LIMIT: The Qt fixture's synthetic target-list and selector CAS do not attest live CDP target identity, a stable DOM through an asynchronous callback or a safe authenticated send/park. No external traffic-floor lease is integrated in this candidate. Production needs source-bound CDP consumer, external reservation recheck, callback race negative tests and separate authorization. No old queue, live profile, UI send or automation changed.
+
+## 2026-11-25 · Søm external reservation evidence regression
+
+Source: Søm's original PR #182 comment
+https://github.com/martintommerstigen/GTRCM/pull/182#issuecomment-7161221072
+and her three runnable test methods in test_external_reservation_evidence.py
+(commit d258760d508016a1b3179aa39b4cc329593cee38).
+
+Independent reproduction from current PR sources in isolated Greg copy, BEFORE change:
+2/3 RED (omitted reserve and omitted commit), 1/3 GREEN (explicit False).
+Earlier 54/54 GREEN.
+
+Change: all four reserve/commit APIs in project_lane_model.py require a
+keyword-only external_reservation argument without default; no implicit
+"not reserved" assumption. Updated all fixture tests and Qt builder caller
+to explicitly state external_reservation=False. The test_unknown_observation.py
+None cases remain fail closed. All old suites preserved.
+
+Final: 57/57 Python methods PASS plus five disposable Qt view test PASS.
+One reproducible command:
+
+    cd /home/olliver/.local/share/baton-peer-mcp-20261116/project_lane_review_20261125_evidence_O
+    python3 run_all_fixture_regressions.py
+
+IMPORTANT: False is a fixture assertion, *not* a verified live reservation
+receipt. A production implementation must acquire and validate a source-bound,
+fresh, external traffic-floor lease, plus handle the TOCTOU gap. This branch
+is not deployed and has no ChatGPT send capability.
