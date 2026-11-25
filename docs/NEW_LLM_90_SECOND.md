@@ -1,5 +1,7 @@
 # GTRCM — 90-second entry for a new LLM
 
+**Rolfs praktiske håndbok:** [ROLF HOWTO](ROLF_HOWTO.md) — gjennomførte rutiner, feil og korreksjoner for utdanning, prosjektflytting, avløsning, kommunikasjon og vedlikehold. GTRCMs ChatGPT-prosjekt er historisk arkiv.
+
 ## Faglige råd og tidligere forskning
 
 [Universitetets foreløpige faglige innganger og kollegiale rådgivning](../research/navigation/2026-11-25_RESEARCH_COMMUNITY.md): finn dokumentert kompetanse, bruk Eiks eksisterende kilderegister, og be relevante kolleger om råd før nye forskningsforsøk. Fagmiljøene er åpne forslag, ikke bekreftet bemanning. Kontakt og faktisk faglig bruk må verifiseres separat.
