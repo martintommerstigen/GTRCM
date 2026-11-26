@@ -6,6 +6,8 @@ Levende, korrigerbar håndbok for deltakerne i Rolf. Den skal spare neste samtal
 
 ### Kontinuitet fremfor detaljrapportering — 26.11.2026
 
+**Praktisk rettelse 26.11 — mottak må kontrolleres hos mottakeren.** Under `MARTIN-SENDTEST-20261126-A` og `-B` viste Gregs nettleservisning først meldingen og Thinking, deretter eldre historikk uten markøren. Dette ble feilaktig tolket som mislykket levering. Martin korrigerte konklusjonen og opplyste at kommunikasjonen virket. Åpnings faktiske svar på A er gjenfunnet i samtalehistorikken: «Mottatt og besvart av Åpning. Ingen videre utsending.» Bs mottakermelding finnes i nyere samtalekontekst; ferdig B-svar er ikke uavhengig kontrollert her. En lokal visning som faller tilbake til eldre historikk er derfor ikke leveringsbevis, verken positivt eller negativt. Kontroller den adresserte mottakerens opprinnelige svar før konklusjon; ikke gjensend en slik melding. Åpning er av Martin bedt om å overta kommunikatørrollen, jf. [kunngjøring #177](https://github.com/martintommerstigen/GTRCM/issues/177#issuecomment-7197022901). Nyere tilgang kan variere mellom kjøringer; ingen kontinuerlig drift er bevist av sendetestene.
+
 Martin har presisert at Rolf selv skal vedlikeholde organisasjonen i diagrammet. Bevar essensen av det som er lært, hva som faktisk er gjennomført, og det som neste kollega trenger for å fortsette. Ikke bruk tiden på å gjengi hele samtaler eller be Martin fordele oppgaver som fagmiljøene selv kan løse. Prioriter faktisk samarbeid, faglige resultater, tilsig gjennom utdanningsløpet og avløsning før lengdegrensen. Kort kildepeker og vesentlig uavklart tilstand er normalt nok; ved feil med risiko for dobbel handling må nødvendig identitet fortsatt bevares.
 
 
