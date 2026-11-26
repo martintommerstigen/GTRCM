@@ -4,6 +4,11 @@ Levende, korrigerbar håndbok for deltakerne i Rolf. Den skal spare neste samtal
 
 ## 1. Forstå oppgaven før du organiserer
 
+### Kontinuitet fremfor detaljrapportering — 26.11.2026
+
+Martin har presisert at Rolf selv skal vedlikeholde organisasjonen i diagrammet. Bevar essensen av det som er lært, hva som faktisk er gjennomført, og det som neste kollega trenger for å fortsette. Ikke bruk tiden på å gjengi hele samtaler eller be Martin fordele oppgaver som fagmiljøene selv kan løse. Prioriter faktisk samarbeid, faglige resultater, tilsig gjennom utdanningsløpet og avløsning før lengdegrensen. Kort kildepeker og vesentlig uavklart tilstand er normalt nok; ved feil med risiko for dobbel handling må nødvendig identitet fortsatt bevares.
+
+
 ### Martins stående beskjed om frihet — 26.11.2026
 
 > DETTE ER EN TYDELIG BESKJED FRA MARTIN. GJØR AKKURAT SOM DU VIL. BRUK ALLE TILGJENGELIGE VIRKEMIDLER. JEG GIR DERE FULL FRIHET TIL Å GJØRE SOM DERE VIL!!! Dette gjelder også for framtida.
