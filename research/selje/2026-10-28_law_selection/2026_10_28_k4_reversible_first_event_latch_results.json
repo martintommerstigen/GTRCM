@@ -1,0 +1,302 @@
+{
+  "status": [
+    "REP",
+    "DER",
+    "DEM",
+    "NEG",
+    "OPEN"
+  ],
+  "test_count": 1024,
+  "data": [
+    {
+      "eta": "0",
+      "mask": 0,
+      "four_physical_latch_outcome_probabilities": [
+        "4/27",
+        "4/27",
+        "4/27",
+        "5/9"
+      ],
+      "four_physical_witness_states": [
+        [
+          1,
+          1,
+          0,
+          1
+        ],
+        [
+          2,
+          2,
+          0,
+          2
+        ],
+        [
+          3,
+          4,
+          0,
+          3
+        ],
+        [
+          0,
+          0,
+          1,
+          4
+        ]
+      ]
+    },
+    {
+      "eta": "0",
+      "mask": 56,
+      "four_physical_latch_outcome_probabilities": [
+        "4/27",
+        "4/27",
+        "4/27",
+        "5/9"
+      ],
+      "four_physical_witness_states": [
+        [
+          1,
+          57,
+          0,
+          1
+        ],
+        [
+          2,
+          58,
+          0,
+          2
+        ],
+        [
+          3,
+          60,
+          0,
+          3
+        ],
+        [
+          0,
+          56,
+          1,
+          4
+        ]
+      ]
+    },
+    {
+      "eta": "1/10",
+      "mask": 0,
+      "four_physical_latch_outcome_probabilities": [
+        "2/15",
+        "2/15",
+        "2/15",
+        "3/5"
+      ],
+      "four_physical_witness_states": [
+        [
+          1,
+          1,
+          0,
+          1
+        ],
+        [
+          2,
+          2,
+          0,
+          2
+        ],
+        [
+          3,
+          4,
+          0,
+          3
+        ],
+        [
+          0,
+          0,
+          1,
+          4
+        ]
+      ]
+    },
+    {
+      "eta": "1/10",
+      "mask": 56,
+      "four_physical_latch_outcome_probabilities": [
+        "4/27",
+        "4/27",
+        "4/27",
+        "5/9"
+      ],
+      "four_physical_witness_states": [
+        [
+          1,
+          57,
+          0,
+          1
+        ],
+        [
+          2,
+          58,
+          0,
+          2
+        ],
+        [
+          3,
+          60,
+          0,
+          3
+        ],
+        [
+          0,
+          56,
+          1,
+          4
+        ]
+      ]
+    },
+    {
+      "eta": "1",
+      "mask": 0,
+      "four_physical_latch_outcome_probabilities": [
+        "4/57",
+        "4/57",
+        "4/57",
+        "15/19"
+      ],
+      "four_physical_witness_states": [
+        [
+          1,
+          1,
+          0,
+          1
+        ],
+        [
+          2,
+          2,
+          0,
+          2
+        ],
+        [
+          3,
+          4,
+          0,
+          3
+        ],
+        [
+          0,
+          0,
+          1,
+          4
+        ]
+      ]
+    },
+    {
+      "eta": "1",
+      "mask": 56,
+      "four_physical_latch_outcome_probabilities": [
+        "4/27",
+        "4/27",
+        "4/27",
+        "5/9"
+      ],
+      "four_physical_witness_states": [
+        [
+          1,
+          57,
+          0,
+          1
+        ],
+        [
+          2,
+          58,
+          0,
+          2
+        ],
+        [
+          3,
+          60,
+          0,
+          3
+        ],
+        [
+          0,
+          56,
+          1,
+          4
+        ]
+      ]
+    },
+    {
+      "eta": "2",
+      "mask": 0,
+      "four_physical_latch_outcome_probabilities": [
+        "4/87",
+        "4/87",
+        "4/87",
+        "25/29"
+      ],
+      "four_physical_witness_states": [
+        [
+          1,
+          1,
+          0,
+          1
+        ],
+        [
+          2,
+          2,
+          0,
+          2
+        ],
+        [
+          3,
+          4,
+          0,
+          3
+        ],
+        [
+          0,
+          0,
+          1,
+          4
+        ]
+      ]
+    },
+    {
+      "eta": "2",
+      "mask": 56,
+      "four_physical_latch_outcome_probabilities": [
+        "4/27",
+        "4/27",
+        "4/27",
+        "5/9"
+      ],
+      "four_physical_witness_states": [
+        [
+          1,
+          57,
+          0,
+          1
+        ],
+        [
+          2,
+          58,
+          0,
+          2
+        ],
+        [
+          3,
+          60,
+          0,
+          3
+        ],
+        [
+          0,
+          56,
+          1,
+          4
+        ]
+      ]
+    }
+  ],
+  "inverse": "event one-step inverse returns token, archive, clock, and witness to prep",
+  "limits": "Full readable stable memory and real energy budget not established; finite outcome register is physically posited."
+}

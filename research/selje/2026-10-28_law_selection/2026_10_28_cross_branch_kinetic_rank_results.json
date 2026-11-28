@@ -1,0 +1,212 @@
+{
+  "status": [
+    "REP",
+    "DER",
+    "DEM",
+    "NEG",
+    "OPEN"
+  ],
+  "theorem": "For finite connected undirected physical event graph with symmetric edge-conductances c_e>0 and specified vertex escape fluxes s=B_unsigned*c, solution interior is affine dimension |E|-rank(B). Rank B is |V|-1 for bipartite connected graphs; |V| otherwise. In particular even cycles have one free alternating-conductance parameter.",
+  "physical_meter_graph": {
+    "full": {
+      "name": "C4 x K2 full",
+      "vertices": 8,
+      "edges": 12,
+      "rank": 7,
+      "kinetic_nullity": 5
+    },
+    "horizontal_rings": 2,
+    "free_horizontal_with_vertical_rates_fixed": 2,
+    "free_horiz_after_m1_layer_fixed": 1,
+    "all_8_full_states_and_static_escape_can_be_same": true
+  },
+  "graphs": [
+    {
+      "name": "C3",
+      "vertices": 3,
+      "edges": 3,
+      "rank": 3,
+      "kinetic_nullity": 0
+    },
+    {
+      "name": "C4",
+      "vertices": 4,
+      "edges": 4,
+      "rank": 3,
+      "kinetic_nullity": 1
+    },
+    {
+      "name": "C5",
+      "vertices": 5,
+      "edges": 5,
+      "rank": 5,
+      "kinetic_nullity": 0
+    },
+    {
+      "name": "C6",
+      "vertices": 6,
+      "edges": 6,
+      "rank": 5,
+      "kinetic_nullity": 1
+    },
+    {
+      "name": "C7",
+      "vertices": 7,
+      "edges": 7,
+      "rank": 7,
+      "kinetic_nullity": 0
+    },
+    {
+      "name": "C8",
+      "vertices": 8,
+      "edges": 8,
+      "rank": 7,
+      "kinetic_nullity": 1
+    },
+    {
+      "name": "C9",
+      "vertices": 9,
+      "edges": 9,
+      "rank": 9,
+      "kinetic_nullity": 0
+    },
+    {
+      "name": "C10",
+      "vertices": 10,
+      "edges": 10,
+      "rank": 9,
+      "kinetic_nullity": 1
+    },
+    {
+      "name": "C11",
+      "vertices": 11,
+      "edges": 11,
+      "rank": 11,
+      "kinetic_nullity": 0
+    },
+    {
+      "name": "C12",
+      "vertices": 12,
+      "edges": 12,
+      "rank": 11,
+      "kinetic_nullity": 1
+    },
+    {
+      "name": "path2",
+      "vertices": 2,
+      "edges": 1,
+      "rank": 1,
+      "kinetic_nullity": 0
+    },
+    {
+      "name": "path3",
+      "vertices": 3,
+      "edges": 2,
+      "rank": 2,
+      "kinetic_nullity": 0
+    },
+    {
+      "name": "path4",
+      "vertices": 4,
+      "edges": 3,
+      "rank": 3,
+      "kinetic_nullity": 0
+    },
+    {
+      "name": "path5",
+      "vertices": 5,
+      "edges": 4,
+      "rank": 4,
+      "kinetic_nullity": 0
+    },
+    {
+      "name": "path6",
+      "vertices": 6,
+      "edges": 5,
+      "rank": 5,
+      "kinetic_nullity": 0
+    },
+    {
+      "name": "path7",
+      "vertices": 7,
+      "edges": 6,
+      "rank": 6,
+      "kinetic_nullity": 0
+    },
+    {
+      "name": "path8",
+      "vertices": 8,
+      "edges": 7,
+      "rank": 7,
+      "kinetic_nullity": 0
+    },
+    {
+      "name": "path9",
+      "vertices": 9,
+      "edges": 8,
+      "rank": 8,
+      "kinetic_nullity": 0
+    },
+    {
+      "name": "path10",
+      "vertices": 10,
+      "edges": 9,
+      "rank": 9,
+      "kinetic_nullity": 0
+    },
+    {
+      "name": "path11",
+      "vertices": 11,
+      "edges": 10,
+      "rank": 10,
+      "kinetic_nullity": 0
+    },
+    {
+      "name": "C4 x K2 full",
+      "vertices": 8,
+      "edges": 12,
+      "rank": 7,
+      "kinetic_nullity": 5
+    }
+  ],
+  "representation_prior": {
+    "two_physical_channels": [
+      "1/2",
+      "1/2"
+    ],
+    "naive_unphysical_three_labels": [
+      "1/3",
+      "1/3",
+      "1/3"
+    ],
+    "correct_pushforward_three_labels": [
+      "1/4",
+      "1/4",
+      "1/2"
+    ],
+    "entropy_two_bits": 1.0,
+    "entropy_naive_three_bits": 1.584962500721156,
+    "entropy_correct_refinement_bits": 1.5,
+    "naive_probability_A_after_spurious_double_label": "2/3",
+    "gauge_consistent_probability_A": "1/2"
+  },
+  "Truls_stoichiometry": {
+    "without_physical_clock_source_exchange_rank": 3,
+    "with_physical_clock_source_exchange_rank": 4,
+    "number_of_independent_additive_invariants_before": 2,
+    "number_of_independent_additive_invariants_after": 1,
+    "free_positive_exchange_rate_alphas": [
+      "1/8",
+      "1",
+      "9"
+    ]
+  },
+  "limits": [
+    "These are existing graph incidence/rank and Shannon identities, not newly proven GTRCM principles.",
+    "Local physical event graph and escape rates are imported; positivity must be checked when perturbing kernel directions.",
+    "Connected graph with edges positive assumed; fixed exit-flux constraints may be infeasible for some graphs.",
+    "Maximum entropy is representation-dependent until physical reference measure is specified; even a reference measure does not explain why nature has it.",
+    "More empirical protocols can identify a parameter without generating it from P0-P11.",
+    "No derivation of universe constants, Lorentz, Born, standard model, or actual subjects."
+  ]
+}

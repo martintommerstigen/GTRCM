@@ -1,0 +1,671 @@
+{
+  "status": [
+    "REP",
+    "DER",
+    "DEM",
+    "NEG",
+    "OPEN"
+  ],
+  "physical_model": "Two correlated root-source first-event comparators share a bath U, a third blank root source uses independent V. Offspring gate fires only if hidden moves, blank clock wins, and independent blank source moves.",
+  "assumed_regime": "Truls K4 eta-dependent archive feedback, physically prepared blank/hidden cycles, local clock gamma=3; physical event comparison, uniform bath and inherited feedback trait assumed.",
+  "eta_star_ideal": "9/10",
+  "conditional_selection_mechanism": "Exact microstate counting among N*N equally weighted physical bath pairs; expected reproduction per trait is physical count/total; then a chosen population copying rule selects survivors proportional to these outcome rates.",
+  "finite_bath_N": 256,
+  "eta_grid": [
+    "0",
+    "1/20",
+    "1/10",
+    "3/20",
+    "1/5",
+    "1/4",
+    "3/10",
+    "7/20",
+    "2/5",
+    "9/20",
+    "1/2",
+    "11/20",
+    "3/5",
+    "13/20",
+    "7/10",
+    "3/4",
+    "4/5",
+    "17/20",
+    "9/10",
+    "19/20",
+    "1",
+    "21/20",
+    "11/10",
+    "23/20",
+    "6/5",
+    "5/4",
+    "13/10",
+    "27/20",
+    "7/5",
+    "29/20",
+    "3/2",
+    "31/20",
+    "8/5",
+    "33/20",
+    "17/10",
+    "7/4",
+    "9/5",
+    "37/20",
+    "19/10",
+    "39/20",
+    "2",
+    "41/20",
+    "21/10",
+    "43/20",
+    "11/5",
+    "9/4",
+    "23/10",
+    "47/20",
+    "12/5",
+    "49/20",
+    "5/2",
+    "51/20",
+    "13/5",
+    "53/20",
+    "27/10",
+    "11/4",
+    "14/5",
+    "57/20",
+    "29/10",
+    "59/20",
+    "3"
+  ],
+  "finite_bath_maximizers": [
+    "9/10"
+  ],
+  "numeric_reproduction": [
+    {
+      "eta": "0",
+      "physical_microconfigurations": 65536,
+      "contrast_outcomes": 0,
+      "second_blank_mobility_outcomes": 114,
+      "birth_outcomes": 0,
+      "birth_fraction": "0",
+      "continuous_limit_fraction": "0"
+    },
+    {
+      "eta": "1/20",
+      "physical_microconfigurations": 65536,
+      "contrast_outcomes": 6,
+      "second_blank_mobility_outcomes": 108,
+      "birth_outcomes": 648,
+      "birth_fraction": "81/8192",
+      "continuous_limit_fraction": "32/3249"
+    },
+    {
+      "eta": "1/10",
+      "physical_microconfigurations": 65536,
+      "contrast_outcomes": 12,
+      "second_blank_mobility_outcomes": 102,
+      "birth_outcomes": 1224,
+      "birth_fraction": "153/8192",
+      "continuous_limit_fraction": "4/225"
+    },
+    {
+      "eta": "3/20",
+      "physical_microconfigurations": 65536,
+      "contrast_outcomes": 16,
+      "second_blank_mobility_outcomes": 98,
+      "birth_outcomes": 1568,
+      "birth_fraction": "49/2048",
+      "continuous_limit_fraction": "32/1323"
+    },
+    {
+      "eta": "1/5",
+      "physical_microconfigurations": 65536,
+      "contrast_outcomes": 21,
+      "second_blank_mobility_outcomes": 93,
+      "birth_outcomes": 1953,
+      "birth_fraction": "1953/65536",
+      "continuous_limit_fraction": "32/1089"
+    },
+    {
+      "eta": "1/4",
+      "physical_microconfigurations": 65536,
+      "contrast_outcomes": 25,
+      "second_blank_mobility_outcomes": 89,
+      "birth_outcomes": 2225,
+      "birth_fraction": "2225/65536",
+      "continuous_limit_fraction": "160/4761"
+    },
+    {
+      "eta": "3/10",
+      "physical_microconfigurations": 65536,
+      "contrast_outcomes": 29,
+      "second_blank_mobility_outcomes": 85,
+      "birth_outcomes": 2465,
+      "birth_fraction": "2465/65536",
+      "continuous_limit_fraction": "1/27"
+    },
+    {
+      "eta": "7/20",
+      "physical_microconfigurations": 65536,
+      "contrast_outcomes": 32,
+      "second_blank_mobility_outcomes": 82,
+      "birth_outcomes": 2624,
+      "birth_fraction": "41/1024",
+      "continuous_limit_fraction": "224/5625"
+    },
+    {
+      "eta": "2/5",
+      "physical_microconfigurations": 65536,
+      "contrast_outcomes": 35,
+      "second_blank_mobility_outcomes": 79,
+      "birth_outcomes": 2765,
+      "birth_fraction": "2765/65536",
+      "continuous_limit_fraction": "64/1521"
+    },
+    {
+      "eta": "9/20",
+      "physical_microconfigurations": 65536,
+      "contrast_outcomes": 38,
+      "second_blank_mobility_outcomes": 76,
+      "birth_outcomes": 2888,
+      "birth_fraction": "361/8192",
+      "continuous_limit_fraction": "32/729"
+    },
+    {
+      "eta": "1/2",
+      "physical_microconfigurations": 65536,
+      "contrast_outcomes": 41,
+      "second_blank_mobility_outcomes": 73,
+      "birth_outcomes": 2993,
+      "birth_fraction": "2993/65536",
+      "continuous_limit_fraction": "20/441"
+    },
+    {
+      "eta": "11/20",
+      "physical_microconfigurations": 65536,
+      "contrast_outcomes": 43,
+      "second_blank_mobility_outcomes": 71,
+      "birth_outcomes": 3053,
+      "birth_fraction": "3053/65536",
+      "continuous_limit_fraction": "352/7569"
+    },
+    {
+      "eta": "3/5",
+      "physical_microconfigurations": 65536,
+      "contrast_outcomes": 46,
+      "second_blank_mobility_outcomes": 68,
+      "birth_outcomes": 3128,
+      "birth_fraction": "391/8192",
+      "continuous_limit_fraction": "32/675"
+    },
+    {
+      "eta": "13/20",
+      "physical_microconfigurations": 65536,
+      "contrast_outcomes": 48,
+      "second_blank_mobility_outcomes": 66,
+      "birth_outcomes": 3168,
+      "birth_fraction": "99/2048",
+      "continuous_limit_fraction": "416/8649"
+    },
+    {
+      "eta": "7/10",
+      "physical_microconfigurations": 65536,
+      "contrast_outcomes": 50,
+      "second_blank_mobility_outcomes": 64,
+      "birth_outcomes": 3200,
+      "birth_fraction": "25/512",
+      "continuous_limit_fraction": "7/144"
+    },
+    {
+      "eta": "3/4",
+      "physical_microconfigurations": 65536,
+      "contrast_outcomes": 52,
+      "second_blank_mobility_outcomes": 62,
+      "birth_outcomes": 3224,
+      "birth_fraction": "403/8192",
+      "continuous_limit_fraction": "160/3267"
+    },
+    {
+      "eta": "4/5",
+      "physical_microconfigurations": 65536,
+      "contrast_outcomes": 54,
+      "second_blank_mobility_outcomes": 60,
+      "birth_outcomes": 3240,
+      "birth_fraction": "405/8192",
+      "continuous_limit_fraction": "128/2601"
+    },
+    {
+      "eta": "17/20",
+      "physical_microconfigurations": 65536,
+      "contrast_outcomes": 55,
+      "second_blank_mobility_outcomes": 59,
+      "birth_outcomes": 3245,
+      "birth_fraction": "3245/65536",
+      "continuous_limit_fraction": "544/11025"
+    },
+    {
+      "eta": "9/10",
+      "physical_microconfigurations": 65536,
+      "contrast_outcomes": 57,
+      "second_blank_mobility_outcomes": 57,
+      "birth_outcomes": 3249,
+      "birth_fraction": "3249/65536",
+      "continuous_limit_fraction": "4/81"
+    },
+    {
+      "eta": "19/20",
+      "physical_microconfigurations": 65536,
+      "contrast_outcomes": 59,
+      "second_blank_mobility_outcomes": 55,
+      "birth_outcomes": 3245,
+      "birth_fraction": "3245/65536",
+      "continuous_limit_fraction": "608/12321"
+    },
+    {
+      "eta": "1",
+      "physical_microconfigurations": 65536,
+      "contrast_outcomes": 60,
+      "second_blank_mobility_outcomes": 54,
+      "birth_outcomes": 3240,
+      "birth_fraction": "405/8192",
+      "continuous_limit_fraction": "160/3249"
+    },
+    {
+      "eta": "21/20",
+      "physical_microconfigurations": 65536,
+      "contrast_outcomes": 61,
+      "second_blank_mobility_outcomes": 53,
+      "birth_outcomes": 3233,
+      "birth_fraction": "3233/65536",
+      "continuous_limit_fraction": "224/4563"
+    },
+    {
+      "eta": "11/10",
+      "physical_microconfigurations": 65536,
+      "contrast_outcomes": 63,
+      "second_blank_mobility_outcomes": 51,
+      "birth_outcomes": 3213,
+      "birth_fraction": "3213/65536",
+      "continuous_limit_fraction": "11/225"
+    },
+    {
+      "eta": "23/20",
+      "physical_microconfigurations": 65536,
+      "contrast_outcomes": 64,
+      "second_blank_mobility_outcomes": 50,
+      "birth_outcomes": 3200,
+      "birth_fraction": "25/512",
+      "continuous_limit_fraction": "736/15129"
+    },
+    {
+      "eta": "6/5",
+      "physical_microconfigurations": 65536,
+      "contrast_outcomes": 65,
+      "second_blank_mobility_outcomes": 49,
+      "birth_outcomes": 3185,
+      "birth_fraction": "3185/65536",
+      "continuous_limit_fraction": "64/1323"
+    },
+    {
+      "eta": "5/4",
+      "physical_microconfigurations": 65536,
+      "contrast_outcomes": 66,
+      "second_blank_mobility_outcomes": 48,
+      "birth_outcomes": 3168,
+      "birth_fraction": "99/2048",
+      "continuous_limit_fraction": "800/16641"
+    },
+    {
+      "eta": "13/10",
+      "physical_microconfigurations": 65536,
+      "contrast_outcomes": 67,
+      "second_blank_mobility_outcomes": 47,
+      "birth_outcomes": 3149,
+      "birth_fraction": "3149/65536",
+      "continuous_limit_fraction": "52/1089"
+    },
+    {
+      "eta": "27/20",
+      "physical_microconfigurations": 65536,
+      "contrast_outcomes": 68,
+      "second_blank_mobility_outcomes": 46,
+      "birth_outcomes": 3128,
+      "birth_fraction": "391/8192",
+      "continuous_limit_fraction": "32/675"
+    },
+    {
+      "eta": "7/5",
+      "physical_microconfigurations": 65536,
+      "contrast_outcomes": 69,
+      "second_blank_mobility_outcomes": 45,
+      "birth_outcomes": 3105,
+      "birth_fraction": "3105/65536",
+      "continuous_limit_fraction": "224/4761"
+    },
+    {
+      "eta": "29/20",
+      "physical_microconfigurations": 65536,
+      "contrast_outcomes": 70,
+      "second_blank_mobility_outcomes": 44,
+      "birth_outcomes": 3080,
+      "birth_fraction": "385/8192",
+      "continuous_limit_fraction": "928/19881"
+    },
+    {
+      "eta": "3/2",
+      "physical_microconfigurations": 65536,
+      "contrast_outcomes": 71,
+      "second_blank_mobility_outcomes": 43,
+      "birth_outcomes": 3053,
+      "birth_fraction": "3053/65536",
+      "continuous_limit_fraction": "5/108"
+    },
+    {
+      "eta": "31/20",
+      "physical_microconfigurations": 65536,
+      "contrast_outcomes": 72,
+      "second_blank_mobility_outcomes": 42,
+      "birth_outcomes": 3024,
+      "birth_fraction": "189/4096",
+      "continuous_limit_fraction": "992/21609"
+    },
+    {
+      "eta": "8/5",
+      "physical_microconfigurations": 65536,
+      "contrast_outcomes": 73,
+      "second_blank_mobility_outcomes": 41,
+      "birth_outcomes": 2993,
+      "birth_fraction": "2993/65536",
+      "continuous_limit_fraction": "256/5625"
+    },
+    {
+      "eta": "33/20",
+      "physical_microconfigurations": 65536,
+      "contrast_outcomes": 74,
+      "second_blank_mobility_outcomes": 40,
+      "birth_outcomes": 2960,
+      "birth_fraction": "185/4096",
+      "continuous_limit_fraction": "352/7803"
+    },
+    {
+      "eta": "17/10",
+      "physical_microconfigurations": 65536,
+      "contrast_outcomes": 75,
+      "second_blank_mobility_outcomes": 39,
+      "birth_outcomes": 2925,
+      "birth_fraction": "2925/65536",
+      "continuous_limit_fraction": "68/1521"
+    },
+    {
+      "eta": "7/4",
+      "physical_microconfigurations": 65536,
+      "contrast_outcomes": 75,
+      "second_blank_mobility_outcomes": 39,
+      "birth_outcomes": 2925,
+      "birth_fraction": "2925/65536",
+      "continuous_limit_fraction": "1120/25281"
+    },
+    {
+      "eta": "9/5",
+      "physical_microconfigurations": 65536,
+      "contrast_outcomes": 76,
+      "second_blank_mobility_outcomes": 38,
+      "birth_outcomes": 2888,
+      "birth_fraction": "361/8192",
+      "continuous_limit_fraction": "32/729"
+    },
+    {
+      "eta": "37/20",
+      "physical_microconfigurations": 65536,
+      "contrast_outcomes": 77,
+      "second_blank_mobility_outcomes": 37,
+      "birth_outcomes": 2849,
+      "birth_fraction": "2849/65536",
+      "continuous_limit_fraction": "1184/27225"
+    },
+    {
+      "eta": "19/10",
+      "physical_microconfigurations": 65536,
+      "contrast_outcomes": 77,
+      "second_blank_mobility_outcomes": 37,
+      "birth_outcomes": 2849,
+      "birth_fraction": "2849/65536",
+      "continuous_limit_fraction": "19/441"
+    },
+    {
+      "eta": "39/20",
+      "physical_microconfigurations": 65536,
+      "contrast_outcomes": 78,
+      "second_blank_mobility_outcomes": 36,
+      "birth_outcomes": 2808,
+      "birth_fraction": "351/8192",
+      "continuous_limit_fraction": "416/9747"
+    },
+    {
+      "eta": "2",
+      "physical_microconfigurations": 65536,
+      "contrast_outcomes": 79,
+      "second_blank_mobility_outcomes": 35,
+      "birth_outcomes": 2765,
+      "birth_fraction": "2765/65536",
+      "continuous_limit_fraction": "320/7569"
+    },
+    {
+      "eta": "41/20",
+      "physical_microconfigurations": 65536,
+      "contrast_outcomes": 79,
+      "second_blank_mobility_outcomes": 35,
+      "birth_outcomes": 2765,
+      "birth_fraction": "2765/65536",
+      "continuous_limit_fraction": "1312/31329"
+    },
+    {
+      "eta": "21/10",
+      "physical_microconfigurations": 65536,
+      "contrast_outcomes": 80,
+      "second_blank_mobility_outcomes": 34,
+      "birth_outcomes": 2720,
+      "birth_fraction": "85/2048",
+      "continuous_limit_fraction": "28/675"
+    },
+    {
+      "eta": "43/20",
+      "physical_microconfigurations": 65536,
+      "contrast_outcomes": 80,
+      "second_blank_mobility_outcomes": 34,
+      "birth_outcomes": 2720,
+      "birth_fraction": "85/2048",
+      "continuous_limit_fraction": "1376/33489"
+    },
+    {
+      "eta": "11/5",
+      "physical_microconfigurations": 65536,
+      "contrast_outcomes": 81,
+      "second_blank_mobility_outcomes": 33,
+      "birth_outcomes": 2673,
+      "birth_fraction": "2673/65536",
+      "continuous_limit_fraction": "352/8649"
+    },
+    {
+      "eta": "9/4",
+      "physical_microconfigurations": 65536,
+      "contrast_outcomes": 81,
+      "second_blank_mobility_outcomes": 33,
+      "birth_outcomes": 2673,
+      "birth_fraction": "2673/65536",
+      "continuous_limit_fraction": "160/3969"
+    },
+    {
+      "eta": "23/10",
+      "physical_microconfigurations": 65536,
+      "contrast_outcomes": 82,
+      "second_blank_mobility_outcomes": 32,
+      "birth_outcomes": 2624,
+      "birth_fraction": "41/1024",
+      "continuous_limit_fraction": "23/576"
+    },
+    {
+      "eta": "47/20",
+      "physical_microconfigurations": 65536,
+      "contrast_outcomes": 82,
+      "second_blank_mobility_outcomes": 32,
+      "birth_outcomes": 2624,
+      "birth_fraction": "41/1024",
+      "continuous_limit_fraction": "1504/38025"
+    },
+    {
+      "eta": "12/5",
+      "physical_microconfigurations": 65536,
+      "contrast_outcomes": 83,
+      "second_blank_mobility_outcomes": 31,
+      "birth_outcomes": 2573,
+      "birth_fraction": "2573/65536",
+      "continuous_limit_fraction": "128/3267"
+    },
+    {
+      "eta": "49/20",
+      "physical_microconfigurations": 65536,
+      "contrast_outcomes": 83,
+      "second_blank_mobility_outcomes": 31,
+      "birth_outcomes": 2573,
+      "birth_fraction": "2573/65536",
+      "continuous_limit_fraction": "1568/40401"
+    },
+    {
+      "eta": "5/2",
+      "physical_microconfigurations": 65536,
+      "contrast_outcomes": 84,
+      "second_blank_mobility_outcomes": 30,
+      "birth_outcomes": 2520,
+      "birth_fraction": "315/8192",
+      "continuous_limit_fraction": "100/2601"
+    },
+    {
+      "eta": "51/20",
+      "physical_microconfigurations": 65536,
+      "contrast_outcomes": 84,
+      "second_blank_mobility_outcomes": 30,
+      "birth_outcomes": 2520,
+      "birth_fraction": "315/8192",
+      "continuous_limit_fraction": "544/14283"
+    },
+    {
+      "eta": "13/5",
+      "physical_microconfigurations": 65536,
+      "contrast_outcomes": 85,
+      "second_blank_mobility_outcomes": 29,
+      "birth_outcomes": 2465,
+      "birth_fraction": "2465/65536",
+      "continuous_limit_fraction": "416/11025"
+    },
+    {
+      "eta": "53/20",
+      "physical_microconfigurations": 65536,
+      "contrast_outcomes": 85,
+      "second_blank_mobility_outcomes": 29,
+      "birth_outcomes": 2465,
+      "birth_fraction": "2465/65536",
+      "continuous_limit_fraction": "1696/45369"
+    },
+    {
+      "eta": "27/10",
+      "physical_microconfigurations": 65536,
+      "contrast_outcomes": 86,
+      "second_blank_mobility_outcomes": 28,
+      "birth_outcomes": 2408,
+      "birth_fraction": "301/8192",
+      "continuous_limit_fraction": "1/27"
+    },
+    {
+      "eta": "11/4",
+      "physical_microconfigurations": 65536,
+      "contrast_outcomes": 86,
+      "second_blank_mobility_outcomes": 28,
+      "birth_outcomes": 2408,
+      "birth_fraction": "301/8192",
+      "continuous_limit_fraction": "1760/47961"
+    },
+    {
+      "eta": "14/5",
+      "physical_microconfigurations": 65536,
+      "contrast_outcomes": 86,
+      "second_blank_mobility_outcomes": 28,
+      "birth_outcomes": 2408,
+      "birth_fraction": "301/8192",
+      "continuous_limit_fraction": "448/12321"
+    },
+    {
+      "eta": "57/20",
+      "physical_microconfigurations": 65536,
+      "contrast_outcomes": 87,
+      "second_blank_mobility_outcomes": 27,
+      "birth_outcomes": 2349,
+      "birth_fraction": "2349/65536",
+      "continuous_limit_fraction": "608/16875"
+    },
+    {
+      "eta": "29/10",
+      "physical_microconfigurations": 65536,
+      "contrast_outcomes": 87,
+      "second_blank_mobility_outcomes": 27,
+      "birth_outcomes": 2349,
+      "birth_fraction": "2349/65536",
+      "continuous_limit_fraction": "116/3249"
+    },
+    {
+      "eta": "59/20",
+      "physical_microconfigurations": 65536,
+      "contrast_outcomes": 87,
+      "second_blank_mobility_outcomes": 27,
+      "birth_outcomes": 2349,
+      "birth_fraction": "2349/65536",
+      "continuous_limit_fraction": "1888/53361"
+    },
+    {
+      "eta": "3",
+      "physical_microconfigurations": 65536,
+      "contrast_outcomes": 88,
+      "second_blank_mobility_outcomes": 26,
+      "birth_outcomes": 2288,
+      "birth_fraction": "143/4096",
+      "continuous_limit_fraction": "160/4563"
+    }
+  ],
+  "conditional_population_concentration": {
+    "0": {
+      "mean_eta": 1.5,
+      "highest_weight_eta": "0",
+      "weight_on_eta_0_9": 0.01639344262295082
+    },
+    "1": {
+      "mean_eta": 1.5204775467231424,
+      "highest_weight_eta": "9/10",
+      "weight_on_eta_0_9": 0.019772515655523713
+    },
+    "10": {
+      "mean_eta": 1.1957749528431827,
+      "highest_weight_eta": "9/10",
+      "weight_on_eta_0_9": 0.0445053709826343
+    },
+    "100": {
+      "mean_eta": 0.9272669376454866,
+      "highest_weight_eta": "9/10",
+      "weight_on_eta_0_9": 0.1531755151394284
+    },
+    "500": {
+      "mean_eta": 0.9038491354870002,
+      "highest_weight_eta": "9/10",
+      "weight_on_eta_0_9": 0.37167478609920407
+    }
+  },
+  "other_chosen_physical_birth_gates": {
+    "only_mobility_opt": "0",
+    "only_contrast_opt": "3 (truncated trait range)"
+  },
+  "limit_proof": "In the continuum bath, P(hidden move & blank clock)=p_hidden-p_blank (common U, p_hidden>p_blank); independent V move P=p_blank, so J=p_blank*(p_hidden-p_blank), maximizing J gives p_blank=p_hidden/2 and eta=9/10.",
+  "caveats": [
+    "All physical gates, preps, noise bath distributions, resource/transport and inheritance mechanics are selected; they are not derived from relational ontology.",
+    "Shared U is itself an assumed physically connected source, not magically universal randomness.",
+    "A complete reversible global circuit and thermodynamic reset costs are not given.",
+    "The population update is an analytical expected-frequency rule; only trait-level event counts are explicit physical contingencies.",
+    "Alternative microgates select different eta; hence not a unique actual universe law.",
+    "No GR, quantum/Born, standard model or phenomenal subject derived."
+  ]
+}

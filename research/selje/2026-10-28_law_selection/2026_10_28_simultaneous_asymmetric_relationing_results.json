@@ -1,0 +1,420 @@
+{
+  "status": [
+    "REP",
+    "DER",
+    "DEM",
+    "NEG",
+    "OPEN"
+  ],
+  "core_principle": "P6: asymmetric capacities/sensitivities decide jointly consistent physically effective response/observation in ONE event, no detached observer, no symmetry-as-generator",
+  "simultaneous_equations": [
+    "X=x+aY mod5",
+    "Y=y+bX mod5",
+    "Z=z+x+y-X-Y mod5"
+  ],
+  "necessary_and_sufficient_condition_for_unique_solution": "1-ab invertible mod5; equivalently a*b!=1 mod5",
+  "a_b_each_nonzero": true,
+  "real_physical_roles": [
+    "source",
+    "observer/reaction",
+    "local relational charge support"
+  ],
+  "distinct_invertible_response_laws": 12,
+  "singular_response_laws": 4,
+  "full_state_space_size": 125,
+  "all_physical_microstate_tests": 2000,
+  "all_exact_exhaustive": [
+    {
+      "a": 1,
+      "b": 1,
+      "det": 0,
+      "unique_microevent": false,
+      "unsolvable_states": 100,
+      "multiple_states": 25
+    },
+    {
+      "a": 1,
+      "b": 2,
+      "det": 4,
+      "unique_microevent": true,
+      "state_count": 125,
+      "bijective": true,
+      "charge_mod5_conserved": true,
+      "fixed_states": 5,
+      "physical_capacity_limits": [
+        3,
+        2,
+        4
+      ],
+      "admissible_prestates": 60,
+      "allowed_poststates": 30,
+      "allowed_nontrivial_joint_changes": 25,
+      "source_observer_reservoir_sample_prestep": [
+        1,
+        2,
+        3
+      ],
+      "sample_poststep": [
+        2,
+        1,
+        3
+      ]
+    },
+    {
+      "a": 1,
+      "b": 3,
+      "det": 3,
+      "unique_microevent": true,
+      "state_count": 125,
+      "bijective": true,
+      "charge_mod5_conserved": true,
+      "fixed_states": 5,
+      "physical_capacity_limits": [
+        3,
+        2,
+        4
+      ],
+      "admissible_prestates": 60,
+      "allowed_poststates": 35,
+      "allowed_nontrivial_joint_changes": 30,
+      "source_observer_reservoir_sample_prestep": [
+        1,
+        2,
+        3
+      ],
+      "sample_poststep": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "a": 1,
+      "b": 4,
+      "det": 2,
+      "unique_microevent": true,
+      "state_count": 125,
+      "bijective": true,
+      "charge_mod5_conserved": true,
+      "fixed_states": 5,
+      "physical_capacity_limits": [
+        3,
+        2,
+        4
+      ],
+      "admissible_prestates": 60,
+      "allowed_poststates": 30,
+      "allowed_nontrivial_joint_changes": 25,
+      "source_observer_reservoir_sample_prestep": [
+        1,
+        2,
+        3
+      ],
+      "sample_poststep": [
+        4,
+        3,
+        4
+      ]
+    },
+    {
+      "a": 2,
+      "b": 1,
+      "det": 4,
+      "unique_microevent": true,
+      "state_count": 125,
+      "bijective": true,
+      "charge_mod5_conserved": true,
+      "fixed_states": 5,
+      "physical_capacity_limits": [
+        3,
+        2,
+        4
+      ],
+      "admissible_prestates": 60,
+      "allowed_poststates": 30,
+      "allowed_nontrivial_joint_changes": 25,
+      "source_observer_reservoir_sample_prestep": [
+        1,
+        2,
+        3
+      ],
+      "sample_poststep": [
+        0,
+        2,
+        4
+      ]
+    },
+    {
+      "a": 2,
+      "b": 2,
+      "det": 2,
+      "unique_microevent": true,
+      "state_count": 125,
+      "bijective": true,
+      "charge_mod5_conserved": true,
+      "fixed_states": 5,
+      "physical_capacity_limits": [
+        3,
+        2,
+        4
+      ],
+      "admissible_prestates": 60,
+      "allowed_poststates": 35,
+      "allowed_nontrivial_joint_changes": 30,
+      "source_observer_reservoir_sample_prestep": [
+        1,
+        2,
+        3
+      ],
+      "sample_poststep": [
+        0,
+        2,
+        4
+      ]
+    },
+    {
+      "a": 2,
+      "b": 3,
+      "det": 0,
+      "unique_microevent": false,
+      "unsolvable_states": 100,
+      "multiple_states": 25
+    },
+    {
+      "a": 2,
+      "b": 4,
+      "det": 3,
+      "unique_microevent": true,
+      "state_count": 125,
+      "bijective": true,
+      "charge_mod5_conserved": true,
+      "fixed_states": 5,
+      "physical_capacity_limits": [
+        3,
+        2,
+        4
+      ],
+      "admissible_prestates": 60,
+      "allowed_poststates": 25,
+      "allowed_nontrivial_joint_changes": 20,
+      "source_observer_reservoir_sample_prestep": [
+        1,
+        2,
+        3
+      ],
+      "sample_poststep": [
+        0,
+        2,
+        4
+      ]
+    },
+    {
+      "a": 3,
+      "b": 1,
+      "det": 3,
+      "unique_microevent": true,
+      "state_count": 125,
+      "bijective": true,
+      "charge_mod5_conserved": true,
+      "fixed_states": 5,
+      "physical_capacity_limits": [
+        3,
+        2,
+        4
+      ],
+      "admissible_prestates": 60,
+      "allowed_poststates": 30,
+      "allowed_nontrivial_joint_changes": 25,
+      "source_observer_reservoir_sample_prestep": [
+        1,
+        2,
+        3
+      ],
+      "sample_poststep": [
+        4,
+        1,
+        1
+      ]
+    },
+    {
+      "a": 3,
+      "b": 2,
+      "det": 0,
+      "unique_microevent": false,
+      "unsolvable_states": 100,
+      "multiple_states": 25
+    },
+    {
+      "a": 3,
+      "b": 3,
+      "det": 2,
+      "unique_microevent": true,
+      "state_count": 125,
+      "bijective": true,
+      "charge_mod5_conserved": true,
+      "fixed_states": 5,
+      "physical_capacity_limits": [
+        3,
+        2,
+        4
+      ],
+      "admissible_prestates": 60,
+      "allowed_poststates": 30,
+      "allowed_nontrivial_joint_changes": 25,
+      "source_observer_reservoir_sample_prestep": [
+        1,
+        2,
+        3
+      ],
+      "sample_poststep": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "a": 3,
+      "b": 4,
+      "det": 4,
+      "unique_microevent": true,
+      "state_count": 125,
+      "bijective": true,
+      "charge_mod5_conserved": true,
+      "fixed_states": 5,
+      "physical_capacity_limits": [
+        3,
+        2,
+        4
+      ],
+      "admissible_prestates": 60,
+      "allowed_poststates": 30,
+      "allowed_nontrivial_joint_changes": 25,
+      "source_observer_reservoir_sample_prestep": [
+        1,
+        2,
+        3
+      ],
+      "sample_poststep": [
+        3,
+        4,
+        4
+      ]
+    },
+    {
+      "a": 4,
+      "b": 1,
+      "det": 2,
+      "unique_microevent": true,
+      "state_count": 125,
+      "bijective": true,
+      "charge_mod5_conserved": true,
+      "fixed_states": 5,
+      "physical_capacity_limits": [
+        3,
+        2,
+        4
+      ],
+      "admissible_prestates": 60,
+      "allowed_poststates": 30,
+      "allowed_nontrivial_joint_changes": 25,
+      "source_observer_reservoir_sample_prestep": [
+        1,
+        2,
+        3
+      ],
+      "sample_poststep": [
+        2,
+        4,
+        0
+      ]
+    },
+    {
+      "a": 4,
+      "b": 2,
+      "det": 3,
+      "unique_microevent": true,
+      "state_count": 125,
+      "bijective": true,
+      "charge_mod5_conserved": true,
+      "fixed_states": 5,
+      "physical_capacity_limits": [
+        3,
+        2,
+        4
+      ],
+      "admissible_prestates": 60,
+      "allowed_poststates": 35,
+      "allowed_nontrivial_joint_changes": 30,
+      "source_observer_reservoir_sample_prestep": [
+        1,
+        2,
+        3
+      ],
+      "sample_poststep": [
+        3,
+        3,
+        0
+      ]
+    },
+    {
+      "a": 4,
+      "b": 3,
+      "det": 4,
+      "unique_microevent": true,
+      "state_count": 125,
+      "bijective": true,
+      "charge_mod5_conserved": true,
+      "fixed_states": 5,
+      "physical_capacity_limits": [
+        3,
+        2,
+        4
+      ],
+      "admissible_prestates": 60,
+      "allowed_poststates": 30,
+      "allowed_nontrivial_joint_changes": 25,
+      "source_observer_reservoir_sample_prestep": [
+        1,
+        2,
+        3
+      ],
+      "sample_poststep": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "a": 4,
+      "b": 4,
+      "det": 0,
+      "unique_microevent": false,
+      "unsolvable_states": 100,
+      "multiple_states": 25
+    }
+  ],
+  "positive_integer_occupancy_contact": {
+    "capacities": [
+      3,
+      2
+    ],
+    "unique_A_at_2_0": [
+      "source_to_observer"
+    ],
+    "two_viable_at_1_1": [
+      "source_to_observer",
+      "observer_to_source"
+    ],
+    "no_viable_at_0_0": [],
+    "single_actual_event_2_0_to_1_1": true,
+    "no_second_observer_gate": true
+  },
+  "theorem": "A simultaneous reciprocal linear physical response can be well-defined and reversible if the mutual feedback operator has invertible I-AB. Asymmetric sensitivities can make it invertible while symmetric a=b=1 is singular. But multiple distinct asymmetric invertible A,B satisfy the same constraints and generate different full-state permutations. At a physical capacity boundary, zero/one/multiple actual locally compatible transfers can occur. Constraints decide NEI and sometimes force a unique eligible type; they do not in general generate JA without a physically active continuation.",
+  "limits": [
+    "Finite mod5 charge is not real-valued energy nor actual mass. Physical capacities are chosen model thresholds.",
+    "The variables, nonzero sensitivities a,b, GF5 modular rule and event succession are explicitly imported REP, not derived from P0-P11.",
+    "Mathematical unique solution is not spontaneous event occurrence: a physical active contact/trigger still must exist.",
+    "Observation is physical state change, not phenomenal conscious awareness; no preferred biological vs celestial observer.",
+    "Does not derive GR, Born, spacetime, natural constants or a universal self-selected microevent law."
+  ]
+}

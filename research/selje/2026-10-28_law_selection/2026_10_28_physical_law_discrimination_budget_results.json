@@ -1,0 +1,66 @@
+{
+  "status": [
+    "REP",
+    "DER",
+    "DEM",
+    "NEG",
+    "OPEN"
+  ],
+  "model": "IID physically prepared reset trials of binary local meter-before-clock output, law A/B as given",
+  "prob_A": "1758/2605",
+  "prob_B": "1608/2533",
+  "priors": "uniform 1/2 each",
+  "optimal_bayes_errors": {
+    "0.25": {
+      "minimum_iid_trials": 256,
+      "bayes_error": 0.24997715280521676,
+      "rule_A_error": 0.24006802689368376,
+      "rule_B_error": 0.25988627871674974,
+      "threshold_min_k_for_A": 168,
+      "lower_bound_counter_register_bits": 9
+    },
+    "0.1": {
+      "minimum_iid_trials": 926,
+      "bayes_error": 0.09986054926222125,
+      "rule_A_error": 0.09862824435513079,
+      "rule_B_error": 0.10109285416931171,
+      "threshold_min_k_for_A": 607,
+      "lower_bound_counter_register_bits": 10
+    },
+    "0.05": {
+      "minimum_iid_trials": 1525,
+      "bayes_error": 0.0499781189785852,
+      "rule_A_error": 0.04742731406461599,
+      "rule_B_error": 0.05252892389255442,
+      "threshold_min_k_for_A": 999,
+      "lower_bound_counter_register_bits": 11
+    },
+    "0.01": {
+      "minimum_iid_trials": 3050,
+      "bayes_error": 0.00999159123211705,
+      "rule_A_error": 0.009618989385006974,
+      "rule_B_error": 0.010364193079227127,
+      "threshold_min_k_for_A": 1998,
+      "lower_bound_counter_register_bits": 12
+    },
+    "0.001": {
+      "minimum_iid_trials": 5381,
+      "bayes_error": 0.000999192919959586,
+      "rule_A_error": 0.0009777167741989708,
+      "rule_B_error": 0.0010206690657202013,
+      "threshold_min_k_for_A": 3525,
+      "lower_bound_counter_register_bits": 13
+    }
+  },
+  "hoeffding_sufficient_trials_for_per_law_error": {
+    "0.05": 3738,
+    "0.01": 5747
+  },
+  "mathematical_result": "Even exact finite internal observability needs repeated physical prep, clock resets, reporter retention and decision. Analytical optimal decoder is not a physical controller.",
+  "caveats": [
+    "IID resets, static law alternatives, exact known candidate distributions and measured independent reports are extra assumptions.",
+    "The lower bound log2(n+1) is ONLY for an exact count register, not a universal information lower bound for any optimal sequential observer.",
+    "Bayesian classifier computed externally for falsification; not physically implemented with energy/bookkeeping.",
+    "No ontic law selection or unique dynamics derived."
+  ]
+}

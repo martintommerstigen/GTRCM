@@ -1,0 +1,134 @@
+{
+  "status": [
+    "REP",
+    "DER",
+    "DEM",
+    "NEG",
+    "OPEN"
+  ],
+  "theorem": "Positive directed edge-comparison ratios rho_ij on a connected graph equal c_i/c_j for positive local physical calibration factors c iff every closed oriented cycle has product rho=1. Reconstruct c from spanning tree; unique up to one common factor.",
+  "proof": "Necessity telescopes products. Sufficiency: choose root c=1, integrate edge ratios along a spanning tree; any alternative path differs by a closed cycle, hence is path independent. Uniqueness via connectedness.",
+  "source": "Selje's statewise clock-time-change gauge; Tuva's prior relational holonomy/cycles; Inger Lise's operational thermometric calibration. Standard graph-connection algebra, NOT novel pure-math theorem.",
+  "physical_states": [
+    [
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      1
+    ],
+    [
+      0,
+      1,
+      0
+    ],
+    [
+      0,
+      1,
+      1
+    ],
+    [
+      1,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      1
+    ],
+    [
+      1,
+      1,
+      0
+    ],
+    [
+      1,
+      1,
+      1
+    ]
+  ],
+  "physical_state_connections": [
+    [
+      0,
+      2
+    ],
+    [
+      0,
+      4
+    ],
+    [
+      1,
+      3
+    ],
+    [
+      1,
+      5
+    ],
+    [
+      2,
+      6
+    ],
+    [
+      3,
+      7
+    ],
+    [
+      4,
+      6
+    ],
+    [
+      4,
+      7
+    ],
+    [
+      5,
+      6
+    ],
+    [
+      5,
+      7
+    ]
+  ],
+  "rate_ratios": {
+    "c": [
+      "2",
+      "5/2",
+      "3",
+      "7/2",
+      "7/2",
+      "4",
+      "9/2",
+      "5"
+    ],
+    "tree_reconstruction_relative": [
+      "1",
+      "5/4",
+      "3/2",
+      "7/4",
+      "7/4",
+      "2",
+      "9/4",
+      "5/2"
+    ]
+  },
+  "falsifiable_cycle_checks": 3,
+  "nonflat_single_edge_perturbation": {
+    "factor": "7/5",
+    "holonomy_residual": "5/7",
+    "meaning": "incompatible with single scalar local rate scale c_i, unless physical connection transport or calibration model enriched"
+  },
+  "n_states": 8,
+  "n_comparison_edges": 10,
+  "n_tree_edges": 7,
+  "remaining_global_common_clock_scale": "unobservable by cross-ratios; fixing c_root=1 is conventional, not ontic time",
+  "limits": [
+    "Physical cross-clock edge probes, rate comparators, memory registers and reference transfer are ASSUMED; they can fail or disrupt dynamics.",
+    "Cycle holonomy !=1 refutes the assumed scalar-clock calibration, not necessarily nature or fundamental relativity.",
+    "The positive clocks and an underlying finite state graph are model inputs, not P0-GEN or real gravity.",
+    "This does not select why physical c_i or underlying Q take their values, only which comparison data can be coherently assembled."
+  ]
+}

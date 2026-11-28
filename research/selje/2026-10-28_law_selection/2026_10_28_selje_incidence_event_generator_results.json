@@ -1,0 +1,1931 @@
+{
+  "status": [
+    "SRC",
+    "REP",
+    "DER",
+    "DEM",
+    "NEG",
+    "OPEN"
+  ],
+  "principle_candidate": "Actual-contact-conditioned reversible relational exchange with a physical moving oriented incidence, observer backreaction in same local law",
+  "microevent": "on physical directed C_n incidence (prev,cur), next is cur's unique neighbor other than prev; controlled source SWAP at (cur,next) if physical m_cur=1; physical m_cur XOR=post-swap b_cur [A] or b_next [B]; advance actual active contact",
+  "conditions": [
+    "finite selected cycle graph C_n",
+    "one physically distinguished oriented active incidence",
+    "source and observer bits at each site",
+    "conserve source population",
+    "local interaction",
+    "invertibility",
+    "dihedral symmetry of unlabeled cycle"
+  ],
+  "proof": "For a 2-regular undirected graph with incoming incidence, nonbacktracking successor is unique. SWAP of unequal endpoint bits is unique nontrivial excitation-conserving two-bit permutation equivariant under endpoint exchange, but local witness bit update has at least two equally permitted reversible, equivariant modes A/B. Inverse reverses the witness XOR, undoes physically controlled swap, and reconstructs incoming incidence.",
+  "symmetry_no_go": "For degree d>=3, unmarked local incident edges excluding incoming are permuted transitively by S_(d-1), so no equivariant deterministic choice of exactly one next port. An actual distinguishing port/rotor, additional physical relation, concurrent multiport update or a real sampling mechanism is necessary.",
+  "exact_exhaustive": [
+    {
+      "n": 3,
+      "modes": {
+        "A": {
+          "states": 384,
+          "bijective": true,
+          "conserves_source_count": true
+        },
+        "B": {
+          "states": 384,
+          "bijective": true,
+          "conserves_source_count": true
+        }
+      },
+      "dihedral_exact_equivariance_checks": 4608,
+      "physical_trajectory_initial": {
+        "prev": 2,
+        "cur": 0,
+        "source": [
+          1,
+          0,
+          0
+        ],
+        "witness": [
+          0,
+          0,
+          0
+        ]
+      },
+      "trajectory_A": [
+        {
+          "physical_arc": [
+            0,
+            1
+          ],
+          "source": [
+            1,
+            0,
+            0
+          ],
+          "witness": [
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "physical_arc": [
+            1,
+            2
+          ],
+          "source": [
+            1,
+            0,
+            0
+          ],
+          "witness": [
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "physical_arc": [
+            2,
+            0
+          ],
+          "source": [
+            1,
+            0,
+            0
+          ],
+          "witness": [
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "physical_arc": [
+            0,
+            1
+          ],
+          "source": [
+            0,
+            1,
+            0
+          ],
+          "witness": [
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "physical_arc": [
+            1,
+            2
+          ],
+          "source": [
+            0,
+            1,
+            0
+          ],
+          "witness": [
+            1,
+            1,
+            0
+          ]
+        },
+        {
+          "physical_arc": [
+            2,
+            0
+          ],
+          "source": [
+            0,
+            1,
+            0
+          ],
+          "witness": [
+            1,
+            1,
+            0
+          ]
+        },
+        {
+          "physical_arc": [
+            0,
+            1
+          ],
+          "source": [
+            1,
+            0,
+            0
+          ],
+          "witness": [
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "physical_arc": [
+            1,
+            2
+          ],
+          "source": [
+            1,
+            0,
+            0
+          ],
+          "witness": [
+            0,
+            1,
+            0
+          ]
+        }
+      ],
+      "trajectory_B": [
+        {
+          "physical_arc": [
+            0,
+            1
+          ],
+          "source": [
+            1,
+            0,
+            0
+          ],
+          "witness": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "physical_arc": [
+            1,
+            2
+          ],
+          "source": [
+            1,
+            0,
+            0
+          ],
+          "witness": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "physical_arc": [
+            2,
+            0
+          ],
+          "source": [
+            1,
+            0,
+            0
+          ],
+          "witness": [
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "physical_arc": [
+            0,
+            1
+          ],
+          "source": [
+            1,
+            0,
+            0
+          ],
+          "witness": [
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "physical_arc": [
+            1,
+            2
+          ],
+          "source": [
+            1,
+            0,
+            0
+          ],
+          "witness": [
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "physical_arc": [
+            2,
+            0
+          ],
+          "source": [
+            0,
+            0,
+            1
+          ],
+          "witness": [
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "physical_arc": [
+            0,
+            1
+          ],
+          "source": [
+            0,
+            0,
+            1
+          ],
+          "witness": [
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "physical_arc": [
+            1,
+            2
+          ],
+          "source": [
+            0,
+            0,
+            1
+          ],
+          "witness": [
+            0,
+            1,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "modes": {
+        "A": {
+          "states": 2048,
+          "bijective": true,
+          "conserves_source_count": true
+        },
+        "B": {
+          "states": 2048,
+          "bijective": true,
+          "conserves_source_count": true
+        }
+      },
+      "dihedral_exact_equivariance_checks": 32768,
+      "physical_trajectory_initial": {
+        "prev": 3,
+        "cur": 0,
+        "source": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "witness": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "trajectory_A": [
+        {
+          "physical_arc": [
+            0,
+            1
+          ],
+          "source": [
+            1,
+            0,
+            0,
+            0
+          ],
+          "witness": [
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "physical_arc": [
+            1,
+            2
+          ],
+          "source": [
+            1,
+            0,
+            0,
+            0
+          ],
+          "witness": [
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "physical_arc": [
+            2,
+            3
+          ],
+          "source": [
+            1,
+            0,
+            0,
+            0
+          ],
+          "witness": [
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "physical_arc": [
+            3,
+            0
+          ],
+          "source": [
+            1,
+            0,
+            0,
+            0
+          ],
+          "witness": [
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "physical_arc": [
+            0,
+            1
+          ],
+          "source": [
+            0,
+            1,
+            0,
+            0
+          ],
+          "witness": [
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "physical_arc": [
+            1,
+            2
+          ],
+          "source": [
+            0,
+            1,
+            0,
+            0
+          ],
+          "witness": [
+            1,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "physical_arc": [
+            2,
+            3
+          ],
+          "source": [
+            0,
+            1,
+            0,
+            0
+          ],
+          "witness": [
+            1,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "physical_arc": [
+            3,
+            0
+          ],
+          "source": [
+            0,
+            1,
+            0,
+            0
+          ],
+          "witness": [
+            1,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "physical_arc": [
+            0,
+            1
+          ],
+          "source": [
+            1,
+            0,
+            0,
+            0
+          ],
+          "witness": [
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "physical_arc": [
+            1,
+            2
+          ],
+          "source": [
+            1,
+            0,
+            0,
+            0
+          ],
+          "witness": [
+            0,
+            1,
+            0,
+            0
+          ]
+        }
+      ],
+      "trajectory_B": [
+        {
+          "physical_arc": [
+            0,
+            1
+          ],
+          "source": [
+            1,
+            0,
+            0,
+            0
+          ],
+          "witness": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "physical_arc": [
+            1,
+            2
+          ],
+          "source": [
+            1,
+            0,
+            0,
+            0
+          ],
+          "witness": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "physical_arc": [
+            2,
+            3
+          ],
+          "source": [
+            1,
+            0,
+            0,
+            0
+          ],
+          "witness": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "physical_arc": [
+            3,
+            0
+          ],
+          "source": [
+            1,
+            0,
+            0,
+            0
+          ],
+          "witness": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "physical_arc": [
+            0,
+            1
+          ],
+          "source": [
+            1,
+            0,
+            0,
+            0
+          ],
+          "witness": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "physical_arc": [
+            1,
+            2
+          ],
+          "source": [
+            1,
+            0,
+            0,
+            0
+          ],
+          "witness": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "physical_arc": [
+            2,
+            3
+          ],
+          "source": [
+            1,
+            0,
+            0,
+            0
+          ],
+          "witness": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "physical_arc": [
+            3,
+            0
+          ],
+          "source": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "witness": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "physical_arc": [
+            0,
+            1
+          ],
+          "source": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "witness": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "physical_arc": [
+            1,
+            2
+          ],
+          "source": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "witness": [
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "n": 5,
+      "modes": {
+        "A": {
+          "states": 10240,
+          "bijective": true,
+          "conserves_source_count": true
+        },
+        "B": {
+          "states": 10240,
+          "bijective": true,
+          "conserves_source_count": true
+        }
+      },
+      "dihedral_exact_equivariance_checks": 204800,
+      "physical_trajectory_initial": {
+        "prev": 4,
+        "cur": 0,
+        "source": [
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "witness": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "trajectory_A": [
+        {
+          "physical_arc": [
+            0,
+            1
+          ],
+          "source": [
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "witness": [
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "physical_arc": [
+            1,
+            2
+          ],
+          "source": [
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "witness": [
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "physical_arc": [
+            2,
+            3
+          ],
+          "source": [
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "witness": [
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "physical_arc": [
+            3,
+            4
+          ],
+          "source": [
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "witness": [
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "physical_arc": [
+            4,
+            0
+          ],
+          "source": [
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "witness": [
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "physical_arc": [
+            0,
+            1
+          ],
+          "source": [
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "witness": [
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "physical_arc": [
+            1,
+            2
+          ],
+          "source": [
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "witness": [
+            1,
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "physical_arc": [
+            2,
+            3
+          ],
+          "source": [
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "witness": [
+            1,
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "physical_arc": [
+            3,
+            4
+          ],
+          "source": [
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "witness": [
+            1,
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "physical_arc": [
+            4,
+            0
+          ],
+          "source": [
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "witness": [
+            1,
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "physical_arc": [
+            0,
+            1
+          ],
+          "source": [
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "witness": [
+            0,
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "physical_arc": [
+            1,
+            2
+          ],
+          "source": [
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "witness": [
+            0,
+            1,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "trajectory_B": [
+        {
+          "physical_arc": [
+            0,
+            1
+          ],
+          "source": [
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "witness": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "physical_arc": [
+            1,
+            2
+          ],
+          "source": [
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "witness": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "physical_arc": [
+            2,
+            3
+          ],
+          "source": [
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "witness": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "physical_arc": [
+            3,
+            4
+          ],
+          "source": [
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "witness": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "physical_arc": [
+            4,
+            0
+          ],
+          "source": [
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "witness": [
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "physical_arc": [
+            0,
+            1
+          ],
+          "source": [
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "witness": [
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "physical_arc": [
+            1,
+            2
+          ],
+          "source": [
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "witness": [
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "physical_arc": [
+            2,
+            3
+          ],
+          "source": [
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "witness": [
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "physical_arc": [
+            3,
+            4
+          ],
+          "source": [
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "witness": [
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "physical_arc": [
+            4,
+            0
+          ],
+          "source": [
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "witness": [
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "physical_arc": [
+            0,
+            1
+          ],
+          "source": [
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "witness": [
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "physical_arc": [
+            1,
+            2
+          ],
+          "source": [
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "witness": [
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "n": 6,
+      "modes": {
+        "A": {
+          "states": 49152,
+          "bijective": true,
+          "conserves_source_count": true
+        },
+        "B": {
+          "states": 49152,
+          "bijective": true,
+          "conserves_source_count": true
+        }
+      },
+      "dihedral_exact_equivariance_checks": 0,
+      "physical_trajectory_initial": {
+        "prev": 5,
+        "cur": 0,
+        "source": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "witness": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "trajectory_A": [
+        {
+          "physical_arc": [
+            0,
+            1
+          ],
+          "source": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "witness": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "physical_arc": [
+            1,
+            2
+          ],
+          "source": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "witness": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "physical_arc": [
+            2,
+            3
+          ],
+          "source": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "witness": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "physical_arc": [
+            3,
+            4
+          ],
+          "source": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "witness": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "physical_arc": [
+            4,
+            5
+          ],
+          "source": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "witness": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "physical_arc": [
+            5,
+            0
+          ],
+          "source": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "witness": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "physical_arc": [
+            0,
+            1
+          ],
+          "source": [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "witness": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "physical_arc": [
+            1,
+            2
+          ],
+          "source": [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "witness": [
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "physical_arc": [
+            2,
+            3
+          ],
+          "source": [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "witness": [
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "physical_arc": [
+            3,
+            4
+          ],
+          "source": [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "witness": [
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "physical_arc": [
+            4,
+            5
+          ],
+          "source": [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "witness": [
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "physical_arc": [
+            5,
+            0
+          ],
+          "source": [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "witness": [
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "physical_arc": [
+            0,
+            1
+          ],
+          "source": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "witness": [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "physical_arc": [
+            1,
+            2
+          ],
+          "source": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "witness": [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "trajectory_B": [
+        {
+          "physical_arc": [
+            0,
+            1
+          ],
+          "source": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "witness": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "physical_arc": [
+            1,
+            2
+          ],
+          "source": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "witness": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "physical_arc": [
+            2,
+            3
+          ],
+          "source": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "witness": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "physical_arc": [
+            3,
+            4
+          ],
+          "source": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "witness": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "physical_arc": [
+            4,
+            5
+          ],
+          "source": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "witness": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "physical_arc": [
+            5,
+            0
+          ],
+          "source": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "witness": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "physical_arc": [
+            0,
+            1
+          ],
+          "source": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "witness": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "physical_arc": [
+            1,
+            2
+          ],
+          "source": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "witness": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "physical_arc": [
+            2,
+            3
+          ],
+          "source": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "witness": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "physical_arc": [
+            3,
+            4
+          ],
+          "source": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "witness": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "physical_arc": [
+            4,
+            5
+          ],
+          "source": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "witness": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "physical_arc": [
+            5,
+            0
+          ],
+          "source": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "witness": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "physical_arc": [
+            0,
+            1
+          ],
+          "source": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "witness": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "physical_arc": [
+            1,
+            2
+          ],
+          "source": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "witness": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      ]
+    }
+  ],
+  "total_bijective_checks": 123648,
+  "star_symmetry_cases": [
+    {
+      "degree": 2,
+      "canonical_unmarked_next_neighbor": false,
+      "canonical_nonbacktracking_successor_given_incoming": true
+    },
+    {
+      "degree": 3,
+      "canonical_unmarked_next_neighbor": false,
+      "canonical_nonbacktracking_successor_given_incoming": false
+    },
+    {
+      "degree": 4,
+      "canonical_unmarked_next_neighbor": false,
+      "canonical_nonbacktracking_successor_given_incoming": false
+    },
+    {
+      "degree": 5,
+      "canonical_unmarked_next_neighbor": false,
+      "canonical_nonbacktracking_successor_given_incoming": false
+    },
+    {
+      "degree": 6,
+      "canonical_unmarked_next_neighbor": false,
+      "canonical_nonbacktracking_successor_given_incoming": false
+    },
+    {
+      "degree": 7,
+      "canonical_unmarked_next_neighbor": false,
+      "canonical_nonbacktracking_successor_given_incoming": false
+    },
+    {
+      "degree": 8,
+      "canonical_unmarked_next_neighbor": false,
+      "canonical_nonbacktracking_successor_given_incoming": false
+    }
+  ],
+  "negative_result": "Even with a physically active distinguished contact, a locally reversible excitation-conserving source–observer two-way coupled microevent, no global time or random channel choice, and graph-symmetry equivariance, A and B are distinct allowed micro-laws on exactly the same state space. Mere differentiation/observer inclusion/locality/invertibility/conservation do not uniquely generate laws.",
+  "limitations": [
+    "The graph, active port, two binary registers, excitation notion, XOR, source-swap obligation, and event succession were CHOSEN; not obtained from P0–P11.",
+    "The event count is a model calculation index, not a primitive ontic time; physical inter-event duration and selection in higher degree are not generated.",
+    "Both modes are finite permutations with uniform invariant microstate measure; initial/prepared distribution and relative frequencies remain physically underdetermined.",
+    "No proof that any quantum field, Lorentz law, Born, gravity, or actual particle dynamics follows.",
+    "Not a definition of subjective experience or a criterion privileging human participants over atoms or galaxies."
+  ]
+}

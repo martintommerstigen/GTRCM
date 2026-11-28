@@ -1,0 +1,868 @@
+{
+  "status": [
+    "SRC",
+    "REP",
+    "DER",
+    "DEM",
+    "NEG",
+    "OPEN"
+  ],
+  "source": "Independent program based on Truls's 2026-10-28 K4 token+edge-bit+local-clock law",
+  "physical_state_roles": "source token at root0, six physical archive bits at edges, physical clock bit0; readout by local root source-vs-clock and per-root-bond event port",
+  "physical_access_direct": "four pairs of current loop records share the identical three root-incident archive bits",
+  "physical_access_dynamic": "for every chosen eta>0, local source/clock first-event distribution distinguishes all four previously hidden pairs",
+  "eta_zero": "all four hidden pairs indistinguishable to this physically specified first-event protocol",
+  "closed_form_blank_source_move": "4/(9+10eta)",
+  "closed_form_hidden_triangle_source_move": "4/9",
+  "closed_form_TV_blank_vs_hidden": "40eta/(9*(9+10eta))",
+  "small_eta_TV": "(40/81)eta+O(eta**2)",
+  "outcome_basis": [
+    "source_exits_along_root_bond_01",
+    "source_exits_along_root_bond_02",
+    "source_exits_along_root_bond_03",
+    "physical_local_clock_flips"
+  ],
+  "pairs_per_eta": 4,
+  "conditions": [
+    {
+      "eta": "0",
+      "pairs": [
+        {
+          "root_snapshot": [
+            0,
+            0,
+            0
+          ],
+          "physical_archive_masks": [
+            0,
+            56
+          ],
+          "root_local_clock_and_3_port_probs_a": [
+            "4/27",
+            "4/27",
+            "4/27",
+            "5/9"
+          ],
+          "root_local_clock_and_3_port_probs_b": [
+            "4/27",
+            "4/27",
+            "4/27",
+            "5/9"
+          ],
+          "total_variation_exact": "0",
+          "optimal_single_trial_success": 0.5,
+          "mutual_info_bits_if_uniform_hidden": 0.0,
+          "Bhattacharyya_overlap": 1.0,
+          "sufficient_independent_reps_error_at_most_5pct": null
+        },
+        {
+          "root_snapshot": [
+            0,
+            1,
+            1
+          ],
+          "physical_archive_masks": [
+            30,
+            38
+          ],
+          "root_local_clock_and_3_port_probs_a": [
+            "4/27",
+            "4/27",
+            "4/27",
+            "5/9"
+          ],
+          "root_local_clock_and_3_port_probs_b": [
+            "4/27",
+            "4/27",
+            "4/27",
+            "5/9"
+          ],
+          "total_variation_exact": "0",
+          "optimal_single_trial_success": 0.5,
+          "mutual_info_bits_if_uniform_hidden": 0.0,
+          "Bhattacharyya_overlap": 1.0,
+          "sufficient_independent_reps_error_at_most_5pct": null
+        },
+        {
+          "root_snapshot": [
+            1,
+            0,
+            1
+          ],
+          "physical_archive_masks": [
+            21,
+            45
+          ],
+          "root_local_clock_and_3_port_probs_a": [
+            "4/27",
+            "4/27",
+            "4/27",
+            "5/9"
+          ],
+          "root_local_clock_and_3_port_probs_b": [
+            "4/27",
+            "4/27",
+            "4/27",
+            "5/9"
+          ],
+          "total_variation_exact": "0",
+          "optimal_single_trial_success": 0.5,
+          "mutual_info_bits_if_uniform_hidden": 0.0,
+          "Bhattacharyya_overlap": 1.0,
+          "sufficient_independent_reps_error_at_most_5pct": null
+        },
+        {
+          "root_snapshot": [
+            1,
+            1,
+            0
+          ],
+          "physical_archive_masks": [
+            11,
+            51
+          ],
+          "root_local_clock_and_3_port_probs_a": [
+            "4/27",
+            "4/27",
+            "4/27",
+            "5/9"
+          ],
+          "root_local_clock_and_3_port_probs_b": [
+            "4/27",
+            "4/27",
+            "4/27",
+            "5/9"
+          ],
+          "total_variation_exact": "0",
+          "optimal_single_trial_success": 0.5,
+          "mutual_info_bits_if_uniform_hidden": 0.0,
+          "Bhattacharyya_overlap": 1.0,
+          "sufficient_independent_reps_error_at_most_5pct": null
+        }
+      ],
+      "minimum_tv": 0.0,
+      "maximum_tv": 0.0
+    },
+    {
+      "eta": "1/100",
+      "pairs": [
+        {
+          "root_snapshot": [
+            0,
+            0,
+            0
+          ],
+          "physical_archive_masks": [
+            0,
+            56
+          ],
+          "root_local_clock_and_3_port_probs_a": [
+            "40/273",
+            "40/273",
+            "40/273",
+            "51/91"
+          ],
+          "root_local_clock_and_3_port_probs_b": [
+            "4/27",
+            "4/27",
+            "4/27",
+            "5/9"
+          ],
+          "total_variation_exact": "4/819",
+          "optimal_single_trial_success": 0.5024420024420024,
+          "mutual_info_bits_if_uniform_hidden": 1.7441410736784846e-05,
+          "Bhattacharyya_overlap": 0.9999879105096346,
+          "sufficient_independent_reps_error_at_most_5pct": 190461
+        },
+        {
+          "root_snapshot": [
+            0,
+            1,
+            1
+          ],
+          "physical_archive_masks": [
+            30,
+            38
+          ],
+          "root_local_clock_and_3_port_probs_a": [
+            "208/1381",
+            "204/1381",
+            "204/1381",
+            "765/1381"
+          ],
+          "root_local_clock_and_3_port_probs_b": [
+            "4/27",
+            "4/27",
+            "4/27",
+            "5/9"
+          ],
+          "total_variation_exact": "92/37287",
+          "optimal_single_trial_success": 0.5012336739346153,
+          "mutual_info_bits_if_uniform_hidden": 8.64006742018475e-06,
+          "Bhattacharyya_overlap": 0.9999940111325163,
+          "sufficient_independent_reps_error_at_most_5pct": 384477
+        },
+        {
+          "root_snapshot": [
+            1,
+            0,
+            1
+          ],
+          "physical_archive_masks": [
+            21,
+            45
+          ],
+          "root_local_clock_and_3_port_probs_a": [
+            "4/27",
+            "4/27",
+            "4/27",
+            "5/9"
+          ],
+          "root_local_clock_and_3_port_probs_b": [
+            "204/1381",
+            "208/1381",
+            "204/1381",
+            "765/1381"
+          ],
+          "total_variation_exact": "92/37287",
+          "optimal_single_trial_success": 0.5012336739346153,
+          "mutual_info_bits_if_uniform_hidden": 8.64006742018475e-06,
+          "Bhattacharyya_overlap": 0.9999940111325163,
+          "sufficient_independent_reps_error_at_most_5pct": 384477
+        },
+        {
+          "root_snapshot": [
+            1,
+            1,
+            0
+          ],
+          "physical_archive_masks": [
+            11,
+            51
+          ],
+          "root_local_clock_and_3_port_probs_a": [
+            "4/27",
+            "4/27",
+            "4/27",
+            "5/9"
+          ],
+          "root_local_clock_and_3_port_probs_b": [
+            "204/1381",
+            "204/1381",
+            "208/1381",
+            "765/1381"
+          ],
+          "total_variation_exact": "92/37287",
+          "optimal_single_trial_success": 0.5012336739346153,
+          "mutual_info_bits_if_uniform_hidden": 8.64006742018475e-06,
+          "Bhattacharyya_overlap": 0.9999940111325163,
+          "sufficient_independent_reps_error_at_most_5pct": 384477
+        }
+      ],
+      "minimum_tv": 0.002467347869230563,
+      "maximum_tv": 0.004884004884004884
+    },
+    {
+      "eta": "1/10",
+      "pairs": [
+        {
+          "root_snapshot": [
+            0,
+            0,
+            0
+          ],
+          "physical_archive_masks": [
+            0,
+            56
+          ],
+          "root_local_clock_and_3_port_probs_a": [
+            "2/15",
+            "2/15",
+            "2/15",
+            "3/5"
+          ],
+          "root_local_clock_and_3_port_probs_b": [
+            "4/27",
+            "4/27",
+            "4/27",
+            "5/9"
+          ],
+          "total_variation_exact": "2/45",
+          "optimal_single_trial_success": 0.5222222222222223,
+          "mutual_info_bits_if_uniform_hidden": 0.0014607596921956123,
+          "Bhattacharyya_overlap": 0.9989872905454097,
+          "sufficient_independent_reps_error_at_most_5pct": 2273
+        },
+        {
+          "root_snapshot": [
+            0,
+            1,
+            1
+          ],
+          "physical_archive_masks": [
+            30,
+            38
+          ],
+          "root_local_clock_and_3_port_probs_a": [
+            "14/83",
+            "12/83",
+            "12/83",
+            "45/83"
+          ],
+          "root_local_clock_and_3_port_probs_b": [
+            "4/27",
+            "4/27",
+            "4/27",
+            "5/9"
+          ],
+          "total_variation_exact": "46/2241",
+          "optimal_single_trial_success": 0.5102632753235163,
+          "mutual_info_bits_if_uniform_hidden": 0.000570279727870382,
+          "Bhattacharyya_overlap": 0.9996045947978055,
+          "sufficient_independent_reps_error_at_most_5pct": 5823
+        },
+        {
+          "root_snapshot": [
+            1,
+            0,
+            1
+          ],
+          "physical_archive_masks": [
+            21,
+            45
+          ],
+          "root_local_clock_and_3_port_probs_a": [
+            "4/27",
+            "4/27",
+            "4/27",
+            "5/9"
+          ],
+          "root_local_clock_and_3_port_probs_b": [
+            "12/83",
+            "14/83",
+            "12/83",
+            "45/83"
+          ],
+          "total_variation_exact": "46/2241",
+          "optimal_single_trial_success": 0.5102632753235163,
+          "mutual_info_bits_if_uniform_hidden": 0.000570279727870382,
+          "Bhattacharyya_overlap": 0.9996045947978055,
+          "sufficient_independent_reps_error_at_most_5pct": 5823
+        },
+        {
+          "root_snapshot": [
+            1,
+            1,
+            0
+          ],
+          "physical_archive_masks": [
+            11,
+            51
+          ],
+          "root_local_clock_and_3_port_probs_a": [
+            "4/27",
+            "4/27",
+            "4/27",
+            "5/9"
+          ],
+          "root_local_clock_and_3_port_probs_b": [
+            "12/83",
+            "12/83",
+            "14/83",
+            "45/83"
+          ],
+          "total_variation_exact": "46/2241",
+          "optimal_single_trial_success": 0.5102632753235163,
+          "mutual_info_bits_if_uniform_hidden": 0.000570279727870382,
+          "Bhattacharyya_overlap": 0.9996045947978055,
+          "sufficient_independent_reps_error_at_most_5pct": 5823
+        }
+      ],
+      "minimum_tv": 0.020526550647032574,
+      "maximum_tv": 0.044444444444444446
+    },
+    {
+      "eta": "1/2",
+      "pairs": [
+        {
+          "root_snapshot": [
+            0,
+            0,
+            0
+          ],
+          "physical_archive_masks": [
+            0,
+            56
+          ],
+          "root_local_clock_and_3_port_probs_a": [
+            "2/21",
+            "2/21",
+            "2/21",
+            "5/7"
+          ],
+          "root_local_clock_and_3_port_probs_b": [
+            "4/27",
+            "4/27",
+            "4/27",
+            "5/9"
+          ],
+          "total_variation_exact": "10/63",
+          "optimal_single_trial_success": 0.5793650793650794,
+          "mutual_info_bits_if_uniform_hidden": 0.01972051747517578,
+          "Bhattacharyya_overlap": 0.9862891108986112,
+          "sufficient_independent_reps_error_at_most_5pct": 167
+        },
+        {
+          "root_snapshot": [
+            0,
+            1,
+            1
+          ],
+          "physical_archive_masks": [
+            30,
+            38
+          ],
+          "root_local_clock_and_3_port_probs_a": [
+            "6/29",
+            "4/29",
+            "4/29",
+            "15/29"
+          ],
+          "root_local_clock_and_3_port_probs_b": [
+            "4/27",
+            "4/27",
+            "4/27",
+            "5/9"
+          ],
+          "total_variation_exact": "46/783",
+          "optimal_single_trial_success": 0.5293742017879949,
+          "mutual_info_bits_if_uniform_hidden": 0.004279183057715796,
+          "Bhattacharyya_overlap": 0.9970281871886062,
+          "sufficient_independent_reps_error_at_most_5pct": 774
+        },
+        {
+          "root_snapshot": [
+            1,
+            0,
+            1
+          ],
+          "physical_archive_masks": [
+            21,
+            45
+          ],
+          "root_local_clock_and_3_port_probs_a": [
+            "4/27",
+            "4/27",
+            "4/27",
+            "5/9"
+          ],
+          "root_local_clock_and_3_port_probs_b": [
+            "4/29",
+            "6/29",
+            "4/29",
+            "15/29"
+          ],
+          "total_variation_exact": "46/783",
+          "optimal_single_trial_success": 0.5293742017879949,
+          "mutual_info_bits_if_uniform_hidden": 0.004279183057715796,
+          "Bhattacharyya_overlap": 0.9970281871886062,
+          "sufficient_independent_reps_error_at_most_5pct": 774
+        },
+        {
+          "root_snapshot": [
+            1,
+            1,
+            0
+          ],
+          "physical_archive_masks": [
+            11,
+            51
+          ],
+          "root_local_clock_and_3_port_probs_a": [
+            "4/27",
+            "4/27",
+            "4/27",
+            "5/9"
+          ],
+          "root_local_clock_and_3_port_probs_b": [
+            "4/29",
+            "4/29",
+            "6/29",
+            "15/29"
+          ],
+          "total_variation_exact": "46/783",
+          "optimal_single_trial_success": 0.5293742017879949,
+          "mutual_info_bits_if_uniform_hidden": 0.004279183057715796,
+          "Bhattacharyya_overlap": 0.9970281871886062,
+          "sufficient_independent_reps_error_at_most_5pct": 774
+        }
+      ],
+      "minimum_tv": 0.05874840357598978,
+      "maximum_tv": 0.15873015873015872
+    },
+    {
+      "eta": "1",
+      "pairs": [
+        {
+          "root_snapshot": [
+            0,
+            0,
+            0
+          ],
+          "physical_archive_masks": [
+            0,
+            56
+          ],
+          "root_local_clock_and_3_port_probs_a": [
+            "4/57",
+            "4/57",
+            "4/57",
+            "15/19"
+          ],
+          "root_local_clock_and_3_port_probs_b": [
+            "4/27",
+            "4/27",
+            "4/27",
+            "5/9"
+          ],
+          "total_variation_exact": "40/171",
+          "optimal_single_trial_success": 0.6169590643274854,
+          "mutual_info_bits_if_uniform_hidden": 0.0455547265476024,
+          "Bhattacharyya_overlap": 0.9681538236932709,
+          "sufficient_independent_reps_error_at_most_5pct": 72
+        },
+        {
+          "root_snapshot": [
+            0,
+            1,
+            1
+          ],
+          "physical_archive_masks": [
+            30,
+            38
+          ],
+          "root_local_clock_and_3_port_probs_a": [
+            "20/89",
+            "12/89",
+            "12/89",
+            "45/89"
+          ],
+          "root_local_clock_and_3_port_probs_b": [
+            "4/27",
+            "4/27",
+            "4/27",
+            "5/9"
+          ],
+          "total_variation_exact": "184/2403",
+          "optimal_single_trial_success": 0.5382854764877236,
+          "mutual_info_bits_if_uniform_hidden": 0.007012035358246127,
+          "Bhattacharyya_overlap": 0.9951252251728672,
+          "sufficient_independent_reps_error_at_most_5pct": 472
+        },
+        {
+          "root_snapshot": [
+            1,
+            0,
+            1
+          ],
+          "physical_archive_masks": [
+            21,
+            45
+          ],
+          "root_local_clock_and_3_port_probs_a": [
+            "4/27",
+            "4/27",
+            "4/27",
+            "5/9"
+          ],
+          "root_local_clock_and_3_port_probs_b": [
+            "12/89",
+            "20/89",
+            "12/89",
+            "45/89"
+          ],
+          "total_variation_exact": "184/2403",
+          "optimal_single_trial_success": 0.5382854764877236,
+          "mutual_info_bits_if_uniform_hidden": 0.007012035358246127,
+          "Bhattacharyya_overlap": 0.9951252251728672,
+          "sufficient_independent_reps_error_at_most_5pct": 472
+        },
+        {
+          "root_snapshot": [
+            1,
+            1,
+            0
+          ],
+          "physical_archive_masks": [
+            11,
+            51
+          ],
+          "root_local_clock_and_3_port_probs_a": [
+            "4/27",
+            "4/27",
+            "4/27",
+            "5/9"
+          ],
+          "root_local_clock_and_3_port_probs_b": [
+            "12/89",
+            "12/89",
+            "20/89",
+            "45/89"
+          ],
+          "total_variation_exact": "184/2403",
+          "optimal_single_trial_success": 0.5382854764877236,
+          "mutual_info_bits_if_uniform_hidden": 0.007012035358246127,
+          "Bhattacharyya_overlap": 0.9951252251728672,
+          "sufficient_independent_reps_error_at_most_5pct": 472
+        }
+      ],
+      "minimum_tv": 0.07657095297544736,
+      "maximum_tv": 0.23391812865497075
+    },
+    {
+      "eta": "2",
+      "pairs": [
+        {
+          "root_snapshot": [
+            0,
+            0,
+            0
+          ],
+          "physical_archive_masks": [
+            0,
+            56
+          ],
+          "root_local_clock_and_3_port_probs_a": [
+            "4/87",
+            "4/87",
+            "4/87",
+            "25/29"
+          ],
+          "root_local_clock_and_3_port_probs_b": [
+            "4/27",
+            "4/27",
+            "4/27",
+            "5/9"
+          ],
+          "total_variation_exact": "80/261",
+          "optimal_single_trial_success": 0.6532567049808429,
+          "mutual_info_bits_if_uniform_hidden": 0.08531524737214569,
+          "Bhattacharyya_overlap": 0.9396394496839022,
+          "sufficient_independent_reps_error_at_most_5pct": 37
+        },
+        {
+          "root_snapshot": [
+            0,
+            1,
+            1
+          ],
+          "physical_archive_masks": [
+            30,
+            38
+          ],
+          "root_local_clock_and_3_port_probs_a": [
+            "36/151",
+            "20/151",
+            "20/151",
+            "75/151"
+          ],
+          "root_local_clock_and_3_port_probs_b": [
+            "4/27",
+            "4/27",
+            "4/27",
+            "5/9"
+          ],
+          "total_variation_exact": "368/4077",
+          "optimal_single_trial_success": 0.5451312239391709,
+          "mutual_info_bits_if_uniform_hidden": 0.009494601886742782,
+          "Bhattacharyya_overlap": 0.9933936210450818,
+          "sufficient_independent_reps_error_at_most_5pct": 348
+        },
+        {
+          "root_snapshot": [
+            1,
+            0,
+            1
+          ],
+          "physical_archive_masks": [
+            21,
+            45
+          ],
+          "root_local_clock_and_3_port_probs_a": [
+            "4/27",
+            "4/27",
+            "4/27",
+            "5/9"
+          ],
+          "root_local_clock_and_3_port_probs_b": [
+            "20/151",
+            "36/151",
+            "20/151",
+            "75/151"
+          ],
+          "total_variation_exact": "368/4077",
+          "optimal_single_trial_success": 0.5451312239391709,
+          "mutual_info_bits_if_uniform_hidden": 0.009494601886742782,
+          "Bhattacharyya_overlap": 0.9933936210450818,
+          "sufficient_independent_reps_error_at_most_5pct": 348
+        },
+        {
+          "root_snapshot": [
+            1,
+            1,
+            0
+          ],
+          "physical_archive_masks": [
+            11,
+            51
+          ],
+          "root_local_clock_and_3_port_probs_a": [
+            "4/27",
+            "4/27",
+            "4/27",
+            "5/9"
+          ],
+          "root_local_clock_and_3_port_probs_b": [
+            "20/151",
+            "20/151",
+            "36/151",
+            "75/151"
+          ],
+          "total_variation_exact": "368/4077",
+          "optimal_single_trial_success": 0.5451312239391709,
+          "mutual_info_bits_if_uniform_hidden": 0.009494601886742782,
+          "Bhattacharyya_overlap": 0.9933936210450818,
+          "sufficient_independent_reps_error_at_most_5pct": 348
+        }
+      ],
+      "minimum_tv": 0.09026244787834192,
+      "maximum_tv": 0.3065134099616858
+    },
+    {
+      "eta": "5",
+      "pairs": [
+        {
+          "root_snapshot": [
+            0,
+            0,
+            0
+          ],
+          "physical_archive_masks": [
+            0,
+            56
+          ],
+          "root_local_clock_and_3_port_probs_a": [
+            "4/177",
+            "4/177",
+            "4/177",
+            "55/59"
+          ],
+          "root_local_clock_and_3_port_probs_b": [
+            "4/27",
+            "4/27",
+            "4/27",
+            "5/9"
+          ],
+          "total_variation_exact": "200/531",
+          "optimal_single_trial_success": 0.6883239171374764,
+          "mutual_info_bits_if_uniform_hidden": 0.14647420181022985,
+          "Bhattacharyya_overlap": 0.8932314972883864,
+          "sufficient_independent_reps_error_at_most_5pct": 21
+        },
+        {
+          "root_snapshot": [
+            0,
+            1,
+            1
+          ],
+          "physical_archive_masks": [
+            30,
+            38
+          ],
+          "root_local_clock_and_3_port_probs_a": [
+            "84/337",
+            "44/337",
+            "44/337",
+            "165/337"
+          ],
+          "root_local_clock_and_3_port_probs_b": [
+            "4/27",
+            "4/27",
+            "4/27",
+            "5/9"
+          ],
+          "total_variation_exact": "920/9099",
+          "optimal_single_trial_success": 0.5505550060446203,
+          "mutual_info_bits_if_uniform_hidden": 0.011683411492833695,
+          "Bhattacharyya_overlap": 0.991864803799412,
+          "sufficient_independent_reps_error_at_most_5pct": 282
+        },
+        {
+          "root_snapshot": [
+            1,
+            0,
+            1
+          ],
+          "physical_archive_masks": [
+            21,
+            45
+          ],
+          "root_local_clock_and_3_port_probs_a": [
+            "4/27",
+            "4/27",
+            "4/27",
+            "5/9"
+          ],
+          "root_local_clock_and_3_port_probs_b": [
+            "44/337",
+            "84/337",
+            "44/337",
+            "165/337"
+          ],
+          "total_variation_exact": "920/9099",
+          "optimal_single_trial_success": 0.5505550060446203,
+          "mutual_info_bits_if_uniform_hidden": 0.011683411492833695,
+          "Bhattacharyya_overlap": 0.991864803799412,
+          "sufficient_independent_reps_error_at_most_5pct": 282
+        },
+        {
+          "root_snapshot": [
+            1,
+            1,
+            0
+          ],
+          "physical_archive_masks": [
+            11,
+            51
+          ],
+          "root_local_clock_and_3_port_probs_a": [
+            "4/27",
+            "4/27",
+            "4/27",
+            "5/9"
+          ],
+          "root_local_clock_and_3_port_probs_b": [
+            "44/337",
+            "44/337",
+            "84/337",
+            "165/337"
+          ],
+          "total_variation_exact": "920/9099",
+          "optimal_single_trial_success": 0.5505550060446203,
+          "mutual_info_bits_if_uniform_hidden": 0.011683411492833695,
+          "Bhattacharyya_overlap": 0.991864803799412,
+          "sufficient_independent_reps_error_at_most_5pct": 282
+        }
+      ],
+      "minimum_tv": 0.10111001208924057,
+      "maximum_tv": 0.3766478342749529
+    }
+  ],
+  "restrictions": [
+    "All finite graph/clock/eta/local-event probabilities are already represented; not nature's law.",
+    "A physical event-type latch, resource prep and reset are assumed for a single trial, not derived.",
+    "Bhattacharyya bound assumes iid physically reset preparations and correct source/latch access.",
+    "An internal decoder, energy budget and lived phenomenology are not derived.",
+    "No claim of uniquely selected eta, real Planck constant, Standard Model or gravity."
+  ]
+}
