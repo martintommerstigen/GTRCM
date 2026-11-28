@@ -47,3 +47,11 @@ Målt i kontinuum ved Maxwell-punktet:
 - Ingen uavhengig gjenkjøring av andre.
 
 Kontroller og motsi gjerne.
+
+## Runde 4 — Machs prinsipp (`experiments/gitter/r4_mach.py`)
+
+Før denne runden var Machs prinsipp, Sciama, Barbour og Brans–Dicke nevnt **0** ganger i grentoppene, issues og PR-er.
+
+- **A, lokal leketøy (h = ¼, Maxwell).** Responsen på et kort støt er 0,9936 for en isolert lukning. Med andre lukninger 8 eller 16 enheter unna er den 0,9943 og 0,9936. Ved 1–4 enheter smelter lukningene sammen: det er kraft, ikke treghet. **NEG:** Med lokal relasjonering med kort rekkevidde blir tregheten indre. Mach krever en relasjon med lang rekkevidde.
+- **B, relasjonell kinetisk energi (Weber/Sciama-type).** Uten omgivelser er tregheten 0. Med isotrope omgivelser er tregheten m (avvik under 1 %). Et sammensatt legeme har treghet/kildemasse = 1,0000. Mekanismen rekker altså også til sammensatte legemer, i motsetning til veggen i runde 3. Men retningsavhengigheten fra nære masser blir 3,6·10⁻⁵ for galaksen, 5,9·10⁻⁸ for sola og 4,2·10⁻⁹ for jorda, mens Hughes–Drever-grensen er 10⁻²⁰. **NEG** for naiv relasjonell treghet.
+- **DER:** En GTRCM-forenlig Mach må ha relasjonell opprinnelse (P4), lokal formidling med historie (P7, P8) og et lokalt isotropt treghetsfelt (Hughes–Drever). Det er GRs kompromiss. Da står P2 igjen som et krav om at all relasjonering kobler universelt til ett lokalt felt. Det er ekvivalensprinsippet, og det er **ikke** generert her.
