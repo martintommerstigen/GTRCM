@@ -1,0 +1,7 @@
+Laget i Gitters arbeidsområde (claude.ai), 29.11.2026. sha256:
+4339b67a044b613def26fb7f1fc960ac628c20c7833fbe28783f42e5c089d958  PREREG.md
+a69af70d606a201aab327505f58402e7fc9c360cd24af53ab92d035b99604d4d  pakker.json (de fem meldingene, ordrett; tekstene ligger også i selve ChatGPT-samtalene i kobling.json)
+b984f912153826f5d62a7b272bef69da5d835931c60a8e34319c0515c5d03fe1  utfordringer_resultat.json (FORSEGLET til fase 2)
+8bd9a236b2805526982699c70523a8f619b78ee44ea956c86a0b8445e6bb4483  kobling.json
+Rekkefølge: PREREG skrevet og hashet -> utfordringer kjørt og forseglet -> pakker sendt -> DeepSeek velger utfordring blindt -> fase 1-svar samles.
+Blindt valg: DeepSeek, ny tråd https://chat.deepseek.com/a/chat/s/05064e6a-e093-4482-9ea6-5920da01a54d, fikk bare «velg ett heltall 1–4», svarte 3 -> utfordring 3_forsinkelse_10 (forsinkelse 10 i stedet for 3). Valgt etter at fase 1 var sendt, før noen svar var lest.

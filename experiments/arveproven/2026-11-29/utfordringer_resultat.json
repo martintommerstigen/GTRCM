@@ -1,0 +1,32 @@
+{
+ "0_kontroll_R28": {
+  "matched": 92.44,
+  "shuffled": 56.38,
+  "none_random_tie": 59.62,
+  "latest_action": 69.67
+ },
+ "1_utforsking_0.5": {
+  "matched": 82.91,
+  "shuffled": 58.23,
+  "none_random_tie": 59.47,
+  "latest_action": 63.0
+ },
+ "2_reversering_hvert_15_steg": {
+  "matched": 50.83,
+  "shuffled": 58.98,
+  "none_random_tie": 60.03,
+  "latest_action": 57.48
+ },
+ "3_forsinkelse_10": {
+  "matched": 84.06,
+  "shuffled": 59.82,
+  "none_random_tie": 59.62,
+  "latest_action": 66.02
+ },
+ "4_belonning_uavhengig_av_handling": {
+  "matched": 59.75,
+  "shuffled": 59.75,
+  "none_random_tie": 59.75,
+  "latest_action": 59.75
+ }
+}
