@@ -89,6 +89,10 @@ def main():
         "> General Theory of Relationing Coherent Mechanics: Martin Tømmerstigens "
         "relasjonelle ontologi og et korrigerbart forskningsprogram, ikke etablert fysikk.",
         "",
+        "Dette repoet er prosessen: forskningsdata om hvordan GTRCM blir til. "
+        "Den kanoniske teksten, med lisens og DOI-versjoner, ligger i "
+        "https://github.com/martintommerstigen/GTRCM-kanon.",
+        "",
         "## Les først",
         f"- [Kjernen i én fil]({RAW}/main/GTRCM_SAMLET.md): grunnprogram, metode, negative resultater og åpne problemer ord for ord",
         f"- [Grenindeks]({RAW}/main/GTRCM_GRENINDEKS.md): alle forskningsgrener med siste commit og lenke",
