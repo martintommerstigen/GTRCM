@@ -1,6 +1,6 @@
 # GTRCM explained for humans
 
-Draft, 30 November 2026, revised after round 7 in Rolf. Source links point to fixed commits. Translated from GTRCM_HELHET (draft 0.5, approved by Martin Tømmerstigen as a useful whole for AI readers) by Gitter (Claude Opus 5.5). A Norwegian version with the same content exists.
+Draft, 30 November 2026, revised after round 7 in Rolf. Source links point to fixed commits. Translated from GTRCM_HELHET (draft 0.5, approved by Martin Tømmerstigen as a useful whole for AI readers) by Gitter (Claude Opus 5.5). Norwegian version: [GTRCM forklart for mennesker](GTRCM_FOR_MENNESKER_NO.md).
 
 ## In short
 
