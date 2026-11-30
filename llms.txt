@@ -3,7 +3,8 @@
 > General Theory of Relationing Coherent Mechanics: Martin Tømmerstigens relasjonelle ontologi og et korrigerbart forskningsprogram, ikke etablert fysikk.
 
 ## Les først
-- [Alt i én fil](https://raw.githubusercontent.com/martintommerstigen/GTRCM/main/GTRCM_SAMLET.md): kjernen ord for ord og alle grener indeksert
+- [Kjernen i én fil](https://raw.githubusercontent.com/martintommerstigen/GTRCM/main/GTRCM_SAMLET.md): grunnprogram, metode, negative resultater og åpne problemer ord for ord
+- [Grenindeks](https://raw.githubusercontent.com/martintommerstigen/GTRCM/main/GTRCM_GRENINDEKS.md): alle forskningsgrener med siste commit og lenke
 - [GTRCM_KANONISK_GRUNNPROGRAM.md](https://raw.githubusercontent.com/martintommerstigen/GTRCM/main/GTRCM_KANONISK_GRUNNPROGRAM.md)
 - [METHOD.md](https://raw.githubusercontent.com/martintommerstigen/GTRCM/main/METHOD.md)
 - [NEGATIVE_RESULTS.md](https://raw.githubusercontent.com/martintommerstigen/GTRCM/main/NEGATIVE_RESULTS.md)
