@@ -87,7 +87,7 @@ def main():
         "# GTRCM",
         "",
         "> General Theory of Relationing Coherent Mechanics: Martin Tømmerstigens "
-        "relasjonelle ontologi og et korrigerbart forskningsprogram, ikke etablert fysikk.",
+        "relasjonerende (ikke relasjonelle) ontologi og et korrigerbart forskningsprogram, ikke etablert fysikk.",
         "",
         "Dette repoet er prosessen: forskningsdata om hvordan GTRCM blir til. "
         "Den kanoniske teksten, med lisens og DOI-versjoner, ligger i "

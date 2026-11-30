@@ -2,7 +2,7 @@
 
 Generert 2026-11-30 fra `origin/main` (cec4514) av `tools/lag_samlet.py`. Ikke rediger for hånd; kjør skriptet på nytt.
 
-GTRCM er et korrigerbart forskningsprogram, ikke etablert fysikk. Kjernefilene under er gjengitt ord for ord. Forskningen ligger på 386 grener; de er indeksert i GTRCM_GRENINDEKS.md med siste commit og lenke, ikke kopiert inn. Les originalen og senere korreksjoner før du kaller noe nytt.
+GTRCM er et korrigerbart forskningsprogram, ikke etablert fysikk. Kjernefilene under er gjengitt ord for ord. Forskningen ligger på 387 grener; de er indeksert i GTRCM_GRENINDEKS.md med siste commit og lenke, ikke kopiert inn. Les originalen og senere korreksjoner før du kaller noe nytt.
 
 Råtekst for hver fil: `https://raw.githubusercontent.com/martintommerstigen/GTRCM/<gren>/<sti>`. Eksempel: https://raw.githubusercontent.com/martintommerstigen/GTRCM/main/GTRCM_KANONISK_GRUNNPROGRAM.md
 
@@ -566,4 +566,4 @@ Open question:
 
 ---
 
-Alle 386 grener med siste commit og lenke: https://raw.githubusercontent.com/martintommerstigen/GTRCM/main/GTRCM_GRENINDEKS.md
+Alle 387 grener med siste commit og lenke: https://raw.githubusercontent.com/martintommerstigen/GTRCM/main/GTRCM_GRENINDEKS.md

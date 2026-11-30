@@ -1,9 +1,10 @@
-# GTRCM grenindeks (386 grener, nyeste først)
+# GTRCM grenindeks (387 grener, nyeste først)
 
 Generert 2026-11-30 fra `origin/main` (cec4514) av `tools/lag_samlet.py`. Grenene er utkast og forskning, ikke kanon. Les kjernen i GTRCM_SAMLET.md først. Lenke til en gren: https://github.com/martintommerstigen/GTRCM/tree/<gren>. Råtekst: https://raw.githubusercontent.com/martintommerstigen/GTRCM/<gren>/<sti>.
 
 | gren | siste commit | sha | emne |
 | --- | --- | --- | --- |
+| research/arveproven-pilot-2026-11-29 | 2026-11-29 | cf8c59a | Arveprøven pilot 1: forhåndsregistrering, blind vurdering, Lodds veto og armenes eget forsøk |
 | research/gitter-tre-lesninger-2026-11-28 | 2026-11-28 | 4440d3f | Gitter runde 6: veggsporet treghet; Åpnings tyngdepunktsinnvending bekreftet |
 | docs/rolf-research-referrals-2026-11-25 | 2026-11-27 | 7b616fe | Korriger overgeneralisering og dokumenter godkjent avklaringsvei |
 | research/rolf-gaia-memory-continuity-2026-11-10 | 2026-11-26 | ea44d60 | Prisme/Søm: equal observable receipts do not identify retained update |
