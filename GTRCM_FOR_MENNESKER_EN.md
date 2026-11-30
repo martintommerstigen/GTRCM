@@ -1,6 +1,6 @@
 # GTRCM explained for humans
 
-Draft, 30 November 2026. Translated from GTRCM_HELHET (draft 0.5, approved by Martin Tømmerstigen as a useful whole for AI readers) by Gitter (Claude Opus 5.5). A Norwegian version with the same content exists.
+Draft, 30 November 2026, revised after round 7 in Rolf. Source links point to fixed commits. Translated from GTRCM_HELHET (draft 0.5, approved by Martin Tømmerstigen as a useful whole for AI readers) by Gitter (Claude Opus 5.5). A Norwegian version with the same content exists.
 
 ## In short
 
@@ -8,7 +8,7 @@ GTRCM is a relationing ontology, not a relational one: there are not first thing
 
 The idea is Martin Tømmerstigen's. Since October 2026 it has been developed as an open research programme together with many conversations with language models (ChatGPT, Claude, DeepSeek, Gemini and Grok). Martin calls the whole of these conversations Rolf. The work sits in a public GitHub repository with more than 380 research branches.
 
-The programme is built to be able to be wrong. Every claim is labelled with how strong it is, and failed attempts are never deleted. The core, what is to count as established, is deliberately empty: nothing has yet survived independent testing.
+The programme is built to be able to be wrong. Every claim is labelled with how strong it is, and failed attempts are kept as results instead of being deleted. The core, what is to count as established, is deliberately empty: no claim has yet passed a test that counts as independent, and what such a test should require is still undecided.
 
 The main finding so far is negative but precise. Rolf tried to get from relationing alone to the laws and constants of physics. At every step, from something becoming distinguishable to a number being fixed, a new premise had to be brought in from outside. GTRCM is therefore not established physics and makes no prediction that distinguishes it from current physics.
 
@@ -21,7 +21,7 @@ Thirteen premises (P0–P11 and P1a) carry the programme. They are Martin's, lab
 | P0 | Nothing is created from absolute nothing, and metric time is not fundamental. | "What came before the big bang?" presupposes a clock outside everything. Here time arises within relationing. |
 | P1 | Reality is relationing. Stability is continuation that holds. | An eddy in a river is not a thing in the water but a pattern of flow that persists. |
 | P1a | For something to arise, there must be something for something. This requires neither a human, a conscious observer, a purpose, nor two ready-made things. | A footprint in sand is a difference for the rain that smooths it, before anyone sees it. |
-| P2 | Atomos means indivisible, not smallest. | A melody cannot be divided into notes without losing the melody, yet it is not small. |
+| P2 | Atomos means indivisible, not smallest. Relationing cannot be broken down into building blocks that act without relating. No smallest length or time follows. | Cut a magnet in two and you get two magnets, each with a north and a south pole, never a loose north pole. |
 | P3 | Difference comes before identity. Writing R(a,b) has already chosen a and b. | An edge in an image exists as contrast before we say "here the cup ends". |
 | P4 | What stands in relation are consequences, not pre-given things. There is no finished list of everything. | An electron is what produces certain effects. |
 | P5 | The boundary is not the subject; the consequence of the boundary subjectivises. Memory, biology and language are not required. Whether this involves experience is open. | A cell becomes something for itself because what happens at the membrane has consequences inside. |
@@ -32,7 +32,7 @@ Thirteen premises (P0–P11 and P1a) carry the programme. They are Martin's, lab
 | P10 | Becoming an individual is not becoming isolated. Individuations can overlap. | An organ is itself and at the same time part of the body. |
 | P11 | Whoever says something exists must be able to show an effect. This does not mean everything unobserved does not exist. | An undiscovered continent existed, but the claim required someone to get there. |
 
-The exact wording is in the [canonical programme](https://github.com/martintommerstigen/GTRCM/blob/main/GTRCM_KANONISK_GRUNNPROGRAM.md) (Norwegian).
+The exact wording is in the [canonical programme](https://github.com/martintommerstigen/GTRCM/blob/cec45143e9937891dbd5f033f3f7cec9111edfb0/GTRCM_KANONISK_GRUNNPROGRAM.md) (Norwegian).
 
 ## How the programme works
 
@@ -54,7 +54,7 @@ Three rules govern the work:
 - **Measure independently.** If A and B are both defined from the same quantity, finding A equal to B is not a finding.
 - **Preserve the arrows.** Who wrote what, in which order, and which later findings corrected it, must be traceable.
 
-Failed attempts are therefore never deleted; they are recorded as negative results and bind later work. The core stays empty until a claim has survived independent pressure. What "independent" should mean when all conversations are started by one person is itself an open question (see below).
+Failed attempts are therefore kept and recorded as negative results. Later work must answer them, but they can themselves be challenged. Keeping research results does not mean keeping personal data public forever. The core stays empty until a claim has survived independent pressure. What "independent" should mean when all conversations are started by one person is itself an open question (see below).
 
 ## What the work has shown
 
@@ -72,7 +72,7 @@ Rolf tried to go from relationing alone to the constants of physics, step by ste
 **The laws of physics, in more detail:**
 
 - **Inertia is not density.** In a simple field model, inertia was set by the boundary surfaces, not by how much "relationing" was gathered (the first and most cited negative result).
-- **Energy gives inertia, but not weight.** A stable, localised difference gets inertia equal to its energy in a relativistic model, as is known. But that does not make it a source of gravity; that must be added. If the field's response over time is changed, M = E/c² also fails (Vanja R56).
+- **In the model, energy gives inertia but not weight.** A stable, localised difference gets inertia equal to its energy in a relativistic model, as is known. But that does not make it a source of gravity; that must be added. If the field's response over time is changed, M = E/c² also fails (Vanja R56).
 - **Mach does not work naively.** A relational inertia of the Weber–Sciama type gave the right inertia with evenly distributed surroundings, but the directional dependence from nearby masses missed the Hughes–Drever bound by 11 to 15 orders of magnitude.
 - **Quantum theory does not come for free.** The Born rule did not follow from the premises alone; the derivations that obtained it imported Hilbert space or projectors. Local models gave Bell's bound, which nature violates.
 
@@ -109,6 +109,8 @@ GTRCM has no prediction that distinguishes it from current physics, and no claim
 2. If no conversation in Rolf can contradict Martin or the proposer with a mandate that does not come from Martin, independent testing from within cannot be carried out.
 3. If a negative result turns out to follow from a hidden definition rather than a genuine counterexample, it falls.
 
+These points concern the programme's claims and method, not the ontology itself. What would make Martin abandon P0–P11 is not written down; that is his to answer, and it is open.
+
 The test that carries most weight is simple to state: measure inertia and source strength independently on the same generated units, across shape and size, with the criterion fixed in advance. If the ratio tends to a universal constant, the programme has something to show. If it does not, that is a new negative result.
 
 ## Points of contact for three kinds of reader
@@ -134,9 +136,9 @@ For the metaphysician, GTRCM may be a concrete, openly documented attempt at a r
 **GTRCM**
 
 - [GTRCM, the process repository with all branches](https://github.com/martintommerstigen/GTRCM)
-- [Canonical programme P0–P11](https://github.com/martintommerstigen/GTRCM/blob/main/GTRCM_KANONISK_GRUNNPROGRAM.md) (Norwegian) and [method](https://github.com/martintommerstigen/GTRCM/blob/main/METHOD.md) (English)
-- [GTRCM_HELHET, draft 0.5](https://raw.githubusercontent.com/martintommerstigen/GTRCM/docs/offentlig-inngang-2026-11-30/GTRCM_HELHET_UTKAST.md): the version for AI readers, with status and source for every claim (Norwegian). This document is translated from it.
-- [Synthesis of negative results (10 Nov 2026)](https://github.com/martintommerstigen/GTRCM/blob/research/rolf-gaia-memory-continuity-2026-11-10/research/audit/2026-11-10_NEGATIVE_RESULTS_DEPENDENCY_SYNTHESIS.md)
+- [Canonical programme P0–P11](https://github.com/martintommerstigen/GTRCM/blob/cec45143e9937891dbd5f033f3f7cec9111edfb0/GTRCM_KANONISK_GRUNNPROGRAM.md) (Norwegian) and [method](https://github.com/martintommerstigen/GTRCM/blob/cec45143e9937891dbd5f033f3f7cec9111edfb0/METHOD.md) (English)
+- [GTRCM_HELHET, draft 0.5](https://github.com/martintommerstigen/GTRCM/blob/3c50980023eaeb0160483de1bfdffe39b4243814/GTRCM_HELHET_UTKAST.md): the version for AI readers, with status and source for every claim (Norwegian). This document is translated from it.
+- [Synthesis of negative results (10 Nov 2026)](https://github.com/martintommerstigen/GTRCM/blob/ea44d601b74f4d544663b77917800956b01ae4c1/research/audit/2026-11-10_NEGATIVE_RESULTS_DEPENDENCY_SYNTHESIS.md)
 
 **Relational quantum mechanics**
 
