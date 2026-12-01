@@ -1,0 +1,14 @@
+'GTRCM.ReciprocalTranslation.hidden_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.ReciprocalTranslation.hidden_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.ReciprocalTranslation.visible_change_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.ReciprocalTranslation.common_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.ReciprocalTranslation.gain_le_hidden' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.ReciprocalTranslation.gain_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.ReciprocalTranslation.tv_relabel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.ReciprocalTranslation.reversible_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.ReciprocalTranslation.no_new_contrast_from_equal_joint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GTRCM.ReciprocalTranslation.different_law_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.ReciprocalTranslation.tv_add_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.ReciprocalTranslation.different_law_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

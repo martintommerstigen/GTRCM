@@ -1,0 +1,9 @@
+TOTAL 40320
+MINIMUM CLOSED STATE-COUNT FOR 1 SELECTED BIT {2: 1152, 4: 3456, 5: 1152, 6: 4608, 7: 6912, 8: 23040}
+MAX FORWARD REFINEMENT DEPTH 5 DISTRIBUTION {0: 1152, 1: 3456, 2: 11520, 3: 14976, 4: 6912, 5: 2304}
+PHYSICALLY REQUIRED BACKWARD RECORD LENGTH (IF ACCESSIBLE) {0: 1152, 1: 3456, 2: 11520, 3: 14976, 4: 6912, 5: 2304}
+MAX MEMORY LOOKBACK 5 (0, 2, 1, 4, 5, 6, 7, 3)
+SINGLE BIT AUTONOMOUS 1152 BOTH SINGLE BITS AUTONOMOUS 64 JOIN CLOSED 64
+JOINT PROJECTION DIVERGENCE {'(2, 4)': 128, '(2, 6)': 256, '(2, 8)': 768, '(4, 4)': 256, '(4, 6)': 128, '(4, 7)': 768, '(4, 8)': 2304, '(5, 6)': 128, '(5, 7)': 512, '(5, 8)': 512, '(6, 6)': 256, '(6, 7)': 1024, '(6, 8)': 3328, '(7, 7)': 2304, '(7, 8)': 4608, '(8, 8)': 23040}
+EXAMPLES {'2': [0, 1, 2, 3, 4, 5, 6, 7], '4': [0, 1, 2, 3, 4, 5, 7, 6], '5': [0, 1, 2, 3, 4, 6, 7, 5], '6': [0, 1, 2, 3, 5, 7, 4, 6], '7': [0, 1, 2, 4, 3, 6, 7, 5], '8': [0, 1, 3, 2, 5, 7, 4, 6]}
+PASS: finite model-completion theorem + deterministic join closure, exhaustive 8! bijections

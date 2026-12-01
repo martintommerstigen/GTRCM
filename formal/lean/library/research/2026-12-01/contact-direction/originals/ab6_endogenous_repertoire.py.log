@@ -1,0 +1,16 @@
+PASS available local events = 8192
+PASS events changing Gamma = 6912
+PASS events opening at least one different event = 1792
+PASS anonymous rules with such opening = 140 / 256
+PASS three-role availability cascades = 1152
+PASS anonymous rules with cascades = 32 / 256
+PASS Gamma S4 covariance = 98304
+PASS local-event S4 covariance = 196608
+PASS fake unused access label has no effect
+PASS Gamma can contain multiple continuations: non-NEI != JA
+WITNESS rule = (0, 0, 1, 0, 0, 1, 0, 0)
+WITNESS state0 = (0, 0, 1, 1) Gamma0 = (0, 1)
+WITNESS first event = 0 state1 = (1, 0, 1, 1) Gamma1 = (0, 2, 3)
+WITNESS newly opened second event = 2 state2 = (1, 0, 0, 1) Gamma2 = (1, 2)
+WITNESS third events newly opened = (1,)
+RESULT: in an anonymous asynchronous REP, the set of lawful next local events can be a consequence of the current distinctions rather than a separately stored topology/access graph. One allowed event can open another, which can open a third. But Gamma only defines possible continuations; it does not select which one becomes actual JA.

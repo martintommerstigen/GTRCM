@@ -1,0 +1,113 @@
+{
+  "status": "PASS",
+  "counts": {
+    "rules": 256,
+    "event_instantiations": 8192,
+    "globally_terminating": 81,
+    "macro_count_confluent": 55,
+    "fine_state_confluent": 12,
+    "fine_confluent_with_multiple_enabled_events": 8,
+    "S4_access_covariance": 98304,
+    "S4_event_covariance": 196608,
+    "opening_events": 1792,
+    "openings_with_immediate_reverse": 1792,
+    "opening_rules": 140
+  },
+  "opened_event_implies_immediate_undo": "TRUE for every one of 1792 opening instantiations",
+  "count_only_macro_confluent_but_fine_not": {
+    "bits": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0
+    ],
+    "example": {
+      "initial": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "fine_endpoints": [
+        [
+          0,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          0,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          0
+        ]
+      ],
+      "coarse_endpoint_counts": [
+        3
+      ]
+    }
+  },
+  "one_opening_example": {
+    "bits": [
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      1,
+      0
+    ],
+    "event": [
+      [
+        0,
+        1,
+        1,
+        1
+      ],
+      0,
+      [
+        1,
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        2,
+        3
+      ]
+    ]
+  },
+  "example_fine_confluent": {
+    "bits": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "why_the_no_go": "With only binary stages, the new opposite-type event opened by changing one bit is also the reverse of the just-occurred event; this produces a permitted 2-cycle. For termination, such cycles must be excluded.",
+  "scope": "Only 4-bit anonymous totalistic asynchronous rule family. Repertoire opening can be terminating in a richer monotone multi-stage representation, so NO universal ontology theorem.",
+  "physical_missing": "Why this anonymous rule, which physical event actually occurs, the transition rates, cost, actual sensor, and whether nature realizes any such model."
+}

@@ -1,0 +1,21 @@
+surjective representation maps checked: 13002
+uniform selector fails naturality on: 12854
+example: (3, 2, (0, 0, 1), (Fraction(2, 3), Fraction(1, 3)), (Fraction(1, 2), Fraction(1, 2)), Fraction(1, 6))
+example: (3, 2, (0, 1, 0), (Fraction(2, 3), Fraction(1, 3)), (Fraction(1, 2), Fraction(1, 2)), Fraction(1, 6))
+example: (3, 2, (0, 1, 1), (Fraction(1, 3), Fraction(2, 3)), (Fraction(1, 2), Fraction(1, 2)), Fraction(1, 6))
+example: (3, 2, (1, 0, 0), (Fraction(2, 3), Fraction(1, 3)), (Fraction(1, 2), Fraction(1, 2)), Fraction(1, 6))
+example: (3, 2, (1, 0, 1), (Fraction(1, 3), Fraction(2, 3)), (Fraction(1, 2), Fraction(1, 2)), Fraction(1, 6))
+synonymous A labels 1 naive max-entropy P(A) 1/2
+synonymous A labels 2 naive max-entropy P(A) 2/3
+synonymous A labels 3 naive max-entropy P(A) 3/4
+synonymous A labels 4 naive max-entropy P(A) 4/5
+synonymous A labels 5 naive max-entropy P(A) 5/6
+synonymous A labels 6 naive max-entropy P(A) 6/7
+synonymous A labels 7 naive max-entropy P(A) 7/8
+synonymous A labels 8 naive max-entropy P(A) 8/9
+synonymous A labels 9 naive max-entropy P(A) 9/10
+synonymous A labels 10 naive max-entropy P(A) 10/11
+PASS exact finite counterexample and coherent reference-weight fix
+THEOREM (elementary): No uniform probability functor across all finite surjections.
+LIMIT: physically permitted redescription surjections, fixed X and outcomes
+are an explicit REP. No JA selector follows for actual nature.

@@ -1,0 +1,13 @@
+'GTRCM.PhysicalTranslation.signed_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.PhysicalTranslation.scalar_cancellation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.PhysicalTranslation.masses_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.PhysicalTranslation.weighted_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.PhysicalTranslation.local_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.PhysicalTranslation.normalized_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.PhysicalTranslation.total_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.PhysicalTranslation.contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.PhysicalTranslation.same_record_same_translation' does not depend on any axioms
+'GTRCM.PhysicalTranslation.pair_translation_can_distinguish' does not depend on any axioms
+'GTRCM.PhysicalTranslation.preservation_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.PhysicalTranslation.strict_cancellation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.PhysicalTranslation.two_stage_loss' depends on axioms: [propext, Classical.choice, Quot.sound]

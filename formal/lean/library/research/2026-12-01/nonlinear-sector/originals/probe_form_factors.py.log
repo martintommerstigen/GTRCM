@@ -1,0 +1,15 @@
+test_analytic_fourier_against_quadrature (__main__.ProbeTests.test_analytic_fourier_against_quadrature) ... ok
+test_equal_uniform_response_not_unique_source_profile (__main__.ProbeTests.test_equal_uniform_response_not_unique_source_profile) ... ok
+test_evenness (__main__.ProbeTests.test_evenness) ... ok
+test_exact_shape_ratio (__main__.ProbeTests.test_exact_shape_ratio) ... ok
+test_finite_wavelength_energy_shape_dependence (__main__.ProbeTests.test_finite_wavelength_energy_shape_dependence) ... ok
+test_fixed_energy_independent_of_k (__main__.ProbeTests.test_fixed_energy_independent_of_k) ... ok
+test_invalid_input (__main__.ProbeTests.test_invalid_input) ... ok
+test_long_wavelength_energy_universality (__main__.ProbeTests.test_long_wavelength_energy_universality) ... ok
+test_long_wavelength_raw_deficit_nonuniversality (__main__.ProbeTests.test_long_wavelength_raw_deficit_nonuniversality) ... ok
+test_normalization_quadrature (__main__.ProbeTests.test_normalization_quadrature) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.089s
+
+OK

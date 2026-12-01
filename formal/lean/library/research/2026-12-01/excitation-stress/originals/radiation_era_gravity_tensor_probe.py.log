@@ -1,0 +1,6 @@
+PASS R=0, Weyl FLRW=0, yet Ricci_00= 3/(4*t**2) Ricci^i_i= 1/(4*t**2) K= 3/(2*t**4)
+PASS H=1/(2t), rho=3/(32 pi G t²), acceleration=-1/(4t²)
+PASS acceleration active radiation combination rho+3p=2rho
+PASS BBN relative freezeout sensitivity T_fr ratio=f^(1/6)
+NEG pure trace-only or homogeneous Weyl-only curvature source cannot by itself recover GR radiation FLRW
+OPEN no derivation of primitive geometry, Hilbert, initial epoch, inflation, quantum gravity

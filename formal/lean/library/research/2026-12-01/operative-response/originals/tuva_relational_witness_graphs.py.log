@@ -1,0 +1,10 @@
+Rook (induced triple motifs,K4,adaptive): (Counter({1: 288, 2: 144, 0: 96, 3: 32}), 8, True)
+Shrikhande: (Counter({1: 288, 2: 144, 0: 96, 3: 32}), 0, False)
+random four vertices P(K4|rook)= 0.004395604395604396 95% samples=681
+three-neighbor anchored 95% samples=29
+hom(K4,rook)=192; hom(K4,shrikhande)=0
+t= 0.1 P(t)= 0.5666175596 d_s(t)= 1.068608043
+t= 0.25 P(t)= 0.2765808873 d_s(t)= 2.098532454
+t= 0.5 P(t)= 0.1235532781 d_s(t)= 2.310123246
+t= 1.0 P(t)= 0.0695570623 d_s(t)= 0.833360099
+PASS

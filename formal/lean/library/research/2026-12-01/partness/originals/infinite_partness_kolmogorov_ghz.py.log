@@ -1,0 +1,13 @@
+N= 3 fixed/proper local joint contexts tested= 6 full X^N expectations (+1,-1); same all fixed local marginals
+N= 4 fixed/proper local joint contexts tested= 14 full X^N expectations (+1,-1); same all fixed local marginals
+N= 5 fixed/proper local joint contexts tested= 30 full X^N expectations (+1,-1); same all fixed local marginals
+N= 6 fixed/proper local joint contexts tested= 56 full X^N expectations (+1,-1); same all fixed local marginals
+N= 7 fixed/proper local joint contexts tested= 98 full X^N expectations (+1,-1); same all fixed local marginals
+N= 8 fixed/proper local joint contexts tested= 162 full X^N expectations (+1,-1); same all fixed local marginals
+N= 9 fixed/proper local joint contexts tested= 255 full X^N expectations (+1,-1); same all fixed local marginals
+N= 10 fixed/proper local joint contexts tested= 385 full X^N expectations (+1,-1); same all fixed local marginals
+N= 11 fixed/proper local joint contexts tested= 561 full X^N expectations (+1,-1); same all fixed local marginals
+PASS 1567 classical/quantum finite consistency checks
+CLASSICAL: Kolmogorov ensures unique infinite measure on product sigma algebra.
+QUANTUM: both GHZ phase sequences converge to the same quasi-local state.
+LIMIT: no claim that a hypothetical globally nonlocal comparison could not distinguish finite N; no proof about cosmological beyond-horizon physics.

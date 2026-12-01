@@ -1,0 +1,23 @@
+n 2 classes by depth [2, 3, 3] witness length 1
+n 3 classes by depth [2, 3, 4, 4] witness length 2
+n 4 classes by depth [2, 3, 4, 5, 5] witness length 3
+n 5 classes by depth [2, 3, 4, 5, 6, 6] witness length 4
+n 6 classes by depth [2, 3, 4, 5, 6, 7, 7] witness length 5
+n 7 classes by depth [2, 3, 4, 5, 6, 7, 8, 8] witness length 6
+n 8 classes by depth [2, 3, 4, 5, 6, 7, 8, 9, 9] witness length 7
+n 9 classes by depth [2, 3, 4, 5, 6, 7, 8, 9, 10, 10] witness length 8
+ultrametric n 2 before 1/2 after a 1
+ultrametric n 3 before 1/4 after a 1/2
+ultrametric n 4 before 1/8 after a 1/4
+ultrametric n 5 before 1/16 after a 1/8
+ultrametric n 6 before 1/32 after a 1/16
+ultrametric n 7 before 1/64 after a 1/32
+cycle 2 (1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0)
+cycle 3 (1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1)
+cycle 5 (1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1)
+high-order probe escape 0 result None
+high-order probe escape 1/100 result (Fraction(1, 1600), Fraction(1600, 1), 4792)
+high-order probe escape 1/20 result (Fraction(1, 320), Fraction(320, 1), 958)
+high-order probe escape 1 result (Fraction(1, 16), Fraction(16, 1), 47)
+posterior after 47 negative high-order tests 0.04594350087045124
+PASS

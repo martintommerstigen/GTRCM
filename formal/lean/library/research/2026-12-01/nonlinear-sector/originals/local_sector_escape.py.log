@@ -1,0 +1,48 @@
+{
+  "forced_scalar": {
+    "mean_phi_error": 6.158567006458477e-15,
+    "energy_error": 6.146727571376687e-11,
+    "static_residual": 9.103828801926284e-15
+  },
+  "closed_reciprocal": {
+    "energy_error": 2.018674116754937e-11,
+    "mean_phi_error": 8.795048023202412e-16,
+    "net_source_error": 2.220446049250313e-16,
+    "square_completion_error": 2.220446049250313e-16
+  },
+  "dispersion": [
+    {
+      "N": 32,
+      "phase_speed": 0.7931127535569338,
+      "expected_limit": 0.8,
+      "squared_optical_frequency": 1.0141784394410498
+    },
+    {
+      "N": 64,
+      "phase_speed": 0.7982875922637886,
+      "expected_limit": 0.8,
+      "squared_optical_frequency": 1.0034884231217704
+    },
+    {
+      "N": 128,
+      "phase_speed": 0.7995725005706837,
+      "expected_limit": 0.8,
+      "squared_optical_frequency": 1.0008686096062505
+    },
+    {
+      "N": 256,
+      "phase_speed": 0.7998931630223072,
+      "expected_limit": 0.8,
+      "squared_optical_frequency": 1.0002169341513278
+    },
+    {
+      "N": 512,
+      "phase_speed": 0.7999732931265101,
+      "expected_limit": 0.8,
+      "squared_optical_frequency": 1.000054219901336
+    }
+  ],
+  "static_coupled_residual": 5.206945985491984e-14,
+  "effective_stiffness": 0.64,
+  "limitation": "sources are signed divergences; compact edge organization has zero net monopole; topology and laws assumed"
+}

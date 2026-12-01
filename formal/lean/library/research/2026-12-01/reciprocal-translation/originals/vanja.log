@@ -1,0 +1,14 @@
+test_blank_witness_and_readout_still_assumed (reciprocal_witness_feedback.BackreactionTests.test_blank_witness_and_readout_still_assumed) ... ok
+test_blind_mixture_is_physical_probability (reciprocal_witness_feedback.BackreactionTests.test_blind_mixture_is_physical_probability) ... ok
+test_exact_joint_contrast_with_backaction (reciprocal_witness_feedback.BackreactionTests.test_exact_joint_contrast_with_backaction) ... ok
+test_feedback_is_actual_and_bidirectional (reciprocal_witness_feedback.BackreactionTests.test_feedback_is_actual_and_bidirectional) ... ok
+test_no_source_to_clock_contact_is_blind (reciprocal_witness_feedback.BackreactionTests.test_no_source_to_clock_contact_is_blind) ... ok
+test_no_witness_contact_is_blind (reciprocal_witness_feedback.BackreactionTests.test_no_witness_contact_is_blind) ... ok
+test_reader_projection_no_longer_closed (reciprocal_witness_feedback.BackreactionTests.test_reader_projection_no_longer_closed) ... ok
+test_reversible_uniform_stationarity (reciprocal_witness_feedback.BackreactionTests.test_reversible_uniform_stationarity) ... ok
+test_zero_feedback_reproduces_r82v (reciprocal_witness_feedback.BackreactionTests.test_zero_feedback_reproduces_r82v) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.111s
+
+OK

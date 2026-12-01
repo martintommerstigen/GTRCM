@@ -1,0 +1,7 @@
+n 3 all recovered b_i,a_ij exact at 2 preparations; changed a_0,2 caught by joint pair generator: 1/2
+n 4 all recovered b_i,a_ij exact at 2 preparations; changed a_0,3 caught by joint pair generator: 1/2
+n 5 all recovered b_i,a_ij exact at 2 preparations; changed a_0,4 caught by joint pair generator: 1/2
+n 8 all recovered b_i,a_ij exact at 2 preparations; changed a_0,7 caught by joint pair generator: 1/2
+PASS 228 exact pair reconstruction identities (including diagonals)
+CONDITIONAL DER: under a well-posed second-order diffusion generator, exact pair laws for all preparations determine the whole K.
+LIMIT: coordinates, 2nd-order locality, Markov property, strong projection and existence/uniqueness are imported physical/mathematical assumptions.

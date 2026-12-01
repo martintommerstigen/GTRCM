@@ -1,0 +1,23 @@
+R81 POSITIVE: 210/210 states of overlapping three-regime fibre-product dynamics agree on the SAME W, PASS
+R81 all 210 joint states have EXACT minimal period 70
+  simulated_universe: A=Z2 x Z3, evolves by genuinely different mod-3 local law; common W flips
+  black_hole_inside: A=Z2 x Z5, evolves by genuinely different mod-5 local law; common W flips
+  quark_inside_toaster: A=Z2 x Z7, evolves by genuinely different mod-7 local law; common W flips
+R81 NEGATIVE: W'=W versus W'=1-W cannot glue in one actual shared response at same interface
+  first  1 infinite-indexed contexts, finite projection cycle length=2
+  first  2 infinite-indexed contexts, finite projection cycle length=10
+  first  3 infinite-indexed contexts, finite projection cycle length=70
+  first  4 infinite-indexed contexts, finite projection cycle length=770
+  first  5 infinite-indexed contexts, finite projection cycle length=10010
+  first  6 infinite-indexed contexts, finite projection cycle length=170170
+  first  7 infinite-indexed contexts, finite projection cycle length=3233230
+  first  8 infinite-indexed contexts, finite projection cycle length=74364290
+  first  9 infinite-indexed contexts, finite projection cycle length=2156564410
+  first 10 infinite-indexed contexts, finite projection cycle length=66853496710
+  first 11 infinite-indexed contexts, finite projection cycle length=2473579378270
+  first 12 infinite-indexed contexts, finite projection cycle length=101416754509070
+  first 13 infinite-indexed contexts, finite projection cycle length=4360920443890010
+R81 PROOF: all odd primes over infinitely deep binary labels give an actually infinite product with no finite global period, while each local context remains periodic.
+R81 NOT proof of simulated/black-hole/quark/soliton actual physics; labels do not install necessary boundary dynamics.
+R81 OPEN: physically realized interpretation and a real compatible contact / probability/actuality selector.
+ALL R81 CHECKS PASS

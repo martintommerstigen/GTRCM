@@ -1,0 +1,11 @@
+g   cycles(A)/cycles(B)   period(A)/period(B)   phase sector fraction(A)   C
+0.00   1.000000000   1.000000000   0.031830989   0.031830989
+0.25   0.968245837   1.032795559   0.041070834   0.031830989
+0.50   0.866025404   1.154700538   0.055041322   0.031830989
+0.75   0.661437828   1.511857892   0.083799751   0.031830989
+0.90   0.435889894   2.294157339   0.136722266   0.031830989
+0.99   0.141067360   7.088812050   0.391324780   0.031830989
+At g=.9 two clocks A and C can have the same cycle count ratio to B 0.4358898943540673
+but the marked phase-window probability differs by factor 4.29525667415615
+occupancy near pi/2 relative to 3pi/2 for A: 19.000000000000004
+Cannot infer internal transition count or gravity from cycle ratio alone.

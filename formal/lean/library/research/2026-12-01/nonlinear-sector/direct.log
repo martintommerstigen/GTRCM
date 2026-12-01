@@ -1,0 +1,3 @@
+'GTRCM.NonlinearSector.quartic_pattern_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.NonlinearSector.sextic_minimizer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.NonlinearSector.relative_slope_ratios' depends on axioms: [propext, Classical.choice, Quot.sound]

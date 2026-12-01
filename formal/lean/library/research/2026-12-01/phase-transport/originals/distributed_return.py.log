@@ -1,0 +1,112 @@
+{
+  "pair_response": [
+    {
+      "distance": 3.0,
+      "kernel": 0.2258333333333333,
+      "numerical_kernel": 0.2258333333333333,
+      "energy_for_unit_coupling": -0.2258333333333333,
+      "radial_force_for_unit_coupling": -0.11361111111111111,
+      "force_sign": "attractive"
+    },
+    {
+      "distance": 5.0,
+      "kernel": 0.08750000000000001,
+      "numerical_kernel": 0.08750000000000001,
+      "energy_for_unit_coupling": -0.08750000000000001,
+      "radial_force_for_unit_coupling": -0.0425,
+      "force_sign": "attractive"
+    },
+    {
+      "distance": 8.0,
+      "kernel": 0.004999999999999994,
+      "numerical_kernel": 0.0049999999999999906,
+      "energy_for_unit_coupling": -0.004999999999999994,
+      "radial_force_for_unit_coupling": -0.018125,
+      "force_sign": "attractive"
+    },
+    {
+      "distance": 12.0,
+      "kernel": -0.013333333333333322,
+      "numerical_kernel": -0.013333333333333322,
+      "energy_for_unit_coupling": 0.013333333333333322,
+      "radial_force_for_unit_coupling": 0.004444444444444444,
+      "force_sign": "repulsive"
+    },
+    {
+      "distance": 15.0,
+      "kernel": -0.004166666666666659,
+      "numerical_kernel": -0.004166666666666666,
+      "energy_for_unit_coupling": 0.004166666666666659,
+      "radial_force_for_unit_coupling": 0.0019444444444444444,
+      "force_sign": "repulsive"
+    },
+    {
+      "distance": 19.0,
+      "kernel": -0.00013157894736841313,
+      "numerical_kernel": -0.00013157894736842007,
+      "energy_for_unit_coupling": 0.00013157894736841313,
+      "radial_force_for_unit_coupling": 0.00027008310249307475,
+      "force_sign": "repulsive"
+    },
+    {
+      "distance": 25.0,
+      "kernel": 0.0,
+      "numerical_kernel": -6.938893903907228e-18,
+      "energy_for_unit_coupling": -0.0,
+      "radial_force_for_unit_coupling": 0.0,
+      "force_sign": "zero"
+    }
+  ],
+  "costs": [
+    {
+      "return_radius": 10.0,
+      "squared_flux_norm_3D": 0.0716197243913529,
+      "integrated_cycle_amplitude_squared": 9.0,
+      "bare_oscillator_potential_lower_bound": 4.5,
+      "bound_after_minimized_field_energy": 4.4440470903192555
+    },
+    {
+      "return_radius": 100.0,
+      "squared_flux_norm_3D": 0.07878169683048819,
+      "integrated_cycle_amplitude_squared": 99.0,
+      "bare_oscillator_potential_lower_bound": 49.5,
+      "bound_after_minimized_field_energy": 49.43845179935118
+    },
+    {
+      "return_radius": 1000.0,
+      "squared_flux_norm_3D": 0.07949789407440172,
+      "integrated_cycle_amplitude_squared": 999.0,
+      "bare_oscillator_potential_lower_bound": 499.5,
+      "bound_after_minimized_field_energy": 499.4378922702544
+    },
+    {
+      "return_radius": 10000.0,
+      "squared_flux_norm_3D": 0.07956951379879308,
+      "integrated_cycle_amplitude_squared": 9999.0,
+      "bare_oscillator_potential_lower_bound": 4999.5,
+      "bound_after_minimized_field_energy": 4999.437836317345
+    }
+  ],
+  "quadratic_flux_cost_by_dimension": [
+    {
+      "R": 10.0,
+      "d1": 4.5,
+      "d2": 0.3664677994397139,
+      "d3": 0.0716197243913529
+    },
+    {
+      "R": 100.0,
+      "d1": 49.5,
+      "d2": 0.7329355988794278,
+      "d3": 0.07878169683048819
+    },
+    {
+      "R": 1000.0,
+      "d1": 499.5,
+      "d2": 1.0994033983191416,
+      "d3": 0.07949789407440172
+    }
+  ],
+  "validity": "pair formula exact for point-positive plus thin outer shell; finite positive inner shell radius a has same formula for 2a<d<R-a or R+a<d, away from shell overlap transitions",
+  "limitation": "distributed source and dimension imposed; local amplitude-driven realization with fixed positive oscillator stiffness has divergent total cost as R tends to infinity"
+}

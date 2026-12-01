@@ -1,0 +1,22 @@
+'GTRCM.Compression.refines_trans' does not depend on any axioms
+'GTRCM.Compression.range_factor_unique' depends on axioms: [Classical.choice, Quot.sound]
+'GTRCM.Compression.total_factor_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.Compression.nonfactor_witness' does not depend on any axioms
+'GTRCM.Compression.joint_refinement' does not depend on any axioms
+'GTRCM.Compression.projected_return' depends on axioms: [propext]
+'GTRCM.Compression.separated_return_iff' depends on axioms: [propext]
+'GTRCM.Compression.obstructed_return' depends on axioms: [propext]
+'GTRCM.Compression.variance_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.Compression.variance_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.Compression.variance_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.Compression.variance_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.Compression.support_finrank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.Compression.kernel_variance_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.Compression.kernel_variance_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.Compression.behaviour_eq_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.Compression.autonomous_model_minimal' depends on axioms: [Classical.choice, Quot.sound]
+'GTRCM.Compression.rate_scale_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.Compression.return_multiple' depends on axioms: [propext, Quot.sound]
+'GTRCM.Compression.finite_window_common_return' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.Compression.historical_window_corollary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.Compression.stencil_from_variance' depends on axioms: [propext, Classical.choice, Quot.sound]

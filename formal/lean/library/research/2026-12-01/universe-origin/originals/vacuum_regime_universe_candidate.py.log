@@ -1,0 +1,39 @@
+{
+  "result": "PASS: two minima, locally positive Hessian, different effective masses/dispersion",
+  "parameters": {
+    "epsilon": 0.1,
+    "g": 0.4
+  },
+  "models": {
+    "false": {
+      "phi": -1,
+      "vacuum_energy": 0.13333333333333336,
+      "mphi2": 1.8,
+      "mchi2": 0.6,
+      "mphi": 1.3416407864998738,
+      "mchi": 0.7745966692414834,
+      "omega_chi_at_k05": 0.9219544457292888
+    },
+    "true": {
+      "phi": 1,
+      "vacuum_energy": -1.1102230246251566e-17,
+      "mphi2": 2.2,
+      "mchi2": 1.4,
+      "mphi": 1.4832396974191326,
+      "mchi": 1.1832159566199232,
+      "omega_chi_at_k05": 1.284523257866513
+    }
+  },
+  "energy_difference": 0.13333333333333336,
+  "barrier_phi": -0.1,
+  "barrier_energy": 0.3216583333333333,
+  "wall_tension_epsilon_zero": 0.9428090415820635,
+  "critical_radius_thin_wall_estimate": 14.14213562373095,
+  "critical_bubble_energy_approx": 789.845855672598,
+  "limits": [
+    "The background 3+1 Minkowski geometry, two fields, action, time and constants are assumed.",
+    "These are phase domains, NOT independently demonstrated universes.",
+    "Thin-wall Rc uses symmetric potential tension; gravity and nucleation not calculated.",
+    "Different EFFECTIVE masses do not imply different FUNDAMENTAL laws."
+  ]
+}

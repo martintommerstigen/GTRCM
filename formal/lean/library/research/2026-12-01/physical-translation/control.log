@@ -1,0 +1,2 @@
+15 laws; 125 kernels; 28125 exact checks
+{'equal_input': 1875, 'preserved_nonzero': 1380, 'partially_lost': 20916, 'fully_lost': 3954}

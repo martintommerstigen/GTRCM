@@ -1,0 +1,35 @@
+[
+  {
+    "epsilon": "-1/10",
+    "physical_fine_states_checked": 19200,
+    "actual_one_register_reuse_P_root_at_two": 1,
+    "falsely_assumed_fresh_bath_P_root_at_two": "1787/3750",
+    "first_attempt_physical_source_change_ports_at_root": 114,
+    "actually_changed_after_any_two_physical_attempts": 0,
+    "source_memory_and_internal_clock_return_exact_after_two": true,
+    "physical_witness_archive_nonzero_after_two_for_this_many_fine_preparations": 2688,
+    "physical_event_memory_may_persist_despite_source_bath_recurrence": true
+  },
+  {
+    "epsilon": "0",
+    "physical_fine_states_checked": 19200,
+    "actual_one_register_reuse_P_root_at_two": 1,
+    "falsely_assumed_fresh_bath_P_root_at_two": "1787/3750",
+    "first_attempt_physical_source_change_ports_at_root": 114,
+    "actually_changed_after_any_two_physical_attempts": 0,
+    "source_memory_and_internal_clock_return_exact_after_two": true,
+    "physical_witness_archive_nonzero_after_two_for_this_many_fine_preparations": 2688,
+    "physical_event_memory_may_persist_despite_source_bath_recurrence": true
+  },
+  {
+    "epsilon": "1/10",
+    "physical_fine_states_checked": 19200,
+    "actual_one_register_reuse_P_root_at_two": 1,
+    "falsely_assumed_fresh_bath_P_root_at_two": "1787/3750",
+    "first_attempt_physical_source_change_ports_at_root": 114,
+    "actually_changed_after_any_two_physical_attempts": 0,
+    "source_memory_and_internal_clock_return_exact_after_two": true,
+    "physical_witness_archive_nonzero_after_two_for_this_many_fine_preparations": 2688,
+    "physical_event_memory_may_persist_despite_source_bath_recurrence": true
+  }
+]

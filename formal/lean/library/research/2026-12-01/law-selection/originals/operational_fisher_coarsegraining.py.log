@@ -1,0 +1,5 @@
+exact Cauchy Schwarz data-processing comparisons 233661 equal 2375 strict loss 231286
+PASS 10 exact fine-refinement Fisher identities + KL invariances
+Fisher is symmetric local comparison size; does not encode orientation of temporal flow.
+NEG: information geometry cannot by itself select actual stochastic event K or GR inertia.
+LIMIT: already given p, dp, event alphabet and positive model probabilities REP

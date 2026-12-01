@@ -1,0 +1,17 @@
+'GTRCM.AccessRevision.forget_surjective' depends on axioms: [Quot.sound]
+'GTRCM.AccessRevision.classes_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.AccessRevision.classes_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.AccessRevision.split_increases_classes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.AccessRevision.equal_count_stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.AccessRevision.stable_depth_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.AccessRevision.finite_stabilization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.AccessRevision.partial_same_availability' depends on axioms: [propext, Quot.sound]
+'GTRCM.AccessRevision.partial_successors' depends on axioms: [propext, Quot.sound]
+'GTRCM.AccessRevision.totalized_word' does not depend on any axioms
+'GTRCM.AccessRevision.partial_eq_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.AccessRevision.partial_finite_stabilization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.AccessRevision.partial_word_embedding' depends on axioms: [propext, Quot.sound]
+'GTRCM.AccessRevision.repertoire_refinement' depends on axioms: [propext, Quot.sound]
+'GTRCM.AccessRevision.overlap_agreement_not_transitive' does not depend on any axioms
+'GTRCM.AccessRevision.partial_eq_now' does not depend on any axioms
+'GTRCM.AccessRevision.partial_continuation_preserves' depends on axioms: [propext, Quot.sound]

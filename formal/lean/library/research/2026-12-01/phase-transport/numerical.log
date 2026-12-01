@@ -1,0 +1,19 @@
+{'n': 0, 'k': 0, 'first': 3.2, 'return_at': 18.5, 'longest': 15.300000000000011, 'final_out': False, 'max_far_energy': 0.0, 'max_chain': 0.0, 'drift': 4.795951830116607e-11}
+{'n': 8, 'k': 0.1, 'first': 3.6500000000000004, 'return_at': None, 'longest': 396.35, 'final_out': True, 'max_far_energy': 0.032550480689930626, 'max_chain': 0.04082822095496155, 'drift': 2.3898789197618342e-11}
+{'n': 8, 'k': 0.4, 'first': 32.5, 'return_at': 97.60000000000001, 'longest': 65.05000000000001, 'final_out': False, 'max_far_energy': 0.036752813321893715, 'max_chain': 0.04053900186842838, 'drift': 9.829453570531221e-11}
+{'n': 8, 'k': 1.0, 'first': 23.05, 'return_at': 25.5, 'longest': 2.8000000000000114, 'final_out': False, 'max_far_energy': 0.01981208477972514, 'max_chain': 0.021653511236919352, 'drift': 3.713616913980644e-11}
+{'n': 32, 'k': 0.1, 'first': 3.6500000000000004, 'return_at': None, 'longest': 396.35, 'final_out': True, 'max_far_energy': 0.040446906158840425, 'max_chain': 0.04055736513215648, 'drift': 3.0747491358562584e-11}
+{'n': 32, 'k': 0.4, 'first': 110.15, 'return_at': None, 'longest': 289.85, 'final_out': True, 'max_far_energy': 0.03916797722094288, 'max_chain': 0.039447566410513994, 'drift': 9.245489443476806e-11}
+{'n': 32, 'k': 1.0, 'first': None, 'return_at': None, 'longest': 0.0, 'final_out': False, 'max_far_energy': 0.0220162866687918, 'max_chain': 0.02245824972429781, 'drift': 2.885642072514294e-11}
+{'n': 128, 'k': 0.1, 'first': 3.6500000000000004, 'return_at': None, 'longest': 396.35, 'final_out': True, 'max_far_energy': 0.04055584511944395, 'max_chain': 0.040558697522901165, 'drift': 4.2668747007867935e-11}
+{'n': 128, 'k': 0.4, 'first': None, 'return_at': None, 'longest': 0.0, 'final_out': False, 'max_far_energy': 0.020387522913254377, 'max_chain': 0.02044946047601072, 'drift': 2.7183272993669405e-11}
+{'n': 128, 'k': 1.0, 'first': None, 'return_at': None, 'longest': 0.0, 'final_out': False, 'max_far_energy': 0.020952860016502265, 'max_chain': 0.020953321182192675, 'drift': 5.2668553546242336e-11}
+{'n': 512, 'k': 0.1, 'first': 3.6500000000000004, 'return_at': None, 'longest': 396.35, 'final_out': True, 'max_far_energy': 0.04055584512051481, 'max_chain': 0.04055869752334375, 'drift': 8.634339423996273e-11}
+{'n': 512, 'k': 0.4, 'first': None, 'return_at': None, 'longest': 0.0, 'final_out': False, 'max_far_energy': 0.02038934576905811, 'max_chain': 0.020447372385800515, 'drift': 8.776879570349116e-11}
+{'n': 512, 'k': 1.0, 'first': None, 'return_at': None, 'longest': 0.0, 'final_out': False, 'max_far_energy': 0.02095321924190967, 'max_chain': 0.020953327773189447, 'drift': 9.547778886953573e-11}
+prefix 0.1 1.357148060598945e-09
+prefix 0.4 7.925722300683447e-10
+prefix 1.0 3.21325355212565e-10
+flux checks 4100
+reversal 2.0286550217463173e-13
+LOCKED TRANSPORT CHECKS PASSED

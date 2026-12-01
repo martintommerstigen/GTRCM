@@ -1,0 +1,6 @@
+'GTRCM.ContactDirection.guarded_flips_order_iff' depends on axioms: [propext, Quot.sound]
+'GTRCM.ContactDirection.contact_loop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.ContactDirection.held_phase_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.ContactDirection.varying_loop_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.ContactDirection.phase_loop_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.ContactDirection.nonzero_phase_already_has_loop' depends on axioms: [propext, Classical.choice, Quot.sound]

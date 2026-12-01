@@ -1,0 +1,3 @@
+/tmp/gtrcm-compression-negative.lean:1:34: error: tactic 'decide' proved that the proposition
+  False
+is false

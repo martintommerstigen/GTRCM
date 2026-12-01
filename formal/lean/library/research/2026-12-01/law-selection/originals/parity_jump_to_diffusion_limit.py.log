@@ -1,0 +1,21 @@
+n=3 h=1/2 full-law difference on degree-4 probe=-1/4
+n=3 h=1/4 full-law difference on degree-4 probe=-1/16
+n=3 h=1/8 full-law difference on degree-4 probe=-1/64
+n=3 h=1/16 full-law difference on degree-4 probe=-1/256
+n=4 h=1/2 full-law difference on degree-4 probe=1/4
+n=4 h=1/4 full-law difference on degree-4 probe=1/16
+n=4 h=1/8 full-law difference on degree-4 probe=1/64
+n=4 h=1/16 full-law difference on degree-4 probe=1/256
+n=5 h=1/2 full-law difference on degree-6 probe=-1/16
+n=5 h=1/4 full-law difference on degree-6 probe=-1/256
+n=5 h=1/8 full-law difference on degree-6 probe=-1/4096
+n=5 h=1/16 full-law difference on degree-6 probe=-1/65536
+n=6 h=1/2 full-law difference on degree-6 probe=1/16
+n=6 h=1/4 full-law difference on degree-6 probe=1/256
+n=6 h=1/8 full-law difference on degree-6 probe=1/4096
+n=6 h=1/16 full-law difference on degree-6 probe=1/65536
+PASS 344 exact pair covariance equality checks
+All proper projected jump rate laws are equal via complement parity cancellation.
+Each finite h has real n-way difference, but regular diffusion limit erases it.
+NEG: path continuity alone does not imply this, R39 remains counterexample.
+LIMIT: bounded delta, +/- symmetric jumps, 1/h² scaling, generator domain and smooth tests are additional hypotheses, not GTRCM P0-P11 consequences.

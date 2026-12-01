@@ -1,0 +1,10 @@
+q= 0.5 P1 in context B= 0.464101615138 P1 in context Bprime= 0.339908629324 absolute mismatch= 0.124192985814
+q= 1 P1 in context B= 0.428571428571 P1 in context Bprime= 0.346546206456 absolute mismatch= 0.082025222116
+q= 1.5 P1 in context B= 0.393762685991 P1 in context Bprime= 0.353244036115 absolute mismatch= 0.040518649876
+q= 2 P1 in context B= 0.36 P1 in context Bprime= 0.36 absolute mismatch= 0.0
+q= 3 P1 in context B= 0.296703296703 P1 in context Bprime= 0.37367742069 absolute mismatch= 0.076974123987
+q= 4 P1 in context B= 0.240356083086 P1 in context Bprime= 0.387559808612 absolute mismatch= 0.147203725526
+q= 8 P1 in context B= 0.091002399545 P1 in context Bprime= 0.444723107165 absolute mismatch= 0.35372070762
+PASS exact symbolic unique q=2 in power-law hypothesis + 7 numerical checks
+IMPORTANT: probability noncontextuality for same projector != hidden-variable deterministic noncontextuality.
+LIMIT: Hilbert geometry and q-power ansatz ASSUMED, no quantum Born GEN from ontology.

@@ -1,0 +1,205 @@
+ℹ [6653/6669] Replayed GTRCM.CompressionCore
+info: ././././GTRCM/CompressionCore.lean:139:0: 'GTRCM.Compression.range_factor_unique' depends on axioms: [Classical.choice, Quot.sound]
+info: ././././GTRCM/CompressionCore.lean:140:0: 'GTRCM.Compression.separated_return_iff' depends on axioms: [propext]
+info: ././././GTRCM/CompressionCore.lean:141:0: 'GTRCM.Compression.variance_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././GTRCM/CompressionCore.lean:206:0: 'GTRCM.Compression.support_finrank' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././GTRCM/CompressionCore.lean:259:0: 'GTRCM.Compression.kernel_variance_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././GTRCM/CompressionCore.lean:260:0: 'GTRCM.Compression.kernel_variance_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [6654/6669] Replayed GTRCM.Recurrence
+info: ././././GTRCM/Recurrence.lean:75:0: 'GTRCM.systemA' does not depend on any axioms
+info: ././././GTRCM/Recurrence.lean:76:0: 'GTRCM.systemB' does not depend on any axioms
+info: ././././GTRCM/Recurrence.lean:77:0: 'GTRCM.equalBranching' does not depend on any axioms
+info: ././././GTRCM/Recurrence.lean:78:0: 'GTRCM.boundary_to_growth' depends on axioms: [propext, Quot.sound]
+info: ././././GTRCM/Recurrence.lean:79:0: 'GTRCM.one_step' depends on axioms: [propext, Quot.sound]
+info: ././././GTRCM/Recurrence.lean:80:0: 'GTRCM.finite_growth' depends on axioms: [propext, Quot.sound]
+info: ././././GTRCM/Recurrence.lean:81:0: 'GTRCM.finite_growth_below_half' depends on axioms: [propext, Quot.sound]
+info: ././././GTRCM/Recurrence.lean:82:0: 'GTRCM.rational_gap_certificate' does not depend on any axioms
+info: ././././GTRCM/Recurrence.lean:114:0: 'GTRCM.eigenPlus' depends on axioms: [propext, Quot.sound]
+info: ././././GTRCM/Recurrence.lean:115:0: 'GTRCM.eigenMinus' depends on axioms: [propext, Quot.sound]
+info: ././././GTRCM/Recurrence.lean:116:0: 'GTRCM.saturated_local' depends on axioms: [propext]
+info: ././././GTRCM/Recurrence.lean:117:0: 'GTRCM.saturated_no_unconditional_growth' does not depend on any axioms
+ℹ [6655/6669] Replayed GTRCM.MathlibCheck
+info: ././././GTRCM/MathlibCheck.lean:11:0: 'GTRCM.real_volume_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [6656/6669] Replayed GTRCM.FoundationsAudit
+info: ././././GTRCM/FoundationsAudit.lean:109:0: 'GTRCM.shared_kernel_joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././GTRCM/FoundationsAudit.lean:110:0: 'GTRCM.shared_kernel_contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././GTRCM/FoundationsAudit.lean:111:0: 'GTRCM.retained_distinguishability' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././GTRCM/FoundationsAudit.lean:112:0: 'GTRCM.central_offset_invariance' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././GTRCM/FoundationsAudit.lean:113:0: 'GTRCM.plateau_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././GTRCM/FoundationsAudit.lean:114:0: 'GTRCM.no_density_predictor' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././GTRCM/FoundationsAudit.lean:115:0: 'GTRCM.central_blind_mode' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././GTRCM/FoundationsAudit.lean:148:0: 'GTRCM.no_inertia_predictor' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././GTRCM/FoundationsAudit.lean:149:0: 'GTRCM.binary_same_marginals' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././GTRCM/FoundationsAudit.lean:150:0: 'GTRCM.binary_joint_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [6657/6669] Replayed GTRCM.RepresentationAudit
+info: ././././GTRCM/RepresentationAudit.lean:73:0: 'GTRCM.reconstruction_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././GTRCM/RepresentationAudit.lean:74:0: 'GTRCM.edge_offset_invariance' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././GTRCM/RepresentationAudit.lean:75:0: 'GTRCM.edge_plateau_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././GTRCM/RepresentationAudit.lean:76:0: 'GTRCM.no_density_from_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././GTRCM/RepresentationAudit.lean:77:0: 'GTRCM.no_edge_from_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././GTRCM/RepresentationAudit.lean:78:0: 'GTRCM.no_density_from_both' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././GTRCM/RepresentationAudit.lean:79:0: 'GTRCM.local_stencil_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././GTRCM/RepresentationAudit.lean:80:0: 'GTRCM.central_le_edge_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././GTRCM/RepresentationAudit.lean:133:0: 'GTRCM.stencil_global' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././GTRCM/RepresentationAudit.lean:134:0: 'GTRCM.central_le_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././GTRCM/RepresentationAudit.lean:135:0: 'GTRCM.stencil_equality_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [6658/6669] Replayed GTRCM.DynamicAccess
+info: ././././GTRCM/DynamicAccess.lean:120:0: 'GTRCM.depth_refl' does not depend on any axioms
+info: ././././GTRCM/DynamicAccess.lean:121:0: 'GTRCM.depth_symm' does not depend on any axioms
+info: ././././GTRCM/DynamicAccess.lean:122:0: 'GTRCM.depth_trans' does not depend on any axioms
+info: ././././GTRCM/DynamicAccess.lean:123:0: 'GTRCM.depth_mono' does not depend on any axioms
+info: ././././GTRCM/DynamicAccess.lean:124:0: 'GTRCM.stable_next' does not depend on any axioms
+info: ././././GTRCM/DynamicAccess.lean:125:0: 'GTRCM.stable_all' depends on axioms: [propext, Quot.sound]
+info: ././././GTRCM/DynamicAccess.lean:126:0: 'GTRCM.closure_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././GTRCM/DynamicAccess.lean:127:0: 'GTRCM.countdown_hidden' depends on axioms: [propext, Quot.sound]
+info: ././././GTRCM/DynamicAccess.lean:128:0: 'GTRCM.countdown_distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././GTRCM/DynamicAccess.lean:129:0: 'GTRCM.arbitrarily_late' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././GTRCM/DynamicAccess.lean:186:0: 'GTRCM.depth_word_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././GTRCM/DynamicAccess.lean:187:0: 'GTRCM.same_now_not_later' does not depend on any axioms
+info: ././././GTRCM/DynamicAccess.lean:188:0: 'GTRCM.postprocess_indifferent' does not depend on any axioms
+info: ././././GTRCM/DynamicAccess.lean:235:0: 'GTRCM.allDepth_congruence' does not depend on any axioms
+info: ././././GTRCM/DynamicAccess.lean:236:0: 'GTRCM.allDepth_maximal' does not depend on any axioms
+info: ././././GTRCM/DynamicAccess.lean:237:0: 'GTRCM.effective_step' depends on axioms: [Quot.sound]
+info: ././././GTRCM/DynamicAccess.lean:238:0: 'GTRCM.effective_read' does not depend on any axioms
+ℹ [6659/6669] Replayed GTRCM.HistoricalMath
+info: ././././GTRCM/HistoricalMath.lean:141:0: 'GTRCM.Historical.reach_contracts' does not depend on any axioms
+info: ././././GTRCM/HistoricalMath.lean:142:0: 'GTRCM.Historical.joint_projects' depends on axioms: [propext, Quot.sound]
+info: ././././GTRCM/HistoricalMath.lean:143:0: 'GTRCM.Historical.joint_projects_iterate' depends on axioms: [propext, Quot.sound]
+info: ././././GTRCM/HistoricalMath.lean:144:0: 'GTRCM.Historical.joint_two' depends on axioms: [propext, Quot.sound]
+info: ././././GTRCM/HistoricalMath.lean:145:0: 'GTRCM.Historical.joint_even' depends on axioms: [propext, Quot.sound]
+info: ././././GTRCM/HistoricalMath.lean:146:0: 'GTRCM.Historical.no_global_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././GTRCM/HistoricalMath.lean:147:0: 'GTRCM.Historical.local_returns' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././GTRCM/HistoricalMath.lean:148:0: 'GTRCM.Historical.oddPrime_unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././GTRCM/HistoricalMath.lean:149:0: 'GTRCM.Historical.r81_global_nonrecurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././GTRCM/HistoricalMath.lean:150:0: 'GTRCM.Historical.decay_composes' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././GTRCM/HistoricalMath.lean:151:0: 'GTRCM.Historical.flip_composes' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././GTRCM/HistoricalMath.lean:152:0: 'GTRCM.Historical.calibrated_rate_distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././GTRCM/HistoricalMath.lean:185:26: Try this: ring_nf
+info: ././././GTRCM/HistoricalMath.lean:185:26: Try this: ring_nf
+info: ././././GTRCM/HistoricalMath.lean:185:26: Try this: ring_nf
+info: ././././GTRCM/HistoricalMath.lean:185:26: Try this: ring_nf
+info: ././././GTRCM/HistoricalMath.lean:185:26: Try this: ring_nf
+info: ././././GTRCM/HistoricalMath.lean:185:26: Try this: ring_nf
+info: ././././GTRCM/HistoricalMath.lean:185:26: Try this: ring_nf
+info: ././././GTRCM/HistoricalMath.lean:185:26: Try this: ring_nf
+info: ././././GTRCM/HistoricalMath.lean:185:26: Try this: ring_nf
+info: ././././GTRCM/HistoricalMath.lean:185:26: Try this: ring_nf
+info: ././././GTRCM/HistoricalMath.lean:185:26: Try this: ring_nf
+info: ././././GTRCM/HistoricalMath.lean:185:26: Try this: ring_nf
+info: ././././GTRCM/HistoricalMath.lean:185:26: Try this: ring_nf
+info: ././././GTRCM/HistoricalMath.lean:190:0: 'GTRCM.Historical.minimal_hypercharge' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././GTRCM/HistoricalMath.lean:191:0: 'GTRCM.Historical.minimal_cubic_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././GTRCM/HistoricalMath.lean:192:0: 'GTRCM.Historical.dirac_anomaly_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././GTRCM/HistoricalMath.lean:193:0: 'GTRCM.Historical.majorana_removes_direction' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././GTRCM/HistoricalMath.lean:229:0: 'GTRCM.Historical.joint_even_return_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././GTRCM/HistoricalMath.lean:230:0: 'GTRCM.Historical.finite_window_returns' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [6660/6669] Replayed GTRCM.ScopeAudit
+info: ././././GTRCM/ScopeAudit.lean:81:0: 'GTRCM.Scope.extension_projects' does not depend on any axioms
+info: ././././GTRCM/ScopeAudit.lean:82:0: 'GTRCM.Scope.extension_trace' depends on axioms: [propext]
+info: ././././GTRCM/ScopeAudit.lean:83:0: 'GTRCM.Scope.two_extensions_same_local_trace' depends on axioms: [propext]
+info: ././././GTRCM/ScopeAudit.lean:84:0: 'GTRCM.Scope.infinite_extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././GTRCM/ScopeAudit.lean:85:0: 'GTRCM.Scope.increment_extension_snd' depends on axioms: [propext, Quot.sound]
+info: ././././GTRCM/ScopeAudit.lean:86:0: 'GTRCM.Scope.extension_no_return' depends on axioms: [propext, Quot.sound]
+info: ././././GTRCM/ScopeAudit.lean:87:0: 'GTRCM.Scope.lift4_trace' depends on axioms: [propext]
+info: ././././GTRCM/ScopeAudit.lean:88:0: 'GTRCM.Scope.lift4_period_plain' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././GTRCM/ScopeAudit.lean:89:0: 'GTRCM.Scope.lift4_twisted_no_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././GTRCM/ScopeAudit.lean:90:0: 'GTRCM.Scope.lift4_twisted_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././GTRCM/ScopeAudit.lean:91:0: 'GTRCM.Scope.measure_unique_on_generated' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././GTRCM/ScopeAudit.lean:138:0: 'GTRCM.Scope.scale_step_compatible' depends on axioms: [propext, Quot.sound]
+info: ././././GTRCM/ScopeAudit.lean:139:0: 'GTRCM.Scope.family_coordinate_iterate' depends on axioms: [propext, Quot.sound]
+info: ././././GTRCM/ScopeAudit.lean:140:0: 'GTRCM.Scope.finite_scale_return' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././GTRCM/ScopeAudit.lean:141:0: 'GTRCM.Scope.compatible_family_no_return' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [6661/6669] Replayed GTRCM.Partness
+info: ././././GTRCM/Partness.lean:121:0: 'GTRCM.Partness.invisible_pair_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././GTRCM/Partness.lean:122:0: 'GTRCM.Partness.parity_pair_cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././GTRCM/Partness.lean:123:0: 'GTRCM.Partness.pair_cancel_determined' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././GTRCM/Partness.lean:124:0: 'GTRCM.Partness.invisible_iff_parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././GTRCM/Partness.lean:125:0: 'GTRCM.Partness.invisible_and_full_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././GTRCM/Partness.lean:126:0: 'GTRCM.Partness.dense_comparison_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././GTRCM/Partness.lean:235:0: 'GTRCM.Partness.projected_rates_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././GTRCM/Partness.lean:236:0: 'GTRCM.Partness.parity_abs' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././GTRCM/Partness.lean:237:0: 'GTRCM.Partness.one_resolved_rate_suffices' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././GTRCM/Partness.lean:238:0: 'GTRCM.Partness.positive_parity_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././GTRCM/Partness.lean:239:0: 'GTRCM.Partness.parity_family_same_projections' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././GTRCM/Partness.lean:240:0: 'GTRCM.Partness.partial_trace_tensor' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././GTRCM/Partness.lean:241:0: 'GTRCM.Partness.traceless_factor_invisible' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././GTRCM/Partness.lean:242:0: 'GTRCM.Partness.coefficient_kernel_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././GTRCM/Partness.lean:262:0: 'GTRCM.Partness.fullSupport_finrank' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././GTRCM/Partness.lean:263:0: 'GTRCM.Partness.coefficient_kernel_membership' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [6662/6669] Replayed GTRCM.LawSelection
+info: ././././GTRCM/LawSelection.lean:109:0: 'GTRCM.LawSelection.coord_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././GTRCM/LawSelection.lean:110:0: 'GTRCM.LawSelection.pair_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././GTRCM/LawSelection.lean:111:0: 'GTRCM.LawSelection.covariance_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././GTRCM/LawSelection.lean:112:0: 'GTRCM.LawSelection.second_order_identified' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././GTRCM/LawSelection.lean:113:0: 'GTRCM.LawSelection.weighted_variance_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././GTRCM/LawSelection.lean:114:0: 'GTRCM.LawSelection.fisher_block_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././GTRCM/LawSelection.lean:115:0: 'GTRCM.LawSelection.fisher_block_monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././GTRCM/LawSelection.lean:116:0: 'GTRCM.LawSelection.fisher_block_equality' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././GTRCM/LawSelection.lean:117:0: 'GTRCM.LawSelection.uniform_refinement_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././GTRCM/LawSelection.lean:118:0: 'GTRCM.LawSelection.ternary_cubic_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././GTRCM/LawSelection.lean:119:0: 'GTRCM.LawSelection.four_outcome_noncollinear' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././GTRCM/LawSelection.lean:167:0: 'GTRCM.LawSelection.fisher_kernel_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././GTRCM/LawSelection.lean:168:0: 'GTRCM.LawSelection.fisher_kernel_monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././GTRCM/LawSelection.lean:169:0: 'GTRCM.LawSelection.fisher_kernel_equality' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././GTRCM/LawSelection.lean:170:0: 'GTRCM.LawSelection.symmetric_fingerprint_scaling' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././GTRCM/LawSelection.lean:171:0: 'GTRCM.LawSelection.fingerprint_halving' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././GTRCM/LawSelection.lean:220:0: 'GTRCM.LawSelection.natGrad_affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././GTRCM/LawSelection.lean:221:0: 'GTRCM.LawSelection.ternary_natGrad_collinear' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././GTRCM/LawSelection.lean:222:0: 'GTRCM.LawSelection.fingerprint_vanishes' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [6663/6669] Replayed GTRCM.UniverseOrigin
+info: ././././GTRCM/UniverseOrigin.lean:137:0: 'GTRCM.UniverseOrigin.bubble_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././GTRCM/UniverseOrigin.lean:138:0: 'GTRCM.UniverseOrigin.bubble_critical_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././GTRCM/UniverseOrigin.lean:139:0: 'GTRCM.UniverseOrigin.flat_junction_no_turn' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././GTRCM/UniverseOrigin.lean:140:0: 'GTRCM.UniverseOrigin.flat_radiation_no_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././GTRCM/UniverseOrigin.lean:141:0: 'GTRCM.UniverseOrigin.instability_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././GTRCM/UniverseOrigin.lean:142:0: 'GTRCM.UniverseOrigin.vacuum_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././GTRCM/UniverseOrigin.lean:143:0: 'GTRCM.UniverseOrigin.radiation_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././GTRCM/UniverseOrigin.lean:144:0: 'GTRCM.UniverseOrigin.total_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././GTRCM/UniverseOrigin.lean:145:0: 'GTRCM.UniverseOrigin.vacuum_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././GTRCM/UniverseOrigin.lean:146:0: 'GTRCM.UniverseOrigin.radiation_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././GTRCM/UniverseOrigin.lean:147:0: 'GTRCM.UniverseOrigin.positive_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././GTRCM/UniverseOrigin.lean:148:0: 'GTRCM.UniverseOrigin.radiation_peak' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././GTRCM/UniverseOrigin.lean:149:0: 'GTRCM.UniverseOrigin.equality_at_transition' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././GTRCM/UniverseOrigin.lean:150:0: 'GTRCM.UniverseOrigin.acceleration_sign_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././GTRCM/UniverseOrigin.lean:151:0: 'GTRCM.UniverseOrigin.radiation_comoving_proxy_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [6664/6669] Replayed GTRCM.GravityClock
+info: ././././GTRCM/GravityClock.lean:103:0: 'GTRCM.GravityClock.ratio_reparam' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././GTRCM/GravityClock.lean:104:0: 'GTRCM.GravityClock.ratio_compose' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././GTRCM/GravityClock.lean:105:0: 'GTRCM.GravityClock.nonfactor_at_equal_read' does not depend on any axioms
+info: ././././GTRCM/GravityClock.lean:106:0: 'GTRCM.GravityClock.triangle_clock_closure' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././GTRCM/GravityClock.lean:107:0: 'GTRCM.GravityClock.residence_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././GTRCM/GravityClock.lean:108:0: 'GTRCM.GravityClock.ring_first_jump_contrast' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././GTRCM/GravityClock.lean:109:0: 'GTRCM.GravityClock.kinetic_response_distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././GTRCM/GravityClock.lean:110:0: 'GTRCM.GravityClock.hold_accel_distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././GTRCM/GravityClock.lean:111:0: 'GTRCM.GravityClock.trace_free_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././GTRCM/GravityClock.lean:112:0: 'GTRCM.GravityClock.tensor_selects_gamma' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././GTRCM/GravityClock.lean:113:0: 'GTRCM.GravityClock.balanced_incidence_source' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././GTRCM/GravityClock.lean:114:0: 'GTRCM.GravityClock.radiation_trace_not_source' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [6665/6669] Replayed GTRCM.CompressionDynamics
+info: ././././GTRCM/CompressionDynamics.lean:59:0: 'GTRCM.Compression.behaviour_eq_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././GTRCM/CompressionDynamics.lean:60:0: 'GTRCM.Compression.autonomous_model_minimal' depends on axioms: [Classical.choice, Quot.sound]
+info: ././././GTRCM/CompressionDynamics.lean:61:0: 'GTRCM.Compression.rate_scale_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././GTRCM/CompressionDynamics.lean:119:0: 'GTRCM.Compression.return_multiple' depends on axioms: [propext, Quot.sound]
+info: ././././GTRCM/CompressionDynamics.lean:120:0: 'GTRCM.Compression.finite_window_common_return' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././GTRCM/CompressionDynamics.lean:121:0: 'GTRCM.Compression.historical_window_corollary' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././GTRCM/CompressionDynamics.lean:122:0: 'GTRCM.Compression.stencil_from_variance' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [6666/6669] Replayed GTRCM.AccessRevision
+info: ././././GTRCM/AccessRevision.lean:169:0: 'GTRCM.AccessRevision.finite_stabilization' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././GTRCM/AccessRevision.lean:170:0: 'GTRCM.AccessRevision.partial_same_availability' depends on axioms: [propext, Quot.sound]
+info: ././././GTRCM/AccessRevision.lean:171:0: 'GTRCM.AccessRevision.partial_successors' depends on axioms: [propext, Quot.sound]
+info: ././././GTRCM/AccessRevision.lean:172:0: 'GTRCM.AccessRevision.partial_eq_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././GTRCM/AccessRevision.lean:230:0: 'GTRCM.AccessRevision.partial_finite_stabilization' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././GTRCM/AccessRevision.lean:231:0: 'GTRCM.AccessRevision.partial_word_embedding' depends on axioms: [propext, Quot.sound]
+info: ././././GTRCM/AccessRevision.lean:232:0: 'GTRCM.AccessRevision.repertoire_refinement' depends on axioms: [propext, Quot.sound]
+info: ././././GTRCM/AccessRevision.lean:233:0: 'GTRCM.AccessRevision.overlap_agreement_not_transitive' does not depend on any axioms
+info: ././././GTRCM/AccessRevision.lean:234:0: 'GTRCM.AccessRevision.partial_eq_now' does not depend on any axioms
+info: ././././GTRCM/AccessRevision.lean:260:0: 'GTRCM.AccessRevision.partial_continuation_preserves' depends on axioms: [propext, Quot.sound]
+ℹ [6667/6669] Built GTRCM.PhysicsGaps
+info: ././././GTRCM/PhysicsGaps.lean:94:0: 'GTRCM.PhysicsGaps.additive_nat_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././GTRCM/PhysicsGaps.lean:95:0: 'GTRCM.PhysicsGaps.rational_refinement_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././GTRCM/PhysicsGaps.lean:96:0: 'GTRCM.PhysicsGaps.power_exponent_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././GTRCM/PhysicsGaps.lean:97:0: 'GTRCM.PhysicsGaps.local_chsh_mixture' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././GTRCM/PhysicsGaps.lean:98:0: 'GTRCM.PhysicsGaps.prBox_marginals' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././GTRCM/PhysicsGaps.lean:99:0: 'GTRCM.PhysicsGaps.pr_chsh' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [6668/6669] Built GTRCM
+Build completed successfully.

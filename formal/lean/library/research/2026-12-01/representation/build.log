@@ -1,0 +1,40 @@
+ℹ [1/762] Replayed GTRCM.Recurrence
+info: ././././GTRCM/Recurrence.lean:75:0: 'GTRCM.systemA' does not depend on any axioms
+info: ././././GTRCM/Recurrence.lean:76:0: 'GTRCM.systemB' does not depend on any axioms
+info: ././././GTRCM/Recurrence.lean:77:0: 'GTRCM.equalBranching' does not depend on any axioms
+info: ././././GTRCM/Recurrence.lean:78:0: 'GTRCM.boundary_to_growth' depends on axioms: [propext, Quot.sound]
+info: ././././GTRCM/Recurrence.lean:79:0: 'GTRCM.one_step' depends on axioms: [propext, Quot.sound]
+info: ././././GTRCM/Recurrence.lean:80:0: 'GTRCM.finite_growth' depends on axioms: [propext, Quot.sound]
+info: ././././GTRCM/Recurrence.lean:81:0: 'GTRCM.finite_growth_below_half' depends on axioms: [propext, Quot.sound]
+info: ././././GTRCM/Recurrence.lean:82:0: 'GTRCM.rational_gap_certificate' does not depend on any axioms
+info: ././././GTRCM/Recurrence.lean:114:0: 'GTRCM.eigenPlus' depends on axioms: [propext, Quot.sound]
+info: ././././GTRCM/Recurrence.lean:115:0: 'GTRCM.eigenMinus' depends on axioms: [propext, Quot.sound]
+info: ././././GTRCM/Recurrence.lean:116:0: 'GTRCM.saturated_local' depends on axioms: [propext]
+info: ././././GTRCM/Recurrence.lean:117:0: 'GTRCM.saturated_no_unconditional_growth' does not depend on any axioms
+ℹ [6654/6658] Replayed GTRCM.MathlibCheck
+info: ././././GTRCM/MathlibCheck.lean:11:0: 'GTRCM.real_volume_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [6655/6658] Replayed GTRCM.FoundationsAudit
+info: ././././GTRCM/FoundationsAudit.lean:109:0: 'GTRCM.shared_kernel_joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././GTRCM/FoundationsAudit.lean:110:0: 'GTRCM.shared_kernel_contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././GTRCM/FoundationsAudit.lean:111:0: 'GTRCM.retained_distinguishability' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././GTRCM/FoundationsAudit.lean:112:0: 'GTRCM.central_offset_invariance' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././GTRCM/FoundationsAudit.lean:113:0: 'GTRCM.plateau_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././GTRCM/FoundationsAudit.lean:114:0: 'GTRCM.no_density_predictor' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././GTRCM/FoundationsAudit.lean:115:0: 'GTRCM.central_blind_mode' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././GTRCM/FoundationsAudit.lean:148:0: 'GTRCM.no_inertia_predictor' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././GTRCM/FoundationsAudit.lean:149:0: 'GTRCM.binary_same_marginals' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././GTRCM/FoundationsAudit.lean:150:0: 'GTRCM.binary_joint_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [6656/6658] Built GTRCM.RepresentationAudit
+info: ././././GTRCM/RepresentationAudit.lean:85:0: 'GTRCM.reconstruction_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././GTRCM/RepresentationAudit.lean:86:0: 'GTRCM.edge_offset_invariance' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././GTRCM/RepresentationAudit.lean:87:0: 'GTRCM.edge_plateau_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././GTRCM/RepresentationAudit.lean:88:0: 'GTRCM.no_density_from_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././GTRCM/RepresentationAudit.lean:89:0: 'GTRCM.no_edge_from_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././GTRCM/RepresentationAudit.lean:90:0: 'GTRCM.no_density_from_both' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././GTRCM/RepresentationAudit.lean:91:0: 'GTRCM.local_stencil_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././GTRCM/RepresentationAudit.lean:92:0: 'GTRCM.central_le_edge_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././GTRCM/RepresentationAudit.lean:145:0: 'GTRCM.stencil_global' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././GTRCM/RepresentationAudit.lean:146:0: 'GTRCM.central_le_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././GTRCM/RepresentationAudit.lean:147:0: 'GTRCM.stencil_equality_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [6657/6658] Built GTRCM
+Build completed successfully.

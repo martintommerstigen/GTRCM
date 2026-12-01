@@ -1,0 +1,5 @@
+PASS 144 exact rational gauge-invariant loop-integral controls
+Curvature F_xy=k; loop flux k*a*b agrees R71 noncommutative contact commutator.
+Pure gauge dchi changes open path endpoint phase, but not closed loop flux.
+LIMIT: connection one-form, base R2, actual phase-sensitive comparison and q all assumed.
+NEG: nonzero contact holonomy alone does not choose Maxwell or Yang-Mills Lagrangian.

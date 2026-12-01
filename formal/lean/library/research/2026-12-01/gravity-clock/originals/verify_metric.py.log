@@ -1,0 +1,3 @@
+beta=1.0: lapse=1.000000, coordinate_freefall=-0.800000, proper_hold=0.800000
+beta=2.0: lapse=1.000000, coordinate_freefall=-0.200000, proper_hold=0.400000
+PASS: equal lapse profile does not fix spatial acceleration

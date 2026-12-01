@@ -1,0 +1,11 @@
+PASS 1 P6 asymmetric reversible coupling possible
+PASS 2 Whole source-receiver-contact joint update bijective
+PASS 3 One model H conserves under simultaneous event
+PASS 4 Asymmetry and conservation do not select one event rule
+PASS 5 P9: compatibility may be impossible OR fivefold
+PASS 6 P6 two-body read-and-reaction gate is physically reversible
+PASS 7 Bell local CHSH exhaustive 16 physical response tables
+PASS 8 Sixteen setting-independent physical preparations obey Bell
+PASS 9 Making the observer part of same physical gate does NOT evade Bell
+PASS 10 Actual quantum benchmark violates bound; Hilbert/Born still inputs
+PASS ten tests, no GTRCM-GEN. SAVED /home/olliver/Dokumenter/GTRCM-Lean/research/2026-12-01/whole-gap-audit/originals/gtrcm_p6_bell_ten_gates.json

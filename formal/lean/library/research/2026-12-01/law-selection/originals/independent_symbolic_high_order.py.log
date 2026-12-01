@@ -1,0 +1,10 @@
+n 2 first difference term 1 * h^ 0
+n 3 first difference term -3/2 * h^ 2
+n 4 first difference term 1 * h^ 2
+n 5 first difference term -5/2 * h^ 4
+n 6 first difference term 1 * h^ 4
+n 7 first difference term -7/2 * h^ 6
+n 8 first difference term 1 * h^ 6
+PASS exact symbolic binomial identity and diffusion-scale leading power for n=2..8
+n>=3 extra n-way effect vanishes on all smooth tests in regular 1/h² diffusion limit.
+LIMIT: not proof of fundamental continuity; higher-derivative bounds and existence/uniqueness of process scaling still needed for global convergence.

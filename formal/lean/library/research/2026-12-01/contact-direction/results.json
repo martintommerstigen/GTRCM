@@ -1,0 +1,88 @@
+{
+  "counts": {
+    "permutation_controls": 98304,
+    "both": 7680,
+    "neither": 7680,
+    "only_ij": 1536,
+    "count_return": 10240,
+    "count_return_not_state_return": 6144,
+    "only_ji": 1536,
+    "count_return_menu_change": 3072
+  },
+  "rules": {
+    "both": 192,
+    "neither": 234,
+    "only_ji": 84,
+    "only_ij": 84
+  },
+  "witnesses": {
+    "order_asymmetry": [
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        1,
+        1
+      ],
+      0,
+      1,
+      [
+        0,
+        1,
+        2,
+        3
+      ],
+      [
+        0,
+        1,
+        2,
+        3
+      ],
+      [
+        2,
+        3
+      ]
+    ],
+    "coarse_loop": [
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        1,
+        1,
+        1
+      ],
+      0,
+      1,
+      [
+        1,
+        0,
+        1,
+        1
+      ],
+      [
+        0
+      ],
+      [
+        1
+      ]
+    ]
+  }
+}

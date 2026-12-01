@@ -1,0 +1,4 @@
+n= 3 Q matrices inequivalent, projected t-families identical to 1e-11 PASS
+n= 4 Q matrices inequivalent, projected t-families identical to 1e-11 PASS
+TOTAL independent full CTMC matrix comparisons 3504 PASS
+R37 parity / n-way coupling difference physically testable only through joint enough access.

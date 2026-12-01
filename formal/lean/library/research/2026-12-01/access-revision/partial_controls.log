@@ -1,0 +1,2 @@
+partial systems 32768 ordered pair checks 294912 depth histogram {0: 5024, 1: 24768, 2: 2976}
+PASS: exact finite controls, undefined marker distinct, independent BFS

@@ -1,0 +1,8 @@
+R1 same stationary pi, different circulation: J= 1/6 entropy rate= 0.549306144334
+R2 6-cycle: sampling periods k=1,2,6 give observed state periods 6,3,1
+R3 total conserved while microscopic occupation changes 11/11 steps
+R4 same static gain and first transient responses; x5 difference: 1/1152
+R5 no finite observation horizon rules out arbitrarily delayed transient; identical constant response
+R6 invariant for chosen actual operation P, but not accessible alternative M
+R7 constant observation is consistent with either latent cycle or static model
+ALL SEVEN EXACT GTRCM REPRESENTATIONAL CONTROLS PASSED

@@ -1,0 +1,13 @@
+SURPRISE: n=3 quartic natural gradient exactly collinear with quadratic; factor= 7/300
+exact p (Fraction(2, 5), Fraction(3, 10), Fraction(1, 5), Fraction(1, 10)) v2 (Fraction(-1, 25), Fraction(0, 1), Fraction(1, 50), Fraction(1, 50)) v4 (Fraction(-47, 50000), Fraction(27, 100000), Fraction(23, 100000), Fraction(11, 25000))
+exact noncollinearity det -27/2500000
+Fisher-natural V2 dissipation -1/100 V4 dissipation -1861/400000000
+permutation covariance checks 48
+t= 0 p_V2= (np.float64(0.4), np.float64(0.3), np.float64(0.2), np.float64(0.1)) p_V4= (np.float64(0.4), np.float64(0.3), np.float64(0.2), np.float64(0.1)) delta_L1= 0.0
+t= 0.5 p_V2= (np.float64(0.381415653), np.float64(0.299334397), np.float64(0.209265751), np.float64(0.109984199)) p_V4= (np.float64(0.399532132), np.float64(0.300133981), np.float64(0.200114341), np.float64(0.100219546)) delta_L1= 0.037832126
+t= 2 p_V2= (np.float64(0.339288756), np.float64(0.292473699), np.float64(0.229218553), np.float64(0.139018992)) p_V4= (np.float64(0.398153613), np.float64(0.300523957), np.float64(0.200449628), np.float64(0.100872802)) delta_L1= 0.13383023
+t= 10 p_V2= (np.float64(0.262217917), np.float64(0.2581136), np.float64(0.25027872), np.float64(0.229389763)) p_V4= (np.float64(0.391379119), np.float64(0.302330703), np.float64(0.202061716), np.float64(0.104228461)) delta_L1= 0.346756611
+t= 30 p_V2= (np.float64(0.250082883), np.float64(0.250057365), np.float64(0.250006344), np.float64(0.249853408)) p_V4= (np.float64(0.377742017), np.float64(0.305331271), np.float64(0.205118216), np.float64(0.111808496)) delta_L1= 0.365866082
+PASS: 2 non-collinear physically distinct positive stochastic flows
+NEG: Fisher metric plus symmetric equilibrium/relaxation not a JA selector.
+LIMIT: fixed 4-outcome simplex, Fisher metric, gradient flow rule and V chosen REP.

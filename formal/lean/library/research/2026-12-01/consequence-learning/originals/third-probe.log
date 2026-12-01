@@ -1,0 +1,18 @@
+variance=0 p2=41/50
+variance=8/1875 p2=3107/3750
+variance=8/1875 p2=3107/3750
+k    homogeneous       diagonal           redistributed
+ 1   90.000000000000%  90.000000000000%  90.000000000000%
+ 2   82.000000000000%  82.853333333333%  82.853333333333%
+ 3   75.600000000000%  76.496000000000%  76.525866666667%
+ 5   66.384000000000%  67.520388266667%  67.553532586667%
+10   55.368709120000%  56.216633947837%  56.238477217110%
+k  uninterrupted survival B = C; distinguish RETURN from SURVIVAL
+1 90.000000000000%
+2 81.426666666667%
+3 73.476000000000%
+5 59.948155200000%
+10 36.029862425722%
+k=3 gap C-B fraction: 14/46875 percentage points: 0.029866666666666663
+CHECKS PASSED: first two coarse responses B/C match; third differs.
+All micro rules remain fixed; no learning process was modeled.

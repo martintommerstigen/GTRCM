@@ -1,0 +1,9 @@
+refinement {'d': 0.05, 'N': 256, 'r4': np.float64(1.999879562044679), 'r6': np.float64(3.9997589718689848), 'error': np.float64(6.025703275380767e-05)}
+refinement {'d': 0.1, 'N': 256, 'r4': np.float64(1.9997591203191316), 'r6': np.float64(3.999517921725958), 'error': np.float64(0.00012051956851044654)}
+refinement {'d': 0.2, 'N': 256, 'r4': np.float64(1.999518226135777), 'r6': np.float64(3.9990357562798824), 'error': np.float64(0.000241060930029402)}
+refinement {'d': 0.4, 'N': 256, 'r4': np.float64(1.9990363945000533), 'r6': np.float64(3.998071164677378), 'error': np.float64(0.00048220883065552833)}
+dynamics {'p': 4, 'first_threshold': 19.200000000000003, 'max_rms': 0.4856119276395918, 'energy_drift': 7.276532230217536e-12, 'static_compliance': 16.42133898068007, 'frequency_ratio': 0.22597385620915025, 'predicted_ratio': 0.22597627274755394, 'oscillation_energy_drift': 3.469446951953614e-14, 'source_sum': 0.0}
+dynamics {'p': 6, 'first_threshold': 19.150000000000002, 'max_rms': 0.6624122825107233, 'energy_drift': 2.0543514167667352e-10, 'static_compliance': 8.210669490340056, 'frequency_ratio': 0.3181481481481482, 'predicted_ratio': 0.31814888472217556, 'oscillation_energy_drift': 2.4424906541753444e-14, 'source_sum': 0.0}
+degeneracy 4 balanced sign patterns 70 source difference 3.3941125496954276
+degeneracy 6 balanced sign patterns 70 source difference 5.075382064514707
+ALL SYNTHETIC CONTROLS PASSED

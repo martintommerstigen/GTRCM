@@ -1,0 +1,143 @@
+import Mathlib
+
+open BigOperators
+namespace GTRCM
+namespace Compression
+
+-- Identifiability concerns the range of a read, not unrealizable labels.
+def Refines {X A B : Type*} (a : X → A) (b : X → B) : Prop :=
+  ∀ x y, a x = a y → b x = b y
+
+theorem refines_trans {X A B C : Type*} (a : X → A) (b : X → B) (c : X → C)
+    (h : Refines a b) (k : Refines b c) : Refines a c :=
+  fun x y he => k x y (h x y he)
+
+theorem range_factor_unique {X A B : Type*} (a : X → A) (b : X → B) :
+    Refines a b ↔ ∃! f : Set.range a → B,
+      ∀ x, f ⟨a x, ⟨x,rfl⟩⟩ = b x := by
+  classical
+  constructor
+  · intro h
+    let f : Set.range a → B := fun z => b (Classical.choose z.property)
+    have hf : ∀ x, f ⟨a x, ⟨x,rfl⟩⟩ = b x :=
+      fun x => h _ x (Classical.choose_spec (show ∃ y, a y = a x from ⟨x,rfl⟩))
+    refine ⟨f,hf,?_⟩
+    intro g hg
+    funext z
+    obtain ⟨x,hx⟩ := z.property
+    have he : z = ⟨a x, ⟨x,rfl⟩⟩ := Subtype.ext hx.symm
+    rw [he,hg,hf]
+  · rintro ⟨f,hf,_⟩ x y he
+    rw [← hf x,← hf y]
+    exact congrArg f (Subtype.ext he)
+
+theorem total_factor_iff {X A B : Type*} [Nonempty B] (a : X → A) (b : X → B) :
+    (∃ f : A → B, ∀ x, f (a x) = b x) ↔ Refines a b := by
+  classical
+  constructor
+  · rintro ⟨f,hf⟩ x y h
+    rw [← hf x,← hf y,h]
+  · intro h
+    obtain ⟨g,hg,_⟩ := (range_factor_unique a b).mp h
+    let f : A → B := fun z => if hz : z ∈ Set.range a then g ⟨z,hz⟩
+      else Classical.choice inferInstance
+    exact ⟨f,fun x => by simpa only [f,dif_pos (Set.mem_range_self x)] using hg x⟩
+
+theorem nonfactor_witness {X A B : Type*} (a : X → A) (b : X → B)
+    (x y : X) (ha : a x = a y) (hb : b x ≠ b y) :
+    ¬ ∃ f : A → B, ∀ z, f (a z) = b z := by
+  rintro ⟨f,hf⟩
+  exact hb (by rw [← hf x,← hf y,ha])
+
+theorem joint_refinement {X A B C : Type*} (a : X → A) (b : X → B) (c : X → C) :
+    Refines c (fun x => (a x,b x)) ↔ Refines c a ∧ Refines c b := by
+  constructor
+  · intro h
+    exact ⟨fun x y he => congrArg Prod.fst (h x y he),
+      fun x y he => congrArg Prod.snd (h x y he)⟩
+  · rintro ⟨h,k⟩ x y he
+    exact Prod.ext (h x y he) (k x y he)
+
+-- General recurrence criterion. A family need not be finite or uniform.
+theorem projected_return {X J : Type*} {Y : J → Type*}
+    (F : X → X) (G : ∀ j, Y j → Y j) (p : ∀ j, X → Y j)
+    (h : ∀ j, Function.Semiconj (p j) F (G j))
+    (x : X) (n : ℕ) (hr : F^[n] x = x) :
+    ∀ j, (G j)^[n] (p j x) = p j x := by
+  intro j
+  rw [← (h j).iterate_right n x,hr]
+
+theorem separated_return_iff {X J : Type*} {Y : J → Type*}
+    (F : X → X) (G : ∀ j, Y j → Y j) (p : ∀ j, X → Y j)
+    (h : ∀ j, Function.Semiconj (p j) F (G j))
+    (sep : ∀ x y, (∀ j, p j x = p j y) → x = y)
+    (x : X) (n : ℕ) :
+    F^[n] x = x ↔ ∀ j, (G j)^[n] (p j x) = p j x := by
+  refine ⟨projected_return F G p h x n,?_⟩
+  intro hr
+  apply sep
+  intro j
+  rw [(h j).iterate_right n x,hr j]
+
+theorem obstructed_return {X J : Type*} {Y : J → Type*}
+    (F : X → X) (G : ∀ j, Y j → Y j) (p : ∀ j, X → Y j)
+    (h : ∀ j, Function.Semiconj (p j) F (G j))
+    (x : X) (n : ℕ) (j : J) (hn : (G j)^[n] (p j x) ≠ p j x) :
+    F^[n] x ≠ x := fun hr => hn (projected_return F G p h x n hr j)
+
+-- One variance law over any linear ordered field: rationals and reals.
+theorem variance_identity {I K : Type*} [Fintype I] [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+    (p u : I → K) (m : K) :
+    (∑ i, p i*(u i-m)^2) =
+    (∑ i,p i*(u i)^2)-2*m*(∑ i,p i*u i)+m^2*(∑ i,p i) := by
+  calc
+    _ = ∑ i, (p i*(u i)^2-2*m*(p i*u i)+m^2*p i) := by
+      apply Finset.sum_congr rfl
+      intro i hi
+      ring
+    _ = _ := by rw [Finset.sum_add_distrib,Finset.sum_sub_distrib,
+      ← Finset.mul_sum,← Finset.mul_sum]
+
+theorem variance_loss {I K : Type*} [Fintype I] [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+    (p u : I → K) (m : K)
+    (hm : ∑ i,p i*u i = m*(∑ i,p i)) :
+    (∑ i,p i*(u i)^2)-m^2*(∑ i,p i) = ∑ i,p i*(u i-m)^2 := by
+  rw [variance_identity,hm]
+  ring
+
+theorem variance_zero_iff {I K : Type*} [Fintype I] [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+    (p u : I → K) (m : K) (hp : ∀ i, 0 ≤ p i) :
+    (∑ i,p i*(u i-m)^2) = 0 ↔ ∀ i, 0 < p i → u i = m := by
+  constructor
+  · intro hz
+    have hall := (Finset.sum_eq_zero_iff_of_nonneg
+      (s := (Finset.univ : Finset I))
+      (fun i _ => mul_nonneg (hp i) (sq_nonneg (u i-m)))).mp hz
+    intro i hi
+    have h := (mul_eq_zero.mp (hall i (Finset.mem_univ i))).resolve_left (ne_of_gt hi)
+    nlinarith
+  · intro h
+    apply Finset.sum_eq_zero
+    intro i hi
+    by_cases hpos : 0 < p i
+    · simp [h i hpos]
+    · have he : p i = 0 := le_antisymm (le_of_not_gt hpos) (hp i)
+      simp [he]
+
+theorem variance_comparison {I K : Type*} [Fintype I] [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+    (p u : I → K) (m : K) (hp : ∀ i, 0 ≤ p i)
+    (hm : ∑ i,p i*u i = m*(∑ i,p i)) :
+    m^2*(∑ i,p i) ≤ ∑ i,p i*(u i)^2 ∧
+    (m^2*(∑ i,p i) = ∑ i,p i*(u i)^2 ↔ ∀ i, 0 < p i → u i = m) := by
+  have h := variance_loss p u m hm
+  have hn : 0 ≤ ∑ i,p i*(u i-m)^2 :=
+    Finset.sum_nonneg (fun i _ => mul_nonneg (hp i) (sq_nonneg _))
+  refine ⟨by linarith,?_⟩
+  rw [← variance_zero_iff p u m hp]
+  constructor <;> intro he <;> linarith
+
+#print axioms range_factor_unique
+#print axioms separated_return_iff
+#print axioms variance_comparison
+end Compression
+end GTRCM

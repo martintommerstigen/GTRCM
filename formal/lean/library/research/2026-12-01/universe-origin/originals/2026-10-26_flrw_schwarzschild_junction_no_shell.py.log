@@ -1,0 +1,4 @@
+PASS 31 named algebraic/parametric checks
+{'flat_case_speed_M1_R4': 0.7071067811865476, 'curved_turn_R': 8.0, 'curved_turn_radial_acceleration': -0.015625, 'radiation_M_MS_a_1_2_4_8': [0.41887902047863906, 0.20943951023931953, 0.10471975511965977, 0.05235987755982988], 'flat_modified_bounce_geometric_MS_mass': 0.0, 'flat_modified_bounce_matter_mass': 39.26990816987241}
+Limitations: classical comoving timelike no-shell Darmois junction to fixed positive-M Schwarzschild
+Escapes: shell/stresses; flux/noncomoving boundary; dynamical exterior; altered metric geometry; modified gravitational junctions.

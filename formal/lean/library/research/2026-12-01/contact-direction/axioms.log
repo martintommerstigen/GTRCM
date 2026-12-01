@@ -1,0 +1,28 @@
+'GTRCM.ContactDirection.twoStep_eq' depends on axioms: [propext, Quot.sound]
+'GTRCM.ContactDirection.both_orders_same_endpoint' depends on axioms: [propext, Quot.sound]
+'GTRCM.ContactDirection.order_difference_iff_access' depends on axioms: [propext, Quot.sound]
+'GTRCM.ContactDirection.flip_involution' depends on axioms: [propext, Quot.sound]
+'GTRCM.ContactDirection.flips_commute' depends on axioms: [propext, Quot.sound]
+'GTRCM.ContactDirection.guarded_flips_order_iff' depends on axioms: [propext, Quot.sound]
+'GTRCM.ContactDirection.guarded_flips_same_endpoint' depends on axioms: [propext, Quot.sound]
+'GTRCM.ContactDirection.A_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.ContactDirection.B_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.ContactDirection.contact_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.ContactDirection.contact_loop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.ContactDirection.loop_fixed_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.ContactDirection.reverse_loop_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.ContactDirection.bracket_outside_direct_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.ContactDirection.loop_observation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.ContactDirection.closed_state_no_new_guard' does not depend on any axioms
+'GTRCM.ContactDirection.held_phase_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.ContactDirection.varying_loop_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.ContactDirection.varying_loop_origin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.ContactDirection.same_end_coefficients_different_loops' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GTRCM.ContactDirection.phase_loop_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.ContactDirection.nonzero_phase_already_has_loop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.ContactDirection.phase_amplification_example' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.ContactDirection.threshold_separates_nonzero_responses' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,12 @@
+'GTRCM.GravityClock.ratio_reparam' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.GravityClock.ratio_compose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.GravityClock.nonfactor_at_equal_read' does not depend on any axioms
+'GTRCM.GravityClock.triangle_clock_closure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.GravityClock.residence_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.GravityClock.ring_first_jump_contrast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.GravityClock.kinetic_response_distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.GravityClock.hold_accel_distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.GravityClock.trace_free_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.GravityClock.tensor_selects_gamma' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.GravityClock.balanced_incidence_source' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.GravityClock.radiation_trace_not_source' depends on axioms: [propext, Classical.choice, Quot.sound]

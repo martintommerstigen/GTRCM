@@ -1,0 +1,13 @@
+{
+  "status": "PASS",
+  "enumerated_local_strategies": 16,
+  "all_local_CHSH_magnitudes": [
+    2
+  ],
+  "quantum_CHSH_symbolic": "2*sqrt(2)",
+  "quantum_CHSH_numeric": 2.8284271247461903,
+  "independent_2026_preprint_reported_CHSH": 2.583,
+  "empirical_status": "preprint claim, not independently replicated from raw clicks",
+  "interpretation": "classical local preexisting phase/density assignments, no matter their rates, do not explain entangled Bell correlations under standard local-factorization and freedom assumptions",
+  "loopholes": "non-locality, setting-dependence, backwards causal influences or other changed assumptions demand explicit new physical theory; no post-hoc explanation permitted"
+}

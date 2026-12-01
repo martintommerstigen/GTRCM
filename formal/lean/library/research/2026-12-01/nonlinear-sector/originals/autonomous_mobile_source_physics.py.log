@@ -1,0 +1,21 @@
+RATIONAL α, χ, J²: 16/25 191/128 3009/1600
+RATIONAL exact φ prime², z prime²: 63/512 25/32
+RATIONAL source at X=0: ['3/16', '-3/16', '0', '0', '0', '0', '0', '0']
+RATIONAL relaxed Schur curvature: 0
+INDEPENDENT finite difference Hessian max err: 1.964831852774296e-09
+m= 1.0 operational tangent mass= 1.904296875 next gap ω²= 0.28890539268824317
+tau 0.001 exact lowest omega² 0.0005248748118544618 adiabatic predicted 0.0005251282051282051 relative error -0.0004825360193353445
+tau 0.0001 exact lowest omega² 5.2510286859373065e-05 adiabatic predicted 5.251282051282052e-05 relative error -4.824828342320231e-05
+tau 1e-05 exact lowest omega² 5.251256714752461e-06 adiabatic predicted 5.251282051282052e-06 relative error -4.824827412264199e-06
+m= 2.0 operational tangent mass= 2.685546875 next gap ω²= 0.2151019833086963
+tau 0.001 exact lowest omega² 0.00037206446825455153 adiabatic predicted 0.0003723636363636364 relative error -0.0008034299804524636
+tau 0.0001 exact lowest omega² 3.7233371122158396e-05 adiabatic predicted 3.7236363636363636e-05 relative error -8.036537172273484e-05
+tau 1e-05 exact lowest omega² 3.723606438521529e-06 adiabatic predicted 3.723636363636364e-06 relative error -8.036529863031383e-06
+m= 4.0 operational tangent mass= 4.248046875 next gap ω²= 0.13316502289766893
+tau 0.001 exact lowest omega² 0.00023512579725700635 adiabatic predicted 0.00023540229885057472 relative error -0.001174591730490615
+tau 0.0001 exact lowest omega² 2.3537462853300848e-05 adiabatic predicted 2.3540229885057474e-05 relative error -0.00011754480606762652
+tau 1e-05 exact lowest omega² 2.353995316533129e-06 adiabatic predicted 2.3540229885057475e-06 relative error -1.1755183680683956e-05
+NONLINEAR autonomous m= 1.0 energy max error 6.661338147750939e-16 peaks 4 measured ω 0.022920179865684284 linear ω 0.02291014648260595 internal cycles per X cycle 59.83193945186401 linear prediction 59.85814260207473
+NONLINEAR autonomous m= 2.0 energy max error 6.661338147750939e-16 peaks 3 measured ω 0.01921463396691005 linear ω 0.019288972711229375 internal cycles per X cycle 71.37054058832845 linear prediction 71.09548215555772
+PASS: exact conserved source, exact soft collective translation, inertia from same Hamiltonian, nonlinear measured slow frequency
+NEG: m changes inertial response at identical static source/energy, no universal equivalence from these assumptions

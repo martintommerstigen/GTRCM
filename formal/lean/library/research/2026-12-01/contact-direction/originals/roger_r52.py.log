@@ -1,0 +1,48 @@
+{
+  "status": "PASS conditional contact-scale gauge-holonomy individuation, REP/DER/DEM/NEG",
+  "phase_comparison_group": "Z4",
+  "physical_participant_sites_assumed": 4,
+  "tree_physical_contact_count": 3,
+  "cycle_contact_count_after_single_new_relation": 4,
+  "tree_possible_edge_assignments": 64,
+  "tree_gauge_orbits": 1,
+  "tree_gauge_orbit_size": 64,
+  "cycle_possible_edge_assignments": 256,
+  "cycle_gauge_orbits": 4,
+  "cycle_gauge_orbit_size": 64,
+  "all_exact_gauge_invariance_checks": 65536,
+  "all_prepared_tree_states_with_new_contact_examined": 256,
+  "oriented_holonomy_values": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "unoriented_holonomy_equivalence_classes": [
+    [
+      0
+    ],
+    [
+      1,
+      3
+    ],
+    [
+      2
+    ]
+  ],
+  "gauge_invariant_individuation_birth": "Adding one physically accessible closed-cycle contact converts a single tree-gauge class into four possible oriented loop holonomy classes, or three if orientation is not individually accessible.",
+  "critical_physical_preconditions": [
+    "actual phase-comparison channel exists on each connected edge",
+    "the new edge itself becomes physically accessible rather than a mere graph drawing",
+    "source-to-source comparisons preserve relevant phase continuity across loop",
+    "an observer can actually register the loop response; mathematical F alone is not a real installed sensor",
+    "distinguishing F=1 from F=3 requires physically individuated orientation or another asymmetric reference"
+  ],
+  "not_claimed": [
+    "phase values or Z4 group generated from GTRCM P0-P11",
+    "loop F is gravitational curvature or electromagnetic field strength in nature",
+    "four spacetime dimensions derived from the presence of a loop",
+    "physical symmetry breaking or natural JA selected"
+  ]
+}
+R52 NEW CONTACT -> GAUGE INDIVIDUATION EXACT PASS

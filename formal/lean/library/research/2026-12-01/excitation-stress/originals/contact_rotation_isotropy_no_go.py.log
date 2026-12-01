@@ -1,0 +1,5 @@
+24 signed permutation proper rotations, Heisenberg equivariant 8 so3/cross equivariant 24
+rotation mixing center into horizontal: R[ex,ey]_H= (1, 0, 0) [Rex,Rey]_H= (0, 0, 0)
+PASS all rotational covariance comparisons and 250 exact Jacobi checks
+NEG: nonzero Heisenberg contact bracket cannot be directly interpreted as fully 3D spatially isotropic physical tangent bracket.
+LIMIT: assumes actual spatial rotations act linearly on V=R^3 and must preserve the chosen microscopic contact bracket.

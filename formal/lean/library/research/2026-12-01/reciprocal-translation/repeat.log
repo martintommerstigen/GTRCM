@@ -1,0 +1,53 @@
+PASS 1024 distinct 10-bit physical-world physical-instrument body-map states, exact bijection; conserved N,P
+PASS r=z=w=0 physically prepared: embodied register w1 reads encountered bit0(s), independent of unknown m
+PREP_NOISE r,z,w=(0.00,0.00,0.00): current_embodied_mutual_information=0.924818705 bit; effective_bit_error=0.00000
+PREP_NOISE r,z,w=(0.01,0.01,0.01): current_embodied_mutual_information=0.742145301 bit; effective_bit_error=0.02940
+PREP_NOISE r,z,w=(0.05,0.05,0.05): current_embodied_mutual_information=0.388049271 bit; effective_bit_error=0.13550
+PREP_NOISE r,z,w=(0.10,0.10,0.10): current_embodied_mutual_information=0.178919799 bit; effective_bit_error=0.24400
+PREP_NOISE r,z,w=(0.20,0.20,0.20): current_embodied_mutual_information=0.030472862 bit; effective_bit_error=0.39200
+PREP_NOISE r,z,w=(0.50,0.00,0.00): current_embodied_mutual_information=0.000000000 bit; effective_bit_error=0.50000
+CRITICAL: w1 is physical outcome. S'_1 depends on w1; recorded distinction itself alters the field future. Entire system invertible.
+OPEN: no source of r/z/w blank prep; no body viability, learning, local time emergence, energy of sensor, quantum/Born or GR.
+blank initial n per group 64
+{'step': 0, 'joint': '1', 'w': '0', 'm': '0', 'mr': '0', 'history': '0', 'feedback_state_diff': 0, 'feedback_w_diff': 0}
+{'step': 1, 'joint': '1', 'w': '1', 'm': '0', 'mr': '1', 'history': '1', 'feedback_state_diff': 6, 'feedback_w_diff': 0}
+{'step': 2, 'joint': '1', 'w': '0', 'm': '0', 'mr': '1', 'history': '1', 'feedback_state_diff': 9, 'feedback_w_diff': 4}
+{'step': 3, 'joint': '1', 'w': '15/16', 'm': '1/16', 'mr': '1/16', 'history': '1', 'feedback_state_diff': 11, 'feedback_w_diff': 6}
+{'step': 4, 'joint': '1', 'w': '19/32', 'm': '0', 'mr': '0', 'history': '1', 'feedback_state_diff': 11, 'feedback_w_diff': 6}
+{'step': 5, 'joint': '1', 'w': '0', 'm': '1/16', 'mr': '29/32', 'history': '1', 'feedback_state_diff': 12, 'feedback_w_diff': 8}
+{'step': 6, 'joint': '1', 'w': '1/64', 'm': '1/64', 'mr': '29/32', 'history': '1', 'feedback_state_diff': 12, 'feedback_w_diff': 5}
+{'step': 7, 'joint': '1', 'w': '0', 'm': '1/64', 'mr': '1/64', 'history': '1', 'feedback_state_diff': 12, 'feedback_w_diff': 4}
+{'step': 8, 'joint': '1', 'w': '0', 'm': '1/64', 'mr': '1/64', 'history': '1', 'feedback_state_diff': 12, 'feedback_w_diff': 8}
+{'step': 9, 'joint': '1', 'w': '15/16', 'm': '1/64', 'mr': '29/32', 'history': '1', 'feedback_state_diff': 12, 'feedback_w_diff': 8}
+{'step': 10, 'joint': '1', 'w': '1/32', 'm': '1/32', 'mr': '29/32', 'history': '1', 'feedback_state_diff': 12, 'feedback_w_diff': 8}
+{'step': 11, 'joint': '1', 'w': '29/32', 'm': '0', 'mr': '0', 'history': '1', 'feedback_state_diff': 12, 'feedback_w_diff': 4}
+{'step': 12, 'joint': '1', 'w': '19/32', 'm': '1/32', 'mr': '1/32', 'history': '1', 'feedback_state_diff': 12, 'feedback_w_diff': 6}
+r_unknown initial n per group 128
+{'step': 0, 'joint': '1', 'w': '0', 'm': '0', 'mr': '0', 'history': '0', 'feedback_state_diff': 0, 'feedback_w_diff': 0}
+{'step': 1, 'joint': '1', 'w': '0', 'm': '0', 'mr': '0', 'history': '0', 'feedback_state_diff': 12, 'feedback_w_diff': 0}
+{'step': 2, 'joint': '1', 'w': '0', 'm': '0', 'mr': '0', 'history': '0', 'feedback_state_diff': 18, 'feedback_w_diff': 8}
+{'step': 3, 'joint': '1', 'w': '15/16', 'm': '1/16', 'mr': '1/16', 'history': '15/16', 'feedback_state_diff': 20, 'feedback_w_diff': 12}
+{'step': 4, 'joint': '1', 'w': '19/32', 'm': '0', 'mr': '0', 'history': '15/16', 'feedback_state_diff': 21, 'feedback_w_diff': 12}
+{'step': 5, 'joint': '1', 'w': '0', 'm': '1/16', 'mr': '1/16', 'history': '61/64', 'feedback_state_diff': 22, 'feedback_w_diff': 14}
+{'step': 6, 'joint': '1', 'w': '1/64', 'm': '1/64', 'mr': '1/32', 'history': '123/128', 'feedback_state_diff': 22, 'feedback_w_diff': 10}
+{'step': 7, 'joint': '1', 'w': '1/64', 'm': '1/64', 'mr': '1/64', 'history': '123/128', 'feedback_state_diff': 23, 'feedback_w_diff': 8}
+{'step': 8, 'joint': '1', 'w': '1/128', 'm': '1/128', 'mr': '1/128', 'history': '123/128', 'feedback_state_diff': 24, 'feedback_w_diff': 13}
+{'step': 9, 'joint': '1', 'w': '1/64', 'm': '3/128', 'mr': '3/128', 'history': '127/128', 'feedback_state_diff': 23, 'feedback_w_diff': 14}
+{'step': 10, 'joint': '1', 'w': '3/128', 'm': '1/64', 'mr': '1/64', 'history': '1', 'feedback_state_diff': 22, 'feedback_w_diff': 13}
+{'step': 11, 'joint': '1', 'w': '117/128', 'm': '3/128', 'mr': '3/128', 'history': '1', 'feedback_state_diff': 22, 'feedback_w_diff': 11}
+{'step': 12, 'joint': '1', 'w': '39/64', 'm': '1/32', 'mr': '1/32', 'history': '1', 'feedback_state_diff': 22, 'feedback_w_diff': 14}
+all_unknown initial n per group 512
+{'step': 0, 'joint': '1', 'w': '0', 'm': '0', 'mr': '0', 'history': '0', 'feedback_state_diff': 0, 'feedback_w_diff': 0}
+{'step': 1, 'joint': '1', 'w': '0', 'm': '0', 'mr': '0', 'history': '0', 'feedback_state_diff': 48, 'feedback_w_diff': 0}
+{'step': 2, 'joint': '1', 'w': '0', 'm': '0', 'mr': '0', 'history': '0', 'feedback_state_diff': 72, 'feedback_w_diff': 32}
+{'step': 3, 'joint': '1', 'w': '0', 'm': '0', 'mr': '0', 'history': '0', 'feedback_state_diff': 80, 'feedback_w_diff': 48}
+{'step': 4, 'joint': '1', 'w': '0', 'm': '0', 'mr': '0', 'history': '0', 'feedback_state_diff': 86, 'feedback_w_diff': 48}
+{'step': 5, 'joint': '1', 'w': '0', 'm': '3/64', 'mr': '3/64', 'history': '59/64', 'feedback_state_diff': 90, 'feedback_w_diff': 44}
+{'step': 6, 'joint': '1', 'w': '0', 'm': '3/128', 'mr': '3/128', 'history': '59/64', 'feedback_state_diff': 90, 'feedback_w_diff': 44}
+{'step': 7, 'joint': '1', 'w': '0', 'm': '0', 'mr': '1/128', 'history': '243/256', 'feedback_state_diff': 91, 'feedback_w_diff': 38}
+{'step': 8, 'joint': '1', 'w': '0', 'm': '0', 'mr': '1/128', 'history': '123/128', 'feedback_state_diff': 92, 'feedback_w_diff': 52}
+{'step': 9, 'joint': '1', 'w': '0', 'm': '1/128', 'mr': '1/128', 'history': '251/256', 'feedback_state_diff': 93, 'feedback_w_diff': 52}
+{'step': 10, 'joint': '1', 'w': '0', 'm': '0', 'mr': '0', 'history': '253/256', 'feedback_state_diff': 94, 'feedback_w_diff': 52}
+{'step': 11, 'joint': '1', 'w': '0', 'm': '1/128', 'mr': '1/128', 'history': '255/256', 'feedback_state_diff': 93, 'feedback_w_diff': 52}
+{'step': 12, 'joint': '1', 'w': '0', 'm': '1/64', 'mr': '1/64', 'history': '1', 'feedback_state_diff': 90, 'feedback_w_diff': 52}
+EXACT REPEAT CHECKS PASS

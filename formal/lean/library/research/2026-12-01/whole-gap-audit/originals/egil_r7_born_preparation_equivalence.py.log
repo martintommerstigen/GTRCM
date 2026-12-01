@@ -1,0 +1,22 @@
+{
+  "status": "PASS",
+  "exact_preparation_values": 49,
+  "critical_t": "3/4",
+  "classical_mixture": "3/4",
+  "alternative_coherent_mixture": "9/10",
+  "inconsistency": "3/20",
+  "assumptions": [
+    "2D Hilbert-state geometry already chosen",
+    "same operational state for both ensembles",
+    "convex mixing of accessible records",
+    "perfectly distinguished basis states",
+    "phase-sign invariance for given measurement"
+  ],
+  "not_derived": [
+    "Hilbert space",
+    "physical equivalence of preparation ensembles",
+    "amplitudes",
+    "Born without assumptions",
+    "actualization"
+  ]
+}

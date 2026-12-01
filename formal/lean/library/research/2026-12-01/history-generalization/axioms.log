@@ -1,0 +1,19 @@
+'GTRCM.HistoryGeneralization.finite_path_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.HistoryGeneralization.arbitrary_path_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.HistoryGeneralization.arbitrary_path_gain_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.HistoryGeneralization.signKernel_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.HistoryGeneralization.signKernel_normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.HistoryGeneralization.one_bit_preserves_chosen_contrast' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GTRCM.HistoryGeneralization.universal_decoder_capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.HistoryGeneralization.reset_capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.HistoryGeneralization.chosen_bit_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.HistoryGeneralization.graph_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.HistoryGeneralization.graph_normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.HistoryGeneralization.fibre_sign_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.HistoryGeneralization.universal_contrast_iff_injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GTRCM.HistoryGeneralization.universal_contrast_capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.HistoryGeneralization.family_sign_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]

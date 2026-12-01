@@ -1,0 +1,18 @@
+rook 4cliques: 8 context resistance: 5/16 unconditioned pair-response histogram: Counter({(0, Fraction(3, 8)): 72, (1, Fraction(5, 16)): 48})
+shrikhande 4cliques: 0 context resistance: 3/8 unconditioned pair-response histogram: Counter({(0, Fraction(3, 8)): 72, (1, Fraction(5, 16)): 48})
+heat t 0.0 rook 2.0 shrikhande 2.0 difference 0.0
+heat t 0.03 rook 1.62340201 shrikhande 1.673548298 difference 0.050146288
+heat t 0.173287 rook 0.625 shrikhande 0.75 difference 0.125
+heat t 0.25 rook 0.386942645 shrikhande 0.503214724 difference 0.116272079
+heat t 0.5 rook 0.0951411 shrikhande 0.153650922 difference 0.058509822
+heat t 1.0 rook 0.009661013 shrikhande 0.018651102 difference 0.008990088
+symmetric +/+ pulse t 0.0 rook 2.0 Shrikhande 2.0 gap 0.0
+symmetric +/+ pulse t 0.173287 rook 0.9375 Shrikhande 0.8125 gap 0.125
+symmetric +/+ pulse t 0.25 rook 0.719380903599 Shrikhande 0.603108824631 gap 0.116272079
+symmetric +/+ pulse t 1.0 rook 0.26856723586 Shrikhande 0.259577147729 gap 0.008990088
+shunt g 0 R pair rook 5/16 S 3/8 gap 1/16
+shunt g 1 R pair rook 5/21 S 3/11 gap 8/231
+shunt g 10 R pair rook 5/66 S 3/38 gap 2/627
+shunt g 100 R pair rook 5/516 S 3/308 gap 1/19866
+safe-response example: I= 1/10 eta= 1/1000 worst total model energy= 3/800 budget= 1/100
+PASS conditional mathematical model; no physical calibration

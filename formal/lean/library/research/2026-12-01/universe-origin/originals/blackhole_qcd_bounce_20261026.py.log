@@ -1,0 +1,11 @@
+QCD T_K 1816107086022.5876 rho kg/m3 7.48718007083717e+17
+M formal Schwarz density = QCD, solar masses 4.961192092634733
+FLRW Hubble time us, R km, M solar 48.87409138617137 14.652083989176942 4.961192092634731
+BH solar mass, rs km, fall time us, Hawking T K, SBH/Srad 5 14.766696910334392 32.837599293073595 1.234014764962279e-08 5.518897962937164e+19
+BH solar mass, rs km, fall time us, Hawking T K, SBH/Srad 10 29.533393820668785 65.67519858614719 6.170073824811395e-09 1.1037795925874328e+20
+BH solar mass, rs km, fall time us, Hawking T K, SBH/Srad 1000000.0 2953339.3820668785 6567519.858614718 6.170073824811396e-14 1.1037795925874327e+25
+rho_c/rho_QCD 100, t_b microseconds 2.443704569308569
+time bounce->QCD us, scale factor, e-folds 24.314553464620698 3.1622776601683795 1.151292546497023
+H at bounce 0.0 dot H at bounce 83728363444.2278
+entropy constant (comoving radiation): yes; flat daughter horizon c/H at bounce infinite
+PASS: effective models only; no horizon junction or entropy production derived

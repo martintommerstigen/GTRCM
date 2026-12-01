@@ -1,0 +1,13 @@
+test_disconnected_counterexample_invalidates_compactness (__main__.FiniteRecurrenceHypotheses.test_disconnected_counterexample_invalidates_compactness) ... ok
+test_energy_and_momentum_time_reversal_invariant (__main__.FiniteRecurrenceHypotheses.test_energy_and_momentum_time_reversal_invariant) ... ok
+test_exact_cauchy_energy_bounds (__main__.FiniteRecurrenceHypotheses.test_exact_cauchy_energy_bounds) ... ok
+test_existing_impulse_gate_is_not_write_guarantee (__main__.FiniteRecurrenceHypotheses.test_existing_impulse_gate_is_not_write_guarantee) ... ok
+test_flux_pairing_on_dividing_surface (__main__.FiniteRecurrenceHypotheses.test_flux_pairing_on_dividing_surface) ... ok
+test_open_damping_breaks_time_reversal (__main__.FiniteRecurrenceHypotheses.test_open_damping_breaks_time_reversal) ... ok
+test_positive_masses_and_connected_confining_tree (__main__.FiniteRecurrenceHypotheses.test_positive_masses_and_connected_confining_tree) ... ok
+test_velocity_verlet_reverse_round_trip (__main__.FiniteRecurrenceHypotheses.test_velocity_verlet_reverse_round_trip) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.047s
+
+OK

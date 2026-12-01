@@ -1,0 +1,12 @@
+n 3 all proper-context projected rate constraints 12 PASS; full parity flip hazard plus/minus 2 6
+n 4 all proper-context projected rate constraints 50 PASS; full parity flip hazard plus/minus 4 12
+n 5 all proper-context projected rate constraints 180 PASS; full parity flip hazard plus/minus 8 24
+n 6 all proper-context projected rate constraints 602 PASS; full parity flip hazard plus/minus 16 48
+n 7 all proper-context projected rate constraints 1932 PASS; full parity flip hazard plus/minus 32 96
+n 8 all proper-context projected rate constraints 6050 PASS; full parity flip hazard plus/minus 64 192
+TOTAL exact proper-context comparisons: 8826
+n=3 parity-flip after t=0.1: plus 0.164839976982 minus 0.349402894044
+These are two POSITIVE globally valid laws with EVERY proper restriction identical.
+NEG: full knowledge of all proper part laws need not identify n-way contact dynamics.
+Neither model violates detailed balance; nonuniqueness is not hidden dissipation.
+LIMIT: n bits, subset simultaneous flips and chosen rate family REP; no fundamental physics GEN.

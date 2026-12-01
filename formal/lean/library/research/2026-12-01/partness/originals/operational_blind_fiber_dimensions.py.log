@@ -1,0 +1,10 @@
+n 3 classical-rate dim= 7 proper-map rank= 6 kernel=1; quantum Hermitian dim= 64 all-proper-partial-trace kernel= 27
+n 4 classical-rate dim= 15 proper-map rank= 14 kernel=1; quantum Hermitian dim= 256 all-proper-partial-trace kernel= 81
+n 5 classical-rate dim= 31 proper-map rank= 30 kernel=1; quantum Hermitian dim= 1024 all-proper-partial-trace kernel= 243
+n 6 classical-rate dim= 63 proper-map rank= 62 kernel=1; quantum Hermitian dim= 4096 all-proper-partial-trace kernel= 729
+n 7 classical-rate dim= 127 proper-map rank= 126 kernel=1; quantum Hermitian dim= 16384 all-proper-partial-trace kernel= 2187
+n 8 classical-rate dim= 255 proper-map rank= 254 kernel=1; quantum Hermitian dim= 65536 all-proper-partial-trace kernel= 6561
+PASS 2196 explicit proper quantum partial trace zero tests
+CLASSICAL R37 hidden-fiber dimension 1; QUANTUM arbitrary Hermitian hidden-fiber dimension 3^n; DIFFUSION R40 conditional kernel dimension 0.
+NEG: cannot infer a universal law-selection rule from the word delhet.
+LIMIT: binary event catalogue, n-qubit factorization and 2nd-order Markov diffusion structure were each independently ASSUMED.

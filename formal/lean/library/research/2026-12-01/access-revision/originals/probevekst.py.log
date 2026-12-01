@@ -1,0 +1,21 @@
+GATE: k, states, discovered probe, refinements, queries
+1 6 ab 2 33
+2 8 aab 3 58
+3 10 aaab 4 90
+4 12 aaaab 5 129
+5 14 aaaaab 6 175
+6 16 aaaaaab 7 228
+7 18 aaaaaaab 8 288
+8 20 aaaaaaaab 9 355
+Negative control: endpoint-only learner stops prematurely: ('',)
+PASS: all tested horizons h=1..8 indistinguishable through h, distinct at h+1
+Blind BFS: 3 aaab 34 84
+Blind BFS: 5 aaaaab 130 540
+Blind BFS: 7 aaaaaaab 514 3108
+PASS: no exposed difference when b is disabled
+TRANSFER flip= False cold 8 288 1254 warm 1 260 1170
+TRANSFER flip= True cold 8 288 1254 warm 7 491 2566
+RANDOM n= 4 pairs= 180 unsplit= 49 new= 9
+RANDOM n= 6 pairs= 450 unsplit= 109 new= 36
+RANDOM n= 8 pairs= 840 unsplit= 150 new= 106
+ALL CHECKS PASS

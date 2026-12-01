@@ -1,0 +1,8 @@
+'GTRCM.AutonomousPhase.continuous_subbarrier_no_crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.AutonomousPhase.barrier_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.AutonomousPhase.broken_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.AutonomousPhase.no_crossing_of_conserved_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.AutonomousPhase.valley_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.AutonomousPhase.threshold_not_sufficient_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.AutonomousPhase.energy_derivative_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.AutonomousPhase.axis_exact_motion' depends on axioms: [propext, Classical.choice, Quot.sound]

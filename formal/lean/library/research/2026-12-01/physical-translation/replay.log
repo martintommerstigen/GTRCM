@@ -1,0 +1,10 @@
+R76 SAMPLING: active 4-cycle and quiet value give identical all-times samples at t=4k, including 1000 samples; shifted sampling at t=4k+1 makes difference accessible.
+R76 TRANSDUCTION: assumed independent serial channel errors ['1/10', '1/20', '1/5', '0', '1/10']
+R76 exact final bit-error rate 409/1250 I_uniform_source_final(bits)= 0.087959988673
+R76 data-processing monotonically nonincreasing [1.0, 0.531004, 0.415761, 0.139156, 0.139156, 0.08796]
+R76 SAME REPORT DIFFERENT FUTURE: two reversible interactions both report world-bit exactly; world afterward is opposite.
+R76 source (a,b): a-only language/display gives no new physical information about independent b. A b-probe does.
+NEG: even zero-noise translation does not establish the full underlying instrument disturbance or its future consequences.
+NEG: no source, instrument, biological or computational 'brain' is a direct observer outside the physical interaction.
+GAP: rates, codes, quantum rules and physical transducers are chosen; these models do NOT derive natural contact grammar.
+ALL R76 CHECKS PASS

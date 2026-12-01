@@ -1,0 +1,8 @@
+'GTRCM.OperativeResponse.common_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.OperativeResponse.witness_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.OperativeResponse.shrikhande_negative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.OperativeResponse.rook_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.OperativeResponse.uncalibrated_pair_distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.OperativeResponse.endpoint_blind' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.OperativeResponse.asynchronous_false_signs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.OperativeResponse.measurement_error_guard' depends on axioms: [propext, Classical.choice, Quot.sound]
