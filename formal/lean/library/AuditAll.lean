@@ -384,3 +384,17 @@ import GTRCM
 #print axioms GTRCM.UniverseOrigin.equality_at_transition
 #print axioms GTRCM.UniverseOrigin.acceleration_sign_change
 #print axioms GTRCM.UniverseOrigin.radiation_comoving_proxy_derivative
+#print axioms GTRCM.RegenerativeAccess.killed_scaled_upper
+#print axioms GTRCM.RegenerativeAccess.killed_scaled_lower
+#print axioms GTRCM.RegenerativeAccess.killed_equal_mass
+#print axioms GTRCM.RegenerativeAccess.killedTV_symm
+#print axioms GTRCM.RegenerativeAccess.survival_weighted_bounds
+#print axioms GTRCM.RegenerativeAccess.option_tv
+#print axioms GTRCM.RegenerativeAccess.survival_channel_budget
+#print axioms GTRCM.RegenerativeAccess.equal_survival_amplification
+#print axioms GTRCM.RegenerativeAccess.survival_product
+#print axioms GTRCM.RegenerativeAccess.survival_nonneg
+#print axioms GTRCM.RegenerativeAccess.survival_le_initial
+#print axioms GTRCM.RegenerativeAccess.survival_loss_exact
+#print axioms GTRCM.RegenerativeAccess.survival_loss_upper
+#print axioms GTRCM.RegenerativeAccess.uniform_failure_bound

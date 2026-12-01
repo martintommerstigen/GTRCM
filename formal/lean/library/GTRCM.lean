@@ -25,3 +25,4 @@ import GTRCM.PhysicalTranslation
 import GTRCM.ReciprocalTranslation
 import GTRCM.HistoryGeneralization
 import GTRCM.ConsequenceLearning
+import GTRCM.RegenerativeAccess

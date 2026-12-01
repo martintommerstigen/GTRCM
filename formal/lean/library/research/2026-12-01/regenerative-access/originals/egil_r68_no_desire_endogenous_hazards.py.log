@@ -1,0 +1,11 @@
+24/24 actual local flips change their own and predecessor event hazards PASS
+Three distinct K: SAME stationary distribution, escape hazards, and undirected edge traffics PASS
+Constant stationary occupancy P000=P111=1/20, each mixed=3/20
+Stationary mean events per unit time=27/10 >0
+Forward nonequilibrium entropy production=0.988751059801
+Time-reversed process entropy production=0.988751059801
+Current-cancelled process entropy production=0.000000000000
+Gauge warning: no orientation-free 'forward' sign is derived; absolute nonzero vs zero current is operational.
+Stationarity is not no change; a steady-state law can carry nonzero event flow and state-dependent event-rate changes.
+NEG three distinct dynamic laws pass all static tests: no teleological actual K selected.
+ALL R68 CHECKS PASS
