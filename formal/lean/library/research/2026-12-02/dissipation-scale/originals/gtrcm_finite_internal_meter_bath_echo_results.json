@@ -1,0 +1,181 @@
+{
+  "status": "REP/DER/DEM/NEG",
+  "N": 12,
+  "source_p": "17/50",
+  "first_N_internal_renewed_bath_assumption": "12 currently independent physical bits",
+  "echo_after_24_events": true,
+  "exact_joint_micro_reversible": true,
+  "effective_2by2_transition": [
+    [
+      0.6599999999999999,
+      0.34
+    ],
+    [
+      0.34,
+      0.6599999999999999
+    ]
+  ],
+  "limiting_effective_idempotent": [
+    [
+      0.5,
+      0.5
+    ],
+    [
+      0.5,
+      0.5
+    ]
+  ],
+  "full_observer_reference_not_prepared_in_experiment": true,
+  "rows": [
+    {
+      "t": 0,
+      "independent_contacts_so_far": 0,
+      "flip_probability": 0.0,
+      "mutual_info_vs_initial_meter": 1.0
+    },
+    {
+      "t": 1,
+      "independent_contacts_so_far": 1,
+      "flip_probability": 0.34,
+      "mutual_info_vs_initial_meter": 0.07518129502696991
+    },
+    {
+      "t": 2,
+      "independent_contacts_so_far": 2,
+      "flip_probability": 0.44880000000000003,
+      "mutual_info_vs_initial_meter": 0.007577151566382168
+    },
+    {
+      "t": 3,
+      "independent_contacts_so_far": 3,
+      "flip_probability": 0.48361600000000005,
+      "mutual_info_vs_initial_meter": 0.0007746796714179771
+    },
+    {
+      "t": 4,
+      "independent_contacts_so_far": 4,
+      "flip_probability": 0.49475712000000005,
+      "mutual_info_vs_initial_meter": 7.931445212960853e-05
+    },
+    {
+      "t": 5,
+      "independent_contacts_so_far": 5,
+      "flip_probability": 0.4983222784000001,
+      "mutual_info_vs_initial_meter": 8.121666301041941e-06
+    },
+    {
+      "t": 6,
+      "independent_contacts_so_far": 6,
+      "flip_probability": 0.49946312908800006,
+      "mutual_info_vs_initial_meter": 8.316572284172707e-07
+    },
+    {
+      "t": 7,
+      "independent_contacts_so_far": 7,
+      "flip_probability": 0.49982820130815997,
+      "mutual_info_vs_initial_meter": 8.516168559236093e-08
+    },
+    {
+      "t": 8,
+      "independent_contacts_so_far": 8,
+      "flip_probability": 0.4999450244186112,
+      "mutual_info_vs_initial_meter": 8.720556499142162e-09
+    },
+    {
+      "t": 9,
+      "independent_contacts_so_far": 9,
+      "flip_probability": 0.4999824078139556,
+      "mutual_info_vs_initial_meter": 8.929850192629374e-10
+    },
+    {
+      "t": 10,
+      "independent_contacts_so_far": 10,
+      "flip_probability": 0.49999437050046575,
+      "mutual_info_vs_initial_meter": 9.144174306641162e-11
+    },
+    {
+      "t": 11,
+      "independent_contacts_so_far": 11,
+      "flip_probability": 0.499998198560149,
+      "mutual_info_vs_initial_meter": 9.36362098968857e-12
+    },
+    {
+      "t": 12,
+      "independent_contacts_so_far": 12,
+      "flip_probability": 0.4999994235392476,
+      "mutual_info_vs_initial_meter": 9.588996263687477e-13
+    },
+    {
+      "t": 13,
+      "independent_contacts_so_far": 11,
+      "flip_probability": 0.499998198560149,
+      "mutual_info_vs_initial_meter": 9.36362098968857e-12
+    },
+    {
+      "t": 14,
+      "independent_contacts_so_far": 10,
+      "flip_probability": 0.49999437050046575,
+      "mutual_info_vs_initial_meter": 9.144174306641162e-11
+    },
+    {
+      "t": 15,
+      "independent_contacts_so_far": 9,
+      "flip_probability": 0.4999824078139556,
+      "mutual_info_vs_initial_meter": 8.929850192629374e-10
+    },
+    {
+      "t": 16,
+      "independent_contacts_so_far": 8,
+      "flip_probability": 0.4999450244186112,
+      "mutual_info_vs_initial_meter": 8.720556499142162e-09
+    },
+    {
+      "t": 17,
+      "independent_contacts_so_far": 7,
+      "flip_probability": 0.49982820130815997,
+      "mutual_info_vs_initial_meter": 8.516168559236093e-08
+    },
+    {
+      "t": 18,
+      "independent_contacts_so_far": 6,
+      "flip_probability": 0.49946312908800006,
+      "mutual_info_vs_initial_meter": 8.316572284172707e-07
+    },
+    {
+      "t": 19,
+      "independent_contacts_so_far": 5,
+      "flip_probability": 0.4983222784000001,
+      "mutual_info_vs_initial_meter": 8.121666301041941e-06
+    },
+    {
+      "t": 20,
+      "independent_contacts_so_far": 4,
+      "flip_probability": 0.49475712000000005,
+      "mutual_info_vs_initial_meter": 7.931445212960853e-05
+    },
+    {
+      "t": 21,
+      "independent_contacts_so_far": 3,
+      "flip_probability": 0.48361600000000005,
+      "mutual_info_vs_initial_meter": 0.0007746796714179771
+    },
+    {
+      "t": 22,
+      "independent_contacts_so_far": 2,
+      "flip_probability": 0.44880000000000003,
+      "mutual_info_vs_initial_meter": 0.007577151566382168
+    },
+    {
+      "t": 23,
+      "independent_contacts_so_far": 1,
+      "flip_probability": 0.34,
+      "mutual_info_vs_initial_meter": 0.07518129502696991
+    },
+    {
+      "t": 24,
+      "independent_contacts_so_far": 0,
+      "flip_probability": 0.0,
+      "mutual_info_vs_initial_meter": 1.0
+    }
+  ]
+}

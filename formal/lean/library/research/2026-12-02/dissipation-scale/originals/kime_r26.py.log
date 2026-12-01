@@ -1,0 +1,9 @@
+rates 4 1 total activity 5 macro flip rate 1/2 hidden entropy production k_B/t 4.158883083360
+rates 5/2 5/2 total activity 5 macro flip rate 1/2 hidden entropy production k_B/t 0.000000000000
+rates 49/10 1/10 total activity 5 macro flip rate 1/2 hidden entropy production k_B/t 18.680737430931
+rates 499/100 1/100 total activity 5 macro flip rate 1/2 hidden entropy production k_B/t 30.938778356843
+PASS exact macro path probabilities 6096 /  6096
+Every possible macro word is identical for every hidden phase preparation;
+hidden current and physical dissipation differ despite fixed macro law.
+For b->0+ at fixed a+b, hidden entropy production unbounded mathematically.
+L not a natural clock: uniformization is a calculation embedding.
