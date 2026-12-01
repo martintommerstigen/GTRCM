@@ -26,3 +26,12 @@ jobs:
           if grep -En '\b(sorry|admit|axiom|native_decide)\b' formal/lean/Recurrence.lean; then exit 1; fi
           /tmp/lean/bin/lean -DwarningAsError=true formal/lean/Recurrence.lean | tee /tmp/lean-axioms.txt
           if grep -q 'sorryAx' /tmp/lean-axioms.txt; then exit 1; fi
+      - name: Negative control must be rejected by Lean
+        run: |
+          printf 'theorem false_probe : False := by decide\n' > /tmp/GTRCMNegative.lean
+          if /tmp/lean/bin/lean /tmp/GTRCMNegative.lean > /tmp/negative.log 2>&1; then
+            echo 'Invalid theorem unexpectedly accepted'
+            exit 1
+          fi
+          cat /tmp/negative.log
+          grep -q 'error:' /tmp/negative.log

@@ -81,4 +81,39 @@ theorem rational_gap_certificate : (5 : Nat) * 16 < 81 := by decide
 #print axioms finite_growth_below_half
 #print axioms rational_gap_certificate
 
+-- Matrix action is represented explicitly, not assumed by naming.
+def symAction (a b : Int) (v : Int × Int) : Int × Int :=
+  (a * v.1 + b * v.2, b * v.1 + a * v.2)
+
+theorem eigenPlus (a b : Int) :
+    symAction a b (1, 1) = (a + b, a + b) := by
+  apply Prod.ext <;> simp [symAction] <;> omega
+
+theorem eigenMinus (a b : Int) :
+    symAction a b (1, -1) = (a - b, -(a - b)) := by
+  apply Prod.ext <;> simp [symAction, Int.sub_eq_add_neg] <;> omega
+
+-- A finite volume sequence saturating at N = 2.
+def saturatedVolume : Nat → Nat
+  | 0 => 1
+  | _ + 1 => 2
+
+theorem saturated_local :
+    ∀ k : Nat, 2 * saturatedVolume k ≤ 2 →
+      (1 + 1) * saturatedVolume k ≤ 1 * saturatedVolume (k+1) := by
+  intro k hk
+  cases k with
+  | zero => decide
+  | succ k => simp [saturatedVolume] at hk
+
+theorem saturated_no_unconditional_growth :
+    ¬ ((1 + 1 : Nat)^2 * saturatedVolume 0 ≤
+      1^2 * saturatedVolume 2) := by
+  decide
+
+#print axioms eigenPlus
+#print axioms eigenMinus
+#print axioms saturated_local
+#print axioms saturated_no_unconditional_growth
+
 end GTRCM
