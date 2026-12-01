@@ -1,0 +1,12 @@
+exact harmonic/Laplace checks 48
+model 0 M(0) 5/4 derivative 1/16
+model 1 M(0) 5/4 derivative 1/16
+model 2 M(0) 2219/1296 derivative 25643/46656
+model 0 relaxed True max r residual 1.2886913758336505e-13 force residual 2.577382751667301e-13 energy residual 9.431344594190705e-14
+model 0 relaxed False max r residual 9.020562075079397e-14 force residual 1.8041124150158794e-13 energy residual 1.245115122117113e-13
+model 1 relaxed True max r residual 1.2731482534888983e-13 force residual 4.2676973066591017e-13 energy residual 1.0558220964185239e-13
+model 1 relaxed False max r residual 2.3275825711266407e-13 force residual 7.756018050031344e-13 energy residual 4.96713781217295e-13
+model 2 relaxed True max r residual 1.080871503411629e-13 force residual 1.8973711490843925e-13 energy residual 7.593925488436071e-14
+model 2 relaxed False max r residual 2.818509314828077e-13 force residual 4.888311977424564e-13 energy residual 1.233679824963474e-12
+full-system checkpoints 246 max 2.818509314828077e-13 7.756018050031344e-13 1.233679824963474e-12
+PASS

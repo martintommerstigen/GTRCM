@@ -1,6 +1,6 @@
-03e7387707d09b3fdb7ac5e3c993aae8d37ba54abbbe81384cc22aa678236c85  ./ALL_AXIOMS.log
-3dbe2887c04b1aebdc63bffec6c653742b81bc3bcc2403491806a3ae678b10e9  ./AuditAll.lean
-df04709b5ed87648e91e00a3afd94e441e84b1b48bfabdeee8866dfd88cd7972  ./GTRCM.lean
+0025c3e6e900b1bf11829fce0ce131d2c2cb80914b275c3f5b940531d371af72  ./ALL_AXIOMS.log
+d053484e2838d781ae5f0263d7f04cfa1b265be6463e8a6b60a0e6b8836916a1  ./AuditAll.lean
+f7d5554e3b72081142eb83dedf48896f2fd3b04b46273ed9002068a994d761ee  ./GTRCM.lean
 c796e012b804f112572d2b75fc1b3a045362c5f90fd0ccd1f4b622f2f1cd1fed  ./GTRCM/AccessRevision.lean
 07288c9a57fb793d58114eac099312fa43a7c2b7cea62750f834b92a5461c271  ./GTRCM/AutonomousPhase.lean
 f52af54e85f11df2582d77ef34dad6eb25b331a70907b7f117e21bf0fe361737  ./GTRCM/CapacityGeneralization.lean
@@ -20,6 +20,7 @@ bdf9cccc2192ed2229b37ab2dece90c14fb7b6704cd570634d272bd4c7cbce1d  ./GTRCM/Histor
 85baafdd674dadfa699f20d19e8ca49b9e958df05d8555951a89a8115db3b1c8  ./GTRCM/LawSelection.lean
 f49be9a202148bdeec026ffd17a839439b889a12feddf960ae78554a4d38ba16  ./GTRCM/LocalContactTransport.lean
 a2f62fd092fe0e134dbc664a8ba9d5a63682c52fea1e84389d7c3d7211d0786a  ./GTRCM/MathlibCheck.lean
+a422261f095516cff9572b1a640a1ec4920935bd66a4e2d5f3a46c7fde0239bf  ./GTRCM/MemoryInertia.lean
 2c6df179a7d2c5182445b162648996b3464af88b2f0f3133287e9a46cd4cce60  ./GTRCM/NonlinearSector.lean
 04ad60d5187c411f18764cbf0b1fde304edbab8dfeeb707d80c93e80d648eba0  ./GTRCM/OperativeResponse.lean
 591e7a6224d006a693f4d3c0dea0ab0c171ed37d4691ffb98926461dcfbb72b6  ./GTRCM/Partness.lean
@@ -37,8 +38,8 @@ caad5b2968d014e81adeab57ba04cec122c6a5f29de1db622101ea25b9ea0b43  ./GTRCM/ScopeA
 d7cbaf7d48bfed7881ab8fd89af8f45fc6dc7b01fd0cfaa506c42b6d2e6628f8  ./GTRCM/SpectralInertia.lean
 a3b962002cd128f789d145b3135a06f0ed216dd892abcaf968f674bd4127618c  ./GTRCM/TransportGuard.lean
 37365b5f9a5a27abb51d96272701ff27edeef74961672839f461515720996c5b  ./GTRCM/UniverseOrigin.lean
-62beb448d4bc8f6ef3dfbd494b8ee9618371bf0d5ed42ce1a60feb2bcd01678e  ./LOCAL_BUILD.log
-6f6d780a720050dd0688e01e29f6de7911848d90f1aa78c7ca4c8ac2a498107f  ./README.md
+d30e85aa8cb30a87c01eb0440b44e1a62a17106a4613129ee85898f803fff4c8  ./LOCAL_BUILD.log
+46dfa9bca257d390b5a8a421b01ca21a4aeb96c76008764c647d964cef4f8ef1  ./README.md
 496a10657a9cff86da1481ce2b968463b37f943092c31abb39e5aaf1a45ae427  ./lake-manifest.json
 0166148cc5c31b95104e5fb53c3dddd933ca069dcbd38ec65b3b3c3f5038c240  ./lakefile.toml
 55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea  ./lean-toolchain
@@ -293,6 +294,17 @@ a571835b8ccda74a650f3922124413a27773f43e99d5ee946868de04a02be717  ./research/202
 d7bd8386721715e1249788ac6d8df35a7ffa55c09664d48a88299992d7490508  ./research/2026-12-01/local-contact-transport/control.py
 ff075a34011bc81892b35a80d2714a5d1a0ac0163a38aacf4e366631e8efec11  ./research/2026-12-01/local-contact-transport/originals/local_exchange_physics_repro.py
 e8b973716595b5e43c456dca569414d3e3de4332d27e04306b7b8873293057da  ./research/2026-12-01/local-contact-transport/originals/replay.log
+718e7fcbf10ed55a57d178064a1695d4a530efaec59ec2451bf3b622996299a3  ./research/2026-12-01/memory-inertia/PROTOCOL.md
+17e25efe462c113f987f125c631c564165581d8aa0ca00f7a09eede0f3e46861  ./research/2026-12-01/memory-inertia/REPORT.md
+eb631ae60e21141948614083899d0e30900d56d0088824b97b704833fcb0e86c  ./research/2026-12-01/memory-inertia/accepted-v1.lean
+99c6379bd8e3f4bb1d01cf721247e6b819830d17adddabedc32dc743f6c28ff1  ./research/2026-12-01/memory-inertia/accepted-v2.lean
+94547d5450e7eceab4c183018b46017c9ea1d09faf7eb4dfe3573a15b5c6fa21  ./research/2026-12-01/memory-inertia/attempt1.lean
+4f04ff5d16801df5aba5b19fd1d1f89d26acb9a3511b8972f3c554d320a7f8b8  ./research/2026-12-01/memory-inertia/attempt2.lean
+c5d3687e7194d6897a20f33e54104d5f6706ddbbbae78c35e4b11cb0c1bdc87a  ./research/2026-12-01/memory-inertia/attempt3.lean
+030fb3690f2ec696a1adc80003ce8d1497b777f1fb88356f1edd6d8f0654d7fd  ./research/2026-12-01/memory-inertia/axioms.log
+d30e85aa8cb30a87c01eb0440b44e1a62a17106a4613129ee85898f803fff4c8  ./research/2026-12-01/memory-inertia/build.log
+d2b0a7017efd4fa9de4171cf4bdeabc064661ba729bd376dab23dd7955a935a2  ./research/2026-12-01/memory-inertia/control.log
+b7b19b488f5d3d95067f0c15bc2b4f7fd3ee3a1bd59269ed4f4d1378b1af610e  ./research/2026-12-01/memory-inertia/control.py
 25b1209ad713dae0d4000d2e1002e456654523173333a0fa550f367ec290d5e9  ./research/2026-12-01/nonlinear-sector/PREREGISTRATION.md
 bf2a4ba6f20968bf962c3827f325a12bedfed0cfc2e24fea30faa196cde13681  ./research/2026-12-01/nonlinear-sector/REPORT.md
 72c7aeb2abbbede3ff0e576ad311b8478e1c243150a796f205d534354b94bae2  ./research/2026-12-01/nonlinear-sector/accepted-v1.lean

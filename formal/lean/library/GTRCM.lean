@@ -34,3 +34,4 @@ import GTRCM.RelativeRatePath
 import GTRCM.CollectiveRate
 import GTRCM.SpectralInertia
 import GTRCM.ScaleMemory
+import GTRCM.MemoryInertia
