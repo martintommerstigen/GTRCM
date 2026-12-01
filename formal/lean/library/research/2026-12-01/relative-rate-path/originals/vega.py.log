@@ -1,0 +1,9 @@
+PASS: four fully coupled physical-register states
+PASS: all 4x4 exact rational first-clock A/B kernels and death vectors
+PASS: 63 finite clock words and terminal loss from 4 initial states
+PASS: four full-event menus each have a free positive row-rate scale
+PASS: independent third clock breaks gauge: 1/6 vs 2/17
+PASS: co-scaled third clock does not break gauge
+PASS: source-only scaling fails negative control
+statewise scales: 3/2, 7/2, 5/2, 9/2
+initial physical event hazards: ('1', '1', '2', '1')

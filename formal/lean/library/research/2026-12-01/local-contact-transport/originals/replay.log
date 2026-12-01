@@ -1,0 +1,4 @@
+PASS: exact Q/E, inverse pulse, strict event cone, 9-site Fourier wave
+PASS: finite-pulse cycle-current failure, two allowed distinct laws
+PASS: balanced static costs 8 and 2; undamped source oscillates
+NOT DERIVED: physical clock-time, Lorentz, inertial mass, gravity or Born law

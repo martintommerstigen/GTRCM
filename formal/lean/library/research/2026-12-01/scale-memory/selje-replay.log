@@ -1,0 +1,4 @@
+PASS z 1 A 2/5 R2 13/50 R3 131/1000 M0 1/10 M1 -13/1000
+PASS z 2 A 2/5 R2 13/50 R3 7/50 M0 1/10 M1 -1/250
+PASS z 3 A 2/5 R2 13/50 R3 149/1000 M0 1/10 M1 1/200
+PASS exact 8-state memory recurrence and physically coupled 3rd-order separation; SAVED /home/olliver/Dokumenter/GTRCM-Lean/research/2026-12-01/scale-memory/originals/2026_10_28_embedded_mori_cross_check_results.json

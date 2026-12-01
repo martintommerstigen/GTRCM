@@ -26,3 +26,11 @@ import GTRCM.ReciprocalTranslation
 import GTRCM.HistoryGeneralization
 import GTRCM.ConsequenceLearning
 import GTRCM.RegenerativeAccess
+import GTRCM.CapacityGeneralization
+import GTRCM.ContactRenewal
+import GTRCM.LocalContactTransport
+import GTRCM.EndogenousContact
+import GTRCM.RelativeRatePath
+import GTRCM.CollectiveRate
+import GTRCM.SpectralInertia
+import GTRCM.ScaleMemory

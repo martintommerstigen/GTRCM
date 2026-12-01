@@ -1,0 +1,12 @@
+'GTRCM.ScaleMemory.nested_defect' depends on axioms: [propext, Quot.sound]
+'GTRCM.ScaleMemory.defect_difference' depends on axioms: [propext]
+'GTRCM.ScaleMemory.hidden_witness' depends on axioms: [propext]
+'GTRCM.ScaleMemory.no_autonomous_step' does not depend on any axioms
+'GTRCM.ScaleMemory.remainder_invisible' depends on axioms: [propext]
+'GTRCM.ScaleMemory.split_current' depends on axioms: [propext]
+'GTRCM.ScaleMemory.hidden_drives_defect' depends on axioms: [propext, Quot.sound]
+'GTRCM.ScaleMemory.projected_step' depends on axioms: [propext]
+'GTRCM.ScaleMemory.hidden_step' depends on axioms: [propext]
+'GTRCM.ScaleMemory.exact_nested' depends on axioms: [propext, Quot.sound]
+'GTRCM.ScaleMemory.driven_recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.ScaleMemory.projected_memory' depends on axioms: [propext, Classical.choice, Quot.sound]

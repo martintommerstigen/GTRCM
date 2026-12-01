@@ -1,0 +1,9 @@
+'GTRCM.ContactRenewal.gate_inverse' depends on axioms: [propext]
+'GTRCM.ContactRenewal.gate_ledger' depends on axioms: [propext]
+'GTRCM.ContactRenewal.gate_covariant' depends on axioms: [propext]
+'GTRCM.ContactRenewal.support_gauge' depends on axioms: [propext]
+'GTRCM.ContactRenewal.different_paths' depends on axioms: [propext]
+'GTRCM.ContactRenewal.path_change_after_release' depends on axioms: [propext]
+'GTRCM.ContactRenewal.no_fuel_no_birth' does not depend on any axioms
+'GTRCM.ContactRenewal.recycled_fuel_birth' does not depend on any axioms
+'GTRCM.ContactRenewal.net_contact_bound' depends on axioms: [propext, Quot.sound]

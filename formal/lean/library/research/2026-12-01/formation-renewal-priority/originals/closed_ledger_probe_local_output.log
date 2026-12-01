@@ -1,0 +1,3 @@
+PASS 680 physical whole-state contacts, birth reversals, clock reversals, exact invariant H, no extra future cliques
+MAX_POST_MEASUREMENT_BIRTHS 14
+SAVED closed_ledger_probe_results.json

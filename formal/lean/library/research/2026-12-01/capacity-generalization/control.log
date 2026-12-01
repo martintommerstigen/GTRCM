@@ -1,0 +1,22 @@
+C3 degree 2 rank 3 balanced 0 lambda 0.39921573 maxRe 0.18427521
+C4 degree 2 rank 3 balanced 1 lambda 0.39921573 maxRe 0.39921573
+C5 degree 2 rank 5 balanced 0 lambda 0.39921573 maxRe 0.32017569
+C6 degree 2 rank 5 balanced 1 lambda 0.39921573 maxRe 0.39921573
+C7 degree 2 rank 7 balanced 0 lambda 0.39921573 maxRe 0.35866138
+C8 degree 2 rank 7 balanced 1 lambda 0.39921573 maxRe 0.39921573
+C9 degree 2 rank 9 balanced 0 lambda 0.39921573 maxRe 0.37462652
+C10 degree 2 rank 9 balanced 1 lambda 0.39921573 maxRe 0.39921573
+C11 degree 2 rank 11 balanced 0 lambda 0.39921573 maxRe 0.38273615
+C12 degree 2 rank 11 balanced 1 lambda 0.39921573 maxRe 0.39921573
+K3 degree 2 rank 3 balanced 0 lambda 0.39921573 maxRe 0.18427521
+K4 degree 3 rank 4 balanced 2 lambda 0.31377456 maxRe 0.31377456
+K5 degree 4 rank 5 balanced 5 lambda 0.23571059 maxRe 0.23571059
+K6 degree 5 rank 6 balanced 9 lambda 0.18710044 maxRe 0.18710044
+K7 degree 6 rank 7 balanced 14 lambda 0.15477742 maxRe 0.15477742
+K8 degree 7 rank 8 balanced 20 lambda 0.13187472 maxRe 0.13187472
+K2,2 degree 2 rank 3 balanced 1 lambda 0.39921573 maxRe 0.39921573
+K3,3 degree 3 rank 5 balanced 4 lambda 0.31377456 maxRe 0.31377456
+K4,4 degree 4 rank 7 balanced 9 lambda 0.23571059 maxRe 0.23571059
+K5,5 degree 5 rank 9 balanced 16 lambda 0.18710044 maxRe 0.18710044
+K6,6 degree 6 rank 11 balanced 25 lambda 0.15477742 maxRe 0.15477742
+PASS 21 graph controls

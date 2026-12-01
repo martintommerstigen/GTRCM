@@ -1,0 +1,5 @@
+PASS: 120 exact FULL coupled solves and independent analytic profiles
+PASS dipole, barrier and unequal inertia for identical static source 3/16 1/64 463/2048 863/2048
+PASS signed zero-barrier counterexample vs nonnegative path bound
+PASS fixed-J relaxed-radius positive pinning: 0.9869232098374916 0.015419595762311333
+OPEN: actual X mobility and a physically justified kinetic law

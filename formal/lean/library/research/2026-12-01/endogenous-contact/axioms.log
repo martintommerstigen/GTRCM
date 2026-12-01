@@ -1,0 +1,8 @@
+'GTRCM.EndogenousContact.project_word' depends on axioms: [propext]
+'GTRCM.EndogenousContact.same_projected_history' depends on axioms: [propext]
+'GTRCM.EndogenousContact.same_weighted_readout' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.EndogenousContact.competitor_reduces_fraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.EndogenousContact.common_scale_fraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.EndogenousContact.route_tradeoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.EndogenousContact.route_improves_total_declines' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.EndogenousContact.third_attempt_tradeoff' depends on axioms: [propext, Classical.choice, Quot.sound]

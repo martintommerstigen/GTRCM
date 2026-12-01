@@ -1,0 +1,13 @@
+C4 symmetric max real eigenvalue: 0.399215731
+C4 matching A max real eigenvalue: -0.3795363398
+C4 matching B max real eigenvalue: -0.3795363398
+C6 perfect matching max real eigenvalue: -0.3795363398
+C6 overlapping blocks max real eigenvalue: -0.2539011296
+C4 matched built vs available capacity: 2.1420687443579576 0.6204636601611501
+C6 overlapping center built vs available: 2.1575330360745157 0.45811938805508645
+C4 seeded finite ensemble (not basin probabilities): {'A': 44, 'B': 56, 'other': 0}
+source-gradient gain 0 failed? True end time 3.031715204544942 min reserve 0.05 final bonds [1.0218999374973268, 1.0218999374973268, 1.0218999374973268, 1.0218999374973268]
+source-gradient gain 3 failed? False end time 150.0 min reserve 0.1931509902870113 final bonds [1.8274198310746594, 4.1543260334146395e-33, 1.8274198310746594, 4.1543260334146395e-33]
+new-edge rate 1e-05 weak strength 2.6347646008358868e-05 linear asymptotic 2.6347938129576664e-05 maximum eigenvalue real part -0.3795405472896238
+new-edge rate 0.001 weak strength 0.0026318966515592917 linear asymptotic 0.0026347938129576663 maximum eigenvalue real part -0.3799487646941958
+All local model checks passed; this is not physical validation.

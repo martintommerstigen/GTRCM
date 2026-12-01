@@ -1,0 +1,14 @@
+z 1 intermediate defects masked [] cancel []
+intermediate same-preparation first-separation [(0, 2, 1), (1, 3, 1), (4, 6, 1), (5, 7, 1)] first fresh-lift error 2
+coarse same-preparation first-separation [(0, 1, 1), (0, 2, 1), (0, 3, 1), (1, 2, 1), (1, 3, 1), (2, 3, 1), (4, 5, 1), (4, 6, 1), (4, 7, 1), (5, 6, 1), (5, 7, 1), (6, 7, 1)] first fresh-lift error 2
+coarse kernel norms (sum abs) [1/5, 13/500, 7/500]
+z 2 intermediate defects masked [] cancel []
+intermediate same-preparation first-separation [(0, 2, 1), (1, 3, 1), (4, 6, 1), (5, 7, 1)] first fresh-lift error 2
+coarse same-preparation first-separation [(0, 1, 1), (0, 2, 1), (0, 3, 1), (1, 2, 1), (1, 3, 1), (2, 3, 1), (4, 5, 1), (4, 6, 1), (4, 7, 1), (5, 6, 1), (5, 7, 1), (6, 7, 1)] first fresh-lift error 2
+coarse kernel norms (sum abs) [1/5, 1/125, 13/1250]
+z 3 intermediate defects masked [] cancel []
+intermediate same-preparation first-separation [(0, 2, 1), (1, 3, 1), (4, 6, 1), (5, 7, 1)] first fresh-lift error 2
+coarse same-preparation first-separation [(0, 1, 1), (0, 2, 1), (0, 3, 1), (1, 2, 1), (1, 3, 1), (2, 3, 1), (4, 5, 1), (4, 6, 1), (4, 7, 1), (5, 6, 1), (5, 7, 1), (6, 7, 1)] first fresh-lift error 2
+coarse kernel norms (sum abs) [1/5, 1/100, 7/500]
+reversible nonconstant coarse exact despite intermediate defect: PASS
+PASS all exact nested identities and memory recurrences

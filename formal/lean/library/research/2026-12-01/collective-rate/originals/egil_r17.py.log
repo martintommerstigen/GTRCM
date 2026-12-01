@@ -1,0 +1,9 @@
+{
+  "status": "PASS",
+  "locked_phase": 0.9272952180016123,
+  "locked_rate": 2.0,
+  "drifting_mean_rate": 0.6923343385399707,
+  "theoretical_drift": 0.692820323027551,
+  "no_coupling_drift": 0.7999999999995862,
+  "limits": "Oscillators, frequencies, interaction strength and clock assumed, no primordial phase law"
+}

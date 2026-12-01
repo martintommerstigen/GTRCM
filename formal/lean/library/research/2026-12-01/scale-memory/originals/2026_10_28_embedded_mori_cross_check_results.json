@@ -1,0 +1,104 @@
+{
+  "status": [
+    "SRC",
+    "REP",
+    "DER",
+    "DEM",
+    "NEG",
+    "OPEN"
+  ],
+  "source": "Independent exact Selje C4xK2 computation, compared to Inger Lise 28 Oct exact Mori-kernel and Truls third-order same-static-law distinction.",
+  "physical_micro_ensemble": "8-state symmetric source-meter CTMC; all source+meter states retained in T, only the chosen reporter observable f=(-1)^m projected.",
+  "uniformization": "T=I+Q/10, stochastic, symmetric, positive diagonal; 10 is an arbitrary modeling event normalization, NOT a physical absolute clock",
+  "mori_kernel": "R_(n+1)=A*R_n+sum_(j=0..n-1) M_j R_(n-1-j), A=R1",
+  "invariant_R1_R2": "R1=2/5, R2=13/50, M0=1/10 for all tested z",
+  "closed_R3_family": "R3(z)=(122+9z)/1000; M1(z)=(-22+9z)/1000",
+  "polynomial_identity_proof": "Q(z) affine implies R3(z) polynomial degree at most 3; 15 exact distinct rational parameter evaluations certify the stated identity on the whole family.",
+  "distinct_R3_M1": true,
+  "results": [
+    {
+      "z": "1",
+      "exact_R_0_through8": [
+        "1",
+        "2/5",
+        "13/50",
+        "131/1000",
+        "401/5000",
+        "427/10000",
+        "13009/500000",
+        "141233/10000000",
+        "432167/50000000"
+      ],
+      "exact_M0_through6": [
+        "1/10",
+        "-13/1000",
+        "7/1000",
+        "-19/10000",
+        "1561/1000000",
+        "-5587/10000000",
+        "11311/25000000"
+      ],
+      "A": "2/5",
+      "R3": "131/1000",
+      "M1": "-13/1000"
+    },
+    {
+      "z": "2",
+      "exact_R_0_through8": [
+        "1",
+        "2/5",
+        "13/50",
+        "7/50",
+        "107/1250",
+        "59/1250",
+        "449/15625",
+        "248/15625",
+        "7547/781250"
+      ],
+      "exact_M0_through6": [
+        "1/10",
+        "-1/250",
+        "13/2500",
+        "-13/6250",
+        "167/125000",
+        "-451/625000",
+        "2587/6250000"
+      ],
+      "A": "2/5",
+      "R3": "7/50",
+      "M1": "-1/250"
+    },
+    {
+      "z": "3",
+      "exact_R_0_through8": [
+        "1",
+        "2/5",
+        "13/50",
+        "149/1000",
+        "473/5000",
+        "2783/50000",
+        "17977/500000",
+        "216599/10000000",
+        "28559/2000000"
+      ],
+      "exact_M0_through6": [
+        "1/10",
+        "1/200",
+        "7/1000",
+        "-59/50000",
+        "2137/1000000",
+        "-3517/10000000",
+        "21013/25000000"
+      ],
+      "A": "2/5",
+      "R3": "149/1000",
+      "M1": "1/200"
+    }
+  ],
+  "limits": [
+    "Selected C4, GF2-meter, detailed-balanced rates and discrete uniformization assumed, not generated from P0-P11.",
+    "The projected meter is not the only possible physically accessible probe; an observer can enrich its register.",
+    "This is mathematically standard Mori memory and not a claim that subjective experienced history exists as a separate physical container.",
+    "No measurement collapse, Einstein, Born, gauge or universal constants selected."
+  ]
+}

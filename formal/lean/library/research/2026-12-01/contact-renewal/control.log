@@ -1,0 +1,6 @@
+local phase, resource, inverse, gauge checks 896
+graph/token/fuel inverse and component checks 147456
+rules recursive from P4 with fuel 0..3 12 with recycled births 12 max births per orbit 16
+witness ((0, 2, 1, 3), (41, (0, 2, 1, 3), 1), 6, 2, 2, [(2, (41, (0, 1, 2, 3), 1), (43, (0, 2, 1, 3), 0), 'birth', False), (3, (43, (0, 2, 1, 3), 0), (42, (0, 1, 2, 3), 1), 'release', True), (5, (42, (0, 2, 1, 3), 1), (43, (0, 1, 2, 3), 0), 'birth', True), (6, (43, (0, 1, 2, 3), 0), (41, (0, 2, 1, 3), 1), 'release', True)]) no-refund births over same horizon 1
+full inverse 4096 label checks 98304 gauge checks 16384
+PASS

@@ -1,0 +1,145 @@
+{
+  "status": "PASS",
+  "counts": {
+    "rules": 25,
+    "preparations": 2025,
+    "S4_access_covariance": 48600,
+    "S4_terminal_covariance": 48600,
+    "S4_event_covariance": 64800,
+    "openings": 332,
+    "rules_with_opening": 14
+  },
+  "each_of_2025_rule_state_pairs_has_unique_fine_terminal": true,
+  "all_rules_terminate_in_at_most_eight_events": true,
+  "all_25_rules_scheduler_independent_at_endpoint": true,
+  "witness_genuinely_new_enabled_event": {
+    "a": 1,
+    "b": 1,
+    "initial": [
+      1,
+      1,
+      0,
+      0
+    ],
+    "Gamma_initial": [
+      0,
+      1
+    ],
+    "event": 0,
+    "next": [
+      2,
+      1,
+      0,
+      0
+    ],
+    "Gamma_after": [
+      1,
+      2,
+      3
+    ],
+    "newly_opened_indices": [
+      2,
+      3
+    ],
+    "terminal_from_initial": [
+      2,
+      2,
+      2,
+      2
+    ]
+  },
+  "witness_many_legal_event_histories": {
+    "initial": [
+      1,
+      1,
+      0,
+      0
+    ],
+    "unique_terminal": [
+      2,
+      2,
+      2,
+      2
+    ],
+    "number_different_legal_event_histories": 60,
+    "initial_event_set": [
+      0,
+      1
+    ]
+  },
+  "opening_threshold_rules": [
+    [
+      0,
+      1,
+      12
+    ],
+    [
+      0,
+      2,
+      36
+    ],
+    [
+      0,
+      3,
+      28
+    ],
+    [
+      1,
+      0,
+      28
+    ],
+    [
+      1,
+      1,
+      24
+    ],
+    [
+      1,
+      2,
+      36
+    ],
+    [
+      1,
+      3,
+      24
+    ],
+    [
+      2,
+      0,
+      36
+    ],
+    [
+      2,
+      1,
+      36
+    ],
+    [
+      2,
+      2,
+      24
+    ],
+    [
+      2,
+      3,
+      12
+    ],
+    [
+      3,
+      0,
+      12
+    ],
+    [
+      3,
+      1,
+      12
+    ],
+    [
+      3,
+      2,
+      12
+    ]
+  ],
+  "proof": "Strictly increasing grade sum gives termination; thresholds and all coordinates are monotone under other increments, so jointly enabled distinct events commute; global normal-form confluence follows.",
+  "AB6_no_go_limitation": "Binary two-state self-reversal was a representation artifact; three grades permit new openings without immediate reverse and without external endpoint scheduler.",
+  "still_missing": "No physical reason for grades, thresholds a/b, actual event timings, or a specific stochastic/deterministic selector. Unique endpoint is not unique complete physical history."
+}

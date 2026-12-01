@@ -1,0 +1,13 @@
+test_bps_identity (__main__.KinkTests.test_bps_identity) ... ok
+test_equal_inertia_unequal_source (__main__.KinkTests.test_equal_inertia_unequal_source) ... ok
+test_equal_source_unequal_inertia (__main__.KinkTests.test_equal_source_unequal_inertia) ... ok
+test_inertial_mass_limit (__main__.KinkTests.test_inertial_mass_limit) ... ok
+test_lorentz_energy (__main__.KinkTests.test_lorentz_energy) ... ok
+test_no_spontaneous_source_equivalence (__main__.KinkTests.test_no_spontaneous_source_equivalence) ... ok
+test_non_lorentz_inertial_coefficient (__main__.KinkTests.test_non_lorentz_inertial_coefficient) ... ok
+test_rest_energy_constant (__main__.KinkTests.test_rest_energy_constant) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.097s
+
+OK

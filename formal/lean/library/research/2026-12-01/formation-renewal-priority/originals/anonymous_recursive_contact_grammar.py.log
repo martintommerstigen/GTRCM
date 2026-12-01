@@ -1,0 +1,363 @@
+{
+  "all_rules_S4_equivariant": true,
+  "all_rules_bijective": true,
+  "all_rules_preserve_connected_components": true,
+  "claim": "Within this complete four-carrier homogeneous token grammar, reversible anonymous local dynamics can recursively build new direct contacts: in 12/24 token laws a born contact later supports another birth, and 4/24 can take a three-edge path to K4. Yet every law preserves the connected-component partition. New direct access can emerge inside an already related component, but this grammar cannot create relation ex nihilo between disconnected components.",
+  "gtrcm_consequence": "A macro instrument/contact network can self-enrich using relations that were already indirectly present. Breaking a true disconnected boundary requires an additional mediating relation or a broader physical substrate; merely iterating local transitive closure cannot do it.",
+  "node_relabelings_per_state": 24,
+  "not_claimed": [
+    "four carriers are fundamental",
+    "graph connectivity is fundamental ontology",
+    "one of the 24 token rules is nature's law",
+    "component preservation holds for every conceivable GTRCM rule"
+  ],
+  "order_recursive_histogram": {
+    "order1_recursive_false": 1,
+    "order2_recursive_false": 7,
+    "order2_recursive_true": 2,
+    "order3_recursive_false": 2,
+    "order3_recursive_true": 6,
+    "order4_recursive_false": 2,
+    "order4_recursive_true": 4
+  },
+  "rules": [
+    {
+      "minimum_steps_P4_to_K4": null,
+      "path_P4_reaches_K4": false,
+      "recursive_born_contact_support": false,
+      "sigma": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "token_rule_order": 1,
+      "witness_initial_token": null
+    },
+    {
+      "minimum_steps_P4_to_K4": null,
+      "path_P4_reaches_K4": false,
+      "recursive_born_contact_support": false,
+      "sigma": [
+        0,
+        1,
+        3,
+        2
+      ],
+      "token_rule_order": 2,
+      "witness_initial_token": null
+    },
+    {
+      "minimum_steps_P4_to_K4": null,
+      "path_P4_reaches_K4": false,
+      "recursive_born_contact_support": true,
+      "sigma": [
+        0,
+        2,
+        1,
+        3
+      ],
+      "token_rule_order": 2,
+      "witness_initial_token": null
+    },
+    {
+      "minimum_steps_P4_to_K4": null,
+      "path_P4_reaches_K4": false,
+      "recursive_born_contact_support": true,
+      "sigma": [
+        0,
+        2,
+        3,
+        1
+      ],
+      "token_rule_order": 3,
+      "witness_initial_token": null
+    },
+    {
+      "minimum_steps_P4_to_K4": null,
+      "path_P4_reaches_K4": false,
+      "recursive_born_contact_support": true,
+      "sigma": [
+        0,
+        3,
+        1,
+        2
+      ],
+      "token_rule_order": 3,
+      "witness_initial_token": null
+    },
+    {
+      "minimum_steps_P4_to_K4": null,
+      "path_P4_reaches_K4": false,
+      "recursive_born_contact_support": false,
+      "sigma": [
+        0,
+        3,
+        2,
+        1
+      ],
+      "token_rule_order": 2,
+      "witness_initial_token": null
+    },
+    {
+      "minimum_steps_P4_to_K4": null,
+      "path_P4_reaches_K4": false,
+      "recursive_born_contact_support": true,
+      "sigma": [
+        1,
+        0,
+        2,
+        3
+      ],
+      "token_rule_order": 2,
+      "witness_initial_token": null
+    },
+    {
+      "minimum_steps_P4_to_K4": null,
+      "path_P4_reaches_K4": false,
+      "recursive_born_contact_support": false,
+      "sigma": [
+        1,
+        0,
+        3,
+        2
+      ],
+      "token_rule_order": 2,
+      "witness_initial_token": null
+    },
+    {
+      "minimum_steps_P4_to_K4": null,
+      "path_P4_reaches_K4": false,
+      "recursive_born_contact_support": true,
+      "sigma": [
+        1,
+        2,
+        0,
+        3
+      ],
+      "token_rule_order": 3,
+      "witness_initial_token": null
+    },
+    {
+      "minimum_steps_P4_to_K4": null,
+      "path_P4_reaches_K4": false,
+      "recursive_born_contact_support": false,
+      "sigma": [
+        1,
+        2,
+        3,
+        0
+      ],
+      "token_rule_order": 4,
+      "witness_initial_token": null
+    },
+    {
+      "minimum_steps_P4_to_K4": 9,
+      "path_P4_reaches_K4": true,
+      "recursive_born_contact_support": true,
+      "sigma": [
+        1,
+        3,
+        0,
+        2
+      ],
+      "token_rule_order": 4,
+      "witness_initial_token": [
+        1,
+        2,
+        3,
+        0
+      ]
+    },
+    {
+      "minimum_steps_P4_to_K4": null,
+      "path_P4_reaches_K4": false,
+      "recursive_born_contact_support": true,
+      "sigma": [
+        1,
+        3,
+        2,
+        0
+      ],
+      "token_rule_order": 3,
+      "witness_initial_token": null
+    },
+    {
+      "minimum_steps_P4_to_K4": null,
+      "path_P4_reaches_K4": false,
+      "recursive_born_contact_support": true,
+      "sigma": [
+        2,
+        0,
+        1,
+        3
+      ],
+      "token_rule_order": 3,
+      "witness_initial_token": null
+    },
+    {
+      "minimum_steps_P4_to_K4": 3,
+      "path_P4_reaches_K4": true,
+      "recursive_born_contact_support": true,
+      "sigma": [
+        2,
+        0,
+        3,
+        1
+      ],
+      "token_rule_order": 4,
+      "witness_initial_token": [
+        1,
+        2,
+        3,
+        0
+      ]
+    },
+    {
+      "minimum_steps_P4_to_K4": null,
+      "path_P4_reaches_K4": false,
+      "recursive_born_contact_support": false,
+      "sigma": [
+        2,
+        1,
+        0,
+        3
+      ],
+      "token_rule_order": 2,
+      "witness_initial_token": null
+    },
+    {
+      "minimum_steps_P4_to_K4": null,
+      "path_P4_reaches_K4": false,
+      "recursive_born_contact_support": false,
+      "sigma": [
+        2,
+        1,
+        3,
+        0
+      ],
+      "token_rule_order": 3,
+      "witness_initial_token": null
+    },
+    {
+      "minimum_steps_P4_to_K4": null,
+      "path_P4_reaches_K4": false,
+      "recursive_born_contact_support": false,
+      "sigma": [
+        2,
+        3,
+        0,
+        1
+      ],
+      "token_rule_order": 2,
+      "witness_initial_token": null
+    },
+    {
+      "minimum_steps_P4_to_K4": 9,
+      "path_P4_reaches_K4": true,
+      "recursive_born_contact_support": true,
+      "sigma": [
+        2,
+        3,
+        1,
+        0
+      ],
+      "token_rule_order": 4,
+      "witness_initial_token": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "minimum_steps_P4_to_K4": null,
+      "path_P4_reaches_K4": false,
+      "recursive_born_contact_support": false,
+      "sigma": [
+        3,
+        0,
+        1,
+        2
+      ],
+      "token_rule_order": 4,
+      "witness_initial_token": null
+    },
+    {
+      "minimum_steps_P4_to_K4": null,
+      "path_P4_reaches_K4": false,
+      "recursive_born_contact_support": true,
+      "sigma": [
+        3,
+        0,
+        2,
+        1
+      ],
+      "token_rule_order": 3,
+      "witness_initial_token": null
+    },
+    {
+      "minimum_steps_P4_to_K4": null,
+      "path_P4_reaches_K4": false,
+      "recursive_born_contact_support": false,
+      "sigma": [
+        3,
+        1,
+        0,
+        2
+      ],
+      "token_rule_order": 3,
+      "witness_initial_token": null
+    },
+    {
+      "minimum_steps_P4_to_K4": null,
+      "path_P4_reaches_K4": false,
+      "recursive_born_contact_support": false,
+      "sigma": [
+        3,
+        1,
+        2,
+        0
+      ],
+      "token_rule_order": 2,
+      "witness_initial_token": null
+    },
+    {
+      "minimum_steps_P4_to_K4": 3,
+      "path_P4_reaches_K4": true,
+      "recursive_born_contact_support": true,
+      "sigma": [
+        3,
+        2,
+        0,
+        1
+      ],
+      "token_rule_order": 4,
+      "witness_initial_token": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "minimum_steps_P4_to_K4": null,
+      "path_P4_reaches_K4": false,
+      "recursive_born_contact_support": false,
+      "sigma": [
+        3,
+        2,
+        1,
+        0
+      ],
+      "token_rule_order": 2,
+      "witness_initial_token": null
+    }
+  ],
+  "rules_allowing_recursive_contact_support": 12,
+  "rules_taking_P4_path_to_K4": 4,
+  "states_per_rule": 1536,
+  "status": "PASS",
+  "token_rules_exhausted": 24,
+  "total_equivariance_checks": 884736
+}

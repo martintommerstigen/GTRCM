@@ -1,0 +1,6 @@
+coarse orbits 48504 states covered including reachable f>3 161472 max length 60 phase changed 576 non-gauge changed 576
+witness ((0, 3, 2, 1), 2, (30, (0, 2, 1, 3), 1, (0, 1, 0, 0, 0, 0)), (30, (0, 2, 1, 3), 1, (1, 1, 0, 0, 0, 0)))
+initial active/latent [((0, 1), 0, False), ((0, 2), 1, True), ((0, 3), 0, True), ((1, 2), 0, True), ((1, 3), 0, True), ((2, 3), 0, False)]
+final active/latent [((0, 1), 1, False), ((0, 2), 1, True), ((0, 3), 0, True), ((1, 2), 0, True), ((1, 3), 0, True), ((2, 3), 0, False)]
+witness orbit full phase check {'identical': 1024, 'physically distinct in phase representation': 3072}
+PASS

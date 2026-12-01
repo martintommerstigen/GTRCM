@@ -1,0 +1,14 @@
+'GTRCM.LocalContactTransport.exchange_inverse' does not depend on any axioms
+'GTRCM.LocalContactTransport.exchange_mass' depends on axioms: [propext]
+'GTRCM.LocalContactTransport.local_exchange_preserves_total' depends on axioms: [propext, Quot.sound]
+'GTRCM.LocalContactTransport.controlled_inverse' depends on axioms: [propext]
+'GTRCM.LocalContactTransport.controlled_mass' depends on axioms: [propext]
+'GTRCM.LocalContactTransport.triangle_flux_gauge' depends on axioms: [propext]
+'GTRCM.LocalContactTransport.born_released_exact' does not depend on any axioms
+'GTRCM.LocalContactTransport.transferred_budget' depends on axioms: [propext, Quot.sound]
+'GTRCM.LocalContactTransport.rebirth_flux' depends on axioms: [propext]
+'GTRCM.LocalContactTransport.historical_response' depends on axioms: [propext]
+'GTRCM.LocalContactTransport.unavailable_locally' does not depend on any axioms
+'GTRCM.LocalContactTransport.continuation_zero' depends on axioms: [propext]
+'GTRCM.LocalContactTransport.continuation_nonzero' depends on axioms: [propext]
+'GTRCM.LocalContactTransport.history_opens_contact' depends on axioms: [propext]

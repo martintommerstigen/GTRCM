@@ -1,0 +1,7 @@
+'GTRCM.CollectiveRate.weighted_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.CollectiveRate.locked_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.CollectiveRate.cut_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.CollectiveRate.cut_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.CollectiveRate.sine_contact_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.CollectiveRate.pair_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.CollectiveRate.pair_required_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]

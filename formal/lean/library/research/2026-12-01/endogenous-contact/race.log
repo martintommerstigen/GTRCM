@@ -1,0 +1,22 @@
+comparator rate 0
+1 A (Fraction(0, 1), Fraction(1, 18), 4) B (Fraction(0, 1), Fraction(1, 18), 4) delta_any 0 delta_via1 0
+2 A (Fraction(1, 324), Fraction(17, 162), 16) B (Fraction(1, 324), Fraction(17, 162), 16) delta_any 0 delta_via1 0
+3 A (Fraction(17, 1944), Fraction(4, 27), 58) B (Fraction(17, 1944), Fraction(4, 27), 58) delta_any 0 delta_via1 0
+4 A (Fraction(143, 8748), Fraction(19511, 104976), 165) B (Fraction(143, 8748), Fraction(19511, 104976), 165) delta_any 0 delta_via1 0
+5 A (Fraction(47855, 1889568), Fraction(22975, 104976), 313) B (Fraction(47855, 1889568), Fraction(22975, 104976), 313) delta_any 0 delta_via1 0
+6 A (Fraction(74867, 2125764), Fraction(8430283, 34012224), 443) B (Fraction(74867, 2125764), Fraction(8430283, 34012224), 443) delta_any 0 delta_via1 0
+comparator rate 1
+1 A (Fraction(0, 1), Fraction(1, 30), 4) B (Fraction(0, 1), Fraction(1, 30), 4) delta_any 0 delta_via1 0
+2 A (Fraction(1, 900), Fraction(29, 450), 16) B (Fraction(1, 900), Fraction(29, 450), 16) delta_any 0 delta_via1 0
+3 A (Fraction(11, 3375), Fraction(1259, 13500), 58) B (Fraction(89, 27000), Fraction(629, 6750), 58) delta_any -1/27000 delta_via1 1/27000
+4 A (Fraction(2561, 405000), Fraction(19417, 162000), 165) B (Fraction(347, 54000), Fraction(16151, 135000), 165) delta_any -2/16875 delta_via1 83/810000
+5 A (Fraction(41189, 4050000), Fraction(3508609, 24300000), 313) B (Fraction(125761, 12150000), Fraction(1166117, 8100000), 313) delta_any -587/2430000 delta_via1 1097/6075000
+6 A (Fraction(5346881, 364500000), Fraction(60877213, 364500000), 443) B (Fraction(10882483, 729000000), Fraction(60636971, 364500000), 443) delta_any -291763/729000000 delta_via1 20969/81000000
+comparator rate 2
+1 A (Fraction(0, 1), Fraction(1, 42), 4) B (Fraction(0, 1), Fraction(1, 42), 4) delta_any 0 delta_via1 0
+2 A (Fraction(1, 1764), Fraction(41, 882), 16) B (Fraction(1, 1764), Fraction(41, 882), 16) delta_any 0 delta_via1 0
+3 A (Fraction(125, 74088), Fraction(1259, 18522), 58) B (Fraction(127, 74088), Fraction(629, 9261), 58) delta_any -1/37044 delta_via1 1/37044
+4 A (Fraction(739, 222264), Fraction(274703, 3111696), 165) B (Fraction(5293, 1555848), Fraction(3385, 38416), 165) delta_any -139/1555848 delta_via1 5/64827
+5 A (Fraction(236711, 43563744), Fraction(3510637, 32672808), 313) B (Fraction(80933, 14521248), Fraction(3499945, 32672808), 313) delta_any -1021/5445468 delta_via1 761/5445468
+6 A (Fraction(10928341, 1372257936), Fraction(229683757, 1829677248), 443) B (Fraction(5604937, 686128968), Fraction(686174995, 5489031744), 443) delta_any -27346/85766121 delta_via1 40219/196036848
+PASS

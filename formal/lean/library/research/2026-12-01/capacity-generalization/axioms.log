@@ -1,0 +1,5 @@
+'GTRCM.CapacityGeneralization.balanced_demand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.CapacityGeneralization.edge_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.CapacityGeneralization.balanced_mode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.CapacityGeneralization.positive_growth_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.CapacityGeneralization.symmetry_preserved' depends on axioms: [propext, Quot.sound]

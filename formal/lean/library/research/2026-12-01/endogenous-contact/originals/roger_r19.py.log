@@ -1,0 +1,37 @@
+{
+  "status": "REP/DER/DEM/NEG; Poisson scheduling and unit rate are extra assumptions",
+  "F_four_cycle": [
+    [
+      0,
+      1,
+      0
+    ],
+    [
+      0,
+      1,
+      1
+    ],
+    [
+      1,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      1
+    ]
+  ],
+  "forward_only_P_swap": "(1 - exp(-mu)*(cos(mu)+sin(mu)))/2",
+  "symmetric_forward_reverse_P_swap": "(1 - exp(-mu))/2",
+  "forward_only_initial_swap_derivative": 0,
+  "bidirectional_initial_swap_derivative": "1/2",
+  "forward_only_probability_overshoots_equilibrium": true,
+  "bidirectional_probability_monotone": true,
+  "both_global_stationary_uniform": true,
+  "forward_only_time_reversal_symmetry": false,
+  "bidirectional_detailed_balance": true,
+  "same_node_marginal_different_hidden_mediator_future": true,
+  "missing": "Actual forward/reverse event rates and the reason they occur cannot be deduced from F's invertibility."
+}
+R19 SYMBOLIC ODE AND POISSON CHECKS PASS

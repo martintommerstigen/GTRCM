@@ -1,0 +1,37 @@
+{
+  "status": "PASS constructive REP/DER/DEM, NOT physical GEN",
+  "full_physical_model_states": 4096,
+  "all_inverse_checks": 4096,
+  "all_gauge_covariance_checks": 1048576,
+  "inactive_to_active_preparations_checked": 512,
+  "cycle_holonomy_histogram": {
+    "0": 64,
+    "1": 64,
+    "2": 64,
+    "3": 64
+  },
+  "involution": "U(a,d,e,b)=(a,d-(1-2e)bF(a) mod4,1-e,b)",
+  "active_new_edge_phase": "A02 = A01+A12+d mod4",
+  "nonflat_example": {
+    "source_square_phases": [
+      0,
+      0,
+      0,
+      3
+    ],
+    "F": 1,
+    "path0_new_edge_phase": 0,
+    "path1_new_edge_phase": 3,
+    "different_physical_present_path_register": true,
+    "full_inverse_deactivation_restores_source": true
+  },
+  "what_is_actually_resolved": "Old curvature is retained; a present physical path bit makes the candidate edge phase deterministic in the FULL world and reversible, while remaining gauge covariant.",
+  "what_is_not_resolved": [
+    "the physical origin or actualization of b",
+    "strictly nearest-neighbour realizability of comparing flux around the loop",
+    "sensor/clock/provenance/energy cost of moving information around the loop",
+    "why this selected involution is the real law of nature",
+    "generation of quantum amplitudes, Born rule, GR or 3+1D from P0-P11"
+  ]
+}
+R55 REVERSIBLE GAUGE-COVARIANT PATH MEMORY RESOLUTION PASS
