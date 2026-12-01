@@ -1,6 +1,6 @@
-53da8ff2785bb7a1488b58d6b8202c221acc33abf527f7c7e9cfc274bb3d787e  ./ALL_AXIOMS.log
-b220ab81f22a6a670d963c2b37956ccbb2db56e03ff96b71eae675143a16e6ff  ./AuditAll.lean
-30ceaadf39ec4bd18794ebd92c3382b6f5796393eb5571032319fc374f61b77f  ./GTRCM.lean
+6b06be39971c046bbbb772cbdb45e93312af4f4d0beb1a53b1778da8bc9dcd12  ./ALL_AXIOMS.log
+9ce685a7ebfb499053bd36c805859855055812a0dd6e091ae099b987ddd7e10a  ./AuditAll.lean
+32e8592006902c6360c9f5e75fdbee2ab07fb80dbb9934ae425942d5cc34eb9c  ./GTRCM.lean
 c796e012b804f112572d2b75fc1b3a045362c5f90fd0ccd1f4b622f2f1cd1fed  ./GTRCM/AccessRevision.lean
 07288c9a57fb793d58114eac099312fa43a7c2b7cea62750f834b92a5461c271  ./GTRCM/AutonomousPhase.lean
 f52af54e85f11df2582d77ef34dad6eb25b331a70907b7f117e21bf0fe361737  ./GTRCM/CapacityGeneralization.lean
@@ -18,6 +18,7 @@ e4ece0fb81144572734e538fb7cbc34699da641131121dc1b956e9ee425a4e04  ./GTRCM/Contac
 e541a8d6f31cc0231e0bafff54e0d7188b1f1dabc1ad4907b45971b75cec78bc  ./GTRCM/GravityClock.lean
 bdf9cccc2192ed2229b37ab2dece90c14fb7b6704cd570634d272bd4c7cbce1d  ./GTRCM/HistoricalMath.lean
 840846b0d500139aff032145375bca3af9308e3aaec602580a476930ac91198d  ./GTRCM/HistoryGeneralization.lean
+b006c9371c446fc35f5feeea267b37459d895c5d61c8fd2d4740b05f00e2edf6  ./GTRCM/InertialBudget.lean
 85baafdd674dadfa699f20d19e8ca49b9e958df05d8555951a89a8115db3b1c8  ./GTRCM/LawSelection.lean
 f49be9a202148bdeec026ffd17a839439b889a12feddf960ae78554a4d38ba16  ./GTRCM/LocalContactTransport.lean
 a2f62fd092fe0e134dbc664a8ba9d5a63682c52fea1e84389d7c3d7211d0786a  ./GTRCM/MathlibCheck.lean
@@ -39,8 +40,8 @@ caad5b2968d014e81adeab57ba04cec122c6a5f29de1db622101ea25b9ea0b43  ./GTRCM/ScopeA
 d7cbaf7d48bfed7881ab8fd89af8f45fc6dc7b01fd0cfaa506c42b6d2e6628f8  ./GTRCM/SpectralInertia.lean
 a3b962002cd128f789d145b3135a06f0ed216dd892abcaf968f674bd4127618c  ./GTRCM/TransportGuard.lean
 37365b5f9a5a27abb51d96272701ff27edeef74961672839f461515720996c5b  ./GTRCM/UniverseOrigin.lean
-6ae2bd145aaf562e7f29bfaec7547a47d7912d11f76962cf651250616573f3ae  ./LOCAL_BUILD.log
-9f7f2416bee09c73dc72e14b2f195c9c9fbbb0331840205c29a017b0a88f5024  ./README.md
+674caeead0b98f1198ecbf23b8ffa861865aa569a6c96283bde370d100bd59c5  ./LOCAL_BUILD.log
+01636acb26e30981f1d6dbfa4d66aac4842e5197637c1a31bce3c929ac512cab  ./README.md
 496a10657a9cff86da1481ce2b968463b37f943092c31abb39e5aaf1a45ae427  ./lake-manifest.json
 0166148cc5c31b95104e5fb53c3dddd933ca069dcbd38ec65b3b3c3f5038c240  ./lakefile.toml
 55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea  ./lean-toolchain
@@ -541,3 +542,14 @@ c5b3f7cac16d880704c27ee9e86a274f4b4e4d6842b5fafd8ebd5638a4365c48  ./research/202
 38ac97ccc6e85a03c3fba0fd7f9ec75db3065579f40babf01679b54960a21bae  ./research/2026-12-02/dissipation-scale/originals/gtrcm_finite_internal_meter_bath_echo_results.json
 720f130166877818d115bcba3521e5ae8840503045e8d7a7f2836958c50f3889  ./research/2026-12-02/dissipation-scale/originals/kime_r26.py
 5babf090284263125cb85db2abfd03bca9e10c2b388738fb987c7c5a10c341cc  ./research/2026-12-02/dissipation-scale/originals/kime_r26.py.log
+f11adef0fffd90b0fa3d5ad1c57bf5625a452b73a1b88af5609415d0a3a87b8c  ./research/2026-12-02/inertial-budget/PROTOCOL.md
+041c1eb97effb2e752815024e659f284993671a655e4f08906b613592b1ecb5b  ./research/2026-12-02/inertial-budget/REPORT.md
+50ed4a12ea2bd3795bbbbd7922efc1aa95f74bd8b3ffa0679ac431e822f15831  ./research/2026-12-02/inertial-budget/accepted-v1.lean
+bab8a32fd8d8a9a1ae53addcd542056d5815f2dddba658cc1376f7baf75c2fff  ./research/2026-12-02/inertial-budget/attempt1.lean
+ac3d41cfe5c3738498d9c523a2053dce63caccf5c162def859f1e18dd5c3b158  ./research/2026-12-02/inertial-budget/attempt2.lean
+ff18b30d073eca9578efc68d33d9b3f3169e0e60167600bc7901b28c19370c83  ./research/2026-12-02/inertial-budget/attempt3.lean
+f33859c36edffa178ba7e089c18e374e6f40cdc08236abd2dab97d6320e56636  ./research/2026-12-02/inertial-budget/attempt4.lean
+5ee18b4d74b11ef1dc465ee7e2aab8913c8f6361abdc3fc14874df184a9d30da  ./research/2026-12-02/inertial-budget/axioms.log
+674caeead0b98f1198ecbf23b8ffa861865aa569a6c96283bde370d100bd59c5  ./research/2026-12-02/inertial-budget/build.log
+0dbc9fbb39cca0d36d09439488e58c871f742818d68dc1e6697c9eee8546056a  ./research/2026-12-02/inertial-budget/control.log
+755d79a571ea16545247070bab794f6c0ffd68355889452ff6527aa5ad81ce3e  ./research/2026-12-02/inertial-budget/control.py

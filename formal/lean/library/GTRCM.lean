@@ -36,3 +36,4 @@ import GTRCM.SpectralInertia
 import GTRCM.ScaleMemory
 import GTRCM.MemoryInertia
 import GTRCM.DissipationScale
+import GTRCM.InertialBudget

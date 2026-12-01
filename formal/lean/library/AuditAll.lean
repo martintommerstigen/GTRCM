@@ -508,3 +508,17 @@ import GTRCM
 #print axioms GTRCM.DissipationScale.sparse_limit
 #print axioms GTRCM.DissipationScale.static_weight_lower
 #print axioms GTRCM.DissipationScale.static_weight_upper
+#print axioms GTRCM.InertialBudget.term_nonneg
+#print axioms GTRCM.InertialBudget.term_le_static
+#print axioms GTRCM.InertialBudget.term_monotone_scale
+#print axioms GTRCM.InertialBudget.term_tangent_gap
+#print axioms GTRCM.InertialBudget.weighted_tangent_gap
+#print axioms GTRCM.InertialBudget.sharp_mass_envelope
+#print axioms GTRCM.InertialBudget.strict_mass_envelope
+#print axioms GTRCM.InertialBudget.drag_budget
+#print axioms GTRCM.InertialBudget.drag_original_term
+#print axioms GTRCM.InertialBudget.uniform_budget_limit
+#print axioms GTRCM.InertialBudget.necessary_mass
+#print axioms GTRCM.InertialBudget.total_envelope
+#print axioms GTRCM.InertialBudget.envelope_attained
+#print axioms GTRCM.InertialBudget.response_cost
