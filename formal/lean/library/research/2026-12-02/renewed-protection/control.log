@@ -1,0 +1,24 @@
+EXACT 3125 split equality 885
+RUN 8 max_energy_error 2.822020395143454e-12 q_min_after_2 -1.3652439261687024 max_flux 0.10820822457704742
+GRID 8 0.025 q_only 1844 energy_only 0 both 1486 uncert 590 covered 83.25 longest 83.25
+GRID 8 0.1 q_only 589 energy_only 0 both 241 uncert 150 covered 83.0 longest 83.0
+GRID 8 0.5 q_only 126 energy_only 0 both 10 uncert 60 covered 68.0 longest 15.5
+GRID 8 1.0 q_only 47 energy_only 0 both 1 uncert 50 covered 48.0 longest 4.0
+GRID 8 2.0 q_only 8 energy_only 0 both 0 uncert 41 covered 16.0 longest 2.0
+GRID 8 4.0 q_only 0 energy_only 0 both 0 uncert 25 covered 0.0 longest 0.0
+RUN 32 max_energy_error 2.559119582912217e-12 q_min_after_2 0.08238955931833583 max_flux 0.10820822457709812
+REFINE 6.119015183436716e-09 3.4971464613064995e-10
+GRID 32 0.025 q_only 2330 energy_only 0 both 1590 uncert 0 covered 98.0 longest 98.0
+GRID 32 0.1 q_only 763 energy_only 0 both 217 uncert 0 covered 98.0 longest 98.0
+GRID 32 0.5 q_only 148 energy_only 0 both 3 uncert 45 covered 75.5 longest 5.5
+GRID 32 1.0 q_only 54 energy_only 0 both 0 uncert 44 covered 54.0 longest 4.0
+GRID 32 2.0 q_only 7 energy_only 0 both 0 uncert 42 covered 14.0 longest 2.0
+GRID 32 4.0 q_only 1 energy_only 0 both 0 uncert 24 covered 2.0 longest 2.0
+RUN 128 max_energy_error 3.471556375700402e-12 q_min_after_2 0.08238955931562271 max_flux 0.10820822457720264
+GRID 128 0.025 q_only 2330 energy_only 0 both 1590 uncert 0 covered 98.0 longest 98.0
+GRID 128 0.1 q_only 763 energy_only 0 both 217 uncert 0 covered 98.0 longest 98.0
+GRID 128 0.5 q_only 148 energy_only 0 both 3 uncert 45 covered 75.5 longest 5.5
+GRID 128 1.0 q_only 54 energy_only 0 both 0 uncert 44 covered 54.0 longest 4.0
+GRID 128 2.0 q_only 7 energy_only 0 both 0 uncert 42 covered 14.0 longest 2.0
+GRID 128 4.0 q_only 1 energy_only 0 both 0 uncert 24 covered 2.0 longest 2.0
+PASS

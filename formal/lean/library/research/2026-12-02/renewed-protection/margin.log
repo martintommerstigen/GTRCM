@@ -1,0 +1,6 @@
+8 spacing 0.025 min admissible equal endpoint error (strict) -1.3764986384429143 positive cells 3330
+8 spacing 0.1 min admissible equal endpoint error (strict) -1.4080175509526316 positive cells 830
+32 spacing 0.025 min admissible equal endpoint error (strict) 0.07107219079159709 positive cells 3920
+32 spacing 0.1 min admissible equal endpoint error (strict) 0.03727959580244097 positive cells 980
+128 spacing 0.025 min admissible equal endpoint error (strict) 0.07107219078884729 positive cells 3920
+128 spacing 0.1 min admissible equal endpoint error (strict) 0.03727959579971798 positive cells 980

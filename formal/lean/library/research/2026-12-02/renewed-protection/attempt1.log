@@ -1,0 +1,6 @@
+research/2026-12-02/renewed-protection/attempt1.lean:41:5: error: unused variable `ha`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+research/2026-12-02/renewed-protection/attempt1.lean:41:18: error: unused variable `hat`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+research/2026-12-02/renewed-protection/attempt1.lean:98:50: error: unused variable `hst`
+note: this linter can be disabled with `set_option linter.unusedVariables false`

@@ -1,0 +1,11 @@
+research/2026-12-02/renewed-protection/attempt2.lean:190:71: error: unknown identifier 'i'
+research/2026-12-02/renewed-protection/attempt2.lean:193:6: error: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
+  ∑ x ∈ ?m.30490, (?m.30491 x - ?m.30492 x)
+gain loss R : ℕ → ℝ
+hstep : ∀ (n : ℕ), R (n + 1) = R n + gain n - loss n
+n : ℕ
+d : ℝ
+hd : ∀ i < n, d ≤ loss i - gain i
+hn : 0 ≤ R n
+h : ↑n * d ≤ ∑ i ∈ Finset.range n, loss i - gain sorry
+⊢ ↑n * d ≤ R 0
