@@ -860,3 +860,33 @@
 'GTRCM.JointExclusion.descending_root_every_finite' depends on axioms: [propext, Quot.sound]
 'GTRCM.JointExclusion.descending_no_supported_nat' does not depend on any axioms
 'GTRCM.JointExclusion.descending_root_not_survivor' does not depend on any axioms
+'GTRCM.OriginOrder.before_iff_exclusion' does not depend on any axioms
+'GTRCM.OriginOrder.before_excludes_joint_entry' does not depend on any axioms
+'GTRCM.OriginOrder.mutual_before_preserves_absence' does not depend on any axioms
+'GTRCM.OriginOrder.mutual_together_joint_entry' does not depend on any axioms
+'GTRCM.OriginOrder.mutual_before_segment' does not depend on any axioms
+'GTRCM.OriginOrder.mutual_before_no_local_formation' does not depend on any axioms
+'GTRCM.OriginOrder.entry_transport' does not depend on any axioms
+'GTRCM.OriginOrder.entry_cannot_be_collapsed' does not depend on any axioms
+'GTRCM.OriginOrder.cycle_no_first' depends on axioms: [propext, Quot.sound]
+'GTRCM.OriginOrder.early_before_late' depends on axioms: [propext]
+'GTRCM.OriginOrder.late_requires_early' depends on axioms: [propext, Quot.sound]
+'GTRCM.OriginOrder.early_not_requires_late' depends on axioms: [propext]
+'GTRCM.OriginOrder.coentry_without_first' depends on axioms: [propext, Quot.sound]
+'GTRCM.OriginOrder.wall_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.OriginOrder.growth_requires_drive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.OriginOrder.growth_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.OriginOrder.wall_scale_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.OriginOrder.normalized_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.RealizedHistory.runs_append' does not depend on any axioms
+'GTRCM.RealizedHistory.occurs_in_extension' depends on axioms: [propext]
+'GTRCM.RealizedHistory.actual_segment_excludes_no_event' depends on axioms: [propext]
+'GTRCM.RealizedHistory.event_reach_factor' depends on axioms: [propext]
+'GTRCM.RealizedHistory.event_reach_closed' depends on axioms: [propext]
+'GTRCM.RealizedHistory.event_condition_excludes_avoidance' does not depend on any axioms
+'GTRCM.RealizedHistory.endpoint_separates_iff' does not depend on any axioms
+'GTRCM.RealizedHistory.invariant_along_runs' does not depend on any axioms
+'GTRCM.RealizedHistory.event_forces_invariant' depends on axioms: [propext]
+'GTRCM.RealizedHistory.event_excludes_future' depends on axioms: [propext]
+'GTRCM.RealizedHistory.return_with_event' depends on axioms: [propext]
+'GTRCM.RealizedHistory.no_endpoint_reconstruction' depends on axioms: [propext]

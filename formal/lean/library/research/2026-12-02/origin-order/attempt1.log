@@ -1,0 +1,38 @@
+research/2026-12-02/origin-order/attempt1.lean:92:2: error: failed to synthesize
+  Decidable (Entry step early 0 1 ∧ ¬late 1 ∧ Entry step late 1 2 ∧ early 2)
+
+Additional diagnostic information may be available using the `set_option diagnostics true` command.
+research/2026-12-02/origin-order/attempt1.lean:101:12: error: failed to synthesize
+  Decidable (step 0 1)
+
+Additional diagnostic information may be available using the `set_option diagnostics true` command.
+research/2026-12-02/origin-order/attempt1.lean:123:13: error: unknown identifier 'mul_neg_iff_of_pos_left'
+research/2026-12-02/origin-order/attempt1.lean:122:54: error: unsolved goals
+n : ℕ
+sigma delta r : ℝ
+hs : 0 < sigma
+hr : 0 < r
+hg : r ^ n * ((↑n + 1) * sigma - delta * r) < 0
+⊢ 0 < delta
+research/2026-12-02/origin-order/attempt1.lean:132:6: error: unknown identifier 'mul_neg_iff_of_pos_left'
+research/2026-12-02/origin-order/attempt1.lean:131:61: error: unsolved goals
+n : ℕ
+sigma delta r : ℝ
+hd : 0 < delta
+hr : 0 < r
+⊢ r ^ n * ((↑n + 1) * sigma - delta * r) < 0 ↔ (↑n + 1) * sigma / delta < r
+research/2026-12-02/origin-order/attempt1.lean:142:9: error: unknown identifier 'mul_neg_iff_of_pos_left'
+research/2026-12-02/origin-order/attempt1.lean:138:49: error: unsolved goals
+n : ℕ
+sigma delta r c : ℝ
+hc : 0 < c
+he : c ^ n * r ^ n * ((↑n + 1) * (c * sigma) - delta * (c * r)) = c ^ n * c * (r ^ n * ((↑n + 1) * sigma - delta * r))
+⊢ r ^ n * ((↑n + 1) * sigma - delta * r) < 0 ↔ c ^ n * c * (r ^ n * ((↑n + 1) * sigma - delta * r)) < 0
+research/2026-12-02/origin-order/attempt1.lean:148:6: error: unknown identifier 'mul_neg_iff_of_pos_left'
+research/2026-12-02/origin-order/attempt1.lean:147:35: error: unsolved goals
+n : ℕ
+sigma delta r : ℝ
+hs : 0 < sigma
+hd : 0 < delta
+hr : 0 < r
+⊢ r ^ n * ((↑n + 1) * sigma - delta * r) < 0 ↔ 1 < delta * r / ((↑n + 1) * sigma)

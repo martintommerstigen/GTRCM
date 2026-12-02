@@ -1,0 +1,12 @@
+'GTRCM.RealizedHistory.runs_append' does not depend on any axioms
+'GTRCM.RealizedHistory.occurs_in_extension' depends on axioms: [propext]
+'GTRCM.RealizedHistory.actual_segment_excludes_no_event' depends on axioms: [propext]
+'GTRCM.RealizedHistory.event_reach_factor' depends on axioms: [propext]
+'GTRCM.RealizedHistory.event_reach_closed' depends on axioms: [propext]
+'GTRCM.RealizedHistory.event_condition_excludes_avoidance' does not depend on any axioms
+'GTRCM.RealizedHistory.endpoint_separates_iff' does not depend on any axioms
+'GTRCM.RealizedHistory.invariant_along_runs' does not depend on any axioms
+'GTRCM.RealizedHistory.event_forces_invariant' depends on axioms: [propext]
+'GTRCM.RealizedHistory.event_excludes_future' depends on axioms: [propext]
+'GTRCM.RealizedHistory.return_with_event' depends on axioms: [propext]
+'GTRCM.RealizedHistory.no_endpoint_reconstruction' depends on axioms: [propext]

@@ -1,0 +1,2 @@
+research/2026-12-02/origin-order/attempt2.lean:168:20: error: unused variable `hd`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
