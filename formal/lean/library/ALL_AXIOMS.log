@@ -731,3 +731,25 @@
 'GTRCM.ContrastIndividuation.reindex_profile' depends on axioms: [Quot.sound]
 'GTRCM.ContrastIndividuation.context_restriction' does not depend on any axioms
 'GTRCM.ContrastIndividuation.context_extension_preserves_distinction' does not depend on any axioms
+'GTRCM.NegativeBoundary.unbroken_respects' does not depend on any axioms
+'GTRCM.NegativeBoundary.reach_respects' does not depend on any axioms
+'GTRCM.NegativeBoundary.no_separation_iff' does not depend on any axioms
+'GTRCM.NegativeBoundary.forbidden_cut_iff' does not depend on any axioms
+'GTRCM.NegativeBoundary.everywhere_unbroken_no_thing' does not depend on any axioms
+'GTRCM.NegativeBoundary.no_thing_iff' does not depend on any axioms
+'GTRCM.NegativeBoundary.cut_requires_break' does not depend on any axioms
+'GTRCM.NegativeBoundary.cut_respects_complement' does not depend on any axioms
+'GTRCM.NegativeBoundary.enlarge_unbroken' does not depend on any axioms
+'GTRCM.NegativeBoundary.more_continuity_fewer_cuts' does not depend on any axioms
+'GTRCM.NegativeBoundary.dynamics_preserve_unbroken' does not depend on any axioms
+'GTRCM.NegativeBoundary.no_new_cut_under_continuation' does not depend on any axioms
+'GTRCM.NegativeBoundary.all_continuations_indifferent' does not depend on any axioms
+'GTRCM.NegativeBoundary.new_distinction_requires_failure' does not depend on any axioms
+'GTRCM.NegativeBoundary.no_boundary_of_universal_cut' does not depend on any axioms
+'GTRCM.NegativeBoundary.blind_excludes_witness' does not depend on any axioms
+'GTRCM.NegativeBoundary.decidable_no_witness_blind' does not depend on any axioms
+'GTRCM.NegativeBoundary.blind_chain_excludes_witness' does not depend on any axioms
+'GTRCM.NegativeBoundary.not_unbroken_actual_witness' does not depend on any axioms
+'GTRCM.NegativeBoundary.formal_cut_without_available_test' does not depend on any axioms
+'GTRCM.NegativeBoundary.no_relabeling_breaks_blindness' does not depend on any axioms
+'GTRCM.NegativeBoundary.no_function_breaks_blindness' does not depend on any axioms

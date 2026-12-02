@@ -48,3 +48,4 @@ import GTRCM.StochasticScale
 import GTRCM.MutualCalibration
 import GTRCM.PhysicalContrast
 import GTRCM.ContrastIndividuation
+import GTRCM.NegativeBoundary

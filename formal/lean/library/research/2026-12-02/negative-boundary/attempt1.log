@@ -1,0 +1,14 @@
+research/2026-12-02/negative-boundary/attempt1.lean:27:2: error: too many variable names provided at alternative 'trans', #4 provided, but #2 expected
+research/2026-12-02/negative-boundary/attempt1.lean:27:31: error: unknown identifier 'ih1.trans'
+research/2026-12-02/negative-boundary/attempt1.lean:32:19: error: function expected at
+  Unbroken.trans ha
+term has type
+  Unbroken B a ?m.623
+research/2026-12-02/negative-boundary/attempt1.lean:33:14: error: function expected at
+  Unbroken.trans hb
+term has type
+  Unbroken B b ?m.685
+research/2026-12-02/negative-boundary/attempt1.lean:89:2: error: too many variable names provided at alternative 'trans', #4 provided, but #2 expected
+research/2026-12-02/negative-boundary/attempt1.lean:89:46: error: unknown identifier 'ih1'
+research/2026-12-02/negative-boundary/attempt1.lean:102:2: error: too many variable names provided at alternative 'trans', #4 provided, but #2 expected
+research/2026-12-02/negative-boundary/attempt1.lean:102:46: error: unknown identifier 'ih1'

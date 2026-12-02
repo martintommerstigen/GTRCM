@@ -1,6 +1,6 @@
-3fb19f51adacb0c71dbe22986d4b22047d26e3c4639fb950bd4f4e9d62da9ee0  ./ALL_AXIOMS.log
-ef74e77e03545de273ef95fdcceb374f2163acfa70d6f63bc5ee3eeb6e8ce47e  ./AuditAll.lean
-ca1a4f71750b909ca3b211c7329ddffd2353c415032cf2ea9001641f33a791b0  ./GTRCM.lean
+b2f90bf18863071cc9d199be67c5fea2ebf188eefd893572ecca566a1e34e471  ./ALL_AXIOMS.log
+f1ed89d526a282bd1277b153a3f5926bbf1889504c4b7b779bc3ded08f8b6e1f  ./AuditAll.lean
+23cc019a87b1f153d195520c5b7ea2b1232cae0ecddc1eb0822eba54eadd75dd  ./GTRCM.lean
 c796e012b804f112572d2b75fc1b3a045362c5f90fd0ccd1f4b622f2f1cd1fed  ./GTRCM/AccessRevision.lean
 9ddd3ae5b6dea9e80f2a69bc29e5f71a71ec17a2ac6f54c9b83a66dfde6aa2e0  ./GTRCM/AdaptiveContact.lean
 07288c9a57fb793d58114eac099312fa43a7c2b7cea62750f834b92a5461c271  ./GTRCM/AutonomousPhase.lean
@@ -29,6 +29,7 @@ f49be9a202148bdeec026ffd17a839439b889a12feddf960ae78554a4d38ba16  ./GTRCM/LocalC
 a2f62fd092fe0e134dbc664a8ba9d5a63682c52fea1e84389d7c3d7211d0786a  ./GTRCM/MathlibCheck.lean
 a422261f095516cff9572b1a640a1ec4920935bd66a4e2d5f3a46c7fde0239bf  ./GTRCM/MemoryInertia.lean
 c2d24c0d89d9014e315e861b1825cb0a054b47f3f9a111cab1397c2eb2058d80  ./GTRCM/MutualCalibration.lean
+0e66ae97274a4ff2578fe3667931d351ce57a36b327d5a48994db16c1a5d6d9c  ./GTRCM/NegativeBoundary.lean
 2c6df179a7d2c5182445b162648996b3464af88b2f0f3133287e9a46cd4cce60  ./GTRCM/NonlinearSector.lean
 04ad60d5187c411f18764cbf0b1fde304edbab8dfeeb707d80c93e80d648eba0  ./GTRCM/OperativeResponse.lean
 591e7a6224d006a693f4d3c0dea0ab0c171ed37d4691ffb98926461dcfbb72b6  ./GTRCM/Partness.lean
@@ -50,8 +51,8 @@ d7cbaf7d48bfed7881ab8fd89af8f45fc6dc7b01fd0cfaa506c42b6d2e6628f8  ./GTRCM/Spectr
 ab3178948353ba418d20eb86e084d47a579ef52b53d63502237a00de7ead5b71  ./GTRCM/StochasticScale.lean
 a3b962002cd128f789d145b3135a06f0ed216dd892abcaf968f674bd4127618c  ./GTRCM/TransportGuard.lean
 37365b5f9a5a27abb51d96272701ff27edeef74961672839f461515720996c5b  ./GTRCM/UniverseOrigin.lean
-c8559500a67ea6c427dc00a46379d727289707099e2fd5bc91e91e5d17d4d05b  ./LOCAL_BUILD.log
-96bafcbf38daf905ae181c35211df744ecf813fa1b9bea3e5ccb7e3d14fdcc78  ./README.md
+93adfcb2c6bcc72faaf5bfad92e9c0dc91e08f869606ecf473ef5c97e458b861  ./LOCAL_BUILD.log
+4fa7a093d7b5d2433f885dedf68eded02f2722e550615aafc9965bd1b151608e  ./README.md
 496a10657a9cff86da1481ce2b968463b37f943092c31abb39e5aaf1a45ae427  ./lake-manifest.json
 0166148cc5c31b95104e5fb53c3dddd933ca069dcbd38ec65b3b3c3f5038c240  ./lakefile.toml
 55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea  ./lean-toolchain
@@ -653,6 +654,18 @@ cbbd884583e9f642e89bd85eac4dd574cdbf4bc333d0f70247607981f584ccc5  ./research/202
 c2d798ded907e84bf89735af531c56a679794cd3a9145993160fd01985eba9af  ./research/2026-12-02/mutual-calibration/build.log
 30bddc211583d2ed6ca20f103a84c63e198f7b92dadb81ef8e0ff9cd868cacbc  ./research/2026-12-02/mutual-calibration/control.log
 8269e167ffe2c6e2b644eee7bb71869b422b2f22e80700b2bc3e456db394c5f3  ./research/2026-12-02/mutual-calibration/control.py
+71c56449d048ce3b1cb33414c9f836c000e816c765b132cdebd34f3eee0193df  ./research/2026-12-02/negative-boundary/PROTOCOL.md
+e41d231840beecc0ddbd0ad62a44bb3b490aacae2f4fea03bf0edf23a1409427  ./research/2026-12-02/negative-boundary/REPORT.md
+0e66ae97274a4ff2578fe3667931d351ce57a36b327d5a48994db16c1a5d6d9c  ./research/2026-12-02/negative-boundary/accepted-v1.lean
+617f96c1ece2d341eb71214b56c63513fbdf7bb28c3106cc6d5a7c317bd33150  ./research/2026-12-02/negative-boundary/attempt1.lean
+d91b970eaa7a38d2067381e3c377c6edc97069da0acc594e7735a8c350fe2da4  ./research/2026-12-02/negative-boundary/attempt1.log
+e61068dccaae598dfd596d9d5d256f569d033604c2402a6abd294b6b46fd4930  ./research/2026-12-02/negative-boundary/attempt2.lean
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ./research/2026-12-02/negative-boundary/attempt2.log
+d3f5e174ce97f26bb0dd0ad7a0c6cdaad6cbf5292bc29f9c47545405e4ab431d  ./research/2026-12-02/negative-boundary/attempt3.lean
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ./research/2026-12-02/negative-boundary/attempt3.log
+93adfcb2c6bcc72faaf5bfad92e9c0dc91e08f869606ecf473ef5c97e458b861  ./research/2026-12-02/negative-boundary/build.log
+dba7a9fff3d2c4078db639a54b29341a89e0d05b49358759434e38a135deec13  ./research/2026-12-02/negative-boundary/control.log
+46910f2a148752bcdebd09fdc31c9c7a4debcb8ff7437a2b635063608f7aca9d  ./research/2026-12-02/negative-boundary/control.py
 4d20feca731bf79a7a0617f2122864946824fac947768af7db5c6f38783c25bd  ./research/2026-12-02/physical-contrast/PROTOCOL.md
 0e9583b0d79aa0c8eeb4136d44625011d906e988fdbdf6e86c8adb34ac6fb42b  ./research/2026-12-02/physical-contrast/REPORT.md
 d738924257c34f950a3d9f9ed7d25d96fe3967497e333bee7244bf8e229d30ae  ./research/2026-12-02/physical-contrast/accepted-v1.lean
