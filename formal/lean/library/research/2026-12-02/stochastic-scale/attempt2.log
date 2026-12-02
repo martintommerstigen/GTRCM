@@ -1,0 +1,27 @@
+research/2026-12-02/stochastic-scale/attempt2.lean:32:6: error: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
+  ∑ i ∈ ?s, ?f i / ?a
+I : Type u_1
+J : Type u_2
+inst✝¹ : Fintype I
+inst✝ : Fintype J
+D : I → J → ℝ
+p : I → ℝ
+hp : ∀ (i : I), 0 ≤ p i
+h : ∑ j, |∑ i, D i j * p i| ≤ ∑ x, (∑ i, |D x i|) * p x
+⊢ (∑ i, |∑ i_1, D i_1 i * p i_1|) / 2 ≤ ∑ i, p i * ((∑ i_1, |D i i_1|) / 2)
+research/2026-12-02/stochastic-scale/attempt2.lean:68:2: error: tactic 'apply' failed, failed to unify
+  ?f = ?g
+with
+  ReciprocalTranslation.push (compose K P) p i = ReciprocalTranslation.push (compose P G) p i
+case h
+I : Type u_1
+J : Type u_2
+inst✝¹ : Fintype I
+inst✝ : Fintype J
+K : I → I → ℝ
+P : I → J → ℝ
+G : J → J → ℝ
+h : ∀ (i : I) (j : J), compose K P i j = compose P G i j
+p : I → ℝ
+i : J
+⊢ ReciprocalTranslation.push (compose K P) p i = ReciprocalTranslation.push (compose P G) p i

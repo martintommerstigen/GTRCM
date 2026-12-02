@@ -1,0 +1,13 @@
+research/2026-12-02/stochastic-scale/attempt4.lean:119:11: error: failed to synthesize
+  Decidable (j = i)
+
+Additional diagnostic information may be available using the `set_option diagnostics true` command.
+research/2026-12-02/stochastic-scale/attempt4.lean:122:50: error: unsolved goals
+case h
+I : Type u_1
+J : Type u_2
+inst✝ : Fintype I
+K : I → J → ℝ
+i : I
+j : J
+⊢ ∑ x, K x j * sorry () = K i j

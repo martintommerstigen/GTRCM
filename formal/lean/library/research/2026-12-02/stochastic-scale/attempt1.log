@@ -1,0 +1,20 @@
+research/2026-12-02/stochastic-scale/attempt1.lean:12:22: error: typeclass instance problem is stuck, it is often due to metavariables
+  Fintype ?m.3708
+research/2026-12-02/stochastic-scale/attempt1.lean:25:4: error: typeclass instance problem is stuck, it is often due to metavariables
+  Fintype ?m.12038
+research/2026-12-02/stochastic-scale/attempt1.lean:44:4: error: typeclass instance problem is stuck, it is often due to metavariables
+  Fintype ?m.21487
+research/2026-12-02/stochastic-scale/attempt1.lean:53:11: error: application type mismatch
+  push fun i j => compose K P i j - compose P G i j
+argument
+  fun i j => compose K P i j - compose P G i j
+has type
+  I → J → ℝ : Type (max u_1 u_2)
+but is expected to have type
+  I → ℝ : Type u_1
+research/2026-12-02/stochastic-scale/attempt1.lean:65:22: error: typeclass instance problem is stuck, it is often due to metavariables
+  Fintype ?m.58330
+research/2026-12-02/stochastic-scale/attempt1.lean:77:21: error: typeclass instance problem is stuck, it is often due to metavariables
+  Fintype (?m.79515 j)
+research/2026-12-02/stochastic-scale/attempt1.lean:106:19: error: typeclass instance problem is stuck, it is often due to metavariables
+  Fintype (?m.98339 j)

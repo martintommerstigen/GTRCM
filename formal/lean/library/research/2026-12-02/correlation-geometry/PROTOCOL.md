@@ -1,0 +1,1 @@
+Check all quadruples of 12 rational unit vectors in R²: four axes and eight signed (3/5,4/5) or (4/5,3/5). Check S²<=8, exact sum-of-squares identity with t=7/5 (arbitrary t), report maximum and count exceeding 2. Independently verify the exact sqrt(2)/2 witness by quadratic-surds algebra. Known Tsirelson geometry, not empirical or physical construction.

@@ -43,3 +43,5 @@ import GTRCM.ContactEnergy
 import GTRCM.AdaptiveContact
 import GTRCM.RetainedContact
 import GTRCM.RenewedProtection
+import GTRCM.CorrelationGeometry
+import GTRCM.StochasticScale
