@@ -1,6 +1,6 @@
 # GTRCM Lean research library — 2026-12-01
 Status: conditional mathematical research (REP/DER/DEM/NEG); not empirical validation, a canonical change, or a derivation of all physics. The earlier standalone Recurrence exercise remains untouched.
-48 modules, 697 named theorem declarations (including the original 12 Recurrence theorems), Lean 4.19.0 and Mathlib v4.19.0, manifest pinned. Theorem count is not physical evidence.
+49 modules, 723 named theorem declarations (including the original 12 Recurrence theorems), Lean 4.19.0 and Mathlib v4.19.0, manifest pinned. Theorem count is not physical evidence.
 ## Reproduce
 From this directory with elan installed:
 ```sh
@@ -9,7 +9,7 @@ lake exe cache get
 lake build
 lake env lean -DwarningAsError=true AuditAll.lean
 ```
-AuditAll.lean lists the 697 named theorems. ALL_AXIOMS.log is the complete audit on Greg. Only propext, Classical.choice, Quot.sound or no axioms. All current source modules compile; failed intermediate versions under research are preserved evidence, not imported by the library.
+AuditAll.lean lists the 723 named theorems. ALL_AXIOMS.log is the complete audit on Greg. Only propext, Classical.choice, Quot.sound or no axioms. All current source modules compile; failed intermediate versions under research are preserved evidence, not imported by the library.
 The existing GitHub workflow checks the standalone Recurrence exercise; it is not a remote build of the full Mathlib library. Local whole-library checks and source digests are recorded here. No new paid runners or CI workflows requested.
 ## Research material
 research/2026-12-01 contains reports, protocols, numerical checks, selected reproduced source programs, and archived attempts. The local corpus clone and bulk search indexes (including extracted corpus text) are deliberately not published; scan scripts depend on that separate corpus and cannot be run using this snapshot alone. Read foundational-reread/REPORT.md and whole-gap-audit/REPORT.md before interpreting the individual reports. No unqualified GEN, no new empirical tests; do not confuse an algebraic proof with natural-law selection. No changes to main, CORE, or canon.
@@ -40,3 +40,5 @@ CorrelationGeometry and StochasticScale (2026-12-02): 18+11 new named theorems, 
 MutualCalibration (2026-12-02): 15 additional named theorems, reciprocal mechanical response, calibration up to scale, energy and momentum of both participants. Full audit 673 named theorems, 47 modules. See research/2026-12-02/mutual-calibration/REPORT.md for the physical measurement correction.
 
 PhysicalContrast (2026-12-02): 24 additional named theorems, reciprocal contact contrast transfer and cancellation, continuous compression trajectory and relative comparison. Full audit 697 named theorems, 48 modules. See research/2026-12-02/physical-contrast/REPORT.md.
+
+ContrastIndividuation (2026-12-02): 26 additional named theorems; contrast profiles, absence versus identity, context provenance and unlabeled polarity. Full audit 723 named theorems, 49 modules. See research/2026-12-02/contrast-individuation/REPORT.md.

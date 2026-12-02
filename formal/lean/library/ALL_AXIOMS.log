@@ -705,3 +705,29 @@
 'GTRCM.PhysicalContrast.compression_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GTRCM.PhysicalContrast.relative_read_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GTRCM.PhysicalContrast.common_drift_unobservable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.ContrastIndividuation.role_eq_iff' depends on axioms: [propext, Quot.sound]
+'GTRCM.ContrastIndividuation.contrast_separates' depends on axioms: [propext, Quot.sound]
+'GTRCM.ContrastIndividuation.uniform_has_no_distinct_roles' depends on axioms: [Quot.sound]
+'GTRCM.ContrastIndividuation.no_contrast_iff_no_distinct_roles' depends on axioms: [propext, Quot.sound]
+'GTRCM.ContrastIndividuation.uniform_no_injective_label' depends on axioms: [Quot.sound]
+'GTRCM.ContrastIndividuation.profile_same_implies_no_direct' does not depend on any axioms
+'GTRCM.ContrastIndividuation.absence_trans_iff_cotrans' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.ContrastIndividuation.cotrans_absence_profile' does not depend on any axioms
+'GTRCM.ContrastIndividuation.missing_edge_counterexample' depends on axioms: [propext]
+'GTRCM.ContrastIndividuation.missing_edge_not_identity' depends on axioms: [propext]
+'GTRCM.ContrastIndividuation.joint_refines' does not depend on any axioms
+'GTRCM.ContrastIndividuation.joint_never_erases' does not depend on any axioms
+'GTRCM.ContrastIndividuation.untagged_union_erases' depends on axioms: [propext]
+'GTRCM.ContrastIndividuation.cut_complement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.ContrastIndividuation.cut_contrast_nontrivial' does not depend on any axioms
+'GTRCM.ContrastIndividuation.cut_cotrans' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.ContrastIndividuation.contrast_respects_profiles' does not depend on any axioms
+'GTRCM.ContrastIndividuation.roleContrast_mk' depends on axioms: [propext]
+'GTRCM.ContrastIndividuation.role_profiles_separate' depends on axioms: [propext, Quot.sound]
+'GTRCM.ContrastIndividuation.cotrans_role_distinct_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.ContrastIndividuation.all_true_cut_blind' depends on axioms: [propext]
+'GTRCM.ContrastIndividuation.all_false_cut_blind' depends on axioms: [propext]
+'GTRCM.ContrastIndividuation.cut_flip_role_equivalence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.ContrastIndividuation.reindex_profile' depends on axioms: [Quot.sound]
+'GTRCM.ContrastIndividuation.context_restriction' does not depend on any axioms
+'GTRCM.ContrastIndividuation.context_extension_preserves_distinction' does not depend on any axioms

@@ -1,6 +1,6 @@
-ece69ff805c0bed1f58b76d1650a4aab6780c2f464fa1604c10ad33ab75f2eed  ./ALL_AXIOMS.log
-fddd7debfbb3b58be8c4721d7036a61a3ef54b44d3dcbf9ec1a0468003e1e78e  ./AuditAll.lean
-7e648743ef722917878698350d57a55707dded5fd4f4e9d4ffc4ff075ca0699e  ./GTRCM.lean
+3fb19f51adacb0c71dbe22986d4b22047d26e3c4639fb950bd4f4e9d62da9ee0  ./ALL_AXIOMS.log
+ef74e77e03545de273ef95fdcceb374f2163acfa70d6f63bc5ee3eeb6e8ce47e  ./AuditAll.lean
+ca1a4f71750b909ca3b211c7329ddffd2353c415032cf2ea9001641f33a791b0  ./GTRCM.lean
 c796e012b804f112572d2b75fc1b3a045362c5f90fd0ccd1f4b622f2f1cd1fed  ./GTRCM/AccessRevision.lean
 9ddd3ae5b6dea9e80f2a69bc29e5f71a71ec17a2ac6f54c9b83a66dfde6aa2e0  ./GTRCM/AdaptiveContact.lean
 07288c9a57fb793d58114eac099312fa43a7c2b7cea62750f834b92a5461c271  ./GTRCM/AutonomousPhase.lean
@@ -12,6 +12,7 @@ a7f4fe9052452c52563137ad4cb3b11305a2b311450d4732fc0391df85fa2b74  ./GTRCM/Compre
 1e0542b2543c366b6989087af2f8402ab2664fa07294b62af06b5cbe043c953a  ./GTRCM/ContactDirection.lean
 201291865d1700e4a4a35b1a2414cd771b02e2db70bb3672d37b1a06e9e86516  ./GTRCM/ContactEnergy.lean
 e4ece0fb81144572734e538fb7cbc34699da641131121dc1b956e9ee425a4e04  ./GTRCM/ContactRenewal.lean
+e13779dc172e56d7f3c585b7d8e6b84674a6cad9e2a2e42d39a9aff6c450c3c9  ./GTRCM/ContrastIndividuation.lean
 0792d0867f282822eec6fa6ab8e6666e7bc56181d1e4aa49d1cb5b1622b371ea  ./GTRCM/CorrelationGeometry.lean
 5074e1f9491b65f78bb36ba23057361b611190d2b195923227f476e5931b8bb7  ./GTRCM/DissipationScale.lean
 1ca27b93c775e10c71ed5d81644e9264d7df2da1ba5f161ab659097d1fbef0b2  ./GTRCM/DynamicAccess.lean
@@ -49,8 +50,8 @@ d7cbaf7d48bfed7881ab8fd89af8f45fc6dc7b01fd0cfaa506c42b6d2e6628f8  ./GTRCM/Spectr
 ab3178948353ba418d20eb86e084d47a579ef52b53d63502237a00de7ead5b71  ./GTRCM/StochasticScale.lean
 a3b962002cd128f789d145b3135a06f0ed216dd892abcaf968f674bd4127618c  ./GTRCM/TransportGuard.lean
 37365b5f9a5a27abb51d96272701ff27edeef74961672839f461515720996c5b  ./GTRCM/UniverseOrigin.lean
-080207808775b0e444bddf6bae2428d31a1fd58c5988dd5bb4741a98d4a71221  ./LOCAL_BUILD.log
-351f1be9350227200e7800bdf4321ff7c9bec29e3f4cfd186c8ac78e9d5111f5  ./README.md
+c8559500a67ea6c427dc00a46379d727289707099e2fd5bc91e91e5d17d4d05b  ./LOCAL_BUILD.log
+96bafcbf38daf905ae181c35211df744ecf813fa1b9bea3e5ccb7e3d14fdcc78  ./README.md
 496a10657a9cff86da1481ce2b968463b37f943092c31abb39e5aaf1a45ae427  ./lake-manifest.json
 0166148cc5c31b95104e5fb53c3dddd933ca069dcbd38ec65b3b3c3f5038c240  ./lakefile.toml
 55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea  ./lean-toolchain
@@ -567,6 +568,18 @@ bd854b128acbca55e91353f8592bbd124acb8ba62c6c7275134641f17f1bb478  ./research/202
 ad1e8d02d27116b142f4df52eab67eb4f391c59da07d76f4525e20158d366c8f  ./research/2026-12-02/contact-energy/build.log
 3db7dda3eced9895fbb3ea3c024cb5a6d25bef3de08e08ab0e20bd5e19874034  ./research/2026-12-02/contact-energy/control.log
 72d78ee340942514aee113dbb71452eaa49d512e435f31578e0659ae1df138dd  ./research/2026-12-02/contact-energy/control.py
+2c1a0d4466cc39bda7a11e0f0dcc65248f959c4b330b2debc4315e70796362c5  ./research/2026-12-02/contrast-individuation/PROTOCOL.md
+361a15e0efa249dae878f0f0a92c38190c6eff3f9f7ce7434d987c9bdf0eb697  ./research/2026-12-02/contrast-individuation/REPORT.md
+e13779dc172e56d7f3c585b7d8e6b84674a6cad9e2a2e42d39a9aff6c450c3c9  ./research/2026-12-02/contrast-individuation/accepted-v1.lean
+437cd22647c508559e6bc078a31faf2dd1d2474fe75b1c5a2688733800632eb8  ./research/2026-12-02/contrast-individuation/attempt1.lean
+432a19350c9fd8e11316f0834d23790f7ce2365ef230348fea50ae9d505a5fe1  ./research/2026-12-02/contrast-individuation/attempt1.log
+6ed17aaebf64fa0c31e9ef148776f2a8e0cdce7b122f69c83fb4b9d5f6bd21a0  ./research/2026-12-02/contrast-individuation/attempt2.lean
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ./research/2026-12-02/contrast-individuation/attempt2.log
+376c5f509d74a78f1be76596609da0d4ed7ba849fa31dd19e48665767f19a44a  ./research/2026-12-02/contrast-individuation/attempt3.lean
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ./research/2026-12-02/contrast-individuation/attempt3.log
+c8559500a67ea6c427dc00a46379d727289707099e2fd5bc91e91e5d17d4d05b  ./research/2026-12-02/contrast-individuation/build.log
+4de668501451dac3cb4b04c9265d76ce2214ff1db9b4cd2648c6653efdcb988f  ./research/2026-12-02/contrast-individuation/control.log
+e6561f175a385fe2eb048f9e9a723ee0d3d1856a056541860ec9ef573f41e869  ./research/2026-12-02/contrast-individuation/control.py
 d6473004583c27d4df1f2ec87f53157c3555c7da7beb62a2d5d0a4021c92de7a  ./research/2026-12-02/correlation-geometry/PROTOCOL.md
 f59218dabc791601eedccec2b13063fa43284643775c6a526f29f4454d0fa7d7  ./research/2026-12-02/correlation-geometry/REPORT.md
 0792d0867f282822eec6fa6ab8e6666e7bc56181d1e4aa49d1cb5b1622b371ea  ./research/2026-12-02/correlation-geometry/accepted-v1.lean

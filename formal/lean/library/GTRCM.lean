@@ -47,3 +47,4 @@ import GTRCM.CorrelationGeometry
 import GTRCM.StochasticScale
 import GTRCM.MutualCalibration
 import GTRCM.PhysicalContrast
+import GTRCM.ContrastIndividuation

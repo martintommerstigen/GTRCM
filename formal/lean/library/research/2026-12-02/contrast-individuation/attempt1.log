@@ -1,0 +1,8 @@
+research/2026-12-02/contrast-individuation/attempt1.lean:21:19: error: application type mismatch
+  { mp := Quotient.exact, mpr := Quotient.sound }
+argument
+  Quotient.sound
+has type
+  ?m.293 ≈ ?m.294 → ⟦?m.293⟧ = ⟦?m.294⟧ : Prop
+but is expected to have type
+  Same D x y → role D x = role D y : Prop
