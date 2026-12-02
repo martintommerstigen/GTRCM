@@ -40,3 +40,4 @@ import GTRCM.InertialBudget
 
 import GTRCM.FiniteEnergy
 import GTRCM.ContactEnergy
+import GTRCM.AdaptiveContact

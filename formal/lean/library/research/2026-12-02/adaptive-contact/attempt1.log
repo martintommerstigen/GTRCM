@@ -1,0 +1,21 @@
+research/2026-12-02/adaptive-contact/attempt1.lean:42:29: error: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
+  ∑ x ∈ ?m.38426, -?m.38427 x
+I : Type u_1
+inst✝ : Fintype I
+w a d r u : I → ℝ
+X q v p k : ℝ
+⊢ v * ∑ i, w i ^ 2 * r i * coupling (a i) (d i) q + p * (-k * q + ∑ i, w i ^ 2 * r i * d i * X) + k * q * p +
+      (∑ x, -(w x ^ 2 * r x * coupling (a x) (d x) q) * v - ∑ x, w x ^ 2 * r x * d x * X * p) =
+    0
+research/2026-12-02/adaptive-contact/attempt1.lean:60:6: error: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
+  (∑ i ∈ ?s, ?f i) * ?a
+I : Type u_1
+inst✝ : Fintype I
+w a d z : I → ℝ
+q X h : ℝ
+⊢ ∑ x, -(w x ^ 2 * coupling (a x) (d x) q ^ 2) * h = (-∑ i, w i ^ 2 * coupling (a i) (d i) q ^ 2) * h
+'GTRCM.AdaptiveContact.residual_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.AdaptiveContact.mode_energy_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.AdaptiveContact.two_port_balance' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'GTRCM.AdaptiveContact.frozen_total_response' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'GTRCM.AdaptiveContact.dark_activation_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

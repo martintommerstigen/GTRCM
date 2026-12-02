@@ -1,0 +1,11 @@
+'GTRCM.AdaptiveContact.residual_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.AdaptiveContact.mode_energy_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.AdaptiveContact.two_port_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.AdaptiveContact.frozen_total_response' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.AdaptiveContact.dark_activation_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+research/2026-12-02/adaptive-contact/attempt4.lean:115:24: error: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+research/2026-12-02/adaptive-contact/attempt4.lean:115:40: error: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'GTRCM.AdaptiveContact.effective_drive_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.AdaptiveContact.effective_drive_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

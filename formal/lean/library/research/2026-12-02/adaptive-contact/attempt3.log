@@ -1,0 +1,31 @@
+'GTRCM.AdaptiveContact.residual_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.AdaptiveContact.mode_energy_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.AdaptiveContact.two_port_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.AdaptiveContact.frozen_total_response' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.AdaptiveContact.dark_activation_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+research/2026-12-02/adaptive-contact/attempt3.lean:117:32: error: unsolved goals
+w a d T : ℝ
+X q z u v p : ℝ → ℝ
+hw : w ≠ 0
+hX : ∀ (t : ℝ), HasDerivAt X (v t) t
+hq : ∀ (t : ℝ), HasDerivAt q (p t) t
+hz : ∀ (t : ℝ), HasDerivAt z (u t) t
+hu : ∀ (t : ℝ), HasDerivAt u (-w ^ 2 * residual a d (X t) (q t) (z t)) t
+hv : Continuous v
+hp : Continuous p
+hr0 : residual a d (X 0) (q 0) (z 0) = 0
+hu0 : u 0 = 0
+r : ℝ → ℝ := fun t => residual a d (X t) (q t) (z t)
+V : ℝ → ℝ := fun t => coupling a d (q t) * v t + d * X t * p t
+hxc : Continuous X
+hqc : Continuous q
+hVc : Continuous V
+he :
+  (u T ^ 2 + w ^ 2 * r T ^ 2) / 2 =
+    (w ^ 2) ^ 2 / w ^ 2 *
+        ((∫ (t : ℝ) in 0 ..T, V t * Real.cos (w * (T - t))) ^ 2 +
+          (∫ (t : ℝ) in 0 ..T, V t * Real.sin (w * (T - t))) ^ 2) /
+      2
+⊢ (w ^ 2) ^ 2 = w ^ 2 * w ^ 2
+'GTRCM.AdaptiveContact.effective_drive_energy' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'GTRCM.AdaptiveContact.effective_drive_bound' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

@@ -1,6 +1,6 @@
 # GTRCM Lean research library — 2026-12-01
 Status: conditional mathematical research (REP/DER/DEM/NEG); not empirical validation, a canonical change, or a derivation of all physics. The earlier standalone Recurrence exercise remains untouched.
-41 modules, 559 named theorem declarations (including the original 12 Recurrence theorems), Lean 4.19.0 and Mathlib v4.19.0, manifest pinned. Theorem count is not physical evidence.
+42 modules, 577 named theorem declarations (including the original 12 Recurrence theorems), Lean 4.19.0 and Mathlib v4.19.0, manifest pinned. Theorem count is not physical evidence.
 ## Reproduce
 From this directory with elan installed:
 ```sh
@@ -9,7 +9,7 @@ lake exe cache get
 lake build
 lake env lean -DwarningAsError=true AuditAll.lean
 ```
-AuditAll.lean lists the 559 named theorems. ALL_AXIOMS.log is the complete audit on Greg. Only propext, Classical.choice, Quot.sound or no axioms. All current source modules compile; failed intermediate versions under research are preserved evidence, not imported by the library.
+AuditAll.lean lists the 577 named theorems. ALL_AXIOMS.log is the complete audit on Greg. Only propext, Classical.choice, Quot.sound or no axioms. All current source modules compile; failed intermediate versions under research are preserved evidence, not imported by the library.
 The existing GitHub workflow checks the standalone Recurrence exercise; it is not a remote build of the full Mathlib library. Local whole-library checks and source digests are recorded here. No new paid runners or CI workflows requested.
 ## Research material
 research/2026-12-01 contains reports, protocols, numerical checks, selected reproduced source programs, and archived attempts. The local corpus clone and bulk search indexes (including extracted corpus text) are deliberately not published; scan scripts depend on that separate corpus and cannot be run using this snapshot alone. Read foundational-reread/REPORT.md and whole-gap-audit/REPORT.md before interpreting the individual reports. No unqualified GEN, no new empirical tests; do not confuse an algebraic proof with natural-law selection. No changes to main, CORE, or canon.
@@ -28,3 +28,5 @@ InertialBudget (2026-12-02): 14 additional theorems, sharp spectral response bou
 FiniteEnergy (2026-12-02): 13 additional theorems, exact finite-interval internal energy and velocity/acceleration budgets; autonomous same-S,W controls; see research/2026-12-02/finite-energy/REPORT.md.
 
 ContactEnergy (2026-12-02): 23 additional theorems; exact contact-relative energy partition and dynamically dark common-frequency sector. Current full audit: 559 named theorems in 41 modules. See research/2026-12-02/contact-energy/REPORT.md.
+
+AdaptiveContact (2026-12-02): 18 additional theorems; autonomous two-port energy balance, reconfigured coupling and exact history quadratures. Current full audit: 577 named theorems in 42 modules. See research/2026-12-02/adaptive-contact/REPORT.md.
