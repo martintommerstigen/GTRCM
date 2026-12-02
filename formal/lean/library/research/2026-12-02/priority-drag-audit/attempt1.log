@@ -1,0 +1,11 @@
+research/2026-12-02/priority-drag-audit/NoiseAlias.lean:55:15: error: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
+  0 * ?a
+⊢ Real.cos (Real.pi / 3) - (Real.cos (0 - 3 * (Real.pi / 3)) + Real.cos (3 * 0 - Real.pi / 3)) / 2 = 3 / 4
+'GTRCM.NoiseAlias.diagonal_defect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.NoiseAlias.equal_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.NoiseAlias.equilibrium_stationary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.NoiseAlias.covariance_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.NoiseAlias.covariance_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.NoiseAlias.covariance_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.NoiseAlias.half_period_witness' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'GTRCM.NoiseAlias.alias_break' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

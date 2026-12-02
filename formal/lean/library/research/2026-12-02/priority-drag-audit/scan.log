@@ -1,0 +1,25 @@
+SCANNED 3077 MISSING 164 RECORDS 2353
+mass 508 WITH MASS 508
+drag 86 WITH MASS 30
+memory 1361 WITH MASS 319
+gravity 530 WITH MASS 279
+response 956 WITH MASS 286
+cross 33 WITH MASS 9
+fluct 11 WITH MASS 4
+metric 10 WITH MASS 5
+calibration 1077 WITH MASS 289
+noise 436 WITH MASS 105
+nonstationary 41 WITH MASS 11
+finiteprobe 43 WITH MASS 15
+sumrule 9 WITH MASS 6
+contact 812 WITH MASS 177
+dc05d1ff8646f5e04ea304a08150b0ca49c82718 research/navigation/2026-11-13_QUESTION_FIRST_ROUTER_HISTORY.md [(63, "| Can dynamic observation or a hidden mediator resolve a relative blind direction? | [Kaja's earlier dynamic-observability analysis](https://github.com/martintommerstigen/GTRCM/blob/kaja/gtrcm-proof-roadmap-2026-10-19/research/2026-10-19-kaja-dynamic-observability.md) → [R62 same"), (64, '| Does physical recoil or a physical sensor remove the mediator ambiguity? | [R64 clamped mediator](https://github.com/martintommerstigen/GTRCM/blob/research/vanja-r64-mediated-contact-memory-2026-11-12/research/vanja/r64/2026-11-12_R64_C140_C146_DYNAMIC_MEDIATED_CONTACT.md) → [R')]
+29fdd2c544b56a936051c6597af850f492bfe6b8 research/vanja/r66/2026-11-12_R66_C154_C161_FINITE_SENSOR_BACKACTION.md [(10, '- [R64](https://github.com/martintommerstigen/GTRCM/pull/130): dynamisk mediator og eksakt kryssrespons-alias; [R65](https://github.com/martintommerstigen/GTRCM/pull/131): endelig aktuatorrekyl, kollokert spektralpositivitet, men eksplisitt **ikke-modellert sensor**.'), (84, '«Vi er fysikken vi utleder» krever en fysisk forklaring på **hvordan et transient signal blir et korrigerbart, fortsatt virksomt skille for en annen deltaker**, uten privilegert leser. Neste prøve bør bruke en dynamisk metastabil indikator (to brønner) med eksplisitt energiregnsk')]
+df7aabd14241b5e6e3df2814e5411ca3dfb1ff63 ronja/2026-10-27_gtrcm_fullstendig_fysisk_bevisregnskap_77_grener.md [(193, '| Felles IR-transport og statisk/dynamisk cross-response | Inger Lise, Ronja | DER/DEM | Fysisk uavhengige clock/force/probe-protokoller; robusthet under omkobling |'), (232, '**Hva er utledet?** Betingede konsekvenser av konkrete lokale, klassiske og kvanteoperative representasjoner: individuasjon/kvotient, bevaring, klokke-/responsrelasjoner, felles akustisk IR-mode, positiv statisk-dynamisk cross-response, spektral treghet, noen kvante-/gaugekonstru')]
+1fb3ac0b6c13bb3a372ede326e7b80f364ece7c5 research/vanja/r65/2026-11-12_R65_C147_C153_FINITE_RECOIL_PASSIVITY.md [(47, 'Den siste likheten er en høyfrekvent sumregel for den *samlede* rekylen, ikke en bestemmelse av mediatorens masse. Den samme kollokerte ringdown-proben kan derfor i prinsippet teste en hel klasse av positive, lineære, resiproke, tapsfrie kontaktmodeller. En robust målt negativ mo')]
+a85f1a3c30804683b36f190677274dd95167e84d research/gaia/2026-11-02_NEO_R53_HELHETLIG_FYSIKKFORSOEK.md [(244, 'Kilde: `vanja/soliton-operativ-masse-2026-10-25/research/vanja/2026-10-25_overganger_partikkelidentitet_masse.md`. Den samme sine–Gordon-kinken og topologiske ladningen har, under valgt positiv kinetisk metrikk `K_a`, hvilemasse `M=8+32a/3`. Dette er et moteksempel mot å utlede m')]
+a60d1f71649ddeffd61f91f31b9a0f422e3257d0 research/vanja/r84v/2026-11-13_R84V_C306_C314_EQUILIBRIUM_LAG_RESOURCE.md [(115, "This is **REP / DER-known / DER-specific / DEM / NEG**, not GEN. It neither selects a=1 over a=2 nor derives a fundamental clock, a thermal reservoir, 3+1 Lorentz geometry, gravity, Born probabilities or nature's constants. Selje's original continuum of physically different admis")]
+44420b32399101acd0d94653fc73293fd8960ee0 research/vanja/r98v/2026-11-13_R98V_C449_C458_CORRELATED_RETENTION.md [(66, "The same single-time observable physics can support different temporal continuation laws. A one-bit record may preserve a distinction at one encounter yet discard it when the participant's own history matters. Conversely, a shared persistence mechanism in this model does **not** ")]
+6999bca1231107f2ac7a71a11672ef79f544f6df experiments/ronja/2026-10-27_inger_lise_dynamic_spectral_sumrule.py [(76, "    print('PASS: 9 full-matrix holdouts with positive spectral sum-rule')")]
+e08847b7278d93d1ca0ac52cbad1fe3fe1b3c775 ronja/README.md [(267, '- Diskret sentralderivert kan ha høyfrekvent Nyquist-null (spuriøse moder)')]
+95ee66e03dce3230f51e0252dfbd8179ccd9f972 notes/2026-10-23_tuva_full_physical_derivation_audit.md [(9, 'DER 2: Assuming local bookkeeping qdot=-Dj and constitutive response j=K D^T q gives qdot=-DKD^T q. Diffusion, waves and geometric interpretations each require additional assumptions. Symmetric transport geometry does not determine directed circulation: a symmetric three-state ch')]

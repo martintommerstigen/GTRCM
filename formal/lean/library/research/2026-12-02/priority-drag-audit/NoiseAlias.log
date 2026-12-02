@@ -1,0 +1,8 @@
+'GTRCM.NoiseAlias.diagonal_defect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.NoiseAlias.equal_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.NoiseAlias.equilibrium_stationary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.NoiseAlias.covariance_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.NoiseAlias.covariance_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.NoiseAlias.covariance_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.NoiseAlias.half_period_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.NoiseAlias.alias_break' depends on axioms: [propext, Classical.choice, Quot.sound]
