@@ -1,0 +1,40 @@
+research/2026-12-02/gain-capacity/attempt1.lean:33:8: error: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
+  (∑ i ∈ ?s, ?f i) / ?a
+I : Type u_1
+inst✝ : Fintype I
+K : ℝ
+c b : I → ℝ
+x : ℝ
+y : I → ℝ
+hc : ∀ (i : I), c i ≠ 0
+he : ∑ i, c i / 2 * (y i - b i / c i * x) ^ 2 = ∑ i, (c i * y i ^ 2 / 2 - b i * x * y i + b i ^ 2 / c i * x ^ 2 / 2)
+⊢ ∑ i, b i ^ 2 / c i * x ^ 2 / 2 = (∑ i, b i ^ 2 / c i) * x ^ 2 / 2
+research/2026-12-02/gain-capacity/attempt1.lean:49:52: error: failed to prove positivity/nonnegativity/nonzeroness
+research/2026-12-02/gain-capacity/attempt1.lean:54:54: error: unsolved goals
+I : Type u_1
+inst✝ : Fintype I
+K : ℝ
+c b : I → ℝ
+hc : ∀ (i : I), 0 < c i
+h : ∀ (x : ℝ) (y : I → ℝ), 0 ≤ cost K c b x y
+i : I
+a✝ : i ∈ Finset.univ
+⊢ c i * b i ^ 2 * c i = b i ^ 2 * c i ^ 2
+research/2026-12-02/gain-capacity/attempt1.lean:73:31: error: typeclass instance problem is stuck, it is often due to metavariables
+  OfNat (Matroid ?m.9868) 0
+numerals are polymorphic in Lean, but the numeral `0` cannot be used in a context where the expected type is
+  Matroid ?m.9868
+due to the absence of the instance above
+research/2026-12-02/gain-capacity/attempt1.lean:98:2: error: unsolved goals
+case refine_1
+g : ℝ
+hg : g ≠ 0
+⊢ g ^ 2 = g * g
+research/2026-12-02/gain-capacity/attempt1.lean:112:13: error: function expected at
+  Real.abs_sin_le_abs
+term has type
+  |Real.sin ?m.17039| ≤ |?m.17039|
+research/2026-12-02/gain-capacity/attempt1.lean:111:60: error: unsolved goals
+z : ℝ
+⊢ (1 - Real.cos z) ^ 2 ≤ z ^ 2
+research/2026-12-02/gain-capacity/attempt1.lean:126:46: error: unexpected token ')'; expected term
