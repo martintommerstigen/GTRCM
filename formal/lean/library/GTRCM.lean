@@ -51,3 +51,4 @@ import GTRCM.ContrastIndividuation
 import GTRCM.NegativeBoundary
 import GTRCM.NegativeSelection
 import GTRCM.IndifferenceCalculus
+import GTRCM.ConsequenceExclusion

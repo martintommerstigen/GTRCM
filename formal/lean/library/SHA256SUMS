@@ -1,6 +1,6 @@
-884bc21d35f539cfc4960b45786a21b39bc05c2e037f3db8555d7653eb9abcc1  ./ALL_AXIOMS.log
-bb046a535263f8fd5ed21640bc1e1957ad3f082a4f830e7db54b1c97fef2210c  ./AuditAll.lean
-31c7535a456ea73bec2b7010a115d06dff31256d571fa446ae8a70d6643c3a7b  ./GTRCM.lean
+5ac4d258662c27c4cd29ca289c5247eb9da761e8b41e5671d2a0e74e911375f8  ./ALL_AXIOMS.log
+4adccbf6f51edcdcde296ee0c0a029640b25540de9c76c2edd04f93ede06b591  ./AuditAll.lean
+703e785c5bf3f6f7a98c5b9579e6a7403d47049823e36a35e12e8df1f15a8b43  ./GTRCM.lean
 c796e012b804f112572d2b75fc1b3a045362c5f90fd0ccd1f4b622f2f1cd1fed  ./GTRCM/AccessRevision.lean
 9ddd3ae5b6dea9e80f2a69bc29e5f71a71ec17a2ac6f54c9b83a66dfde6aa2e0  ./GTRCM/AdaptiveContact.lean
 07288c9a57fb793d58114eac099312fa43a7c2b7cea62750f834b92a5461c271  ./GTRCM/AutonomousPhase.lean
@@ -8,6 +8,7 @@ f52af54e85f11df2582d77ef34dad6eb25b331a70907b7f117e21bf0fe361737  ./GTRCM/Capaci
 38fdd1673ea3ed975e35578c145d3853fa2eceb792bda20e25ae0b1d1c74f1c5  ./GTRCM/CollectiveRate.lean
 6f74b6878ba806a2c4117b82aefe08be8f7f7f034322047a16dd88b5e56e4e81  ./GTRCM/CompressionCore.lean
 a7f4fe9052452c52563137ad4cb3b11305a2b311450d4732fc0391df85fa2b74  ./GTRCM/CompressionDynamics.lean
+b6533acd00fc127e8370f1f65c70706360fa134044a651e0fe5e89d39f0db03e  ./GTRCM/ConsequenceExclusion.lean
 68b4fe5e597baed85a46c66f178efeba5dc7ce9405813491b0c9a4da128f90d0  ./GTRCM/ConsequenceLearning.lean
 1e0542b2543c366b6989087af2f8402ab2664fa07294b62af06b5cbe043c953a  ./GTRCM/ContactDirection.lean
 201291865d1700e4a4a35b1a2414cd771b02e2db70bb3672d37b1a06e9e86516  ./GTRCM/ContactEnergy.lean
@@ -53,8 +54,8 @@ d7cbaf7d48bfed7881ab8fd89af8f45fc6dc7b01fd0cfaa506c42b6d2e6628f8  ./GTRCM/Spectr
 ab3178948353ba418d20eb86e084d47a579ef52b53d63502237a00de7ead5b71  ./GTRCM/StochasticScale.lean
 a3b962002cd128f789d145b3135a06f0ed216dd892abcaf968f674bd4127618c  ./GTRCM/TransportGuard.lean
 37365b5f9a5a27abb51d96272701ff27edeef74961672839f461515720996c5b  ./GTRCM/UniverseOrigin.lean
-72f042864f7794e6d3a69426d24bc28e442d9753e6cad8478f2757f295a5c848  ./LOCAL_BUILD.log
-40f8d0f19c04d4ce49fbbc092f2c13c41d8d4e3379f5115354082c852f3c43da  ./README.md
+f9c96202735989f1dd682bc2545eb9c8dcf1bc275ed53f8ae956fae6e59016bc  ./LOCAL_BUILD.log
+fc733a80ecc1f9522eee14ab124b8d0d1059016a2a3925f29d3ad4cab18634ec  ./README.md
 496a10657a9cff86da1481ce2b968463b37f943092c31abb39e5aaf1a45ae427  ./lake-manifest.json
 0166148cc5c31b95104e5fb53c3dddd933ca069dcbd38ec65b3b3c3f5038c240  ./lakefile.toml
 55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea  ./lean-toolchain
@@ -557,6 +558,14 @@ d6fc987aecbd6d6042272f4e03bd3989811903af59524a61267918b7b74c92a0  ./research/202
 e2fb8628c5c71ca6b14d166a660db718b5b36b58721f69e84139aa9180451cd6  ./research/2026-12-02/adaptive-contact/build.log
 1cf821469d537450b514133dc374fc032f3bb53e029f3d3a9d39ccee5a996888  ./research/2026-12-02/adaptive-contact/control.log
 f63a22aef8a61f1a9b766b43827b9e995eae349bf9fdd233ef323dc0b34f2013  ./research/2026-12-02/adaptive-contact/control.py
+f4f52450c6a9b831ad1ed89572a686181bc8fef8f8ae6591023631bc8bd9e95c  ./research/2026-12-02/consequence-exclusion/PROTOCOL.md
+33e435b7e8de8d148ea57ce60878d612eba0943625683755e681392110ba8031  ./research/2026-12-02/consequence-exclusion/REPORT.md
+b6533acd00fc127e8370f1f65c70706360fa134044a651e0fe5e89d39f0db03e  ./research/2026-12-02/consequence-exclusion/accepted-v1.lean
+1016c94ad1474cd3618957a6e407a7dbf8bbd545d8796ebf2633c74f0566d748  ./research/2026-12-02/consequence-exclusion/attempt1.lean
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ./research/2026-12-02/consequence-exclusion/attempt1.log
+f9c96202735989f1dd682bc2545eb9c8dcf1bc275ed53f8ae956fae6e59016bc  ./research/2026-12-02/consequence-exclusion/build.log
+dc09cdf18fc40d823af2285fc94dca3eeae70abe7ced1a4142dfbcfdb9253ea9  ./research/2026-12-02/consequence-exclusion/control.log
+39f40b4aaad726d0ca587ed9a9343510e56c850302eba8b87e6964e4fcdbaf09  ./research/2026-12-02/consequence-exclusion/control.py
 194a180a4a208f214530a8f7a99461056b2d740b4ab45cd6b1126f32a9c089df  ./research/2026-12-02/contact-energy/PROTOCOL.md
 1b5b698e54fda8c7a9746280f44d3dc30a1e0e42f04684a9257bb0041155fb91  ./research/2026-12-02/contact-energy/REPORT.md
 201291865d1700e4a4a35b1a2414cd771b02e2db70bb3672d37b1a06e9e86516  ./research/2026-12-02/contact-energy/accepted-v1.lean
