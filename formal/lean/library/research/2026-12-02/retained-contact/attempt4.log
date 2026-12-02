@@ -1,0 +1,54 @@
+'GTRCM.RetainedContact.robust_response_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.RetainedContact.remote_no_crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.RetainedContact.probe_jerk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.RetainedContact.core_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+research/2026-12-02/retained-contact/attempt4.lean:145:52: error: linarith failed to find a contradiction
+case h
+X q z v p u R : ℝ → ℝ
+H s t : ℝ
+hst : s ≤ t
+hc : Continuous q
+he : ∀ a ∈ Set.Icc s t, core (X a) (q a) (z a) (v a) (p a) (u a) + R a ≤ H
+hR : ∀ a ∈ Set.Icc s t, H - 1 / 4 < R a
+hs : 0 < q s
+a✝ : (fun a => -q a) s ≥ 0
+⊢ False failed
+research/2026-12-02/retained-contact/attempt4.lean:146:2: error: linarith failed to find a contradiction
+case h
+X q z v p u R : ℝ → ℝ
+H s t : ℝ
+hst : s ≤ t
+hc : Continuous q
+he : ∀ a ∈ Set.Icc s t, core (X a) (q a) (z a) (v a) (p a) (u a) + R a ≤ H
+hR : ∀ a ∈ Set.Icc s t, H - 1 / 4 < R a
+hs : 0 < q s
+h : (fun a => -q a) t < 0
+a✝ : 0 ≥ q t
+⊢ False failed
+research/2026-12-02/retained-contact/attempt4.lean:200:15: error: unexpected token '|*'; expected '|' or '|ₘ'
+research/2026-12-02/retained-contact/attempt4.lean:200:11: error: failed to synthesize
+  HMul ℕ ℝ (Sort ?u.63177)
+
+Additional diagnostic information may be available using the `set_option diagnostics true` command.
+research/2026-12-02/retained-contact/attempt4.lean:196:33: error: unsolved goals
+case h
+p d k H : ℝ
+hk : 0 ≤ k
+he : (p ^ 2 + k * d ^ 2) / 2 ≤ H
+a : ℝ := √k
+ha : 0 ≤ a
+ha2 : a ^ 2 = k
+⊢ 2 * |p|
+
+p d k H : ℝ
+hk : 0 ≤ k
+he : (p ^ 2 + k * d ^ 2) / 2 ≤ H
+a : ℝ := √k
+ha : 0 ≤ a
+ha2 : a ^ 2 = k
+h : 2 * |p|
+⊢ |p * (k * d)| ≤ √k * H
+'GTRCM.RetainedContact.remote_positive_no_return' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'GTRCM.RetainedContact.probe_jerk_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.RetainedContact.closed_region_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.RetainedContact.flux_budget' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

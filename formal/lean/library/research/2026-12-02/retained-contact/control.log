@@ -1,0 +1,16 @@
+EXACT 15625
+WRITE 0 0 first 1.425 return 5.95 protected_samples 0 longest_sample_span 0 max_bath 0.0 err 5.674734016025695e-10
+WRITE 8 0.1 first 1.5250000000000001 return 85.35000000000001 protected_samples 1663 longest_sample_span 8.65 max_bath 0.2806854170960933 err 3.8788394718380914e-10
+WRITE 8 0.4 first None return None protected_samples 0 longest_sample_span 0 max_bath 0.40583120550870777 err 3.0424274211071634e-10
+WRITE 8 1.0 first None return None protected_samples 0 longest_sample_span 0 max_bath 0.4032905243594931 err 4.4816839128714037e-10
+WRITE 32 0.1 first 1.5250000000000001 return None protected_samples 1866 longest_sample_span 5.35 max_bath 0.23850338912748498 err 2.0592422211862527e-10
+WRITE 32 0.4 first None return None protected_samples 0 longest_sample_span 0 max_bath 0.35489160486277155 err 8.865073675146107e-10
+REFINE 1.0176888221025138e-08
+REVERSE 1.1086281892502825e-08
+WRITE 32 1.0 first None return None protected_samples 0 longest_sample_span 0 max_bath 0.40328129029294285 err 3.901875489376039e-10
+WRITE 128 0.1 first 1.5250000000000001 return None protected_samples 1866 longest_sample_span 5.35 max_bath 0.23850338913543256 err 3.629682110428689e-10
+WRITE 128 0.4 first None return None protected_samples 0 longest_sample_span 0 max_bath 0.354891604908093 err 1.6307218353439623e-09
+WRITE 128 1.0 first None return None protected_samples 0 longest_sample_span 0 max_bath 0.4031309706866486 err 6.557276388541311e-10
+PROBE -1 E 5e-07 v/v0 [ 0.76274199  0.191097   -0.62958118] max_q_delta 2.1081216816654091e-07 energyerr 2.9968512717801817e-16
+PROBE 1 E 5e-07 v/v0 [ 0.00927047 -0.82399668  0.93788249] max_q_delta 1.0072215472778367e-07 energyerr 7.120045663962953e-16
+PASS

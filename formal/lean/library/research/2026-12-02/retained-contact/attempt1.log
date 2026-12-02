@@ -1,0 +1,67 @@
+research/2026-12-02/retained-contact/attempt1.lean:55:18: error: linarith failed to find a contradiction
+case left.a
+q : ℝ
+h : (q ^ 2 - 1) ^ 2 / 4 ≤ 1 / 16
+hh : (q ^ 2 - 1) ^ 2 ≤ (1 / 2) ^ 2
+ha : |q ^ 2 - 1| ≤ |1 / 2|
+hb : -|1 / 2| ≤ q ^ 2 - 1 ∧ q ^ 2 - 1 ≤ |1 / 2|
+a✝ : 1 / 2 > q ^ 2
+⊢ False failed
+research/2026-12-02/retained-contact/attempt1.lean:55:18: error: linarith failed to find a contradiction
+case right.a
+q : ℝ
+h : (q ^ 2 - 1) ^ 2 / 4 ≤ 1 / 16
+hh : (q ^ 2 - 1) ^ 2 ≤ (1 / 2) ^ 2
+ha : |q ^ 2 - 1| ≤ |1 / 2|
+hb : -|1 / 2| ≤ q ^ 2 - 1 ∧ q ^ 2 - 1 ≤ |1 / 2|
+a✝ : q ^ 2 > 3 / 2
+⊢ False failed
+research/2026-12-02/retained-contact/attempt1.lean:64:4: error: linarith failed to find a contradiction
+case intro.left.a
+q : ℝ
+h : gate q ≤ 1 / 16
+hn : q < 0
+hl : 1 / 2 ≤ q ^ 2
+hu : q ^ 2 ≤ 3 / 2
+h1 : q ^ 2 ≤ (3 / 2) ^ 2
+ha : -q ≤ |3 / 2|
+a✝ : -3 / 2 > q
+⊢ False failed
+research/2026-12-02/retained-contact/attempt1.lean:66:49: error: linarith failed to find a contradiction
+case a
+q : ℝ
+h : gate q ≤ 1 / 16
+hn : q < 0
+hl : 1 / 2 ≤ q ^ 2
+hu : q ^ 2 ≤ 3 / 2
+h1 : q ^ 2 ≤ (3 / 2) ^ 2
+ha : -q ≤ |3 / 2|
+a✝ : 0 > q + 1 / 2
+⊢ False failed
+research/2026-12-02/retained-contact/attempt1.lean:67:52: error: linarith failed to find a contradiction
+case a
+q : ℝ
+h : gate q ≤ 1 / 16
+hn : q < 0
+hl : 1 / 2 ≤ q ^ 2
+hu : q ^ 2 ≤ 3 / 2
+h1 : q ^ 2 ≤ (3 / 2) ^ 2
+ha : -q ≤ |3 / 2|
+hp : 0 ≤ (q + 1 / 2) * -q
+a✝ : 0 > 1 / 2 + q
+⊢ False failed
+research/2026-12-02/retained-contact/attempt1.lean:65:2: error: unsolved goals
+case intro.right.refine_2
+q : ℝ
+h : gate q ≤ 1 / 16
+hn : q < 0
+hl : 1 / 2 ≤ q ^ 2
+hu : q ^ 2 ≤ 3 / 2
+h1 : q ^ 2 ≤ (3 / 2) ^ 2
+ha : -q ≤ |3 / 2|
+hc : ¬q ≤ -1 / 2
+⊢ False
+'GTRCM.RetainedContact.robust_response_gap' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'GTRCM.RetainedContact.remote_no_crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.RetainedContact.probe_jerk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.RetainedContact.core_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
