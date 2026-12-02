@@ -1030,3 +1030,17 @@ import GTRCM
 #print axioms GTRCM.OperativeMathematics.gate_sem_left
 #print axioms GTRCM.OperativeMathematics.gate_real_left_impossible
 #print axioms GTRCM.OperativeMathematics.same_label_different_access
+#print axioms GTRCM.OperativeEquivalence.match_reverse
+#print axioms GTRCM.OperativeEquivalence.match_compose
+#print axioms GTRCM.OperativeEquivalence.match_expr_forward
+#print axioms GTRCM.OperativeEquivalence.match_expr_backward
+#print axioms GTRCM.OperativeEquivalence.match_observed
+#print axioms GTRCM.OperativeEquivalence.exact_match
+#print axioms GTRCM.OperativeEquivalence.exact_expr
+#print axioms GTRCM.OperativeEquivalence.atom_output
+#print axioms GTRCM.OperativeEquivalence.pair_expr_iff
+#print axioms GTRCM.OperativeEquivalence.all_expressions_iff_exact
+#print axioms GTRCM.OperativeEquivalence.cross_regime
+#print axioms GTRCM.OperativeEquivalence.available_exact_iff
+#print axioms GTRCM.OperativeEquivalence.local_obstruction
+#print axioms GTRCM.OperativeEquivalence.gate_not_exact

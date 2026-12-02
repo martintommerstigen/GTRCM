@@ -1041,3 +1041,17 @@
 'GTRCM.OperativeMathematics.gate_sem_left' does not depend on any axioms
 'GTRCM.OperativeMathematics.gate_real_left_impossible' does not depend on any axioms
 'GTRCM.OperativeMathematics.same_label_different_access' does not depend on any axioms
+'GTRCM.OperativeEquivalence.match_reverse' does not depend on any axioms
+'GTRCM.OperativeEquivalence.match_compose' does not depend on any axioms
+'GTRCM.OperativeEquivalence.match_expr_forward' does not depend on any axioms
+'GTRCM.OperativeEquivalence.match_expr_backward' does not depend on any axioms
+'GTRCM.OperativeEquivalence.match_observed' does not depend on any axioms
+'GTRCM.OperativeEquivalence.exact_match' does not depend on any axioms
+'GTRCM.OperativeEquivalence.exact_expr' does not depend on any axioms
+'GTRCM.OperativeEquivalence.atom_output' does not depend on any axioms
+'GTRCM.OperativeEquivalence.pair_expr_iff' does not depend on any axioms
+'GTRCM.OperativeEquivalence.all_expressions_iff_exact' does not depend on any axioms
+'GTRCM.OperativeEquivalence.cross_regime' depends on axioms: [propext, Quot.sound]
+'GTRCM.OperativeEquivalence.available_exact_iff' does not depend on any axioms
+'GTRCM.OperativeEquivalence.local_obstruction' does not depend on any axioms
+'GTRCM.OperativeEquivalence.gate_not_exact' does not depend on any axioms

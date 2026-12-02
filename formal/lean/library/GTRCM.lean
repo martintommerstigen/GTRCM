@@ -68,3 +68,5 @@ import GTRCM.JointChange
 import GTRCM.ConstraintCochange
 
 import GTRCM.OperativeMathematics
+
+import GTRCM.OperativeEquivalence

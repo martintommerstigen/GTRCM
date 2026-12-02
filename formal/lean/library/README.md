@@ -1,6 +1,6 @@
 # GTRCM Lean research library — 2026-12-01
 Status: conditional mathematical research (REP/DER/DEM/NEG); not empirical validation, a canonical change, or a derivation of all physics. The earlier standalone Recurrence exercise remains untouched.
-67 modules, 1031 named theorem declarations (including the original 12 Recurrence theorems), Lean 4.19.0 and Mathlib v4.19.0, manifest pinned. Theorem count is not physical evidence.
+68 modules, 1045 named theorem declarations (including the original 12 Recurrence theorems), Lean 4.19.0 and Mathlib v4.19.0, manifest pinned. Theorem count is not physical evidence.
 ## Reproduce
 From this directory with elan installed:
 ```sh
@@ -9,7 +9,7 @@ lake exe cache get
 lake build
 lake env lean -DwarningAsError=true AuditAll.lean
 ```
-AuditAll.lean lists the 1031 named theorems. ALL_AXIOMS.log is the complete audit on Greg. Only propext, Classical.choice, Quot.sound or no axioms. All current source modules compile; failed intermediate versions under research are preserved evidence, not imported by the library.
+AuditAll.lean lists the 1045 named theorems. ALL_AXIOMS.log is the complete audit on Greg. Only propext, Classical.choice, Quot.sound or no axioms. All current source modules compile; failed intermediate versions under research are preserved evidence, not imported by the library.
 The existing GitHub workflow checks the standalone Recurrence exercise; it is not a remote build of the full Mathlib library. Local whole-library checks and source digests are recorded here. No new paid runners or CI workflows requested.
 ## Research material
 research/2026-12-01 contains reports, protocols, numerical checks, selected reproduced source programs, and archived attempts. The local corpus clone and bulk search indexes (including extracted corpus text) are deliberately not published; scan scripts depend on that separate corpus and cannot be run using this snapshot alone. Read foundational-reread/REPORT.md and whole-gap-audit/REPORT.md before interpreting the individual reports. No unqualified GEN, no new empirical tests; do not confuse an algebraic proof with natural-law selection. No changes to main, CORE, or canon.
@@ -76,3 +76,5 @@ JointChange (2026-12-02): 17 additional named theorems (15 axiom-free); constrai
 ConstraintCochange (2026-12-02): 19 additional named theorems (17 without axiom dependencies); exact two-comparison criterion for distinguishing profile updates, all-depth separate trace alias with opposed joint two-step histories. 1009 named theorems, 66 modules; 990 prior full fresh audit plus 19 incremental, whole library built. See research/2026-12-02/constraint-cochange/REPORT.md.
 
 OperativeMathematics (2026-12-02): 22 additional named theorems (21 without axiom dependencies); semantic identity versus operative composition, expression realization, closure and exact transport. 1031 named theorems, 67 modules; 1009 prior audit entries plus 22 incremental, whole library built. See research/2026-12-02/operative-mathematics/REPORT.md.
+
+OperativeEquivalence (2026-12-02): 14 additional named theorems (13 without axiom dependencies); exact projected binary operation iff all finite expression supports agree, cross-regime relational matching and substitution obstruction. 1045 named theorems, 68 modules; 1031 prior audit entries plus 14 incremental, whole library built. See research/2026-12-02/operative-equivalence/REPORT.md.
