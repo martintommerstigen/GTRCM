@@ -1,6 +1,6 @@
 # GTRCM Lean research library — 2026-12-01
 Status: conditional mathematical research (REP/DER/DEM/NEG); not empirical validation, a canonical change, or a derivation of all physics. The earlier standalone Recurrence exercise remains untouched.
-58 modules, 882 named theorem declarations (including the original 12 Recurrence theorems), Lean 4.19.0 and Mathlib v4.19.0, manifest pinned. Theorem count is not physical evidence.
+59 modules, 897 named theorem declarations (including the original 12 Recurrence theorems), Lean 4.19.0 and Mathlib v4.19.0, manifest pinned. Theorem count is not physical evidence.
 ## Reproduce
 From this directory with elan installed:
 ```sh
@@ -9,7 +9,7 @@ lake exe cache get
 lake build
 lake env lean -DwarningAsError=true AuditAll.lean
 ```
-AuditAll.lean lists the 882 named theorems. ALL_AXIOMS.log is the complete audit on Greg. Only propext, Classical.choice, Quot.sound or no axioms. All current source modules compile; failed intermediate versions under research are preserved evidence, not imported by the library.
+AuditAll.lean lists the 897 named theorems. ALL_AXIOMS.log is the complete audit on Greg. Only propext, Classical.choice, Quot.sound or no axioms. All current source modules compile; failed intermediate versions under research are preserved evidence, not imported by the library.
 The existing GitHub workflow checks the standalone Recurrence exercise; it is not a remote build of the full Mathlib library. Local whole-library checks and source digests are recorded here. No new paid runners or CI workflows requested.
 ## Research material
 research/2026-12-01 contains reports, protocols, numerical checks, selected reproduced source programs, and archived attempts. The local corpus clone and bulk search indexes (including extracted corpus text) are deliberately not published; scan scripts depend on that separate corpus and cannot be run using this snapshot alone. Read foundational-reread/REPORT.md and whole-gap-audit/REPORT.md before interpreting the individual reports. No unqualified GEN, no new empirical tests; do not confuse an algebraic proof with natural-law selection. No changes to main, CORE, or canon.
@@ -58,3 +58,5 @@ ContactScope (2026-12-02): 19 additional named theorems, 18 without axiom depend
 JointExclusion (2026-12-02): 22 additional named theorems, 18 without axiom dependencies; greatest local support for heterogeneous constraints, joint exclusion, infinite branching obstruction to finite pruning. Full audit 852 named theorems, 56 modules. See research/2026-12-02/joint-exclusion/REPORT.md.
 
 OriginOrder and RealizedHistory (2026-12-02): 30 additional named theorems; prerequisite vs coentry, conditional thin-wall threshold, actual-event-conditioned histories and preserved constraints. 882 named theorems across 58 modules; full 870-report audit plus 12-report incremental audit, whole library rebuilt. See the two research reports.
+
+CosmicExclusion (2026-12-02): 15 additional named theorems; positive mixture log-convexity, interval exclusion, extra density and stiff ratio bounds, source-free contrast and two-cut ambiguity. 897 named theorems, 59 modules. Combined full and incremental audit verified, whole library rebuilt. See research/2026-12-02/cosmic-exclusion/REPORT.md.

@@ -1,0 +1,71 @@
+research/2026-12-02/cosmic-exclusion/attempt1.lean:19:6: error: unknown identifier 'LawSelection.weighted_variance_identity'
+research/2026-12-02/cosmic-exclusion/attempt1.lean:18:64: error: unsolved goals
+I : Type u_1
+inst✝ : Fintype I
+p r : I → ℝ
+k : ℕ
+m : ℝ
+⊢ ∑ i, p i * r i ^ k * (r i - m) ^ 2 = moment p r (k + 2) - 2 * m * moment p r (k + 1) + m ^ 2 * moment p r k
+research/2026-12-02/cosmic-exclusion/attempt1.lean:35:7: error: function expected at
+  oment
+term has type
+  ?m.3871
+research/2026-12-02/cosmic-exclusion/attempt1.lean:41:4: error: failed to synthesize
+  HPow ℝ ℕ (Matroid ?m.9426)
+
+Additional diagnostic information may be available using the `set_option diagnostics true` command.
+research/2026-12-02/cosmic-exclusion/attempt1.lean:40:12: error: function expected at
+  oment
+term has type
+  ?m.9272
+research/2026-12-02/cosmic-exclusion/attempt1.lean:41:26: error: function expected at
+  oment
+term has type
+  ?m.9272
+research/2026-12-02/cosmic-exclusion/attempt1.lean:41:58: error: unsolved goals
+x✝ : Sort u_2
+oment : x✝
+I : Type u_1
+inst✝ : Fintype I
+p r : I → ℝ
+hp : ∀ (i : I), 0 ≤ p i
+hr : ∀ (i : I), 0 ≤ r i
+k : ℕ
+h : 0 <m sorry
+m : ℝ := moment p r (k + 1) / moment p r k
+hg : ∑ i, p i * r i ^ k * (r i - m) ^ 2 = moment p r (k + 2) - 2 * m * moment p r (k + 1) + m ^ 2 * moment p r k
+hn : 0 ≤ moment p r (k + 2) - 2 * m * moment p r (k + 1) + m ^ 2 * moment p r k
+hm : m * moment p r k = moment p r (k + 1)
+⊢ moment p r (k + 1) ^ 2 ≤m sorry * moment p r (k + 2)
+research/2026-12-02/cosmic-exclusion/attempt1.lean:61:12: error: unknown identifier 'logconvex'
+research/2026-12-02/cosmic-exclusion/attempt1.lean:59:68: error: unsolved goals
+case intro.intro
+I : Type u_1
+inst✝ : Fintype I
+p r : I → ℝ
+hp : ∀ (i : I), 0 ≤ p i
+hr : ∀ (i : I), 0 ≤ r i
+k : ℕ
+A B C : ℝ
+hA : 0 < A
+hbad : A * C < B ^ 2
+ha : moment p r k = A
+hb : moment p r (k + 1) = B
+hc : moment p r (k + 2) = C
+⊢ False
+research/2026-12-02/cosmic-exclusion/attempt1.lean:68:32: error: function expected at
+  oment
+term has type
+  ?m.19602
+research/2026-12-02/cosmic-exclusion/attempt1.lean:70:13: error: function expected at
+  oment
+term has type
+  ?m.19602
+research/2026-12-02/cosmic-exclusion/attempt1.lean:70:10: error: application type mismatch
+  Matroid.IsMinor L
+argument
+  L
+has type
+  ℝ : Type
+but is expected to have type
+  Matroid ?m.19869 : Type ?u.19868

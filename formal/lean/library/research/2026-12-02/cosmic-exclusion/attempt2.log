@@ -1,0 +1,59 @@
+research/2026-12-02/cosmic-exclusion/attempt2.lean:31:7: error: function expected at
+  oment
+term has type
+  ?m.3871
+research/2026-12-02/cosmic-exclusion/attempt2.lean:37:4: error: failed to synthesize
+  HPow ℝ ℕ (Matroid ?m.10869)
+
+Additional diagnostic information may be available using the `set_option diagnostics true` command.
+research/2026-12-02/cosmic-exclusion/attempt2.lean:37:26: error: function expected at
+  oment
+term has type
+  ?m.10705
+research/2026-12-02/cosmic-exclusion/attempt2.lean:47:2: error: linarith failed to find a contradiction
+x✝ : Sort u_2
+oment : x✝
+I : Type u_1
+inst✝ : Fintype I
+p r : I → ℝ
+hp : ∀ (i : I), 0 ≤ p i
+hr : ∀ (i : I), 0 ≤ r i
+k : ℕ
+h : 0 < moment p r k
+m : ℝ := moment p r (k + 1) / moment p r k
+hg : ∑ i, p i * r i ^ k * (r i - m) ^ 2 = moment p r (k + 2) - 2 * m * moment p r (k + 1) + m ^ 2 * moment p r k
+hn : 0 ≤ moment p r (k + 2) - 2 * m * moment p r (k + 1) + m ^ 2 * moment p r k
+hm : m * moment p r k = moment p r (k + 1)
+hh : 0 ≤ moment p r k * (moment p r (k + 2) - 2 * m * moment p r (k + 1) + m ^ 2 * moment p r k)
+⊢ False failed
+research/2026-12-02/cosmic-exclusion/attempt2.lean:57:12: error: unknown identifier 'logconvex'
+research/2026-12-02/cosmic-exclusion/attempt2.lean:55:68: error: unsolved goals
+case intro.intro
+I : Type u_1
+inst✝ : Fintype I
+p r : I → ℝ
+hp : ∀ (i : I), 0 ≤ p i
+hr : ∀ (i : I), 0 ≤ r i
+k : ℕ
+A B C : ℝ
+hA : 0 < A
+hbad : A * C < B ^ 2
+ha : moment p r k = A
+hb : moment p r (k + 1) = B
+hc : moment p r (k + 2) = C
+⊢ False
+research/2026-12-02/cosmic-exclusion/attempt2.lean:68:14: error: unknown identifier 'logconvex'
+research/2026-12-02/cosmic-exclusion/attempt2.lean:67:15: error: unsolved goals
+I : Type u_1
+inst✝ : Fintype I
+p r : I → ℝ
+hp : ∀ (i : I), 0 ≤ p i
+hr : ∀ (i : I), 0 ≤ r i
+k : ℕ
+U V L : ℝ
+h : 0 < moment p r k
+ha : moment p r k ≤ U
+hc : moment p r (k + 2) ≤ V
+hb : L ≤ moment p r (k + 1)
+hl : 0 ≤ L
+⊢ L ^ 2 ≤ U * V
