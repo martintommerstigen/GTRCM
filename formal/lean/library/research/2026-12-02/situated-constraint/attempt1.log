@@ -1,0 +1,92 @@
+research/2026-12-02/situated-constraint/attempt1.lean:117:53: error: failed to synthesize
+  Decidable (parity false false true)
+
+Additional diagnostic information may be available using the `set_option diagnostics true` command.
+research/2026-12-02/situated-constraint/attempt1.lean:117:53: error: failed to synthesize
+  Decidable (parity false true true)
+
+Additional diagnostic information may be available using the `set_option diagnostics true` command.
+research/2026-12-02/situated-constraint/attempt1.lean:117:53: error: failed to synthesize
+  Decidable (parity false true false)
+
+Additional diagnostic information may be available using the `set_option diagnostics true` command.
+research/2026-12-02/situated-constraint/attempt1.lean:117:53: error: failed to synthesize
+  Decidable (parity false true true)
+
+Additional diagnostic information may be available using the `set_option diagnostics true` command.
+research/2026-12-02/situated-constraint/attempt1.lean:117:53: error: failed to synthesize
+  Decidable (parity true false true)
+
+Additional diagnostic information may be available using the `set_option diagnostics true` command.
+research/2026-12-02/situated-constraint/attempt1.lean:117:53: error: failed to synthesize
+  Decidable (parity true true true)
+
+Additional diagnostic information may be available using the `set_option diagnostics true` command.
+research/2026-12-02/situated-constraint/attempt1.lean:117:53: error: failed to synthesize
+  Decidable (parity true true false)
+
+Additional diagnostic information may be available using the `set_option diagnostics true` command.
+research/2026-12-02/situated-constraint/attempt1.lean:117:53: error: failed to synthesize
+  Decidable (parity true true true)
+
+Additional diagnostic information may be available using the `set_option diagnostics true` command.
+research/2026-12-02/situated-constraint/attempt1.lean:123:36: error: failed to synthesize
+  Decidable (parity false false false)
+
+Additional diagnostic information may be available using the `set_option diagnostics true` command.
+research/2026-12-02/situated-constraint/attempt1.lean:123:46: error: failed to synthesize
+  Decidable (parity false true true)
+
+Additional diagnostic information may be available using the `set_option diagnostics true` command.
+research/2026-12-02/situated-constraint/attempt1.lean:123:56: error: failed to synthesize
+  Decidable ¬parity false false true
+
+Additional diagnostic information may be available using the `set_option diagnostics true` command.
+research/2026-12-02/situated-constraint/attempt1.lean:124:36: error: failed to synthesize
+  Decidable (parity true false true)
+
+Additional diagnostic information may be available using the `set_option diagnostics true` command.
+research/2026-12-02/situated-constraint/attempt1.lean:124:46: error: failed to synthesize
+  Decidable (parity true true false)
+
+Additional diagnostic information may be available using the `set_option diagnostics true` command.
+research/2026-12-02/situated-constraint/attempt1.lean:124:56: error: failed to synthesize
+  Decidable ¬parity true false false
+
+Additional diagnostic information may be available using the `set_option diagnostics true` command.
+research/2026-12-02/situated-constraint/attempt1.lean:128:26: error: failed to synthesize
+  Decidable ¬(parity false false false ∧ parity true false false)
+
+Additional diagnostic information may be available using the `set_option diagnostics true` command.
+research/2026-12-02/situated-constraint/attempt1.lean:128:26: error: failed to synthesize
+  Decidable ¬(parity false false true ∧ parity true false true)
+
+Additional diagnostic information may be available using the `set_option diagnostics true` command.
+research/2026-12-02/situated-constraint/attempt1.lean:128:26: error: failed to synthesize
+  Decidable ¬(parity false true false ∧ parity true true false)
+
+Additional diagnostic information may be available using the `set_option diagnostics true` command.
+research/2026-12-02/situated-constraint/attempt1.lean:128:26: error: failed to synthesize
+  Decidable ¬(parity false true true ∧ parity true true true)
+
+Additional diagnostic information may be available using the `set_option diagnostics true` command.
+research/2026-12-02/situated-constraint/attempt1.lean:133:36: error: failed to synthesize
+  Decidable (parity false false false)
+
+Additional diagnostic information may be available using the `set_option diagnostics true` command.
+research/2026-12-02/situated-constraint/attempt1.lean:133:46: error: failed to synthesize
+  Decidable (parity false true true)
+
+Additional diagnostic information may be available using the `set_option diagnostics true` command.
+research/2026-12-02/situated-constraint/attempt1.lean:134:36: error: failed to synthesize
+  Decidable (parity true false true)
+
+Additional diagnostic information may be available using the `set_option diagnostics true` command.
+research/2026-12-02/situated-constraint/attempt1.lean:134:46: error: failed to synthesize
+  Decidable (parity true true false)
+
+Additional diagnostic information may be available using the `set_option diagnostics true` command.
+research/2026-12-02/situated-constraint/attempt1.lean:144:65: error: failed to synthesize
+  Decidable ¬parity true false false
+
+Additional diagnostic information may be available using the `set_option diagnostics true` command.

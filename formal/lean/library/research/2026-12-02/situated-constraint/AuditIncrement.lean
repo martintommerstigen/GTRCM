@@ -1,0 +1,19 @@
+import GTRCM
+#print axioms GTRCM.SituatedConstraint.obstruction_excludes_rectangle
+#print axioms GTRCM.SituatedConstraint.not_rectangle_iff
+#print axioms GTRCM.SituatedConstraint.rectangle_iff_factor
+#print axioms GTRCM.SituatedConstraint.rectangle_iff_rows
+#print axioms GTRCM.SituatedConstraint.rectangle_iff_columns
+#print axioms GTRCM.SituatedConstraint.reciprocal_obstruction
+#print axioms GTRCM.SituatedConstraint.obstruction_two_directions
+#print axioms GTRCM.SituatedConstraint.obstruction_transport
+#print axioms GTRCM.SituatedConstraint.situated_subset
+#print axioms GTRCM.SituatedConstraint.history_joint_exclusion
+#print axioms GTRCM.SituatedConstraint.actual_history_sound
+#print axioms GTRCM.SituatedConstraint.parity_margins
+#print axioms GTRCM.SituatedConstraint.parity_union
+#print axioms GTRCM.SituatedConstraint.parity_not_rectangle
+#print axioms GTRCM.SituatedConstraint.parity_no_common_pair
+#print axioms GTRCM.SituatedConstraint.parity_history_not_unique
+#print axioms GTRCM.SituatedConstraint.parity_pairwise_full
+#print axioms GTRCM.SituatedConstraint.parity_triple_excluded
