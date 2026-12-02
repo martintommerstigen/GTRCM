@@ -1,0 +1,22 @@
+research/2026-12-02/joint-exclusion/attempt1.lean:33:37: error: unused variable `i`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+research/2026-12-02/joint-exclusion/attempt1.lean:33:39: error: unused variable `x`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+research/2026-12-02/joint-exclusion/attempt1.lean:152:35: error: expected type must not contain free variables
+  differ j k false !false
+Use the '+revert' option to automatically cleanup and revert free variables.
+research/2026-12-02/joint-exclusion/attempt1.lean:152:35: error: expected type must not contain free variables
+  differ j k true !true
+Use the '+revert' option to automatically cleanup and revert free variables.
+research/2026-12-02/joint-exclusion/attempt1.lean:157:26: error: failed to synthesize
+  Decidable (edges 0 1)
+
+Additional diagnostic information may be available using the `set_option diagnostics true` command.
+research/2026-12-02/joint-exclusion/attempt1.lean:158:26: error: failed to synthesize
+  Decidable (edges 1 2)
+
+Additional diagnostic information may be available using the `set_option diagnostics true` command.
+research/2026-12-02/joint-exclusion/attempt1.lean:159:26: error: failed to synthesize
+  Decidable (edges 2 0)
+
+Additional diagnostic information may be available using the `set_option diagnostics true` command.

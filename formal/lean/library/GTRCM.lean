@@ -54,3 +54,4 @@ import GTRCM.IndifferenceCalculus
 import GTRCM.ConsequenceExclusion
 import GTRCM.ShearExclusion
 import GTRCM.ContactScope
+import GTRCM.JointExclusion

@@ -1,0 +1,182 @@
+import GTRCM.ContactScope
+namespace GTRCM
+namespace JointExclusion
+
+-- A selected family of comparison regimes, not a universal carrier.
+-- Edge and R are represented compatibility requirements, not all reality.
+variable {I : Type*} {X : I → Type*}
+
+def Supported (E : I → I → Prop) (R : ∀ i j, X i → X j → Prop)
+    (A : ∀ i, X i → Prop) : Prop :=
+  ∀ i x, A i x → ∀ j, E i j → ∃ y, A j y ∧ R i j x y
+
+def Within (A B : ∀ i, X i → Prop) : Prop :=
+  ∀ i x, A i x → B i x
+
+def Survives (E : I → I → Prop) (R : ∀ i j, X i → X j → Prop)
+    (B : ∀ i, X i → Prop) (i : I) (x : X i) : Prop :=
+  ∃ A : ∀ j, X j → Prop, Within A B ∧ Supported E R A ∧ A i x
+
+theorem survivors_within (E : I → I → Prop) (R : ∀ i j, X i → X j → Prop)
+    (B : ∀ i, X i → Prop) : Within (Survives E R B) B := by
+  rintro i x ⟨A,hb,_,hx⟩
+  exact hb i x hx
+
+theorem survivors_supported (E : I → I → Prop) (R : ∀ i j, X i → X j → Prop)
+    (B : ∀ i, X i → Prop) : Supported E R (Survives E R B) := by
+  rintro i x ⟨A,hb,hs,hx⟩ j he
+  obtain ⟨y,hy,hr⟩ := hs i x hx j he
+  exact ⟨y,⟨A,hb,hs,hy⟩,hr⟩
+
+theorem greatest_supported (E : I → I → Prop) (R : ∀ i j, X i → X j → Prop)
+    (A B : ∀ i, X i → Prop) (hb : Within A B) (hs : Supported E R A) :
+    Within A (Survives E R B) := fun _ _ hx => ⟨A,hb,hs,hx⟩
+
+theorem survivor_unfold (E : I → I → Prop) (R : ∀ i j, X i → X j → Prop)
+    (B : ∀ i, X i → Prop) (i : I) (x : X i) :
+    Survives E R B i x ↔ B i x ∧
+      ∀ j,E i j → ∃ y,Survives E R B j y ∧ R i j x y := by
+  constructor
+  · intro h
+    exact ⟨survivors_within E R B i x h,survivors_supported E R B i x h⟩
+  · intro h
+    let A : ∀ j,X j → Prop := fun j y =>
+      Survives E R B j y ∨ ∃ e : i=j, (e ▸ x) = y
+    have hb : Within A B := by
+      intro j y hy
+      rcases hy with hy|⟨e,hy⟩
+      · exact survivors_within E R B j y hy
+      · cases e
+        cases hy
+        exact h.1
+    have hs : Supported E R A := by
+      intro j y hy k he
+      rcases hy with hy|⟨e,hy⟩
+      · obtain ⟨z,hz,hr⟩ := survivors_supported E R B j y hy k he
+        exact ⟨z,Or.inl hz,hr⟩
+      · cases e
+        cases hy
+        obtain ⟨z,hz,hr⟩ := h.2 k he
+        exact ⟨z,Or.inl hz,hr⟩
+    exact ⟨A,hb,hs,Or.inr ⟨rfl,rfl⟩⟩
+
+theorem more_restrictions_fewer_survivors
+    (E : I → I → Prop) (R : ∀ i j, X i → X j → Prop)
+    (B C : ∀ i,X i → Prop) (h : Within C B) :
+    Within (Survives E R C) (Survives E R B) := by
+  rintro i x ⟨A,ha,hs,hx⟩
+  exact ⟨A,fun j y hy => h j y (ha j y hy),hs,hx⟩
+
+theorem more_contacts_fewer_survivors
+    (E F : I → I → Prop) (R : ∀ i j,X i → X j → Prop)
+    (B : ∀ i,X i → Prop) (h : ∀ i j,E i j → F i j) :
+    Within (Survives F R B) (Survives E R B) := by
+  rintro i x ⟨A,hb,hs,hx⟩
+  exact ⟨A,hb,fun j y hy k he => hs j y hy k (h j k he),hx⟩
+
+-- A joint assignment is an EXTRA comparison hypothesis, not ontology.
+def Joint (E : I → I → Prop) (R : ∀ i j,X i → X j → Prop)
+    (B : ∀ i,X i → Prop) (f : ∀ i,X i) : Prop :=
+  (∀ i,B i (f i)) ∧ ∀ i j,E i j → R i j (f i) (f j)
+
+theorem joint_survives (E : I → I → Prop) (R : ∀ i j,X i → X j → Prop)
+    (B : ∀ i,X i → Prop) (f : ∀ i,X i) (h : Joint E R B f) :
+    ∀ i,Survives E R B i (f i) := by
+  intro i
+  refine ⟨fun j y => y=f j,?_,?_,rfl⟩
+  · intro j y hy
+    rw [hy]
+    exact h.1 j
+  · intro j y hy k he
+    rw [hy]
+    exact ⟨f k,rfl,h.2 j k he⟩
+
+theorem local_exclusion_excludes_joint
+    (E : I → I → Prop) (R : ∀ i j,X i → X j → Prop)
+    (B : ∀ i,X i → Prop) (i : I) (x : X i)
+    (h : ¬ Survives E R B i x) :
+    ¬ ∃ f : ∀ j,X j,Joint E R B f ∧ f i=x := by
+  rintro ⟨f,hf,he⟩
+  exact h (he ▸ joint_survives E R B f hf i)
+
+theorem empty_local_excludes_joint
+    (E : I → I → Prop) (R : ∀ i j,X i → X j → Prop)
+    (B : ∀ i,X i → Prop) (i : I)
+    (h : ∀ x,¬ Survives E R B i x) :
+    ¬ ∃ f : ∀ j,X j,Joint E R B f := by
+  rintro ⟨f,hf⟩
+  exact h (f i) (joint_survives E R B f hf i)
+
+-- Exact finite triangle elimination. No chosen first event.
+def Triangle {A B C : Type*} (R : A → B → Prop)
+    (S : B → C → Prop) (T : C → A → Prop) : Prop :=
+  ∃ a b c,R a b ∧ S b c ∧ T c a
+
+theorem triangle_rotate {A B C : Type*} (R : A → B → Prop)
+    (S : B → C → Prop) (T : C → A → Prop) :
+    Triangle R S T ↔ Triangle S T R := by
+  constructor
+  · rintro ⟨a,b,c,hr,hs,ht⟩
+    exact ⟨b,c,a,hs,ht,hr⟩
+  · rintro ⟨b,c,a,hs,ht,hr⟩
+    exact ⟨a,b,c,hr,hs,ht⟩
+
+theorem triangle_eliminate {A B C : Type*} (R : A → B → Prop)
+    (S : B → C → Prop) (T : C → A → Prop) :
+    Triangle R S T ↔ ∃ a c,ContactScope.Chain R S a c ∧ T c a := by
+  constructor
+  · rintro ⟨a,b,c,hr,hs,ht⟩
+    exact ⟨a,c,⟨b,hr,hs⟩,ht⟩
+  · rintro ⟨a,c,⟨b,hr,hs⟩,ht⟩
+    exact ⟨a,b,c,hr,hs,ht⟩
+
+theorem triangle_excluded_by_composition {A B C : Type*}
+    (R : A → B → Prop) (S : B → C → Prop) (T : C → A → Prop)
+    (h : ∀ a c,ContactScope.Chain R S a c → ¬ T c a) :
+    ¬ Triangle R S T := by
+  intro he
+  obtain ⟨a,c,hrs,ht⟩ := (triangle_eliminate R S T).mp he
+  exact h a c hrs ht
+
+-- Every local candidate has support in the odd triangle, yet no
+-- simultaneous context-independent assignment exists.
+def edges (i j : Fin 3) : Prop := i ≠ j
+def differ (_i _j : Fin 3) (x y : Bool) : Prop := x ≠ y
+
+theorem odd_all_survive :
+    ∀ i : Fin 3,∀ x : Bool,
+      Survives edges differ (fun _ _ => True) i x := by
+  intro i x
+  refine ⟨fun _ _ => True,fun _ _ _ => trivial,?_,trivial⟩
+  intro j y _ k _
+  exact ⟨!y,trivial,by unfold differ; cases y <;> decide⟩
+
+theorem odd_no_joint :
+    ¬ ∃ f : Fin 3 → Bool,Joint edges differ (fun _ _ => True) f := by
+  rintro ⟨f,h⟩
+  have h01 := h.2 0 1 (by unfold edges; decide : edges 0 1)
+  have h12 := h.2 1 2 (by unfold edges; decide : edges 1 2)
+  have h20 := h.2 2 0 (by unfold edges; decide : edges 2 0)
+  unfold differ at *
+  cases h0 : f 0 <;> cases h1 : f 1 <;> cases h2 : f 2 <;>
+    simp_all
+
+-- A family of independent spokes, conditional on a shared local
+-- occurrence. Constructively a joint witness yields individual support;
+-- the reverse for arbitrary index types uses classical choice.
+theorem star_joint_implies_support {A J : Type*} {Y : J → Type*}
+    (R : ∀ j,A → Y j → Prop) (B : ∀ j,Y j → Prop)
+    (a : A) (h : ∃ f : ∀ j,Y j,∀ j,B j (f j) ∧ R j a (f j)) :
+    ∀ j,∃ y,B j y ∧ R j a y := by
+  obtain ⟨f,hf⟩ := h
+  exact fun j => ⟨f j,hf j⟩
+
+theorem star_support_implies_joint {A J : Type*} {Y : J → Type*}
+    (R : ∀ j,A → Y j → Prop) (B : ∀ j,Y j → Prop)
+    (a : A) (h : ∀ j,∃ y,B j y ∧ R j a y) :
+    ∃ f : ∀ j,Y j,∀ j,B j (f j) ∧ R j a (f j) := by
+  classical
+  exact ⟨fun j => Classical.choose (h j),fun j => Classical.choose_spec (h j)⟩
+
+end JointExclusion
+end GTRCM

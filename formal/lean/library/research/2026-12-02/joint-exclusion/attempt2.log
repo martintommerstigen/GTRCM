@@ -1,0 +1,4 @@
+research/2026-12-02/joint-exclusion/attempt2.lean:33:37: error: unused variable `i`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+research/2026-12-02/joint-exclusion/attempt2.lean:33:39: error: unused variable `x`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
