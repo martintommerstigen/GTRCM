@@ -1,0 +1,41 @@
+SCANNED 3077 MISSING 164
+qmt 0
+electrical 0
+frequency 9
+loops 20
+thermal 5
+photometry 1
+mole 0
+6a87bb7e3378fd8d200072b6757bee1827f1da32 GTRCM_HELHET/08_MAALEREN_INNE_I_LIGNINGEN_BEREGNING_2026-10-13.md refs/heads/GTRCM loops
+6ced91234d443aed7b1bdb0eded8bd08f2c24026 archives/aurora-rolf/parsed-pages-181-192.txt refs/heads/archive/rolf-source-excerpts-2026-10-25 frequency
+8e2b55a76119195ee4e4a1c221b15857de07d892 research/navigation/2026-11-11_START_HERE_NEW_LLM.md refs/heads/docs/eik-g2-g4-repo-navigation-2026-11-11 loops
+7ed88a4e0ab813bd883a5f702601cdcc42d997d5 research/navigation/2026-11-12_QUESTION_FIRST_ROUTER_HISTORY.md refs/heads/docs/eik-g2-g4-repo-navigation-2026-11-11 loops
+dc05d1ff8646f5e04ea304a08150b0ca49c82718 research/navigation/2026-11-13_QUESTION_FIRST_ROUTER_HISTORY.md refs/heads/docs/eik-g2-g4-repo-navigation-2026-11-11 loops
+805652d3e7040d7425b2db4402a03aec9df35006 research/hedda/2026-10-26_gtrcm_helhet_kildeaudit_spektral_holonomi.md refs/heads/hedda/full-fysisk-utledningsrevisjon-2026-10-25 frequency
+0765a187ba36b665c3fb6fa01a438bd08ae71239 research/hedda/2026-10-26_h8_observatoren_inne_i_dynamikken.md refs/heads/hedda/full-fysisk-utledningsrevisjon-2026-10-25 frequency
+8bef1a06d502724972ed5d328279f18404752ce7 research/inger_lise/2026-10-26_tree_calibration_holdout_audit.md refs/heads/inger-lise/clock-comparison-feedback-2026-10-26 loops
+6027f69b79b048f5ca8f5bffaed0430b92fe2d6b research/inger_lise/2026-10-27_autonomous_mobile_source_gravity_gap.md refs/heads/inger-lise/clock-comparison-feedback-2026-10-26 frequency
+2030a97b39124931ffcd1ae79161eb2fa2d9b726 research/inger_lise/2026-10-28_boltzmann_individuated_relation_regime_thermometry.md refs/heads/inger-lise/clock-comparison-feedback-2026-10-26 loops,thermal
+d65dc0c7f55c7e20256e795083a86a71b5cfc46c research/egil/2026-11-04_EGIL_R27_R29_EMPIRISK_RELATIV_TID_KLOKKEATLAS_OG_KONTAKTLOV.md refs/heads/research/egil-r27-relational-empirical-clock-2026-11-04 frequency
+187accd38a14fc55bac9054eef497beeee4c86c5 research/vanja/r58/2026-11-12_R58_C105_C109_RECIPROCAL_KERNEL_GAUGE.md refs/heads/research/finite-lag-joint-memory-gate-2026-11-12 loops
+f0d7eca0b8dc97b50e6d7f591c8124cb46d05dd9 research/vanja/r62/2026-11-12_R62_C127_C133_CROSSED_SAME_SHOT_WITNESS.md refs/heads/research/finite-lag-joint-memory-gate-2026-11-12 loops
+cfd35db902cb519cd900e292d23027c98867efe5 research/vanja/r63/2026-11-12_R63_C134_C139_ENDOGENOUS_GAUGE_DYNAMICS.md refs/heads/research/finite-lag-joint-memory-gate-2026-11-12 loops
+0bb33a75b1606aacafa1fcbfb994964336ee78c2 experiments/kime/two_incommensurate_clocks_disambiguate_drift.py refs/heads/research/kime-r2-operative-access-2026-11-04 loops
+bbae32b7b63d418397e63b940de960a201f4fc20 research/kime/2026-11-04_KIME_R92_R98_IKKE_MIKRO_CONTINUERLIG_VIRKSOM_VIDEREFORING.md refs/heads/research/kime-r2-operative-access-2026-11-04 loops
+455503e0f53054977c802abf1a830be2a0f2b15f research/riss/2026-11-07_RISS_R18_LODD_SLØYFE_KALIBRERING_GAUGE_NO_GO.md refs/heads/research/riss-r18-lodd-operativ-holonomi-2026-11-07 loops
+d76e6147f4d8e9e87792b9f2c8b16b3050c08eeb experiments/vanja/README.md refs/heads/research/vanja-r18-physical-rate-common-gate-2026-11-10 photometry
+photometry [(66, '`python experiments/vanja/hubble_jwst_fields_20261026.py` krever `scipy` og regner ut standard FLRW-aldre ved de publiserte rødforskyvningene, HST/F160W versus Lyman-bruddet ved z≈14.1796, og veksttider for tidlige BH med valgt e-fold-tid. Kode og litteraturgjennomgang: [fire fellesfelter](../../res')]
+eefbd78a1f8b702bc2cb742ff3fb2d675736a203 research/vanja/2026-11-11_R35_C34_CLOCK_PROTOCOL_SCOPE_AND_EIRA_PRIORITY.md refs/heads/research/vanja-r35-clock-protocol-scope-2026-11-11 loops
+43e87eba9b7d2ccb0888f894847cf2e226493077 research/vanja/r48/2026-11-11_C67_CROSSED_CALIBRATION_GRAPH_GAUGE.md refs/heads/research/vanja-r48-crossed-calibration-graph-2026-11-11 loops
+f2ecbfa94ded5782daa41d017dc6302fc7dbc76e research/vanja/r48/2026-11-11_C68_NONLINEAR_CYCLE_FALSE_CERTIFICATE.md refs/heads/research/vanja-r48-crossed-calibration-graph-2026-11-11 loops
+e0cdfb7e05f48ce34a79639e2eb8ad636bc9145c research/vanja/r49/2026-11-11_C69_C70_ATTENUATION_CONTACT_CALIBRATION_GATES.md refs/heads/research/vanja-r49-attenuation-contact-gate-2026-11-11 loops
+2922cda0002726ecf47bfd5330eb2ade0fef85cd research/selje/2026-10-28_law_selection/2026_10_28_clock_calibration_holonomy.py refs/heads/selje/physical-law-selection-embedded-observer-2026-10-28 loops
+16226ddb4ad6b58372a4525d3cdec5d81cfbcbfc research/selje/2026-10-28_law_selection/FULL_GTRCM_MICROEVENT_AND_20_GATE_AUDIT.md refs/heads/selje/physical-law-selection-embedded-observer-2026-10-28 thermal
+9a2a2f70eeb365d0274b875af2757b31917eec00 research/selje/2026-10-28_law_selection/PHYSICAL_COMPARATIVE_PRINCIPLE.md refs/heads/selje/physical-law-selection-embedded-observer-2026-10-28 loops,thermal
+9f740aae29133ef8d78a13c00629c9db86b67459 experiments/internal_meter/README.md refs/heads/sigrid/probe-og-videreforing-2026-10-13 loops
+7937c21ad5f9bad028b87bec7c123bf741ba6e5e research/svale/2026-10-28_individuation_relative_full_derivation_model_completion_and_law_selection.md refs/heads/svale/embedded-loss-witness-selection-2026-10-28 frequency
+49f9e02346e1c861a9f1ba64d171c8f0bae64e9a research/svale/README_2026_10_28.md refs/heads/svale/embedded-loss-witness-selection-2026-10-28 thermal
+870139cf1f73ca439010229b64dc041b7a1c504f research/svale/continuity/CLAIMS_AND_NEGATIVE_DEPENDENCIES_2026-10-28.md refs/heads/svale/embedded-loss-witness-selection-2026-10-28 frequency
+eacc73e9a09dedb920c9dc847251b617131adb63 research/svanhild/2026-10-29_FULL_GTRCM_INDIVIDUATION_AUDIT.md refs/heads/svanhild/individuation-full-derivation-audit-2026-10-29 frequency,thermal
+9fdf6ef46997e8869c2a5501d5e3e4888ee6a3f1 notes/2026-10-14_vera_felles_syklusvirkning_sagnac_og_konform_neg.md refs/heads/vera/first-letter-2026-10-13 frequency
+914fa8464f7724e913951671df665e994228d84f research/2026-10-25_vilde_tid_for_klokker_h2_korrigering.md refs/heads/vilde/tid-som-relasjonell-forandring-for-klokker-2026-10-25 loops

@@ -1,0 +1,5 @@
+'GTRCM.QuantumComparison.qmt_only_alias' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.QuantumComparison.two_products_alias' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.QuantumComparison.independent_recovery' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.QuantumComparison.two_mode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.QuantumComparison.nist_deviations' depends on axioms: [propext, Classical.choice, Quot.sound]

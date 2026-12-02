@@ -1,0 +1,16 @@
+research/2026-12-02/quantum-metrology/QuantumComparison.lean:15:47: error: unsolved goals
+case left
+a : ℝ
+ha : a ≠ 0
+⊢ a * a = a ^ 2
+research/2026-12-02/quantum-metrology/QuantumComparison.lean:25:4: error: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+research/2026-12-02/quantum-metrology/QuantumComparison.lean:27:4: error: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+research/2026-12-02/quantum-metrology/QuantumComparison.lean:37:2: error: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'GTRCM.QuantumComparison.qmt_only_alias' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.QuantumComparison.two_products_alias' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'GTRCM.QuantumComparison.independent_recovery' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.QuantumComparison.two_mode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.QuantumComparison.nist_deviations' depends on axioms: [propext, Classical.choice, Quot.sound]
