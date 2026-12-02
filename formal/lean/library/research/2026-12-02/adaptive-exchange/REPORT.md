@@ -1,0 +1,17 @@
+# AdaptiveExchange — constraints on state-dependent exchange
+2026-12-02. Base d02e7b10e5c9fcc5248d5715f7b0927f52bffecd. Continuation of ExchangeConstraint. REP/DER/NEG/DEM, not GEN/EMP.
+
+## Prior work
+Reopened ExchangeConstraint, AdaptiveContact (state-dependent Hamiltonian coupling, including gate-drive term), NonlinearSector, ContactDirection, EndogenousContact, LawSelection and CompressionDynamics. Targeted corpus search: 3077 available selected historical blobs, 164 unavailable; no matches for the specific modulated-exchange expressions searched. This is not an exhaustive prior-art search. The algebra and chain rule are standard. No novelty claim.
+
+## Adaptive partition
+Choose normalized energy partition z in [0,1], with fixed total and transfer fractions P(z),Q(z) each in [0,1]. Output F(z)=(1-Q(z))*z+P(z)*(1-z) lies in [0,1]. At a differentiable cut F'=1-P-Q+(1-z)P'-zQ'. Earlier fixed-coefficient damping does not control the derivative of a state-dependent exchange. If |P'|<=L and |Q'|<=M, the modulation term is bounded in absolute value by (1-z)L+zM. Such derivative bounds must be physically justified, not inferred from bounded fractions. This is a comparison across nearby preparations, not an assertion that a mathematical distinction is a physically realized contrast.
+
+## Negative result
+For every real k define g_k(z)=1/2+k(z-1/2)/(1+[k(z-1/2)]^2). For all real z, 0<=g_k(z)<=1, g_k(1/2)=1/2 and derivative there equals k. Take P=g_k,Q=1-g_k. Thus P+Q=1 everywhere and F=g_k, while F'(1/2)=k can have any magnitude or sign. Each fixed-coefficient transfer matrix has identical columns, but those columns change with the partition. The adaptive map need not erase differences between preparations. Exact secant at h !=0 is k/(1+k^2 h^2). No unbounded finite amplitude or energy follows; z remains bounded. The gate is a constructed countermodel, not a derived physical law. No claim all k are physically realizable.
+
+## Consequence of unequal dilution
+Any two transfers preserve their respective totals even with different coefficients. Equal initial totals therefore stay equal through exchange alone. In a chosen two-sector model with later dilution factors r,s, final total D(z)=E*(r*(1-z)+s*z). Exact difference D(y)-D(x)=E*(s-r)*(y-x); it vanishes under equal dilution and is nonzero for E!=0,r!=s,y!=x. Composed derivative E*(s-r)*F'. Thus modulation of conservative redistribution may affect later total density if sectors dilute differently. Does not derive physical dilution, GR curvature perturbations, BBN bounds, or imply that observed primordial fluctuations arose this way. No claim of global GR energy conservation or of fundamental chronological origin. Actual contact and dilution physics must be supplied by a common independently justified model. Preservation of a witnessed event is not preservation of every measurable contrast.
+
+## Checks
+Locked protocol before controls. 369 exact gate checks, 360 secant checks, 27675 dilution checks, 19200 distinct-total instances, 2916 polynomial derivative checks. All pass. Attempt1 failed a redundant tactic lint and beta-reduction in bounds; attempt2 accepted. 13 named theorems, all standard real-analysis axioms only. Full build 6716 tasks; 62 modules, 943 named theorems. 930 prior unchanged audit reports plus 13 fresh reports, combined 943/943. No new empirical fit or independent colleague review. Canon and CORE unchanged.

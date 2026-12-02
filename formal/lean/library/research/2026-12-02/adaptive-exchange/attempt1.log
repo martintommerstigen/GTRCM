@@ -1,0 +1,14 @@
+research/2026-12-02/adaptive-exchange/attempt1.lean:68:74: error: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+research/2026-12-02/adaptive-exchange/attempt1.lean:82:22: error: linarith failed to find a contradiction
+case a
+k z : ℝ
+h : 0 ≤ gate k z ∧ gate k z ≤ 1
+a✝ : 0 > (fun z => 1 - gate k z) z
+⊢ False failed
+research/2026-12-02/adaptive-exchange/attempt1.lean:82:40: error: linarith failed to find a contradiction
+case a
+k z : ℝ
+h : 0 ≤ gate k z ∧ gate k z ≤ 1
+a✝ : (fun z => 1 - gate k z) z > 1
+⊢ False failed
