@@ -1,0 +1,6 @@
+all 91 max_zero_covariance_z 1.3219078156352442 INRIM-15 LNE-11 above2_zero_cov 0 above2_all_admissible_cov 0
+cross-method 43 max_zero_covariance_z 1.1187961268101634 INRIM-15 NIST-17 above2_zero_cov 0 above2_all_admissible_cov 0
+AGT n 10 best LNE-17 relative ppm 0.6011666399159583 deviation ppm -0.1448594103207984
+DCGT n 1 best PTB-17 relative ppm 1.955603172480868 deviation ppm -0.5794376412831936
+JNT n 3 best NIM/NIST-17 relative ppm 2.6798977322053523 deviation ppm 0.5070079361227944
+PASS
