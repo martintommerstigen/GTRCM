@@ -1,0 +1,2 @@
+'GTRCM.RecoilClosure.cross_closure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.RecoilClosure.residual_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]

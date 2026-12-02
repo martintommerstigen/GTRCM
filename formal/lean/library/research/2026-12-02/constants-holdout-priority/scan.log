@@ -1,0 +1,34 @@
+SCANNED 3077 MISSING 164
+alpha 6
+recoil 0
+g2 0
+codata 3
+holdout 87
+constants 65
+thermo 5
+1f5ec07de611a4879210813c78d12a278b250e10 experiments/eik/history_as_present_fiber_coordinate.py refs/heads/research/andreas-ab5-difference-changes-difference-2026-11-04 alpha
+  alpha [(131, '            "fine structure erased only by the chosen coarse projection."')]
+866c3ba5fb1f7f2bb023bd45fd7685ec5830ae2f experiments/eik/macro_connectivity_from_hidden_mediator.py refs/heads/research/eik-full-physics-2026-11-03 alpha
+  alpha [(133, '            "previously unindividuated fine structure becomes consequential. "')]
+f5d7fbcb0c674f51467bd314f3acf46b65fa4fcf research/eik/2026-11-04_EIK_R62_SKALA_KOLLEKTIV_SUBJEKTIVITET_KVANTEBRO_OG_JA.md refs/heads/research/eik-full-physics-2026-11-03 alpha,holdout
+  alpha [(715, '- hidden fine structure kan være constitutive without macro individuation.')]
+4fe010ba71b68c6397a16ad33f20c880821e8739 research/eik/2026-11-04_EIK_R67_KOLLEKTIV_SUBJEKTIVITET_SOM_KONTEKSTUELL_GLUING.md refs/heads/research/eik-full-physics-2026-11-03 alpha
+  alpha [(200, 'er injective, kan local facts/laws sammen bestemme fine structure i den valgte REP.')]
+47d16442c62f13c102dfcaca33f669f975cecfa5 research/vanja/r75v/2026-11-12_R75V_C226_C234_INTERNAL_CLOCK_EVENT_READOUT.md refs/heads/research/finite-lag-joint-memory-gate-2026-11-12 holdout,constants
+080e49a2510a5519fb61e99fbde36f61d673e42e research/knut/2026-11-06_KNUT_R10_NATURFYSIKK_OPERATIV_BOOTSTRAP.md refs/heads/research/knut-r10-natural-physics-operational-bootstrap-2026-11-06 alpha
+  alpha [(423, '> «P0 alene må logisk dedusere fine-structure constant og alle masses.»')]
+5bda101140d20be3ca382b6fbfad3230ede0de5f research/knut/2026-11-06_KNUT_R16_LOVSELEKSJON_NO_GO_OG_FULLFORING.md refs/heads/research/knut-r16-law-selection-no-go-and-completion-2026-11-06 alpha
+  alpha [(169, '- fine-structure constant;')]
+93474c889169b8861da697cd8fb00d72de1dad35 experiments/riss/riss_r12_leptonic_ratio_prediction.py refs/heads/research/riss-r12-leptonic-calibration-2026-11-07 codata
+  codata [(10, '  electron and muon: NIST CODATA 2022 (published 2025)'), (13, '  alpha: NIST CODATA 2022')]
+148a48a2bd24b7cfc942895165d418619c138a9b research/riss/2026-11-07_RISS_R12_PRECOMPARISON_LOCK.md refs/heads/research/riss-r12-leptonic-calibration-2026-11-07 codata,holdout
+  codata [(29, '- NIST CODATA 2022: me=0.51099895069 MeV, mμ=105.6583755 MeV, α=0.0072973525643. https://physics.nist.gov/cuu/pdf/JPCRD2022CODATA.pdf')]
+3745cbdeeb09e206c20adabcd6507d2e841a080e research/vanja/2026-11-10_R21_GRADERT_REVISJON_NULLKONTAKT_OG_TILBAKEVIRKNING.md refs/heads/research/vanja-r21-graded-audit-backaction-2026-11-10 holdout,constants
+90882d32d7ca37122ad55551c0e5d0ed62c9af87 research/vanja/2026-11-10_R25B_KILDE_SYNTESEN_G1_G5.md refs/heads/research/vanja-r25-selection-amplification-2026-11-10 holdout,constants
+10afb04ced587ac9d14b0fe1765e07aa92489f0b research/vanja/r28/THEORY_RC0.md refs/heads/research/vanja-r28-oki-release-gate-2026-11-10 holdout,constants
+a5c4003e788d877483565264053c9bb848cefa2b research/vanja/2026-11-11_R32_B203_KILDEPRIORITET_G3_LAASEPORT.md refs/heads/research/vanja-r32-b203-source-priority-2026-11-11 holdout,constants
+ef15820b5ee92356efbe58feb285da69aae817a0 research/vanja/2026-11-11_R36_C35_EGIL_R27_EVIDENCE_PASS_GATE.md refs/heads/research/vanja-r36-egil-r27-evidence-gate-2026-11-11 holdout,constants
+c9f85996871e07478f7300b0a2de9d6549337809 research/truls/2026-10-28_HELHET_UTLEDNING_STATUS_og_ufravigelige_eksperimenter.md refs/heads/truls/full-physics-derivation-audit-2026-10-27 holdout,constants
+f112416876f6b3598f533af4d196e2f6c45b7ad3 notes/2026-10-24_vilde_fysikk_helhet_no_go.md refs/heads/vilde/affekt-og-operativ-relevans-2026-10-23 codata
+  codata [(20, 'Med CODATA G=6.67430e-11, c=299792458, M_earth=5.9722e24 og R_earth=6.371e6: qEarth=6.96131131e-10, acceleration=9.82030229 m/s^2; modellert clock deficit til referanse uendelig ca 60.146 mikrosekunder/døgn. Dette er svakfeltkontroll.'), (38, 'Eksterne kilder: Will, Living Reviews in Relativity https://pmc.ncbi.nlm.nih.gov/articles/PMC5255900/ ; Cassini/PPN https://www.aanda.org/articles/aa/pdf/2025/02/aa52814-24.pdf ; Bell https://plato.stanford.edu/entries/bell-theorem/ ; CODATA https://physics.ni')]
+MISSING relevant path candidates
