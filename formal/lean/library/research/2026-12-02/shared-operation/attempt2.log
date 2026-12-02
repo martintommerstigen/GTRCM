@@ -1,0 +1,20 @@
+'GTRCM.SharedOperation.erase_run' does not depend on any axioms
+'GTRCM.SharedOperation.sound_run' does not depend on any axioms
+'GTRCM.SharedOperation.match_reverse' does not depend on any axioms
+'GTRCM.SharedOperation.match_run' does not depend on any axioms
+'GTRCM.SharedOperation.match_run_backward' does not depend on any axioms
+'GTRCM.SharedOperation.matched_observed' does not depend on any axioms
+'GTRCM.SharedOperation.spend_balance' depends on axioms: [propext, Quot.sound]
+'GTRCM.SharedOperation.spend_complete' depends on axioms: [propext, Quot.sound]
+'GTRCM.SharedOperation.spend_iff' depends on axioms: [propext, Quot.sound]
+'GTRCM.SharedOperation.budget_iff' depends on axioms: [propext, Quot.sound]
+'GTRCM.SharedOperation.spend_erased_total' does not depend on any axioms
+'GTRCM.SharedOperation.erased_exact' does not depend on any axioms
+'GTRCM.SharedOperation.local_exact_global_failure' depends on axioms: [propext, Quot.sound]
+'GTRCM.SharedOperation.renew_zero' does not depend on any axioms
+'GTRCM.SharedOperation.consume_one' does not depend on any axioms
+'GTRCM.SharedOperation.consume_zero_impossible' depends on axioms: [propext, Quot.sound]
+'GTRCM.SharedOperation.renewal_first' does not depend on any axioms
+'GTRCM.SharedOperation.consumption_first_impossible' depends on axioms: [propext, Quot.sound]
+'GTRCM.SharedOperation.same_abstract_value' does not depend on any axioms
+'GTRCM.SharedOperation.feedback_erased' does not depend on any axioms

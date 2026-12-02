@@ -70,3 +70,5 @@ import GTRCM.ConstraintCochange
 import GTRCM.OperativeMathematics
 
 import GTRCM.OperativeEquivalence
+
+import GTRCM.SharedOperation

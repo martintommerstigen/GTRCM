@@ -1,0 +1,61 @@
+-- A chosen asymmetric renewal/withdrawal example. The left input
+-- determines the operation's effect on the shared reserve; XOR read remains.
+def feedback (h : Nat) (x y : Bool) (k : Nat) (z : Bool) : Prop :=
+  z=OperativeMathematics.xor x y ∧
+    (if x then k=h+1 else h=k+1)
+
+def renew : Expr Bool := .join (.atom true) (.atom false)
+def consume : Expr Bool := .join (.atom false) (.atom true)
+def valuation (b : Bool) : Bool := b
+
+theorem renew_zero :
+    Run feedback valuation renew 0 1 true := by
+  exact Run.join (Run.atom true 0) (Run.atom false 0) ⟨rfl,rfl⟩
+
+theorem consume_one :
+    Run feedback valuation consume 1 0 true := by
+  exact Run.join (Run.atom false 1) (Run.atom true 1) ⟨rfl,rfl⟩
+
+theorem consume_zero_impossible : ¬ ∃ k z,Run feedback valuation consume 0 k z := by
+  rintro ⟨k,z,he⟩
+  unfold consume at he
+  cases he with
+  | join hp hq ht =>
+    cases hp
+    cases hq
+    have hh := ht.2
+    change 0=k+1 at hh
+    omega
+
+theorem renewal_first :
+    Run feedback valuation (.join renew consume) 0 1 false := by
+  exact Run.join renew_zero consume_one ⟨rfl,rfl⟩
+
+theorem consumption_first_impossible :
+    ¬ ∃ k z,Run feedback valuation (.join consume renew) 0 k z := by
+  rintro ⟨k,z,he⟩
+  cases he with
+  | join hp hq ht =>
+    exact consume_zero_impossible ⟨_,_,hp⟩
+
+theorem same_abstract_value :
+    eval OperativeMathematics.xor valuation (.join renew consume) =
+    eval OperativeMathematics.xor valuation (.join consume renew) := by rfl
+
+theorem feedback_erased (x y z : Bool) :
+    Erased feedback x y z ↔ z=OperativeMathematics.xor x y := by
+  constructor
+  · rintro ⟨h,k,he⟩
+    exact he.1
+  · intro he
+    cases x
+    · exact ⟨1,0,he,rfl⟩
+    · exact ⟨0,1,he,rfl⟩
+
+#print axioms renew_zero
+#print axioms consume_one
+#print axioms consume_zero_impossible
+#print axioms renewal_first
+#print axioms consumption_first_impossible
+#print axioms same_abstract_value
+#print axioms feedback_erased
