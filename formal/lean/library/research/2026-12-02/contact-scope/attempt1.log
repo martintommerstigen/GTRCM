@@ -1,0 +1,6 @@
+research/2026-12-02/contact-scope/attempt1.lean:57:7: error: unused variable `x`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+research/2026-12-02/contact-scope/attempt1.lean:165:4: error: failed to synthesize
+  Decidable (Entry (fun a b => b = !a) (fun b => b = true) false true)
+
+Additional diagnostic information may be available using the `set_option diagnostics true` command.
