@@ -1,0 +1,74 @@
+research/2026-12-02/mutual-drag/attempt2.lean:13:50: error: unsolved goals
+m n q u v : ℝ
+h : m + n ≠ 0
+⊢ m * (m * u + n * v + n * q * (u - v)) + n * (m * u + n * v - m * q * (u - v)) = (m * u + n * v) * (m + n)
+research/2026-12-02/mutual-drag/attempt2.lean:15:13: error: unexpected token '<'; expected command
+research/2026-12-02/mutual-drag/attempt2.lean:18:46: error: unsolved goals
+m n q u v : ℝ
+h : m + n ≠ 0
+⊢ n * q * (u - v) + m * q * (u - v) = q * (u - v) * (m + n)
+research/2026-12-02/mutual-drag/attempt2.lean:20:13: error: unexpected token '<'; expected command
+research/2026-12-02/mutual-drag/attempt2.lean:28:24: error: unsolved goals
+m n u v : ℝ
+h : m + n ≠ 0
+⊢ m * u + n * v + n * (u - v) = u * (m + n)
+research/2026-12-02/mutual-drag/attempt2.lean:30:13: error: unexpected token '<'; expected command
+research/2026-12-02/mutual-drag/attempt2.lean:33:25: error: unsolved goals
+m n u v : ℝ
+h : m + n ≠ 0
+⊢ m * u + n * v - m * (u - v) = v * (m + n)
+research/2026-12-02/mutual-drag/attempt2.lean:35:13: error: unexpected token '<'; expected command
+research/2026-12-02/mutual-drag/attempt2.lean:58:70: error: unsolved goals
+m n u v : ℝ
+h : m + n ≠ 0
+⊢ (m * u ^ 2 + n * v ^ 2) * ((m + n) ^ 2 * 2 * ((m + n) * 2)) =
+    ((m + n) * (m * u + n * v) ^ 2 * ((m + n) * 2) + m * n * (u - v) ^ 2 * ((m + n) ^ 2 * 2)) * 2
+research/2026-12-02/mutual-drag/attempt2.lean:60:13: error: unexpected token '<'; expected command
+research/2026-12-02/mutual-drag/attempt2.lean:103:2: error: type mismatch, term
+  HasDerivAt.exp (HasDerivAt.const_mul (-rate m n k) (hasDerivAt_id t))
+after simplification has type
+  HasDerivAt (fun x => Real.exp (-rate m n k * x)) (Real.exp (-rate m n k * t) * -rate m n k) t : Prop
+but is expected to have type
+  HasDerivAt (fun t => Real.exp (-rate m n k * t)) (-rate m n k * Real.exp (-rate m n k * t)) t : Prop
+research/2026-12-02/mutual-drag/attempt2.lean:107:81: error: unsolved goals
+case h.e'_9
+m n k u v t : ℝ
+hm : 0 < m
+hn : 0 < n
+h :
+  HasDerivAt (fun x => center m n u v + n / (m + n) * factor m n k x * (u - v))
+    (0 + n / (m + n) * (-rate m n k * factor m n k t) * (u - v)) t
+⊢ k * (factor m n k t * (u - v)) * ((m + n) * (m * n)) = n * (k * (n + m) * factor m n k t) * (u - v) * m
+research/2026-12-02/mutual-drag/attempt2.lean:113:13: error: unexpected token '<'; expected command
+research/2026-12-02/mutual-drag/attempt2.lean:117:80: error: unsolved goals
+case h.e'_9
+m n k u v t : ℝ
+hm : 0 < m
+hn : 0 < n
+h :
+  HasDerivAt (fun x => center m n u v - m / (m + n) * factor m n k x * (u - v))
+    (0 - m / (m + n) * (-rate m n k * factor m n k t) * (u - v)) t
+⊢ k * (factor m n k t * (u - v)) * ((m + n) * (m * n)) = m * (k * (n + m) * factor m n k t) * (u - v) * n
+research/2026-12-02/mutual-drag/attempt2.lean:123:13: error: unexpected token '<'; expected command
+'GTRCM.MutualDrag.momentum' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'GTRCM.MutualDrag.difference' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'GTRCM.MutualDrag.center_preserved' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'GTRCM.MutualDrag.left_initial' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'GTRCM.MutualDrag.right_initial' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'GTRCM.MutualDrag.left_compose' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'GTRCM.MutualDrag.right_compose' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'GTRCM.MutualDrag.kinetic_split' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'GTRCM.MutualDrag.heat_balance' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'GTRCM.MutualDrag.reduced_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.MutualDrag.heat_nonneg' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'GTRCM.MutualDrag.strict_heat' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'GTRCM.MutualDrag.rate_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.MutualDrag.factor_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.MutualDrag.factor_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.MutualDrag.factor_deriv' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'GTRCM.MutualDrag.left_drag' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'GTRCM.MutualDrag.right_drag' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'GTRCM.MutualDrag.no_finite_lock' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'GTRCM.MutualDrag.finite_contraction' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'GTRCM.MutualDrag.driven_slip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.MutualDrag.common_acceleration_not_equal_velocity' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,76 @@
+-- Relative position retains a history even when relative velocity
+-- decays. These functions solve the chosen continuous drag equations.
+noncomputable def separation (m n k d0 u v t : ℝ) : ℝ :=
+  d0+(u-v)*(1-factor m n k t)/rate m n k
+
+theorem separation_initial (m n k d0 u v : ℝ) :
+    separation m n k d0 u v 0=d0 := by
+  simp [separation,factor]
+
+theorem separation_deriv (m n k d0 u v t : ℝ)
+    (hm : 0 < m) (hn : 0 < n) (hk : 0 < k) :
+    HasDerivAt (separation m n k d0 u v)
+      (left m n (factor m n k t) u v-right m n (factor m n k t) u v) t := by
+  rw [difference m n _ u v (by positivity)]
+  have h := (hasDerivAt_const t d0).add
+    ((((hasDerivAt_const t (1:ℝ)).sub (factor_deriv m n k t)).const_mul (u-v)).div_const (rate m n k))
+  convert h using 1
+  field_simp [(rate_pos m n k hm hn hk).ne']
+  ring
+
+theorem different_initial_separation (m n k d e u v t : ℝ) :
+    separation m n k d u v t-separation m n k e u v t=d-e := by
+  unfold separation
+  ring
+
+-- No relative velocity is generated from co-motion by internal drag.
+theorem equal_velocity_no_change (m n q u : ℝ) (h : m+n ≠ 0) :
+    left m n q u u=u ∧ right m n q u u=u := by
+  have hc : center m n u u=u := by
+    unfold center
+    field_simp
+    ring
+  simp [left,right,hc]
+
+theorem heat_composes (m n p q u v : ℝ) (h : m+n ≠ 0) :
+    reduced m n*(1-q^2)*(u-v)^2/2+
+      reduced m n*(1-p^2)*(left m n q u v-right m n q u v)^2/2 =
+    reduced m n*(1-(p*q)^2)*(u-v)^2/2 := by
+  rw [difference m n q u v h]
+  ring
+
+-- Same common velocity does not identify history: the two initial
+-- preparations have different relative kinetic energy.
+theorem common_read_distinct_heat :
+    center 1 1 1 (-1)=center 1 1 0 0 ∧
+      kinetic 1 1 1 (-1)-kinetic 1 1 (left 1 1 (1/2) 1 (-1)) (right 1 1 (1/2) 1 (-1)) >
+      kinetic 1 1 0 0-kinetic 1 1 (left 1 1 (1/2) 0 0) (right 1 1 (1/2) 0 0) := by
+  norm_num [center,kinetic,left,right]
+
+-- Differential external accelerations drive the relative mode.
+noncomputable def drivenDifference (m n k a b d t : ℝ) : ℝ :=
+  (a-b)/rate m n k+(d-(a-b)/rate m n k)*factor m n k t
+
+theorem driven_initial (m n k a b d : ℝ) :
+    drivenDifference m n k a b d 0=d := by
+  simp [drivenDifference,factor]
+
+theorem driven_deriv (m n k a b d t : ℝ)
+    (hm : 0 < m) (hn : 0 < n) (hk : 0 < k) :
+    HasDerivAt (drivenDifference m n k a b d)
+      (a-b-rate m n k*drivenDifference m n k a b d t) t := by
+  have h := (hasDerivAt_const t ((a-b)/rate m n k)).add
+    ((factor_deriv m n k t).const_mul (d-(a-b)/rate m n k))
+  convert h using 1
+  unfold drivenDifference
+  field_simp [(rate_pos m n k hm hn hk).ne']
+  ring
+
+#print axioms separation_initial
+#print axioms separation_deriv
+#print axioms different_initial_separation
+#print axioms equal_velocity_no_change
+#print axioms heat_composes
+#print axioms common_read_distinct_heat
+#print axioms driven_initial
+#print axioms driven_deriv

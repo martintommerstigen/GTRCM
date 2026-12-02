@@ -1,0 +1,47 @@
+research/2026-12-02/mutual-drag/attempt1.lean:16:2: error: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+research/2026-12-02/mutual-drag/attempt1.lean:22:2: error: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+research/2026-12-02/mutual-drag/attempt1.lean:33:2: error: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+research/2026-12-02/mutual-drag/attempt1.lean:39:2: error: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+research/2026-12-02/mutual-drag/attempt1.lean:65:2: error: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+research/2026-12-02/mutual-drag/attempt1.lean:74:39: error: unexpected token ')'; expected term
+research/2026-12-02/mutual-drag/attempt1.lean:77:45: error: unexpected token ')'; expected term
+research/2026-12-02/mutual-drag/attempt1.lean:84:45: error: unexpected token ')'; expected term
+research/2026-12-02/mutual-drag/attempt1.lean:95:38: error: unexpected token ')'; expected term
+research/2026-12-02/mutual-drag/attempt1.lean:108:2: error: type mismatch, term
+  HasDerivAt.exp (HasDerivAt.const_mul (-rate m n k) (hasDerivAt_id t))
+after simplification has type
+  HasDerivAt (fun x => Real.exp (id x * -rate m n k)) (1 * -rate m n k * Real.exp (id t * -rate m n k)) t : Prop
+but is expected to have type
+  HasDerivAt (fun t => Real.exp (t * -rate m n k)) (-rate m n k * Real.exp (t * -rate m n k)) t : Prop
+research/2026-12-02/mutual-drag/attempt1.lean:110:45: error: unexpected token ')'; expected term
+research/2026-12-02/mutual-drag/attempt1.lean:121:46: error: unexpected token ')'; expected term
+research/2026-12-02/mutual-drag/attempt1.lean:138:13: error: unexpected token ')'; expected term
+research/2026-12-02/mutual-drag/attempt1.lean:149:47: error: unexpected token ')'; expected term
+research/2026-12-02/mutual-drag/attempt1.lean:156:13: error: unexpected token ')'; expected term
+'GTRCM.MutualDrag.momentum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.MutualDrag.difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.MutualDrag.center_preserved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.MutualDrag.left_initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.MutualDrag.right_initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.MutualDrag.left_compose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.MutualDrag.right_compose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.MutualDrag.kinetic_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.MutualDrag.heat_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+research/2026-12-02/mutual-drag/attempt1.lean:168:14: error: unknown constant 'reduced_pos'
+research/2026-12-02/mutual-drag/attempt1.lean:169:14: error: unknown constant 'heat_nonneg'
+research/2026-12-02/mutual-drag/attempt1.lean:170:14: error: unknown constant 'strict_heat'
+research/2026-12-02/mutual-drag/attempt1.lean:171:14: error: unknown constant 'rate_pos'
+'GTRCM.MutualDrag.factor_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.MutualDrag.factor_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.MutualDrag.factor_deriv' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+research/2026-12-02/mutual-drag/attempt1.lean:175:14: error: unknown constant 'left_drag'
+research/2026-12-02/mutual-drag/attempt1.lean:176:14: error: unknown constant 'right_drag'
+'GTRCM.MutualDrag.no_finite_lock' depends on axioms: [propext, Classical.choice, Quot.sound]
+research/2026-12-02/mutual-drag/attempt1.lean:178:14: error: unknown constant 'finite_contraction'
+research/2026-12-02/mutual-drag/attempt1.lean:179:14: error: unknown constant 'driven_slip'
+research/2026-12-02/mutual-drag/attempt1.lean:180:14: error: unknown constant 'common_acceleration_not_equal_velocity'
