@@ -1,0 +1,7 @@
+2019 NRC-PTB delta 36.5 independent standardized 2.0965934523714553 min absolute standardized 1.483739837398374
+2019 cross-method pairs 10 above 2 if zero covariance [('NRC', 'PTB')] above 2 all admissible covariance []
+2021 NRC-PTB delta 50.1 independent standardized 2.770197489327518 min absolute standardized 1.9724409448818898
+2021 cross-method pairs 14 above 2 if zero covariance [('NRC', 'PTB')] above 2 all admissible covariance []
+2024 NRC-PTB delta 28.0 independent standardized 1.5485692959846515 min absolute standardized 1.0980392156862746
+2024 cross-method pairs 21 above 2 if zero covariance [] above 2 all admissible covariance []
+Arithmetic mean KCRV offsets -149/10
