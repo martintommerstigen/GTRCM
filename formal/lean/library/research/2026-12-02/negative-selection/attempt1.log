@@ -1,0 +1,34 @@
+research/2026-12-02/negative-selection/attempt1.lean:41:57: error: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
+  t (t ?y)
+X : Type u_1
+Y : Type u_2
+s : X → X
+t : Y → Y
+R : X → Y → Prop
+h : Covariant s t R
+x : X
+hx : s x = x
+P : Y → Prop
+ht : ∀ (y : Y), t (t y) = y
+y : Y
+hy : R x y
+hp : P y
+⊢ (fun y => P (t y)) (t y)
+research/2026-12-02/negative-selection/attempt1.lean:62:9: error: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
+  t (t ?y)
+case mpr
+X : Type u_1
+Y : Type u_2
+s : X → X
+t : Y → Y
+R : X → Y → Prop
+h : Covariant s t R
+x : X
+hx : s x = x
+P : Y → Prop
+ht : ∀ (y : Y), t (t y) = y
+hp : Necessary R x fun y => P (t y)
+y : Y
+hy : R x y
+he : (fun y => P (t y)) (t y)
+⊢ P y

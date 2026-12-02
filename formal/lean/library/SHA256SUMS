@@ -1,6 +1,6 @@
-b2f90bf18863071cc9d199be67c5fea2ebf188eefd893572ecca566a1e34e471  ./ALL_AXIOMS.log
-f1ed89d526a282bd1277b153a3f5926bbf1889504c4b7b779bc3ded08f8b6e1f  ./AuditAll.lean
-23cc019a87b1f153d195520c5b7ea2b1232cae0ecddc1eb0822eba54eadd75dd  ./GTRCM.lean
+ef47df24c3798cb974b736ca52a04cab9811faaad8fd6ae5913d94e368cd2972  ./ALL_AXIOMS.log
+53713cc959b744d11f3d07c770a0306c21c9be614a65d5366c2035669672db14  ./AuditAll.lean
+46beeb9ef42a65421eeeebf2c8a068ec897ab32797ecfcb1e3671e067d4ab610  ./GTRCM.lean
 c796e012b804f112572d2b75fc1b3a045362c5f90fd0ccd1f4b622f2f1cd1fed  ./GTRCM/AccessRevision.lean
 9ddd3ae5b6dea9e80f2a69bc29e5f71a71ec17a2ac6f54c9b83a66dfde6aa2e0  ./GTRCM/AdaptiveContact.lean
 07288c9a57fb793d58114eac099312fa43a7c2b7cea62750f834b92a5461c271  ./GTRCM/AutonomousPhase.lean
@@ -30,6 +30,7 @@ a2f62fd092fe0e134dbc664a8ba9d5a63682c52fea1e84389d7c3d7211d0786a  ./GTRCM/Mathli
 a422261f095516cff9572b1a640a1ec4920935bd66a4e2d5f3a46c7fde0239bf  ./GTRCM/MemoryInertia.lean
 c2d24c0d89d9014e315e861b1825cb0a054b47f3f9a111cab1397c2eb2058d80  ./GTRCM/MutualCalibration.lean
 0e66ae97274a4ff2578fe3667931d351ce57a36b327d5a48994db16c1a5d6d9c  ./GTRCM/NegativeBoundary.lean
+617978fea4d126eb94c60cec6d88955b23fb6a7a608ceeb2f63e4731cc93d6c1  ./GTRCM/NegativeSelection.lean
 2c6df179a7d2c5182445b162648996b3464af88b2f0f3133287e9a46cd4cce60  ./GTRCM/NonlinearSector.lean
 04ad60d5187c411f18764cbf0b1fde304edbab8dfeeb707d80c93e80d648eba0  ./GTRCM/OperativeResponse.lean
 591e7a6224d006a693f4d3c0dea0ab0c171ed37d4691ffb98926461dcfbb72b6  ./GTRCM/Partness.lean
@@ -51,8 +52,8 @@ d7cbaf7d48bfed7881ab8fd89af8f45fc6dc7b01fd0cfaa506c42b6d2e6628f8  ./GTRCM/Spectr
 ab3178948353ba418d20eb86e084d47a579ef52b53d63502237a00de7ead5b71  ./GTRCM/StochasticScale.lean
 a3b962002cd128f789d145b3135a06f0ed216dd892abcaf968f674bd4127618c  ./GTRCM/TransportGuard.lean
 37365b5f9a5a27abb51d96272701ff27edeef74961672839f461515720996c5b  ./GTRCM/UniverseOrigin.lean
-93adfcb2c6bcc72faaf5bfad92e9c0dc91e08f869606ecf473ef5c97e458b861  ./LOCAL_BUILD.log
-4fa7a093d7b5d2433f885dedf68eded02f2722e550615aafc9965bd1b151608e  ./README.md
+93befa1ded6c7a9c136f243ec9d9df6b79dd41adb640f57bf2bee7cddbc4aba1  ./LOCAL_BUILD.log
+10bb4b1f4cc5cb3924781368eec0e9784b57fe3442264b2ff256ef4fb7d1a712  ./README.md
 496a10657a9cff86da1481ce2b968463b37f943092c31abb39e5aaf1a45ae427  ./lake-manifest.json
 0166148cc5c31b95104e5fb53c3dddd933ca069dcbd38ec65b3b3c3f5038c240  ./lakefile.toml
 55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea  ./lean-toolchain
@@ -666,6 +667,16 @@ e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ./research/202
 93adfcb2c6bcc72faaf5bfad92e9c0dc91e08f869606ecf473ef5c97e458b861  ./research/2026-12-02/negative-boundary/build.log
 dba7a9fff3d2c4078db639a54b29341a89e0d05b49358759434e38a135deec13  ./research/2026-12-02/negative-boundary/control.log
 46910f2a148752bcdebd09fdc31c9c7a4debcb8ff7437a2b635063608f7aca9d  ./research/2026-12-02/negative-boundary/control.py
+cdf3d62846b3916b4af362e253cccb57aed1df511c46d03875fe7924ee6e1fa7  ./research/2026-12-02/negative-selection/PROTOCOL.md
+3392253cc561b38ede6a98c44b6dd4ec8376066cadfa3b75572b1bbc6b8e347b  ./research/2026-12-02/negative-selection/REPORT.md
+617978fea4d126eb94c60cec6d88955b23fb6a7a608ceeb2f63e4731cc93d6c1  ./research/2026-12-02/negative-selection/accepted-v1.lean
+88f79e90c5f1ba6f57b829e92fb1de0cc45b8c46b64c9da194cd631b987eb5b8  ./research/2026-12-02/negative-selection/attempt1.lean
+c10b8dd9ac7643f03fcc3c4169f85016e788684281c709323a045a4f85d1c527  ./research/2026-12-02/negative-selection/attempt1.log
+728f07af40d17d4bc903a4ed063a20bba74399a19a165fee4549238de30f5f55  ./research/2026-12-02/negative-selection/attempt2.lean
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ./research/2026-12-02/negative-selection/attempt2.log
+93befa1ded6c7a9c136f243ec9d9df6b79dd41adb640f57bf2bee7cddbc4aba1  ./research/2026-12-02/negative-selection/build.log
+404c5c414703f14e6695ea96af7c21dd484a427321fe075d68824abff93a8229  ./research/2026-12-02/negative-selection/control.log
+3ed0c55be5013fd80c26f339055525ac7fdd81146e170a7bbcd7da1a4932a6b1  ./research/2026-12-02/negative-selection/control.py
 4d20feca731bf79a7a0617f2122864946824fac947768af7db5c6f38783c25bd  ./research/2026-12-02/physical-contrast/PROTOCOL.md
 0e9583b0d79aa0c8eeb4136d44625011d906e988fdbdf6e86c8adb34ac6fb42b  ./research/2026-12-02/physical-contrast/REPORT.md
 d738924257c34f950a3d9f9ed7d25d96fe3967497e333bee7244bf8e229d30ae  ./research/2026-12-02/physical-contrast/accepted-v1.lean
