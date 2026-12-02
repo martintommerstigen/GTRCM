@@ -1,6 +1,6 @@
-04e5cfc529b70ee15f7201ad4a974c2a58928ce5399d2a949666e289dfce76da  ./ALL_AXIOMS.log
-068c452e3ca0f9922edc1513ed53365ffc9f75be1af9fd7140a970cf81d1d750  ./AuditAll.lean
-d0f1f5bc411ec6ac773184082e57bc2c7c146821dfd4a354ce7ec3b241b53b1b  ./GTRCM.lean
+7b075add2ad5ce8dce96b3802edc37828817ec40bbe8c74ce9cf98cdf8b4e0bd  ./ALL_AXIOMS.log
+c9baaec72aea2355eed4d80a1f1d4982cdf8d33af93cfaf51176a30ee1336db1  ./AuditAll.lean
+2183aa470c545f55e374df5497eb834e92c48d157f6b6edf0691e0e19dc96a3e  ./GTRCM.lean
 c796e012b804f112572d2b75fc1b3a045362c5f90fd0ccd1f4b622f2f1cd1fed  ./GTRCM/AccessRevision.lean
 9ddd3ae5b6dea9e80f2a69bc29e5f71a71ec17a2ac6f54c9b83a66dfde6aa2e0  ./GTRCM/AdaptiveContact.lean
 cf35393444bd25bb1cecf8bf62dc702b5787277a70b601f1698f93cfe2c5f1de  ./GTRCM/AdaptiveExchange.lean
@@ -31,6 +31,7 @@ bdf9cccc2192ed2229b37ab2dece90c14fb7b6704cd570634d272bd4c7cbce1d  ./GTRCM/Histor
 840846b0d500139aff032145375bca3af9308e3aaec602580a476930ac91198d  ./GTRCM/HistoryGeneralization.lean
 97f6004d143b90ca3ceb8a01b6be1a12909152410aa3535eed650c4ab2392dfa  ./GTRCM/IndifferenceCalculus.lean
 b006c9371c446fc35f5feeea267b37459d895c5d61c8fd2d4740b05f00e2edf6  ./GTRCM/InertialBudget.lean
+5d158e15548ae5dcb9781f3d645657ac7be6e388a43ca828130bd7d99f0cacc8  ./GTRCM/JointChange.lean
 13c2dcd3ccb67de71add79170be1531b6af61bb0cc5d33d255d51b066312ff88  ./GTRCM/JointExclusion.lean
 85baafdd674dadfa699f20d19e8ca49b9e958df05d8555951a89a8115db3b1c8  ./GTRCM/LawSelection.lean
 f49be9a202148bdeec026ffd17a839439b889a12feddf960ae78554a4d38ba16  ./GTRCM/LocalContactTransport.lean
@@ -65,8 +66,8 @@ d7cbaf7d48bfed7881ab8fd89af8f45fc6dc7b01fd0cfaa506c42b6d2e6628f8  ./GTRCM/Spectr
 ab3178948353ba418d20eb86e084d47a579ef52b53d63502237a00de7ead5b71  ./GTRCM/StochasticScale.lean
 a3b962002cd128f789d145b3135a06f0ed216dd892abcaf968f674bd4127618c  ./GTRCM/TransportGuard.lean
 37365b5f9a5a27abb51d96272701ff27edeef74961672839f461515720996c5b  ./GTRCM/UniverseOrigin.lean
-33497cc7f55ed15d5536a2f2b5de7eb1402b96856283bd75123a9ea191611a98  ./LOCAL_BUILD.log
-4e10abcd78d0a68b9c02d6f5ba15ce3bf9238114243200af8f2001b8f6faed9e  ./README.md
+8819910c22a0c1af8e71badfb56579ee1e940d144c68351e505de69c21000089  ./LOCAL_BUILD.log
+3dac4ec0c77c8d5edfbe9914ac6919385c088f111b78bef1c7fd857442612c81  ./README.md
 496a10657a9cff86da1481ce2b968463b37f943092c31abb39e5aaf1a45ae427  ./lake-manifest.json
 0166148cc5c31b95104e5fb53c3dddd933ca069dcbd38ec65b3b3c3f5038c240  ./lakefile.toml
 55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea  ./lean-toolchain
@@ -733,6 +734,18 @@ f33859c36edffa178ba7e089c18e374e6f40cdc08236abd2dab97d6320e56636  ./research/202
 674caeead0b98f1198ecbf23b8ffa861865aa569a6c96283bde370d100bd59c5  ./research/2026-12-02/inertial-budget/build.log
 0dbc9fbb39cca0d36d09439488e58c871f742818d68dc1e6697c9eee8546056a  ./research/2026-12-02/inertial-budget/control.log
 755d79a571ea16545247070bab794f6c0ffd68355889452ff6527aa5ad81ce3e  ./research/2026-12-02/inertial-budget/control.py
+181eeed878e191d8529396bb9707e4eaed916f257d5dfdb676d13c44a92c298a  ./research/2026-12-02/joint-change/AuditIncrement.lean
+df8936494441149fdef6dc4fa5c371c2e6ca8927cf6ec74d6580396d85d2216e  ./research/2026-12-02/joint-change/INCREMENT_AXIOMS.log
+6a83d273b2a12b92d0fd57728d9a6cb66a7b6f8eb382ecb178c3c799a471a4fc  ./research/2026-12-02/joint-change/PROTOCOL.md
+a654cae5731c05d5fed5041a6423eadf88accc7b9a0b0241adf843e4447f3c90  ./research/2026-12-02/joint-change/REPORT.md
+5d158e15548ae5dcb9781f3d645657ac7be6e388a43ca828130bd7d99f0cacc8  ./research/2026-12-02/joint-change/accepted-v1.lean
+fa101a494686651d45d942ee7e88eb2541f244ac0ff78908795987c48b5ad1b6  ./research/2026-12-02/joint-change/attempt1.lean
+7bdb838709bd2d967fab390274cfaaad9b1a7b7402e056497b55136a6cf9f1ba  ./research/2026-12-02/joint-change/attempt1.log
+d80a34dd94b54b0221bb7fa1b7f6c0f438ae8c46fe6de1fc14da199780c7abee  ./research/2026-12-02/joint-change/attempt2.lean
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ./research/2026-12-02/joint-change/attempt2.log
+8819910c22a0c1af8e71badfb56579ee1e940d144c68351e505de69c21000089  ./research/2026-12-02/joint-change/build.log
+4ff5f31858d5b7c84f65affdc565e8e4dcc69b1f5f1f7ce21de6bb2bc47ea2ff  ./research/2026-12-02/joint-change/control.log
+40a3aeb0b578ec37b0707ee848b05102eaa0d8a86531ea663f330870e029fd1b  ./research/2026-12-02/joint-change/control.py
 45d64163aea1b5945fc1ee7f5402f796ac4038e334278e2da60c4ca045f59c9f  ./research/2026-12-02/joint-exclusion/PROTOCOL.md
 f27a3bc7a596e8a50dd12ba8300e90b57d7cf50676793aeff4fea90efce4a3a9  ./research/2026-12-02/joint-exclusion/REPORT.md
 13c2dcd3ccb67de71add79170be1531b6af61bb0cc5d33d255d51b066312ff88  ./research/2026-12-02/joint-exclusion/accepted-v1.lean

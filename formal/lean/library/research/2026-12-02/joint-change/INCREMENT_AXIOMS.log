@@ -1,0 +1,17 @@
+'GTRCM.JointChange.joint_change_exclusion' does not depend on any axioms
+'GTRCM.JointChange.coupled_change' does not depend on any axioms
+'GTRCM.JointChange.unilateral_excluded' does not depend on any axioms
+'GTRCM.JointChange.full_trace' does not depend on any axioms
+'GTRCM.JointChange.trace_blindness' does not depend on any axioms
+'GTRCM.JointChange.reversible' does not depend on any axioms
+'GTRCM.JointChange.left_full' does not depend on any axioms
+'GTRCM.JointChange.right_full' does not depend on any axioms
+'GTRCM.JointChange.no_first' does not depend on any axioms
+'GTRCM.JointChange.same_left_traces' does not depend on any axioms
+'GTRCM.JointChange.same_right_traces' does not depend on any axioms
+'GTRCM.JointChange.invariant_vs_change' does not depend on any axioms
+'GTRCM.JointChange.no_common_transition' does not depend on any axioms
+'GTRCM.JointChange.fixed_relative_excludes_single_change' depends on axioms: [propext]
+'GTRCM.JointChange.change_relative_requires_single_change' depends on axioms: [propext]
+'GTRCM.JointChange.singleton_trace' does not depend on any axioms
+'GTRCM.JointChange.joint_distinguishes' does not depend on any axioms

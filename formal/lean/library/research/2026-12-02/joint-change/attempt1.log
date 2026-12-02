@@ -1,0 +1,10 @@
+research/2026-12-02/joint-change/attempt1.lean:112:33: error: unsolved goals
+case false.true.true.false
+h : ¬rel (false, true) = rel (true, false)
+⊢ False
+
+case true.false.false.true
+h : ¬rel (true, false) = rel (false, true)
+⊢ False
+research/2026-12-02/joint-change/attempt1.lean:125:44: error: unknown identifier 's'
+research/2026-12-02/joint-change/attempt1.lean:125:46: error: unknown identifier 's'

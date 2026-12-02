@@ -63,3 +63,4 @@ import GTRCM.ExchangeConstraint
 import GTRCM.AdaptiveExchange
 import GTRCM.GainCapacity
 import GTRCM.SituatedConstraint
+import GTRCM.JointChange
