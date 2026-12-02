@@ -1,0 +1,73 @@
+-- General two-comparison identity. H and P are chosen representations.
+section General
+variable {H P : Type*}
+def lift (C : H → P → P → Prop) (U : H → P → P → H)
+    (s t : H × P) : Prop :=
+  C s.1 s.2 t.2 ∧ t.1=U s.1 s.2 t.2
+
+def observedOne (C : H → P → P → Prop) (U : H → P → P → H)
+    (h : H) (p q : P) : Prop :=
+  ∃ t : H × P, lift C U (h,p) t ∧ t.2=q
+
+def observedTwo (C : H → P → P → Prop) (U : H → P → P → H)
+    (h : H) (p q r : P) : Prop :=
+  ∃ t u : H × P, lift C U (h,p) t ∧ lift C U t u ∧ t.2=q ∧ u.2=r
+
+theorem observed_one_iff (C : H → P → P → Prop) (U : H → P → P → H)
+    (h : H) (p q : P) : observedOne C U h p q ↔ C h p q := by
+  constructor
+  · rintro ⟨t,ht,hq⟩
+    simpa [← hq] using ht.1
+  · intro hp
+    exact ⟨(U h p q,q),⟨hp,rfl⟩,rfl⟩
+
+theorem observed_two_iff (C : H → P → P → Prop) (U : H → P → P → H)
+    (h : H) (p q r : P) :
+    observedTwo C U h p q r ↔ C h p q ∧ C (U h p q) q r := by
+  constructor
+  · rintro ⟨⟨k,t⟩,⟨l,u⟩,ht,hu,hq,hr⟩
+    change t=q at hq
+    change u=r at hr
+    subst t
+    subst u
+    have hk : k=U h p q := ht.2
+    exact ⟨ht.1,hk ▸ hu.1⟩
+  · rintro ⟨hp,hq⟩
+    exact ⟨(U h p q,q),(U (U h p q) q r,r),⟨hp,rfl⟩,⟨hq,rfl⟩,rfl,rfl⟩
+
+theorem update_invisible_one (C : H → P → P → Prop) (U V : H → P → P → H)
+    (h : H) (p q : P) : observedOne C U h p q ↔ observedOne C V h p q :=
+  (observed_one_iff C U h p q).trans (observed_one_iff C V h p q).symm
+
+-- Exact criterion: distinguish *operative* successor profiles, not labels.
+theorem update_equivalence_two (C : H → P → P → Prop) (U V : H → P → P → H)
+    (h : H) (p : P) :
+    (∀ q r, observedTwo C U h p q r ↔ observedTwo C V h p q r) ↔
+    (∀ q, C h p q → ∀ r, C (U h p q) q r ↔ C (V h p q) q r) := by
+  constructor
+  · intro he q hq r
+    constructor
+    · intro hr
+      exact ((observed_two_iff C V h p q r).mp
+        ((he q r).mp ((observed_two_iff C U h p q r).mpr ⟨hq,hr⟩))).2
+    · intro hr
+      exact ((observed_two_iff C U h p q r).mp
+        ((he q r).mpr ((observed_two_iff C V h p q r).mpr ⟨hq,hr⟩))).2
+  · intro he q r
+    rw [observed_two_iff,observed_two_iff]
+    exact ⟨fun ht => ⟨ht.1,(he q ht.1 r).mp ht.2⟩,
+      fun ht => ⟨ht.1,(he q ht.1 r).mpr ht.2⟩⟩
+
+theorem update_separation_witness (C : H → P → P → Prop)
+    (U V : H → P → P → H) (h : H) (p q r : P)
+    (hp : C h p q) (hu : C (U h p q) q r) (hv : ¬ C (V h p q) q r) :
+    observedTwo C U h p q r ∧ ¬ observedTwo C V h p q r :=
+  ⟨(observed_two_iff C U h p q r).mpr ⟨hp,hu⟩,
+    fun ht => hv ((observed_two_iff C V h p q r).mp ht).2⟩
+
+#print axioms observed_one_iff
+#print axioms observed_two_iff
+#print axioms update_invisible_one
+#print axioms update_equivalence_two
+#print axioms update_separation_witness
+end General

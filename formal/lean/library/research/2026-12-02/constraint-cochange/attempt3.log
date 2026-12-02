@@ -1,0 +1,19 @@
+'GTRCM.ConstraintCochange.observed_one_iff' does not depend on any axioms
+'GTRCM.ConstraintCochange.observed_two_iff' does not depend on any axioms
+'GTRCM.ConstraintCochange.update_invisible_one' does not depend on any axioms
+'GTRCM.ConstraintCochange.update_equivalence_two' depends on axioms: [propext]
+'GTRCM.ConstraintCochange.update_separation_witness' does not depend on any axioms
+'GTRCM.ConstraintCochange.one_iff' does not depend on any axioms
+'GTRCM.ConstraintCochange.same_one' depends on axioms: [propext]
+'GTRCM.ConstraintCochange.two_iff' does not depend on any axioms
+'GTRCM.ConstraintCochange.mode_identified' does not depend on any axioms
+'GTRCM.ConstraintCochange.no_common_two' does not depend on any axioms
+'GTRCM.ConstraintCochange.left_full' does not depend on any axioms
+'GTRCM.ConstraintCochange.right_full' does not depend on any axioms
+'GTRCM.ConstraintCochange.regime_full' does not depend on any axioms
+'GTRCM.ConstraintCochange.left_traces' does not depend on any axioms
+'GTRCM.ConstraintCochange.right_traces' does not depend on any axioms
+'GTRCM.ConstraintCochange.regime_traces' does not depend on any axioms
+'GTRCM.ConstraintCochange.regime_change_condition' does not depend on any axioms
+'GTRCM.ConstraintCochange.actual_step_no_external_switch' does not depend on any axioms
+'GTRCM.ConstraintCochange.same_pair_different_profile' does not depend on any axioms

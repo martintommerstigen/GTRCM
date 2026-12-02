@@ -1,0 +1,158 @@
+research/2026-12-02/constraint-cochange/attempt1.lean:48:41: error: tactic 'simp' failed, nested error:
+maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+research/2026-12-02/constraint-cochange/attempt1.lean:48:41: error: tactic 'simp' failed, nested error:
+maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+research/2026-12-02/constraint-cochange/attempt1.lean:48:41: error: tactic 'simp' failed, nested error:
+maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+research/2026-12-02/constraint-cochange/attempt1.lean:48:41: error: tactic 'simp' failed, nested error:
+maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+research/2026-12-02/constraint-cochange/attempt1.lean:74:30: error: failed to synthesize
+  Decidable (advance false (false, false, false) (false, true, true))
+
+Additional diagnostic information may be available using the `set_option diagnostics true` command.
+research/2026-12-02/constraint-cochange/attempt1.lean:74:30: error: failed to synthesize
+  Decidable (advance false (false, false, false) (true, true, true))
+
+Additional diagnostic information may be available using the `set_option diagnostics true` command.
+research/2026-12-02/constraint-cochange/attempt1.lean:74:30: error: failed to synthesize
+  Decidable (advance false (false, false, true) (false, true, true))
+
+Additional diagnostic information may be available using the `set_option diagnostics true` command.
+research/2026-12-02/constraint-cochange/attempt1.lean:74:30: error: failed to synthesize
+  Decidable (advance false (false, false, true) (true, true, true))
+
+Additional diagnostic information may be available using the `set_option diagnostics true` command.
+research/2026-12-02/constraint-cochange/attempt1.lean:74:30: error: failed to synthesize
+  Decidable (advance false (false, true, false) (false, true, true))
+
+Additional diagnostic information may be available using the `set_option diagnostics true` command.
+research/2026-12-02/constraint-cochange/attempt1.lean:74:30: error: failed to synthesize
+  Decidable (advance false (false, true, false) (true, true, true))
+
+Additional diagnostic information may be available using the `set_option diagnostics true` command.
+research/2026-12-02/constraint-cochange/attempt1.lean:74:30: error: failed to synthesize
+  Decidable (advance false (false, true, true) (false, true, true))
+
+Additional diagnostic information may be available using the `set_option diagnostics true` command.
+research/2026-12-02/constraint-cochange/attempt1.lean:74:30: error: failed to synthesize
+  Decidable (advance false (false, true, true) (true, true, true))
+
+Additional diagnostic information may be available using the `set_option diagnostics true` command.
+research/2026-12-02/constraint-cochange/attempt1.lean:74:30: error: failed to synthesize
+  Decidable (advance false (true, false, false) (false, true, true))
+
+Additional diagnostic information may be available using the `set_option diagnostics true` command.
+research/2026-12-02/constraint-cochange/attempt1.lean:74:30: error: failed to synthesize
+  Decidable (advance false (true, false, false) (true, true, true))
+
+Additional diagnostic information may be available using the `set_option diagnostics true` command.
+research/2026-12-02/constraint-cochange/attempt1.lean:74:30: error: failed to synthesize
+  Decidable (advance false (true, false, true) (false, true, true))
+
+Additional diagnostic information may be available using the `set_option diagnostics true` command.
+research/2026-12-02/constraint-cochange/attempt1.lean:74:30: error: failed to synthesize
+  Decidable (advance false (true, false, true) (true, true, true))
+
+Additional diagnostic information may be available using the `set_option diagnostics true` command.
+research/2026-12-02/constraint-cochange/attempt1.lean:74:30: error: failed to synthesize
+  Decidable (advance false (true, true, false) (false, true, true))
+
+Additional diagnostic information may be available using the `set_option diagnostics true` command.
+research/2026-12-02/constraint-cochange/attempt1.lean:74:30: error: failed to synthesize
+  Decidable (advance false (true, true, false) (true, true, true))
+
+Additional diagnostic information may be available using the `set_option diagnostics true` command.
+research/2026-12-02/constraint-cochange/attempt1.lean:74:30: error: failed to synthesize
+  Decidable (advance false (true, true, true) (false, true, true))
+
+Additional diagnostic information may be available using the `set_option diagnostics true` command.
+research/2026-12-02/constraint-cochange/attempt1.lean:74:30: error: failed to synthesize
+  Decidable (advance false (true, true, true) (true, true, true))
+
+Additional diagnostic information may be available using the `set_option diagnostics true` command.
+research/2026-12-02/constraint-cochange/attempt1.lean:74:30: error: failed to synthesize
+  Decidable (advance true (false, false, false) (false, true, true))
+
+Additional diagnostic information may be available using the `set_option diagnostics true` command.
+research/2026-12-02/constraint-cochange/attempt1.lean:74:30: error: failed to synthesize
+  Decidable (advance true (false, false, false) (true, true, true))
+
+Additional diagnostic information may be available using the `set_option diagnostics true` command.
+research/2026-12-02/constraint-cochange/attempt1.lean:74:30: error: failed to synthesize
+  Decidable (advance true (false, false, true) (false, true, true))
+
+Additional diagnostic information may be available using the `set_option diagnostics true` command.
+research/2026-12-02/constraint-cochange/attempt1.lean:74:30: error: failed to synthesize
+  Decidable (advance true (false, false, true) (true, true, true))
+
+Additional diagnostic information may be available using the `set_option diagnostics true` command.
+research/2026-12-02/constraint-cochange/attempt1.lean:74:30: error: failed to synthesize
+  Decidable (advance true (false, true, false) (false, true, true))
+
+Additional diagnostic information may be available using the `set_option diagnostics true` command.
+research/2026-12-02/constraint-cochange/attempt1.lean:74:30: error: failed to synthesize
+  Decidable (advance true (false, true, false) (true, true, true))
+
+Additional diagnostic information may be available using the `set_option diagnostics true` command.
+research/2026-12-02/constraint-cochange/attempt1.lean:74:30: error: failed to synthesize
+  Decidable (advance true (false, true, true) (false, true, true))
+
+Additional diagnostic information may be available using the `set_option diagnostics true` command.
+research/2026-12-02/constraint-cochange/attempt1.lean:74:30: error: failed to synthesize
+  Decidable (advance true (false, true, true) (true, true, true))
+
+Additional diagnostic information may be available using the `set_option diagnostics true` command.
+research/2026-12-02/constraint-cochange/attempt1.lean:74:30: error: failed to synthesize
+  Decidable (advance true (true, false, false) (false, true, true))
+
+Additional diagnostic information may be available using the `set_option diagnostics true` command.
+research/2026-12-02/constraint-cochange/attempt1.lean:74:30: error: failed to synthesize
+  Decidable (advance true (true, false, false) (true, true, true))
+
+Additional diagnostic information may be available using the `set_option diagnostics true` command.
+research/2026-12-02/constraint-cochange/attempt1.lean:74:30: error: failed to synthesize
+  Decidable (advance true (true, false, true) (false, true, true))
+
+Additional diagnostic information may be available using the `set_option diagnostics true` command.
+research/2026-12-02/constraint-cochange/attempt1.lean:74:30: error: failed to synthesize
+  Decidable (advance true (true, false, true) (true, true, true))
+
+Additional diagnostic information may be available using the `set_option diagnostics true` command.
+research/2026-12-02/constraint-cochange/attempt1.lean:74:30: error: failed to synthesize
+  Decidable (advance true (true, true, false) (false, true, true))
+
+Additional diagnostic information may be available using the `set_option diagnostics true` command.
+research/2026-12-02/constraint-cochange/attempt1.lean:74:30: error: failed to synthesize
+  Decidable (advance true (true, true, false) (true, true, true))
+
+Additional diagnostic information may be available using the `set_option diagnostics true` command.
+research/2026-12-02/constraint-cochange/attempt1.lean:74:30: error: failed to synthesize
+  Decidable (advance true (true, true, true) (false, true, true))
+
+Additional diagnostic information may be available using the `set_option diagnostics true` command.
+research/2026-12-02/constraint-cochange/attempt1.lean:74:30: error: failed to synthesize
+  Decidable (advance true (true, true, true) (true, true, true))
+
+Additional diagnostic information may be available using the `set_option diagnostics true` command.
+'GTRCM.ConstraintCochange.one_iff' does not depend on any axioms
+'GTRCM.ConstraintCochange.same_one' depends on axioms: [propext]
+'GTRCM.ConstraintCochange.two_iff' does not depend on any axioms
+'GTRCM.ConstraintCochange.mode_identified' depends on axioms: [sorryAx]
+'GTRCM.ConstraintCochange.no_common_two' depends on axioms: [sorryAx]
+'GTRCM.ConstraintCochange.left_full' does not depend on any axioms
+'GTRCM.ConstraintCochange.right_full' does not depend on any axioms
+'GTRCM.ConstraintCochange.regime_full' depends on axioms: [sorryAx]
+'GTRCM.ConstraintCochange.left_traces' does not depend on any axioms
+'GTRCM.ConstraintCochange.right_traces' does not depend on any axioms
+'GTRCM.ConstraintCochange.regime_traces' depends on axioms: [sorryAx]
+'GTRCM.ConstraintCochange.regime_change_condition' does not depend on any axioms
+'GTRCM.ConstraintCochange.actual_step_no_external_switch' does not depend on any axioms
+'GTRCM.ConstraintCochange.same_pair_different_profile' does not depend on any axioms
