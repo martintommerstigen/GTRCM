@@ -1,0 +1,8 @@
+'GTRCM.FiniteEnergy.backward_sine_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.FiniteEnergy.mode_sine_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.FiniteEnergy.relaxed_mode_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.FiniteEnergy.spectral_energy_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.FiniteEnergy.preparation_interference' depends on axioms: [propext, Classical.choice, Quot.sound]
+research/2026-12-02/finite-energy/attempt4.lean:128:5: error: typeclass instance problem is stuck, it is often due to metavariables
+  MeasureTheory.IsLocallyFiniteMeasure ?m.91413
+'GTRCM.FiniteEnergy.quadrature_bound' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

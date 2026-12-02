@@ -1,0 +1,5 @@
+'GTRCM.FiniteEnergy.backward_sine_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.FiniteEnergy.mode_sine_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.FiniteEnergy.relaxed_mode_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.FiniteEnergy.spectral_energy_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.FiniteEnergy.preparation_interference' depends on axioms: [propext, Classical.choice, Quot.sound]

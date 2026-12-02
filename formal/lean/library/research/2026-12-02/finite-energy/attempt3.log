@@ -1,0 +1,45 @@
+'GTRCM.FiniteEnergy.backward_sine_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.FiniteEnergy.mode_sine_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.FiniteEnergy.relaxed_mode_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.FiniteEnergy.spectral_energy_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.FiniteEnergy.preparation_interference' depends on axioms: [propext, Classical.choice, Quot.sound]
+research/2026-12-02/finite-energy/attempt3.lean:120:14: error: unexpected token '|*'; expected '|' or '|ₘ'
+research/2026-12-02/finite-energy/attempt3.lean:117:51: error: unsolved goals
+case calc.step
+v : ℝ → ℝ
+w T : ℝ
+hT : 0 ≤ T
+hv : Continuous v
+C : ℝ → ℝ := fun t => Real.cos (w * (T - t))
+D : ℝ → ℝ := fun t => Real.sin (w * (T - t))
+A : ℝ := ∫ (t : ℝ) in 0 ..T, v t * C t
+B : ℝ := ∫ (t : ℝ) in 0 ..T, v t * D t
+L : ℝ := ∫ (t : ℝ) in 0 ..T, |v t|
+q : ℝ := √(A ^ 2 + B ^ 2)
+hq : 0 ≤ q
+hq2 : q ^ 2 = A ^ 2 + B ^ 2
+hL : 0 ≤ L
+hcd : ∀ (t : ℝ), C t ^ 2 + D t ^ 2 = 1
+hdot : ∀ (t : ℝ), |A * C t + B * D t| ≤ q
+t : ℝ
+⊢ |v t| ≤ q * |v t|
+research/2026-12-02/finite-energy/attempt3.lean:99:33: error: unsolved goals
+v : ℝ → ℝ
+w T : ℝ
+hT : 0 ≤ T
+hv : Continuous v
+C : ℝ → ℝ := fun t => Real.cos (w * (T - t))
+D : ℝ → ℝ := fun t => Real.sin (w * (T - t))
+A : ℝ := ∫ (t : ℝ) in 0 ..T, v t * C t
+B : ℝ := ∫ (t : ℝ) in 0 ..T, v t * D t
+L : ℝ := ∫ (t : ℝ) in 0 ..T, |v t|
+q : ℝ := √(A ^ 2 + B ^ 2)
+hq : 0 ≤ q
+hq2 : q ^ 2 = A ^ 2 + B ^ 2
+hL : 0 ≤ L
+hcd : ∀ (t : ℝ), C t ^ 2 + D t ^ 2 = 1
+hdot : ∀ (t : ℝ), |A * C t + B * D t| ≤ q
+hm : ∀ (t : ℝ), v t * (A * C t + B * D t) ≤ q * |v t|
+⊢ (∫ (t : ℝ) in 0 ..T, v t * Real.cos (w * (T - t))) ^ 2 + (∫ (t : ℝ) in 0 ..T, v t * Real.sin (w * (T - t))) ^ 2 ≤
+    (∫ (t : ℝ) in 0 ..T, |v t|) ^ 2
+'GTRCM.FiniteEnergy.quadrature_bound' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

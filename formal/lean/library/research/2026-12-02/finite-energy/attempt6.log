@@ -1,0 +1,33 @@
+'GTRCM.FiniteEnergy.backward_sine_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.FiniteEnergy.mode_sine_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.FiniteEnergy.relaxed_mode_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.FiniteEnergy.spectral_energy_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.FiniteEnergy.preparation_interference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.FiniteEnergy.quadrature_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+research/2026-12-02/finite-energy/attempt6.lean:212:15: error: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
+  ?a * ?b⁻¹
+case intro
+v g : ℝ → ℝ
+w T : ℝ
+hw : w ≠ 0
+hT : 0 ≤ T
+hv : Continuous v
+hg : Continuous g
+hvg : ∀ (t : ℝ), HasDerivAt v (g t) t
+h0 : v 0 = 0
+h1 : v T = 0
+ha : w * ∫ (t : ℝ) in 0 ..T, v t * Real.cos (w * (T - t)) = ∫ (t : ℝ) in 0 ..T, g t * Real.sin (w * (T - t))
+hb : w * ∫ (t : ℝ) in 0 ..T, v t * Real.sin (w * (T - t)) = -∫ (t : ℝ) in 0 ..T, g t * Real.cos (w * (T - t))
+he :
+  (∫ (t : ℝ) in 0 ..T, g t * Real.cos (w * (T - t))) ^ 2 + (∫ (t : ℝ) in 0 ..T, g t * Real.sin (w * (T - t))) ^ 2 ≤
+    (∫ (t : ℝ) in 0 ..T, |g t|) ^ 2
+hA :
+  w ^ 2 * (∫ (t : ℝ) in 0 ..T, v t * Real.cos (w * (T - t))) ^ 2 =
+    (∫ (t : ℝ) in 0 ..T, g t * Real.sin (w * (T - t))) ^ 2
+hB :
+  w ^ 2 * (∫ (t : ℝ) in 0 ..T, v t * Real.sin (w * (T - t))) ^ 2 =
+    (∫ (t : ℝ) in 0 ..T, g t * Real.cos (w * (T - t))) ^ 2
+⊢ (∫ (t : ℝ) in 0 ..T, v t * Real.cos (w * (T - t))) ^ 2 + (∫ (t : ℝ) in 0 ..T, v t * Real.sin (w * (T - t))) ^ 2 ≤
+    (w ^ 2)⁻¹ * (∫ (t : ℝ) in 0 ..T, |g t|) ^ 2
+'GTRCM.FiniteEnergy.zero_endpoint_quadratures' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.FiniteEnergy.acceleration_quadrature_bound' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

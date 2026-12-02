@@ -1,0 +1,20 @@
+research/2026-12-02/finite-energy/attempt1.lean:59:8: error: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
+  u T - (0 - w * 0 * Real.sin (w * T))
+case hu
+w c T : ℝ
+r u v : ℝ → ℝ
+hw : w ≠ 0
+hr : ∀ (t : ℝ), HasDerivAt r (u t - c / w ^ 2 * v t) t
+hu : ∀ (t : ℝ), HasDerivAt u (-w ^ 2 * r t) t
+hv : Continuous v
+hr0 : r 0 = 0
+hu0 : u 0 = 0
+h : ∫ (t : ℝ) in 0 ..T, c / w * v t * Real.sin (w * (T - t)) = u T - (0 - w * 0 * Real.sin (w * T))
+⊢ u T = c / w * ∫ (t : ℝ) in 0 ..T, v t * Real.sin (w * (T - t))
+research/2026-12-02/finite-energy/attempt1.lean:68:25: error: unused variable `hq`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+'GTRCM.FiniteEnergy.backward_sine_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.FiniteEnergy.mode_sine_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.FiniteEnergy.relaxed_mode_energy' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'GTRCM.FiniteEnergy.spectral_energy_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.FiniteEnergy.preparation_interference' depends on axioms: [propext, Classical.choice, Quot.sound]

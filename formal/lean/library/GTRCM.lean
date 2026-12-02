@@ -37,3 +37,6 @@ import GTRCM.ScaleMemory
 import GTRCM.MemoryInertia
 import GTRCM.DissipationScale
 import GTRCM.InertialBudget
+
+import GTRCM.FiniteEnergy
+import GTRCM.ContactEnergy

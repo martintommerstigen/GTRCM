@@ -1,0 +1,8 @@
+'GTRCM.ContactEnergy.projection_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.ContactEnergy.sharp_force_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.ContactEnergy.projection_orthogonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.ContactEnergy.energy_partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.ContactEnergy.energy_contact_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.ContactEnergy.common_frequency_port' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.ContactEnergy.common_frequency_dark' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.ContactEnergy.dark_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
