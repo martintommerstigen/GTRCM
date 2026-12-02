@@ -1,0 +1,9 @@
+research/2026-12-02/perturbation-exclusion/attempt1.lean:81:50: error: application type mismatch
+  nonpos_of_mul_nonpos_right he
+argument
+  he
+has type
+  ((1 - eps) * u ^ 2 - eps * t ^ 2) * c ≤ 0 : Prop
+but is expected to have type
+  c * ((1 - eps) * u ^ 2 - eps * t ^ 2) ≤ 0 : Prop
+research/2026-12-02/perturbation-exclusion/attempt1.lean:124:2: error: no goals to be solved

@@ -1,0 +1,19 @@
+import GTRCM
+#print axioms GTRCM.PerturbationExclusion.determinant_transport
+#print axioms GTRCM.PerturbationExclusion.zero_seed_cross
+#print axioms GTRCM.PerturbationExclusion.zero_entropy_cross
+#print axioms GTRCM.PerturbationExclusion.powerR_nonneg
+#print axioms GTRCM.PerturbationExclusion.positive_transport
+#print axioms GTRCM.PerturbationExclusion.pure_conversion_rank_one
+#print axioms GTRCM.PerturbationExclusion.positive_determinant_excludes_pure_conversion
+#print axioms GTRCM.PerturbationExclusion.fraction_iff
+#print axioms GTRCM.PerturbationExclusion.pure_conversion_requires_ratio
+#print axioms GTRCM.PerturbationExclusion.joint_transfer_exclusion
+#print axioms GTRCM.PerturbationExclusion.component_fraction_bound
+#print axioms GTRCM.PerturbationExclusion.invisible_residual
+#print axioms GTRCM.PerturbationExclusion.pure_conversion_no_residual
+#print axioms GTRCM.PerturbationExclusion.unbounded_source_alias
+#print axioms GTRCM.PerturbationExclusion.weighted_density_contrast
+#print axioms GTRCM.PerturbationExclusion.fraction_nonneg
+#print axioms GTRCM.PerturbationExclusion.joint_background_exclusion
+#print axioms GTRCM.PerturbationExclusion.illustrative_exclusion
