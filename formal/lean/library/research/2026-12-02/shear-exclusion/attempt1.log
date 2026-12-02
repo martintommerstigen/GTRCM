@@ -1,0 +1,22 @@
+research/2026-12-02/shear-exclusion/attempt1.lean:33:2: error: tactic 'apply' failed, failed to unify
+  Finset.sum ?m.5248 ?m.5244 = Finset.sum ?m.5248 ?m.5245
+with
+  ∑ i, ∑ j, u i * (g * gamma * (n i * t j + t i * n j)) * v j =
+    g * gamma * ∑ x, (∑ i, u i * n i * (t x * v x) + ∑ i, u i * t i * (n x * v x))
+I : Type u_1
+inst✝ : Fintype I
+g gamma : ℝ
+n t u v : I → ℝ
+⊢ ∑ i, ∑ j, u i * (g * gamma * (n i * t j + t i * n j)) * v j =
+    g * gamma * ∑ x, (∑ i, u i * n i * (t x * v x) + ∑ i, u i * t i * (n x * v x))
+research/2026-12-02/shear-exclusion/attempt1.lean:49:28: error: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
+  dot t n
+I : Type u_1
+inst✝ : Fintype I
+g gamma : ℝ
+n t : I → ℝ
+hn : dot n n = 1
+ht : dot t t = 1
+ho : dot n t = 0
+ho' : dot t n = 0
+⊢ g * gamma * (1 * 1 + 0 * 0) = g * gamma

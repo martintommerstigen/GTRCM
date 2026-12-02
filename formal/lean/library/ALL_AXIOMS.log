@@ -807,3 +807,15 @@
 'GTRCM.ConsequenceExclusion.hidden_constraint' does not depend on any axioms
 'GTRCM.ConsequenceExclusion.performed_contact_excludes_repetition' does not depend on any axioms
 'GTRCM.ConsequenceExclusion.exclusion_can_change' does not depend on any axioms
+'GTRCM.ShearExclusion.dot_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.ShearExclusion.shear_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.ShearExclusion.isotropic_no_shear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.ShearExclusion.shear_traction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.ShearExclusion.shear_incompatible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.ShearExclusion.zero_strain_alias' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.ShearExclusion.same_base_different_constraint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.ShearExclusion.strain_energy_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.ShearExclusion.no_shear_without_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.ShearExclusion.excluded_strain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.ShearExclusion.stress_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.ShearExclusion.stiffness_alias_iff' depends on axioms: [propext, Classical.choice, Quot.sound]

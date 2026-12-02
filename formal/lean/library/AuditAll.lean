@@ -798,3 +798,15 @@ import GTRCM
 #print axioms GTRCM.ConsequenceExclusion.hidden_constraint
 #print axioms GTRCM.ConsequenceExclusion.performed_contact_excludes_repetition
 #print axioms GTRCM.ConsequenceExclusion.exclusion_can_change
+#print axioms GTRCM.ShearExclusion.dot_symm
+#print axioms GTRCM.ShearExclusion.shear_factor
+#print axioms GTRCM.ShearExclusion.isotropic_no_shear
+#print axioms GTRCM.ShearExclusion.shear_traction
+#print axioms GTRCM.ShearExclusion.shear_incompatible
+#print axioms GTRCM.ShearExclusion.zero_strain_alias
+#print axioms GTRCM.ShearExclusion.same_base_different_constraint
+#print axioms GTRCM.ShearExclusion.strain_energy_positive
+#print axioms GTRCM.ShearExclusion.no_shear_without_budget
+#print axioms GTRCM.ShearExclusion.excluded_strain
+#print axioms GTRCM.ShearExclusion.stress_budget
+#print axioms GTRCM.ShearExclusion.stiffness_alias_iff

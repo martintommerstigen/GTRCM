@@ -52,3 +52,4 @@ import GTRCM.NegativeBoundary
 import GTRCM.NegativeSelection
 import GTRCM.IndifferenceCalculus
 import GTRCM.ConsequenceExclusion
+import GTRCM.ShearExclusion
