@@ -1,0 +1,120 @@
+-- A representation of the uncompensated effect in the abstract stack.
+def damagedStep : Instr Bool → List Bool → Option (List Bool)
+  | .push i, s => some (i::s)
+  | .join, y::x::s => some (xor x y::s.map Bool.not)
+  | .join, _ => none
+
+theorem damaged_local (i : Instr Bool) (s : State) :
+    (operate false i s).map decode=damagedStep i (decode s) := by
+  rcases s with ⟨h,s⟩
+  cases i with
+  | push i => simp [operate,decode,damagedStep,xor_cancel]
+  | join =>
+    cases s with
+    | nil => rfl
+    | cons y s =>
+      cases s with
+      | nil => rfl
+      | cons x s => exact uncompensated_join h x y s
+
+theorem damaged_word (w : List (Instr Bool)) (s : State) :
+    (run (operate false) w s).map decode=run damagedStep w (decode s) := by
+  induction w generalizing s with
+  | nil => rfl
+  | cons i w ih =>
+    have hi := damaged_local i s
+    simp only [run]
+    cases hs : operate false i s with
+    | none =>
+      rw [hs] at hi
+      rw [← hi]
+      rfl
+    | some t =>
+      rw [hs] at hi
+      rw [← hi]
+      exact ih t
+
+def parity {I : Type*} : Expr I → Bool
+  | .atom _ => false
+  | .join p q => xor true (xor (parity p) (parity q))
+
+def damagedEval : Expr Bool → Bool
+  | .atom i => i
+  | .join p q => xor (xor (parity q) (damagedEval p)) (damagedEval q)
+
+theorem xor_mask_comp (a b : Bool) (s : List Bool) :
+    (s.map (xor a)).map (xor b)=s.map (xor (xor a b)) := by
+  induction s with
+  | nil => rfl
+  | cons x s ih =>
+    have h : xor b (xor a x)=xor (xor a b) x := by
+      cases a <;> cases b <;> cases x <;> decide
+    simp only [List.map_cons,h,ih]
+
+theorem not_is_mask (s : List Bool) : s.map Bool.not=s.map (xor true) := by
+  induction s with
+  | nil => rfl
+  | cons x s ih =>
+    have h : !x = xor true x := by cases x <;> rfl
+    simp only [List.map_cons,h,ih]
+
+theorem damaged_code (e : Expr Bool) (s : List Bool) :
+    run damagedStep (code e) s=some (damagedEval e :: s.map (xor (parity e))) := by
+  induction e generalizing s with
+  | atom i =>
+    change some (i::s)=some (i::s.map (xor false))
+    have h : s.map (xor false)=s := by
+      induction s with
+      | nil => rfl
+      | cons x s ih =>
+        have hx : xor false x=x := by cases x <;> rfl
+        simp only [List.map_cons,hx,ih]
+    rw [h]
+  | join p q ihp ihq =>
+    simp only [code,run_append,ihp,Option.bind_some,ihq,run,List.map_cons,damagedStep,
+      damagedEval,parity]
+    rw [not_is_mask,xor_mask_comp,xor_mask_comp]
+    have h : xor (xor (parity p) (parity q)) true =
+        xor true (xor (parity p) (parity q)) := by
+      cases parity p <;> cases parity q <;> decide
+    rw [h]
+
+def defect {I : Type*} : Expr I → Bool
+  | .atom _ => false
+  | .join p q => xor (parity q) (xor (defect p) (defect q))
+
+theorem damaged_value (e : Expr Bool) :
+    damagedEval e=xor (defect e) (eval xor id e) := by
+  induction e with
+  | atom i => cases i <;> rfl
+  | join p q ihp ihq =>
+    simp only [damagedEval,defect,eval,ihp,ihq]
+    cases parity q <;> cases defect p <;> cases defect q <;>
+      cases eval xor id p <;> cases eval xor id q <;> decide
+
+theorem exact_damage (e : Expr Bool) (s : State) :
+    (run (operate false) (code e) s).map decode =
+    some (xor (defect e) (eval xor id e) :: (decode s).map (xor (parity e))) := by
+  rw [damaged_word,damaged_code,damaged_value]
+
+theorem defect_iff_correct (e : Expr Bool) (s : State) :
+    (∃ l, (run (operate false) (code e) s).map decode=some (eval xor id e::l))
+      ↔ defect e=false := by
+  rw [exact_damage]
+  constructor
+  · rintro ⟨l,h⟩
+    have he := congrArg List.head? (Option.some.inj h)
+    cases hd : defect e <;> cases hv : eval xor id e <;> simp_all [xor]
+  · intro hd
+    refine ⟨(decode s).map (xor (parity e)),?_⟩
+    rw [hd]
+    cases eval xor id e <;> rfl
+
+#print axioms damaged_local
+#print axioms damaged_word
+#print axioms xor_mask_comp
+#print axioms not_is_mask
+#print axioms damaged_code
+#print axioms damaged_value
+#print axioms exact_damage
+#print axioms defect_iff_correct

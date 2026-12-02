@@ -1,0 +1,21 @@
+research/2026-12-02/retained-operation/attempt2.lean:78:31: error: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'GTRCM.RetainedOperation.run_append' does not depend on any axioms
+'GTRCM.RetainedOperation.abstract_code' depends on axioms: [propext, Quot.sound]
+'GTRCM.RetainedOperation.exact_word' does not depend on any axioms
+'GTRCM.RetainedOperation.exact_iff_words' depends on axioms: [propext, Quot.sound]
+'GTRCM.RetainedOperation.exact_expression' depends on axioms: [propext, Quot.sound]
+'GTRCM.RetainedOperation.word_obstruction' does not depend on any axioms
+'GTRCM.RetainedOperation.xor_cancel' does not depend on any axioms
+'GTRCM.RetainedOperation.transported_read' does not depend on any axioms
+'GTRCM.RetainedOperation.untransported_read' does not depend on any axioms
+'GTRCM.RetainedOperation.transport_tail' depends on axioms: [propext]
+'GTRCM.RetainedOperation.uncompensated_tail' depends on axioms: [propext]
+'GTRCM.RetainedOperation.compensated_exact' depends on axioms: [propext]
+'GTRCM.RetainedOperation.uncompensated_join' depends on axioms: [propext]
+'GTRCM.RetainedOperation.isolated_join_agrees' does not depend on any axioms
+'GTRCM.RetainedOperation.uncompensated_not_exact' does not depend on any axioms
+'GTRCM.RetainedOperation.left_correct' does not depend on any axioms
+'GTRCM.RetainedOperation.right_wrong' does not depend on any axioms
+'GTRCM.RetainedOperation.abstract_agreement' does not depend on any axioms
+'GTRCM.RetainedOperation.compensated_both' does not depend on any axioms

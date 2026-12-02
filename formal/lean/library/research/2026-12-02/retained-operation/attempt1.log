@@ -1,0 +1,45 @@
+research/2026-12-02/retained-operation/attempt1.lean:77:20: error: unknown constant 'Option.bind_some_eq_map'
+research/2026-12-02/retained-operation/attempt1.lean:77:4: error: type mismatch, term
+  hh
+after simplification has type
+  Option.map r ((step i s).bind fun a => some a) = (abstractStep op v i (r s)).bind fun a => some a : Prop
+but is expected to have type
+  Option.map r (step i s) = abstractStep op v i (r s) : Prop
+research/2026-12-02/retained-operation/attempt1.lean:88:33: error: application type mismatch
+  Option.some.inj he
+argument
+  he
+has type
+  Option.map r (run step (code e) s) = some (eval op v e :: r s) : Prop
+but is expected to have type
+  some (r t) = some (eval op v e :: r s) : Prop
+research/2026-12-02/retained-operation/attempt1.lean:144:17: error: unsolved goals
+case mk.join.cons.cons
+h y x : Bool
+s : List Bool
+⊢ Option.map decode (some (!h, xor (!h) (xor (xor h x) (xor h y)) :: List.map not s)) =
+    some (xor (xor h x) (xor h y) :: List.map (xor h) s)
+research/2026-12-02/retained-operation/attempt1.lean:152:69: error: unsolved goals
+h x y : Bool
+s : List Bool
+⊢ Option.map decode (some (!h, xor (!h) (xor (xor h x) (xor h y)) :: s)) =
+    some (xor (xor h x) (xor h y) :: List.map not (List.map (xor h) s))
+'GTRCM.RetainedOperation.run_append' does not depend on any axioms
+'GTRCM.RetainedOperation.abstract_code' depends on axioms: [propext, Quot.sound]
+'GTRCM.RetainedOperation.exact_word' does not depend on any axioms
+'GTRCM.RetainedOperation.exact_iff_words' depends on axioms: [sorryAx]
+'GTRCM.RetainedOperation.exact_expression' depends on axioms: [propext, sorryAx, Quot.sound]
+'GTRCM.RetainedOperation.word_obstruction' does not depend on any axioms
+'GTRCM.RetainedOperation.xor_cancel' does not depend on any axioms
+'GTRCM.RetainedOperation.transported_read' does not depend on any axioms
+'GTRCM.RetainedOperation.untransported_read' does not depend on any axioms
+'GTRCM.RetainedOperation.transport_tail' depends on axioms: [propext]
+'GTRCM.RetainedOperation.uncompensated_tail' depends on axioms: [propext]
+'GTRCM.RetainedOperation.compensated_exact' depends on axioms: [propext, sorryAx]
+'GTRCM.RetainedOperation.uncompensated_join' depends on axioms: [propext, sorryAx]
+'GTRCM.RetainedOperation.isolated_join_agrees' does not depend on any axioms
+'GTRCM.RetainedOperation.uncompensated_not_exact' does not depend on any axioms
+'GTRCM.RetainedOperation.left_correct' does not depend on any axioms
+'GTRCM.RetainedOperation.right_wrong' does not depend on any axioms
+'GTRCM.RetainedOperation.abstract_agreement' does not depend on any axioms
+'GTRCM.RetainedOperation.compensated_both' does not depend on any axioms

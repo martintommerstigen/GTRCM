@@ -1,0 +1,200 @@
+import GTRCM.SharedOperation
+
+namespace GTRCM.RetainedOperation
+open OperativeMathematics
+
+inductive Instr (I : Type*) where
+  | push : I → Instr I
+  | join : Instr I
+
+def code {I : Type*} : Expr I → List (Instr I)
+  | .atom i => [.push i]
+  | .join p q => code p ++ code q ++ [.join]
+
+def abstractStep {I A : Type*} (op : A → A → A) (v : I → A) :
+    Instr I → List A → Option (List A)
+  | .push i, s => some (v i :: s)
+  | .join, y::x::s => some (op x y :: s)
+  | .join, _ => none
+
+def run {I S : Type*} (step : Instr I → S → Option S) :
+    List (Instr I) → S → Option S
+  | [], s => some s
+  | i::w, s => (step i s).bind (run step w)
+
+theorem run_append {I S : Type*} (step : Instr I → S → Option S)
+    (u w : List (Instr I)) (s : S) :
+    run step (u++w) s = (run step u s).bind (run step w) := by
+  induction u generalizing s with
+  | nil => rfl
+  | cons i u ih =>
+    simp only [List.cons_append,run]
+    cases hs : step i s with
+    | none => rfl
+    | some t => exact ih t
+
+theorem abstract_code {I A : Type*} (op : A → A → A) (v : I → A)
+    (e : Expr I) (s : List A) :
+    run (abstractStep op v) (code e) s=some (eval op v e::s) := by
+  induction e generalizing s with
+  | atom i => rfl
+  | join p q ihp ihq =>
+    simp only [code,run_append,ihp,Option.bind_some,ihq,run,abstractStep,eval]
+    rfl
+
+-- Decode the entire retained configuration, not merely the last result.
+def Exact {I S A : Type*} (step : Instr I → S → Option S)
+    (r : S → List A) (op : A → A → A) (v : I → A) : Prop :=
+  ∀ i s, (step i s).map r=abstractStep op v i (r s)
+
+theorem exact_word {I S A : Type*} (step : Instr I → S → Option S)
+    (r : S → List A) (op : A → A → A) (v : I → A)
+    (h : Exact step r op v) (w : List (Instr I)) (s : S) :
+    (run step w s).map r=run (abstractStep op v) w (r s) := by
+  induction w generalizing s with
+  | nil => rfl
+  | cons i w ih =>
+    have hi := h i s
+    simp only [run]
+    cases hs : step i s with
+    | none =>
+      rw [hs] at hi
+      rw [← hi]
+      rfl
+    | some t =>
+      rw [hs] at hi
+      rw [← hi]
+      exact ih t
+
+theorem exact_iff_words {I S A : Type*} (step : Instr I → S → Option S)
+    (r : S → List A) (op : A → A → A) (v : I → A) :
+    Exact step r op v ↔ ∀ w s,
+      (run step w s).map r=run (abstractStep op v) w (r s) := by
+  constructor
+  · exact exact_word step r op v
+  · intro h i s
+    have hh := h [i] s
+    simpa only [run,Option.bind_some_eq_map,Option.map_id_fun] using hh
+
+theorem exact_expression {I S A : Type*} (step : Instr I → S → Option S)
+    (r : S → List A) (op : A → A → A) (v : I → A)
+    (h : Exact step r op v) (e : Expr I) (s : S) :
+    ∃ t,run step (code e) s=some t ∧ r t=eval op v e::r s := by
+  have he := exact_word step r op v h (code e) s
+  rw [abstract_code] at he
+  cases hs : run step (code e) s with
+  | none => simp [hs] at he
+  | some t =>
+    exact ⟨t,rfl,Option.some.inj he⟩
+
+-- A local retained discrepancy cannot be repaired by asserting
+-- equality of the newest result alone.
+theorem word_obstruction {I S A : Type*} (step : Instr I → S → Option S)
+    (r : S → List A) (op : A → A → A) (v : I → A)
+    (i : Instr I) (s : S)
+    (h : (step i s).map r ≠ abstractStep op v i (r s)) :
+    ¬ Exact step r op v := fun he => h (he i s)
+
+abbrev State := Bool × List Bool
+abbrev xor (a b : Bool) : Bool := a != b
+
+-- Encoding/read are relative to a frame. At each join the frame
+-- flips. A compensated operation transports the old retained bits.
+def decode (s : State) : List Bool := s.2.map (xor s.1)
+
+def operate (compensate : Bool) : Instr Bool → State → Option State
+  | .push i, (h,s) => some (h,xor h i::s)
+  | .join, (h,y::x::s) =>
+      some (!h, xor (!h) (xor (xor h x) (xor h y)) ::
+        if compensate then s.map Bool.not else s)
+  | .join, _ => none
+
+theorem xor_cancel (h x : Bool) : xor h (xor h x)=x := by
+  cases h <;> cases x <;> decide
+
+theorem transported_read (h x : Bool) : xor (!h) (!x)=xor h x := by
+  cases h <;> cases x <;> decide
+
+theorem untransported_read (h x : Bool) : xor (!h) x= !(xor h x) := by
+  cases h <;> cases x <;> decide
+
+theorem transport_tail (h : Bool) (s : List Bool) :
+    (s.map Bool.not).map (xor (!h))=s.map (xor h) := by
+  induction s with
+  | nil => rfl
+  | cons x s ih => simp only [List.map_cons,transported_read,ih]
+
+theorem uncompensated_tail (h : Bool) (s : List Bool) :
+    s.map (xor (!h))=(s.map (xor h)).map Bool.not := by
+  induction s with
+  | nil => rfl
+  | cons x s ih => simp only [List.map_cons,untransported_read,ih]
+
+theorem compensated_exact : Exact (operate true) decode xor id := by
+  intro i s
+  rcases s with ⟨h,s⟩
+  cases i with
+  | push i => simp [operate,decode,abstractStep,xor_cancel]
+  | join =>
+    cases s with
+    | nil => rfl
+    | cons y s =>
+      cases s with
+      | nil => rfl
+      | cons x s =>
+        simp only [operate,Option.map_some,decode,List.map_cons,abstractStep,
+          Bool.true_eq,if_true,xor_cancel,transport_tail]
+
+-- Both modes return the correct newly computed value; in the
+-- uncompensated mode the old retained abstract values are flipped.
+theorem uncompensated_join (h x y : Bool) (s : List Bool) :
+    (operate false .join (h,y::x::s)).map decode =
+    some (xor (xor h x) (xor h y) :: (decode (h,s)).map Bool.not) := by
+  simp only [operate,Option.map_some,decode,List.map_cons,Bool.false_eq_true,
+    if_false,xor_cancel,uncompensated_tail]
+
+theorem isolated_join_agrees (h x y : Bool) :
+    (operate false .join (h,[y,x])).map decode =
+    (operate true .join (h,[y,x])).map decode := by
+  cases h <;> cases x <;> cases y <;> rfl
+
+theorem uncompensated_not_exact : ¬ Exact (operate false) decode xor id := by
+  apply word_obstruction (operate false) decode xor id .join (false,[false,false,false])
+  decide
+
+def leftTree : Expr Bool := .join (.join (.atom false) (.atom false)) (.atom false)
+def rightTree : Expr Bool := .join (.atom false) (.join (.atom false) (.atom false))
+
+theorem left_correct : (run (operate false) (code leftTree) (false,[])).map decode =
+    some [false] := by rfl
+
+theorem right_wrong : (run (operate false) (code rightTree) (false,[])).map decode =
+    some [true] := by rfl
+
+theorem abstract_agreement : eval xor id leftTree=eval xor id rightTree := by rfl
+
+theorem compensated_both :
+    (run (operate true) (code leftTree) (false,[])).map decode=some [false] ∧
+    (run (operate true) (code rightTree) (false,[])).map decode=some [false] := by
+  exact ⟨rfl,rfl⟩
+
+#print axioms run_append
+#print axioms abstract_code
+#print axioms exact_word
+#print axioms exact_iff_words
+#print axioms exact_expression
+#print axioms word_obstruction
+#print axioms xor_cancel
+#print axioms transported_read
+#print axioms untransported_read
+#print axioms transport_tail
+#print axioms uncompensated_tail
+#print axioms compensated_exact
+#print axioms uncompensated_join
+#print axioms isolated_join_agrees
+#print axioms uncompensated_not_exact
+#print axioms left_correct
+#print axioms right_wrong
+#print axioms abstract_agreement
+#print axioms compensated_both
+end GTRCM.RetainedOperation

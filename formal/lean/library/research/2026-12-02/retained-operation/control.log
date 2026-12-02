@@ -1,0 +1,3 @@
+{'tree_assignments': 3238, 'full_state_comparisons': 194280, 'uncompensated_wrong_value': 46800, 'uncompensated_changed_prefix': 77616, 'uncompensated_correct_value_changed_prefix': 40432}
+BAD_SHAPES_BY_LEAVES [(1, 0, 1), (2, 0, 1), (3, 1, 2), (4, 3, 5), (5, 7, 14), (6, 20, 42)]
+PASS

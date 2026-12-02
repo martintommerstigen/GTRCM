@@ -1,0 +1,50 @@
+'GTRCM.RetainedOperation.run_append' does not depend on any axioms
+'GTRCM.RetainedOperation.abstract_code' depends on axioms: [propext, Quot.sound]
+'GTRCM.RetainedOperation.exact_word' does not depend on any axioms
+'GTRCM.RetainedOperation.exact_iff_words' depends on axioms: [propext, Quot.sound]
+'GTRCM.RetainedOperation.exact_expression' depends on axioms: [propext, Quot.sound]
+'GTRCM.RetainedOperation.word_obstruction' does not depend on any axioms
+'GTRCM.RetainedOperation.xor_cancel' does not depend on any axioms
+'GTRCM.RetainedOperation.transported_read' does not depend on any axioms
+'GTRCM.RetainedOperation.untransported_read' does not depend on any axioms
+'GTRCM.RetainedOperation.transport_tail' depends on axioms: [propext]
+'GTRCM.RetainedOperation.uncompensated_tail' depends on axioms: [propext]
+'GTRCM.RetainedOperation.compensated_exact' depends on axioms: [propext]
+'GTRCM.RetainedOperation.uncompensated_join' depends on axioms: [propext]
+'GTRCM.RetainedOperation.isolated_join_agrees' does not depend on any axioms
+'GTRCM.RetainedOperation.uncompensated_not_exact' does not depend on any axioms
+'GTRCM.RetainedOperation.left_correct' does not depend on any axioms
+'GTRCM.RetainedOperation.right_wrong' does not depend on any axioms
+'GTRCM.RetainedOperation.abstract_agreement' does not depend on any axioms
+'GTRCM.RetainedOperation.compensated_both' does not depend on any axioms
+research/2026-12-02/retained-operation/attempt4.lean:260:16: error: unsolved goals
+case cons
+x : Bool
+s : List Bool
+ih : List.map not s = List.map (xor true) s
+h : (!decide (x = xor true x)) = true
+⊢ (!x) :: List.map (xor true) s = xor true x :: List.map (xor true) s
+research/2026-12-02/retained-operation/attempt4.lean:279:8: error: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
+  List.map not ?s
+case join
+p q : Expr Bool
+ihp : ∀ (s : List Bool), run damagedStep (code p) s = some (damagedEval p :: List.map (xor (parity p)) s)
+ihq : ∀ (s : List Bool), run damagedStep (code q) s = some (damagedEval q :: List.map (xor (parity q)) s)
+s : List Bool
+⊢ (((some (damagedEval p :: List.map (xor (parity p)) s)).bind fun a =>
+          some (damagedEval q :: List.map (xor (parity q)) a)).bind
+      fun a =>
+      match Instr.join, a with
+      | Instr.push i, s => some (i :: s)
+      | Instr.join, y :: x :: s => some (xor x y :: List.map not s)
+      | Instr.join, x => none) =
+    some
+      (xor (xor (parity q) (damagedEval p)) (damagedEval q) :: List.map (xor (xor true (xor (parity p) (parity q)))) s)
+'GTRCM.RetainedOperation.damaged_local' depends on axioms: [propext]
+'GTRCM.RetainedOperation.damaged_word' depends on axioms: [propext]
+'GTRCM.RetainedOperation.xor_mask_comp' depends on axioms: [propext]
+'GTRCM.RetainedOperation.not_is_mask' depends on axioms: [sorryAx]
+'GTRCM.RetainedOperation.damaged_code' depends on axioms: [propext, sorryAx]
+'GTRCM.RetainedOperation.damaged_value' does not depend on any axioms
+'GTRCM.RetainedOperation.exact_damage' depends on axioms: [propext, sorryAx]
+'GTRCM.RetainedOperation.defect_iff_correct' depends on axioms: [propext, sorryAx]

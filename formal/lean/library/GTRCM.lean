@@ -72,3 +72,5 @@ import GTRCM.OperativeMathematics
 import GTRCM.OperativeEquivalence
 
 import GTRCM.SharedOperation
+
+import GTRCM.RetainedOperation
