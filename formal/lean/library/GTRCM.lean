@@ -66,3 +66,5 @@ import GTRCM.SituatedConstraint
 import GTRCM.JointChange
 
 import GTRCM.ConstraintCochange
+
+import GTRCM.OperativeMathematics

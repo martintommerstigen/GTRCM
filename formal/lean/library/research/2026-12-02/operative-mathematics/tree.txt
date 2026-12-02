@@ -1,0 +1,78 @@
+-- General expression trees: the chosen actual intermediate consequences
+-- must be usable throughout the whole expression, not just pairwise.
+inductive Expr (I : Type*) where
+  | atom : I → Expr I
+  | join : Expr I → Expr I → Expr I
+
+def eval {I A : Type*} (op : A → A → A) (v : I → A) : Expr I → A
+  | .atom i => v i
+  | .join p q => op (eval op v p) (eval op v q)
+
+inductive Realizes {I X : Type*} (T : X → X → X → Prop) (v : I → X) : Expr I → X → Prop
+  | atom (i : I) : Realizes T v (.atom i) (v i)
+  | join {p q : Expr I} {x y z : X} :
+      Realizes T v p x → Realizes T v q y → T x y z → Realizes T v (.join p q) z
+
+theorem expression_sound {I X A : Type*} (T : X → X → X → Prop)
+    (read : X → A) (op : A → A → A) (hs : Sound T read op)
+    (v : I → X) (e : Expr I) (z : X) (h : Realizes T v e z) :
+    read z=eval op (read ∘ v) e := by
+  induction h with
+  | atom i => rfl
+  | join hp hq ht ihp ihq =>
+    exact (hs _ _ _ ht).trans (congrArg₂ op ihp ihq)
+
+theorem expression_closed {I X : Type*} (T : X → X → X → Prop)
+    (D : X → Prop) (v : I → X) (hv : ∀ i,D (v i))
+    (h : ∀ x y,D x → D y → ∃ z,T x y z ∧ D z)
+    (e : Expr I) : ∃ z,Realizes T v e z ∧ D z := by
+  induction e with
+  | atom i => exact ⟨v i,Realizes.atom i,hv i⟩
+  | join p q ihp ihq =>
+    obtain ⟨x,hx,dx⟩ := ihp
+    obtain ⟨y,hy,dy⟩ := ihq
+    obtain ⟨z,hz,dz⟩ := h x y dx dy
+    exact ⟨z,Realizes.join hx hy hz,dz⟩
+
+theorem expression_correct_closed {I X A : Type*} (T : X → X → X → Prop)
+    (read : X → A) (op : A → A → A) (hs : Sound T read op)
+    (D : X → Prop) (v : I → X) (hv : ∀ i,D (v i))
+    (h : ∀ x y,D x → D y → ∃ z,T x y z ∧ D z) (e : Expr I) :
+    ∃ z,Realizes T v e z ∧ D z ∧ read z=eval op (read ∘ v) e := by
+  obtain ⟨z,hz,dz⟩ := expression_closed T D v hv h e
+  exact ⟨z,hz,dz,expression_sound T read op hs v e z hz⟩
+
+-- Relabeling concrete witnesses exactly preserves realizability.
+theorem transport_expr {I X Y : Type*} (T : X → X → X → Prop)
+    (U : Y → Y → Y → Prop) (f : X → Y)
+    (hf : ∀ x y z,T x y z → U (f x) (f y) (f z))
+    (v : I → X) (e : Expr I) (z : X) (h : Realizes T v e z) :
+    Realizes U (f ∘ v) e (f z) := by
+  induction h with
+  | atom i => exact Realizes.atom i
+  | join hp hq ht ihp ihq => exact Realizes.join ihp ihq (hf _ _ _ ht)
+
+theorem transport_expr_exact {I X Y : Type*} (T : X → X → X → Prop)
+    (U : Y → Y → Y → Prop) (f : X ≃ Y)
+    (hf : ∀ x y z,T x y z ↔ U (f x) (f y) (f z))
+    (v : I → X) (e : Expr I) (z : X) :
+    Realizes T v e z ↔ Realizes U (f ∘ v) e (f z) := by
+  constructor
+  · exact transport_expr T U f (fun x y z => (hf x y z).mp) v e z
+  · intro h
+    have hb : ∀ x y z,U x y z → T (f.symm x) (f.symm y) (f.symm z) := by
+      intro x y z hh
+      apply (hf _ _ _).mpr
+      simpa only [Equiv.apply_symm_apply] using hh
+    have he := transport_expr U T f.symm hb (f ∘ v) e (f z) h
+    have hv : (f.symm ∘ (f ∘ v))=v := by
+      funext i
+      exact f.symm_apply_apply (v i)
+    rw [hv,Equiv.symm_apply_apply] at he
+    exact he
+
+#print axioms expression_sound
+#print axioms expression_closed
+#print axioms expression_correct_closed
+#print axioms transport_expr
+#print axioms transport_expr_exact

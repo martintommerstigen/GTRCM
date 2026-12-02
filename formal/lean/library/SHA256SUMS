@@ -1,6 +1,6 @@
-86b3ed5e7e6aa3f03662054dc6498a292caf1c4fa7076ceb5119bea5b4eaad75  ./ALL_AXIOMS.log
-a41c18ca0843e5a6f5b93bb67e07fc124d1ab423067ee358197333f5ac895301  ./AuditAll.lean
-fd98ca6edf47b194e3649afaeb33c2cec199c662f32457ee4ea4be6f3323e182  ./GTRCM.lean
+f8a27bec153c3e33f7b2f321b0fc298b76e182f75eb601af708d1abc28e9dd6a  ./ALL_AXIOMS.log
+b0e125dcc04d2560357c73201cafb780c0363905a9e91cdc1a2b44f96e6342d1  ./AuditAll.lean
+c9ed6fdcf90ac90083b7f08e228a22dd3f698823c89eee28c51849bd7d2e0c11  ./GTRCM.lean
 c796e012b804f112572d2b75fc1b3a045362c5f90fd0ccd1f4b622f2f1cd1fed  ./GTRCM/AccessRevision.lean
 9ddd3ae5b6dea9e80f2a69bc29e5f71a71ec17a2ac6f54c9b83a66dfde6aa2e0  ./GTRCM/AdaptiveContact.lean
 cf35393444bd25bb1cecf8bf62dc702b5787277a70b601f1698f93cfe2c5f1de  ./GTRCM/AdaptiveExchange.lean
@@ -42,6 +42,7 @@ c2d24c0d89d9014e315e861b1825cb0a054b47f3f9a111cab1397c2eb2058d80  ./GTRCM/Mutual
 0e66ae97274a4ff2578fe3667931d351ce57a36b327d5a48994db16c1a5d6d9c  ./GTRCM/NegativeBoundary.lean
 617978fea4d126eb94c60cec6d88955b23fb6a7a608ceeb2f63e4731cc93d6c1  ./GTRCM/NegativeSelection.lean
 2c6df179a7d2c5182445b162648996b3464af88b2f0f3133287e9a46cd4cce60  ./GTRCM/NonlinearSector.lean
+88f89041d8a8ec7a685cf7de9b3daef40451efe9b52b9e6138944f2c98c342e1  ./GTRCM/OperativeMathematics.lean
 04ad60d5187c411f18764cbf0b1fde304edbab8dfeeb707d80c93e80d648eba0  ./GTRCM/OperativeResponse.lean
 f4a78693df073131c67f316beda5c16d28fce1eb99812cb2619d4a74f84a3cb6  ./GTRCM/OriginOrder.lean
 591e7a6224d006a693f4d3c0dea0ab0c171ed37d4691ffb98926461dcfbb72b6  ./GTRCM/Partness.lean
@@ -67,8 +68,8 @@ d7cbaf7d48bfed7881ab8fd89af8f45fc6dc7b01fd0cfaa506c42b6d2e6628f8  ./GTRCM/Spectr
 ab3178948353ba418d20eb86e084d47a579ef52b53d63502237a00de7ead5b71  ./GTRCM/StochasticScale.lean
 a3b962002cd128f789d145b3135a06f0ed216dd892abcaf968f674bd4127618c  ./GTRCM/TransportGuard.lean
 37365b5f9a5a27abb51d96272701ff27edeef74961672839f461515720996c5b  ./GTRCM/UniverseOrigin.lean
-58c1a318c516a2099700ac51cd6abe4c3aa75dc4d227a821efe175c04c57c9bd  ./LOCAL_BUILD.log
-4b977a1cf087b84fdfffc20bb7c7478f4846bc3937abd4db8b88274ddc742bee  ./README.md
+50c75fc9a552026d2fc8647e3e9f9eb3f54be9564df82e6c1549db91a1e0c1b9  ./LOCAL_BUILD.log
+d26fa40dbd55b575eb6f498d885885c656b74514093078f12099f6d5afe84dd7  ./README.md
 496a10657a9cff86da1481ce2b968463b37f943092c31abb39e5aaf1a45ae427  ./lake-manifest.json
 0166148cc5c31b95104e5fb53c3dddd933ca069dcbd38ec65b3b3c3f5038c240  ./lakefile.toml
 55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea  ./lean-toolchain
@@ -813,6 +814,16 @@ e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ./research/202
 93befa1ded6c7a9c136f243ec9d9df6b79dd41adb640f57bf2bee7cddbc4aba1  ./research/2026-12-02/negative-selection/build.log
 404c5c414703f14e6695ea96af7c21dd484a427321fe075d68824abff93a8229  ./research/2026-12-02/negative-selection/control.log
 3ed0c55be5013fd80c26f339055525ac7fdd81146e170a7bbcd7da1a4932a6b1  ./research/2026-12-02/negative-selection/control.py
+2acf7e35ce0b7429a6a2e19d94fcb95e4704c4f312b70c5e3edec902c822c7d2  ./research/2026-12-02/operative-mathematics/PROTOCOL.md
+0b2419b9c652169a6b0f8d8474584b47ab29ff3010876f40725ab78a5b93750c  ./research/2026-12-02/operative-mathematics/REPORT.md
+632256c7e424b38fa66cb4513e384e45c3d9a2799dddb2886a82c27cbe9cfdac  ./research/2026-12-02/operative-mathematics/attempt1.lean
+d91d58167e163bc5da2b82499e879bad2a47444375f3360baf1f042e7f7a1257  ./research/2026-12-02/operative-mathematics/attempt1.log
+88f89041d8a8ec7a685cf7de9b3daef40451efe9b52b9e6138944f2c98c342e1  ./research/2026-12-02/operative-mathematics/attempt2.lean
+93685827286d9fd98d6bce35de31ea000f530b0611ad95fcb6a0e130b2cfe023  ./research/2026-12-02/operative-mathematics/attempt2.log
+50c75fc9a552026d2fc8647e3e9f9eb3f54be9564df82e6c1549db91a1e0c1b9  ./research/2026-12-02/operative-mathematics/build.log
+507b4206774c9de76af9a201d2751fc0ba5f79e3caa0714f3922cfef31801b26  ./research/2026-12-02/operative-mathematics/control.log
+fea785e5ea9d735dba587580342a1fd238be58165375726815bb7cf73e002471  ./research/2026-12-02/operative-mathematics/control.py
+f8cb498c7b9d0d8c891481d86fbdaf0dd110924c35c30178f752ee9b9f947ed9  ./research/2026-12-02/operative-mathematics/tree.txt
 105977de36e50b0c0549f49f19dd5ab4eb427185d54eca0e097323241f453405  ./research/2026-12-02/origin-order/PROTOCOL.md
 2172db4ddccab33ac33519cb5dde9208ce50aa28b296ea4a9288f7a2870b245e  ./research/2026-12-02/origin-order/REPORT.md
 f4a78693df073131c67f316beda5c16d28fce1eb99812cb2619d4a74f84a3cb6  ./research/2026-12-02/origin-order/accepted-v1.lean

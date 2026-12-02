@@ -1,0 +1,17 @@
+'GTRCM.OperativeMathematics.left_sound' does not depend on any axioms
+'GTRCM.OperativeMathematics.right_sound' does not depend on any axioms
+'GTRCM.OperativeMathematics.associative_read' does not depend on any axioms
+'GTRCM.OperativeMathematics.left_exists_iff' does not depend on any axioms
+'GTRCM.OperativeMathematics.right_exists_iff' does not depend on any axioms
+'GTRCM.OperativeMathematics.left_obstruction' does not depend on any axioms
+'GTRCM.OperativeMathematics.realized_implies_semantic' does not depend on any axioms
+'GTRCM.OperativeMathematics.semantic_lifts' does not depend on any axioms
+'GTRCM.OperativeMathematics.infer_associative' does not depend on any axioms
+'GTRCM.OperativeMathematics.gate_sound' does not depend on any axioms
+'GTRCM.OperativeMathematics.xor_associative' does not depend on any axioms
+'GTRCM.OperativeMathematics.gate_all_pairs' does not depend on any axioms
+'GTRCM.OperativeMathematics.gate_no_left' does not depend on any axioms
+'GTRCM.OperativeMathematics.gate_right' does not depend on any axioms
+'GTRCM.OperativeMathematics.gate_sem_left' does not depend on any axioms
+'GTRCM.OperativeMathematics.gate_real_left_impossible' does not depend on any axioms
+'GTRCM.OperativeMathematics.same_label_different_access' does not depend on any axioms
