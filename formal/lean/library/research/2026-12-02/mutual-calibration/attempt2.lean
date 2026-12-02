@@ -1,0 +1,104 @@
+import GTRCM.StochasticScale
+namespace GTRCM
+namespace MutualCalibration
+open BigOperators
+
+-- A represented reciprocal mechanical network, not pre-individuated ontology.
+noncomputable def accel {I : Type*} [Fintype I]
+    (m : I → ℝ) (k : I → I → ℝ) (x : I → ℝ) (i : I) : ℝ :=
+  (∑ j,k i j*(x j-x i))/m i
+
+noncomputable def response {I : Type*} (m : I → ℝ) (k : I → I → ℝ)
+    (i j : I) : ℝ := k i j/m i
+
+theorem reciprocal_balance {I : Type*} (m : I → ℝ) (k : I → I → ℝ)
+    (i j : I) (hi : m i ≠ 0) (hj : m j ≠ 0) (hk : k i j=k j i) :
+    m i*response m k i j=m j*response m k j i := by
+  unfold response
+  field_simp
+  exact hk
+
+theorem pair_mass_ratio {I : Type*} (m : I → ℝ) (k : I → I → ℝ)
+    (i j : I) (hi : m i ≠ 0) (hj : m j ≠ 0) (hk : k i j=k j i)
+    (h : k i j ≠ 0) :
+    response m k j i/response m k i j=m i/m j := by
+  unfold response
+  rw [← hk]
+  field_simp
+  ring
+
+theorem relative_impulse (m n f : ℝ) (hm : m ≠ 0) (hn : n ≠ 0) :
+    m*(f/m)+n*(-f/n)=0 := by
+  field_simp
+  ring
+
+theorem scale_response {I : Type*} (m : I → ℝ) (k : I → I → ℝ)
+    (c : ℝ) (hc : c ≠ 0) (i j : I) :
+    response (fun i => c*m i) (fun i j => c*k i j) i j=response m k i j := by
+  unfold response
+  exact mul_div_mul_left _ _ hc
+
+theorem scale_accel {I : Type*} [Fintype I] (m : I → ℝ) (k : I → I → ℝ)
+    (c : ℝ) (hc : c ≠ 0) (x : I → ℝ) (i : I) :
+    accel (fun i => c*m i) (fun i j => c*k i j) x i=accel m k x i := by
+  unfold accel
+  simp_rw [mul_assoc,← Finset.mul_sum]
+  exact mul_div_mul_left _ _ hc
+
+theorem common_response_edge {I : Type*} (m n : I → ℝ) (A : I → I → ℝ)
+    (hm : ∀ i, 0 < m i) (hn : ∀ i, 0 < n i)
+    (h1 : ∀ i j,m i*A i j=m j*A j i)
+    (h2 : ∀ i j,n i*A i j=n j*A j i)
+    (i j : I) (hij : A i j ≠ 0) :
+    n i/m i=n j/m j := by
+  have hh : (n i*m j-n j*m i)*A i j=0 := by
+    calc
+      _ = m j*(n i*A i j)-n j*(m i*A i j) := by ring
+      _ = _ := by rw [h2 i j,h1 i j]; ring
+  have hz := (mul_eq_zero.mp hh).resolve_right hij
+  apply (div_eq_div_iff (ne_of_gt (hm i)) (ne_of_gt (hm j))).mpr
+  linarith
+
+theorem common_response_path {I : Type*} (m n : I → ℝ) (A : I → I → ℝ)
+    (hm : ∀ i, 0 < m i) (hn : ∀ i, 0 < n i)
+    (h1 : ∀ i j,m i*A i j=m j*A j i)
+    (h2 : ∀ i j,n i*A i j=n j*A j i)
+    (x : ℕ → I) (N : ℕ) (hx : ∀ t<N,A (x t) (x (t+1)) ≠ 0) :
+    n (x N)/m (x N)=n (x 0)/m (x 0) := by
+  induction N with
+  | zero => rfl
+  | succ N ih =>
+    exact (common_response_edge m n A hm hn h1 h2 (x N) (x (N+1))
+      (hx N (Nat.lt_succ_self N))).symm.trans
+      (ih (fun t ht => hx t (Nat.lt_trans ht (Nat.lt_succ_self N))))
+
+theorem triangle_consistency {I : Type*} (m : I → ℝ) (A : I → I → ℝ)
+    (hm : ∀ i,m i ≠ 0) (h : ∀ i j,m i*A i j=m j*A j i) (i j l : I) :
+    A i j*A j l*A l i=A j i*A l j*A i l := by
+  have he : (m i*m j*m l)*(A i j*A j l*A l i) =
+      (m i*m j*m l)*(A j i*A l j*A i l) := by
+    calc
+      _ = (m i*A i j)*(m j*A j l)*(m l*A l i) := by ring
+      _ = _ := by rw [h i j,h j l,h l i]; ring
+  exact mul_left_cancel₀ (mul_ne_zero (mul_ne_zero (hm i) (hm j)) (hm l)) he
+
+theorem joint_power (f v w : ℝ) : f*v+(-f)*w=f*(v-w) := by ring
+
+theorem pair_energy_derivative (m n k : ℝ) (x y v w : ℝ → ℝ) (t : ℝ)
+    (hm : m ≠ 0) (hn : n ≠ 0)
+    (hx : HasDerivAt x (v t) t) (hy : HasDerivAt y (w t) t)
+    (hv : HasDerivAt v (k*(y t-x t)/m) t)
+    (hw : HasDerivAt w (k*(x t-y t)/n) t) :
+    HasDerivAt (fun s => (m*(v s)^2+n*(w s)^2+k*(x s-y s)^2)/2) 0 t := by
+  convert (((hv.pow 2).const_mul m).add ((hw.pow 2).const_mul n) |>.add
+    (((hx.sub hy).pow 2).const_mul k)).div_const 2 using 1
+  field_simp
+  ring
+
+#print axioms reciprocal_balance
+#print axioms pair_mass_ratio
+#print axioms common_response_path
+#print axioms triangle_consistency
+#print axioms pair_energy_derivative
+end MutualCalibration
+end GTRCM

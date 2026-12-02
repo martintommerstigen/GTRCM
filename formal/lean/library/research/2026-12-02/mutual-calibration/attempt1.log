@@ -1,0 +1,25 @@
+research/2026-12-02/mutual-calibration/attempt1.lean:24:49: error: unsolved goals
+I : Type u_1
+m : I → ℝ
+k : I → I → ℝ
+i j : I
+hi : m i ≠ 0
+hj : m j ≠ 0
+hk : k i j = k j i
+h : k i j ≠ 0
+⊢ k i j * m i * m j = m i * (m j * k i j)
+research/2026-12-02/mutual-calibration/attempt1.lean:48:14: error: typeclass instance problem is stuck, it is often due to metavariables
+  OfNat (Matroid ?m.1947) 0
+numerals are polymorphic in Lean, but the numeral `0` cannot be used in a context where the expected type is
+  Matroid ?m.1947
+due to the absence of the instance above
+research/2026-12-02/mutual-calibration/attempt1.lean:62:14: error: typeclass instance problem is stuck, it is often due to metavariables
+  OfNat (Matroid ?m.2450) 0
+numerals are polymorphic in Lean, but the numeral `0` cannot be used in a context where the expected type is
+  Matroid ?m.2450
+due to the absence of the instance above
+'GTRCM.MutualCalibration.reciprocal_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.MutualCalibration.pair_mass_ratio' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+research/2026-12-02/mutual-calibration/attempt1.lean:99:14: error: unknown constant 'common_response_path'
+'GTRCM.MutualCalibration.triangle_consistency' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.MutualCalibration.pair_energy_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]

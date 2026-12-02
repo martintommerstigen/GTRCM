@@ -1,0 +1,9 @@
+research/2026-12-02/mutual-calibration/attempt2.lean:22:15: error: unused variable `hi`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+research/2026-12-02/mutual-calibration/attempt2.lean:49:25: error: unused variable `hn`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+'GTRCM.MutualCalibration.reciprocal_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.MutualCalibration.pair_mass_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.MutualCalibration.common_response_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.MutualCalibration.triangle_consistency' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.MutualCalibration.pair_energy_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
