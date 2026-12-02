@@ -1,0 +1,31 @@
+research/2026-12-02/drag-transfer/attempt1.lean:101:4: error: linarith failed to find a contradiction
+case cons.h1.h
+α : Type u_1
+q s : α → ℝ
+h : ∀ (a : α), q a ^ 2 + s a ^ 2 = 1
+a : α
+w : List α
+ih : ∀ (x : ℝ), fresh q w x ^ 2 + squares (deposits q s w x) = x ^ 2
+x : ℝ
+hh : fresh q w (q a * x) ^ 2 + squares (deposits q s w (q a * x)) = (q a * x) ^ 2
+ha : x ^ 2 - (q a * x, s a * x).1 ^ 2 = (q a * x, s a * x).2 ^ 2
+a✝ : fresh q w (q a * x) ^ 2 + ((s a * x) ^ 2 + squares (deposits q s w (q a * x))) < x ^ 2
+⊢ False failed
+'GTRCM.DragTransfer.norm_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.DragTransfer.inverse_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.DragTransfer.fresh_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.DragTransfer.fresh_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.DragTransfer.reused_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.DragTransfer.fresh_reused_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.DragTransfer.hidden_feedback' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.DragTransfer.hidden_distinguishes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.DragTransfer.fresh_contracts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.DragTransfer.quarter_turn_return' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.DragTransfer.full_transfer_not_erasure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.DragTransfer.fresh_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.DragTransfer.exact_budget' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'GTRCM.DragTransfer.squares_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.DragTransfer.visible_budget' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'GTRCM.DragTransfer.common_preserved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.DragTransfer.relative_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTRCM.DragTransfer.no_fixed_visible_law' depends on axioms: [propext, Classical.choice, Quot.sound]

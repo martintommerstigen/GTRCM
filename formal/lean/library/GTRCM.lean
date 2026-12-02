@@ -76,3 +76,5 @@ import GTRCM.SharedOperation
 import GTRCM.RetainedOperation
 
 import GTRCM.MutualDrag
+
+import GTRCM.DragTransfer

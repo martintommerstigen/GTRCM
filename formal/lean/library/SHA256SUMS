@@ -1,6 +1,6 @@
-d484f19dce63a5041af763c100e9ba0b82a3c4d85cc2cfa9b89023054a56a013  ./ALL_AXIOMS.log
-fdb0a5d521f650f901bfbe59abad374289b88fdf4a30dc41d9f7d6592dd973f6  ./AuditAll.lean
-54d39c4d37785b0d53b1b52af076d3b98fcd3678b750a7008eb7eee4339d6a48  ./GTRCM.lean
+f59db80ff953a82bffafb6c0bfdeca7b1203aebc5564b2075530a0b8cd87ae52  ./ALL_AXIOMS.log
+2dc6e9d1bf7bb9714909bc606273a71ef348d331cf508beb1fb49645214beca1  ./AuditAll.lean
+1d6c047a1fab544e4d21e9e11cd71ac68625a74031570d5f881e54b2dc49bc31  ./GTRCM.lean
 c796e012b804f112572d2b75fc1b3a045362c5f90fd0ccd1f4b622f2f1cd1fed  ./GTRCM/AccessRevision.lean
 9ddd3ae5b6dea9e80f2a69bc29e5f71a71ec17a2ac6f54c9b83a66dfde6aa2e0  ./GTRCM/AdaptiveContact.lean
 cf35393444bd25bb1cecf8bf62dc702b5787277a70b601f1698f93cfe2c5f1de  ./GTRCM/AdaptiveExchange.lean
@@ -20,6 +20,7 @@ e13779dc172e56d7f3c585b7d8e6b84674a6cad9e2a2e42d39a9aff6c450c3c9  ./GTRCM/Contra
 0792d0867f282822eec6fa6ab8e6666e7bc56181d1e4aa49d1cb5b1622b371ea  ./GTRCM/CorrelationGeometry.lean
 ee36fab84879be2a94f182441daf7c2324518ee1cd6ac2c7ef6ff996b4515ef7  ./GTRCM/CosmicExclusion.lean
 5074e1f9491b65f78bb36ba23057361b611190d2b195923227f476e5931b8bb7  ./GTRCM/DissipationScale.lean
+91f3e4b1f11d2468a5d72f8b76caa44694100ee7e2d793f4c616d402cd711e78  ./GTRCM/DragTransfer.lean
 1ca27b93c775e10c71ed5d81644e9264d7df2da1ba5f161ab659097d1fbef0b2  ./GTRCM/DynamicAccess.lean
 9eb599a666227b51a274fdc238ccb84cce48239046565a1e101a5ab93d7c7e74  ./GTRCM/EndogenousContact.lean
 0eb01b17f63f0fbd9db210921e8a9bd782ded6802b692ad6159fed4dd66f153f  ./GTRCM/ExchangeConstraint.lean
@@ -72,8 +73,8 @@ d7cbaf7d48bfed7881ab8fd89af8f45fc6dc7b01fd0cfaa506c42b6d2e6628f8  ./GTRCM/Spectr
 ab3178948353ba418d20eb86e084d47a579ef52b53d63502237a00de7ead5b71  ./GTRCM/StochasticScale.lean
 a3b962002cd128f789d145b3135a06f0ed216dd892abcaf968f674bd4127618c  ./GTRCM/TransportGuard.lean
 37365b5f9a5a27abb51d96272701ff27edeef74961672839f461515720996c5b  ./GTRCM/UniverseOrigin.lean
-cc656b9810aa24820e479ade4691a9bc9ee410c0507c48a76df85f238423be6c  ./LOCAL_BUILD.log
-a5934a128cab6351bb262c7a7897a0f4720b02596bdcf62f64662eb0594a00b9  ./README.md
+24ef8ad4ae20f9b86d1338f62d6e814e3f2b07e4cbcb821ce789c6b3aaf477a5  ./LOCAL_BUILD.log
+2fad77918ab56742b8e9c6d0b87d9740f908b8f23d949620d6fd9599154dee3b  ./README.md
 496a10657a9cff86da1481ce2b968463b37f943092c31abb39e5aaf1a45ae427  ./lake-manifest.json
 0166148cc5c31b95104e5fb53c3dddd933ca069dcbd38ec65b3b3c3f5038c240  ./lakefile.toml
 55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea  ./lean-toolchain
@@ -686,6 +687,18 @@ c5b3f7cac16d880704c27ee9e86a274f4b4e4d6842b5fafd8ebd5638a4365c48  ./research/202
 38ac97ccc6e85a03c3fba0fd7f9ec75db3065579f40babf01679b54960a21bae  ./research/2026-12-02/dissipation-scale/originals/gtrcm_finite_internal_meter_bath_echo_results.json
 720f130166877818d115bcba3521e5ae8840503045e8d7a7f2836958c50f3889  ./research/2026-12-02/dissipation-scale/originals/kime_r26.py
 5babf090284263125cb85db2abfd03bca9e10c2b388738fb987c7c5a10c341cc  ./research/2026-12-02/dissipation-scale/originals/kime_r26.py.log
+046b9c712a4d2fd19d9a74526d222bd89f3acacc25a6a9cadabe7223566e6e74  ./research/2026-12-02/drag-transfer/PROTOCOL.md
+3b3b0a817a540afc9dc3e239a64ba8baf78eee96759d2e01860efc83694ef91a  ./research/2026-12-02/drag-transfer/REPORT.md
+ba95c27aa0831975d6ebb2622f38ffb1357cf8b36782fd51595a9eb170ca7c8c  ./research/2026-12-02/drag-transfer/attempt1.lean
+ec3a967f9e85fb612b01f5be5b3f01c8bb4164bf8314d76fcae82a24d7ea2915  ./research/2026-12-02/drag-transfer/attempt1.log
+5deb1f5005242cde20401d99ca041ef7fd58cbe70ab77508eb87c7359a6dcff6  ./research/2026-12-02/drag-transfer/attempt2.lean
+3017900f2f292b517c4f300572ae899e48fb2177871ad79be147fb943de055d7  ./research/2026-12-02/drag-transfer/attempt2.log
+91f3e4b1f11d2468a5d72f8b76caa44694100ee7e2d793f4c616d402cd711e78  ./research/2026-12-02/drag-transfer/attempt3.lean
+e6c39556a6bc6596b44655405c0cbdb7fe1a1a988ea25662a91f07f6e213b7fe  ./research/2026-12-02/drag-transfer/attempt3.log
+24ef8ad4ae20f9b86d1338f62d6e814e3f2b07e4cbcb821ce789c6b3aaf477a5  ./research/2026-12-02/drag-transfer/build.log
+a53064ad6c6e6ddce14dc74856f1456d24af0986bacd18bbf2881a03b913b195  ./research/2026-12-02/drag-transfer/control.log
+774d56914f0db242c1dcc086494767c5a27e85c860e83ae33de4c6cd7b53bb62  ./research/2026-12-02/drag-transfer/control.py
+1ede40b35e8b71b1347ceedbdd2b6692817ed7751b003a1d5cdf516b10dfd246  ./research/2026-12-02/drag-transfer/extension.txt
 1a0ef270d4c0c35adc099c24f8f1bd8b4b85538e5c63f09498addcf92d102204  ./research/2026-12-02/exchange-constraint/AuditIncrement.lean
 4d650ac1e463b00e59affdfe443e46de59efd57378847809d3ada301efcd189e  ./research/2026-12-02/exchange-constraint/INCREMENT_AXIOMS.log
 614ecccdc67c7f2706cfebebb859cba43ccd90326b3a7d744ff463fed31783dd  ./research/2026-12-02/exchange-constraint/PROTOCOL.md
