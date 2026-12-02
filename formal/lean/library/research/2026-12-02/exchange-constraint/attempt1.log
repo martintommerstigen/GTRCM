@@ -1,0 +1,19 @@
+research/2026-12-02/exchange-constraint/attempt1.lean:29:6: error: unknown identifier 'mul_div_cancel₀''
+research/2026-12-02/exchange-constraint/attempt1.lean:28:25: error: unsolved goals
+a b p q x y : ℝ
+ht : a + b ≠ 0
+hl : left a b p q ≠ 0
+hr : right a b p q ≠ 0
+⊢ (left a b p q * (left (a * x) (b * y) p q / left a b p q) +
+        right a b p q * (right (a * x) (b * y) p q / right a b p q)) /
+      (a + b) =
+    (a * x + b * y) / (a + b)
+research/2026-12-02/exchange-constraint/attempt1.lean:44:2: error: type mismatch
+  difference_numerator a b p q x y
+has type
+  right (a * x) (b * y) p q * left a b p q - left (a * x) (b * y) p q * right a b p q =
+    a * b * (1 - p - q) * (y - x) : Prop
+but is expected to have type
+  (right (a * x) (b * y) p q * left a b p q - right a b p q * left (a * x) (b * y) p q) *
+      (left a b p q * right a b p q) =
+    a * b * (1 - p - q) * (y - x) * (right a b p q * left a b p q) : Prop
