@@ -1,0 +1,28 @@
+research/2026-12-02/physical-contrast/attempt1.lean:77:4: error: linarith failed to find a contradiction
+case mpr.h1.h
+m n : ℝ
+h : m + n ≠ 0
+he : 1 - transfer n n = 0
+hh : m = n
+a✝ : transfer m n < 1
+⊢ False failed
+research/2026-12-02/physical-contrast/attempt1.lean:91:48: error: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
+  0 * ?a
+m n u a v : ℝ
+h : m + n ≠ 0
+he :
+  m * ((left m n u v - left m n a v) * (left m n u v - left m n a v)) + transfer m n * (m * (u - a) ^ 2) =
+    m * (u - a) ^ 2 + n * 0 ^ 2
+⊢ m * (left m n u v - left m n a v) ^ 2 = (1 - transfer m n) * (m * (u - a) ^ 2)
+Try this: ring_nf
+Try this: ring_nf
+research/2026-12-02/physical-contrast/attempt1.lean:109:40: error: unsolved goals
+case left
+m u v : ℝ
+hm : m ≠ 0
+⊢ m * v * m⁻¹ = v
+
+case right
+m u v : ℝ
+hm : m ≠ 0
+⊢ m * u * m⁻¹ = u

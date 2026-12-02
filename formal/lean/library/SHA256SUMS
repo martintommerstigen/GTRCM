@@ -1,6 +1,6 @@
-df1a0d38825163365af7cf5c190886bc7b09fd6e3ffbb2b9b0789496ff1aa9c8  ./ALL_AXIOMS.log
-0cb8afdb637bdcc8f1cd5e67e3af9cd72f2e17da90bfb53332f31ee0a78c0d93  ./AuditAll.lean
-72a89629879b1a52fb4144ccab2218060afdaf3e6204efa6acab55f727f75b71  ./GTRCM.lean
+ece69ff805c0bed1f58b76d1650a4aab6780c2f464fa1604c10ad33ab75f2eed  ./ALL_AXIOMS.log
+fddd7debfbb3b58be8c4721d7036a61a3ef54b44d3dcbf9ec1a0468003e1e78e  ./AuditAll.lean
+7e648743ef722917878698350d57a55707dded5fd4f4e9d4ffc4ff075ca0699e  ./GTRCM.lean
 c796e012b804f112572d2b75fc1b3a045362c5f90fd0ccd1f4b622f2f1cd1fed  ./GTRCM/AccessRevision.lean
 9ddd3ae5b6dea9e80f2a69bc29e5f71a71ec17a2ac6f54c9b83a66dfde6aa2e0  ./GTRCM/AdaptiveContact.lean
 07288c9a57fb793d58114eac099312fa43a7c2b7cea62750f834b92a5461c271  ./GTRCM/AutonomousPhase.lean
@@ -33,6 +33,7 @@ c2d24c0d89d9014e315e861b1825cb0a054b47f3f9a111cab1397c2eb2058d80  ./GTRCM/Mutual
 591e7a6224d006a693f4d3c0dea0ab0c171ed37d4691ffb98926461dcfbb72b6  ./GTRCM/Partness.lean
 9733c397d11d1a6934dfddc8fcaa44db192b409bfc2f543b57a54e4daf64c3e8  ./GTRCM/PhaseReservoir.lean
 83a7eed3fefa8462d53e1bcfd10bf0e22846c6be466ac6cb834f2e8bd40d4f5e  ./GTRCM/PhaseTransport.lean
+d738924257c34f950a3d9f9ed7d25d96fe3967497e333bee7244bf8e229d30ae  ./GTRCM/PhysicalContrast.lean
 571637b324fe03c34e9dda4741073b923b8b6eee724395f4caaf697c3b6a9447  ./GTRCM/PhysicalTranslation.lean
 0c2b1faa941e0c2a49d88c34a6e2c530f1ebb7058910a902901e32ea4d71aef0  ./GTRCM/PhysicsGaps.lean
 75397af28e57ce897bfa8c6a0b5a2d9e310e025b2daa12bf75c18073e857710b  ./GTRCM/ReciprocalTranslation.lean
@@ -48,8 +49,8 @@ d7cbaf7d48bfed7881ab8fd89af8f45fc6dc7b01fd0cfaa506c42b6d2e6628f8  ./GTRCM/Spectr
 ab3178948353ba418d20eb86e084d47a579ef52b53d63502237a00de7ead5b71  ./GTRCM/StochasticScale.lean
 a3b962002cd128f789d145b3135a06f0ed216dd892abcaf968f674bd4127618c  ./GTRCM/TransportGuard.lean
 37365b5f9a5a27abb51d96272701ff27edeef74961672839f461515720996c5b  ./GTRCM/UniverseOrigin.lean
-c2d798ded907e84bf89735af531c56a679794cd3a9145993160fd01985eba9af  ./LOCAL_BUILD.log
-89071d434398dbefd4e923bef9c8f954967a745585a56a1f825a50d8136383cc  ./README.md
+080207808775b0e444bddf6bae2428d31a1fd58c5988dd5bb4741a98d4a71221  ./LOCAL_BUILD.log
+351f1be9350227200e7800bdf4321ff7c9bec29e3f4cfd186c8ac78e9d5111f5  ./README.md
 496a10657a9cff86da1481ce2b968463b37f943092c31abb39e5aaf1a45ae427  ./lake-manifest.json
 0166148cc5c31b95104e5fb53c3dddd933ca069dcbd38ec65b3b3c3f5038c240  ./lakefile.toml
 55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea  ./lean-toolchain
@@ -639,6 +640,18 @@ cbbd884583e9f642e89bd85eac4dd574cdbf4bc333d0f70247607981f584ccc5  ./research/202
 c2d798ded907e84bf89735af531c56a679794cd3a9145993160fd01985eba9af  ./research/2026-12-02/mutual-calibration/build.log
 30bddc211583d2ed6ca20f103a84c63e198f7b92dadb81ef8e0ff9cd868cacbc  ./research/2026-12-02/mutual-calibration/control.log
 8269e167ffe2c6e2b644eee7bb71869b422b2f22e80700b2bc3e456db394c5f3  ./research/2026-12-02/mutual-calibration/control.py
+4d20feca731bf79a7a0617f2122864946824fac947768af7db5c6f38783c25bd  ./research/2026-12-02/physical-contrast/PROTOCOL.md
+0e9583b0d79aa0c8eeb4136d44625011d906e988fdbdf6e86c8adb34ac6fb42b  ./research/2026-12-02/physical-contrast/REPORT.md
+d738924257c34f950a3d9f9ed7d25d96fe3967497e333bee7244bf8e229d30ae  ./research/2026-12-02/physical-contrast/accepted-v1.lean
+efd32cc0cc4e2cd21eb8e07f461f327fa64b9149a93b26851ba3cd92b12105c9  ./research/2026-12-02/physical-contrast/attempt1.lean
+bb1b5cdf6a46e6cf0b8b5e779afea4c0768c392e58cf4efcb594d8189b788e67  ./research/2026-12-02/physical-contrast/attempt1.log
+6687210834c4b78f866a23d3244971ed8f98cfe23a4d6cfe04a2eb54c4c5043f  ./research/2026-12-02/physical-contrast/attempt2.lean
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ./research/2026-12-02/physical-contrast/attempt2.log
+7e2dd93809c48493b6ec05b66f2377989c2eda3fa0c692f2ea35aa84d8f2ae6b  ./research/2026-12-02/physical-contrast/attempt3.lean
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ./research/2026-12-02/physical-contrast/attempt3.log
+080207808775b0e444bddf6bae2428d31a1fd58c5988dd5bb4741a98d4a71221  ./research/2026-12-02/physical-contrast/build.log
+4eaf7783dcaa4cafce7c808fefa059aa7312c05e6e20cae875d3c1ec3e013e9b  ./research/2026-12-02/physical-contrast/control.log
+52c9c5b6a56b42db67588abf32b2498de0fffe81b03eb64faff2c5bbb8fd7c49  ./research/2026-12-02/physical-contrast/control.py
 47257b688fb2da34f741eead00152cdb9adab487e6901cf7d78250a36bbf7de6  ./research/2026-12-02/renewed-protection/PROTOCOL.md
 939e1a8a058568b7d0ea7e986a9c583bda59d2a84c245c81fbe4284e423e629c  ./research/2026-12-02/renewed-protection/REPORT.md
 8273f08f69897f9d6972ee2813fbc555979040eb9550940243aa8d28e617816e  ./research/2026-12-02/renewed-protection/accepted-v1.lean
