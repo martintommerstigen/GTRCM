@@ -1,0 +1,93 @@
+{
+  "protocol": "GTRCM-NEO-R57",
+  "manifest": {
+    "mag": "9c12f195a715b69bae863cd05a397a365b6d9f553bbe8f283598593bba8a150e",
+    "wind": "38c2e167769fdcd7addeb34b7663b641a382f365feb9e9f30608d2a505ab3e83"
+  },
+  "source_urls": {
+    "mag": "https://services.swpc.noaa.gov/json/rtsw/rtsw_mag_1m.json",
+    "wind": "https://services.swpc.noaa.gov/json/rtsw/rtsw_wind_1m.json"
+  },
+  "source_provenance": {
+    "valid_mag": 1105,
+    "valid_wind": 1095,
+    "joined_source_minutes": 956,
+    "usable_lead_pairs": 383,
+    "source_counts": {
+      "ACE": 325,
+      "SOLAR1": 58
+    }
+  },
+  "split": {
+    "train_last": "2026-11-02T07:52",
+    "val_first": "2026-11-02T08:24",
+    "val_last": "2026-11-02T11:10",
+    "test_first": "2026-11-02T11:41",
+    "counts": [
+      226,
+      58,
+      77
+    ]
+  },
+  "target": "15min-ahead GSM Bz at same upstream spacecraft",
+  "validation_mae": {
+    "persistence": 1.7617241379310347,
+    "autoregression": 1.8352830027303593,
+    "multisensor": 1.8037911777468374
+  },
+  "selected_model": "persistence",
+  "validation_gain": 0.0,
+  "validation_candidate_accepted": false,
+  "model_params": null,
+  "all_candidates": {
+    "persistence": null,
+    "autoregression": {
+      "feature_cols": [
+        0,
+        1
+      ],
+      "means": [
+        -0.4410619469026549,
+        -0.05725663716814159
+      ],
+      "stds": [
+        1.9077575043169468,
+        1.4481463573100826
+      ],
+      "beta": [
+        -0.10730088495575221,
+        -0.402943641141691,
+        -0.27115602531942873
+      ]
+    },
+    "multisensor": {
+      "feature_cols": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "means": [
+        -0.4410619469026549,
+        -0.05725663716814159,
+        471.627610619469,
+        2.968141592920354
+      ],
+      "stds": [
+        1.9077575043169468,
+        1.4481463573100826,
+        18.2088981104584,
+        2.8951360029412547
+      ],
+      "beta": [
+        -0.10730088495575209,
+        -0.4462364417033726,
+        -0.2604689166627698,
+        -0.14127658248075062,
+        -0.048895762465172604
+      ]
+    }
+  },
+  "holdout_was_not_scored_in_this_process": true,
+  "model_selection": "Smallest validation MAE; >=5% improvement vs persistence for candidate."
+}

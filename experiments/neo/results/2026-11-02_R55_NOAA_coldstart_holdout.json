@@ -1,0 +1,22 @@
+{
+  "always_no_rise_correct": 12,
+  "coldstart_no_training_history_in_model": true,
+  "frozen_NOAA_snapshot_verified": true,
+  "holdout": 19,
+  "last_slope_correct": 9,
+  "learned_correct": 10,
+  "no_rise_events": 12,
+  "rise_events": 7,
+  "scope": "NOAA retrospective forecast using frozen immutable 60-row snapshot: fixed 3-weight RC1 LearningSkin, not ChatGPT weights or real-time future",
+  "shuffled_label_control_correct": 7,
+  "source_sha256": "7ac28c08c10c1a2f598db8907ca0f977a976eef9d024f5e86879aa0ed001b2ff",
+  "status": "PASS",
+  "trained_weights": [
+    -0.484375,
+    0.140625,
+    0.25
+  ],
+  "training_encounters": 39,
+  "untrained_correct": 12,
+  "wrong_label_control_correct": 10
+}

@@ -1,0 +1,81 @@
+{
+  "status": "PASS",
+  "source": "real HTTPS NOAA via Greg, authenticated LAN Greg to Mac",
+  "noaa": {
+    "dataset_sha256": "7ac28c08c10c1a2f598db8907ca0f977a976eef9d024f5e86879aa0ed001b2ff",
+    "kp": 2.33,
+    "reported_time_utc": "2026-11-02T09:00:00",
+    "retrieved_at_utc": "2026-11-02T14:45:17.623583+00:00",
+    "source": "NOAA SWPC",
+    "source_url": "https://services.swpc.noaa.gov/products/noaa-planetary-k-index.json",
+    "station_count": 8
+  },
+  "rfp3_packet_hex": "020000000000000000000000004f454e0000000000000000168d843e0000000000000000000000000000000000000000",
+  "rfp3_packet_sha256": "106210b1889259f777ad1454c2ec4c17a63bf66f451c3bf7839956ae4e5b3962",
+  "forged_node_id_decodes_but_does_not_authorize": true,
+  "raw_rfp3_denied_by_RustWorld": true,
+  "local_skin_action_event_count": 1,
+  "journal_recovery_without_skin_sessions": true,
+  "operations": [
+    {
+      "stage": "before_receiver_consent",
+      "result": {
+        "reason": "no_local_consent",
+        "sensor": "planetary_k_index",
+        "status": "REFUSED"
+      }
+    },
+    {
+      "stage": "receiver_policy_accepts_sensor_offer",
+      "result": {
+        "authorized_by": "greg",
+        "operation": "offer",
+        "sensor": "planetary_k_index",
+        "status": "ACCEPTED"
+      }
+    },
+    {
+      "stage": "remote_observation_authenticated",
+      "value": {
+        "dataset_sha256": "7ac28c08c10c1a2f598db8907ca0f977a976eef9d024f5e86879aa0ed001b2ff",
+        "kp": 2.33,
+        "reported_time_utc": "2026-11-02T09:00:00",
+        "retrieved_at_utc": "2026-11-02T14:45:17.623583+00:00",
+        "source": "NOAA SWPC",
+        "source_url": "https://services.swpc.noaa.gov/products/noaa-planetary-k-index.json",
+        "station_count": 8
+      }
+    },
+    {
+      "stage": "raw_and_forged_rfp3_have_no_authority",
+      "original": {
+        "ok": false,
+        "error": "invalid_packet"
+      },
+      "forged": {
+        "ok": false,
+        "error": "invalid_packet"
+      },
+      "revision": 3
+    },
+    {
+      "stage": "separate_trusted_skin_action",
+      "result": {
+        "ok": true,
+        "result": null,
+        "revision": 4
+      },
+      "replay": {
+        "ok": false,
+        "error": "replayed_or_out_of_order"
+      }
+    }
+  ],
+  "scope": "Simulated RustWorld gateway in Mac process; no 525 production CORE",
+  "limits": [
+    "MAC is a shared-key group credential, not attested node identity",
+    "trusted host chooses threshold and SKIN action",
+    "not autonomous learning",
+    "not global ChatGPT training"
+  ]
+}
