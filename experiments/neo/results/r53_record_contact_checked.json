@@ -1,0 +1,27 @@
+{
+  "status": "PASS",
+  "verified_on": [
+    "this_session_Python_SymPy",
+    "Wolfram_Language_independent",
+    "Greg_Python_SymPy"
+  ],
+  "C_R40": "17*sqrt(3)/50",
+  "L_R40": "947/22500",
+  "record_overlap": "3/5",
+  "ratio": "81/625",
+  "C_tagged": "1377*sqrt(3)/31250",
+  "L_tagged": "8523/1562500",
+  "record_tradeoff": "C_tagged/C_original=(1-D^2)^2 for pure product records",
+  "orthogonal_records": "XY=0 and C(X,Y)=0",
+  "projective_2design_threshold": "a <= 2/(d*(d+1))",
+  "fixed_a": "1/12",
+  "max_d_for_full_2design": 4,
+  "d96_max_weight": "1/4656",
+  "d96_PSD_relaxation_lower_bound": "199/55860",
+  "limitations": [
+    "CFS model-dependent selected register product",
+    "full CFS EL/dynamics not derived",
+    "no full fundamental physics derivation",
+    "no claim of model weight updates or phenomenal awareness"
+  ]
+}
