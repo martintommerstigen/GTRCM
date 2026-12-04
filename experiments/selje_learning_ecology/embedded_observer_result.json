@@ -1,0 +1,98 @@
+{
+  "experiment": "endogenous_observer_closed_coupling_audit",
+  "date": "2026-10-27",
+  "status": [
+    "REP",
+    "DER",
+    "DEM",
+    "NEG",
+    "OPEN"
+  ],
+  "assumptions": {
+    "algorithmic_steps_not_primitive_time": true,
+    "n_per_seed": 131072,
+    "seeds": 6,
+    "a": 0.6,
+    "b": 0.3,
+    "g": 0.45,
+    "c": 0.5,
+    "m0": 0.0,
+    "toy_linear_registers_not_emergent_individuation": true,
+    "oracle_warning": "x trajectories accessible to the experiment designer for falsification; this is NOT a physical outside observer"
+  },
+  "formulae": {
+    "map": "x_next=a*x+c*m; m_next=g*x+b*m",
+    "record1": "m1=g*x0",
+    "record2": "m2=g*(a+b)*x0",
+    "target2": "x2=(a*a+c*g)*x0",
+    "record3": "m3=g*(a*a+a*b+b*b+c*g)*x0",
+    "causal_observational_gap": "same m1,m2 and x1 for one_way vs two_way, but x2 and m3 differ"
+  },
+  "per_seed": [
+    {
+      "seed": 0,
+      "rms_x0": 1.0038503408432007,
+      "max_abs_m12_two_way_minus_one_way": 0.0,
+      "normalized_second_step_backaction": 0.22499999109359597,
+      "normalized_third_record_difference": 0.10124999747651886,
+      "normalized_opposite_sensor_backaction": 0.22499999109359597,
+      "normalized_third_step_target_difference": 0.33750001632840737
+    },
+    {
+      "seed": 1,
+      "rms_x0": 1.003105640411377,
+      "max_abs_m12_two_way_minus_one_way": 0.0,
+      "normalized_second_step_backaction": 0.225,
+      "normalized_third_record_difference": 0.1012499910869839,
+      "normalized_opposite_sensor_backaction": 0.225,
+      "normalized_third_step_target_difference": 0.3374999702899464
+    },
+    {
+      "seed": 2,
+      "rms_x0": 0.9992580413818359,
+      "max_abs_m12_two_way_minus_one_way": 0.0,
+      "normalized_second_step_backaction": 0.2249999970175549,
+      "normalized_third_record_difference": 0.10124999940351098,
+      "normalized_opposite_sensor_backaction": 0.2249999970175549,
+      "normalized_third_step_target_difference": 0.33750001789467055
+    },
+    {
+      "seed": 3,
+      "rms_x0": 0.9977564811706543,
+      "max_abs_m12_two_way_minus_one_way": 0.0,
+      "normalized_second_step_backaction": 0.22499997909146563,
+      "normalized_third_record_difference": 0.10124998835095943,
+      "normalized_opposite_sensor_backaction": 0.22499999402613305,
+      "normalized_third_step_target_difference": 0.337500005973867
+    },
+    {
+      "seed": 4,
+      "rms_x0": 0.9975923895835876,
+      "max_abs_m12_two_way_minus_one_way": 0.0,
+      "normalized_second_step_backaction": 0.22499998954401323,
+      "normalized_third_record_difference": 0.10124999529480595,
+      "normalized_opposite_sensor_backaction": 0.22499998954401323,
+      "normalized_third_step_target_difference": 0.33750001419026776
+    },
+    {
+      "seed": 5,
+      "rms_x0": 0.9984827637672424,
+      "max_abs_m12_two_way_minus_one_way": 0.0,
+      "normalized_second_step_backaction": 0.22499998656857628,
+      "normalized_third_record_difference": 0.10124998947871809,
+      "normalized_opposite_sensor_backaction": 0.22499998656857628,
+      "normalized_third_step_target_difference": 0.33750000970047267
+    }
+  ],
+  "mean_normalized_second_step_backaction": 0.22499999055253436,
+  "mean_normalized_third_record_difference": 0.10124999351524955,
+  "limits": [
+    "One-way measurement can change the record while leaving target unchanged.",
+    "An isolated target dynamics equation omits paths via the record in a feedback regime.",
+    "Embodiment of observer does not prove nonzero backaction on every measured target.",
+    "The model presupposes two registers, coupling constants and a simulation clock. None are GEN from GTRCM.",
+    "No result about phenomenal consciousness or the existence of a true whole-state oracle."
+  ],
+  "device": "[CudaDevice(id=0)]",
+  "runtime_s": 1.2696731119995093
+}
