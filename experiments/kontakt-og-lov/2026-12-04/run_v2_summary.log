@@ -1,0 +1,12 @@
+rep 0 M_cache S: A=1456 B=1456 M=4792690
+rep 0 M_dram S: A=1088 B=1079 M=3712
+rep 0 M_dram F: A=1488 B=1744 M=3152
+rep 0 M_cache F: A=2198 B=2704 M=4707577
+rep 1 M_dram F: A=1411 B=1722 M=2990
+rep 1 M_cache F: A=2061 B=2706 M=4631960
+rep 1 M_cache S: A=1683 B=1757 M=4561741
+rep 1 M_dram S: A=1308 B=1261 M=3594
+rep 2 M_dram S: A=1318 B=1275 M=3604
+rep 2 M_dram F: A=1521 B=1722 M=3254
+rep 2 M_cache F: A=2437 B=2788 M=4834646
+rep 2 M_cache S: A=1825 B=1643 M=4589360
