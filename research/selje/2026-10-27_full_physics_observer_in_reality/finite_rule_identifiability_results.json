@@ -1,0 +1,486 @@
+{
+  "experiment": "strict_finite_horizon_law_underdetermination_for_internal_probes",
+  "statuses": [
+    "REP",
+    "DER",
+    "DEM",
+    "NEG",
+    "OPEN"
+  ],
+  "assumptions": {
+    "size": 128,
+    "meters": [
+      0,
+      32
+    ],
+    "defect_sites": [
+      3,
+      7,
+      15,
+      23,
+      28
+    ],
+    "steps": 36,
+    "batch": 4096,
+    "seeds": 5,
+    "rule": "x'=xprev xor neighborL xor neighborR xor meter_feedback xor (s_i & x_current); m'=mprev xor sensed_x",
+    "defect_localized_at_site": true,
+    "defect_initial_source_one": true,
+    "reversible_by_recovery_of_previous_step": true
+  },
+  "derivation": "change in onsite rule first changes remote x at step 1; a radius-1 influence propagates to meter site no faster than distance d; register sees x from prior step; lower bound d+2, saturated by single shortest path",
+  "records": [
+    {
+      "seed": 0,
+      "defect_site": 3,
+      "meter_site": 0,
+      "graph_distance": 3,
+      "first_detection_step": 5,
+      "matched_internal_records_through_step": 4,
+      "number_initial_worlds": 4096
+    },
+    {
+      "seed": 0,
+      "defect_site": 3,
+      "meter_site": 32,
+      "graph_distance": 29,
+      "first_detection_step": 31,
+      "matched_internal_records_through_step": 30,
+      "number_initial_worlds": 4096
+    },
+    {
+      "seed": 0,
+      "defect_site": 7,
+      "meter_site": 0,
+      "graph_distance": 7,
+      "first_detection_step": 9,
+      "matched_internal_records_through_step": 8,
+      "number_initial_worlds": 4096
+    },
+    {
+      "seed": 0,
+      "defect_site": 7,
+      "meter_site": 32,
+      "graph_distance": 25,
+      "first_detection_step": 27,
+      "matched_internal_records_through_step": 26,
+      "number_initial_worlds": 4096
+    },
+    {
+      "seed": 0,
+      "defect_site": 15,
+      "meter_site": 0,
+      "graph_distance": 15,
+      "first_detection_step": 17,
+      "matched_internal_records_through_step": 16,
+      "number_initial_worlds": 4096
+    },
+    {
+      "seed": 0,
+      "defect_site": 15,
+      "meter_site": 32,
+      "graph_distance": 17,
+      "first_detection_step": 19,
+      "matched_internal_records_through_step": 18,
+      "number_initial_worlds": 4096
+    },
+    {
+      "seed": 0,
+      "defect_site": 23,
+      "meter_site": 0,
+      "graph_distance": 23,
+      "first_detection_step": 25,
+      "matched_internal_records_through_step": 24,
+      "number_initial_worlds": 4096
+    },
+    {
+      "seed": 0,
+      "defect_site": 23,
+      "meter_site": 32,
+      "graph_distance": 9,
+      "first_detection_step": 11,
+      "matched_internal_records_through_step": 10,
+      "number_initial_worlds": 4096
+    },
+    {
+      "seed": 0,
+      "defect_site": 28,
+      "meter_site": 0,
+      "graph_distance": 28,
+      "first_detection_step": 30,
+      "matched_internal_records_through_step": 29,
+      "number_initial_worlds": 4096
+    },
+    {
+      "seed": 0,
+      "defect_site": 28,
+      "meter_site": 32,
+      "graph_distance": 4,
+      "first_detection_step": 6,
+      "matched_internal_records_through_step": 5,
+      "number_initial_worlds": 4096
+    },
+    {
+      "seed": 1,
+      "defect_site": 3,
+      "meter_site": 0,
+      "graph_distance": 3,
+      "first_detection_step": 5,
+      "matched_internal_records_through_step": 4,
+      "number_initial_worlds": 4096
+    },
+    {
+      "seed": 1,
+      "defect_site": 3,
+      "meter_site": 32,
+      "graph_distance": 29,
+      "first_detection_step": 31,
+      "matched_internal_records_through_step": 30,
+      "number_initial_worlds": 4096
+    },
+    {
+      "seed": 1,
+      "defect_site": 7,
+      "meter_site": 0,
+      "graph_distance": 7,
+      "first_detection_step": 9,
+      "matched_internal_records_through_step": 8,
+      "number_initial_worlds": 4096
+    },
+    {
+      "seed": 1,
+      "defect_site": 7,
+      "meter_site": 32,
+      "graph_distance": 25,
+      "first_detection_step": 27,
+      "matched_internal_records_through_step": 26,
+      "number_initial_worlds": 4096
+    },
+    {
+      "seed": 1,
+      "defect_site": 15,
+      "meter_site": 0,
+      "graph_distance": 15,
+      "first_detection_step": 17,
+      "matched_internal_records_through_step": 16,
+      "number_initial_worlds": 4096
+    },
+    {
+      "seed": 1,
+      "defect_site": 15,
+      "meter_site": 32,
+      "graph_distance": 17,
+      "first_detection_step": 19,
+      "matched_internal_records_through_step": 18,
+      "number_initial_worlds": 4096
+    },
+    {
+      "seed": 1,
+      "defect_site": 23,
+      "meter_site": 0,
+      "graph_distance": 23,
+      "first_detection_step": 25,
+      "matched_internal_records_through_step": 24,
+      "number_initial_worlds": 4096
+    },
+    {
+      "seed": 1,
+      "defect_site": 23,
+      "meter_site": 32,
+      "graph_distance": 9,
+      "first_detection_step": 11,
+      "matched_internal_records_through_step": 10,
+      "number_initial_worlds": 4096
+    },
+    {
+      "seed": 1,
+      "defect_site": 28,
+      "meter_site": 0,
+      "graph_distance": 28,
+      "first_detection_step": 30,
+      "matched_internal_records_through_step": 29,
+      "number_initial_worlds": 4096
+    },
+    {
+      "seed": 1,
+      "defect_site": 28,
+      "meter_site": 32,
+      "graph_distance": 4,
+      "first_detection_step": 6,
+      "matched_internal_records_through_step": 5,
+      "number_initial_worlds": 4096
+    },
+    {
+      "seed": 2,
+      "defect_site": 3,
+      "meter_site": 0,
+      "graph_distance": 3,
+      "first_detection_step": 5,
+      "matched_internal_records_through_step": 4,
+      "number_initial_worlds": 4096
+    },
+    {
+      "seed": 2,
+      "defect_site": 3,
+      "meter_site": 32,
+      "graph_distance": 29,
+      "first_detection_step": 31,
+      "matched_internal_records_through_step": 30,
+      "number_initial_worlds": 4096
+    },
+    {
+      "seed": 2,
+      "defect_site": 7,
+      "meter_site": 0,
+      "graph_distance": 7,
+      "first_detection_step": 9,
+      "matched_internal_records_through_step": 8,
+      "number_initial_worlds": 4096
+    },
+    {
+      "seed": 2,
+      "defect_site": 7,
+      "meter_site": 32,
+      "graph_distance": 25,
+      "first_detection_step": 27,
+      "matched_internal_records_through_step": 26,
+      "number_initial_worlds": 4096
+    },
+    {
+      "seed": 2,
+      "defect_site": 15,
+      "meter_site": 0,
+      "graph_distance": 15,
+      "first_detection_step": 17,
+      "matched_internal_records_through_step": 16,
+      "number_initial_worlds": 4096
+    },
+    {
+      "seed": 2,
+      "defect_site": 15,
+      "meter_site": 32,
+      "graph_distance": 17,
+      "first_detection_step": 19,
+      "matched_internal_records_through_step": 18,
+      "number_initial_worlds": 4096
+    },
+    {
+      "seed": 2,
+      "defect_site": 23,
+      "meter_site": 0,
+      "graph_distance": 23,
+      "first_detection_step": 25,
+      "matched_internal_records_through_step": 24,
+      "number_initial_worlds": 4096
+    },
+    {
+      "seed": 2,
+      "defect_site": 23,
+      "meter_site": 32,
+      "graph_distance": 9,
+      "first_detection_step": 11,
+      "matched_internal_records_through_step": 10,
+      "number_initial_worlds": 4096
+    },
+    {
+      "seed": 2,
+      "defect_site": 28,
+      "meter_site": 0,
+      "graph_distance": 28,
+      "first_detection_step": 30,
+      "matched_internal_records_through_step": 29,
+      "number_initial_worlds": 4096
+    },
+    {
+      "seed": 2,
+      "defect_site": 28,
+      "meter_site": 32,
+      "graph_distance": 4,
+      "first_detection_step": 6,
+      "matched_internal_records_through_step": 5,
+      "number_initial_worlds": 4096
+    },
+    {
+      "seed": 3,
+      "defect_site": 3,
+      "meter_site": 0,
+      "graph_distance": 3,
+      "first_detection_step": 5,
+      "matched_internal_records_through_step": 4,
+      "number_initial_worlds": 4096
+    },
+    {
+      "seed": 3,
+      "defect_site": 3,
+      "meter_site": 32,
+      "graph_distance": 29,
+      "first_detection_step": 31,
+      "matched_internal_records_through_step": 30,
+      "number_initial_worlds": 4096
+    },
+    {
+      "seed": 3,
+      "defect_site": 7,
+      "meter_site": 0,
+      "graph_distance": 7,
+      "first_detection_step": 9,
+      "matched_internal_records_through_step": 8,
+      "number_initial_worlds": 4096
+    },
+    {
+      "seed": 3,
+      "defect_site": 7,
+      "meter_site": 32,
+      "graph_distance": 25,
+      "first_detection_step": 27,
+      "matched_internal_records_through_step": 26,
+      "number_initial_worlds": 4096
+    },
+    {
+      "seed": 3,
+      "defect_site": 15,
+      "meter_site": 0,
+      "graph_distance": 15,
+      "first_detection_step": 17,
+      "matched_internal_records_through_step": 16,
+      "number_initial_worlds": 4096
+    },
+    {
+      "seed": 3,
+      "defect_site": 15,
+      "meter_site": 32,
+      "graph_distance": 17,
+      "first_detection_step": 19,
+      "matched_internal_records_through_step": 18,
+      "number_initial_worlds": 4096
+    },
+    {
+      "seed": 3,
+      "defect_site": 23,
+      "meter_site": 0,
+      "graph_distance": 23,
+      "first_detection_step": 25,
+      "matched_internal_records_through_step": 24,
+      "number_initial_worlds": 4096
+    },
+    {
+      "seed": 3,
+      "defect_site": 23,
+      "meter_site": 32,
+      "graph_distance": 9,
+      "first_detection_step": 11,
+      "matched_internal_records_through_step": 10,
+      "number_initial_worlds": 4096
+    },
+    {
+      "seed": 3,
+      "defect_site": 28,
+      "meter_site": 0,
+      "graph_distance": 28,
+      "first_detection_step": 30,
+      "matched_internal_records_through_step": 29,
+      "number_initial_worlds": 4096
+    },
+    {
+      "seed": 3,
+      "defect_site": 28,
+      "meter_site": 32,
+      "graph_distance": 4,
+      "first_detection_step": 6,
+      "matched_internal_records_through_step": 5,
+      "number_initial_worlds": 4096
+    },
+    {
+      "seed": 4,
+      "defect_site": 3,
+      "meter_site": 0,
+      "graph_distance": 3,
+      "first_detection_step": 5,
+      "matched_internal_records_through_step": 4,
+      "number_initial_worlds": 4096
+    },
+    {
+      "seed": 4,
+      "defect_site": 3,
+      "meter_site": 32,
+      "graph_distance": 29,
+      "first_detection_step": 31,
+      "matched_internal_records_through_step": 30,
+      "number_initial_worlds": 4096
+    },
+    {
+      "seed": 4,
+      "defect_site": 7,
+      "meter_site": 0,
+      "graph_distance": 7,
+      "first_detection_step": 9,
+      "matched_internal_records_through_step": 8,
+      "number_initial_worlds": 4096
+    },
+    {
+      "seed": 4,
+      "defect_site": 7,
+      "meter_site": 32,
+      "graph_distance": 25,
+      "first_detection_step": 27,
+      "matched_internal_records_through_step": 26,
+      "number_initial_worlds": 4096
+    },
+    {
+      "seed": 4,
+      "defect_site": 15,
+      "meter_site": 0,
+      "graph_distance": 15,
+      "first_detection_step": 17,
+      "matched_internal_records_through_step": 16,
+      "number_initial_worlds": 4096
+    },
+    {
+      "seed": 4,
+      "defect_site": 15,
+      "meter_site": 32,
+      "graph_distance": 17,
+      "first_detection_step": 19,
+      "matched_internal_records_through_step": 18,
+      "number_initial_worlds": 4096
+    },
+    {
+      "seed": 4,
+      "defect_site": 23,
+      "meter_site": 0,
+      "graph_distance": 23,
+      "first_detection_step": 25,
+      "matched_internal_records_through_step": 24,
+      "number_initial_worlds": 4096
+    },
+    {
+      "seed": 4,
+      "defect_site": 23,
+      "meter_site": 32,
+      "graph_distance": 9,
+      "first_detection_step": 11,
+      "matched_internal_records_through_step": 10,
+      "number_initial_worlds": 4096
+    },
+    {
+      "seed": 4,
+      "defect_site": 28,
+      "meter_site": 0,
+      "graph_distance": 28,
+      "first_detection_step": 30,
+      "matched_internal_records_through_step": 29,
+      "number_initial_worlds": 4096
+    },
+    {
+      "seed": 4,
+      "defect_site": 28,
+      "meter_site": 32,
+      "graph_distance": 4,
+      "first_detection_step": 6,
+      "matched_internal_records_through_step": 5,
+      "number_initial_worlds": 4096
+    }
+  ],
+  "runtime_s": 0.7156936829996994,
+  "limitations": "Rule alternative is remote inhomogeneity and presupposes lattice, XOR, clocks, meter definition. Distinguishes finite internal observational accessibility, NOT metaphysical observer-independent global state or all laws."
+}

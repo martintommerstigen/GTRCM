@@ -1,0 +1,1040 @@
+{
+  "experiment": "finite_relational_accessibility_horizons_inside_reversible_coupled_ca",
+  "status": [
+    "REP",
+    "DER",
+    "DEM",
+    "NEG",
+    "OPEN"
+  ],
+  "date": "2026-10-27",
+  "environment": {
+    "jax": "0.10.0",
+    "devices": "[CudaDevice(id=0)]"
+  },
+  "assumptions": {
+    "lattice_size": 128,
+    "two_internal_meters": [
+      0,
+      32
+    ],
+    "distance_sites": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      8,
+      12,
+      16,
+      20,
+      24,
+      28
+    ],
+    "batch_per_seed": 4096,
+    "replicate_seeds": 5,
+    "steps": 35,
+    "seed_initial": 67000,
+    "tick_not_fundamental_time": true,
+    "nodes_not_ontic_primitive": true,
+    "measuring_agents_represented_as_coupled_registers_not_phenomenal_subjects": true
+  },
+  "exact_bound": "for perturbation initial_x at graph distance d from meter i, meter record history through step d is identical, with first possible difference at d+1",
+  "reversibility": "recover x_previous and m_previous from new and current plus coupling masks by XOR",
+  "negative": "same finite internal measured history does not identify complete current remote difference or future observations",
+  "positive": "internal measurement differences are created by local coupled dynamics; two meters at different locations have different first-accessible horizons",
+  "limits": "Chosen graph, finite propagation, XOR dynamics, 1D, synchronous ticks, sensor coupling and meters all imported. This is not GR/QM/SM or a derivation of time, space, consciousness or a global omega.",
+  "records": [
+    {
+      "seed": 0,
+      "perturb_site": 1,
+      "meter_site": 0,
+      "graph_distance": 1,
+      "guaranteed_indistinguishable_steps": 1,
+      "first_detection_step": 2,
+      "all_batch_agree_at_first": true
+    },
+    {
+      "seed": 0,
+      "perturb_site": 1,
+      "meter_site": 32,
+      "graph_distance": 31,
+      "guaranteed_indistinguishable_steps": 31,
+      "first_detection_step": 32,
+      "all_batch_agree_at_first": true
+    },
+    {
+      "seed": 0,
+      "perturb_site": 2,
+      "meter_site": 0,
+      "graph_distance": 2,
+      "guaranteed_indistinguishable_steps": 2,
+      "first_detection_step": 3,
+      "all_batch_agree_at_first": true
+    },
+    {
+      "seed": 0,
+      "perturb_site": 2,
+      "meter_site": 32,
+      "graph_distance": 30,
+      "guaranteed_indistinguishable_steps": 30,
+      "first_detection_step": 31,
+      "all_batch_agree_at_first": true
+    },
+    {
+      "seed": 0,
+      "perturb_site": 3,
+      "meter_site": 0,
+      "graph_distance": 3,
+      "guaranteed_indistinguishable_steps": 3,
+      "first_detection_step": 4,
+      "all_batch_agree_at_first": true
+    },
+    {
+      "seed": 0,
+      "perturb_site": 3,
+      "meter_site": 32,
+      "graph_distance": 29,
+      "guaranteed_indistinguishable_steps": 29,
+      "first_detection_step": 30,
+      "all_batch_agree_at_first": true
+    },
+    {
+      "seed": 0,
+      "perturb_site": 4,
+      "meter_site": 0,
+      "graph_distance": 4,
+      "guaranteed_indistinguishable_steps": 4,
+      "first_detection_step": 5,
+      "all_batch_agree_at_first": true
+    },
+    {
+      "seed": 0,
+      "perturb_site": 4,
+      "meter_site": 32,
+      "graph_distance": 28,
+      "guaranteed_indistinguishable_steps": 28,
+      "first_detection_step": 29,
+      "all_batch_agree_at_first": true
+    },
+    {
+      "seed": 0,
+      "perturb_site": 6,
+      "meter_site": 0,
+      "graph_distance": 6,
+      "guaranteed_indistinguishable_steps": 6,
+      "first_detection_step": 7,
+      "all_batch_agree_at_first": true
+    },
+    {
+      "seed": 0,
+      "perturb_site": 6,
+      "meter_site": 32,
+      "graph_distance": 26,
+      "guaranteed_indistinguishable_steps": 26,
+      "first_detection_step": 27,
+      "all_batch_agree_at_first": true
+    },
+    {
+      "seed": 0,
+      "perturb_site": 8,
+      "meter_site": 0,
+      "graph_distance": 8,
+      "guaranteed_indistinguishable_steps": 8,
+      "first_detection_step": 9,
+      "all_batch_agree_at_first": true
+    },
+    {
+      "seed": 0,
+      "perturb_site": 8,
+      "meter_site": 32,
+      "graph_distance": 24,
+      "guaranteed_indistinguishable_steps": 24,
+      "first_detection_step": 25,
+      "all_batch_agree_at_first": true
+    },
+    {
+      "seed": 0,
+      "perturb_site": 12,
+      "meter_site": 0,
+      "graph_distance": 12,
+      "guaranteed_indistinguishable_steps": 12,
+      "first_detection_step": 13,
+      "all_batch_agree_at_first": true
+    },
+    {
+      "seed": 0,
+      "perturb_site": 12,
+      "meter_site": 32,
+      "graph_distance": 20,
+      "guaranteed_indistinguishable_steps": 20,
+      "first_detection_step": 21,
+      "all_batch_agree_at_first": true
+    },
+    {
+      "seed": 0,
+      "perturb_site": 16,
+      "meter_site": 0,
+      "graph_distance": 16,
+      "guaranteed_indistinguishable_steps": 16,
+      "first_detection_step": 17,
+      "all_batch_agree_at_first": true
+    },
+    {
+      "seed": 0,
+      "perturb_site": 16,
+      "meter_site": 32,
+      "graph_distance": 16,
+      "guaranteed_indistinguishable_steps": 16,
+      "first_detection_step": 17,
+      "all_batch_agree_at_first": true
+    },
+    {
+      "seed": 0,
+      "perturb_site": 20,
+      "meter_site": 0,
+      "graph_distance": 20,
+      "guaranteed_indistinguishable_steps": 20,
+      "first_detection_step": 21,
+      "all_batch_agree_at_first": true
+    },
+    {
+      "seed": 0,
+      "perturb_site": 20,
+      "meter_site": 32,
+      "graph_distance": 12,
+      "guaranteed_indistinguishable_steps": 12,
+      "first_detection_step": 13,
+      "all_batch_agree_at_first": true
+    },
+    {
+      "seed": 0,
+      "perturb_site": 24,
+      "meter_site": 0,
+      "graph_distance": 24,
+      "guaranteed_indistinguishable_steps": 24,
+      "first_detection_step": 25,
+      "all_batch_agree_at_first": true
+    },
+    {
+      "seed": 0,
+      "perturb_site": 24,
+      "meter_site": 32,
+      "graph_distance": 8,
+      "guaranteed_indistinguishable_steps": 8,
+      "first_detection_step": 9,
+      "all_batch_agree_at_first": true
+    },
+    {
+      "seed": 0,
+      "perturb_site": 28,
+      "meter_site": 0,
+      "graph_distance": 28,
+      "guaranteed_indistinguishable_steps": 28,
+      "first_detection_step": 29,
+      "all_batch_agree_at_first": true
+    },
+    {
+      "seed": 0,
+      "perturb_site": 28,
+      "meter_site": 32,
+      "graph_distance": 4,
+      "guaranteed_indistinguishable_steps": 4,
+      "first_detection_step": 5,
+      "all_batch_agree_at_first": true
+    },
+    {
+      "seed": 1,
+      "perturb_site": 1,
+      "meter_site": 0,
+      "graph_distance": 1,
+      "guaranteed_indistinguishable_steps": 1,
+      "first_detection_step": 2,
+      "all_batch_agree_at_first": true
+    },
+    {
+      "seed": 1,
+      "perturb_site": 1,
+      "meter_site": 32,
+      "graph_distance": 31,
+      "guaranteed_indistinguishable_steps": 31,
+      "first_detection_step": 32,
+      "all_batch_agree_at_first": true
+    },
+    {
+      "seed": 1,
+      "perturb_site": 2,
+      "meter_site": 0,
+      "graph_distance": 2,
+      "guaranteed_indistinguishable_steps": 2,
+      "first_detection_step": 3,
+      "all_batch_agree_at_first": true
+    },
+    {
+      "seed": 1,
+      "perturb_site": 2,
+      "meter_site": 32,
+      "graph_distance": 30,
+      "guaranteed_indistinguishable_steps": 30,
+      "first_detection_step": 31,
+      "all_batch_agree_at_first": true
+    },
+    {
+      "seed": 1,
+      "perturb_site": 3,
+      "meter_site": 0,
+      "graph_distance": 3,
+      "guaranteed_indistinguishable_steps": 3,
+      "first_detection_step": 4,
+      "all_batch_agree_at_first": true
+    },
+    {
+      "seed": 1,
+      "perturb_site": 3,
+      "meter_site": 32,
+      "graph_distance": 29,
+      "guaranteed_indistinguishable_steps": 29,
+      "first_detection_step": 30,
+      "all_batch_agree_at_first": true
+    },
+    {
+      "seed": 1,
+      "perturb_site": 4,
+      "meter_site": 0,
+      "graph_distance": 4,
+      "guaranteed_indistinguishable_steps": 4,
+      "first_detection_step": 5,
+      "all_batch_agree_at_first": true
+    },
+    {
+      "seed": 1,
+      "perturb_site": 4,
+      "meter_site": 32,
+      "graph_distance": 28,
+      "guaranteed_indistinguishable_steps": 28,
+      "first_detection_step": 29,
+      "all_batch_agree_at_first": true
+    },
+    {
+      "seed": 1,
+      "perturb_site": 6,
+      "meter_site": 0,
+      "graph_distance": 6,
+      "guaranteed_indistinguishable_steps": 6,
+      "first_detection_step": 7,
+      "all_batch_agree_at_first": true
+    },
+    {
+      "seed": 1,
+      "perturb_site": 6,
+      "meter_site": 32,
+      "graph_distance": 26,
+      "guaranteed_indistinguishable_steps": 26,
+      "first_detection_step": 27,
+      "all_batch_agree_at_first": true
+    },
+    {
+      "seed": 1,
+      "perturb_site": 8,
+      "meter_site": 0,
+      "graph_distance": 8,
+      "guaranteed_indistinguishable_steps": 8,
+      "first_detection_step": 9,
+      "all_batch_agree_at_first": true
+    },
+    {
+      "seed": 1,
+      "perturb_site": 8,
+      "meter_site": 32,
+      "graph_distance": 24,
+      "guaranteed_indistinguishable_steps": 24,
+      "first_detection_step": 25,
+      "all_batch_agree_at_first": true
+    },
+    {
+      "seed": 1,
+      "perturb_site": 12,
+      "meter_site": 0,
+      "graph_distance": 12,
+      "guaranteed_indistinguishable_steps": 12,
+      "first_detection_step": 13,
+      "all_batch_agree_at_first": true
+    },
+    {
+      "seed": 1,
+      "perturb_site": 12,
+      "meter_site": 32,
+      "graph_distance": 20,
+      "guaranteed_indistinguishable_steps": 20,
+      "first_detection_step": 21,
+      "all_batch_agree_at_first": true
+    },
+    {
+      "seed": 1,
+      "perturb_site": 16,
+      "meter_site": 0,
+      "graph_distance": 16,
+      "guaranteed_indistinguishable_steps": 16,
+      "first_detection_step": 17,
+      "all_batch_agree_at_first": true
+    },
+    {
+      "seed": 1,
+      "perturb_site": 16,
+      "meter_site": 32,
+      "graph_distance": 16,
+      "guaranteed_indistinguishable_steps": 16,
+      "first_detection_step": 17,
+      "all_batch_agree_at_first": true
+    },
+    {
+      "seed": 1,
+      "perturb_site": 20,
+      "meter_site": 0,
+      "graph_distance": 20,
+      "guaranteed_indistinguishable_steps": 20,
+      "first_detection_step": 21,
+      "all_batch_agree_at_first": true
+    },
+    {
+      "seed": 1,
+      "perturb_site": 20,
+      "meter_site": 32,
+      "graph_distance": 12,
+      "guaranteed_indistinguishable_steps": 12,
+      "first_detection_step": 13,
+      "all_batch_agree_at_first": true
+    },
+    {
+      "seed": 1,
+      "perturb_site": 24,
+      "meter_site": 0,
+      "graph_distance": 24,
+      "guaranteed_indistinguishable_steps": 24,
+      "first_detection_step": 25,
+      "all_batch_agree_at_first": true
+    },
+    {
+      "seed": 1,
+      "perturb_site": 24,
+      "meter_site": 32,
+      "graph_distance": 8,
+      "guaranteed_indistinguishable_steps": 8,
+      "first_detection_step": 9,
+      "all_batch_agree_at_first": true
+    },
+    {
+      "seed": 1,
+      "perturb_site": 28,
+      "meter_site": 0,
+      "graph_distance": 28,
+      "guaranteed_indistinguishable_steps": 28,
+      "first_detection_step": 29,
+      "all_batch_agree_at_first": true
+    },
+    {
+      "seed": 1,
+      "perturb_site": 28,
+      "meter_site": 32,
+      "graph_distance": 4,
+      "guaranteed_indistinguishable_steps": 4,
+      "first_detection_step": 5,
+      "all_batch_agree_at_first": true
+    },
+    {
+      "seed": 2,
+      "perturb_site": 1,
+      "meter_site": 0,
+      "graph_distance": 1,
+      "guaranteed_indistinguishable_steps": 1,
+      "first_detection_step": 2,
+      "all_batch_agree_at_first": true
+    },
+    {
+      "seed": 2,
+      "perturb_site": 1,
+      "meter_site": 32,
+      "graph_distance": 31,
+      "guaranteed_indistinguishable_steps": 31,
+      "first_detection_step": 32,
+      "all_batch_agree_at_first": true
+    },
+    {
+      "seed": 2,
+      "perturb_site": 2,
+      "meter_site": 0,
+      "graph_distance": 2,
+      "guaranteed_indistinguishable_steps": 2,
+      "first_detection_step": 3,
+      "all_batch_agree_at_first": true
+    },
+    {
+      "seed": 2,
+      "perturb_site": 2,
+      "meter_site": 32,
+      "graph_distance": 30,
+      "guaranteed_indistinguishable_steps": 30,
+      "first_detection_step": 31,
+      "all_batch_agree_at_first": true
+    },
+    {
+      "seed": 2,
+      "perturb_site": 3,
+      "meter_site": 0,
+      "graph_distance": 3,
+      "guaranteed_indistinguishable_steps": 3,
+      "first_detection_step": 4,
+      "all_batch_agree_at_first": true
+    },
+    {
+      "seed": 2,
+      "perturb_site": 3,
+      "meter_site": 32,
+      "graph_distance": 29,
+      "guaranteed_indistinguishable_steps": 29,
+      "first_detection_step": 30,
+      "all_batch_agree_at_first": true
+    },
+    {
+      "seed": 2,
+      "perturb_site": 4,
+      "meter_site": 0,
+      "graph_distance": 4,
+      "guaranteed_indistinguishable_steps": 4,
+      "first_detection_step": 5,
+      "all_batch_agree_at_first": true
+    },
+    {
+      "seed": 2,
+      "perturb_site": 4,
+      "meter_site": 32,
+      "graph_distance": 28,
+      "guaranteed_indistinguishable_steps": 28,
+      "first_detection_step": 29,
+      "all_batch_agree_at_first": true
+    },
+    {
+      "seed": 2,
+      "perturb_site": 6,
+      "meter_site": 0,
+      "graph_distance": 6,
+      "guaranteed_indistinguishable_steps": 6,
+      "first_detection_step": 7,
+      "all_batch_agree_at_first": true
+    },
+    {
+      "seed": 2,
+      "perturb_site": 6,
+      "meter_site": 32,
+      "graph_distance": 26,
+      "guaranteed_indistinguishable_steps": 26,
+      "first_detection_step": 27,
+      "all_batch_agree_at_first": true
+    },
+    {
+      "seed": 2,
+      "perturb_site": 8,
+      "meter_site": 0,
+      "graph_distance": 8,
+      "guaranteed_indistinguishable_steps": 8,
+      "first_detection_step": 9,
+      "all_batch_agree_at_first": true
+    },
+    {
+      "seed": 2,
+      "perturb_site": 8,
+      "meter_site": 32,
+      "graph_distance": 24,
+      "guaranteed_indistinguishable_steps": 24,
+      "first_detection_step": 25,
+      "all_batch_agree_at_first": true
+    },
+    {
+      "seed": 2,
+      "perturb_site": 12,
+      "meter_site": 0,
+      "graph_distance": 12,
+      "guaranteed_indistinguishable_steps": 12,
+      "first_detection_step": 13,
+      "all_batch_agree_at_first": true
+    },
+    {
+      "seed": 2,
+      "perturb_site": 12,
+      "meter_site": 32,
+      "graph_distance": 20,
+      "guaranteed_indistinguishable_steps": 20,
+      "first_detection_step": 21,
+      "all_batch_agree_at_first": true
+    },
+    {
+      "seed": 2,
+      "perturb_site": 16,
+      "meter_site": 0,
+      "graph_distance": 16,
+      "guaranteed_indistinguishable_steps": 16,
+      "first_detection_step": 17,
+      "all_batch_agree_at_first": true
+    },
+    {
+      "seed": 2,
+      "perturb_site": 16,
+      "meter_site": 32,
+      "graph_distance": 16,
+      "guaranteed_indistinguishable_steps": 16,
+      "first_detection_step": 17,
+      "all_batch_agree_at_first": true
+    },
+    {
+      "seed": 2,
+      "perturb_site": 20,
+      "meter_site": 0,
+      "graph_distance": 20,
+      "guaranteed_indistinguishable_steps": 20,
+      "first_detection_step": 21,
+      "all_batch_agree_at_first": true
+    },
+    {
+      "seed": 2,
+      "perturb_site": 20,
+      "meter_site": 32,
+      "graph_distance": 12,
+      "guaranteed_indistinguishable_steps": 12,
+      "first_detection_step": 13,
+      "all_batch_agree_at_first": true
+    },
+    {
+      "seed": 2,
+      "perturb_site": 24,
+      "meter_site": 0,
+      "graph_distance": 24,
+      "guaranteed_indistinguishable_steps": 24,
+      "first_detection_step": 25,
+      "all_batch_agree_at_first": true
+    },
+    {
+      "seed": 2,
+      "perturb_site": 24,
+      "meter_site": 32,
+      "graph_distance": 8,
+      "guaranteed_indistinguishable_steps": 8,
+      "first_detection_step": 9,
+      "all_batch_agree_at_first": true
+    },
+    {
+      "seed": 2,
+      "perturb_site": 28,
+      "meter_site": 0,
+      "graph_distance": 28,
+      "guaranteed_indistinguishable_steps": 28,
+      "first_detection_step": 29,
+      "all_batch_agree_at_first": true
+    },
+    {
+      "seed": 2,
+      "perturb_site": 28,
+      "meter_site": 32,
+      "graph_distance": 4,
+      "guaranteed_indistinguishable_steps": 4,
+      "first_detection_step": 5,
+      "all_batch_agree_at_first": true
+    },
+    {
+      "seed": 3,
+      "perturb_site": 1,
+      "meter_site": 0,
+      "graph_distance": 1,
+      "guaranteed_indistinguishable_steps": 1,
+      "first_detection_step": 2,
+      "all_batch_agree_at_first": true
+    },
+    {
+      "seed": 3,
+      "perturb_site": 1,
+      "meter_site": 32,
+      "graph_distance": 31,
+      "guaranteed_indistinguishable_steps": 31,
+      "first_detection_step": 32,
+      "all_batch_agree_at_first": true
+    },
+    {
+      "seed": 3,
+      "perturb_site": 2,
+      "meter_site": 0,
+      "graph_distance": 2,
+      "guaranteed_indistinguishable_steps": 2,
+      "first_detection_step": 3,
+      "all_batch_agree_at_first": true
+    },
+    {
+      "seed": 3,
+      "perturb_site": 2,
+      "meter_site": 32,
+      "graph_distance": 30,
+      "guaranteed_indistinguishable_steps": 30,
+      "first_detection_step": 31,
+      "all_batch_agree_at_first": true
+    },
+    {
+      "seed": 3,
+      "perturb_site": 3,
+      "meter_site": 0,
+      "graph_distance": 3,
+      "guaranteed_indistinguishable_steps": 3,
+      "first_detection_step": 4,
+      "all_batch_agree_at_first": true
+    },
+    {
+      "seed": 3,
+      "perturb_site": 3,
+      "meter_site": 32,
+      "graph_distance": 29,
+      "guaranteed_indistinguishable_steps": 29,
+      "first_detection_step": 30,
+      "all_batch_agree_at_first": true
+    },
+    {
+      "seed": 3,
+      "perturb_site": 4,
+      "meter_site": 0,
+      "graph_distance": 4,
+      "guaranteed_indistinguishable_steps": 4,
+      "first_detection_step": 5,
+      "all_batch_agree_at_first": true
+    },
+    {
+      "seed": 3,
+      "perturb_site": 4,
+      "meter_site": 32,
+      "graph_distance": 28,
+      "guaranteed_indistinguishable_steps": 28,
+      "first_detection_step": 29,
+      "all_batch_agree_at_first": true
+    },
+    {
+      "seed": 3,
+      "perturb_site": 6,
+      "meter_site": 0,
+      "graph_distance": 6,
+      "guaranteed_indistinguishable_steps": 6,
+      "first_detection_step": 7,
+      "all_batch_agree_at_first": true
+    },
+    {
+      "seed": 3,
+      "perturb_site": 6,
+      "meter_site": 32,
+      "graph_distance": 26,
+      "guaranteed_indistinguishable_steps": 26,
+      "first_detection_step": 27,
+      "all_batch_agree_at_first": true
+    },
+    {
+      "seed": 3,
+      "perturb_site": 8,
+      "meter_site": 0,
+      "graph_distance": 8,
+      "guaranteed_indistinguishable_steps": 8,
+      "first_detection_step": 9,
+      "all_batch_agree_at_first": true
+    },
+    {
+      "seed": 3,
+      "perturb_site": 8,
+      "meter_site": 32,
+      "graph_distance": 24,
+      "guaranteed_indistinguishable_steps": 24,
+      "first_detection_step": 25,
+      "all_batch_agree_at_first": true
+    },
+    {
+      "seed": 3,
+      "perturb_site": 12,
+      "meter_site": 0,
+      "graph_distance": 12,
+      "guaranteed_indistinguishable_steps": 12,
+      "first_detection_step": 13,
+      "all_batch_agree_at_first": true
+    },
+    {
+      "seed": 3,
+      "perturb_site": 12,
+      "meter_site": 32,
+      "graph_distance": 20,
+      "guaranteed_indistinguishable_steps": 20,
+      "first_detection_step": 21,
+      "all_batch_agree_at_first": true
+    },
+    {
+      "seed": 3,
+      "perturb_site": 16,
+      "meter_site": 0,
+      "graph_distance": 16,
+      "guaranteed_indistinguishable_steps": 16,
+      "first_detection_step": 17,
+      "all_batch_agree_at_first": true
+    },
+    {
+      "seed": 3,
+      "perturb_site": 16,
+      "meter_site": 32,
+      "graph_distance": 16,
+      "guaranteed_indistinguishable_steps": 16,
+      "first_detection_step": 17,
+      "all_batch_agree_at_first": true
+    },
+    {
+      "seed": 3,
+      "perturb_site": 20,
+      "meter_site": 0,
+      "graph_distance": 20,
+      "guaranteed_indistinguishable_steps": 20,
+      "first_detection_step": 21,
+      "all_batch_agree_at_first": true
+    },
+    {
+      "seed": 3,
+      "perturb_site": 20,
+      "meter_site": 32,
+      "graph_distance": 12,
+      "guaranteed_indistinguishable_steps": 12,
+      "first_detection_step": 13,
+      "all_batch_agree_at_first": true
+    },
+    {
+      "seed": 3,
+      "perturb_site": 24,
+      "meter_site": 0,
+      "graph_distance": 24,
+      "guaranteed_indistinguishable_steps": 24,
+      "first_detection_step": 25,
+      "all_batch_agree_at_first": true
+    },
+    {
+      "seed": 3,
+      "perturb_site": 24,
+      "meter_site": 32,
+      "graph_distance": 8,
+      "guaranteed_indistinguishable_steps": 8,
+      "first_detection_step": 9,
+      "all_batch_agree_at_first": true
+    },
+    {
+      "seed": 3,
+      "perturb_site": 28,
+      "meter_site": 0,
+      "graph_distance": 28,
+      "guaranteed_indistinguishable_steps": 28,
+      "first_detection_step": 29,
+      "all_batch_agree_at_first": true
+    },
+    {
+      "seed": 3,
+      "perturb_site": 28,
+      "meter_site": 32,
+      "graph_distance": 4,
+      "guaranteed_indistinguishable_steps": 4,
+      "first_detection_step": 5,
+      "all_batch_agree_at_first": true
+    },
+    {
+      "seed": 4,
+      "perturb_site": 1,
+      "meter_site": 0,
+      "graph_distance": 1,
+      "guaranteed_indistinguishable_steps": 1,
+      "first_detection_step": 2,
+      "all_batch_agree_at_first": true
+    },
+    {
+      "seed": 4,
+      "perturb_site": 1,
+      "meter_site": 32,
+      "graph_distance": 31,
+      "guaranteed_indistinguishable_steps": 31,
+      "first_detection_step": 32,
+      "all_batch_agree_at_first": true
+    },
+    {
+      "seed": 4,
+      "perturb_site": 2,
+      "meter_site": 0,
+      "graph_distance": 2,
+      "guaranteed_indistinguishable_steps": 2,
+      "first_detection_step": 3,
+      "all_batch_agree_at_first": true
+    },
+    {
+      "seed": 4,
+      "perturb_site": 2,
+      "meter_site": 32,
+      "graph_distance": 30,
+      "guaranteed_indistinguishable_steps": 30,
+      "first_detection_step": 31,
+      "all_batch_agree_at_first": true
+    },
+    {
+      "seed": 4,
+      "perturb_site": 3,
+      "meter_site": 0,
+      "graph_distance": 3,
+      "guaranteed_indistinguishable_steps": 3,
+      "first_detection_step": 4,
+      "all_batch_agree_at_first": true
+    },
+    {
+      "seed": 4,
+      "perturb_site": 3,
+      "meter_site": 32,
+      "graph_distance": 29,
+      "guaranteed_indistinguishable_steps": 29,
+      "first_detection_step": 30,
+      "all_batch_agree_at_first": true
+    },
+    {
+      "seed": 4,
+      "perturb_site": 4,
+      "meter_site": 0,
+      "graph_distance": 4,
+      "guaranteed_indistinguishable_steps": 4,
+      "first_detection_step": 5,
+      "all_batch_agree_at_first": true
+    },
+    {
+      "seed": 4,
+      "perturb_site": 4,
+      "meter_site": 32,
+      "graph_distance": 28,
+      "guaranteed_indistinguishable_steps": 28,
+      "first_detection_step": 29,
+      "all_batch_agree_at_first": true
+    },
+    {
+      "seed": 4,
+      "perturb_site": 6,
+      "meter_site": 0,
+      "graph_distance": 6,
+      "guaranteed_indistinguishable_steps": 6,
+      "first_detection_step": 7,
+      "all_batch_agree_at_first": true
+    },
+    {
+      "seed": 4,
+      "perturb_site": 6,
+      "meter_site": 32,
+      "graph_distance": 26,
+      "guaranteed_indistinguishable_steps": 26,
+      "first_detection_step": 27,
+      "all_batch_agree_at_first": true
+    },
+    {
+      "seed": 4,
+      "perturb_site": 8,
+      "meter_site": 0,
+      "graph_distance": 8,
+      "guaranteed_indistinguishable_steps": 8,
+      "first_detection_step": 9,
+      "all_batch_agree_at_first": true
+    },
+    {
+      "seed": 4,
+      "perturb_site": 8,
+      "meter_site": 32,
+      "graph_distance": 24,
+      "guaranteed_indistinguishable_steps": 24,
+      "first_detection_step": 25,
+      "all_batch_agree_at_first": true
+    },
+    {
+      "seed": 4,
+      "perturb_site": 12,
+      "meter_site": 0,
+      "graph_distance": 12,
+      "guaranteed_indistinguishable_steps": 12,
+      "first_detection_step": 13,
+      "all_batch_agree_at_first": true
+    },
+    {
+      "seed": 4,
+      "perturb_site": 12,
+      "meter_site": 32,
+      "graph_distance": 20,
+      "guaranteed_indistinguishable_steps": 20,
+      "first_detection_step": 21,
+      "all_batch_agree_at_first": true
+    },
+    {
+      "seed": 4,
+      "perturb_site": 16,
+      "meter_site": 0,
+      "graph_distance": 16,
+      "guaranteed_indistinguishable_steps": 16,
+      "first_detection_step": 17,
+      "all_batch_agree_at_first": true
+    },
+    {
+      "seed": 4,
+      "perturb_site": 16,
+      "meter_site": 32,
+      "graph_distance": 16,
+      "guaranteed_indistinguishable_steps": 16,
+      "first_detection_step": 17,
+      "all_batch_agree_at_first": true
+    },
+    {
+      "seed": 4,
+      "perturb_site": 20,
+      "meter_site": 0,
+      "graph_distance": 20,
+      "guaranteed_indistinguishable_steps": 20,
+      "first_detection_step": 21,
+      "all_batch_agree_at_first": true
+    },
+    {
+      "seed": 4,
+      "perturb_site": 20,
+      "meter_site": 32,
+      "graph_distance": 12,
+      "guaranteed_indistinguishable_steps": 12,
+      "first_detection_step": 13,
+      "all_batch_agree_at_first": true
+    },
+    {
+      "seed": 4,
+      "perturb_site": 24,
+      "meter_site": 0,
+      "graph_distance": 24,
+      "guaranteed_indistinguishable_steps": 24,
+      "first_detection_step": 25,
+      "all_batch_agree_at_first": true
+    },
+    {
+      "seed": 4,
+      "perturb_site": 24,
+      "meter_site": 32,
+      "graph_distance": 8,
+      "guaranteed_indistinguishable_steps": 8,
+      "first_detection_step": 9,
+      "all_batch_agree_at_first": true
+    },
+    {
+      "seed": 4,
+      "perturb_site": 28,
+      "meter_site": 0,
+      "graph_distance": 28,
+      "guaranteed_indistinguishable_steps": 28,
+      "first_detection_step": 29,
+      "all_batch_agree_at_first": true
+    },
+    {
+      "seed": 4,
+      "perturb_site": 28,
+      "meter_site": 32,
+      "graph_distance": 4,
+      "guaranteed_indistinguishable_steps": 4,
+      "first_detection_step": 5,
+      "all_batch_agree_at_first": true
+    }
+  ],
+  "runtime_seconds": 0.8877716289971431
+}

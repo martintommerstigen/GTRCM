@@ -1,0 +1,29 @@
+{
+  "status": [
+    "REP",
+    "DER",
+    "DEM",
+    "NEG",
+    "OPEN"
+  ],
+  "results": {
+    "self": {
+      "all_64_worlds_reversible": true,
+      "prepared_worlds": 16,
+      "calibrated_after_all_prepared": true,
+      "source_bit_changes": 0,
+      "comparator_changes": 8,
+      "report_k_identifies_initial_mismatch": true
+    },
+    "world": {
+      "all_64_worlds_reversible": true,
+      "prepared_worlds": 16,
+      "calibrated_after_all_prepared": true,
+      "source_bit_changes": 8,
+      "comparator_changes": 0,
+      "report_k_identifies_initial_mismatch": true
+    }
+  },
+  "fact": "both repair actions end in matching source and reference",
+  "difference": "self changes c; world changes x; both fully reversible"
+}

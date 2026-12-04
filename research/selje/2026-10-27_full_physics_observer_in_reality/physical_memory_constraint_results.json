@@ -1,0 +1,116 @@
+{
+  "status": [
+    "REP",
+    "DER",
+    "DEM",
+    "NEG",
+    "OPEN"
+  ],
+  "machine": "Greg",
+  "experiment": "reversible_memory_resource_and_relevance_audit",
+  "axioms_added": [
+    "pre-existing b-bit M and environment E",
+    "uniform independent binary inputs for counting theorem",
+    "full mutable physical signal bits remain in global state",
+    "physical CNOT, SWAP gates",
+    "resource initially blank for reliable decoding"
+  ],
+  "theorem_no_free_blank": "If a closed reversible update resets b-bit M from all inputs while E has a fixed initial condition and no other output stores information, at least 2**b distinguishable E outputs are needed; blank preparation is a physical resource.",
+  "theorem_history": "For independent uniform N-bit history and b-bit accessible terminal memory only, optimal full reconstruction success <=2**(b-N); with N=12 and b=4 bound 1/256, saturated.",
+  "reset_test": {
+    "1": {
+      "initial_register_configs": 2,
+      "minimum_distinct_reservoir_outputs": 2,
+      "blank_fraction_with_unknown_uniform_reservoir": 0.5,
+      "prepared_ancilla_swap_reset_works": true
+    },
+    "2": {
+      "initial_register_configs": 4,
+      "minimum_distinct_reservoir_outputs": 4,
+      "blank_fraction_with_unknown_uniform_reservoir": 0.25,
+      "prepared_ancilla_swap_reset_works": true
+    },
+    "3": {
+      "initial_register_configs": 8,
+      "minimum_distinct_reservoir_outputs": 8,
+      "blank_fraction_with_unknown_uniform_reservoir": 0.125,
+      "prepared_ancilla_swap_reset_works": true
+    },
+    "4": {
+      "initial_register_configs": 16,
+      "minimum_distinct_reservoir_outputs": 16,
+      "blank_fraction_with_unknown_uniform_reservoir": 0.0625,
+      "prepared_ancilla_swap_reset_works": true
+    },
+    "5": {
+      "initial_register_configs": 32,
+      "minimum_distinct_reservoir_outputs": 32,
+      "blank_fraction_with_unknown_uniform_reservoir": 0.03125,
+      "prepared_ancilla_swap_reset_works": true
+    },
+    "6": {
+      "initial_register_configs": 64,
+      "minimum_distinct_reservoir_outputs": 64,
+      "blank_fraction_with_unknown_uniform_reservoir": 0.015625,
+      "prepared_ancilla_swap_reset_works": true
+    },
+    "7": {
+      "initial_register_configs": 128,
+      "minimum_distinct_reservoir_outputs": 128,
+      "blank_fraction_with_unknown_uniform_reservoir": 0.0078125,
+      "prepared_ancilla_swap_reset_works": true
+    },
+    "8": {
+      "initial_register_configs": 256,
+      "minimum_distinct_reservoir_outputs": 256,
+      "blank_fraction_with_unknown_uniform_reservoir": 0.00390625,
+      "prepared_ancilla_swap_reset_works": true
+    }
+  },
+  "history_n": 12,
+  "memory_bits": 4,
+  "world_sequences": 4096,
+  "embodied_memory_policies": [
+    "first_four",
+    "last_four",
+    "four_block_parities",
+    "four_disjoint_pair_parities"
+  ],
+  "task_decoding_success": {
+    "first_four": {
+      "first_four": 1.0,
+      "last_four": 0.0625,
+      "four_block_parities": 0.125,
+      "full_history": 0.00390625
+    },
+    "last_four": {
+      "first_four": 0.0625,
+      "last_four": 1.0,
+      "four_block_parities": 0.125,
+      "full_history": 0.00390625
+    },
+    "four_block_parities": {
+      "first_four": 0.125,
+      "last_four": 0.125,
+      "four_block_parities": 1.0,
+      "full_history": 0.00390625
+    },
+    "four_disjoint_pair_parities": {
+      "first_four": 0.25,
+      "last_four": 0.0625,
+      "four_block_parities": 0.125,
+      "full_history": 0.00390625
+    }
+  },
+  "gpu_used": "jax on [CudaDevice(id=0)]",
+  "checked_all_reversible_CNOT_controls": 16384,
+  "checked_all_decoders": 16,
+  "limits": [
+    "No spontaneous time or fundamental distinctions generated.",
+    "Full source registers persist, so inability to decode from one observer's M is not ontological loss.",
+    "No model of thermodynamic energy cost k_B T ln2; reversible erasure moves information.",
+    "No claims of universal adult pedagogy or lived consciousness.",
+    "Optimal decoder is analyst-computed from specified uniform input distribution; it is not physically compiled inside participant.",
+    "If measurements/interventions allow accessing X registers after memory compression, the full-history bound no longer applies to that observer."
+  ]
+}

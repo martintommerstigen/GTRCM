@@ -1,0 +1,25 @@
+{
+  "status": [
+    "REP",
+    "DER",
+    "DEM",
+    "NEG",
+    "OPEN"
+  ],
+  "new_model": "F(x,r,m,c,z): u=m xor c; (x',r',m',c',z')=(x xor u,r,u,c xor u,z)",
+  "exact_reversible_state_count": 32,
+  "derived_autonomous_internal_quotient": "(c',m')=(m,m xor c)",
+  "hidden_calibration_error": "e=c xor x xor r conserved by F",
+  "internal_trace_classes": 4,
+  "each_internal_trace_has_both_errors": true,
+  "tested_steps": 50,
+  "probe": "P: z'=z xor m; m'=m xor x xor r; everything else unchanged",
+  "calibration_information_bits": {
+    "prepared": 1.0,
+    "unknown": 0.0
+  },
+  "jax_devices": "[CudaDevice(id=0)]",
+  "jax_batch": 1048576,
+  "interpretation": "An internally closed observer trace can remain wrong about its reference forever; physical source probe plus blank witness distinguishes the mismatch",
+  "limits": "Finite XOR machinery, bits, event protocol, preparation, and access roles all assumed; mathematical REP not real physics or consciousness."
+}
