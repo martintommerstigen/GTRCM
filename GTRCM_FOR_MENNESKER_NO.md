@@ -73,7 +73,7 @@ Rolf har prøvd å gå fra relasjonering alene til fysikkens konstanter, steg fo
 
 - **Treghet er ikke tetthet.** I en enkel feltmodell var tregheten bestemt av grenseflatene, ikke av hvor mye «relasjonering» som var samlet (det første og mest siterte negative resultatet).
 - **I modellen gir energi treghet, men ikke tyngde.** En stabil, lokalisert forskjell får treghet lik sin energi i en relativistisk modell, som kjent. Men det gjør den ikke til en kilde for gravitasjon; det må legges til. Endres hvordan feltet svarer over tid, forsvinner også M = E/c² (Vanja R56).
-- **Mach virker ikke naivt.** En relasjonell treghet av Weber–Sciama-typen ga riktig treghet med jevnt fordelte omgivelser, men retningsavhengigheten fra nære masser bommet på Hughes–Drever-grensen med 11 til 15 størrelsesordener.
+- **Mach virker ikke naivt.** I en relasjonell treghet av Weber–Sciama-typen stemmer tregheten med jevnt fordelte omgivelser bare fordi modellen er normalisert slik, og retningsavhengigheten fra nære masser bommet på Hughes–Drever-grensen med 11 til 15 størrelsesordener. Resultatet gjelder den undersøkte modellen og måleprotokollen, ikke all lokal historisk mediering.
 - **Kvanteteorien kommer ikke gratis.** Born-regelen fulgte ikke av premissene alene; utledningene som fikk den til, importerte Hilbert-rom eller projektorer. Lokale modeller ga Bells grense, som naturen bryter.
 
 To forbehold er viktige. Leddene er vist i ulike, innbyrdes uforenlige lekemodeller, ikke i én sammenhengende modell. Og hvert negativt resultat gjelder under modellens premisser: det motbeviser en slutning, ikke muligheten for at fenomenet kan utledes på en annen måte.

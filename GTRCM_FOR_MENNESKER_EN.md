@@ -73,7 +73,7 @@ Rolf tried to go from relationing alone to the constants of physics, step by ste
 
 - **Inertia is not density.** In a simple field model, inertia was set by the boundary surfaces, not by how much "relationing" was gathered (the first and most cited negative result).
 - **In the model, energy gives inertia but not weight.** A stable, localised difference gets inertia equal to its energy in a relativistic model, as is known. But that does not make it a source of gravity; that must be added. If the field's response over time is changed, M = E/c² also fails (Vanja R56).
-- **Mach does not work naively.** A relational inertia of the Weber–Sciama type gave the right inertia with evenly distributed surroundings, but the directional dependence from nearby masses missed the Hughes–Drever bound by 11 to 15 orders of magnitude.
+- **Mach does not work naively.** In a relational inertia of the Weber–Sciama type, inertia with evenly distributed surroundings comes out right only because the model is normalised that way, and the directional dependence from nearby masses missed the Hughes–Drever bound by 11 to 15 orders of magnitude. The result holds for the model and measurement protocol examined, not for all local historical mediation.
 - **Quantum theory does not come for free.** The Born rule did not follow from the premises alone; the derivations that obtained it imported Hilbert space or projectors. Local models gave Bell's bound, which nature violates.
 
 Two caveats matter. The steps were shown in different, mutually incompatible toy models, not in one coherent model. And each negative result holds under its model's premises: it refutes an inference, not the possibility that the phenomenon can be derived another way.
