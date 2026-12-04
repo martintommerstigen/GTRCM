@@ -1,0 +1,373 @@
+{
+  "status": [
+    "REP",
+    "DER",
+    "DEM",
+    "NEG",
+    "OPEN"
+  ],
+  "source": "Truls moving-front q-path first-passage and finite R formula; Selje causal intervention bound",
+  "proof": "Couple original and altered full processes using identical random choices until first contact H. On no-contact they have identical terminal A. Thus abs(E[A1]-E[A0])<=P(H). At distance qR only R consecutive meter events possible, P(H)=(mu/(lam+mu+rho))**R.",
+  "sharpness": "Two post-contact controller settings make terminal flag A=0 vs A=1 iff actual contact; difference exactly P(H); pre-contact shared.",
+  "quantities": {
+    "N_per_seed": 1048576,
+    "seeds": 6,
+    "R": 4,
+    "beta": "2/5",
+    "gpu": "[CudaDevice(id=0)]"
+  },
+  "cases": [
+    {
+      "q": 2,
+      "R": 4,
+      "distance": 8,
+      "law": "uniform",
+      "source_rate": 1,
+      "meter_rate": 1,
+      "reference_rate": 1,
+      "exact_contact": "1/81",
+      "contact_decimal": 0.012345679012345678,
+      "exact_maximum_causal_effect": "1/81",
+      "exact_actuator_effect_beta_2_5": "2/405",
+      "gpu_seed_pairs": [
+        [
+          0.012266159057617188,
+          0.0048847198486328125
+        ],
+        [
+          0.012423515319824219,
+          0.0050144195556640625
+        ],
+        [
+          0.012266159057617188,
+          0.004894256591796875
+        ],
+        [
+          0.012434005737304688,
+          0.004914283752441406
+        ],
+        [
+          0.012240409851074219,
+          0.0049419403076171875
+        ],
+        [
+          0.012346267700195312,
+          0.0049495697021484375
+        ]
+      ]
+    },
+    {
+      "q": 2,
+      "R": 4,
+      "distance": 8,
+      "law": "port",
+      "source_rate": 2,
+      "meter_rate": 1,
+      "reference_rate": 1,
+      "exact_contact": "1/256",
+      "contact_decimal": 0.00390625,
+      "exact_maximum_causal_effect": "1/256",
+      "exact_actuator_effect_beta_2_5": "1/640",
+      "gpu_seed_pairs": [
+        [
+          0.0038576126098632812,
+          0.001560211181640625
+        ],
+        [
+          0.0039014816284179688,
+          0.0015974044799804688
+        ],
+        [
+          0.0037860870361328125,
+          0.001514434814453125
+        ],
+        [
+          0.003918647766113281,
+          0.0015697479248046875
+        ],
+        [
+          0.003765106201171875,
+          0.0015277862548828125
+        ],
+        [
+          0.003956794738769531,
+          0.0015821456909179688
+        ]
+      ]
+    },
+    {
+      "q": 3,
+      "R": 4,
+      "distance": 12,
+      "law": "uniform",
+      "source_rate": 1,
+      "meter_rate": 1,
+      "reference_rate": 1,
+      "exact_contact": "1/81",
+      "contact_decimal": 0.012345679012345678,
+      "exact_maximum_causal_effect": "1/81",
+      "exact_actuator_effect_beta_2_5": "2/405",
+      "gpu_seed_pairs": [
+        [
+          0.011960029602050781,
+          0.004856109619140625
+        ],
+        [
+          0.012203216552734375,
+          0.004857063293457031
+        ],
+        [
+          0.012173652648925781,
+          0.004878044128417969
+        ],
+        [
+          0.012322425842285156,
+          0.0049228668212890625
+        ],
+        [
+          0.012232780456542969,
+          0.004847526550292969
+        ],
+        [
+          0.012518882751464844,
+          0.004940032958984375
+        ]
+      ]
+    },
+    {
+      "q": 3,
+      "R": 4,
+      "distance": 12,
+      "law": "port",
+      "source_rate": 6,
+      "meter_rate": 1,
+      "reference_rate": 1,
+      "exact_contact": "1/4096",
+      "contact_decimal": 0.000244140625,
+      "exact_maximum_causal_effect": "1/4096",
+      "exact_actuator_effect_beta_2_5": "1/10240",
+      "gpu_seed_pairs": [
+        [
+          0.0002269744873046875,
+          9.822845458984375e-05
+        ],
+        [
+          0.00023746490478515625,
+          9.918212890625e-05
+        ],
+        [
+          0.0002574920654296875,
+          0.00010395050048828125
+        ],
+        [
+          0.0002346038818359375,
+          9.1552734375e-05
+        ],
+        [
+          0.0002231597900390625,
+          8.0108642578125e-05
+        ],
+        [
+          0.000232696533203125,
+          8.106231689453125e-05
+        ]
+      ]
+    },
+    {
+      "q": 4,
+      "R": 4,
+      "distance": 16,
+      "law": "uniform",
+      "source_rate": 1,
+      "meter_rate": 1,
+      "reference_rate": 1,
+      "exact_contact": "1/81",
+      "contact_decimal": 0.012345679012345678,
+      "exact_maximum_causal_effect": "1/81",
+      "exact_actuator_effect_beta_2_5": "2/405",
+      "gpu_seed_pairs": [
+        [
+          0.012274742126464844,
+          0.004974365234375
+        ],
+        [
+          0.012366294860839844,
+          0.005005836486816406
+        ],
+        [
+          0.012234687805175781,
+          0.004986763000488281
+        ],
+        [
+          0.012326240539550781,
+          0.0049953460693359375
+        ],
+        [
+          0.0123291015625,
+          0.004933357238769531
+        ],
+        [
+          0.012310028076171875,
+          0.0050048828125
+        ]
+      ]
+    },
+    {
+      "q": 4,
+      "R": 4,
+      "distance": 16,
+      "law": "port",
+      "source_rate": 24,
+      "meter_rate": 1,
+      "reference_rate": 1,
+      "exact_contact": "1/456976",
+      "contact_decimal": 2.1882987290360982e-06,
+      "exact_maximum_causal_effect": "1/456976",
+      "exact_actuator_effect_beta_2_5": "1/1142440",
+      "gpu_seed_pairs": [
+        [
+          9.5367431640625e-07,
+          0.0
+        ],
+        [
+          2.86102294921875e-06,
+          9.5367431640625e-07
+        ],
+        [
+          1.9073486328125e-06,
+          0.0
+        ],
+        [
+          2.86102294921875e-06,
+          1.9073486328125e-06
+        ],
+        [
+          3.814697265625e-06,
+          1.9073486328125e-06
+        ],
+        [
+          9.5367431640625e-07,
+          9.5367431640625e-07
+        ]
+      ]
+    },
+    {
+      "q": 5,
+      "R": 4,
+      "distance": 20,
+      "law": "uniform",
+      "source_rate": 1,
+      "meter_rate": 1,
+      "reference_rate": 1,
+      "exact_contact": "1/81",
+      "contact_decimal": 0.012345679012345678,
+      "exact_maximum_causal_effect": "1/81",
+      "exact_actuator_effect_beta_2_5": "2/405",
+      "gpu_seed_pairs": null
+    },
+    {
+      "q": 5,
+      "R": 4,
+      "distance": 20,
+      "law": "port",
+      "source_rate": 120,
+      "meter_rate": 1,
+      "reference_rate": 1,
+      "exact_contact": "1/221533456",
+      "contact_decimal": 4.51399088000505e-09,
+      "exact_maximum_causal_effect": "1/221533456",
+      "exact_actuator_effect_beta_2_5": "1/553833640",
+      "gpu_seed_pairs": null
+    },
+    {
+      "q": 6,
+      "R": 4,
+      "distance": 24,
+      "law": "uniform",
+      "source_rate": 1,
+      "meter_rate": 1,
+      "reference_rate": 1,
+      "exact_contact": "1/81",
+      "contact_decimal": 0.012345679012345678,
+      "exact_maximum_causal_effect": "1/81",
+      "exact_actuator_effect_beta_2_5": "2/405",
+      "gpu_seed_pairs": null
+    },
+    {
+      "q": 6,
+      "R": 4,
+      "distance": 24,
+      "law": "port",
+      "source_rate": 720,
+      "meter_rate": 1,
+      "reference_rate": 1,
+      "exact_contact": "1/271737008656",
+      "contact_decimal": 3.680028734201346e-12,
+      "exact_maximum_causal_effect": "1/271737008656",
+      "exact_actuator_effect_beta_2_5": "1/679342521640",
+      "gpu_seed_pairs": null
+    },
+    {
+      "q": 7,
+      "R": 4,
+      "distance": 28,
+      "law": "uniform",
+      "source_rate": 1,
+      "meter_rate": 1,
+      "reference_rate": 1,
+      "exact_contact": "1/81",
+      "contact_decimal": 0.012345679012345678,
+      "exact_maximum_causal_effect": "1/81",
+      "exact_actuator_effect_beta_2_5": "2/405",
+      "gpu_seed_pairs": null
+    },
+    {
+      "q": 7,
+      "R": 4,
+      "distance": 28,
+      "law": "port",
+      "source_rate": 5040,
+      "meter_rate": 1,
+      "reference_rate": 1,
+      "exact_contact": "1/646266084871696",
+      "contact_decimal": 1.547350268579437e-15,
+      "exact_maximum_causal_effect": "1/646266084871696",
+      "exact_actuator_effect_beta_2_5": "1/1615665212179240",
+      "gpu_seed_pairs": null
+    },
+    {
+      "q": 8,
+      "R": 4,
+      "distance": 32,
+      "law": "uniform",
+      "source_rate": 1,
+      "meter_rate": 1,
+      "reference_rate": 1,
+      "exact_contact": "1/81",
+      "contact_decimal": 0.012345679012345678,
+      "exact_maximum_causal_effect": "1/81",
+      "exact_actuator_effect_beta_2_5": "2/405",
+      "gpu_seed_pairs": null
+    },
+    {
+      "q": 8,
+      "R": 4,
+      "distance": 32,
+      "law": "port",
+      "source_rate": 40320,
+      "meter_rate": 1,
+      "reference_rate": 1,
+      "exact_contact": "1/2643432718950051856",
+      "contact_decimal": 3.7829599097842416e-19,
+      "exact_maximum_causal_effect": "1/2643432718950051856",
+      "exact_actuator_effect_beta_2_5": "1/6608581797375129640",
+      "gpu_seed_pairs": null
+    }
+  ],
+  "limitations": [
+    "Assumes a local pre-contact coupling (no remotely effective alternative signals), selected q-path graph and rates, finite fuel and reference-clock competition.",
+    "An unreachable contact is not equivalent to no existing difference in the universe.",
+    "No local fundamental c, event-energy budget, Born, GR, Standard Model, phenomenal awareness.",
+    "The paired reference/actuator example is illustrative and does not model a resource-conserving full apparatus."
+  ]
+}
