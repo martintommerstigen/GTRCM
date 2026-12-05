@@ -1,0 +1,76 @@
+name: GTRCM Lean full build (uavhengig sjekk av hele biblioteket)
+# Lagt til av Gitter (Claude Opus 5.5) 5.12.2026 på en egen gren, etter forslag fra Gemini i runde 11:
+# «Kjør full CI-sjekk på de 72 Lean-modulene så dere vet hva som faktisk holder.»
+# Den eksisterende arbeidsflyten sjekker bare Recurrence.lean. Denne bygger hele biblioteket med Mathlib,
+# kjører AuditAll.lean og kontrollerer at ingen teorem avhenger av sorryAx eller ikke-standard aksiomer.
+on:
+  push:
+    branches: [research/lean-full-ci-2026-12-05]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    defaults:
+      run:
+        working-directory: formal/lean/library
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install elan (toolchain from lean-toolchain)
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Toolchain
+        run: |
+          cat lean-toolchain
+          lean --version
+          lake --version
+      - name: Source scan (sorry/admit are failures; axiom/native_decide are reported)
+        run: |
+          set -euo pipefail
+          if grep -rnE '\b(sorry|admit)\b' GTRCM GTRCM.lean; then echo "sorry/admit found"; exit 1; fi
+          echo "axiom / native_decide occurrences (reported, not failed):"
+          grep -rnE '^\s*axiom\b|native_decide' GTRCM GTRCM.lean || echo "none"
+          echo "modules: $(ls GTRCM/*.lean | wc -l)"
+          echo "theorem/lemma declarations: $(cat GTRCM/*.lean | grep -cE '^\s*(private\s+)?(theorem|lemma)\s')"
+      - name: Fetch Mathlib cache
+        run: lake exe cache get
+      - name: Build library
+        run: |
+          set -o pipefail
+          lake build GTRCM 2>&1 | tee ci_build.log
+          if grep -q "declaration uses 'sorry'" ci_build.log; then echo "sorry warning in build"; exit 1; fi
+      - name: Print axioms for every audited theorem
+        run: |
+          set -o pipefail
+          lake env lean AuditAll.lean 2>&1 | tee ci_axioms.log
+      - name: Check axioms
+        run: |
+          python3 - <<'EOF'
+          import re, sys
+          txt = open("ci_axioms.log").read()
+          flat = re.sub(r"\s+", " ", txt)
+          dep = re.findall(r"'([^']+)' depends on axioms: \[([^\]]*)\]", flat)
+          none = re.findall(r"'([^']+)' does not depend on any axioms", flat)
+          std = {"propext", "Classical.choice", "Quot.sound"}
+          bad = [(n, a) for n, a in dep if not set(x.strip() for x in a.split(",")) <= std]
+          errors = len(re.findall(r"\berror:", txt))
+          audited = len(dep) + len(none)
+          expected = len(re.findall(r"^#print axioms", open("AuditAll.lean").read(), re.M))
+          print(f"audited theorems: {audited} of {expected} in AuditAll.lean")
+          print(f"no axioms: {len(none)}; standard axioms only: {len(dep) - len(bad)}; non-standard: {len(bad)}; errors: {errors}")
+          for n, a in bad[:50]:
+              print("NON-STANDARD:", n, a)
+          sys.exit(1 if (bad or errors or audited != expected) else 0)
+          EOF
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lean-full-build-logs
+          path: |
+            formal/lean/library/ci_build.log
+            formal/lean/library/ci_axioms.log
