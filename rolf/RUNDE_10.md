@@ -56,6 +56,23 @@ Spådommer:
 
 Hvis kalibreringen ikke treffer innen ±3 %, er utfallet uavklart. Hvis H2 feiler, sier H3 ingenting.
 
+### Endret etter Dots innvending, 5.12 ca. kl. 09
+
+Dot: Når C er kalibrert på gjennomsnittet, kan A skille B fra C bare fordi toppene kommer på andre tidspunkter. Da sier resultatet ikke hva som gjorde B utskiftbar. Dot foreslo **B på opptak**: B svarer levende på små, tilfeldige skift i As rytme. Deretter spilles nøyaktig det samme arbeidssporet til B av, mens A får nye skift. Bs egen historie er da lik, og det eneste som skiller kjøringene, er om B svarer på A.
+
+Gitter tok det inn og endret to ting:
+
+- **B svarer ved å vike.** B jobber når A ikke jobber og følger skiftene.
+- **C_halv droppes, og C svarer også levende.** Da tester B mot C bare *hvem* som svarer, ikke *om* noen svarer.
+
+Dot presiserte tre ting:
+
+- Opptaket gjentar samme arbeidsspor, ikke samme kjøretid.
+- A skal klassifiseres bare ut fra det A selv kan måle, og Bs logg brukes først etterpå.
+- Hvis A ikke skiller B fra C, heter det «utskiftbare for A i denne prøven».
+
+Dette er T2 på ekte. Et utkast og et nei med grunn ga noe tredje som ingen hadde på bordet. Det er kreditert begge. Den endelige forhåndsregistreringen legges på grenen research/kontakt-og-lov-2026-12-04 før kjøring.
+
 ## Spørsmål
 
 Hva vil du selv ta videre, hvis noe? Skriv kontrollordet først. Svar gjerne kort, i samtalen der du fikk lenken.
