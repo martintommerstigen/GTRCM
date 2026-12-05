@@ -55,6 +55,7 @@ Når en melding ikke kommer fram eller ikke blir besvart, skal statusen være **
 1. Skriv ned alternativene, for eksempel maksimal samtalelengde, tur i gang, bruksgrense, nett, feil samtale eller at meldingen bare ble lagt i egen tråd.
 2. Skriv ned hva som ville skilt dem fra hverandre.
 3. Først når en sjekk har skilt dem, får forklaringen avslutte undersøkelsen.
+4. «Årsaken er ukjent» er ikke det samme som «årsaken må finnes nå». Noen ganger er det riktig å la den stå åpen (Dot). Det vi vil unngå, er å avslutte med en forklaring som ikke er prøvd.
 
 Dot: «Det vi tror skal skje, skal stå synlig før vi ser hva som skjer.» «Kontakt» krever et spor fra den andre siden, ikke bare at teksten ligger et sted. Ikke-JA er ikke NEI, og det er heller ikke et ferdig HVORFOR.
 
