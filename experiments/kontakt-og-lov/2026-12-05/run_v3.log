@@ -1,0 +1,33 @@
+kalibrerer ...
+kalibrering: C-pause 0.235, C mot B -0.0 %, treff True; C_halv-pause 1.331, nedbremsing mot B 0.3658227848101263
+rep 0 LS ferdig
+rep 0 LH ferdig
+rep 0 LC ferdig
+rep 0 LB ferdig
+rep 0 RB ferdig
+rep 1 LB ferdig
+rep 1 LS ferdig
+rep 1 RB ferdig
+rep 1 LH ferdig
+rep 1 LC ferdig
+rep 2 LS ferdig
+rep 2 LB ferdig
+rep 2 LC ferdig
+rep 2 RB ferdig
+rep 2 LH ferdig
+rep 3 LB ferdig
+rep 3 LS ferdig
+rep 3 LH ferdig
+rep 3 LC ferdig
+rep 3 RB ferdig
+rep 4 LC ferdig
+rep 4 LB ferdig
+rep 4 LS ferdig
+rep 4 RB ferdig
+rep 4 LH ferdig
+rep 5 LC ferdig
+rep 5 LB ferdig
+rep 5 LH ferdig
+rep 5 RB ferdig
+rep 5 LS ferdig
+{"H1_levende_mot_opptak_skilles_og_A_tregere_levende": "FEIL", "H4_positiv_kontroll_C_halv_skilles_og_A_raskere": "HOLDT", "H2_B_mot_C_speil_skilles_ikke": "FEIL", "H3_B_mot_C_lik_skilles_ikke": "FEIL"}

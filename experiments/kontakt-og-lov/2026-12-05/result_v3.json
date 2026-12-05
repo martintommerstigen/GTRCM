@@ -1,0 +1,142 @@
+{
+  "calibration": {
+    "M_alone": [
+      1420.3333333333333,
+      1459.6666666666667
+    ],
+    "B": [
+      895.0,
+      907.6666666666666,
+      937.3333333333334
+    ],
+    "C_grid": [
+      [
+        0.0,
+        770.3333333333334
+      ],
+      [
+        0.25,
+        922.6666666666666
+      ],
+      [
+        0.5,
+        1072.0
+      ],
+      [
+        0.75,
+        1086.0
+      ],
+      [
+        1.0,
+        1189.6666666666667
+      ],
+      [
+        1.5,
+        1170.0
+      ],
+      [
+        2.0,
+        1262.0
+      ],
+      [
+        3.0,
+        1294.0
+      ]
+    ],
+    "C_pause": 0.23468271334792135,
+    "C_verify": [
+      882.0,
+      933.0,
+      923.6666666666666
+    ],
+    "C_rel_to_B": -0.0004866180048663183,
+    "matched": true,
+    "C_half_pause": 1.3305084745762699,
+    "C_half_verify": [
+      1251.6666666666667,
+      1243.0
+    ],
+    "C_half_slowdown_rel_to_B_slowdown": 0.3658227848101263
+  },
+  "LB": {
+    "A_rate_mean": 855.4687220457821,
+    "A_rate_sd_windows": 107.14203812617437,
+    "n_windows": 48,
+    "overlap_mean": 0.9971385521422342,
+    "partner_units_mean": 9873.5
+  },
+  "RB": {
+    "A_rate_mean": 964.533288841988,
+    "A_rate_sd_windows": 106.42478841851876,
+    "n_windows": 48,
+    "overlap_mean": 0.8494063017431599,
+    "partner_units_mean": 9873.5
+  },
+  "LC": {
+    "A_rate_mean": 922.7747039034945,
+    "A_rate_sd_windows": 116.73246546181794,
+    "n_windows": 48,
+    "overlap_mean": 0.997412420245822,
+    "partner_units_mean": 6346.666666666667
+  },
+  "LH": {
+    "A_rate_mean": 1220.2266631830635,
+    "A_rate_sd_windows": 81.90299186772421,
+    "n_windows": 48,
+    "overlap_mean": 0.9972536829578628,
+    "partner_units_mean": 3345.8333333333335
+  },
+  "LS": {
+    "A_rate_mean": 883.8727547398648,
+    "A_rate_sd_windows": 75.64523061970716,
+    "n_windows": 48,
+    "overlap_mean": 0.9973486937711936,
+    "partner_units_mean": 10107.166666666666
+  },
+  "H1": {
+    "pair": [
+      "LB",
+      "RB"
+    ],
+    "acc": 0.7083333333333334,
+    "p_perm": 0.02798600699650175,
+    "rate_rel_diff": -0.11307496387931625
+  },
+  "H2": {
+    "pair": [
+      "LB",
+      "LS"
+    ],
+    "acc": 0.59375,
+    "p_perm": 0.18290854572713644,
+    "rate_rel_diff": -0.03213588442653423
+  },
+  "H3": {
+    "pair": [
+      "LB",
+      "LC"
+    ],
+    "acc": 0.5833333333333334,
+    "p_perm": 0.2193903048475762,
+    "rate_rel_diff": -0.07293869410701938
+  },
+  "H4": {
+    "pair": [
+      "LB",
+      "LH"
+    ],
+    "acc": 0.9583333333333334,
+    "p_perm": 0.02798600699650175,
+    "rate_rel_diff": -0.2989263815837131
+  },
+  "replay_lag_ms": {
+    "median": 2.6845932006835938,
+    "p95": 70.79076766967773
+  },
+  "verdict": {
+    "H1_levende_mot_opptak_skilles_og_A_tregere_levende": "FEIL",
+    "H4_positiv_kontroll_C_halv_skilles_og_A_raskere": "HOLDT",
+    "H2_B_mot_C_speil_skilles_ikke": "FEIL",
+    "H3_B_mot_C_lik_skilles_ikke": "FEIL"
+  }
+}
