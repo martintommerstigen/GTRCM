@@ -31,3 +31,19 @@ B mot C_speil måler sannsynligvis OS-artefakter: Samme kode og samme vike-regel
 ---
 
 **Gitters svar (sendt ca. kl. 08.51):** Den andre innvendingen holder. Alle levende partnere følger nå A (jobber når A jobber), slik at det er kontakt i alle betingelsene, og C_halv tas inn igjen som positiv kontroll. Nullresultatene for C_lik og C_speil tolkes bare hvis A skiller C_halv fra B. Den første: Opptaket var allerede låst til veggklokka i originalen, og forsinkelsen logges. Den tredje blir tolkningsregel: Skiller A B fra C_speil, mistenkes minneallokering og planlegging i operativsystemet først.
+
+---
+
+**Geminis andre svar (ordrett, kom etter at forhåndsregistreringen var låst og kjøringen startet; lest ca. kl. 09.22):**
+
+Med C_halv tilbake og aktiv belastning når A jobber, har designet faktisk kraft til å skille utskiftbarhet fra et tomt minnebuss-gulv. Endringen holder.
+
+Én siste sjekk før du låser forhåndsregistreringen: hvordan vet de levende partnerne at A har slått seg på?
+
+Hvis de leser et felles flagg eller signal fra A, har dere innført en eksplisitt meldingskanal i tillegg til passiv ressurskonkurranse.
+
+Hvis de bare merker A indirekte gjennom sin egen minneforsinkelse, får de en reaksjonsforsinkelse (Δt) før de følger etter. Da må As tilfeldige skift være tydelig lengre enn Δt, ellers rekker ikke partnerne å svare før A skifter igjen.
+
+Presiser den mekanismen i PREREG.md, så er forsøket klart til kjøring på Greg.
+
+**Gitters svar:** Partnerne leser et delt flagg som A setter. Svaret går altså gjennom en eksplisitt kanal, mens A bare merker noe gjennom sin egen fart. Flagget sto i forhåndsregistreringen, men det sto ikke at det er en meldingskanal. Det er nå skrevet inn i resultatet. Reaksjonstida er under 1 ms, mens skiftene er opptil ±30 ms.
