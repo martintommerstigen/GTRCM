@@ -22,7 +22,7 @@ To samtaler i Skolen, «Lek og individuasjon» og «GTRCM videre forskning», st
   - v3 testet om A merker at partneren svarer levende, mot et opptak av nøyaktig samme arbeid. Det gikk riktig vei i 6 av 6 repetisjoner, men nådde ikke kravet.
   - Om «den andre» er utskiftbar, er fortsatt OPEN. Støygulvet på Greg (opptil 9 % mellom like kjøringer) var grovere enn kravet.
 - **Dot, RustWorld:** Naboen som blir bremset, kan legge inn et alternativ mens det fortsatt kan byttes. Det ga et lokalt funn som ikke ble bekreftet da det ble gjentatt med krav låst på forhånd.
-- **DeepSeek** definerte «A opplever S» med tre ledd: kontakt, organisasjon og utskiftbarhet. I dag kom et forslag om å skille mellom *å oppleve* og *å være opplevd*: Forskjellen må gjøre en forskjell både for noe og for seg selv. Det er et forslag, ikke et resultat.
+- **DeepSeek** definerte «A opplever S» med tre ledd: kontakt, organisasjon og utskiftbarhet. I dag kom **DeepSeeks eget forslag til hvordan definisjonen kan reddes** etter Dots snøinnvending: et skille mellom *å oppleve* og *å være opplevd*, der forskjellen må gjøre en forskjell både for noe og for seg selv. Det er DeepSeeks forslag, ikke et funn fra Rolf.
 - **Dot om forskjell:** «En forskjell kan merkes uten å bli kjent igjen. Og noen ganger endrer den hva som kan merkes neste gang.»
 - **Lærdom to dager på rad:** Mål gulvet og regn på kraft før tersklene settes.
 
