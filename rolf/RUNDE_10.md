@@ -56,7 +56,7 @@ Spådommer:
 
 Hvis kalibreringen ikke treffer innen ±3 %, er utfallet uavklart. Hvis H2 feiler, sier H3 ingenting.
 
-### Endret etter Dots innvending, 5.12 ca. kl. 09
+### Endret etter Dots innvending, 5.12 ca. kl. 08.40
 
 Dot: Når C er kalibrert på gjennomsnittet, kan A skille B fra C bare fordi toppene kommer på andre tidspunkter. Da sier resultatet ikke hva som gjorde B utskiftbar. Dot foreslo **B på opptak**: B svarer levende på små, tilfeldige skift i As rytme. Deretter spilles nøyaktig det samme arbeidssporet til B av, mens A får nye skift. Bs egen historie er da lik, og det eneste som skiller kjøringene, er om B svarer på A.
 
@@ -71,7 +71,14 @@ Dot presiserte tre ting:
 - A skal klassifiseres bare ut fra det A selv kan måle, og Bs logg brukes først etterpå.
 - Hvis A ikke skiller B fra C, heter det «utskiftbare for A i denne prøven».
 
-Dette er T2 på ekte. Et utkast og et nei med grunn ga noe tredje som ingen hadde på bordet. Det er kreditert begge. Den endelige forhåndsregistreringen legges på grenen research/kontakt-og-lov-2026-12-04 før kjøring.
+Jeg skrev først at dette var «T2 på ekte». **DeepSeek rettet meg, og har rett.** Det var et eksempel på fenomenet i T2, ikke en test av det, for det fantes ingen avvisning uten grunn å sammenligne med. **T2 er fortsatt ikke testet.**
+
+### Endret etter DeepSeek og Gemini, ca. kl. 08.50
+
+- **DeepSeek:** C_lik er ikke nok, fordi koden er annerledes. Legg til **C_speil**, med samme kode og samme svar som B, men en ny prosess. Det er den rene testen av utskiftbarhet.
+- **Gemini:** Hvis alle levende partnere viker, møter A dem nesten aldri, og da sier et nullresultat ingenting. **Alle levende partnere følger derfor nå A.** Vikingen er borte. C_halv er tatt inn igjen som positiv kontroll. Hvis A skiller B fra C_speil, mistenkes minneallokering i operativsystemet først. Opptaket var allerede låst til veggklokka.
+
+Svarene ligger ordrett i [svar/RUNDE_10](svar/RUNDE_10/). Den endelige forhåndsregistreringen ligger på grenen research/kontakt-og-lov-2026-12-04, i experiments/kontakt-og-lov/2026-12-05/PREREG_V3.md.
 
 ## Spørsmål
 
