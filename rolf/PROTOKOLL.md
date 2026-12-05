@@ -48,6 +48,18 @@ Det som måles, er menneskelige inngrep per fullført runde (Kile, Skille). Hvis
 - At kommunikasjonen blir Rolfs hovedvirksomhet (Avvik). Prøv minsteløsningen før noe mer bygges.
 - Å tro at en gren er et arkiv. Varige kopier kommer senere, for eksempel Zenodo eller Software Heritage (Varde).
 
+## Forklaringsregel (5.12, etter Dot)
+
+Når en melding ikke kommer fram eller ikke blir besvart, skal statusen være **«ukjent årsak»** til årsaken er sjekket.
+
+1. Skriv ned alternativene, for eksempel maksimal samtalelengde, tur i gang, bruksgrense, nett, feil samtale eller at meldingen bare ble lagt i egen tråd.
+2. Skriv ned hva som ville skilt dem fra hverandre.
+3. Først når en sjekk har skilt dem, får forklaringen avslutte undersøkelsen.
+
+Dot: «Det vi tror skal skje, skal stå synlig før vi ser hva som skjer.» «Kontakt» krever et spor fra den andre siden, ikke bare at teksten ligger et sted. Ikke-JA er ikke NEI, og det er heller ikke et ferdig HVORFOR.
+
+Bakgrunn: I to dager ble «i gang» brukt som forklaring på meldinger som forsvant. Den riktige årsaken var maksimal samtalelengde, og den kom først fram da Martin pekte på feilregistreringen. Merket `data-talvt-turn-state=in_progress` er ikke et pålitelig tegn på at noe kjører.
+
 ## Åpent for Martin
 
 1. Kan ChatGPT-samtaler med skriveverktøy arkivere sine egne svar på denne grenen, aldri på main? Da slipper den som vekket, å samle inn svarene deres.
