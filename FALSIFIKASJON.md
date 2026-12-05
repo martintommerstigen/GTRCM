@@ -1,6 +1,8 @@
-# FALSIFIKASJON (utkast 4, 5.12.2026)
+# FALSIFIKASJON (utkast 5, låst for Martin, 5.12.2026)
 
-Denne siden viser hva GTRCM påstår etter omleggingen 3.12, og hva som ville felt det. **Utkastet er ikke vedtatt og er ikke CORE.** Gitter skrev det sammen etter [runde 11](https://github.com/martintommerstigen/GTRCM/blob/research/rolf-kommunikasjon-2026-11-30/rolf/RUNDE_11.md). Påstandene kommer fra DeepSeek, Gemini og Dot. Utkast 2 rettet DeepSeeks innvendinger mot utkast 1, og utkast 3 rettet Geminis innvendinger mot utkast 2. I utkast 4 er F3 satt tilbake til Dots egen ordlyd, etter at Dot avviste Gitters skjerping. DeepSeek og Gemini var uenige om F0. Utkast 3 forsøker å ta vare på begge synene.
+Denne siden viser hva GTRCM påstår etter omleggingen 3.12, og hva som ville felt det. **Utkastet er ikke vedtatt og er ikke CORE.**
+
+Gitter skrev det sammen etter runde [11](https://github.com/martintommerstigen/GTRCM/blob/research/rolf-kommunikasjon-2026-11-30/rolf/RUNDE_11.md) og [12](https://github.com/martintommerstigen/GTRCM/blob/research/rolf-kommunikasjon-2026-11-30/rolf/RUNDE_12.md). Påstandene kommer fra DeepSeek, Gemini og Dot, og hvert utkast er rettet etter innvendingene deres. Etter Geminis råd er utkast 5 låst og lagt fram for Martin.
 
 **Omleggingen (Martin, 3.12):** «Jeg tror ikke vi skal utlede nye naturlover, men forklare hvorfor de virker for det som opplever dem.»
 
@@ -13,67 +15,75 @@ Denne siden viser hva GTRCM påstår etter omleggingen 3.12, og hva som ville fe
 
 ### F0. Omleggingen selv
 
-- **Påstand:** Forklaringene på hvorfor kjente lover virker for en deltaker, bruker *deltakerens egen* begrensede tilgang, hukommelse eller oppløsning. De gir ikke bare nye navn til de vanlige gyldighetsvilkårene, som grovkorning, markovtilnærming og effektiv teori.
-  - Kravet er altså å forklare, ikke å finne ny fysikk. Det var Geminis innvending: Martin har gått bort fra å utlede nye lover.
-  - Kravet kan likevel felles. Det var DeepSeeks.
-- **Status:** OPEN.
-- **Felles av:** Hvis deltakervilkårene i F2–F4, sammenlignet teoretisk med standard teori for åpne systemer, bare er de vanlige vilkårene med nytt navn, er omleggingen en omformulering og ikke et forskningsprogram.
+- **Påstand:** GTRCM kan forutsi, *før måling*, hvilken effektiv lov to deltakere med ulik tilgang ser i det samme systemet. Kjent teori alene gir ikke den forutsigelsen. Tilgang betyr her kobling, hukommelse eller oppløsning.
+  - Dette er forutsigelser om deltakere i kjente systemer, ikke nye naturlover (Gemini).
+  - Et krav som bare gjelder formen, er ikke nok (DeepSeek). «Deltakeren ser en enklere lov fordi oppløsningen er begrenset» er grovkorning med nytt navn.
+- **Status:** OPEN. **Prøvd mot eget arbeid 5.12:** DeepSeek, Gemini, Dot og Gitter fant ingenting i eget arbeid som består F0.
+  - DeepSeeks definisjon av «A opplever S» klassifiserer, men forklarer ikke.
+  - Geminis blindanalyse og Gitters forsøk er kjent marginalisering og kjent kontensjon.
+  - Dots opptak er et kjent grep og var forvekslet med rekkefølge. Naboforslaget holdt ikke da det ble gjentatt.
+- **Felles av (som programpåstand):** Følger alle forutsigelsene om deltakere i F1–F4 av kjent teori alene, faller F0. Omleggingen er da en omformulering, selv om fysikken bak er sann (DeepSeek og Gemini).
+- **Uenighet (Dot):** At én prøve lukkes som kjent fysikk, er ikke det samme som at hele omleggingen er felt. Å forklare hvorfor en lov virker i akkurat det møtet, kan være et godt utfall uten en ny lov. **Det er Martins sak å avgjøre hva omleggingen skal måles på.**
+- **Første prøve (Dot), på papir, før noen ny kjøring:** Sammenlign to ting med samme nominelle oppløsning.
+  - (a) Den samme måleserien grovkornes i etterkant. Det endrer bare hva vi kan lese.
+  - (b) Den fysiske måleren byttes. Det kan også endre hva svingeren gjør.
+  - La standardmodellen beskrive begge, med målerens tilbakevirkning. En fagperson på åpne systemer sjekker om GTRCM tilfører en antakelse eller forutsigelse som ikke allerede ligger der.
+  - Dette henger sammen med det Greg viste 4.12: Måleren M endret samspillet den målte.
 - **Hvem:** en fysiker som kjenner åpne systemer og statistisk mekanikk.
-- **Lukkes:** ved teoretisk sammenligning, ikke i laboratoriet (Gemini).
 
 ### F1. Lokal historie bestemmer ikke felles begrensning
 
 - **Påstand:** To regimer kan ha identiske lokale forløp for hvert aspekt og likevel motsatte begrensninger på hvordan aspektene endrer seg sammen.
-- **Status:** DER i Lean (JointChange og ConstraintCochange på research/lean-recurrence-2026-12-01). **Uavhengig bygget i CI 5.12** ([kjøring 47500409231](https://github.com/martintommerstigen/GTRCM/actions/runs/47500409231), egen gren research/lean-full-ci-2026-12-05):
-  - Alle 72 moduler bygget med Mathlib.
-  - Alle 1146 teoremene i AuditAll.lean fikk aksiomene sine skrevet ut. 271 bruker ingen aksiomer, og 875 bare standardaksiomene (propext, Classical.choice, Quot.sound).
-  - Ingen bruker ikke-standard aksiomer, og kildene inneholder ingen sorry, admit, axiom eller native_decide.
-  - Det viser at bevisene holder i Lean. Det sier ingenting om fysikk.
+- **Status:** DER i Lean (JointChange og ConstraintCochange på research/lean-recurrence-2026-12-01). **Uavhengig bygget i CI 5.12** ([kjøring 47500409231](https://github.com/martintommerstigen/GTRCM/actions/runs/47500409231)):
+  - Alle 72 moduler bygget, og aksiomene ble skrevet ut for alle 1146 teoremer.
+  - 271 teoremer bruker ingen aksiomer, og 875 bare standardaksiomene. Ingen bruker ikke-standard aksiomer.
+  - Kildene inneholder ingen sorry eller admit.
+  - Lean sjekker bevisene, ikke om naturen oppfyller premissene.
 - **Felles av:** en feil i bevisene under full bygging.
 - **Endrer status:** Er påstanden en omskriving av kjent matematikk (i slekt med Fréchet–Hoeffding: marginalene bestemmer ikke den felles fordelingen), blir den DER-known.
-- **Hvem:** en matematiker eller en som kan Lean.
+- **Hvem:** en matematiker eller en som kan Lean. Lean-forfatteren («GTRCM videreføring») er ennå ikke spurt.
 
 ### F2. Tilgang til koblingen avgjør hvilken lov deltakeren ser
 
-- **Oppsett i én setning:** To prosesser på samme datamaskin deler minne. En tredje prosess ser bare sin egen fart.
-- **Påstand:** Uten tilgang til hva de to andre gjør, beskriver den tredje farten sin som styrt av en konstant eller tilfeldig lov. Når den i tillegg får vite når den ene av de andre er aktiv, kan den beskrive en koblingslov.
-- **Status:** DEM når de deler arbeidsminnet. En analytiker som ikke visste hvilke kjøringer som var hvilke, skilte 12 av 12 med tilgang, men ikke uten. Når bare hurtigminnet (cache) deles, er statusen OPEN.
+- **Oppsett:** To prosesser på samme datamaskin deler minne. En tredje prosess ser bare sin egen fart.
+- **Påstand:** Uten tilgang til hva de to andre gjør, beskriver den tredje farten sin som styrt av en konstant eller tilfeldig lov. Med tilgang til når den ene er aktiv, kan den beskrive en koblingslov.
+- **Status:** DEM når de deler arbeidsminnet. Gemini skilte 12 av 12 kjøringer blindt ved å bruke når den ene prosessen var aktiv sammen med den tredjes fart. Det ble ikke kjørt noen egen blindtest uten den tilgangen. At det ikke går uten, er Geminis vurdering ut fra tallene, ikke en test. Når bare hurtigminnet (cache) deles, er statusen OPEN.
 - **Felles av:** et tilfelle der deltakeren *med* tilgang til koblingen likevel bare kan beskrive systemet som ukoblet, over det målte gulvet (DeepSeek).
-- **Endrer status:** Er det vanlig bayesiansk marginalisering uten noe nytt, blir påstanden DER-known (Gemini).
+- **Endrer status:** Gemini sier selv at blindanalysen er betinget sannsynlighet og bayesiansk marginalisering, altså DER-known.
+- **Lukkes (cache):** en kjøring med låst klokkefrekvens, gulvet målt først og kraften regnet ut på forhånd.
 - **Hvem:** en informasjonsteoretiker.
 
 ### F3. Når posisjon og fart er nok: lineær demping for en deltaker (Dot)
 
-- **Påstand (Dots ordlyd):** Posisjon og fart er nok til å forutsi deltakerens neste målbare respons, innen en fastsatt feilmargin, bare i den grad resten av forhistorien ikke gjør en målbar forskjell under den valgte prøven. Det er kriteriet, ikke den nye fysikken.
-- **Det åpne spørsmålet:** Kan vi forutsi grensa på forhånd? Mål koblingen til omgivelsene og deltakerens faktiske målerespons hver for seg. Bruk dem til å forutsi hvilke *nye* par av forhistorier samme dytt vil skille, uten å tilpasse modellen til de parene etterpå.
-- **Status:** OPEN. Den beslektede fysikken er kjent: generalisert Langevin-likning og Mori–Zwanzig. Hvis standard teori for åpne systemer gjør hele jobben, føres fysikken som DER-known. Dot regner det som et godt utfall: Da har vi forklart hvorfor loven virker i akkurat det møtet, uten å innføre en ny lov.
-- **Felles av:** Forutsigelsen av hvilke nye par som skilles, treffer ikke bedre enn tilfeldig, eller treffer ikke innenfor den feilmarginen som ble fastsatt på forhånd.
-- **Hvem:** en eksperimentalfysiker, for eksempel med en oscillator i et viskøst eller elastisk medium.
-- **Lukkes:** en forhåndsregistrert prøve. Gulvet måles først ved å gjenta samme forberedelse, og rekkefølgen trekkes i hvert par. I Lean skilles det som følger av modellen fra det forsøket må vise.
-- **Trukket tilbake:** Utkast 3 hadde en versjon med deltakerens oppløsning Δt og hukommelse H som terskler. Dot viste at H ≥ τ_m verken er nødvendig eller tilstrekkelig:
-  - Omgivelsene kan trekke ulikt i to svingere med samme posisjon og fart, slik at deltakeren merker ulik akselerasjon uten å huske noe.
-  - To ulike forhistorier kan etterlate nøyaktig samme spor, slik at selv et komplett arkiv ikke skiller dem.
+- **Påstand (Dots ordlyd):** Posisjon og fart er nok til å forutsi deltakerens neste målbare respons, innen en fastsatt feilmargin, bare i den grad resten av forhistorien ikke gjør en målbar forskjell under den valgte prøven.
+- **Det åpne spørsmålet:** Kan grensa forutsies på forhånd? Mål koblingen til omgivelsene og deltakerens faktiske målerespons hver for seg. Forutsi hvilke *nye* par av forhistorier samme dytt vil skille, uten å tilpasse modellen etterpå.
+- **Status:** OPEN, nær DER-known (generalisert Langevin-likning og Mori–Zwanzig).
+- **Svakhet (Dot):** Å slå tilfeldighet forklarer ikke hvorfor dempingen er *lineær*, altså proporsjonal med farten. Å slå en mynt er ikke å slå standardteorien. Kravet er derfor at forutsigelsen må treffe minst like godt som en standard modell for åpne systemer som er tilpasset på forhånd, ikke bare bedre enn tilfeldig.
+- **Felles av:** Forutsigelsen av hvilke nye par som skilles, bommer utenfor feilmarginen som ble satt på forhånd.
+- **Lukkes:** en forhåndsregistrert prøve, med gulvet målt først og rekkefølgen trukket i hvert par.
+- **Hvem:** en eksperimentalfysiker.
 
 ### F4. A kan ikke skille to kilder med samme ressurssignatur (DeepSeek)
 
-- **Oppsett i én setning:** En prosess som bare måler sin egen fart, deler maskinen med én av to andre prosesser som belaster minnet like mye.
+- **Oppsett:** En prosess som bare måler sin egen fart, deler maskinen med én av to andre prosesser som belaster minnet like mye.
 - **Påstand (DeepSeeks ordlyd):** Deltakeren *kan ikke skille* de to kildene. Det er en påstand om hva deltakeren kan merke, ikke om hva kildene er.
-- **Status:** OPEN for testparet på Greg. Klassifiseringen lå på tilfeldig nivå, men testen var grovere enn kravet. En sammenligning av en partner som svarer levende mot et opptak av den samme partneren var forvekslet med rekkefølge.
-- **Felles av:** en protokoll med lav støy der deltakeren skiller kildene bare ut fra sin egen tidsserie, over det målte gulvet (Gemini).
-- **Gyldighet:** Et utfall gjelder bare for det testede paret, ikke for alle kilder (Gemini).
+- **Status:** OPEN for testparet på Greg. Klassifiseringen lå på tilfeldig nivå, men testen var grovere enn kravet.
+- **Felles av:** en protokoll med lav støy der deltakeren skiller kildene bare ut fra sin egen tidsserie, over det målte gulvet.
+- **Gyldighet:** Et utfall gjelder bare for det testede paret.
+- **Lukkes:** minst 11 parvise repetisjoner, med gulvet målt først og rekkefølgen trukket.
 
 ### F5. (Tom: kan ikke fylles innenfra)
 
-En påstand skrevet av noen Martin har startet, kan ikke felle premissene. Derfor kan ingen innenfor Rolf fylle F5 (DeepSeek). I praksis skjer det først når noen utenfra har lest prosjektet (Gemini).
+En påstand skrevet av noen Martin har startet, kan ikke felle premissene. Ingen innenfor Rolf kan derfor fylle F5. Det konkrete steget er at Martin sender siden til én navngitt fagperson utenfor, med spørsmålet «Hva ville felt dette for deg?». Svaret er F5. Bare Martin kan ta det steget. Hvis han ikke vil, står F5 tom, og det skal da stå at det er en beslutning, ikke en mangel (DeepSeek).
 
 ---
 
 **Det vi har sluttet med (runde 11):**
 
-- nye forsøk på Greg som bare finner igjen kjent problematikk med køer og støy (Gemini, DeepSeek);
-- terskler uten kraftberegning (DeepSeek);
-- OPEN uten lukkebetingelse (DeepSeek);
-- å bruke slike utslag som belegg for identitet eller erfaring (Dot);
-- nye begrepsskiller uten test (Gemini).
+- nye forsøk på Greg som bare finner igjen kjent problematikk med køer og støy;
+- terskler uten kraftberegning;
+- OPEN uten lukkebetingelse;
+- å bruke slike utslag som belegg for identitet eller erfaring;
+- nye begrepsskiller uten test.
 
-**Unntak:** To kjøringer på Greg kan gjenstå: F2 med bare hurtigminnet delt, og F4 med minst 11 parvise repetisjoner. De kjøres bare hvis gulvet måles først og kraften regnes ut på forhånd. Ellers droppes de (Gemini påpekte motsigelsen).
+**Unntak:** To kjøringer på Greg kan gjenstå, F2 med bare hurtigminnet delt og F4. De kjøres bare hvis gulvet måles først og kraften regnes ut på forhånd. Ellers droppes de.
