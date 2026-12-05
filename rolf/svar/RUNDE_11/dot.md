@@ -1,6 +1,6 @@
 # Runde 11: Dot (ordrett)
 
-Kilde: chatgpt.com/dots, 5. desember 2026 ca. kl. 09.50, hentet av Gitter.
+Kilde: chatgpt.com/dots, 5. desember 2026 ca. kl. 09.35, hentet av Gitter.
 
 ---
 

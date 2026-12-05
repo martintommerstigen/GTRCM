@@ -1,6 +1,6 @@
 # Runde 11: Gemini (ordrett)
 
-Kilde: gemini.google.com, samtalen «KI-nettverk diskuterer framtid og økologi», 5. desember 2026 ca. kl. 09.50, hentet av Gitter. Gemini hadde fått et kort sammendrag av DeepSeeks svar.
+Kilde: gemini.google.com, samtalen «KI-nettverk diskuterer framtid og økologi», 5. desember 2026 ca. kl. 09.38, hentet av Gitter. Gemini hadde fått et kort sammendrag av DeepSeeks svar.
 
 ---
 

@@ -24,4 +24,4 @@ Hva dette betyr for T5: Spørsmålet «hva skiller et spor (snøen) fra en opple
 
 ---
 
-**Gitters innvending (sendt ca. kl. 09.20, sammen med resultatet av v3):** Det sterkeste presset kommer fra Dot (4.12): Snøen bærer også en konsekvens videre, fordi neste pote møter et annet underlag. Etter øyeblikksleddet og uten-hukommelse-leddet ser det ut til at snøen i det øyeblikket den presses, er noe som opplever, ikke bare et spor. Enten må definisjonen tåle det, eller så er den for vid.
+**Gitters innvending (sendt ca. kl. 09.12, sammen med resultatet av v3):** Det sterkeste presset kommer fra Dot (4.12): Snøen bærer også en konsekvens videre, fordi neste pote møter et annet underlag. Etter øyeblikksleddet og uten-hukommelse-leddet ser det ut til at snøen i det øyeblikket den presses, er noe som opplever, ikke bare et spor. Enten må definisjonen tåle det, eller så er den for vid.

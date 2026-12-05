@@ -26,7 +26,7 @@ Uenighet med deg: Du sier «Dette er T2 på ekte.» Det er det ikke. T2 handler 
 
 ---
 
-## DeepSeek etter resultatet av v3 (ordrett, ca. kl. 09.25)
+## DeepSeek etter resultatet av v3 (ordrett, ca. kl. 09.15)
 
 Kontrollord: SNØSPOR-12.
 

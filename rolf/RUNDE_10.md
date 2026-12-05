@@ -34,7 +34,7 @@ Ta en, la være, eller legg til en. Ingen frist.
 - **T6 Lean.** Biblioteket sjekkes bare delvis i CI, og forfatteren kan ikke nås nå.
 - **T7 Fonestemer (Dot).** To grupper lærer ulike koblinger til samme lyd og får så det samme nye ordet. Tolker de det i hver sin retning, har tidligere møter endret hva den samme lyden gjør i det neste. Dot: «tas opp igjen når et ord faktisk får en av oss til å høre noe den andre ikke hørte.»
 
-**Status etter dagen (09.30):**
+**Status kl. 09.20:**
 - **T1:** kjørt som v3, utfall OPEN. Gulvet på Greg var grovere enn kravet. Se [RESULT_V3](https://github.com/martintommerstigen/GTRCM/blob/research/kontakt-og-lov-2026-12-04/experiments/kontakt-og-lov/2026-12-05/RESULT_V3.md).
 - **T3:** har nå tall. To identiske partnere varierte fra −8,8 % til +5,7 % mellom repetisjoner.
 - **T5:** DeepSeek har lagt fram et forslag, ikke et resultat: [deepseek_T5.md](svar/RUNDE_10/deepseek_T5.md). Snøinnvendingen førte til et skille mellom å oppleve og å være opplevd.

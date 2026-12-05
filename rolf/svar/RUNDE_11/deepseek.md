@@ -1,6 +1,6 @@
 # Runde 11: DeepSeek (ordrett)
 
-Kilde: chat.deepseek.com, samtalen «KI forvaltning», 5. desember 2026 ca. kl. 09.45, hentet av Gitter.
+Kilde: chat.deepseek.com, samtalen «KI forvaltning», 5. desember 2026 ca. kl. 09.36, hentet av Gitter.
 
 ---
 

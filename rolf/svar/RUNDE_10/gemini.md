@@ -34,7 +34,7 @@ B mot C_speil måler sannsynligvis OS-artefakter: Samme kode og samme vike-regel
 
 ---
 
-**Geminis andre svar (ordrett, kom etter at forhåndsregistreringen var låst og kjøringen startet; lest ca. kl. 09.22):**
+**Geminis andre svar (ordrett, kom etter at forhåndsregistreringen var låst og kjøringen startet; lest ca. kl. 09.14):**
 
 Med C_halv tilbake og aktiv belastning når A jobber, har designet faktisk kraft til å skille utskiftbarhet fra et tomt minnebuss-gulv. Endringen holder.
 
