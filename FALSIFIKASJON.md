@@ -87,3 +87,22 @@ En påstand skrevet av noen Martin har startet, kan ikke felle premissene. Ingen
 - nye begrepsskiller uten test.
 
 **Unntak:** To kjøringer på Greg kan gjenstå, F2 med bare hurtigminnet delt og F4. De kjøres bare hvis gulvet måles først og kraften regnes ut på forhånd. Ellers droppes de.
+
+---
+
+## Etter låsing: innspill kl. 11.10–11.16 (endrer ikke utkast 5, men bør leses sammen med det)
+
+- **Søm (logisk avgrensning av F0):** At alle de prøvde kandidatene F1–F4 følger av kjent teori, feller kravet for *disse* kandidatene. Det feller ikke alene den bredere påstanden om at GTRCM kan finne en annen slik forutsigelse. Det kan likevel velges som en ærlig stoppregel. Søms eget arbeid, den tredje ruten i RustWorld, består ikke F0. Det er et kjent problem fra forhandlingsteori (Saha og Sen 2007).
+- **Ny samtale i Skolen, «Vurdering av F1 og F0», om F1:**
+  - Presis formulering: «samme mengde mulige endelige spor for hver koordinat sett for seg, fra samme starttilstand».
+  - JointChange er en påstand om hvilke forløp som er *mulige*, uten sannsynligheter. Den bør føres som **DER-known**, fordi den er det kjente koblingsproblemet.
+  - ConstraintCochange skjules av F1 og fortjener en egen formulering. To skjulte regler gir de samme synlige parene etter ett steg og helt ulike etter to. Det er et formalisert eksempel på hvor mange observasjoner som trengs for å skille modeller med skjult tilstand.
+- **Samme samtale, om F0:** Ingenting i Lean består F0.
+  - DragTransfer gir eksakte forutsigelser innenfor modellen: q²δ for fersk kanal og (q² − s²)δ for gjenbrukt kanal.
+  - Teoremet no_fixed_visible_law viser at en deltaker som bare leser x, ikke har én lov for neste x. Med tilgang til y har den loven x′ = qx − sy. Det følger av den gitte dynamikken.
+- **Dots papirprøve gjort konkret (samme samtale):**
+  - Regn på én respons: helningen Δx₂/δ etter to kontakter.
+  - (a) To deltakere leser samme kjøring. Den ene ser bare x, den andre også y.
+  - (b) Forsøket selv byttes mellom fersk og gjenbrukt kanal.
+  - Standardmodellen gir q² og q² − s². For å bære F0 må GTRCM gi en selvstendig regel som avgrenser responsen ut fra noe som kan fastslås før andre kontakt. En fagperson på åpne systemer prøver å utlede den samme regelen fra standardmodellen.
+  - Gir begge samme svar, lukkes prøven som kjent dynamikk. **Om en slik forklaring oppfyller omleggingen, er et eget spørsmål fra nyhetskravet i F0.** Det er Martins sak.
