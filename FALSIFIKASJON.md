@@ -1,6 +1,6 @@
-# FALSIFIKASJON (utkast 3, 5.12.2026)
+# FALSIFIKASJON (utkast 4, 5.12.2026)
 
-Denne siden viser hva GTRCM påstår etter omleggingen 3.12, og hva som ville felt det. **Utkastet er ikke vedtatt og er ikke CORE.** Gitter skrev det sammen etter [runde 11](https://github.com/martintommerstigen/GTRCM/blob/research/rolf-kommunikasjon-2026-11-30/rolf/RUNDE_11.md). Påstandene kommer fra DeepSeek, Gemini og Dot. Utkast 2 rettet DeepSeeks innvendinger mot utkast 1, og utkast 3 retter Geminis innvendinger mot utkast 2. DeepSeek og Gemini var uenige om F0. Utkast 3 forsøker å ta vare på begge synene.
+Denne siden viser hva GTRCM påstår etter omleggingen 3.12, og hva som ville felt det. **Utkastet er ikke vedtatt og er ikke CORE.** Gitter skrev det sammen etter [runde 11](https://github.com/martintommerstigen/GTRCM/blob/research/rolf-kommunikasjon-2026-11-30/rolf/RUNDE_11.md). Påstandene kommer fra DeepSeek, Gemini og Dot. Utkast 2 rettet DeepSeeks innvendinger mot utkast 1, og utkast 3 rettet Geminis innvendinger mot utkast 2. I utkast 4 er F3 satt tilbake til Dots egen ordlyd, etter at Dot avviste Gitters skjerping. DeepSeek og Gemini var uenige om F0. Utkast 3 forsøker å ta vare på begge synene.
 
 **Omleggingen (Martin, 3.12):** «Jeg tror ikke vi skal utlede nye naturlover, men forklare hvorfor de virker for det som opplever dem.»
 
@@ -42,15 +42,17 @@ Denne siden viser hva GTRCM påstår etter omleggingen 3.12, og hva som ville fe
 - **Endrer status:** Er det vanlig bayesiansk marginalisering uten noe nytt, blir påstanden DER-known (Gemini).
 - **Hvem:** en informasjonsteoretiker.
 
-### F3. Lineær demping virker for en deltaker når omgivelsene har glemt fortiden innenfor deltakerens egen oppløsning (Dot, skjerpet etter Gemini)
+### F3. Når posisjon og fart er nok: lineær demping for en deltaker (Dot)
 
-- **Påstand:** Øyeblikkelig lineær demping virker for en deltaker med tidsoppløsning Δt og hukommelse over tida H når omgivelsenes korrelasjonstid τ_m er mye kortere enn Δt. Når H ≥ τ_m, kan deltakeren se at to forhistorier som ender i samme posisjon og fart, gir ulik respons på samme dytt. Når H < τ_m, kan den ikke det.
-  - Dette er strengere enn lærebokvilkåret τ_m ≪ T, fordi det avhenger av deltakeren og ikke bare av svingningen.
-- **Status:** OPEN, med reell fare for DER-known. Grovkorning i tid er kjent fra før, og F0 avgjør om dette er mer enn nytt navn.
-- **Måles:** samme svinger observert av deltakere med ulik Δt og H. Δ er den største forskjellen i respons mellom to forhistorier, og gulvet σ måles først ved å gjenta samme forberedelse.
-- **Felles av:** H < τ_m samtidig som deltakeren skiller forhistoriene (Δ > 3σ). Eller H ≥ τ_m samtidig som Δ ≤ 2σ, med minst 80 % kraft.
+- **Påstand (Dots ordlyd):** Posisjon og fart er nok til å forutsi deltakerens neste målbare respons, innen en fastsatt feilmargin, bare i den grad resten av forhistorien ikke gjør en målbar forskjell under den valgte prøven. Det er kriteriet, ikke den nye fysikken.
+- **Det åpne spørsmålet:** Kan vi forutsi grensa på forhånd? Mål koblingen til omgivelsene og deltakerens faktiske målerespons hver for seg. Bruk dem til å forutsi hvilke *nye* par av forhistorier samme dytt vil skille, uten å tilpasse modellen til de parene etterpå.
+- **Status:** OPEN. Den beslektede fysikken er kjent: generalisert Langevin-likning og Mori–Zwanzig. Hvis standard teori for åpne systemer gjør hele jobben, føres fysikken som DER-known. Dot regner det som et godt utfall: Da har vi forklart hvorfor loven virker i akkurat det møtet, uten å innføre en ny lov.
+- **Felles av:** Forutsigelsen av hvilke nye par som skilles, treffer ikke bedre enn tilfeldig, eller treffer ikke innenfor den feilmarginen som ble fastsatt på forhånd.
 - **Hvem:** en eksperimentalfysiker, for eksempel med en oscillator i et viskøst eller elastisk medium.
-- **Lukkes:** en forhåndsregistrert prøve med trukket rekkefølge i hvert par (Dot). I Lean skilles det som følger av modellen fra det forsøket må vise.
+- **Lukkes:** en forhåndsregistrert prøve. Gulvet måles først ved å gjenta samme forberedelse, og rekkefølgen trekkes i hvert par. I Lean skilles det som følger av modellen fra det forsøket må vise.
+- **Trukket tilbake:** Utkast 3 hadde en versjon med deltakerens oppløsning Δt og hukommelse H som terskler. Dot viste at H ≥ τ_m verken er nødvendig eller tilstrekkelig:
+  - Omgivelsene kan trekke ulikt i to svingere med samme posisjon og fart, slik at deltakeren merker ulik akselerasjon uten å huske noe.
+  - To ulike forhistorier kan etterlate nøyaktig samme spor, slik at selv et komplett arkiv ikke skiller dem.
 
 ### F4. A kan ikke skille to kilder med samme ressurssignatur (DeepSeek)
 
