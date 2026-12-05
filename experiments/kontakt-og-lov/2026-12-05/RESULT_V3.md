@@ -14,6 +14,10 @@ Kjørt på Greg 5. desember 2026 kl. 08.54–09.07, etter forhåndsregistreringe
 | H2 | B mot C_speil (DeepSeek) | 59,4 % (krav ≤ 65 %) | −3,2 % (krav < 3 %) | **FEIL** |
 | H3 | B mot C_lik | 58,3 % (krav ≤ 65 %) | −7,3 % (krav < 3 %) | **FEIL** |
 
+> **Les dette før tabellen (DeepSeek):** «H2 FEIL» betyr **ikke** at A skiller B fra C_speil. A gjorde ikke det (59 %, tilfeldig nivå). H2 feilet fordi gjennomsnittsforskjellen på 3,2 % lå over et krav som var satt under maskinens støygulv. Feilen ligger i registreringen, ikke i funnet. Det samme gjelder H3.
+>
+> **Advarsel:** C_halv ga bare 37 % av Bs nedbremsing, ikke 50 %. Det gjør den positive kontrollen lettere å bestå. Det er den eneste feilen i kjøringen som får testen til å se bedre ut enn den er.
+
 **Kalibrering:** C_lik traff Bs belastning på M innen −0,05 %. C_halv ga 37 % av Bs nedbremsing, ikke 50 %. Forhåndsregistreringen satte ingen toleranse for C_halv. Den ble derfor svakere enn tenkt, og den positive kontrollen ble lettere å bestå.
 
 Permutasjons-p, som er grovt med 6 repetisjoner: H1 0,028, H4 0,028, H2 0,18, H3 0,22.
