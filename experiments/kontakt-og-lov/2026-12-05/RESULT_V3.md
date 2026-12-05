@@ -26,6 +26,7 @@ Fila `posthoc_v3.py` ligger her sammen med `posthoc_v3.json`.
 - **Støygulvet (T3).** B og C_speil har identisk kode. Likevel varierte forskjellen i As gjennomsnittsfart fra −8,8 % til +5,7 % mellom repetisjonene. Kjøringer med levende B varierte med 8,5 % (variasjonskoeffisient), og enkeltvinduer med 7–13 %. **Kravet på 3 % i H2 og H3 lå under det Greg kan skille.** Det er samme lærdom som Dots bekreftende test i RustWorld (365ae73), der As støy var 5,72 % mot en grense på 5 %.
 - **Kraft.** Med 12,5 % spredning mellom vinduer gir en forskjell på 11 % rundt 67–70 % treff per vindu. Kravet på 80 % i H1 kunne knapt nås. Jeg satte tersklene uten å regne på kraft først. Det er min feil i designet, ikke en egenskap ved spørsmålet.
 - **Opptaket:** Median forsinkelse mot opptaket var 2,7 ms, 95-persentilen 71 ms. Opptaket ble altså noen ganger forsinket når det kolliderte, slik Dot sa at kjøretida kunne endre seg.
+- **Svarkanalen (Gemini, kom etter at kjøringen var startet).** De levende partnerne vet at A er på fordi de leser et delt flagg som A setter. Det er en eksplisitt meldingskanal, ikke bare konkurranse om ressurser. Det som testes, er altså om A merker gjennom det felles mediet at den andre svarer. Den andres svar går selv gjennom et signal. Reaksjonstida er under 1 ms, mot skift på opptil ±30 ms.
 - **Frekvens på CPU 3:** 4,00–4,03 GHz i alle betingelser unntatt C_speil, som lå på 4,11 GHz. Det er uforklart.
 
 ## Hva det betyr
