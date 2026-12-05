@@ -1,18 +1,20 @@
 #!/usr/bin/env python3
 """Kontakt og lov v3: utskiftbarhet og levende svar mot opptak.
 
-Gitter (Claude Opus 5.5) og Dot, 2026-12-05. Tester DeepSeeks utskiftbarhetsledd («A opplever S»,
-runde 9) etter Dots innvending i runde 10: en C kalibrert på gjennomsnitt kan skilles fra B bare
-fordi toppene kommer på andre tider. Derfor: B på opptak (Dot), vikende svar og levende C (Gitter).
+Gitter (Claude Opus 5.5) med Dot, DeepSeek og Gemini, 2026-12-05. Tester DeepSeeks utskiftbarhetsledd
+(«A opplever S», runde 9). Endret etter innvendinger i runde 10 før kjøring: B på opptak (Dot);
+C_speil (DeepSeek); alle levende partnere følger A slik at det er kontakt, og C_halv som positiv
+kontroll (Gemini).
 Forhåndsregistrert i PREREG_V3.md før første hovedkjøring.
 
 A (CPU 3): felles-minne-arbeider i biter på 8 MiB, av/på etter bitspor a med små tilfeldige skift
            i grensene; setter et delt flagg når A er på.
-Partner (CPU 5), én av tre betingelser:
-  LB  levende B: kopiering i biter på 8 MiB; jobber bare når As flagg er 0 (viker).
+Partner (CPU 5), én av fem betingelser:
+  LB  levende B: kopiering i biter på 8 MiB; jobber bare når As flagg er 1 (følger A).
   RB  opptak av B: spiller av nøyaktig de bitstartene LB brukte i samme repetisjon; A får nye skift.
   LC  levende C_lik: annen kode (addisjon av to tabeller i biter + pause), samme vikeregel; pausen
       kalibreres slik at C belaster en uavhengig måler M (CPU 7) like mye som B (±3 %).
+  LH  levende C_halv: som C_lik, men kalibrert til halv belastning (positiv kontroll).
   LS  levende C_speil (DeepSeek): samme kode og vikeregel som B, ny prosess med egne buffere.
 Prøvetaker (CPU 1): leser scaling_cur_freq for CPU 3, 5 og 7 midt i hver luke.
 A klassifiseres bare ut fra egne målinger (fart per vindu). Partnerlogger brukes først etterpå.
@@ -125,7 +127,7 @@ def proc_partner(kind, pause, t0, tend, flag, replay, q):
         time.sleep(0.0005)
     if replay is None:
         while time.time() < tend:
-            if flag.value == 0:
+            if flag.value == 1:
                 s = time.time() - t0
                 w.unit()
                 log.append((s, time.time() - t0))
@@ -220,6 +222,18 @@ def calibrate():
     rel = (np.mean(cal["C_verify"]) - b) / b
     cal["C_rel_to_B"] = float(rel)
     cal["matched"] = bool(abs(rel) <= 0.03)
+    # halv belastning: halve nedbremsingen av M (M_alene - M_B)
+    alone = float(np.mean(cal["M_alone"]))
+    target = alone - (alone - b) / 2
+    if target >= ms.max():
+        ph = float(ps[np.argmax(ms)])
+    elif target <= ms.min():
+        ph = 0.0
+    else:
+        ph = float(np.interp(target, ms[order], ps[order]))
+    cal["C_half_pause"] = ph
+    cal["C_half_verify"] = [cal_trial("C", ph)[0] for _ in range(2)]
+    cal["C_half_slowdown_rel_to_B_slowdown"] = float((alone - np.mean(cal["C_half_verify"])) / (alone - b)) if alone > b else None
     return cal
 
 
@@ -228,7 +242,7 @@ def run_one(cond, bits, bounds, pause, replay):
     flag = mp.Value("i", 0, lock=False)
     t0 = time.time() + 0.8
     tend = t0 + NSLOT * DT
-    kind = "C" if cond == "LC" else "B"   # LB, RB og LS bruker Bs kode
+    kind = "C" if cond in ("LC", "LH") else "B"   # LB, RB og LS bruker Bs kode
     ps = [
         mp.Process(target=proc_A, args=(bits.tolist(), bounds, t0, flag, q)),
         mp.Process(target=proc_partner, args=(kind, pause, t0, tend, flag, replay, q)),
@@ -318,7 +332,7 @@ def analyze(runs, cal):
     reps = sorted({r["rep"] for r in runs})
     res = {"calibration": cal}
     mean_rate = {}
-    for c in ("LB", "RB", "LC", "LS"):
+    for c in ("LB", "RB", "LC", "LH", "LS"):
         rr = [r for r in runs if r["cond"] == c]
         wr = [w[0] for r in rr for w in windows(r)]
         mean_rate[c] = float(np.mean(wr))
@@ -326,7 +340,7 @@ def analyze(runs, cal):
                   "n_windows": len(wr),
                   "overlap_mean": float(np.mean([overlap(r) for r in rr])),
                   "partner_units_mean": float(np.mean([len(r["P"]) for r in rr]))}
-    for c1, c2, key in (("LB", "RB", "H1"), ("LB", "LS", "H2"), ("LB", "LC", "H3")):
+    for c1, c2, key in (("LB", "RB", "H1"), ("LB", "LS", "H2"), ("LB", "LC", "H3"), ("LB", "LH", "H4")):
         acc = loo_acc(runs, c1, c2, reps)
         res[key] = {"pair": [c1, c2], "acc": float(acc), "p_perm": float(perm_p(runs, c1, c2, reps, acc)),
                     "rate_rel_diff": float((mean_rate[c1] - mean_rate[c2]) / mean_rate[c2])}
@@ -338,17 +352,20 @@ def analyze(runs, cal):
             lags.extend([p[0] - s for p, s in zip(r["P"], rec)])
     res["replay_lag_ms"] = {"median": float(np.median(lags) * 1000) if lags else None,
                             "p95": float(np.percentile(lags, 95) * 1000) if lags else None}
-    h1 = res["H1"]["acc"] >= 0.80 and res["H1"]["rate_rel_diff"] > 0
+    # rate_rel_diff = (fart med c1 - fart med c2) / fart med c2; c1 er alltid LB
+    h1 = res["H1"]["acc"] >= 0.80 and res["H1"]["rate_rel_diff"] < 0      # A tregere med levende B
     h2 = res["H2"]["acc"] <= 0.65 and abs(res["H2"]["rate_rel_diff"]) < 0.03
     h3 = res["H3"]["acc"] <= 0.65 and abs(res["H3"]["rate_rel_diff"]) < 0.03
-    h1_power = res["H1"]["acc"] >= 0.80
+    h4 = res["H4"]["acc"] >= 0.80 and res["H4"]["rate_rel_diff"] < 0      # A tregere med B enn C_halv
+    power = res["H1"]["acc"] >= 0.80 or res["H4"]["acc"] >= 0.80
     res["verdict"] = {
-        "H1_levende_mot_opptak_skilles_og_A_raskere_levende": "HOLDT" if h1 else "FEIL",
-        "H2_B_mot_C_speil_skilles_ikke": (("HOLDT" if h2 else "FEIL") if h1_power
-                                          else "UAVKLART (H1 viste ikke at testen kan merke noe)"),
+        "H1_levende_mot_opptak_skilles_og_A_tregere_levende": "HOLDT" if h1 else "FEIL",
+        "H4_positiv_kontroll_C_halv_skilles_og_A_raskere": "HOLDT" if h4 else "FEIL",
+        "H2_B_mot_C_speil_skilles_ikke": (("HOLDT" if h2 else "FEIL") if power
+                                          else "UAVKLART (verken H1 eller H4 viste at testen kan merke noe)"),
         "H3_B_mot_C_lik_skilles_ikke": ("UAVKLART (kalibrering)" if not cal["matched"]
-                                        else (("HOLDT" if h3 else "FEIL") if h1_power
-                                              else "UAVKLART (H1 viste ikke at testen kan merke noe)")),
+                                        else (("HOLDT" if h3 else "FEIL") if res["H4"]["acc"] >= 0.80
+                                              else "UAVKLART (positiv kontroll H4 feilet)")),
     }
     return res
 
@@ -363,7 +380,8 @@ def smoke():
     r2 = run_one("RB", bits, make_bounds(3), 0.0, [p[0] for p in r1["P"]])
     r3 = run_one("LC", bits, bounds, 0.5, None)
     r4 = run_one("LS", bits, bounds, 0.0, None)
-    for r in (r1, r2, r3, r4):
+    r5 = run_one("LH", bits, bounds, 1.5, None)
+    for r in (r1, r2, r3, r4, r5):
         print(r["cond"], "A-luker med data:", sum(1 for x in r["A"] if x > 0),
               "partnerbiter:", len(r["P"]) > 0, "frekvens lest:", any(v for v in r["freq"]["7"]))
 
@@ -377,11 +395,12 @@ def main():
     print("kalibrerer ...", flush=True)
     cal = calibrate()
     print(f"kalibrering: C-pause {cal['C_pause']:.3f}, C mot B {cal['C_rel_to_B']*100:+.1f} %, "
-          f"treff {cal['matched']}", flush=True)
+          f"treff {cal['matched']}; C_halv-pause {cal['C_half_pause']:.3f}, "
+          f"nedbremsing mot B {cal['C_half_slowdown_rel_to_B_slowdown']}", flush=True)
     runs = []
     rng = np.random.default_rng(SEED_BASE)
     import itertools
-    orders = [list(p) for p in itertools.permutations(["LB", "RB", "LC", "LS"])
+    orders = [list(p) for p in itertools.permutations(["LB", "RB", "LC", "LH", "LS"])
               if p.index("LB") < p.index("RB")]
     for rep in range(REPS):
         bits = make_bits(SEED_BASE + 100 * rep)
@@ -390,7 +409,8 @@ def main():
         for j, cond in enumerate(order):
             bounds = make_bounds(SEED_BASE + 100 * rep + 10 + j)   # nye skift i hver kjøring
             replay = rec if cond == "RB" else None
-            run = run_one(cond, bits, bounds, cal["C_pause"], replay)
+            pause = cal["C_half_pause"] if cond == "LH" else cal["C_pause"]
+            run = run_one(cond, bits, bounds, pause, replay)
             run["rep"] = rep
             run["started"] = time.strftime("%Y-%m-%dT%H:%M:%S")
             if cond == "LB":
