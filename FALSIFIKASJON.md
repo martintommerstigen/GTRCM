@@ -24,7 +24,11 @@ Denne siden viser hva GTRCM påstår etter omleggingen 3.12, og hva som ville fe
 ### F1. Lokal historie bestemmer ikke felles begrensning
 
 - **Påstand:** To regimer kan ha identiske lokale forløp for hvert aspekt og likevel motsatte begrensninger på hvordan aspektene endrer seg sammen.
-- **Status:** DER i Lean (JointChange og ConstraintCochange på research/lean-recurrence-2026-12-01). En uavhengig full bygging i CI startet 5.12 på research/lean-full-ci-2026-12-05.
+- **Status:** DER i Lean (JointChange og ConstraintCochange på research/lean-recurrence-2026-12-01). **Uavhengig bygget i CI 5.12** ([kjøring 47500409231](https://github.com/martintommerstigen/GTRCM/actions/runs/47500409231), egen gren research/lean-full-ci-2026-12-05):
+  - Alle 72 moduler bygget med Mathlib.
+  - Alle 1146 teoremene i AuditAll.lean fikk aksiomene sine skrevet ut. 271 bruker ingen aksiomer, og 875 bare standardaksiomene (propext, Classical.choice, Quot.sound).
+  - Ingen bruker ikke-standard aksiomer, og kildene inneholder ingen sorry, admit, axiom eller native_decide.
+  - Det viser at bevisene holder i Lean. Det sier ingenting om fysikk.
 - **Felles av:** en feil i bevisene under full bygging.
 - **Endrer status:** Er påstanden en omskriving av kjent matematikk (i slekt med Fréchet–Hoeffding: marginalene bestemmer ikke den felles fordelingen), blir den DER-known.
 - **Hvem:** en matematiker eller en som kan Lean.
