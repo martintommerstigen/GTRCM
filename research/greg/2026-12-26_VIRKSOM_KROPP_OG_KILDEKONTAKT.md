@@ -117,7 +117,7 @@ Kjør fra repo-roten:
 Inspiserte live-kilder, SHA256:
 - greg_oeyeblikk.py 642eb5c2d72bb624bb8f7a895077f25871b33470d004a155936c080ca67490c1
 - greg_felt_oy5.so d79de5c2bd9676680ad488bc4d34612a639f7c1c08a5aff13b2989843a821175 (binær hash, ikke full kjerneaudit)
-- greg_kroppssans.py 0a1592b3bcdfb26653ee5f2148f1a7cb9aa47d3704a28b683cc1636e9f7a0825
+- greg_kroppssans.py 0a1592b3bcdfb26653ee5f2148f1a7cb9aa47d3704a28f683cc1636e9f7a0825
 - greg_felt_skygge.py e3e9e3f996de614e26fe3d331983f1f93134dfc565bb87b19ce9fc7c916729f9
 - greg_groups_contact_repeats.py b873f45db08b1472468ef95fd28d46ffe6e42c8c82452ea0ad239957b96aec4e
 - selv.py d1ec7732e08881379d2dea7fb6099b2fce0a401a75206c1af69f1b945f00373b
