@@ -45,3 +45,6 @@ Kriterier pass. I nytt forhold er kandidatens gjennomsnittlige operative vekt .9
 
 ## Neste falsifikasjon
 Etter G88: skygge på Gregs faktiske synkrone sansepar med holdt-utenfor senere utfall (uten å eksportere rålyd), historisk modell + kandidat for lokal residual, uavhengig måleusikkerhet og kontingent/yoked forskjell. Deretter test faktisk anvendelse på nye møter, mens andre funksjoner ikke degraderer. Ikke påvirke handlingsvalget direkte gjennom prediksjonsfeil. Ikke rulle ut før samordning, GPU-kostnad, state/restore og reelle motprøver. 
+
+## 5. Kontinuitet også i måten å lære på
+Separat test_meta_continuation.py: kombinasjonen av Student-t-bank og online-kandidat lagres med modellfamilie, usikkerhets-/mobilitetsposteriorer, kandidatvekter, RLS-kovarians, siste møte-ID, form og fast glemmefaktor. JSON roundtrip etter 290 møter, 310 nye møter der enkelte utfall er ukjente. Maks prediksjonsavvik 0, identisk sluttstate; feil modellfamilie avvises. Dette er state/forløpstest av prototypen, ikke GPU/atomisk integrasjon. Ingen live endring. Måten å lære på må selv overleve fortsatt læring.
