@@ -1,0 +1,3 @@
+# A6.7.2 – kontinuitet fra neste læreperiode
+
+Forhåndsnotat før endring. Etter loggrotasjon skal en ny treningsperiode selv kunne bevare ekte xx,xy, vekt, antall og treningsgrense før kilden forsvinner. Gamle A6.6-vekter er historisk resultat og skal ikke overskrives ved ny forsøk. Gi motion_validate valgfri, eksplisitt ny artefaktfil med eksklusiv atomisk opprettelse og hash. Gi continuing_motion en eksplisitt ny state/observer/artefakt-trippel for generell videreføring med ekte statistikk. Den eksisterende datofestede A6.7.1-rekonstruksjonen forblir standard når den gamle state finnes. Prøv liten konstruksjon med kjent tilstrekkelig statistikk, kontroll av endret artefakt, eksisterende fil og modell fra framtid. Ingen ny utdeling av formål eller live installasjon.

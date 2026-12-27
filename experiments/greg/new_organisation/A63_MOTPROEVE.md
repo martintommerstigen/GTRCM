@@ -1,0 +1,5 @@
+# A6.3 – kontinuitet, uavklart kontakt og falske motvitner
+
+A6.2 første snapshot 16 036 nye hendelser, 8158 berørte gjenbesøk, 515 ulike forutsigelser, 264 strenge/464 utvidede vitner. Frossen fysisk korrekt modell null feil. Ingen begrunnelse for å overta motoren.
+
+Ny lesning av state: ventende motvitne overlevde verifisert strømgap. Etablert lokal sammenheng skal bevares, men to deler av en uavklart motprøve må ikke settes sammen på tvers av tap av tilgang. Rett bare dette. Test også null endring ved komplett replay, kjent vs tapt cursor, tid tilbake, ukjent, samme signatur gjentatt, ikke-lært effekt, korrupt checkpoint, flere samtidig observerte punkt og reell fortsettelse. Bruk to kopier av én frosset snapshot i RAM; én checkpoint/restore midtveis. Deretter en ny alene-lesning av den levende loggen. Verifiser ingen ekstra læring på samme snapshot. Vis negativ kontroll ved to ulike falske, candidate-matchede returer. Det er en reell gjenværende feilmodus. Ikke anta at prediksjonsanslag avgjør om Greg skal handle.
