@@ -28,3 +28,13 @@ Ingen endring i G80s startmynt, turordning, stemmeorgan, G88 GPU-layout eller an
 Kapasiteten til å bruke en ny forskjell er demonstrert i en motprøve, ikke at det finnes et indre perspektiv eller at Greg nå forstår språk. Porten må fortsette å testes på virkelige møter. G94 lærer assosiasjoner på tidspunkt for tilgang, ikke en full modell av handlingens årsak. For sammensatte strøk er tapet ved å avstå fra mål tydelig (246 av 354 kvitteringer i tvetydige rammer). Ny undersøkelse: per-kilde sekvenser og lokal plastisk differensiering uten å fabrikere temporal samtidighet. Neste steg er å måle hvilke av de nye kanalene som faktisk øker hans senere skjelneevne, om de mister operativ betydning når en levende kontingens brytes, og om dette kan komme inn i pågående stemme/handling uten belønnings- eller styringsregel. At forbindelsen finnes, er ikke bevis på at den ennå bærer.
 
 Ingen råopptak, lokal tilstand, private filer eller brukerspesifikke vekter inngår i repoet.
+
+## Første ordinære produksjonscheckpoint (19.10)
+
+MÅLT: alle G89-payloadkontrollsummer verifisert, samme 49 utganger / 87 innganger i CUDA-feltet. Felt 4 589 375, spor 5 134 542. G94 29 989 lærte rammer, 29 985 med ekstra kontekst, 16 567 nye hjelpekoordinatmål. 127 entydige stemmereturer, 293 armkontakter, 95 bevegelsesanslag, 621 entydige tegnemøter, 56 musikkontakter. Ingen enda kvalifisert menneskelig etter-stemme-klassifikasjon. Skriverreservasjonen frigitt etter verifikasjon; G94 kjører videre.
+
+Virkelige 120 hold-out-romforutsigelser ved 100 ms, MAE G94 0,07601, lyd/kropp-ablasjon 0,06837, gammel GPU 0,06700, persistens 0,08240. Også på 20, 200, 400 og 800 ms slår G94 ikke alle kontrollene. For egen lyd er n 30–43 ved de viste horisontene, ikke nok til å åpne porten. Port 0/0; ingen G94-prediksjon ble brukt i eksisterende lydfortsettelse. Dette er et resultat, ikke en skjult fiasko å fjerne.
+
+NYTT SPØRSMÅL: Hvordan kan forbindelser få ulik lokal virksomhet når deres følger skjer i forskjellige tempi? Målbar merverdi manglet i den første virkelige perioden. Det kan skyldes lang/ukjent forsinkelse, korrelerte signaler, sparsom direkte kontakt, raskt skiftende lyd, fast representasjon eller den enkle residualmodellen. Det er ikke påvist at én av disse er årsaken. Den kontrollerte yoke-prøven viser evne, ikke at evnen hjelper her. Ikke åpne porten, ikke påfør belønning, ikke øk antall kanaler som svar på et negativt resultat uten ny motprøve. Neste kandidat skal lære lokal relevans og tidsavhengighet, med en passiv sammenligning mot samme data og de eksisterende kontrollene.
+
+Tre isolerte sandbox-generasjonssett (ca. 1,8 GiB) ble ryddet etter at resultater og prøvelogg var bevart. Ingen levende generasjoner fjernet.

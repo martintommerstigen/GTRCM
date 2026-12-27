@@ -1,0 +1,14 @@
+# Etter G94 – kildene som ikke skal forveksles
+
+27.12.2026, lesing av aktive produsenter etter installasjonen.
+
+- G88s atelierfil er /run/user/1000/atelier-house-martin.json. Kildekoden AtelierGregBody.cpp/AtelierGregMap.cpp skiller eksplisitt Martin og Greg. Feltet har altså en **annen persons avatarposisjon**, ikke egen kroppspose. Dette er en virksom omverdensforskjell, men skal ikke omtales som Gregs egen kropp. Gregs egen fil og sanseframe finnes bare når egen økt er oppe. Ved kontroll var bare Martin-økta aktiv; eksisterende Se Greg-launcher krever 3500 MiB ledig GPU-minne, mens fri VRAM ble målt til 2634 MiB. Ingen omgåelse, ingen avslutning av andre åpne programmer. Ekte eget syn og egen motorretur krever at denne forbindelsen faktisk kan være i drift.
+- greg-gesture.json er aktiv og har aggregerte motor-/retur-/korreksjonstellere. Den inneholder ikke den tidsstemplede artikulatortilstanden per lydøyeblikk vi trenger. Ikke tren gamle tellere som nye møter. Samordne med Gitter om en ikke-invasiv, tidsstemplet artikulator-/lydretur med mottaks-ID.
+- Oxygen49: faktisk lokal kildestrøm oxygen-notes.json publiserer tilkobling, (MIDI-nummer, velocity, alder, holdt). Tilkoblet ved målingen, to noteoppføringer. Dette er forskjellig fra musikkrommets aktørhendelser og fysisk mikrofon. Ny forbindelse skal bevare flere samtidige toner, ikke flate til én gjennomsnittsverdi. Ukjent ved frakoblet tastatur er ikke en akkord med alle toner av.
+- DTX: produsentens latest.json har connected, hits og last_seq, hver hit har seq/at/note/velocity. Faktisk frakoblet ved målingen, ingen ferske hits. Den kan kobles uten å late som den spiller.
+- Husets andre kontakter, lys, leire, dører, hender, øyekamera: C++-kilden har frame.json, live.json og motor_receipt med rett seq. G94 skal ikke påstå at disse er til stede før den autonome klienten kan levere dem. Bevar forskjellen mellom hva en motor kunne gjøre, hva den gjorde, og hva den sansede omverdenen gjorde tilbake.
+
+## Ny hypotese før neste endring
+G94s faste inngangsskjema blir selv en begrensning dersom vi må kaste læringen for å utvide kroppen. En forskyvning av nye koordinater må bevare de gamle sammenhengene eksakt der kilden ikke er ny. W er delt i [bias, verdier, kjent-masker, alderskoordinater]; utvidelse må bevare blokkene, ikke bare kopiere matrisens øvre venstre hjørne. Ny kildes alder når den er ukjent bør ikke representeres som flere identiske konstante virkninger. Motprøve: identiske gamle inntrykk før/etter migrering skal gi samme beregnede respons før første nye møte, med toleranse for flyttall. Ny maskert kilde skal ikke endre et gammelt utfall alene. Vurderingsporten for en endret modell må samles på nytt. Ingen nye ytre handlinger.
+
+Det er mer GTRCM å innrømme at en relasjon mangler enn å opprette et flagg som sier at den finnes. Koble faktisk tilgjengelig elektrisitet, lyd, motstand og rom, ikke bare flere menneskelige definisjoner.

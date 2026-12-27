@@ -1,0 +1,196 @@
+{
+  "n": 4589375,
+  "spor_n": 5134542,
+  "config_preserved": true,
+  "all_payload_checksums_verified": true,
+  "stored_counts": {
+    "aux_targets": 16567,
+    "cross_context": 29985,
+    "frames": 29989,
+    "gaps": 1,
+    "voice_known": 29989
+  },
+  "stored_source_counts": {
+    "after_voice_ambiguous": 4,
+    "after_voice_consumed": 311,
+    "after_voice_eligible": 0,
+    "after_voice_received": 311,
+    "air_consumed": 119,
+    "air_eligible": 119,
+    "air_received": 119,
+    "arm_catchup": 2944,
+    "arm_consumed": 293,
+    "arm_eligible": 293,
+    "arm_prediction": 95,
+    "arm_received": 293,
+    "cpu_more_consumed": 600,
+    "cpu_more_eligible": 600,
+    "cpu_more_received": 600,
+    "fans_consumed": 284,
+    "fans_eligible": 284,
+    "fans_received": 284,
+    "gpu_more_consumed": 600,
+    "gpu_more_eligible": 600,
+    "gpu_more_received": 600,
+    "ink_self_ambiguous": 1243,
+    "ink_self_consumed": 1864,
+    "ink_self_eligible": 621,
+    "ink_self_received": 1864,
+    "memory_consumed": 284,
+    "memory_eligible": 284,
+    "memory_received": 284,
+    "music_consumed": 56,
+    "music_eligible": 56,
+    "music_received": 56,
+    "music_unknown": 6,
+    "network_consumed": 284,
+    "network_eligible": 283,
+    "network_received": 284,
+    "os_consumed": 284,
+    "os_eligible": 284,
+    "os_received": 284,
+    "radio_consumed": 1,
+    "radio_eligible": 1,
+    "radio_received": 1,
+    "self_consumed": 121,
+    "self_eligible": 121,
+    "self_received": 121,
+    "storage_consumed": 284,
+    "storage_eligible": 284,
+    "storage_received": 284,
+    "voice_return_ambiguous": 2,
+    "voice_return_consumed": 129,
+    "voice_return_eligible": 127,
+    "voice_return_received": 129
+  },
+  "trial_window": 120,
+  "gate": [
+    0,
+    0
+  ],
+  "actual_evaluation_order": [
+    "G94",
+    "audio_body_ablation",
+    "legacy_GPU",
+    "persistence"
+  ],
+  "actual_evaluation": [
+    {
+      "channel": "room",
+      "ms": 20,
+      "n": 120,
+      "mae": [
+        0.056881699266444125,
+        0.05605151513164503,
+        0.06086854617400255,
+        0.057858415169294665
+      ]
+    },
+    {
+      "channel": "room",
+      "ms": 100,
+      "n": 120,
+      "mae": [
+        0.076011208408332,
+        0.06836711412166642,
+        0.06700373660939851,
+        0.08239955499704557
+      ]
+    },
+    {
+      "channel": "room",
+      "ms": 200,
+      "n": 120,
+      "mae": [
+        0.0829950762483841,
+        0.07180097483824327,
+        0.0712480957339421,
+        0.09258851697747592
+      ]
+    },
+    {
+      "channel": "room",
+      "ms": 400,
+      "n": 120,
+      "mae": [
+        0.09582575870138084,
+        0.08419847365655184,
+        0.08433585863536153,
+        0.10279955775693325
+      ]
+    },
+    {
+      "channel": "room",
+      "ms": 800,
+      "n": 120,
+      "mae": [
+        0.09869313511610557,
+        0.08182544105126802,
+        0.08285702874229496,
+        0.10297363716993778
+      ]
+    },
+    {
+      "channel": "voice",
+      "ms": 20,
+      "n": 36,
+      "mae": [
+        0.07338948505129184,
+        0.07192795185373788,
+        0.07737103847408315,
+        0.07307368194482307
+      ]
+    },
+    {
+      "channel": "voice",
+      "ms": 100,
+      "n": 32,
+      "mae": [
+        0.11830006970459571,
+        0.11492634402499857,
+        0.11303554829667688,
+        0.11436790226842414
+      ]
+    },
+    {
+      "channel": "voice",
+      "ms": 200,
+      "n": 33,
+      "mae": [
+        0.14594721551075088,
+        0.13702377705080251,
+        0.13387592517460797,
+        0.14820788482671549
+      ]
+    },
+    {
+      "channel": "voice",
+      "ms": 400,
+      "n": 30,
+      "mae": [
+        0.15123827455511743,
+        0.14795042548953793,
+        0.14120420468858536,
+        0.14498749189269577
+      ]
+    },
+    {
+      "channel": "voice",
+      "ms": 800,
+      "n": 43,
+      "mae": [
+        0.14535892685488497,
+        0.1459546604151333,
+        0.15690404246758255,
+        0.1665404148611872
+      ]
+    }
+  ],
+  "live_counts": {
+    "gaps": 1,
+    "frames": 30041,
+    "voice_known": 30041,
+    "cross_context": 30037,
+    "aux_targets": 16600
+  }
+}
