@@ -1,0 +1,7 @@
+# A5.3 • etter motorprøven, før søk
+
+A5.2 lot meg velge en avslørende situasjon. Kan en lærer med tom historikk for rekkefølge, men med de lærte amplitudene og spennvidden, velge sin neste motprøve før den ser utfallet? Frys størrelsene fra første 5100 hendelser. Bruk en ny, flat kopi av Host, kun senter og de åtte mulige retningene. Søk stigende lengde inntil sju trykk. Krev samme multiset av bevegelser i to forløp. Velg korteste par med uenighet om forskjellen mellom sluttobservasjonene. Ved flere velg størst uenighet, så deterministisk. Ingen observasjon av mellomtilstander. Dette er en metodisk preferanse for informasjonsrike prøver som vi har valgt.
+
+* Krev funn av et par, korrekt valg av overgang ved differanse på faktisk isolert Host og i konstruert verden som begrenser bare ved slutt. Krev uavgjort når ingen uenighet er mulig. Rapporter alle undersøkte lengder og antall.
+* Sammenlikn A5.2s enkeltfeil med forskjeller i paret når samme avlesningsforskyvning fra −4 til +4 påføres begge sluttavlesningene. En forskyvning lagt til etter sansing er konstruert og ikke avgrenset av terrenget. Prøv også ulik forskyvning som kan slette forskjellen. Ikke lær fra ufullstendig par.
+* En måleserie som alltid returnerer samme resultat kan skjule en virkelig virkning. Prøv om gjenavspilling av samme avlesning kan forveksles med verdenen med sluttbegrensning. Nytt spørsmål ved svikt. Ingen inngrep i aktivt etterrom.

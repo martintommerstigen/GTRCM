@@ -1,0 +1,3 @@
+# A5.6 • før videreføring
+
+Av 64 starttilstander ga bare 9 ulikt første trykk i A5.5. Hvor mange av de 55 øvrige har et spor som kan bli virksomt senere? Viderefør A5.5 i høyst 32 pulser med samme bekreftede terrengmodell. Bruk ingen nye skjulte forstyrrelser. La den faktiske Host gi ny observasjon etter hvert trykk. Mål første ulike trykk og første ulik terrenghøyde separat. Sammenlign kontroll med identisk rekkefølgeinformasjon slått av. Kontroller også om bortfall av all ny tilbakemelding etter den første kontakten endrer tallene. Ingen nye vekter i testen. Maks antall er forsøksgrense. Bruk minnebasert midlertidig katalog, CPU og lav prioritet.

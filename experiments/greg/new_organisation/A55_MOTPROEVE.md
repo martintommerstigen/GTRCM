@@ -1,0 +1,3 @@
+# A5.5 • før sammenkobling og variasjon
+
+A5.4s egne valgte forsøk må endre en senere handling. Start uten evidens om rekkefølge. Samme A5.2-motorprøve før og etter én hel, selvvalgt prøveserie i isolert etterrom. Ingen annen kalibrering av valget. Sjekk at avspilling av konstant høyde og mangler aldri åpner skillet. Krev forskjell etterpå ved opprinnelig startfase. Varier i tillegg A0s tilstand med 0–63 autonome pulser før møtet. Tell separat om kontinuerlig puls er forskjellig og om fysisk utslag i den binære trykkadapteren er forskjellig. Ikke anta at motorisk forskjell alene gir forskjellig verden. Dette er valgte faser, ikke tilfeldig utvalg.
