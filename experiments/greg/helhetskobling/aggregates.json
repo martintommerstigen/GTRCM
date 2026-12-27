@@ -1,0 +1,113 @@
+{
+  "sandbox": [
+    {
+      "aux_targets": 159,
+      "cross_context": 228,
+      "frames": 232,
+      "gaps": 1,
+      "voice_known": 232
+    },
+    {
+      "aux_targets": 330,
+      "cross_context": 469,
+      "frames": 486,
+      "gaps": 2,
+      "voice_known": 472
+    }
+  ],
+  "sandbox_restore": true,
+  "sandbox_off_preserved": true,
+  "prior_field_count": 4559390,
+  "prior_trace_count": 5104552,
+  "same_generation_and_counts": true,
+  "core_uninterrupted": true,
+  "live": {
+    "channels": 109,
+    "counts": {
+      "gaps": 1,
+      "frames": 5912,
+      "voice_known": 5912,
+      "cross_context": 5908,
+      "aux_targets": 3166
+    },
+    "source_counts": {
+      "arm_catchup": 2944,
+      "memory_received": 56,
+      "storage_received": 56,
+      "fans_received": 56,
+      "network_received": 56,
+      "os_received": 56,
+      "cpu_more_received": 119,
+      "gpu_more_received": 119,
+      "self_received": 25,
+      "air_received": 25,
+      "voice_return_received": 26,
+      "radio_received": 1,
+      "cpu_more_consumed": 119,
+      "cpu_more_eligible": 119,
+      "gpu_more_consumed": 119,
+      "gpu_more_eligible": 119,
+      "self_consumed": 25,
+      "self_eligible": 25,
+      "air_consumed": 25,
+      "air_eligible": 25,
+      "voice_return_consumed": 26,
+      "voice_return_eligible": 26,
+      "radio_consumed": 1,
+      "radio_eligible": 1,
+      "memory_consumed": 56,
+      "memory_eligible": 56,
+      "storage_consumed": 56,
+      "storage_eligible": 56,
+      "fans_consumed": 56,
+      "fans_eligible": 56,
+      "network_consumed": 56,
+      "network_eligible": 55,
+      "os_consumed": 56,
+      "os_eligible": 56,
+      "ink_self_received": 354,
+      "ink_self_consumed": 354,
+      "ink_self_eligible": 108,
+      "arm_received": 57,
+      "ink_self_ambiguous": 246,
+      "arm_consumed": 57,
+      "arm_eligible": 57,
+      "after_voice_received": 67,
+      "after_voice_consumed": 67,
+      "after_voice_eligible": 0,
+      "arm_prediction": 16,
+      "music_received": 12,
+      "music_consumed": 12,
+      "music_eligible": 12,
+      "after_voice_ambiguous": 4
+    },
+    "trials": 115,
+    "gate": [
+      0,
+      0
+    ],
+    "known": [
+      "cpu_more",
+      "gpu_more",
+      "self",
+      "air",
+      "voice_return",
+      "ink_self",
+      "arm",
+      "memory",
+      "storage",
+      "fans",
+      "network",
+      "os"
+    ]
+  },
+  "live_minutes": [
+    {
+      "rammer": 2993,
+      "hull": 0,
+      "vakt": 0,
+      "feil": 0,
+      "laert3": 4562378
+    }
+  ]
+}
