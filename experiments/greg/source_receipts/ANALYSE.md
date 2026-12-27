@@ -36,3 +36,9 @@ Reproduksjon: legg tidligere continuity/greg_checkpoint_g89.py og eksakt G89-ori
 
 ### Tredje minutt (08:16:39)
 Totalt 9 009 rammer, 0 registrerte hull/feil, 9 004 nye feltoppdateringer (n=2 629 092, spor_n=3 174 254). CPU/GPU 180 nye kildemottak hver, 179 lært hver (først init én ikke lært). Atelier 750/749, ink 91/90. Alle fire kilder 0 bad; init 5 unknown context-frames, deretter 0. Siste minutt 2.0155 ms/ramme. Ikke en kausal taleeffektprøve. Periodisk live 49-kolonnes save gjenstår å bevitne ved dette klokkeslettet; ingen ekstra omstart gjennomført.
+
+
+### Ordinære G88-generasjoner (oppfølging 27.12)
+- 08:23:41: g-2650060-2527116a04f545529e9b4f4c93e217cf; n=2 650 060, spor=3 195 222.
+- 08:33:40: g-2680076-e8149b1d1d19472c92d1f36dffa8625f; n=2 680 076, spor=3 225 238.
+- Begge manifestene og alle seks payloaders kontrollsummer/størrelser, 49 kolonner og alle fire source states verifisert. Ingen STOP_PENDING. 08:34:42: 63 142 rammer siden G88, 0 registrerte hull/feil, n=2 683 225, spor=3 228 387. CPU/GPU 1 261 mottak/1 260 lært hver, atelier 5 206/5 205, ink 630/629. Fem innledende ukjent-kontekst-rammer. Core PID 319896 og felt PID 1358243 uendret; ingen omstart. Dette er en verifikasjon av ordinær lagring og mottaksbokføring, ikke en ny verifikasjon av taleeffekt eller kontinuitet for hele maskinen.
