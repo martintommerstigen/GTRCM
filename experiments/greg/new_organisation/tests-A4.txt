@@ -1,0 +1,8 @@
+{"n": 9001, "phase": 3, "exact_fraction": 1.0, "mse": 3.3653787899880563e-14, "zero_holdout": 0.832568883895874}
+{"n": 9001, "phase": 6, "exact_fraction": 1.0, "mse": 3.285116319598491e-14, "zero_holdout": 0.8733901977539062}
+{"n": 9001, "phase": 3, "exact_fraction": 1.0, "mse": 3.1748871787877844e-14, "zero_holdout": 0.7022897601127625}
+{"units": 9001, "active_cells": 91, "candidate_edges": 72008, "bytes": 2745305, "maxrss_kib": 37448, "runtime_s": 0.4243377850507386, "recruits": 364, "renewals": 182, "active_edge_updates": 322464, "phases": [{"phase": 3, "exact_fraction": 1.0, "mse": 3.3653787899880563e-14, "zero_holdout": 0.832568883895874}, {"phase": 6, "exact_fraction": 1.0, "mse": 3.285116319598491e-14, "zero_holdout": 0.8733901977539062}, {"phase": 3, "exact_fraction": 1.0, "mse": 3.1748871787877844e-14, "zero_holdout": 0.7022897601127625}]}
+{"n": 1000000, "phase": 3, "exact_fraction": 1.0, "mse": 3.055629005572526e-14, "zero_holdout": 0.7369007468223572}
+{"n": 1000000, "phase": 6, "exact_fraction": 1.0, "mse": 2.858360114354683e-14, "zero_holdout": 0.7562852501869202}
+{"n": 1000000, "phase": 3, "exact_fraction": 1.0, "mse": 2.901207445398131e-14, "zero_holdout": 0.694361686706543}
+{"units": 1000000, "active_cells": 1000, "candidate_edges": 8000000, "bytes": 305000000, "maxrss_kib": 323536, "runtime_s": 2.0087410639971495, "recruits": 4001, "renewals": 2001, "active_edge_updates": 3543800, "phases": [{"phase": 3, "exact_fraction": 1.0, "mse": 3.055629005572526e-14, "zero_holdout": 0.7369007468223572}, {"phase": 6, "exact_fraction": 1.0, "mse": 2.858360114354683e-14, "zero_holdout": 0.7562852501869202}, {"phase": 3, "exact_fraction": 1.0, "mse": 2.901207445398131e-14, "zero_holdout": 0.694361686706543}]}

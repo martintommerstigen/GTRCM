@@ -1,0 +1,29 @@
+test_gap_not_low_effect (__main__.Test.test_gap_not_low_effect) ... ok
+test_renewal (__main__.Test.test_renewal) ... FAIL
+test_restart (__main__.Test.test_restart) ... FAIL
+
+======================================================================
+FAIL: test_renewal (__main__.Test.test_renewal)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<research-dir>/test_renew.py", line 26, in test_renewal
+    self.assertEqual(set(a.cells['z'].links),{'p',mode})
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Items in the first set but not the second:
+'q'
+Items in the second set but not the first:
+'u'
+
+======================================================================
+FAIL: test_restart (__main__.Test.test_restart)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<research-dir>/test_renew.py", line 51, in test_restart
+    self.assertGreater(a.renewals,0)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+AssertionError: 0 not greater than 0
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.088s
+
+FAILED (failures=2)

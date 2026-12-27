@@ -1,0 +1,13 @@
+test_actual_motor_contact (__main__.Test.test_actual_motor_contact) ... ok
+test_age_and_order (__main__.Test.test_age_and_order) ... ok
+test_gap (__main__.Test.test_gap) ... ok
+test_growth (__main__.Test.test_growth) ... ok
+test_partial (__main__.Test.test_partial) ... ok
+test_state (__main__.Test.test_state) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.256s
+
+OK
+actual motor loop before/after 0.7999999999979648 -0.7999999999920139
+recruitment [{"seed": 0, "mse": [3.616457682676913e-15, 0.4076657927082765, 0.4076657927082765], "links": ["p", "u"], "yoked_links": ["p"]}, {"seed": 1, "mse": [3.1178156638107423e-15, 0.5613323274682743, 0.5613323274682743], "links": ["p", "u"], "yoked_links": ["p"]}, {"seed": 2, "mse": [1.0260854475337553e-16, 0.4658457400690656, 0.4658457400690656], "links": ["p", "u"], "yoked_links": ["p"]}, {"seed": 3, "mse": [1.4032300302944959e-15, 0.36506053684900547, 0.36506053684900547], "links": ["p", "u"], "yoked_links": ["p"]}, {"seed": 4, "mse": [4.905505696976027e-15, 0.41824785308205387, 0.41824785308205387], "links": ["p", "u"], "yoked_links": ["p"]}, {"seed": 5, "mse": [9.299563900362537e-17, 0.3874754055684499, 0.3874754055684499], "links": ["p", "u"], "yoked_links": ["p"]}]

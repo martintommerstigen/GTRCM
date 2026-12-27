@@ -1,0 +1,11 @@
+test_continuity (__main__.Test.test_continuity) ... ok
+test_reject (__main__.Test.test_reject) ... /usr/lib/python3.13/traceback.py:269: ResourceWarning: unclosed file <_io.BufferedReader name='/tmp/tmp6l779b6d/bad.npz'>
+  tb.tb_frame.clear()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 1.350s
+
+OK
+A4 continuity compared 1327 steps; file bytes 2751753 renewals 91

@@ -1,0 +1,21 @@
+test_actual_motor_contact (__main__.Test.test_actual_motor_contact) ... ok
+test_gap (__main__.Test.test_gap) ... ok
+test_growth (__main__.Test.test_growth) ... FAIL
+test_partial (__main__.Test.test_partial) ... ok
+test_state (__main__.Test.test_state) ... ok
+
+======================================================================
+FAIL: test_growth (__main__.Test.test_growth)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<research-dir>/test_recruit.py", line 49, in test_growth
+    self.assertEqual(set(f.cells['z'].links),{'p','u'})
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Items in the second set but not the first:
+'u'
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.077s
+
+FAILED (failures=1)
+actual motor loop before/after 0.7999999999979648 -0.7999999999920139

@@ -1,0 +1,15 @@
+test_activity_without_sense (__main__.Test.test_activity_without_sense) ... ok
+test_contingency_vs_yoked (__main__.Test.test_contingency_vs_yoked) ... ok
+test_continuity (__main__.Test.test_continuity) ... ok
+test_new_contact (__main__.Test.test_new_contact) ... ok
+test_output_is_changed_but_not_fit_to_self (__main__.Test.test_output_is_changed_but_not_fit_to_self) ... ok
+test_receipt_abstention_no_pair (__main__.Test.test_receipt_abstention_no_pair) ... ok
+test_stale_and_repeat_context (__main__.Test.test_stale_and_repeat_context) ... ok
+test_unnamed_learning_and_reversal (__main__.Test.test_unnamed_learning_and_reversal) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.052s
+
+OK
+contingency interruption 0.0 -0.14711926771651332
+holdout/reversal [[2.477426414600762e-14, 0.21824406690181575, 0.6999997897284125, -0.6999996403778596], [5.665959005472053e-13, 0.21411739927348572, 0.6999998800167219, -0.6999989856064772], [1.2178398244331793e-13, 0.22183794494163728, 0.6999993821747161, -0.6999992677104819], [6.841664712422616e-14, 0.22457080983238398, 0.6999996605318324, -0.6999959797926236], [3.7728383243596576e-14, 0.2561975503914705, 0.7000001515574399, -0.6999993376545269], [1.253553663035288e-13, 0.16799050318058356, 0.6999994058087207, -0.6999994245513044]]
