@@ -1,0 +1,300 @@
+{
+  "pairs": 71,
+  "order": [
+    "G95",
+    "G94",
+    "G95_ablation",
+    "GPU",
+    "persistence"
+  ],
+  "evaluation": [
+    {
+      "channel": "room",
+      "ms": 20,
+      "n": 71,
+      "mae": [
+        0.05242494001323563,
+        0.052447872711024204,
+        0.051139814540215434,
+        0.0575939456243649,
+        0.055783907103881925
+      ]
+    },
+    {
+      "channel": "room",
+      "ms": 100,
+      "n": 71,
+      "mae": [
+        0.06544890503001088,
+        0.06555196768783013,
+        0.06081166644402178,
+        0.05996755740386502,
+        0.07930583645457438
+      ]
+    },
+    {
+      "channel": "room",
+      "ms": 200,
+      "n": 71,
+      "mae": [
+        0.08060613856449976,
+        0.08062599107613493,
+        0.07321541708302776,
+        0.07151783574839832,
+        0.09484670717599918
+      ]
+    },
+    {
+      "channel": "room",
+      "ms": 400,
+      "n": 71,
+      "mae": [
+        0.08356736533094403,
+        0.08348568002162568,
+        0.0770267982510103,
+        0.07858016438978378,
+        0.09538650229587978
+      ]
+    },
+    {
+      "channel": "room",
+      "ms": 800,
+      "n": 71,
+      "mae": [
+        0.08414924756338925,
+        0.08396832039561211,
+        0.07525004706825203,
+        0.07629789278058252,
+        0.10061534961865132
+      ]
+    },
+    {
+      "channel": "voice",
+      "ms": 20,
+      "n": 31,
+      "mae": [
+        0.0638988105130054,
+        0.06389479893676892,
+        0.06357776584920048,
+        0.08752406294125026,
+        0.06239019535388448
+      ]
+    },
+    {
+      "channel": "voice",
+      "ms": 100,
+      "n": 29,
+      "mae": [
+        0.10263227455914305,
+        0.10252569278074378,
+        0.09833627671631474,
+        0.10379196877580142,
+        0.10106056304771235
+      ]
+    },
+    {
+      "channel": "voice",
+      "ms": 200,
+      "n": 31,
+      "mae": [
+        0.12060293869602082,
+        0.12073257822038591,
+        0.11699109917187503,
+        0.12155109042708677,
+        0.12625888515474393
+      ]
+    },
+    {
+      "channel": "voice",
+      "ms": 400,
+      "n": 25,
+      "mae": [
+        0.13835681789615129,
+        0.13920899828479733,
+        0.13694251922066242,
+        0.14193079940198433,
+        0.14369297324905728
+      ]
+    },
+    {
+      "channel": "voice",
+      "ms": 800,
+      "n": 29,
+      "mae": [
+        0.1474934839814984,
+        0.1490171539996217,
+        0.1500278611001292,
+        0.15056287018862805,
+        0.15300621172338508
+      ]
+    }
+  ],
+  "counts": {
+    "aux_targets": 36200,
+    "cross_context": 63878,
+    "frames": 63885,
+    "gaps": 2,
+    "migration_g94": 1,
+    "prior_trials": 120,
+    "voice_known": 63885
+  },
+  "sources": {
+    "after_voice_ambiguous": 19,
+    "after_voice_consumed": 694,
+    "after_voice_eligible": 0,
+    "after_voice_received": 695,
+    "after_voice_unknown": 15,
+    "air_consumed": 253,
+    "air_eligible": 253,
+    "air_received": 253,
+    "arm_catchup": 2964,
+    "arm_consumed": 659,
+    "arm_eligible": 659,
+    "arm_prediction": 227,
+    "arm_received": 660,
+    "cpu_more_consumed": 1278,
+    "cpu_more_eligible": 1278,
+    "cpu_more_received": 1278,
+    "fans_consumed": 603,
+    "fans_eligible": 603,
+    "fans_received": 603,
+    "gpu_more_consumed": 1278,
+    "gpu_more_eligible": 1278,
+    "gpu_more_received": 1278,
+    "ink_self_ambiguous": 2441,
+    "ink_self_consumed": 3797,
+    "ink_self_eligible": 1356,
+    "ink_self_received": 3801,
+    "ink_self_unknown": 141,
+    "keyboard_consumed": 117,
+    "keyboard_context_only": 118,
+    "keyboard_link_consumed": 117,
+    "keyboard_link_context_only": 118,
+    "keyboard_link_received": 118,
+    "keyboard_received": 118,
+    "memory_consumed": 603,
+    "memory_eligible": 603,
+    "memory_received": 603,
+    "music_consumed": 130,
+    "music_eligible": 130,
+    "music_received": 131,
+    "music_unknown": 10,
+    "network_consumed": 603,
+    "network_eligible": 601,
+    "network_received": 603,
+    "os_consumed": 603,
+    "os_eligible": 603,
+    "os_received": 603,
+    "radio_consumed": 1,
+    "radio_eligible": 1,
+    "radio_received": 1,
+    "self_consumed": 256,
+    "self_eligible": 256,
+    "self_received": 257,
+    "storage_consumed": 603,
+    "storage_eligible": 603,
+    "storage_received": 603,
+    "voice_return_ambiguous": 7,
+    "voice_return_consumed": 296,
+    "voice_return_eligible": 289,
+    "voice_return_received": 296,
+    "voice_return_unknown": 5
+  },
+  "status": {
+    "error": null,
+    "schema": 2,
+    "channels": 251,
+    "counts": {
+      "aux_targets": 36200,
+      "cross_context": 63878,
+      "frames": 63885,
+      "gaps": 2,
+      "voice_known": 63885,
+      "migration_g94": 1,
+      "prior_trials": 120
+    },
+    "source_counts": {
+      "after_voice_ambiguous": 19,
+      "after_voice_consumed": 694,
+      "after_voice_eligible": 0,
+      "after_voice_received": 695,
+      "air_consumed": 253,
+      "air_eligible": 253,
+      "air_received": 253,
+      "arm_catchup": 2964,
+      "arm_consumed": 659,
+      "arm_eligible": 659,
+      "arm_prediction": 227,
+      "arm_received": 660,
+      "cpu_more_consumed": 1278,
+      "cpu_more_eligible": 1278,
+      "cpu_more_received": 1278,
+      "fans_consumed": 603,
+      "fans_eligible": 603,
+      "fans_received": 603,
+      "gpu_more_consumed": 1278,
+      "gpu_more_eligible": 1278,
+      "gpu_more_received": 1278,
+      "ink_self_ambiguous": 2441,
+      "ink_self_consumed": 3797,
+      "ink_self_eligible": 1356,
+      "ink_self_received": 3801,
+      "memory_consumed": 603,
+      "memory_eligible": 603,
+      "memory_received": 603,
+      "music_consumed": 130,
+      "music_eligible": 130,
+      "music_received": 131,
+      "music_unknown": 10,
+      "network_consumed": 603,
+      "network_eligible": 601,
+      "network_received": 603,
+      "os_consumed": 603,
+      "os_eligible": 603,
+      "os_received": 603,
+      "radio_consumed": 1,
+      "radio_eligible": 1,
+      "radio_received": 1,
+      "self_consumed": 256,
+      "self_eligible": 256,
+      "self_received": 257,
+      "storage_consumed": 603,
+      "storage_eligible": 603,
+      "storage_received": 603,
+      "voice_return_ambiguous": 7,
+      "voice_return_consumed": 296,
+      "voice_return_eligible": 289,
+      "voice_return_received": 296,
+      "keyboard_link_context_only": 118,
+      "keyboard_link_received": 118,
+      "keyboard_context_only": 118,
+      "keyboard_received": 118,
+      "after_voice_unknown": 15,
+      "voice_return_unknown": 5,
+      "ink_self_unknown": 141,
+      "keyboard_consumed": 117,
+      "keyboard_link_consumed": 117
+    },
+    "trials": 71,
+    "gate": [
+      0,
+      0
+    ],
+    "known": [
+      "cpu_more",
+      "gpu_more",
+      "self",
+      "air",
+      "voice_return",
+      "ink_self",
+      "arm",
+      "memory",
+      "storage",
+      "fans",
+      "network",
+      "os",
+      "keyboard",
+      "keyboard_link"
+    ]
+  }
+}

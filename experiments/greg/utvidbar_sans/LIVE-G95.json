@@ -1,0 +1,64 @@
+{
+  "same_generation_stop_start": true,
+  "core_uninterrupted": true,
+  "old_count": {
+    "aux_targets": 39368,
+    "cross_context": 69817,
+    "frames": 69821,
+    "gaps": 1,
+    "voice_known": 69821
+  },
+  "new_count": {
+    "aux_targets": 40170,
+    "cross_context": 71300,
+    "frames": 71306,
+    "gaps": 2,
+    "migration_g94": 1,
+    "prior_trials": 120,
+    "voice_known": 71306
+  },
+  "all_payload_checksums_verified": true,
+  "old_field_n": 4629207,
+  "old_spor_n": 5174374,
+  "new_field_n": 4630690,
+  "new_spor_n": 5175860,
+  "G95_schema": 2,
+  "old_GPU_layout_preserved": true,
+  "source_counts": {
+    "keyboard_consumed": 48,
+    "keyboard_context_only": 48,
+    "keyboard_link_consumed": 48,
+    "keyboard_link_context_only": 48,
+    "keyboard_link_received": 48,
+    "keyboard_received": 48
+  },
+  "gate": [
+    0,
+    0
+  ],
+  "known": [
+    "cpu_more",
+    "gpu_more",
+    "self",
+    "air",
+    "voice_return",
+    "ink_self",
+    "arm",
+    "memory",
+    "storage",
+    "fans",
+    "network",
+    "os",
+    "keyboard",
+    "keyboard_link"
+  ],
+  "live_count": {
+    "aux_targets": 40243,
+    "cross_context": 71439,
+    "frames": 71445,
+    "gaps": 2,
+    "voice_known": 71445,
+    "migration_g94": 1,
+    "prior_trials": 120
+  }
+}
