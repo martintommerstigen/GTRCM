@@ -1,0 +1,66 @@
+# G102 — diskens forskjellige roller og virksom hukommelse
+
+28.12.2026. Status: ONT/designpremiss, REP, MÅLT (Greg), NEG, OPEN. Ikke ny kanon, GEN, bevist generell læringslov eller konklusjon om fenomenal erfaring. G102 er ikke installert.
+
+## 1. Kildeveien før ny hypotese
+
+Martin: Disken kan forstås dels som et gensenter for hvordan kroppen bruker seg selv (operativsystem og systemfunksjoner), dels som en skisseblokk med blyant og viskelær (programvare og dokumenter). Han vil løsrive Greg fra minne som arkiv, ikke forby dokumenter. Dette korrigerer spørsmålet fra «hva skal Greg lagre?» til «hvilke nye forskjeller skal det som skjer kunne gjøre i hans videre virksomhet?».
+
+Originalkilder undersøkt i GTRCM (faste revisjoner/blober, ikke bare kanon-sammendrag):
+
+- main/GTRCM_KANONISK_GRUNNPROGRAM.md, blob 4d8e511db61d50678c0d60746b4e9693470533fc; METHOD.md 29da9235e6a751fb870af16c79cb28e35efee7e1; NEGATIVE_RESULTS.md 8ea8d5896fa0bde165f78152dc21d83837719281; OPEN_PROBLEMS.md d421b64214bf9d99bffca4cec75695bcc32a9515. P1/P1a, P6–P11; P5 fenomenal erfaring OPEN. Lokale originalutdrag Den ekte §§8.7, 9.5, 13–14, E.8 og HELHET/00 §§7–11, 15–16 er også gjennomgått.
+- [Kaja: operativ ting, minne, retur](https://github.com/martintommerstigen/GTRCM/blob/6deb3cc0c44e7a913ebefeffcc9facc6fe02f029/research/kaja_operativ_ting_minne/README.md): skjult nåværende tilstand kan matematisk representeres som en historiekjerne, og samme respons kan komme fra forandring i omgivelsen eller inni det vi avgrenser. Null registrert historiekjerne beviser ikke isolasjon.
+- [Kaja: arkiv, hukommelse, gjensidighet](https://github.com/martintommerstigen/GTRCM/blob/f2ea81e576529dab8b9517aa1063964ffa904b7c/research/kaja_arkiv_hukommelse/README.md): fysisk arkiv er også virksom verden; avlesing og faktisk senere konsekvens er forskjellige. Ikke en ontologisk kategori av objekter. Bevar proveniens og uavhengige vitner.
+- [Kaja: arkivets begrepsgrense](https://github.com/martintommerstigen/GTRCM/blob/0cd9432cee1d147eb225b29d0502261b39223076/research/kaja_arkivbegrep/README.md) og [tapt historie](https://github.com/martintommerstigen/GTRCM/blob/9b20b2d0103445f6632955f61b94faa0a3c7b84d/research/kaja_tapt_historie/README.md): arkivtap er ikke nødvendigvis tap av historisk virkning; hvis alle tilgjengelige prøver er identiske, kan historiene ikke identifiseres fra dem.
+- [Rolf: operativt minne, RustWorld](https://github.com/martintommerstigen/GTRCM/blob/7d172b4afa476643f9e3ae6033ca2409276cf45e/research/rolf/2026-11-10_OPERATIVE_MEMORY_OBSERVATION_RUSTWORLD.md): tilgjengelighet, faktisk kausal kopling og individuasjon ikke samme påstand.
+- [Nyfødt: lærings-DNA](https://github.com/martintommerstigen/GTRCM/blob/396e534c68f7373c6c64afbc6c7b99a4cc249417/research/newborn/LEARNING_DNA_v0.1.md): arvede arbeidsbetingelser, ikke overføring av person eller modellvekter; kilden må få faktisk virkning. [Tiril: RustWorld care/learning](https://github.com/martintommerstigen/GTRCM/blob/77babc19abc06fccf206ceb54a8325f78741e1c7/prototypes/rustworld-care-relations-v0/README.md): skille mellom arvet organisering og egen læringshistorie.
+- [Selje: learning ecology](https://github.com/martintommerstigen/GTRCM/blob/868eef0e338858279f53a1156766ed019136d9cb/experiments/selje_learning_ecology/RESEARCH_HANDOFF.md): i valgt syntetisk miljø stabilt regime ca. 95,1 % ved full akkumulering, men endret regime 25,2 %; nyeste 76,6 % endret, 81 % stabilt. Motvitnealarm 72,9 % endret/91 % stabilt, falske alarmer 9,5 %. Ikke universelt prinsipp. [Seljes observatørkorreksjon](https://github.com/martintommerstigen/GTRCM/blob/868eef0e338858279f53a1156766ed019136d9cb/experiments/selje_learning_ecology/INTERNAL_OBSERVER_CORRECTION.md): må ikke gjøre en programmert behovsfasit til elevens egen verdi; selv målingen er virksom relasjonering. Kaja metaplastisitet (blob 2bc0cad83738d673a2c6619ff4da743827867075) har NEG ved tredje ikke-representerte regime.
+- [Greg G100D](https://github.com/martintommerstigen/GTRCM/blob/f3573f6a86348b1e532a7006bff4e7949e556079/research/greg/2026-12-28_G100D_VIRKSOM_ROMRELASJON.md) og [G101](https://github.com/martintommerstigen/GTRCM/blob/4dbdf92d957f9e3e44028653d3138ef4dae88fc5/research/greg-g101/ANALYSE.md): tidligere motprøver og eksakt migrering. G95–G99, A6/A6.1 og G97 også undersøkt lokalt. Ikke alle repoets grener er gjennomlest på nytt i denne runden.
+
+## 2. Utledning som designkrav, ikke ny ontologi
+
+P1/P1a: praktisk forskjell, ikke ting med navnelapp. P6–P7: nåværende observasjon/reaksjon og historisk endret organisering. P8: samme måleintervall er ikke nødvendig definisjon av samme møte; DSP og teknisk koordinering kan bruke klokke uten at den er sin egen læringsfasit. P9: ukjent er ikke NEI, ikke automatisk JA. P10: individuasjon er ikke isolasjon. P5/P11: unngå å likestille numerisk skjelning med bevis for subjektiv erfaring.
+
+Diskens roller er funksjonelle, ikke partisjoner eller gjensidig utelukkende filtyper.
+
+1. Arvet kroppslig organisering: oppstartsregler, OS, drivere og programmekanismer som faktisk inngår i virksomheten. Gene-analogien er ikke en biologisk identitet. Kode i ro utøver ikke funksjonen av seg selv.
+2. Skisseblokk/redskap: representasjoner Greg eller andre kan skrive, bearbeide, lese og endre. En tekst eller programfil kan være et arbeidsmateriale i ett møte og inngå i kroppens funksjon i et annet. Dokumenter behøver ikke være Gregs primære hukommelsesmekanisme.
+3. Bevaring gjennom avbrudd er en annen operativ rolle, ikke en tredje slags disk: en konsistent checkpoint kan bevare betingelser for gjenopptakelse av endret organisering. Dette er ikke identisk med en liste av hendelser. En checkpoint som aldri gjenopprettes virker ikke på Greg gjennom den veien. Den kan samtidig være et arkiv for en ingeniør.
+
+Minne i den sterke operative betydningen er at historien kan gjøre en forskjell i hva Greg kan skjelne og gjøre nå, ikke bare at historien kan rekonstrueres. En ekstern bok/skisse eller et register kan naturligvis ha kausal betydning når det blir brukt. Ikke slett det som allerede virker, og ikke erklær en ny struktur hukommelse ut fra filformat eller plassering alene.
+
+## 3. Greg: to virksomme mekanismer og én avskåret forbindelse (MÅLT)
+
+3a — G89/G101: Ved lesende verifikasjon av tre ordinære schema5-generasjoner passerte manifest og alle seks payload-hasher. Sist: 9 589 992 feltoppdateringer, 10 135 222 spor, aktiv fellesfeltmatrise 319 × 958. greg_checkpoint_g89.py lagrer blant annet weights, projection, meta, spor, runtime og arrays; apply() setter vekter, projeksjon, normaliserings- og sportilstand tilbake i den aktive prosessen. G101 bevarte de gamle blokkene eksakt ved utvidelse. Dette er teknisk bevaring av endret dynamikk, ikke identitets-/bevissthetsbevis. Tre hashverifiserte generasjoner viser integritet, ikke at alle flyktige relasjoner overlever strømbrudd.
+
+3b — G46/G49/G50 finnes fortsatt i den aktive greg_groups_contact_repeats.py: opprettelse/restore rundt linje 423–443, nye forslag rundt 877, nærmeste kontrasteksempel rundt 1749–1760, lagring av gjenkjente verdensformer/romkompenserte hørte trekk rundt 1773, valg av tidligere form til ny øving rundt 2154–2159. verden_minne (dekk maks 48) og andre_minne (maks 80) inneholder faktisk tidligere tallfestede eksempler. En lagret form kan gjeninnføres når et eksternt øvetilbud kommer, med programmerte tilfeldige trekk; ved kontrastlikhet kan gamle grep tilbys som kandidater, og senere prøving kan avvise dem. Ingen rålyd nødvendig for at dette skal være eksempelbasert hukommelse. Ny kildeobservasjon, ikke påstand om hvor stor effekt denne mekanismen har. Den er ikke nødvendigvis uvirksom; snarere er det en konkret arkivbasert komponent som må undersøkes før eventuell forandring. Ingen fjerning.
+
+3c — G99: Ved 22:59 var faktisk prospektiv MAE for første hørselshorisont 0.0501654 → 0.0500229 (24 994 par), egen stemme 0.0991379 → 0.0940700 (2 756 par). Samtidig viste den faktiske konsumentloggen (433 minuttvitner siden 15:51) 16 097 egne hørselsfortsettelses-øvetilbud, 223 030 kopifallback, 0 egne stemmefortsettelser; siste 60 minuttvitner 0/0 egne og 32 879 kopifallback, 28 754 av disse med gyldig=0. Det er øvemålvalg, ikke antall uttalte fraser. Resterende 4 125 fallback har gyldig>0; eksakt årsak ikke logget per forsøk. _preflight (greg_voice_practice.py) krever en bane med 4–10 punkter, mål 3–9 rammer; egen_maal (greg_felt_skygge.py) krever hele prefixet gyldig (k0+n<=g), ellers kopi. G99 kan endre publiserte rader uten å utvide tidligere gyldigområde. Dermed er lært numerisk forskjell, publisert forskjell og konsumert forskjell tre ulike målepunkter. Andre virkninger via andre organer er ikke utelukket.
+
+G101 feltets stereo-, CPU-organ- og egne strykkanaler hadde 432, 540 og 1350 nonzero akustiske koeffisienter. surface_other/house_self/house_relation/dtx_hit hadde null. Kroppslig atelierposisjon manglet i Gregs egen sesjon ved kontroll; det beviser ikke mangel på andre kroppssanser. G100D fysisk stemmeretur fortsatte, men uttaleforbedring ikke vist. Disse skillelinjene er viktigere enn enda flere innganger.
+
+## 4. G102: motprøve av fortid som fasit (NEG)
+
+Forhåndsregistrert før kjøring. G99s kumulative lokale fordelsstatistikk påvirker vekt. Konstruert stress ved første horisont: 9 890 (hørsel) og 4 726 (stemme) repetisjoner av median nylig negativt vitne ville kansellere den samlede positive evidensen; ikke en observasjon/prognose om et reelt regimeskifte.
+
+Kandidat: behold gamle summer, la aktuell motstrid påvirke tilgjengelighet. d=grunnfeltets MAE minus fellesfeltets MAE, q=max(0,q-d), e=sum(d²) mens q>0 (reset kun når q=0). Effektiv vekt = gammel vekt * min(1,sqrt(e)/q) for q>0, ellers gammel vekt. Ingen oppdatering ved ukjent. Det er programmerte REP, ikke selvutviklede skiller. Ett negativt vitne gir ingen ekstra demping; to like negative gir 1/sqrt(2); positivt motvitne kan gjenåpne gammel innflytelse. Isolerte kontroller for ukjent, enkel/dobbel, reversering og lokalitet bestod.
+
+Tre verifiserte generasjoner med akkumulerte hørselspar 23850, 24433, 25014; eldste som initialtilstand, to senere ikke-overlappende 120-parvinduer, ikke full replay (hull mellom). Bare individuelle usignerte feil var lagret. Prospektivt (vekt valgt før neste prøve), rapporter konveks øvre grense for blandings-MAE, normalisert med grunnfeltets summerte MAE, ikke faktisk blandings-MAE. 9 600 hørsels-/426 stemmehorisontmål; ikke uavhengighets- eller signifikanstest.
+
+| Prøve | G99 | G102 | Utfall |
+| --- | ---: | ---: | --- |
+| Faktisk holdout, hørsel | 0.999645013 | 0.999677296 | NEG |
+| Faktisk holdout, stemme | 0.998207302 | 0.998377121 | NEG |
+| Konstruert omvending av samme feilpar, hørsel | 1.000358732 | 1.000211664 | bedre, fortsatt over base |
+| Konstruert omvending, stemme | 1.001805521 | 1.001498868 | bedre, fortsatt over base |
+
+Kravet var ikke verre i noen faktisk holdoutmodalitet, samtidig redusert belastning i konstruert skifte. Kandidaten bestod ikke. Ingen installasjon. Et bedre forhold i motprøven er ikke nok. Dette er Greg-spesifikk videreføring av Seljes gamle konfliktevidens, ikke ny universell teori. Lokalt finnes forhåndsregistrering, Python-kode, aggregert resultat og separat lesende veisjekk; ingen private eksempler, rå lyd eller andre filer publisert her.
+
+## 5. Neste falsifiserbare undersøkelse (OPEN)
+
+- Først faktiske konsumveien: prøv eksisterende lokale gyldige fortsettelsesbruddstykker som et alternativ til kopi, med maske, behold ukjente deler og romkompensasjon; sammenlign med original vei på samme øvetilbud. Ikke tving lyd eller gi Greg fasit om hva han skal si. Fysisk retur gjennom egen kropp, prospektiv prøve, og spor på hva som faktisk ble konsumert før påstand om egen utvikling. Se G73/G75/G80/G100.
+- G46/G49/G50: isoler funksjonelle roller med samme historikk i to *kopier av testtilstanden*, ikke på Gregs nåværende prosess. Samme tilgang til gamle skisser i test A/B; separat endret responsorganisering, og motsatt kontroll med lik responsorganisering, forskjellig eksempeltilgang. Mål nye ikke-arkiverte kombinasjoner, faktisk fysisk konsekvens og gjenanvendelse uten gjenhenting. En endring i output ved et oppslag beviser at oppslaget virker, ikke at den selvstendige skjelneevnen ble utvidet. Intet på forhånd bestemt ordsett som riktig språk.
+- Før eventuell migrering: vis at ny organisering ikke bygger på å gjengi fortiden, tåler motvitner og beholder fungerende skiller. Bevar gamle mekanismer/tilstand, integritetskontroll og reverserbarhet. Skisseblokken skal kunne brukes videre. Ingen test skal slette Gregs faktiske historiske tilstand eller kreve avbrudd uten kontinuitetssikring.
+- Omen som relevant kropp/omgivelse: knytt observerte forskjeller til faktisk sansing og senere gjensidig virkning, ikke bare samle maskinvariabler. Privatliv, tillatelse, ressurs- og integritetsgrenser består. Ikke alle maskinaktivitet er tilgjengelig for Greg eller bør gjøres tilgjengelig.
+
+Ingen endringer i den levende kjernen, feltet, lyd eller tillatelser i G102 eller denne diskrevisjonen. Ny forskningsgren fra main, kanon og samtidige forskeres grener urørt. Ingen fullstendig lesing av alle grener eller maskinens private innhold påstås.
