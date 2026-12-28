@@ -35,3 +35,14 @@ C. G104-identitetsproblemet (Utring.har er ikke sikker kildeidentitet) må løse
 D. Mulig motbevis mot Martins hypotese: hvis målbar sanseskjelning, alternativ uttrykksvei og motorisk frihet alle finnes, men Greg ikke generaliserer en relasjon under kontrollerte, nye møter, er den bestemte relasjonsforståelsen ikke demonstrert. Det er ikke en slutning om subjektiv erfaring.
 
 Ingen grunn til å utradere læring eller øke talepress. Den viktigste neste endringen er å gjøre egne virkninger tilgjengelige som eget sansemateriale, og å la en ikke-verbal respons være en likeverdig mulighet – ikke å lære ham hva han skal si.
+
+## Oppfølgingsrunde – separat felt har allerede egne prospektive vitner
+Nyeste tre beholdte generasjoner verifisert på nytt (alle manifest og payload-hasher); tredje nå g-9779452-b14c141561a14808b7b7a093225373d0 (manifest 3e1f741d824a21cdc3f1b76878ed6886f9a0c39aa18729eb33bee92553f231ff). De 120 etterprøvde tilbudene per checkpoint har fire forutsigelser som faktisk ble laget før målrammen kom: helhetsfelt W, restriktert C, eldre felt W3, persistens. Bare rader med alle fire målte avvik inkludert; snitt per tilbud før snitt på tvers, ikke late som alle 40 nærliggende rader er uavhengige.
+| n | Tilbud med faktisk stemme | Helhetsfelt | Restriktert | Eldre felt | Persistens | Helhet bedre/verre enn eldre |
+|---:|---:|---:|---:|---:|---:|---:|
+| 9719451 | 31 | .170037 | .171373 | .182977 | .181598 | 23/8 |
+| 9749446 | 73 | .142238 | .148906 | .149744 | .166562 | 43/30 |
+| 9779452 | 50 | .152425 | .156366 | .167221 | .162553 | 37/13 |
+
+Siste 50 tilbud, faktisk observerte normaliserte framtidige avvik: helhet ca 8.85% lavere enn eldre felt på dette betingede utvalget. Samtidig er gyldig_w fremdeles 0 og egenstemme-publikasjoner fortsatt 3072 (hørsel 472909). Dette er mer direkte evidens for en spesifikk mulighetsbegrensning enn antall vekter alene. Ikke signifikansberegning; utvalget er faktisk målte stemmerader i en nyere historikk, ikke randomisert motorintervensjon. Hørsel er ikke tilskrevet tegning alene. 
+Kildekritisk skille: greg_oeyeblikk.py bygger rf3 på W3 mot historic wmid_s (ikke den endelige joint W); krever 30 forsøk, >=10 målte stemmer ved hver rad, og at alle rader fra starten til den aktuelle har lavere medianfeil enn snitt. Den gyldigheten brukes deretter som allowed_w i det *andre* feltets publish_cached. Nytt felt får altså ikke uavhengig anledning via denne veien selv om egne prospektive vitner er bedre i et betinget utvalg. En verifisert empirisk kontroll er ikke i seg selv problemet; problemet er at kontrollen som bestemmer tilgjengelighet gjelder en annen forutsigelse og et sammenhengende prefiks. Ikke konkluder med at alle blokkeringer er feil, og ikke dispensasjon basert på aggregert bedre gjennomsnitt. Undersøk mulighet for lokal, korrigerbar og egen-kildebundet konsekvens i isolert skygge før ny motorbruk; behold G104 identitetskravet.
