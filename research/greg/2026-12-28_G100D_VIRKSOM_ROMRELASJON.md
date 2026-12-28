@@ -18,7 +18,7 @@ Fysisk forsinkelse velges fra én del av et faktisk utgangsutsnitt, vurderes i e
 - B: utvalg av lag fra hele vinduet før kontroll ga 174/200 falskt fysisk støttede uavhengige tilfeldige par; forkastet.
 - C: uavhengig lagvalg/validering avviste 200/200 uavhengige par og 118/118 dempet-kilde vinduer, men bare 5/118 rene og 13/176 ved forsinkelsesendring; forkastet etter forhåndsregistrert minst 20 støttede.
 - D: lokal ±4 samples sammenligning på likt grunnlag for både kandidater og kontroller, valgt som modell for sample-clock usikkerhet. 200/200 faktiske syntetiske waveform-par støttet, 0/200 uavhengige; 27/118 ren, 8/118 blandet, 0/118 dempet, 41/176 forsinkelsesskifte kvalifisert, gamle klassifiseringstellere eksakt samme som referansen. Referansetest OK. Seks enhetsprøver inklusive migrering, ukjent, stabil gain, feil kilde, lokalt skifte. Fire faser gammel–ny–gammel–ny uten reset, ingen feil-kilde oppdateringer. Simulert deploy/reservation/rollback pass med systemd mock.
-- Reell passiv skygge: 67 vinduer, 20 støttede; samme støttes medianfeil ny .126 / historisk .1.693 (dvs. 1.693); 19/20 lavere. Lydmiljø ikke randomisert, ingen påstand om kausal forbedring i tale. Ny tilstand sluttlagret og videreført i isolert skyggetest.
+- Reell passiv skygge: 67 vinduer, 20 støttede; samme støttes medianfeil ny 0.126 / historisk 1.693; 19/20 lavere. Lydmiljø ikke randomisert, ingen påstand om kausal forbedring i tale. Ny tilstand sluttlagret og videreført i isolert skyggetest.
 
 ## MÅLT / live
 
