@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/home/olliver/Dokumenter/Greg-forskning/A-20261229-G109-asymmetrisk-begrensning/probe112.py", line 92, in <module>
+    assert max(diff)==0 and split_ok==len(paths),(max(diff),split_ok)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: (2.384185791015625e-07, 56)
