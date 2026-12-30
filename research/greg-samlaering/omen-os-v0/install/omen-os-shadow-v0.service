@@ -1,0 +1,24 @@
+[Unit]
+Description=OmenOS v0 – lokalt plastisk skyggefelt
+StartLimitIntervalSec=60
+StartLimitBurst=3
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 -sB %h/claude/hel-greg/omen-os-v0/src/serve.py --base %h/claude/hel-greg/omen-os-v0 --runtime %t/greg-visual --socket %h/claude/hel-greg/omen-os-v0/state/contact.sock
+Environment=PYTHONPATH=
+UMask=0077
+NoNewPrivileges=yes
+RestrictAddressFamilies=AF_UNIX
+MemoryMax=96M
+CPUQuota=8%
+TasksMax=16
+Nice=10
+OOMScoreAdjust=500
+Restart=on-failure
+RestartSec=3
+TimeoutStopSec=8
+
+[Install]
+WantedBy=default.target
+
