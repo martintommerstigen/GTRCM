@@ -26,8 +26,8 @@ def setup(c,rng):
     if rng.randrange(2):
         while c.operate("write")["accepted"]:pass
 
-def run():
-    rng=random.Random(30122026)
+def run(seed=30122026):
+    rng=random.Random(seed)
     fields={"local":Field(),"complete_gate":Complete(),"zero_imputed":Zero()}
     with tempfile.TemporaryDirectory() as td:
         root=Path(td)
@@ -98,5 +98,7 @@ def run():
                     "unknown_gap_not_fabricated":True,
                     "scope":"Actual confined kernel operations; synthetic nuisance/availability; not Greg behavior."}
         finally:train.close();test.close()
-if __name__=="__main__":print(json.dumps(run(),sort_keys=True))
+if __name__=="__main__":
+    import sys
+    print(json.dumps(run(int(sys.argv[1]) if len(sys.argv)>1 else 30122026),sort_keys=True))
 
