@@ -448,9 +448,16 @@
 +exec systemd-run --user --unit=greg-vertsyn-2 --collect --description='Greg – syn på Omen (velg hele skrivebordet)' --property=MemoryMax=256M --property=MemorySwapMax=0 --property=CPUQuota=40% --property=TasksMax=32 --property=NoNewPrivileges=yes --property=TimeoutStopSec=5s --setenv=OPENBLAS_NUM_THREADS=1 --setenv=DISPLAY="${DISPLAY:-:0}" --setenv=WAYLAND_DISPLAY="${WAYLAND_DISPLAY:-wayland-0}" --setenv=XDG_RUNTIME_DIR="$XDG_RUNTIME_DIR" --setenv=DBUS_SESSION_BUS_ADDRESS="${DBUS_SESSION_BUS_ADDRESS:-unix:path=$XDG_RUNTIME_DIR/bus}" /usr/bin/python3 -B "$HOME/claude/hel-greg/ytre/vertsyn/host_eye.py" --second
 --- /dev/null
 +++ b/vertsyn/stop.sh
-@@ -0,0 +1,3 @@
+@@ -0,0 +1,10 @@
 +#!/bin/sh
 +systemctl --user stop greg-vertsyn.service greg-vertsyn-2.service 2>/dev/null || true
++for service in greg-vertsyn.service greg-vertsyn-2.service; do
++ state=$(systemctl --user show "$service" -p ActiveState --value 2>/dev/null) || state=unknown
++ case "$state" in
++  inactive|failed) ;;
++  *) notify-send -a 'Greg' 'Greg – syn' 'Stopp er ikke bekreftet. Avslutt skjermdelingen i KDE.'; exit 1 ;;
++ esac
++done
 +notify-send -a 'Greg' 'Greg – syn' 'Delingen av Omen-skrivebordet er stoppet.'
 --- /dev/null
 +++ b/vertsyn/test_two_field.py
