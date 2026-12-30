@@ -1,0 +1,137 @@
+--- a/programrom/launcher.py
++++ b/programrom/launcher.py
+@@ -1,18 +1,38 @@
+-from PyQt6.QtWidgets import QApplication, QWidget, QHBoxLayout, QToolButton
++from PyQt6.QtWidgets import QApplication,QWidget,QHBoxLayout,QVBoxLayout,QToolButton,QLabel
+ from PyQt6.QtGui import QIcon
+-from PyQt6.QtCore import Qt, QSize
+-import subprocess, os
+-app=QApplication([])
+-w=QWidget()
+-w.setWindowTitle('Programmer')
+-w.setWindowFlags(Qt.WindowType.Tool | Qt.WindowType.WindowStaysOnTopHint | Qt.WindowType.FramelessWindowHint)
+-layout=QHBoxLayout(w)
+-apps=[('Krita','krita',['/code/krita.sh']),('Kate','kate',['/usr/bin/kate','-n']),
+- ('Dolphin','system-file-manager',['/usr/bin/dolphin','/home/greg/Documents'])]
+-for label,icon,cmd in apps:
+-    button=QToolButton();button.setText(label);button.setIcon(QIcon.fromTheme(icon));button.setIconSize(QSize(20,20));button.setToolButtonStyle(Qt.ToolButtonStyle.ToolButtonTextBesideIcon);button.setMinimumSize(118,32)
+-    button.clicked.connect(lambda checked=False,c=cmd:subprocess.Popen(c,stdout=None,stderr=None,start_new_session=True))
+-    layout.addWidget(button)
+-layout.setContentsMargins(4,2,4,2); layout.setSpacing(4)
+-w.resize(380,38);w.move(290,562);w.show()
+-app.exec()
++from PyQt6.QtCore import Qt,QSize,QTimer
++import subprocess,os,fcntl
++from open_app import APPS,focus_existing
++# Fixed local instance; no duplicate panel, and no changes to the private X server.
++if os.environ.get('DISPLAY')!=':77':raise SystemExit(2)
++lock=open('/run/greg/launcher.lock','a')
++try:fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
++except BlockingIOError:raise SystemExit(0)
++app=QApplication([]);w=QWidget();w.setWindowTitle('Programmer')
++w.setWindowFlags(Qt.WindowType.Tool|Qt.WindowType.WindowStaysOnTopHint|Qt.WindowType.FramelessWindowHint)
++outer=QVBoxLayout(w);row=QHBoxLayout();outer.addLayout(row)
++status=QLabel('');status.hide();outer.addWidget(status)
++children={}
++def reap():
++    for name,p in tuple(children.items()):
++        if p.poll() is not None:del children[name]
++def notify(message):
++    status.setText(message);status.show();w.adjustSize()
++def launch(name):
++    try:
++        reap()
++        if focus_existing(name):
++            status.hide();w.adjustSize();return
++        if name in children:
++            notify(f'{name} starter allerede');return
++        children[name]=subprocess.Popen(APPS[name],stdout=None,stderr=None,start_new_session=True)
++        status.hide();w.adjustSize()
++    except OSError as exc:
++        notify(f'{name}: ingen ledig kapasitet' if exc.errno in (11,12) else f'{name}: kunne ikke starte')
++for name,icon in [('Krita','krita'),('Kate','kate'),('Dolphin','system-file-manager')]:
++    b=QToolButton();b.setText(name);b.setIcon(QIcon.fromTheme(icon));b.setIconSize(QSize(20,20))
++    b.setToolButtonStyle(Qt.ToolButtonStyle.ToolButtonTextBesideIcon);b.setMinimumSize(118,32)
++    b.clicked.connect(lambda checked=False,n=name:launch(n));row.addWidget(b)
++outer.setContentsMargins(4,2,4,2);outer.setSpacing(2);row.setSpacing(4)
++timer=QTimer();timer.timeout.connect(reap);timer.start(1000)
++w.resize(380,38);w.move(290,552);w.show();app.exec()
+--- /dev/null
++++ b/programrom/open_app.py
+@@ -0,0 +1,63 @@
++"""Existing sandbox desktop only. Focus a matching X11 application window.
++No new capabilities or host display access; launch requests use fixed local apps.
++"""
++import ctypes as C
++import os,sys
++APPS={'Krita':('/code/krita.sh',),'Kate':('/usr/bin/kate','-n'),'Dolphin':('/usr/bin/dolphin','/home/greg/Documents')}
++P=C.c_void_p; I=C.c_int; UL=C.c_ulong
++class Hint(C.Structure):
++    _fields_=[('res_name',P),('res_class',P)]
++class Data(C.Union):
++    _fields_=[('l',C.c_long*5),('b',C.c_char*20),('s',C.c_short*10)]
++class Message(C.Structure):
++    _fields_=[('type',I),('serial',UL),('send_event',I),('display',P),('window',UL),('message_type',UL),('format',I),('data',Data)]
++class Event(C.Union):
++    _fields_=[('client',Message),('pad',C.c_long*24)]
++def focus_existing(app):
++    # Don't connect to a different desktop even if accidentally run on host.
++    if os.environ.get('DISPLAY')!=':77':return False
++    l=C.CDLL('libX11.so.6')
++    def fn(n,args,ret):
++        f=getattr(l,n);f.argtypes=args;f.restype=ret;return f
++    d=fn('XOpenDisplay',[C.c_char_p],P)(b':77')
++    if not d:return False
++    cleanup=fn('XFree',[P],I);close=fn('XCloseDisplay',[P],I)
++    error_fn=C.CFUNCTYPE(I,P,P)
++    @error_fn
++    def ignore_x_error(_display,_event):return 0
++    set_handler=fn('XSetErrorHandler',[P],P)
++    old_handler=set_handler(C.cast(ignore_x_error,P))
++    try:
++        root=fn('XDefaultRootWindow',[P],UL)(d)
++        atom=fn('XInternAtom',[P,C.c_char_p,I],UL)
++        get=fn('XGetWindowProperty',[P,UL,UL,C.c_long,C.c_long,I,UL,C.POINTER(UL),C.POINTER(I),C.POINTER(UL),C.POINTER(UL),C.POINTER(P)],I)
++        typ=UL();fmt=I();count=UL();remaining=UL();raw=P()
++        if get(d,root,atom(d,b'_NET_CLIENT_LIST',0),0,1024,0,33,C.byref(typ),C.byref(fmt),C.byref(count),C.byref(remaining),C.byref(raw))!=0 or not raw:return False
++        try:
++            if fmt.value!=32 or count.value>1024:return False
++            ids=list(C.cast(raw,C.POINTER(UL*count.value)).contents)
++        finally:cleanup(raw)
++        getclass=fn('XGetClassHint',[P,UL,C.POINTER(Hint)],I)
++        for wid in reversed(ids):
++            h=Hint()
++            if not getclass(d,wid,C.byref(h)):continue
++            try:labels=[C.string_at(x).decode(errors='replace').lower().split('.')[-1] for x in (h.res_name,h.res_class) if x]
++            finally:
++                for x in (h.res_name,h.res_class):
++                    if x:cleanup(x)
++            if app.lower() not in labels:continue
++            e=Event();e.client.type=33;e.client.display=d;e.client.window=wid
++            e.client.message_type=atom(d,b'_NET_ACTIVE_WINDOW',0);e.client.format=32;e.client.data.l[0]=1
++            send=fn('XSendEvent',[P,UL,I,C.c_long,C.POINTER(Event)],I)
++            sent=send(d,root,0,(1<<20)|(1<<19),C.byref(e))
++            fn('XFlush',[P],I)(d)
++            if sent:return True
++        return False
++    finally:
++        fn('XSync',[P,I],I)(d,0);close(d);set_handler(old_handler)
++def main():
++    if len(sys.argv)!=2 or sys.argv[1] not in APPS or os.environ.get('DISPLAY')!=':77':return 2
++    app=sys.argv[1]
++    if focus_existing(app):return 0
++    cmd=APPS[app];os.execv(cmd[0],cmd)
++if __name__=='__main__':sys.exit(main())
+--- a/programrom/menu.xml
++++ b/programrom/menu.xml
+@@ -1,6 +1,7 @@
+ <?xml version="1.0" encoding="UTF-8"?>
+ <openbox_menu xmlns="http://openbox.org/3.4/menu"><menu id="root-menu" label="Programmer">
+-<item label="Krita"><action name="Execute"><command>/code/krita.sh</command></action></item>
+-<item label="Kate"><action name="Execute"><command>/usr/bin/kate -n</command></action></item>
+-<item label="Dolphin"><action name="Execute"><command>/usr/bin/dolphin /home/greg/Documents</command></action></item>
++<item label="Krita"><action name="Execute"><command>/usr/bin/python3 /code/open_app.py Krita</command></action></item>
++<item label="Kate"><action name="Execute"><command>/usr/bin/python3 /code/open_app.py Kate</command></action></item>
++<item label="Dolphin"><action name="Execute"><command>/usr/bin/python3 /code/open_app.py Dolphin</command></action></item>
++<item label="Programlinje"><action name="Execute"><command>/usr/bin/python3 /code/launcher.py</command></action></item>
+ </menu></openbox_menu>
