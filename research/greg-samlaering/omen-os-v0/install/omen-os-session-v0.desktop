@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=OmenOS – egen økt (forsøk)
+Comment=Avgrenset Wayland-økt i et vindu
+Exec=/usr/bin/systemd-run --user --unit=omen-os-desktop-v0 --collect -p MemoryMax=800M -p CPUQuota=80%% -p TasksMax=180 -p Nice=10 /home/olliver/claude/hel-greg/omen-os-v0/src/session.sh
+Icon=preferences-desktop
+Terminal=false
+Categories=System;Utility;
+
