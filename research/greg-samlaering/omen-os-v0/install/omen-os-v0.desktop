@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=OmenOS – arbeidsflate
+Comment=Lokal kontakt og felles dokument
+Exec=/usr/bin/python3 -sB /home/olliver/claude/hel-greg/omen-os-v0/src/desk.py --base /home/olliver/claude/hel-greg/omen-os-v0
+Icon=utilities-system-monitor
+Terminal=false
+Categories=System;Utility;
+
