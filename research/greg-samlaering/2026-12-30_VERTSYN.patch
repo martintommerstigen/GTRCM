@@ -1,0 +1,491 @@
+--- a/g95_organ.py
++++ b/g95_organ.py
+@@ -19,7 +19,7 @@
+        'memory':(3,6),'storage':(4,6),'fans':(2,6),'network':(2,6),'os':(2,6),
+        'room_onset':(1,12),'after_voice':(2,12),
+        'keyboard':(128,3),'keyboard_link':(1,3),'dtx_hit':(2,3),'dtx_link':(1,3),
+-       'house_self':(6,3),'house_relation':(4,3), 'organ_cpu':(10,45), 'stereo':(8,.30), 'surface_own':(SURFACE_N,3), 'surface_other':(SURFACE_N,3)}
++       'house_self':(6,3),'house_relation':(4,3), 'organ_cpu':(10,45), 'stereo':(8,.30), 'surface_own':(SURFACE_N,3), 'surface_other':(SURFACE_N,3), 'host_visual':(64,1.5), 'host_visual_2':(64,1.5)}
+ SL={};D=29
+ for key,(n,ttl) in SPECS.items():
+     SL[key]=slice(D,D+n);D+=n
+@@ -56,6 +56,15 @@
+     balance=number((e['nivaa1_db']-e['nivaa2_db']),40) if l is not None and r is not None else None
+     vals=[lag,peak,l,r,balance,*bands]
+     return stamp,vals if any(x is not None for x in vals) else None
++
++def host_visual_features(d):
++    """Actual local, consented visual receipt; no key codes, app names or content labels."""
++    if not isinstance(d,dict) or d.get('v')!=1 or type(d.get('at_ns')) is not int or type(d.get('seq')) is not int or d['seq']<1 or type(d.get('changed')) is not bool:return None,None,False
++    vals=d.get('values')
++    if not isinstance(vals,list) or len(vals)!=64:return None,None,False
++    if any(type(x) not in (int,float) or not math.isfinite(x) or not 0<=x<=1 for x in vals[:48]):return None,None,False
++    if any(x is not None and (type(x) not in (int,float) or not math.isfinite(x) or not 0<=x<=1) for x in vals[48:]):return None,None,False
++    return d['at_ns'],vals,d['changed']
+ 
+ class Hub:
+     def __init__(self, root, arm, seed, state=None):
+@@ -151,6 +160,15 @@
+           number(p[0]-x,24) if p else None,number(p[1]-z,21) if p else None,number(p[2],8) if p else None,
+           number(v-p[2],16) if p and v is not None else None]
+     def poll(self):
++        # User can revoke at any point; absence is unknown, not a black screen.
++        for k,source in (('host_visual','vertsyn.json'),('host_visual_2','vertsyn-2.json')):
++            stamp,vals,changed=host_visual_features(self.read('greg-visual/'+source))
++            now=time.time_ns()
++            if stamp is not None and 0<=now-stamp<=SPECS[k][1]*1e9:
++                self.put(k,stamp,vals,now,learn=changed)
++            else:
++                self.held.pop(k,None)
++                self.pending[k].clear()
+         # Latest single measurement, not ten overlapping historical windows.
+         # Availability = time of this read, not retroactive acoustic simultaneity.
+         stamp,vals=stereo_features(self.read('greg-visual/to-orer.json'))
+@@ -245,6 +263,8 @@
+ LAYOUT=[(k,n) for k,(n,_) in SPECS.items()]
+ SCALE=np.ones(D,np.float32);SCALE[SL['keyboard']]=1/np.sqrt(128.)
+ for k in ('surface_own','surface_other'):SCALE[SL[k]]=1/np.sqrt(SURFACE_N)
++SCALE[SL['host_visual']]=1/np.sqrt(64.)
++SCALE[SL['host_visual_2']]=1/np.sqrt(64.)
+ def features(v,a):
+     k=np.isfinite(v);x=np.where(k,v,0.)
+     scale=SCALE[:len(v)]
+@@ -331,15 +351,17 @@
+ class Joint:
+     def __init__(self,root,arm,seed=None,state=None):
+         s=state or {};self.hub=Hub(root,arm,seed,s.get('hub'))
+-        old=s.get('schema')==1; g95=s.get('schema')==2; g97=s.get('schema')==3; g98=s.get('schema')==4
+-        prior_layout=LAYOUT[:-4] if g95 else LAYOUT[:-3] if g97 else LAYOUT[:-2]; prior_dim=29+sum(n for _,n in prior_layout)
+-        if s and s.get('schema') not in (1,2,3,4,5):raise ValueError('G101 schema')
+-        if (g95 or g97 or g98) and [list(x) for x in prior_layout]!=s.get('layout'):raise ValueError('prior source layout')
+-        if s.get('schema')==5 and [list(x) for x in LAYOUT]!=s.get('layout'):raise ValueError('G101 source layout')
++        old=s.get('schema')==1; g95=s.get('schema')==2; g97=s.get('schema')==3; g98=s.get('schema')==4; g101=s.get('schema')==5; gvisual1=s.get('schema')==6
++        prior5=LAYOUT[:-2];prior6=LAYOUT[:-1]
++        prior_layout=prior5[:-4] if g95 else prior5[:-3] if g97 else prior5[:-2] if g98 else prior6 if gvisual1 else prior5
++        prior_dim=29+sum(n for _,n in prior_layout)
++        if s and s.get('schema') not in (1,2,3,4,5,6,7):raise ValueError('host visual schema')
++        if (g95 or g97 or g98 or g101 or gvisual1) and [list(x) for x in prior_layout]!=s.get('layout'):raise ValueError('prior source layout')
++        if s.get('schema')==7 and [list(x) for x in LAYOUT]!=s.get('layout'):raise ValueError('host visual layout')
+         if old:
+             self.W=migrate_matrix(s['W'],OLD,D,D)
+             self.C=migrate_matrix(s['C'],29,29,18)
+-        elif g95 or g97 or g98:
++        elif g95 or g97 or g98 or g101 or gvisual1:
+             self.W=extend_schema2(s['W'],prior_dim,D);self.C=np.asarray(s['C'],np.float32)
+         else:
+             self.W=np.asarray(s.get('W',np.zeros((D,1+3*D))),np.float32)
+@@ -347,13 +369,15 @@
+         if self.W.shape!=(D,1+3*D) or self.C.shape!=(18,88) or not np.isfinite(self.W).all() or not np.isfinite(self.C).all():raise ValueError('G94 weights')
+         self.count=Counter(s.get('count',{}));self.prev=None;self.pending=deque(maxlen=3)
+         self.evals=deque([] if old or g95 or g97 else s.get('evals',[]),maxlen=120);self.offer=0;self.last_gate=(0,0)
+-        self.stereo_evals=deque(s.get('stereo_evals',[]) if s.get('schema') in (4,5) else [],maxlen=120)
++        self.stereo_evals=deque(s.get('stereo_evals',[]) if s.get('schema') in (4,5,6,7) else [],maxlen=120)
+         self.influence=LocalInfluence(s.get('local_influence'),self.evals)
+         self.voice_authority=VoiceAuthority(s.get('g106_voice'))
+         if old:self.count['migration_g94']+=1;self.count['prior_trials']=len(s.get('evals',[]))
+         if g95:self.count['migration_g97']+=1;self.count['prior_g95_trials']=len(s.get('evals',[]))
+         if g97:self.count['migration_g98']+=1;self.count['prior_g97_trials']=len(s.get('evals',[]))
+         if g98:self.count['migration_g101']+=1;self.count['prior_g101_trials']=len(s.get('evals',[]))
++        if g101:self.count['migration_host_visual']+=1
++        if gvisual1:self.count['migration_host_visual_2']+=1
+     def poll(self):self.hub.poll()
+     def observe(self,t,h,w,w_known,body,bfresh,voice_verified=False):
+         extra,fresh,age=self.hub.frame(t)
+@@ -395,6 +419,10 @@
+             self.count['aux_targets']+=int(targets[29:].sum())
+             self.count['stereo_trained_targets']+=int(targets[SL['stereo']].sum())
+             self.count['stereo_context_frames']+=int(np.isfinite(pv[SL['stereo']]).any())
++            self.count['host_visual_trained_targets']+=int(targets[SL['host_visual']].sum())
++            self.count['host_visual_context_frames']+=int(np.isfinite(pv[SL['host_visual']]).any())
++            self.count['host_visual_2_trained_targets']+=int(targets[SL['host_visual_2']].sum())
++            self.count['host_visual_2_context_frames']+=int(np.isfinite(pv[SL['host_visual_2']]).any())
+         else:self.count['gaps']+=1
+         self.prev=(t,v,a)
+     def gate(self):
+@@ -429,7 +457,7 @@
+         stereo_known=np.isfinite(base[ss]).any() or any(
+             r[1]<=t_mic and 0<=t_mic-r[0]<=ttl and any(x is not None for x in r[2]) for r in stereo)
+         surfaces={k:tuple(r for r in self.hub.pending[k] if r[1]<=t_mic)
+-                  for k in ('surface_own','surface_other')}
++                  for k in ('surface_own','surface_other','host_visual','host_visual_2')}
+         def run(coef,d,mask_stereo=False):
+             v=base[:d].copy();a=age[:d].copy();rows=[];cursor=0;sc={k:0 for k in surfaces}
+             if d==D and mask_stereo:v[ss]=np.nan;a[ss]=1.
+@@ -496,9 +524,9 @@
+                         result[f'{name}_{20*(i+1)}ms']=dict(n=len(m),with_stereo=float(m[:,0].mean()),masked=float(m[:,1].mean()))
+         return result
+     def status(self):
+-        return dict(schema=5,channels=D,surface_enabled=self.hub.surface_enabled,counts=dict(self.count),source_counts=dict(self.hub.count),
++        return dict(schema=7,channels=D,surface_enabled=self.hub.surface_enabled,counts=dict(self.count),source_counts=dict(self.hub.count),
+                     trials=len(self.evals),gate=list(self.last_gate),local_influence=self.influence.status(),g106_voice=self.voice_authority.status(),stereo_trials=len(self.stereo_evals),stereo_score=self.stereo_score(),
+                     known=[k for k,sl in SL.items() if self.prev is not None and np.isfinite(self.prev[1][sl]).any()])
+     def state(self):
+-        return dict(schema=5,layout=[list(x) for x in LAYOUT],W=self.W.tolist(),C=self.C.tolist(),count=dict(self.count),evals=list(self.evals),
++        return dict(schema=7,layout=[list(x) for x in LAYOUT],W=self.W.tolist(),C=self.C.tolist(),count=dict(self.count),evals=list(self.evals),
+                     stereo_evals=list(self.stereo_evals),hub=self.hub.state(),local_influence=self.influence.state(),g106_voice=self.voice_authority.state())
+--- /dev/null
++++ b/vertsyn/host_eye.py
+@@ -0,0 +1,155 @@
++#!/usr/bin/python3
++"""Read-only, user-consented KDE/Wayland screen sense. No keys, OCR, images on disk or network."""
++import os,sys,time,json,signal,secrets
++from pathlib import Path
++import numpy as np
++import gi
++gi.require_version('Gst','1.0')
++from gi.repository import Gio,GLib,Gst
++Gst.init(None)
++DIR=Path(os.environ.get('XDG_RUNTIME_DIR',f'/run/user/{os.getuid()}'))/'greg-visual'
++NAME='vertsyn-2' if '--second' in sys.argv else 'vertsyn'
++OUT=DIR/(NAME+'.json'); STATUS=DIR/(NAME+'-status.json')
++W,H=320,180
++BUS='org.freedesktop.portal.Desktop'; OBJ='/org/freedesktop/portal/desktop'
++IF='org.freedesktop.portal.ScreenCast'
++V=GLib.Variant
++def atomic(path,obj):
++    path.parent.mkdir(mode=0o700,parents=True,exist_ok=True)
++    tmp=path.with_name(path.name+'.next')
++    with os.fdopen(os.open(tmp,os.O_WRONLY|os.O_CREAT|os.O_TRUNC|os.O_NOFOLLOW,0o600),'w') as f:
++        json.dump(obj,f,separators=(',',':'),allow_nan=False)
++    os.replace(tmp,path)
++def status(state,**kw):
++    atomic(STATUS,dict(state=state,at_ns=time.time_ns(),**kw))
++def describe(pixels,previous):
++    """Local light/color and difference over 4x4 regions; never identifies app/person/text."""
++    if pixels.shape!=(H,W,3) or pixels.dtype!=np.uint8:raise ValueError('invalid retina')
++    a=pixels.astype(np.float32)/255
++    tiles=a.reshape(4,H//4,4,W//4,3)
++    colors=tiles.mean(axis=(1,3)).reshape(-1)
++    if previous is None:motion=[None]*16
++    else:
++        diff=np.abs(a-previous.astype(np.float32)/255)
++        motion=diff.reshape(4,H//4,4,W//4,3).mean(axis=(1,3,4)).reshape(-1).tolist()
++    return [*colors.tolist(),*motion]
++def portal_request(bus,method,parameters,handle):
++    # Subscribe before calling: portal may signal its response immediately.
++    sender=bus.get_unique_name()[1:].replace('.','_')
++    expected=f'/org/freedesktop/portal/desktop/request/{sender}/{handle}'
++    loop=GLib.MainLoop();result=[];expired=[]
++    def got(conn,sender,path,iface,sig,args):
++        result.append(args.unpack());loop.quit()
++    sub=bus.signal_subscribe(BUS,'org.freedesktop.portal.Request','Response',expected,None,Gio.DBusSignalFlags.NONE,got)
++    def timeout():
++        expired.append(True);loop.quit();return False
++    tid=GLib.timeout_add_seconds(180,timeout)
++    returned=None
++    try:
++        returned=bus.call_sync(BUS,OBJ,IF,method,parameters,GLib.VariantType.new('(o)'),Gio.DBusCallFlags.NONE,10000,None).unpack()[0]
++        if returned!=expected:raise RuntimeError('unexpected portal request path')
++        loop.run()
++        if not result or result[0][0]!=0:raise RuntimeError('screen sharing not accepted')
++        return result[0][1]
++    finally:
++        bus.signal_unsubscribe(sub)
++        if not expired:GLib.source_remove(tid)
++        if not result:
++            try:bus.call_sync(BUS,returned or expected,'org.freedesktop.portal.Request','Close',None,None,Gio.DBusCallFlags.NONE,1000,None)
++            except GLib.Error:pass
++def setup_portal():
++    bus=Gio.bus_get_sync(Gio.BusType.SESSION,None)
++    def token():return 'greg'+secrets.token_hex(12)
++    h,s=token(),token()
++    session=portal_request(bus,'CreateSession',V('(a{sv})',({'handle_token':V('s',h),'session_handle_token':V('s',s)},)),h)['session_handle']
++    try:
++        h=token()
++        portal_request(bus,'SelectSources',V('(oa{sv})',(session,{'handle_token':V('s',h),'types':V('u',1),'multiple':V('b',False),'cursor_mode':V('u',2),'persist_mode':V('u',0)})),h)
++        status('awaiting_screen_permission')
++        h=token()
++        d=portal_request(bus,'Start',V('(osa{sv})',(session,'',{'handle_token':V('s',h)})),h)
++        streams=d.get('streams',[])
++        if len(streams)!=1:raise RuntimeError('select exactly one monitor')
++        node=int(streams[0][0])
++        ans,fds=bus.call_with_unix_fd_list_sync(BUS,OBJ,IF,'OpenPipeWireRemote',V('(oa{sv})',(session,{})),GLib.VariantType.new('(h)'),Gio.DBusCallFlags.NONE,10000,None,None)
++        fd=fds.get(ans.unpack()[0])
++        props=streams[0][1]
++        geometry={k:list(props[k]) for k in ('position','size') if isinstance(props.get(k),(tuple,list)) and len(props[k])==2 and all(type(x) is int for x in props[k])}
++        return bus,session,fd,node,geometry
++    except BaseException:
++        close_portal(bus,session);raise
++def close_portal(bus,session):
++    try:bus.call_sync(BUS,session,'org.freedesktop.portal.Session','Close',None,None,Gio.DBusCallFlags.NONE,1000,None)
++    except GLib.Error:pass
++def pipeline_for(source):
++    # Bound traffic at capture; no learned timing or action clock.
++    return Gst.parse_launch(source+' ! queue max-size-buffers=1 max-size-bytes=0 max-size-time=0 leaky=downstream ! videoconvert ! videoscale ! videorate drop-only=true ! video/x-raw,format=RGB,width=320,height=180,framerate=5/1 ! appsink name=retina max-buffers=1 drop=true sync=false')
++def pixels_of(sample):
++    b=sample.get_buffer();ok,m=b.map(Gst.MapFlags.READ)
++    if not ok:raise ValueError('buffer map')
++    try:
++        # Width 320, RGB stride 960, 4-byte aligned.
++        if len(m.data)!=W*H*3:raise ValueError('unexpected layout')
++        return np.frombuffer(m.data,np.uint8).reshape(H,W,3).copy()
++    finally:b.unmap(m)
++def test():
++    a=np.zeros((H,W,3),np.uint8);b=a.copy();b[:H//4,:W//4,0]=255
++    z=describe(a,None);v=describe(b,a)
++    assert len(z)==len(v)==64 and z[48:]==[None]*16
++    assert v[:3]==[1.,0.,0.] and all(q==0 for q in v[3:48])
++    assert abs(v[48]-1/3)<1e-6 and all(q==0 for q in v[49:])
++    p=pipeline_for('videotestsrc is-live=true pattern=ball')
++    try:
++        assert p.set_state(Gst.State.PLAYING)!=Gst.StateChangeReturn.FAILURE
++        sink=p.get_by_name('retina');first=sink.emit('try-pull-sample',2*Gst.SECOND)
++        assert first is not None
++        aa=pixels_of(first);bb=pixels_of(sink.emit('try-pull-sample',2*Gst.SECOND))
++        assert len(describe(bb,aa))==64
++    finally:p.set_state(Gst.State.NULL)
++    print('PASS synthetic localized changes and actual bounded video pipeline; no host captured')
++def main():
++    bus=session=fd=p=None;running=True
++    def stop(*_):
++        nonlocal running
++        running=False
++    signal.signal(signal.SIGTERM,stop);signal.signal(signal.SIGINT,stop)
++    OUT.unlink(missing_ok=True)
++    status('starting')
++    try:
++        bus,session,fd,node,geometry=setup_portal()
++        if not running:return
++        p=pipeline_for(f'pipewiresrc fd={fd} path={node} do-timestamp=true')
++        sink=p.get_by_name('retina')
++        if p.set_state(Gst.State.PLAYING)==Gst.StateChangeReturn.FAILURE:raise RuntimeError('video pipeline unavailable')
++        previous=None;prev_values=None;seq=0;last_status=0;last_frame=0;changed=0;stale=False
++        context=GLib.MainContext.default()
++        while running:
++            while context.pending():context.iteration(False)
++            sample=sink.emit('try-pull-sample',250*Gst.MSECOND)
++            if sample:
++                a=pixels_of(sample);vals=describe(a,previous);previous=a
++                is_change=prev_values is not None and vals!=prev_values
++                prev_values=vals;seq+=1;changed+=int(is_change)
++                now=time.time_ns();last_frame=now;stale=False
++                atomic(OUT,dict(v=1,at_ns=now,seq=seq,values=vals,changed=is_change))
++                if now-last_status>1_000_000_000:
++                    status('live',frames=seq,changed=changed,channels=64,geometry=geometry)
++                    last_status=now
++            msg=p.get_bus().pop_filtered(Gst.MessageType.ERROR|Gst.MessageType.EOS)
++            if msg:raise RuntimeError('screen stream closed')
++            if last_frame and time.time_ns()-last_frame>3_000_000_000 and not stale:
++                stale=True;OUT.unlink(missing_ok=True)
++                status('waiting_for_fresh_frame',frames=seq,changed=changed,channels=64,geometry=geometry)
++    except BaseException as e:
++        status('closed',reason=type(e).__name__+': '+str(e)[:160])
++    finally:
++        OUT.unlink(missing_ok=True)
++        if p:p.set_state(Gst.State.NULL)
++        if bus and session:close_portal(bus,session)
++        if fd is not None:
++            try:os.close(fd)
++            except OSError:pass
++        if not running:status('stopped')
++if __name__=='__main__':
++    if '--test' in sys.argv:test()
++    else:main()
+--- /dev/null
++++ b/vertsyn/host_eye.initial.py
+@@ -0,0 +1,152 @@
++#!/usr/bin/python3
++"""Read-only, user-consented KDE/Wayland screen sense. No keys, OCR, images on disk or network."""
++import os,sys,time,json,signal,secrets
++from pathlib import Path
++import numpy as np
++import gi
++gi.require_version('Gst','1.0')
++from gi.repository import Gio,GLib,Gst
++Gst.init(None)
++DIR=Path(os.environ.get('XDG_RUNTIME_DIR',f'/run/user/{os.getuid()}'))/'greg-visual'
++OUT=DIR/'vertsyn.json'; STATUS=DIR/'vertsyn-status.json'
++W,H=320,180
++BUS='org.freedesktop.portal.Desktop'; OBJ='/org/freedesktop/portal/desktop'
++IF='org.freedesktop.portal.ScreenCast'
++V=GLib.Variant
++def atomic(path,obj):
++    path.parent.mkdir(mode=0o700,parents=True,exist_ok=True)
++    tmp=path.with_name(path.name+'.next')
++    with os.fdopen(os.open(tmp,os.O_WRONLY|os.O_CREAT|os.O_TRUNC|os.O_NOFOLLOW,0o600),'w') as f:
++        json.dump(obj,f,separators=(',',':'),allow_nan=False)
++    os.replace(tmp,path)
++def status(state,**kw):
++    atomic(STATUS,dict(state=state,at_ns=time.time_ns(),**kw))
++def describe(pixels,previous):
++    """Local light/color and difference over 4x4 regions; never identifies app/person/text."""
++    if pixels.shape!=(H,W,3) or pixels.dtype!=np.uint8:raise ValueError('invalid retina')
++    a=pixels.astype(np.float32)/255
++    tiles=a.reshape(4,H//4,4,W//4,3)
++    colors=tiles.mean(axis=(1,3)).reshape(-1)
++    if previous is None:motion=[None]*16
++    else:
++        diff=np.abs(a-previous.astype(np.float32)/255)
++        motion=diff.reshape(4,H//4,4,W//4,3).mean(axis=(1,3,4)).reshape(-1).tolist()
++    return [*colors.tolist(),*motion]
++def portal_request(bus,method,parameters,handle):
++    # Subscribe before calling: portal may signal its response immediately.
++    sender=bus.get_unique_name()[1:].replace('.','_')
++    expected=f'/org/freedesktop/portal/desktop/request/{sender}/{handle}'
++    loop=GLib.MainLoop();result=[];expired=[]
++    def got(conn,sender,path,iface,sig,args):
++        result.append(args.unpack());loop.quit()
++    sub=bus.signal_subscribe(BUS,'org.freedesktop.portal.Request','Response',expected,None,Gio.DBusSignalFlags.NONE,got)
++    def timeout():
++        expired.append(True);loop.quit();return False
++    tid=GLib.timeout_add_seconds(180,timeout)
++    returned=None
++    try:
++        returned=bus.call_sync(BUS,OBJ,IF,method,parameters,GLib.VariantType.new('(o)'),Gio.DBusCallFlags.NONE,10000,None).unpack()[0]
++        if returned!=expected:raise RuntimeError('unexpected portal request path')
++        loop.run()
++        if not result or result[0][0]!=0:raise RuntimeError('screen sharing not accepted')
++        return result[0][1]
++    finally:
++        bus.signal_unsubscribe(sub)
++        if not expired:GLib.source_remove(tid)
++        if not result:
++            try:bus.call_sync(BUS,returned or expected,'org.freedesktop.portal.Request','Close',None,None,Gio.DBusCallFlags.NONE,1000,None)
++            except GLib.Error:pass
++def setup_portal():
++    bus=Gio.bus_get_sync(Gio.BusType.SESSION,None)
++    def token():return 'greg'+secrets.token_hex(12)
++    h,s=token(),token()
++    session=portal_request(bus,'CreateSession',V('(a{sv})',({'handle_token':V('s',h),'session_handle_token':V('s',s)},)),h)['session_handle']
++    try:
++        h=token()
++        portal_request(bus,'SelectSources',V('(oa{sv})',(session,{'handle_token':V('s',h),'types':V('u',1),'multiple':V('b',False),'cursor_mode':V('u',2),'persist_mode':V('u',0)})),h)
++        status('awaiting_screen_permission')
++        h=token()
++        d=portal_request(bus,'Start',V('(osa{sv})',(session,'',{'handle_token':V('s',h)})),h)
++        streams=d.get('streams',[])
++        if len(streams)!=1:raise RuntimeError('select exactly one monitor')
++        node=int(streams[0][0])
++        ans,fds=bus.call_with_unix_fd_list_sync(BUS,OBJ,IF,'OpenPipeWireRemote',V('(oa{sv})',(session,{})),GLib.VariantType.new('(h)'),Gio.DBusCallFlags.NONE,10000,None,None)
++        fd=fds.get(ans.unpack()[0])
++        return bus,session,fd,node
++    except BaseException:
++        close_portal(bus,session);raise
++def close_portal(bus,session):
++    try:bus.call_sync(BUS,session,'org.freedesktop.portal.Session','Close',None,None,Gio.DBusCallFlags.NONE,1000,None)
++    except GLib.Error:pass
++def pipeline_for(source):
++    # Bound traffic at capture; no learned timing or action clock.
++    return Gst.parse_launch(source+' ! queue max-size-buffers=1 max-size-bytes=0 max-size-time=0 leaky=downstream ! videoconvert ! videoscale ! videorate drop-only=true ! video/x-raw,format=RGB,width=320,height=180,framerate=5/1 ! appsink name=retina max-buffers=1 drop=true sync=false')
++def pixels_of(sample):
++    b=sample.get_buffer();ok,m=b.map(Gst.MapFlags.READ)
++    if not ok:raise ValueError('buffer map')
++    try:
++        # Width 320, RGB stride 960, 4-byte aligned.
++        if len(m.data)!=W*H*3:raise ValueError('unexpected layout')
++        return np.frombuffer(m.data,np.uint8).reshape(H,W,3).copy()
++    finally:b.unmap(m)
++def test():
++    a=np.zeros((H,W,3),np.uint8);b=a.copy();b[:H//4,:W//4,0]=255
++    z=describe(a,None);v=describe(b,a)
++    assert len(z)==len(v)==64 and z[48:]==[None]*16
++    assert v[:3]==[1.,0.,0.] and all(q==0 for q in v[3:48])
++    assert abs(v[48]-1/3)<1e-6 and all(q==0 for q in v[49:])
++    p=pipeline_for('videotestsrc is-live=true pattern=ball')
++    try:
++        assert p.set_state(Gst.State.PLAYING)!=Gst.StateChangeReturn.FAILURE
++        sink=p.get_by_name('retina');first=sink.emit('try-pull-sample',2*Gst.SECOND)
++        assert first is not None
++        aa=pixels_of(first);bb=pixels_of(sink.emit('try-pull-sample',2*Gst.SECOND))
++        assert len(describe(bb,aa))==64
++    finally:p.set_state(Gst.State.NULL)
++    print('PASS synthetic localized changes and actual bounded video pipeline; no host captured')
++def main():
++    bus=session=fd=p=None;running=True
++    def stop(*_):
++        nonlocal running
++        running=False
++    signal.signal(signal.SIGTERM,stop);signal.signal(signal.SIGINT,stop)
++    OUT.unlink(missing_ok=True)
++    status('starting')
++    try:
++        bus,session,fd,node=setup_portal()
++        if not running:return
++        p=pipeline_for(f'pipewiresrc fd={fd} path={node} do-timestamp=true')
++        sink=p.get_by_name('retina')
++        if p.set_state(Gst.State.PLAYING)==Gst.StateChangeReturn.FAILURE:raise RuntimeError('video pipeline unavailable')
++        previous=None;prev_values=None;seq=0;last_status=0;last_frame=0;changed=0
++        context=GLib.MainContext.default()
++        while running:
++            while context.pending():context.iteration(False)
++            sample=sink.emit('try-pull-sample',250*Gst.MSECOND)
++            if sample:
++                a=pixels_of(sample);vals=describe(a,previous);previous=a
++                is_change=prev_values is not None and vals!=prev_values
++                prev_values=vals;seq+=1;changed+=int(is_change)
++                now=time.time_ns();last_frame=now
++                atomic(OUT,dict(v=1,at_ns=now,seq=seq,values=vals,changed=is_change))
++                if now-last_status>1_000_000_000:
++                    status('live',frames=seq,changed=changed,channels=64)
++                    last_status=now
++            msg=p.get_bus().pop_filtered(Gst.MessageType.ERROR|Gst.MessageType.EOS)
++            if msg:raise RuntimeError('screen stream closed')
++            if last_frame and time.time_ns()-last_frame>3_000_000_000:
++                previous=None;prev_values=None;OUT.unlink(missing_ok=True)
++                status('waiting_for_fresh_frame',frames=seq,changed=changed,channels=64)
++    except BaseException as e:
++        status('closed',reason=type(e).__name__+': '+str(e)[:160])
++    finally:
++        OUT.unlink(missing_ok=True)
++        if p:p.set_state(Gst.State.NULL)
++        if bus and session:close_portal(bus,session)
++        if fd is not None:
++            try:os.close(fd)
++            except OSError:pass
++        if not running:status('stopped')
++if __name__=='__main__':
++    if '--test' in sys.argv:test()
++    else:main()
+--- /dev/null
++++ b/vertsyn/start.sh
+@@ -0,0 +1,7 @@
++#!/bin/sh
++set -eu
++if systemctl --user is-active --quiet greg-vertsyn-2.service; then
++ notify-send -a 'Greg' 'Greg – syn' 'Skjermdelingen er allerede aktiv eller venter på tillatelse.'
++ exit 0
++fi
++exec systemd-run --user --unit=greg-vertsyn-2 --collect --description='Greg – syn på Omen (velg hele skrivebordet)' --property=MemoryMax=256M --property=MemorySwapMax=0 --property=CPUQuota=40% --property=TasksMax=32 --property=NoNewPrivileges=yes --property=TimeoutStopSec=5s --setenv=OPENBLAS_NUM_THREADS=1 --setenv=DISPLAY="${DISPLAY:-:0}" --setenv=WAYLAND_DISPLAY="${WAYLAND_DISPLAY:-wayland-0}" --setenv=XDG_RUNTIME_DIR="$XDG_RUNTIME_DIR" --setenv=DBUS_SESSION_BUS_ADDRESS="${DBUS_SESSION_BUS_ADDRESS:-unix:path=$XDG_RUNTIME_DIR/bus}" /usr/bin/python3 -B "$HOME/claude/hel-greg/ytre/vertsyn/host_eye.py" --second
+--- /dev/null
++++ b/vertsyn/stop.sh
+@@ -0,0 +1,3 @@
++#!/bin/sh
++systemctl --user stop greg-vertsyn.service greg-vertsyn-2.service 2>/dev/null || true
++notify-send -a 'Greg' 'Greg – syn' 'Delingen av Omen-skrivebordet er stoppet.'
+--- /dev/null
++++ b/vertsyn/test_two_field.py
+@@ -0,0 +1,34 @@
++import importlib.util,sys,json,tempfile,hashlib,time
++from pathlib import Path
++import numpy as np
++p=Path.home()/'claude/hel-greg/ytre/oeyeblikk';sys.path.insert(0,str(p))
++def load(path,name):
++ sp=importlib.util.spec_from_file_location(name,path);m=importlib.util.module_from_spec(sp);sp.loader.exec_module(m);return m
++a=load(p/'g95_organ.py','current');b=load(p/'g95_organ.host_visual_two_candidate.py','candidate')
++g=Path.home()/'Dokumenter/rustworld-grunn-2026-12-03/evidence/attention-continuity-20261205/state/greg-felt-v1/g89-generations'
++e=json.loads((g/'CURRENT.json').read_text())['history'][0];mf=g/e['id']/'manifest.json'
++assert hashlib.sha256(mf.read_bytes()).hexdigest()==e['manifest_sha'];f=mf.parent/'runtime.json'
++assert hashlib.sha256(f.read_bytes()).hexdigest()==json.loads(mf.read_text())['files']['runtime.json']['sha256'];s=json.loads(f.read_text())['g94']
++with tempfile.TemporaryDirectory() as td:
++ root=Path(td);arm=root/'absent'
++ aa=a.Joint(root,arm,state=s);asix=aa.state()
++ j=b.Joint(root,arm,state=asix);n=a.D;d=b.D
++ assert n==383 and d==447
++ assert np.array_equal(j.W[:n,0],aa.W[:,0])
++ for i in range(3):
++  assert np.array_equal(j.W[:n,1+i*d:1+i*d+n],aa.W[:,1+i*n:1+(i+1)*n])
++  assert not j.W[:n,1+i*d+n:1+(i+1)*d].any()
++ assert not j.W[n:,:].any() and np.array_equal(j.C,aa.C)
++ assert j.influence.state()==aa.influence.state() and j.voice_authority.state()==aa.voice_authority.state()
++ assert j.state()['layout'][:-1]==asix['layout'] and j.state()['schema']==7
++ jj=b.Joint(root,arm,state=j.state());assert np.array_equal(jj.W,j.W)
++ now=time.time_ns();t=(now//b.DT+1)*b.DT
++ j.hub.put('host_visual',now,[.1]*64,now,learn=False)
++ j.hub.put('host_visual_2',now,[.2]*64,now,learn=False)
++ j.observe(t,np.zeros(9),np.zeros(9),False,np.zeros(11),np.zeros(11,bool))
++ j.hub.put('host_visual_2',t+1,[.5]*64,t+1,learn=True)
++ j.observe(t+b.DT,np.zeros(9),np.zeros(9),False,np.zeros(11),np.zeros(11,bool))
++ assert j.count['host_visual_2_trained_targets']==64 and j.count['host_visual_2_context_frames']==1
++ assert j.W[b.SL['host_visual_2']].any()
++ assert j.count['host_visual_trained_targets']==asix['count'].get('host_visual_trained_targets',0)
++print('PASS exact 383->447 embedding; both inputs independent, second receipt changes second field; no live writes')
