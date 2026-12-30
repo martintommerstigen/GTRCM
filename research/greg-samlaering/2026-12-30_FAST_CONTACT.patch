@@ -1,0 +1,223 @@
+--- a/contact.py
++++ b/contact.py
+@@ -13,7 +13,7 @@
+ from greg_whole import Whole, read_worker, ROOT, absorb, finish, BODY, SEEN
+ from greg_revisable_attention import witness_review
+ D=Path.home()/'.local/share/greg-programrom'
+-SOCK=D/'bridge/contact.sock'
++SOCK=D/'bridge/contact-fast.sock' if (D/'bridge/contact-fast.sock').exists() else D/'bridge/contact.sock'
+ STATUS=D/'contact-status.json'
+ FIELD=D/'operative-desktop.json'
+ STEPS=(12,48,132)
+@@ -223,7 +223,7 @@
+     whole.meta=Field()
+     restore_local(whole,cell)
+     counters=collections.Counter();running=True;portion=0
+-    human=HumanContact(D/'human-contact.sock',req,frame,lambda a,b,c:human_return(cell,whole,counters,a,b,c))
++    human=HumanContact(D/'human-contact.sock',req,frame,lambda a,b,c:human_return(cell,whole,counters,a,b,c),fast=(SOCK.name=='contact-fast.sock'))
+     def stop(*_):
+         nonlocal running
+         running=False
+--- a/shared_contact.py
++++ b/shared_contact.py
+@@ -16,8 +16,8 @@
+     return a==['release']
+ 
+ class HumanContact:
+-    def __init__(self,path,req,frame,record):
+-        self.path=Path(path); self.req=req;self.frame=frame;self.record=record
++    def __init__(self,path,req,frame,record,fast=False):
++        self.path=Path(path); self.req=req;self.frame=frame;self.record=record;self.fast=fast
+         self.peer=None;self.buffer=b''
+         if self.path.exists():
+             if not stat.S_ISSOCK(self.path.lstat().st_mode):raise RuntimeError('not a socket')
+@@ -34,6 +34,18 @@
+         self.drop();self.server.close();self.path.unlink(missing_ok=True)
+     def perform(self,a):
+         if not validate(a):raise ValueError('bad primitive')
++        if not self.fast:return self.legacy(a)
++        # One physical movement, rather than six separately delayed chunks.
++        # Control packets are not learned as Greg's own motor actions.
++        r=self.req({'op':'human','action':a})
++        if a==['release']:return
++        before=self.frame(r['before']);after=self.frame(r['after'])
++        if a[0]=='goto':
++            dx=after[1][0]-before[1][0];dy=after[1][1]-before[1][1]
++            if not (dx or dy):return
++            a=['move',dx,dy]
++        self.record(tuple(a),before,after)
++    def legacy(self,a):
+         if a[0]=='goto':
+             x,y=a[1:];f=self.frame(self.req({'op':'observe'}))
+             for _ in range(8):
+--- a/viewer.py
++++ b/viewer.py
+@@ -1,10 +1,11 @@
+ """Shared program room: one isolated X desktop, two alternating participants."""
+ import base64,sys,os,json,socket,queue,threading,time
++from concurrent.futures import ThreadPoolExecutor
+ from pathlib import Path
+ from PyQt6.QtWidgets import QApplication,QWidget,QVBoxLayout,QLabel,QPushButton,QHBoxLayout,QComboBox
+ from PyQt6.QtGui import QImage,QPixmap,QPainter,QPen,QColor
+ from PyQt6.QtCore import QTimer,Qt,QRectF,pyqtSignal
+-from contact import req,D
++from contact import req,D,SOCK
+ RADIO=Path(os.environ.get('XDG_RUNTIME_DIR',f'/run/user/{os.getuid()}'))/'greg-nrk-radio'
+ CHANNELS={'p1':'NRK P1','p2':'NRK P2','p3':'NRK P3','jazz':'NRK Jazz','klassisk':'NRK Klassisk','alltid_nyheter':'NRK Nyheter'}
+ KEY=Qt.Key
+@@ -160,13 +161,32 @@
+         learning.setText(f"Greg: {c.get('observed',0):,} egne kontakter · Dine: {c.get('human_witness',0):,} observerte, {c.get('human_learned_contact',0):,} inn i lokalt felt · Visuelle endringer: {c.get('human_visual_difference',0):,}")
+     except Exception:learning.setText('Kontaktmåling utilgjengelig')
+     try:
+-        v=req({'op':'view'});raw=base64.b64decode(v['rgb'],validate=True);a,b=v['size']
+-        if (a,b)!=(960,600) or len(raw)!=a*b*3:raise ValueError('frame')
+-        canvas.image=QImage(raw,a,b,a*3,QImage.Format.Format_RGB888).copy();canvas.pointer=v['pointer'];canvas.update()
+-    except Exception:label.setText('Programrommet er utilgjengelig')
+-    try:
+         s=json.loads((RADIO/'status.json').read_text());radio_state.setText(f"{CHANNELS.get(s['channel'],'Av')} · {'Greg kan betjene' if s['auto'] else 'Gregs adgang av'} · {'høyttaler på' if s['shared'] else 'høyttaler av'}")
+     except Exception:radio_state.setText('Radio utilgjengelig')
+-timer=QTimer();timer.timeout.connect(update);timer.start(550)
++pool=ThreadPoolExecutor(max_workers=1)
++pending=None
++def capture():
++    v=req({'op':'view_png' if SOCK.name=='contact-fast.sock' else 'view'})
++    raw=base64.b64decode(v.get('png',v.get('rgb','')),validate=True)
++    if v['size']!=[960,600]:raise ValueError('frame size')
++    return 'png' in v,raw,v['pointer']
++def pump():
++    global pending
++    if pending is not None and pending.done():
++        try:
++            compressed,raw,pointer=pending.result()
++            if compressed:
++                image=QImage.fromData(raw,'PNG')
++            else:
++                if len(raw)!=960*600*3:raise ValueError('frame bytes')
++                image=QImage(raw,960,600,960*3,QImage.Format.Format_RGB888).copy()
++            if image.isNull():raise ValueError('frame decode')
++            canvas.image=image;canvas.pointer=pointer;canvas.update()
++        except Exception:label.setText('Programrommet er utilgjengelig')
++        pending=None
++    if pending is None:pending=pool.submit(capture)
++timer=QTimer();timer.timeout.connect(update);timer.start(500)
++visual=QTimer();visual.timeout.connect(pump);visual.start(65)
++app.aboutToQuit.connect(lambda:pool.shutdown(wait=False,cancel_futures=True))
+ app.aboutToQuit.connect(canvas.end)
+-w.resize(1080,760);w.show();update();app.exec()
++w.resize(1080,760);w.show();update();pump();app.exec()
+--- a/bridge.py
++++ b/bridge.py
+@@ -59,6 +59,7 @@
+ except FileNotFoundError:pass
+ s=socket.socket(socket.AF_UNIX,socket.SOCK_STREAM)
+ s.bind(sockname);os.chmod(sockname,0o600);s.listen(4)
++subprocess.Popen(['/usr/bin/python3','/code/bridge-fast.py'])
+ subprocess.Popen(['/usr/bin/python3','/code/launcher.py'])
+ print('READY',json.dumps(proof),flush=True)
+ while True:
+--- /dev/null
++++ b/bridge-fast.py
+@@ -0,0 +1,103 @@
++"""Private X server: one primitive input per request, raw present pixels; no shell/API actions."""
++import ctypes as C, os, socket, json, base64, time, subprocess, pathlib, io
++from PIL import ImageGrab
++os.environ['DISPLAY']=':77'
++L=C.CDLL('libX11.so.6'); T=C.CDLL('libXtst.so.6')
++def setup(lib,name,args,ret):
++    f=getattr(lib,name);f.argtypes=args;f.restype=ret;return f
++P=C.c_void_p; I=C.c_int; U=C.c_uint; UL=C.c_ulong
++open_display=setup(L,'XOpenDisplay',[C.c_char_p],P)
++d=open_display(b':77')
++if not d:raise RuntimeError('private display unavailable')
++root=setup(L,'XDefaultRootWindow',[P],UL)(d)
++query=setup(L,'XQueryPointer',[P,UL,C.POINTER(UL),C.POINTER(UL),C.POINTER(I),C.POINTER(I),C.POINTER(I),C.POINTER(I),C.POINTER(U)],I)
++sync=setup(L,'XSync',[P,I],I)
++motion=setup(T,'XTestFakeMotionEvent',[P,I,I,I,UL],I)
++button=setup(T,'XTestFakeButtonEvent',[P,U,I,UL],I)
++key=setup(T,'XTestFakeKeyEvent',[P,U,I,UL],I)
++def pose():
++    r,c=UL(),UL();x,y,wx,wy=I(),I(),I(),I();mask=U()
++    if not query(d,root,C.byref(r),C.byref(c),C.byref(x),C.byref(y),C.byref(wx),C.byref(wy),C.byref(mask)):raise RuntimeError('pointer unavailable')
++    return [x.value,y.value,mask.value]
++def frame(full=False):
++    image=ImageGrab.grab(xdisplay=':77').convert('RGB')
++    if not full:image=image.resize((64,40))
++    return {'size':list(image.size),'rgb':base64.b64encode(image.tobytes()).decode(),'pointer':pose()}
++held=set()
++def act(a):
++    if not isinstance(a,list) or not a:raise ValueError('invalid primitive')
++    k=a[0];x,y,mask=pose()
++    if k=='move' and len(a)==3 and all(type(v)is int and -160<=v<=160 for v in a[1:]):
++        motion(d,0,max(0,min(959,x+a[1])),max(0,min(599,y+a[2])),0)
++    elif k=='button' and len(a)==3 and type(a[1])is int and a[1] in (1,2,3) and type(a[2])is bool:
++        button(d,a[1],int(a[2]),0)
++    elif k=='wheel' and len(a)==2 and type(a[1])is int and a[1] in (-1,1):
++        b=4 if a[1]<0 else 5;button(d,b,1,0);button(d,b,0,0)
++    elif k=='key' and len(a)==2 and type(a[1])is int and 9<=a[1]<=135:
++        key(d,a[1],1,0);key(d,a[1],0,0)
++    elif k=='key_hold' and len(a)==3 and type(a[1])is int and a[1] in (37,50,64) and type(a[2])is bool:
++        key(d,a[1],int(a[2]),0)
++        if a[2]:held.add(a[1])
++        else:held.discard(a[1])
++    elif a==['release']:
++        for k in tuple(held):key(d,k,0,0)
++        held.clear()
++        for b in (1,2,3):button(d,b,0,0)
++    else:raise ValueError('invalid primitive')
++    sync(d,0)
++def picture():
++    im=ImageGrab.grab(xdisplay=':77').convert('RGB')
++    out=io.BytesIO();im.save(out,format='PNG',compress_level=1)
++    return {'size':list(im.size),'png':base64.b64encode(out.getvalue()).decode(),'pointer':pose()}
++def human(a):
++    before=frame()
++    if (isinstance(a,list) and len(a)==3 and a[0]=='goto'
++            and type(a[1]) is int and type(a[2]) is int and 0<=a[1]<960 and 0<=a[2]<600):
++        motion(d,0,a[1],a[2],0);sync(d,0)
++    else:
++        act(a)
++        # Let actual UI changes become visible. This is display transport,
++        # not an age, experience, recognition or learning threshold.
++        if a[0] not in ('move','release'):time.sleep(.018)
++    return {'before':before,'after':frame()}
++
++def isolated():
++    status=pathlib.Path('/proc/self/status').read_text()
++    return {'uid':os.getuid(),'home':str(pathlib.Path.home()),'host_home_absent':not pathlib.Path('/home/olliver').exists(),
++            'host_runtime_absent':not pathlib.Path('/run/user/1000').exists(),
++            'sudo_blocked':not os.path.exists('/usr/bin/sudo') or 'NoNewPrivs:	1' in status,
++            'no_caps':all(line.split()[-1]=='0000000000000000' for line in status.splitlines() if line.startswith(('CapEff:','CapPrm:','CapBnd:'))),
++            'interfaces':pathlib.Path('/proc/net/dev').read_text().splitlines()[2:]}
++proof=isolated()
++if not all(proof[x] for x in ('host_home_absent','host_runtime_absent','sudo_blocked','no_caps')):raise RuntimeError(proof)
++import fcntl
++lock=open('/run/greg/bridge-fast.lock','a')
++try:fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
++except BlockingIOError:raise SystemExit(0)
++sockname='/exchange/contact-fast.sock'
++try:os.unlink(sockname)
++except FileNotFoundError:pass
++s=socket.socket(socket.AF_UNIX,socket.SOCK_STREAM)
++s.bind(sockname);os.chmod(sockname,0o600);s.listen(4)
++
++print('FAST READY',json.dumps(proof),flush=True)
++while True:
++    c,_=s.accept()
++    with c:
++        c.settimeout(2)
++        try:
++            with c.makefile('rb') as f:raw=f.readline(2048)
++            if len(raw)>=2048:raise ValueError('message too long')
++            msg=json.loads(raw)
++            if msg=={'op':'proof'}:out=proof
++            elif msg=={'op':'observe'}:out=frame()
++            elif msg=={'op':'view'}:out=frame(True)
++            elif msg=={'op':'view_png'}:out=picture()
++            elif isinstance(msg,dict) and set(msg)=={'op','action'} and msg['op']=='human':out=human(msg['action'])
++            elif isinstance(msg,dict) and set(msg)=={'op','action'} and msg['op']=='act':
++                before=frame();act(msg['action']);time.sleep(.15);out={'before':before,'after':frame()}
++            else:raise ValueError('invalid request')
++            c.sendall((json.dumps({'ok':True,'data':out},separators=(',',':'))+'\n').encode())
++        except Exception as e:
++            try:c.sendall((json.dumps({'ok':False,'error':str(e)[:180]})+'\n').encode())
++            except OSError:pass
