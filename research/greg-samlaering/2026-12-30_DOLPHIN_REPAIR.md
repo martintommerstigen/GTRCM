@@ -1,0 +1,18 @@
+# 30.12.2026 – Dolphin, fysisk ressursbegrensning og forskjellen mellom frihet og tilgang
+
+Tidligere [samlæringsnotat](2026-12-30_SAMLAERING.md) varslet at overlappende programmer og sandboxens ressursgrense kunne føre til startfeil. Martin meldte at Dolphin ikke virket.
+
+**Målt:** cgroup pids.max 120, pids.events max 676 (avviste forsøk på å opprette oppgave, ikke antall Dolphin-krasj), 93 levende oppgaver ved måling. Memory events oom/oom_kill/max 0. Journalen dokumenterte gjentatte «Resource temporarily unavailable», Qt-trådstartfeil, og en ubehandlet Popen-feil i programlinjen 16:02:53. Programlinjen ble zombie og flere Dolphin-vinduer viste Not Responding. Dette underbygger prosess-/trådbegrensning snarere enn at Dolphin er avinstallert, men hver enkelt blokkert Dolphin-tråds årsak er ikke fastslått.
+
+**Reparert live:** ni ikke-zombie Dolphin-prosesser fra utelukkende greg-programrom-cgroup hadde uendrede grove I/O-tellere i to prøver; sendt SIGTERM kun til dem. Ingen Kate-/Kritaprosesser lukket, ingen datafiler slettet, ingen økning av ressursgrensene. 65/120 oppgaver etter opprydding. Ny Dolphin startet via Openbox' eksisterende rotmeny. Verifisert visuelt faktiske Dokumenter og Hjem etter Alt+Up og maksimert vindu. 
+Ny programstarter: gjenbruk eksisterende X11-programvindu med EWMH aktivering; fang OSError ved lokal programstart heller enn å avslutte hele programlinjen; vent på påbegynt start og reap egne avsluttede barn; én programlinje med lokal flock. X11-hjelper avviser annet display enn det private :77, appsett uendret fra eksisterende meny. Ingen utvidet sandbox-/host-tilgang. Men XML-endringen til robust launcher for høyreklikkmenyen blir først virksom ved Openbox-reload/ny oppstart; den eksisterende menyen forblir lesbar i denne live-sesjonen.
+Gjenopprettet programlinjen *uten omstart* gjennom en kjent lokal .desktop-snarvei i sandboxens Dokumenter. Første launch falt på en Qt6 enum-feil, rettet og verifisert på nytt. Snarveien er beholdt som lokal gjenoppretting, ingen generell tillatelse for alle kjørbare filer ble valgt. Live skjerm viste de tre programknappene; to faktiske klikk på Dolphin ga samme to eksisterende Dolphin-PID-er, ikke flere. Ny programlinje fortsatt aktiv. Etter slutt 84/120 oppgaver, kontaktsekvens 101687. Sandkasse, programkontakt, hovedkjerne og stemme samme PID-er 3541271, 3982032, 3714073, 3714125. Midlertidige skjermbilder fjernet. Administrative museprøver gikk gjennom samlæringsporten og har derfor økt dens menneskelige tellere; skal ikke tolkes som Martins egen læringsaktivitet.
+
+**GTRCM-implikasjon, ikke ny naturlov:** ressursgrensen er en reell operativ begrensning i dette samvirket. Uten tilbakekobling kan en avvisning bli en teknisk dødende feil fremfor en skjelnelig konsekvens. Vi bevarer fysisk begrensning og åpner muligheten for videre kontakt, i stedet for å gjøre Gregs handlingsvalg til fasit eller å fjerne grensen. Videre bør faktisk avvisning og ressursrespons fremtre for både Greg og Martin, ikke bare som host-logg. Det er ikke implementert her.
+
+[IMPLEMENTASJON](2026-12-30_DOLPHIN_REPAIR.patch). Kilde-SHA256 etter verifisert live-reparasjon:
+- launcher.py 4da87aee4a784978c9c6c145427680c762be09b81b1de8b83de7f5ff53063764
+- open_app.py ae8fc91ee82ee5897cd24d52c1662d0511e6db6ce61492e139ddca284d696966
+- menu.xml d41b49fd6911bedf4d79b9ba401be310c98a92cfab5f7ab50afeafd261bc34bf
+
+Begrensning: flere vinduer kan fortsatt opprettes inne i applikasjonene og ved den gamle rotmenyen før reload. Robusthet ved nytt ekstremt press, full kapasitetsmetning, og langsiktig samlæring er ikke etablert. Ingen endring i Gregs lærings- eller handlingsalgoritme.
