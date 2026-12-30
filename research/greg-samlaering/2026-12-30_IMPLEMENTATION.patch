@@ -1,0 +1,406 @@
+--- a/programrom/contact.py
++++ b/programrom/contact.py
+@@ -9,6 +9,7 @@
+ import cell_inquiry as inquiry
+ import greg_spor as SP
+ from operative_plasticity import Field, mixing
++from shared_contact import HumanContact
+ from greg_whole import Whole, read_worker, ROOT, absorb, finish, BODY, SEEN
+ from greg_revisable_attention import witness_review
+ D=Path.home()/'.local/share/greg-programrom'
+@@ -74,7 +75,7 @@
+     if not n:return 0
+     return min(8,1+int(math.log2(n)))
+ def save_status(counts,whole,cell):
+-    val={'source':'worker 709 via existing Cell/Whole','session':whole.session,'seq':cell.seq,'counts':dict(counts),'active':True,'mode':'local metaplastic connection field; legacy matrix retained read-only; shared publication held','meta_rows':len(whole.meta.rows) if hasattr(whole,'meta') else 0,'meta_replaced':whole.meta.replaced if hasattr(whole,'meta') else 0}
++    val={'source':'worker 709 via existing Cell/Whole','session':whole.session,'seq':cell.seq,'counts':dict(counts),'active':True,'mode':'shared desktop, separately witnessed human/own returns; local metaplastic field; legacy matrix read-only','meta_rows':len(whole.meta.rows) if hasattr(whole,'meta') else 0,'meta_replaced':whole.meta.replaced if hasattr(whole,'meta') else 0}
+     t=STATUS.with_suffix('.next');t.write_text(json.dumps(val));os.replace(t,STATUS)
+ def choose(cell,whole,f):
+     offered={key_for(f,a):a for a in actions(f)}
+@@ -136,6 +137,25 @@
+         for k in list(cell.trace)[:512]:
+             if k not in cell.open:cell.trace.pop(k,None)
+     if len(cell.journal)>512:del cell.journal[:-128]
++def human_return(cell,whole,counts,a,before,after):
++    # The same actual affordance is seen from another participant. The
++    # evidence is not a Trial and does not enter the own motor journal.
++    counts['human_witness']+=1
++    y=result(before,after)
++    counts['human_visual_difference']+=int(y!=0)
++    counts['human_proprioceptive_difference']+=int(before[1]!=after[1])
++    if a not in actions(before):
++        counts['human_other_motion']+=1
++        return
++    k=key_for(before,a)
++    prior=SP.forventning(k,whole.spor_rask,whole.spor_under)
++    previous=whole.meta.read(k,prior)
++    if not whole.meta.contact(k,y,prior):raise RuntimeError('human return rejected')
++    counts['human_learned_contact']+=1
++    if SP.motsier(previous,y):
++        cell.open[k]=cell.seq
++        counts['human_contradiction']+=1
++
+ def selftest():
+     # no live state writes or real inputs
+     with tempfile.TemporaryDirectory() as tmp:
+@@ -203,6 +223,7 @@
+     whole.meta=Field()
+     restore_local(whole,cell)
+     counters=collections.Counter();running=True;portion=0
++    human=HumanContact(D/'human-contact.sock',req,frame,lambda a,b,c:human_return(cell,whole,counters,a,b,c))
+     def stop(*_):
+         nonlocal running
+         running=False
+@@ -211,14 +232,22 @@
+     try:
+         while running:
+             if (D/'pause').exists():
++                human.drop()
+                 try:req({'op':'act','action':['release']})
+                 except Offline:pass
+                 time.sleep(.8);continue
+-            before=counters['observed']
+-            try:once(cell,whole,counters)
+-            except Offline:
+-                counters['unavailable']+=1;time.sleep(.6);continue
+-            portion+=counters['observed']-before
++            before=counters['observed']+counters['human_learned_contact']
++            was_human=human.peer is not None
++            in_human=human.poll()
++            if not in_human:
++                if was_human:
++                    # The just-changed organization, not a history of input,
++                    # persists before autonomous contacts continue.
++                    save_local(whole,cell);save_status(counters,whole,cell)
++                try:once(cell,whole,counters)
++                except Offline:
++                    counters['unavailable']+=1;time.sleep(.6);continue
++            portion+=counters['observed']+counters['human_learned_contact']-before
+             if portion>=32:
+                 # The old shared legacy field is deliberately not written:
+                 # physical action and local plasticity remain; no new inbox archive.
+@@ -226,9 +255,10 @@
+                 save_status(counters,whole,cell);portion=0
+                 if sum(f.lstat().st_size for f in (D/'home').rglob('*') if not f.is_symlink() and f.is_file())>512*1024*1024:
+                     (D/'pause').touch();counters['workspace_limit']+=1
+-            elif counters['observed']%8==0:save_status(counters,whole,cell)
+-            time.sleep(.15)
++            elif (counters['observed']+counters['human_learned_contact']!=before and (counters['observed']+counters['human_learned_contact'])%8==0) or (in_human and counters['observed']+counters['human_learned_contact']!=before) or in_human!=was_human:save_status(counters,whole,cell)
++            if not in_human:time.sleep(.15)
+     finally:
++        human.close()
+         try:req({'op':'act','action':['release']})
+         except Offline:pass
+         save_local(whole,cell)
+--- a/programrom/viewer.py
++++ b/programrom/viewer.py
+@@ -1,30 +1,172 @@
+-"""Host-side read-only viewer of Greg's private application screen."""
+-import base64,sys
++"""Shared program room: one isolated X desktop, two alternating participants."""
++import base64,sys,os,json,socket,queue,threading,time
+ from pathlib import Path
+-from PyQt6.QtWidgets import QApplication,QWidget,QVBoxLayout,QLabel,QPushButton,QHBoxLayout
+-from PyQt6.QtGui import QImage,QPixmap
+-from PyQt6.QtCore import QTimer,Qt
++from PyQt6.QtWidgets import QApplication,QWidget,QVBoxLayout,QLabel,QPushButton,QHBoxLayout,QComboBox
++from PyQt6.QtGui import QImage,QPixmap,QPainter,QPen,QColor
++from PyQt6.QtCore import QTimer,Qt,QRectF,pyqtSignal
+ from contact import req,D
++RADIO=Path(os.environ.get('XDG_RUNTIME_DIR',f'/run/user/{os.getuid()}'))/'greg-nrk-radio'
++CHANNELS={'p1':'NRK P1','p2':'NRK P2','p3':'NRK P3','jazz':'NRK Jazz','klassisk':'NRK Klassisk','alltid_nyheter':'NRK Nyheter'}
++KEY=Qt.Key
++K={getattr(KEY,'Key_'+x):v for x,v in zip('QWERTYUIOPASDFGHJKLZXCVBNM',[24,25,26,27,28,29,30,31,32,33,38,39,40,41,42,43,44,45,46,52,53,54,55,56,57,58])}
++K.update({getattr(KEY,'Key_'+str(i)):v for i,v in zip(range(10),[19,10,11,12,13,14,15,16,17,18])})
++for name,num in [('Space',65),('Return',36),('Enter',36),('Tab',23),('Backspace',22),('Delete',119),('Escape',9),('Left',113),('Right',114),('Up',111),('Down',116),('Home',110),('End',115),('PageUp',112),('PageDown',117),('Insert',118),('Minus',20),('Equal',21),('BracketLeft',34),('BracketRight',35),('Semicolon',47),('Apostrophe',48),('Comma',59),('Period',60),('Slash',61),('Backslash',51),('QuoteLeft',49)]:
++    K[getattr(KEY,'Key_'+name)]=num
++for i in range(1,13):K[getattr(KEY,'Key_F'+str(i))]=66+i if i<=10 else 85+i
++MOD={KEY.Key_Control:37,KEY.Key_Shift:50,KEY.Key_Alt:64}
++BUTTON={Qt.MouseButton.LeftButton:1,Qt.MouseButton.MiddleButton:2,Qt.MouseButton.RightButton:3}
++
++class Input(QWidget):
++    changed=pyqtSignal(str)
++    def __init__(self):
++        super().__init__();self.jobs=queue.Queue(96);self.joined=False;self.busy=False;self.enabled_input=False
++        self.image=None;self.pointer=None;self.area=QRectF();self.last=None;self.buttons=set()
++        self.setFocusPolicy(Qt.FocusPolicy.StrongFocus);self.setMouseTracking(True);self.setMinimumSize(480,300)
++        self.changed.connect(self.receive)
++        self.callback=lambda _s:None
++    def receive(self,msg):
++        self.busy=False
++        if msg=='ready':self.joined=True;self.enabled_input=True;self.setFocus()
++        else:self.enabled_input=self.joined=False;self.buttons.clear()
++        self.callback(msg);self.update()
++    def begin(self):
++        if self.joined or self.busy:return
++        self.jobs=queue.Queue(96);self.busy=True
++        threading.Thread(target=self.run,args=(self.jobs,),daemon=True).start()
++    def run(self,jobs):
++        try:
++            with socket.socket(socket.AF_UNIX,socket.SOCK_STREAM) as s:
++                s.settimeout(6);s.connect(str(D/'human-contact.sock'))
++                with s.makefile('rb') as f:
++                    def ack():
++                        row=f.readline(256)
++                        if not row or json.loads(row).get('ok') is not True:raise OSError('not accepted')
++                    ack();self.changed.emit('ready')
++                    while True:
++                        a=jobs.get()
++                        s.sendall((json.dumps(a,separators=(',',':'))+'\n').encode());ack()
++                        if a==['end']:break
++            self.changed.emit('Greg har motorikken')
++        except Exception:
++            self.changed.emit('Kontakten brutt – motorikken går tilbake til Greg')
++    def send(self,a):
++        if not self.enabled_input:return
++        if self.jobs.qsize()>=94:
++            self.end();return
++        self.jobs.put_nowait(a)
++    def end(self):
++        if not self.joined or not self.enabled_input:return
++        self.enabled_input=False
++        # Complete already accepted input, then release; two slots reserved.
++        for a in (['release'],['end']):self.jobs.put_nowait(a)
++        self.buttons.clear()
++    def paintEvent(self,e):
++        p=QPainter(self);p.fillRect(self.rect(),QColor('#151923'))
++        if self.image is None:return
++        scale=min(self.width()/960,self.height()/600);self.area=QRectF((self.width()-960*scale)/2,(self.height()-600*scale)/2,960*scale,600*scale)
++        p.drawImage(self.area,self.image)
++        if self.pointer:
++            x=self.area.x()+self.pointer[0]*scale;y=self.area.y()+self.pointer[1]*scale
++            p.setPen(QPen(QColor('#5cb9ff' if self.joined else '#f2d682'),2))
++            p.drawEllipse(QRectF(x-5,y-5,10,10));p.drawLine(int(x),int(y),int(x+10),int(y+14))
++    def move_to(self,e):
++        pos=e.position()
++        if self.area.isEmpty() or not self.area.contains(pos):return False
++        x=max(0,min(959,int((pos.x()-self.area.x())*960/self.area.width())))
++        y=max(0,min(599,int((pos.y()-self.area.y())*600/self.area.height())))
++        self.send(['goto',x,y]);self.last=(x,y);return True
++    def mousePressEvent(self,e):
++        if not self.enabled_input:return
++        self.setFocus()
++        b=BUTTON.get(e.button())
++        if b and self.move_to(e):
++            self.buttons.add(b);self.send(['button',b,True])
++    def mouseMoveEvent(self,e):
++        if self.buttons and self.enabled_input and self.jobs.qsize()<3:self.move_to(e)
++    def mouseReleaseEvent(self,e):
++        b=BUTTON.get(e.button())
++        if b in self.buttons:
++            self.move_to(e);self.send(['button',b,False]);self.buttons.discard(b)
++    def wheelEvent(self,e):
++        if self.enabled_input and self.move_to(e):self.send(['wheel',-1 if e.angleDelta().y()>0 else 1])
++    def keyPressEvent(self,e):
++        if not self.enabled_input:return
++        k=e.key()
++        if k in MOD:
++            if not e.isAutoRepeat():self.send(['key_hold',MOD[k],True])
++        else:
++            v=K.get(k)
++            if v is None:
++                # Native physical scan code, still bounded by the sandbox bridge.
++                n=e.nativeScanCode()
++                v=n if 9<=n<=135 and n not in (37,50,64) else None
++            if v:self.send(['key',v])
++    def keyReleaseEvent(self,e):
++        if self.enabled_input and not e.isAutoRepeat() and e.key() in MOD:self.send(['key_hold',MOD[e.key()],False])
++    def focusOutEvent(self,e):
++        if self.enabled_input:self.send(['release']);self.buttons.clear()
++        super().focusOutEvent(e)
++
++def radio_request(action,channel=None):
++    v={'at':time.time_ns(),'action':action}
++    if channel is not None:v['channel']=channel
++    p=RADIO/f'.programrom-human-{os.getpid()}'
++    p.write_text(json.dumps(v));p.replace(RADIO/'human.json')
++
+ app=QApplication([])
+-w=QWidget();w.setWindowTitle('Greg – programrom')
+-layout=QVBoxLayout(w);pic=QLabel();pic.setAlignment(Qt.AlignmentFlag.AlignCenter);layout.addWidget(pic,1)
+-row=QHBoxLayout();state=QLabel('');row.addWidget(state,1);pause=QPushButton();row.addWidget(pause);layout.addLayout(row)
+-def toggle():
++w=QWidget();w.setWindowTitle('Greg – felles programrom')
++layout=QVBoxLayout(w);canvas=Input();layout.addWidget(canvas,1)
++row=QHBoxLayout();label=QLabel('Greg har motorikken');row.addWidget(label,1)
++join=QPushButton('Delta – skriv eller tegn');row.addWidget(join)
++pause=QPushButton('Pause programkontakt');row.addWidget(pause);layout.addLayout(row)
++learning=QLabel('');learning.setWordWrap(True);layout.addWidget(learning)
++radio=QHBoxLayout();radio.addWidget(QLabel('Felles radio'))
++channel=QComboBox()
++for k,v in CHANNELS.items():channel.addItem(v,k)
++channel.setCurrentIndex(1);radio.addWidget(channel)
++on=QPushButton('På / velg kanal');off=QPushButton('Av');speaker=QPushButton('Høyttaler')
++for b in (on,off,speaker):radio.addWidget(b)
++radio_state=QLabel('');radio.addWidget(radio_state,1);layout.addLayout(radio)
++def send_radio(action,c=None):
++    try:radio_request(action,c)
++    except OSError:radio_state.setText('Radio utilgjengelig')
++on.clicked.connect(lambda:send_radio('tune',channel.currentData()))
++off.clicked.connect(lambda:send_radio('tune','off'))
++speaker.clicked.connect(lambda:send_radio('speaker'))
++def on_status(msg):
++    join.setText('Slipp til Greg' if canvas.joined else 'Delta – skriv eller tegn')
++    join.setEnabled(True);label.setText('Din tur – Greg observerer virkningene' if canvas.joined else msg)
++canvas.callback=on_status
++def toggle_join():
++    if canvas.joined:canvas.end();join.setEnabled(False)
++    else:
++        if (D/'pause').exists():return
++        join.setEnabled(False);label.setText('Venter på ledig motorflate…');canvas.begin()
++join.clicked.connect(toggle_join)
++def toggle_pause():
+     p=D/'pause'
+     if p.exists():p.unlink()
+-    else:p.touch()
+-    update_status()
+-def update_status():
+-    paused=(D/'pause').exists();pause.setText('Fortsett' if paused else 'Pause Gregs programkontakt')
+-    state.setText('Pause' if paused else 'Kun visning – Greg har motorikken')
+-pause.clicked.connect(toggle)
++    else:canvas.end();p.touch()
++pause.clicked.connect(toggle_pause)
+ def update():
+-    update_status()
++    paused=(D/'pause').exists();pause.setText('Fortsett programkontakt' if paused else 'Pause programkontakt')
++    if paused:
++        label.setText('Programkontakt pauset')
++        if canvas.joined:canvas.end()
++        join.setEnabled(False)
++    elif not canvas.busy and not canvas.joined:join.setEnabled(True)
++    try:
++        st=json.loads((D/'contact-status.json').read_text());c=st['counts']
++        learning.setText(f"Greg: {c.get('observed',0):,} egne kontakter · Dine: {c.get('human_witness',0):,} observerte, {c.get('human_learned_contact',0):,} inn i lokalt felt · Visuelle endringer: {c.get('human_visual_difference',0):,}")
++    except Exception:learning.setText('Kontaktmåling utilgjengelig')
+     try:
+         v=req({'op':'view'});raw=base64.b64decode(v['rgb'],validate=True);a,b=v['size']
+-        if a!=960 or b!=600 or len(raw)!=a*b*3:raise ValueError('frame')
+-        img=QImage(raw,a,b,a*3,QImage.Format.Format_RGB888).copy();pic.setPixmap(QPixmap.fromImage(img).scaled(pic.size(),Qt.AspectRatioMode.KeepAspectRatio,Qt.TransformationMode.SmoothTransformation))
+-    except Exception:
+-        state.setText('Programrommet er ikke tilgjengelig')
+-timer=QTimer();timer.timeout.connect(update);timer.start(650)
+-w.resize(1000,660);w.show();update();app.exec()
++        if (a,b)!=(960,600) or len(raw)!=a*b*3:raise ValueError('frame')
++        canvas.image=QImage(raw,a,b,a*3,QImage.Format.Format_RGB888).copy();canvas.pointer=v['pointer'];canvas.update()
++    except Exception:label.setText('Programrommet er utilgjengelig')
++    try:
++        s=json.loads((RADIO/'status.json').read_text());radio_state.setText(f"{CHANNELS.get(s['channel'],'Av')} · {'Greg kan betjene' if s['auto'] else 'Gregs adgang av'} · {'høyttaler på' if s['shared'] else 'høyttaler av'}")
++    except Exception:radio_state.setText('Radio utilgjengelig')
++timer=QTimer();timer.timeout.connect(update);timer.start(550)
++app.aboutToQuit.connect(canvas.end)
++w.resize(1080,760);w.show();update();app.exec()
+--- /dev/null
++++ b/programrom/shared_contact.py
+@@ -0,0 +1,85 @@
++"""Host-local, bounded one-connection input surface. No host display access.
++The contact worker alone performs primitives on the existing sandbox bridge.
++A human gesture is measured, not registered as an own motor trial.
++"""
++import os, json, socket, stat, struct, select
++from pathlib import Path
++
++def validate(a):
++    if not isinstance(a,list) or not a: return False
++    k=a[0]
++    if k=='goto': return len(a)==3 and type(a[1]) is int and type(a[2]) is int and 0<=a[1]<960 and 0<=a[2]<600
++    if k=='button': return len(a)==3 and type(a[1]) is int and a[1] in (1,2,3) and type(a[2]) is bool
++    if k=='wheel': return len(a)==2 and type(a[1]) is int and a[1] in (-1,1)
++    if k=='key': return len(a)==2 and type(a[1]) is int and 9<=a[1]<=135 and a[1] not in (37,50,64)
++    if k=='key_hold': return len(a)==3 and type(a[1]) is int and a[1] in (37,50,64) and type(a[2]) is bool
++    return a==['release']
++
++class HumanContact:
++    def __init__(self,path,req,frame,record):
++        self.path=Path(path); self.req=req;self.frame=frame;self.record=record
++        self.peer=None;self.buffer=b''
++        if self.path.exists():
++            if not stat.S_ISSOCK(self.path.lstat().st_mode):raise RuntimeError('not a socket')
++            self.path.unlink()
++        self.server=socket.socket(socket.AF_UNIX,socket.SOCK_STREAM)
++        self.server.bind(str(self.path));os.chmod(self.path,0o600)
++        self.server.listen(1);self.server.setblocking(False)
++    def drop(self):
++        if self.peer is not None:
++            try:self.req({'op':'act','action':['release']})
++            except Exception:pass
++            self.peer.close();self.peer=None;self.buffer=b''
++    def close(self):
++        self.drop();self.server.close();self.path.unlink(missing_ok=True)
++    def perform(self,a):
++        if not validate(a):raise ValueError('bad primitive')
++        if a[0]=='goto':
++            x,y=a[1:];f=self.frame(self.req({'op':'observe'}))
++            for _ in range(8):
++                px,py,_=f[1]
++                if (px,py)==(x,y):break
++                dx=max(-160,min(160,x-px));dy=max(-160,min(160,y-py))
++                f=self.primitive(['move',dx,dy])
++            if f[1][:2]!=(x,y):raise ValueError('pointer did not reach destination')
++        elif a==['release']:
++            self.req({'op':'act','action':a})
++        else:self.primitive(a)
++    def primitive(self,a):
++        r=self.req({'op':'act','action':a})
++        before=self.frame(r['before']);after=self.frame(r['after'])
++        self.record(tuple(a),before,after)
++        return after
++    def poll(self):
++        # Exclusivity is physical (single X core pointer), not a global Greg pause.
++        # Disconnection releases the buttons and permits Greg's motor contacts again.
++        if self.peer is None:
++            try:c,_=self.server.accept()
++            except BlockingIOError:return False
++            c.settimeout(.3)
++            try:
++                _,uid,_=struct.unpack('3i',c.getsockopt(socket.SOL_SOCKET,socket.SO_PEERCRED,12))
++                if uid!=os.getuid():raise ValueError('wrong user')
++                self.req({'op':'act','action':['release']})
++                c.sendall(b'{"ok":true}\n')
++                c.setblocking(False);self.peer=c
++            except Exception:c.close();return False
++        try:
++            if not select.select([self.peer],[],[],.01)[0] and b'\n' not in self.buffer:return True
++            if b'\n' not in self.buffer:
++                chunk=self.peer.recv(1024)
++                if not chunk:self.drop();return False
++                self.buffer+=chunk
++            if len(self.buffer)>2048:self.drop();return False
++            if b'\n' not in self.buffer:return True
++            row,self.buffer=self.buffer.split(b'\n',1)
++            a=json.loads(row)
++            if a==['end']:
++                self.peer.sendall(b'{"ok":true}\n');self.drop();return False
++            self.perform(a)
++            self.peer.sendall(b'{"ok":true}\n')
++            return True
++        except Exception:
++            try:self.peer.sendall(b'{"ok":false}\n')
++            except Exception:pass
++            self.drop();return False
+--- a/app/nrk_radio.py
++++ b/app/nrk_radio.py
+@@ -76,13 +76,13 @@
+     except (OSError,ValueError):pass
+     for n in ('human.json','greg.json','status.json','latest.pcm','.digital.pcm'):(root/n).unlink(missing_ok=True)
+     room_local=initial.get('room_local') is True
+-    c='off'; auto=initial.get('auto') is True; shared=initial.get('shared') is True; by='Av'; status='av'; tick=0; since=0; last=0
++    c='off'; auto=(initial.get('auto') is True if initial.get('co_control') is True else True); shared=initial.get('shared') is True; by='Av'; status='av'; tick=0; since=0; last=0
+     sample=None; when=0; pcm=bytearray(); d=None; out=None
+     def finish(*_):raise SystemExit
+     signal.signal(signal.SIGTERM,finish)
+     def publish():
+         put(root/'status.json',dict(at=time.time_ns(),channel=c,auto=auto,shared=shared,by=by,status=status,
+-                                  sample=sample,sample_at=when, since=since, volume=volume,room_local=room_local))
++                                  sample=sample,sample_at=when, since=since, volume=volume,room_local=room_local,co_control=True))
+     try:
+         while True:
+             now=time.monotonic()
+@@ -104,7 +104,7 @@
+                         put(root/'volume',volume)
+                     x=None
+                 if k=='tune' and type(x) is str and (x in CHANNELS or x=='off'):
+-                    auto=False; by='Martin' if x!='off' else 'Av'
++                    by='Martin' # Human tuning does not revoke Greg's access.
+                     room_local=h.get('room')==STUDIO_ROOM
+             else:
+                 x=g.get('channel')
