@@ -1,0 +1,102 @@
+--- a/greg_contact_cuda.cu
++++ b/greg_contact_cuda.cu
+@@ -77,19 +77,39 @@
+   if((source<0||(own.ready&&own.peer[k].dormant))&&e[i].y[d]>=0){
+    // A bounded contact opportunity, not a global ranking. Candidate scanning
+    // follows local observed outcomes rather than elapsed clock time.
++   // A contact that has become dormant through the receiver's own
++   // outcomes opens a turn in the realized sequence of contact geometries.
++   // This is not a preference for youth: a failed later contact returns
++   // the opportunity to the inherited geometry. Without a qualified
++   // alternative the old scan and cursor are unaffected.
++   const bool failed=own.ready&&own.peer[k].dormant&&source>=0;
++   const int prior=source;
++   const int pivot=failed?(prior<home_n?home_n:home[prior]):population;
+    bool found=false;
+-   for(int m=0;m<32&&m<home_n;++m){
++   // Search the geometries after the locally failed connection first.
++   for(int lo=pivot;failed&&!found&&lo<population;){
++    int hi=home[lo],span=hi-lo;
++    for(int m=0;m<32&&m<span;++m){
++     int c=lo+(cursor+m)%span;
++     if(c==prior||c==j||(k==1&&c==b.source[0])||(k==0&&own.ready&&c==own.peer[1].source))continue;
++     if(qualified(s[c*D+d])){source=c;found=true;break;}
++    }
++    lo=hi;
++   }
++   // Preserve the established search geometry whenever the other
++   // geometries do not provide an independently qualified opportunity.
++   for(int m=0;!found&&m<32&&m<home_n;++m){
+     int c=(cursor+m)%home_n;
+-    if(c==source||c==j||(k==1&&c==b.source[0])||(k==0&&own.ready&&c==own.peer[1].source))continue;
++    if(c==prior||c==j||(k==1&&c==b.source[0])||(k==0&&own.ready&&c==own.peer[1].source))continue;
+     if(qualified(s[c*D+d])){source=c;found=true;break;}
+    }
+-   // A later cohort is an additional possibility, never a replacement
+-   // for the old search geometry. Nothing unqualified can change the route.
+-   for(int lo=home_n;!found&&lo<population;){
++   // Wrap round to the remaining geometries. For an unbound contact
++   // this remains the former old-first search, with no invented failure.
++   for(int lo=home_n;!found&&lo<pivot;){
+     int hi=home[lo],span=hi-lo;
+     for(int m=0;m<32&&m<span;++m){
+      int c=lo+(cursor+m)%span;
+-     if(c==source||c==j||(k==1&&c==b.source[0])||(k==0&&own.ready&&c==own.peer[1].source))continue;
++     if(c==prior||c==j||(k==1&&c==b.source[0])||(k==0&&own.ready&&c==own.peer[1].source))continue;
+      if(qualified(s[c*D+d])){source=c;found=true;break;}
+     }
+     lo=hi;
+--- a/greg_contact_device.py
++++ b/greg_contact_device.py
+@@ -8,6 +8,7 @@
+ assert N==24 and EVENT.size==624 and RESULT.size==532
+ class Device:
+     def __init__(self,initial=None,generations=None):
++        self.population=2500 if initial is None else initial
+         self.generations=tuple(generations) if generations is not None else ((initial,) if initial is not None else None)
+         self.lib=C.CDLL(str(Path(__file__).with_name('greg_contact_cuda.so')))
+         self.lib.contact_step.argtypes=[C.c_void_p,C.c_void_p,C.POINTER(C.c_int),C.c_int,C.c_int]
+@@ -39,16 +40,34 @@
+         rc=self.lib.contact_import(data,len(data))
+         if rc:raise ValueError('GPU handoff rejected '+str(rc))
+     def step(self,packets):
+-        # Stable order within each worker, regardless of interleaving.
+-        rows=sorted(packets,key=lambda r:struct.unpack_from('<ii',r))
+-        n=len(rows)
+-        if not 0<n<=2048:raise ValueError('batch size')
+-        starts=[0]
+-        for i in range(1,n):
+-            if rows[i][:4]!=rows[i-1][:4]:starts.append(i)
+-        starts.append(n)
++        # The transport batch is not a local encounter. Each cell has
++        # its own order. Before the next receipt for that same cell its
++        # previous operative response must already be available.
++        rows=list(packets)
++        if not 0<len(rows)<=2048:raise ValueError('batch size')
++        if any(len(r)!=EVENT.size for r in rows):raise ValueError('packet size')
++        queues={}
++        for row in sorted(rows,key=lambda r:struct.unpack_from('<ii',r)):
++            j,seq=struct.unpack_from('<ii',row)
++            if not 0<=j<self.population:raise ValueError('worker range')
++            q=queues.setdefault(j,collections.deque())
++            if q and seq<=struct.unpack_from('<i',q[-1],4)[0]:raise ValueError('local order')
++            q.append(row)
++        results=[]
++        while queues:
++            # Independent workers still operate in parallel. The wave's
++            # borrowed responses are frozen before any wave updates.
++            wave=[]
++            for j in tuple(queues):
++                q=queues[j];wave.append(q.popleft())
++                if not q:del queues[j]
++            results.extend(self._step_wave(wave))
++        # Keep the original API: returned rows in worker/local receipt order.
++        return sorted(results,key=lambda r:(r[0],r[1]))
++    def _step_wave(self,rows):
++        n=len(rows);starts=(C.c_int*(n+1))(*range(n+1))
+         a=C.create_string_buffer(b''.join(rows));b=C.create_string_buffer(n*RESULT.size)
+-        rc=self.lib.contact_step(a,b,(C.c_int*len(starts))(*starts),n,len(starts)-1)
++        rc=self.lib.contact_step(a,b,starts,n,n)
+         if rc:raise RuntimeError('contact CUDA status '+str(rc))
+         return list(RESULT.iter_unpack(b.raw))
+ # Bind any expanded field to its realized growth geometry. Legacy homogeneous
