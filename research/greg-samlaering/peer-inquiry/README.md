@@ -34,3 +34,6 @@ SHA256:
 
 ## Neste undersøkelse
 Ikke øk antallet bare for å øke det. 710 må kunne bli kilde til en forskjell som faktisk er ny for 709; ellers har vi bare distribuert eksisterende kompetanse. Åpne varierbare operative geometrier i samme sikre kontaktmateriale, flere reelle forskjeller i delte menneskelige programhandlinger, og etter hvert prøv kildevalg og ny skjelning endogent på tvers av flere arbeidergrupper. Bevar muligheten til å lære noe som også korrigerer vår hypotese.
+
+### Senere levende kontroll
+709 seq 173879 (72 egne kontakter), 710 seq 71 (71 egne kontakter, 71 unike eksakte geometrirader, 71 sammenligninger, 64 endrede egne inquiry-valg). 709 hadde fortsatt ingen sammenlignbar eksakt peer-retur. Dette er en aktuell tilgangsasymmetri: den ferskes og den etablerte arbeiderens faktisk møtte geometrier kan være komplementære under vekselvis tilgang. Det er ikke grunnlag for å anta gjensidig læring automatisk. Undersøk faktisk overlapp og en mottakerkorrigerbar bro på tvers av geometri, heller enn å tvinge dem til samme handling. Tjeneste aktiv, null uventede omstarter.
