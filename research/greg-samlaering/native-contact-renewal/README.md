@@ -30,3 +30,6 @@ Code: build_native.py (copy exact previous native_worker.py to native/native_wor
 ## OPEN
 
 A fixed 8-element trace cap and four declared routes are chosen implementation boundaries. The permutation ensures tied previously realized contact cannot remain first solely through insertion order, but does not guarantee rich inquiry, adaptation across all contexts or generative individuation. Refusal is meaningful; a high success fraction is not the goal and should not become a grading criterion. Next: distinguish durable learned nonavailability, local contradiction, and a newly actionable opening from one another in each scale; preserve access to revisiting prior relations once the surrounding constraints change. Longer uncontrolled live counts will not establish causal learning across domains; use held-out geometry and multiple independent actual resource tests.
+
+### Subsequent operational check
+211 live own contacts: 167 changes, 44 refusals, no reported unresolved contact; local seq 164823, durable seq 164820, same worker process PID 1085408, no restarts. Still early observation, not proof of generalization.
