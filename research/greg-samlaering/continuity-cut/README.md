@@ -30,3 +30,6 @@ Omen lab: ~/claude/hel-greg/continuity-20261231. Code SHA256:
 - build_audit.py 92c996b993a6bf577133b545bf2aec1153dd7e87e0e11fa32e9fd841754ce63c
 - test_drained.py 1d4bf83896cc514a270fc385bef5da064da882998de07177440aadd92b5f1689
 - test_reject.py 89ba4b9a5706a8dc3284bd48e7ac9a16f6a272bb021d9d180735a41409eabaa5
+
+### Data minimization
+After tests, removed seven generated duplicate/corrupt test GPU fields (614,008,430 bytes), retaining their hashes, aggregate result reports, source and one isolated staged checkpoint. No production file deleted. The staged asynchronous cut is not a live installation image.
